@@ -244,7 +244,7 @@ function wxBack(ctx,g,W){const k=g.wxK;if(!k||k==='clear')return;const t=g.t,G=g
   if(k==='bloodmoon'){for(let i=0;i<10;i++){const x=((WXR(i,11)*(W+200)-t*(5+i%3*3))%(W+200)+W+200)%(W+200)-100;fogPuff(ctx,x,G-4-WXR(i,12)*14,50+WXR(i,13)*40,.3,.14,'150,20,16');}}
   ctx.restore();}
 function wxFront(ctx,g,W){const k=g.wxK;if(!k||k==='clear')return;const t=g.t,G=g.G,H=CFG.H;ctx.save();
-  if(k==='fog'){ctx.fillStyle='rgba(170,182,196,.10)';ctx.fillRect(0,-200,W,H+400);}   // the whole stage sits in a misty haze (0.12.560 Kyle: ~30% thinner, same effect)
+  if(k==='fog'){ctx.fillStyle='rgba(170,182,196,.10)';ctx.fillRect(0,-200,W,H+400);}   // the whole stage sits in a misty haze (0.12.561 Kyle: ~30% thinner, same effect)
   if(k==='fog'&&g.fog){   // thick clouds rolling right to left: a dense billowing core (hides what's inside) with soft curling edges
     for(const b of g.fog){const ph0=t*.5+b.ph;
       for(let i=0;i<11;i++){const ph=ph0+i*1.7,px=b.x+(i-5)*b.w*.2+Math.sin(ph)*6,py=G-12-((i*5)%4)*8+Math.sin(ph*.7)*3,r=b.w*(.36+.2*WXR(i,b.ph*7|0))*(1+.1*Math.sin(ph*1.3));
@@ -301,7 +301,7 @@ function drawBG(ctx,g,W,oy){
 }
 // projectiles: larger, readable shapes with a soft glow and a short trail
 function glow(ctx,x,y,r,c,a){if(!(r>0))return;ctx.globalAlpha=Math.max(0,Math.min(1,a));ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.globalAlpha=1;}
-/* 0.12.560 (Kyle) PROC FX renderer: projectiles, explosions, shockwaves, auras, chain lightning and status effects for gear procs. */
+/* 0.12.561 (Kyle) PROC FX renderer: projectiles, explosions, shockwaves, auras, chain lightning and status effects for gear procs. */
 function pfxRnd(f,i){const v=Math.sin(f.seed*12.9898+i*78.233)*43758.5453;return v-Math.floor(v);}
 function drawPFX(ctx,g,f,G){const L=f.life||.6,k=Math.min(1,f.t/L),R=(i)=>pfxRnd(f,i);ctx.save();
   const add=()=>{ctx.globalCompositeOperation='lighter';};
@@ -358,6 +358,8 @@ function drawPFX(ctx,g,f,G){const L=f.life||.6,k=Math.min(1,f.t/L),R=(i)=>pfxRnd
     else if(st==='burn'){const FX=XIMG.fxp;if(FX&&FX.complete&&FX.naturalWidth){ctx.imageSmoothingEnabled=false;for(let i=0;i<2;i++){const fr=Math.floor(g.t*12+i*3)%6,s=12-i*3;ctx.globalAlpha=fade*.95;ctx.drawImage(FX,fr*48,0,48,48,Math.round(x-s/2+(i?3:-2)),Math.round(gy-s-4-i*6),s,s);}}add();glow(ctx,x,gy-8,7,f.c,.2*fade);}
     else if(st==='poison'){for(let i=0;i<5;i++){const ph=(R(i)+f.t*.9)%1,bx=x+(R(i+6)-.5)*10,by=gy-6-ph*18;ctx.globalAlpha=fade*(1-ph);ctx.strokeStyle=f.c;ctx.lineWidth=.6;ctx.beginPath();ctx.arc(bx,by,.8+R(i+2),0,7);ctx.stroke();}add();glow(ctx,x,gy-8,7,f.c,.14*fade);}
     else if(st==='bleed'){for(let i=0;i<4;i++){const ph=(R(i)+f.t*1.4)%1,bx=x+(R(i+6)-.5)*8,by=gy-14+ph*14;ctx.globalAlpha=fade*(1-ph*.5);ctx.fillStyle=typeof goreC==='function'?goreC(f.c):f.c;ctx.fillRect(Math.round(bx),Math.round(by),1,ph<.8?2:1);}}
+    else if(st==='pin'){const tilt=-.5*(u.kbDir||1);ctx.save();ctx.translate(x-2,gy-6);ctx.rotate(tilt);ctx.fillStyle='#8a6a3a';ctx.fillRect(-.5,-12,1,13);ctx.fillStyle='#e8e0d0';ctx.fillRect(-1.5,-13,3,2);ctx.restore();
+      ctx.globalAlpha=.6*fade;ctx.fillStyle='#6a5a44';for(let i=0;i<4;i++)ctx.fillRect(Math.round(x-5+R(i)*10),Math.round(gy-1),1,1);}
     else if(st==='zapped'){add();for(let i=0;i<3;i++){const a=R(i+Math.floor(g.t*25))*6.28,r=4+R(i+3)*5;ctx.globalAlpha=fade;ctx.strokeStyle=f.c;ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(x,gy-11);ctx.lineTo(x+Math.cos(a)*r,gy-11+Math.sin(a)*r);ctx.stroke();}glow(ctx,x,gy-11,6,f.c,.3*fade);}
     ctx.restore();return;}
   if(f.s==='burst'){for(let i=0;i<(f.n||8);i++){const a=-Math.PI*(.1+R(i)*.8),sp=18+R(i+30)*26,tt=f.t,px=f.x+Math.cos(a)*sp*tt,py=f.y+Math.sin(a)*sp*tt+60*tt*tt;if(py>f.gy)continue;
@@ -1516,7 +1518,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.560</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.561</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
