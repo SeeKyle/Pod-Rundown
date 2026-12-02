@@ -287,6 +287,7 @@ def score_deck(key, info):
     import counters as _ct
     from formulas import _mvp as _ctmvp
     _ct.apply(cards, CT_, _ctmvp)
+    _ct.apply_tokens(cards, CT_)   # 0.12.559 token doublers scale with the deck's token makers
     # 0.12.313 Matters formula: scales the card's existing points (best single Matters type)
     import matters as _mt
     matters_info = _mt.apply(cards, M)

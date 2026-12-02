@@ -78,3 +78,23 @@ def apply(cards, CT, mvp):
                     e['counter'] = 'stack'
                     done.append((c['name'], 'stacking engine', b * cr))
     return done
+
+
+# 0.12.559 (Kyle: "make it so token doublers go up a bit more")
+# A token doubler ("would create one or more tokens ... twice that many") gets an extra Threat that grows with the
+# deck's other token makers: +0.04 per token-making card, max +1.0 (25 cards). Stacks on top of its Wide/Swing tags.
+TOKDBL = re.compile(r'would create one or more tokens[^.]{0,60}twice that many', re.I)
+TOKMK = re.compile(r'\bcreates? [^.]{0,80}\btokens?\b', re.I)
+
+def apply_tokens(cards, CT):
+    def body(n): return '\n'.join(CT.get(n, '').split('\n')[2:])
+    makers = [c['name'] for c in cards if not c.get('is_land') and TOKMK.search(body(c['name']))]
+    out = []
+    for c in cards:
+        if not TOKDBL.search(body(c['name'])): continue
+        n = len([m for m in makers if m != c['name']])
+        pts = round(min(1.0, 0.04 * n), 3)
+        if pts <= 0: continue
+        c['entries'].append(dict(stat='threats', pts=pts, label=f'Threat: Token doubler on {n} token makers', kind='tokdbl'))
+        out.append((c['name'], n, pts))
+    return out

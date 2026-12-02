@@ -188,6 +188,8 @@ AUTOMATIC CARD RULES
   - Scope: "+1/+1" doublers/adders only count +1/+1 cards; "all counters" ones (Doubling Season, The Thing,
     Doc Samson) also count proliferate, loyalty, oil/charge/lore/shield etc. counter cards.
   - Devour ("enters with twice that many") is not a doubler.
+  - Token doublers (0.12.559, Kyle): "would create one or more tokens ... twice that many" adds
+    Threat +0.04 per other token-making card in the deck (max +1.0), on top of its Wide/Swing tags.
 
 DECK-LEVEL CHECKS (Threats)
   - Threat variety: 4+ kinds (Tall, Wide, Board Power, Noncreature, Commander) +1; 1 or fewer -1.
