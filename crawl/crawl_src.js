@@ -1048,7 +1048,7 @@ CHAR.dog={name:'Guard_Dog',role:'Bite',flatHp:0,stamina:5,hpPerStamina:7,armorPt
   melee:{dice:[2,3],flat:1,every:.7,reach:14,kb:6,hitAt:.12},ranged:null,   /* 0.12.443 (Kyle): 2d3+1 bite (3-7, avg 5) */
   acc:12,walkPenalty:0,crit:.10,critMul:1.75,luck:0,xp:0,run:2,turn:.15,enMax:100,enRegen:4.6,pet:1,abilities:[]};
 CHAR.flannel_pal=(()=>{const C=CHAR.flannel,f=PAL_FRAC;return {name:'Traveling_Companion',flatHp:C.flatHp*f,stamina:C.stamina*f,hpPerStamina:C.hpPerStamina,armorPts:Math.round(C.armorPts*f),
-  dodge:C.dodge*f,kbRes:C.kbRes*f,melee:{dice:C.melee.dice,dmgMul:f,every:C.melee.every,reach:16,kb:Math.round(C.melee.kb*f),hitAt:.12},
+  dodge:C.dodge*f,kbRes:0*f,melee:{dice:C.melee.dice,dmgMul:f,every:C.melee.every,reach:16,kb:Math.round(C.melee.kb*f),hitAt:.12},
   ranged:{dice:[1,4],dmgMul:1,flat:0,every:.5,range:C.ranged.range,clip:7,reload:5,pellets:1},   /* 0.12.38 (Kyle): pistol 1d4, a shot every 0.5s, 7 in the clip, 5s reload */
   acc:Math.round(C.acc*f)-3,   /* a touch less accurate to make up for the faster fire */walkPenalty:Math.round(C.walkPenalty*f),crit:C.crit*f,critMul:C.critMul,luck:0,xp:0,run:C.run,turn:C.turn,enMax:100,enRegen:4.6,pet:1,
   // Brick Throw: never misses and always deals damage (1.5x her pistol roll + flat bonuses), 75% chance to stun for 1.2s. 20 energy, 9s cooldown.
@@ -1062,13 +1062,21 @@ CHAR.flannel_pal=(()=>{const C=CHAR.flannel,f=PAL_FRAC;return {name:'Traveling_C
      AGI +1% attack speed, +0.3% dodge, +0.25% crit, +0.5% move · FOC +1.5 accuracy, +0.08 energy/s, +0.4% cooldowns
      INT +2 max energy, +0.4% magic crit, scales magic damage (grades) · LCK +2.5 Luck
    Soft caps like armor: each point up to 20 counts full, 21-40 half, 41+ a quarter.
-   GRADES: how much an attack grows per stat point above base. S+ 3%, S 2.5%, A 2%, B 1.5%, C 1%, D 0.5%, E 0.25%.
+   GRADES: see DICE + STAT DAMAGE below (0.12.572).
    PHYSICAL (weapons, bullets, arrows, blades, bombs, shrapnel, bleeds) scales off STR/AGI/FOC; MAGIC (fire, frost, lightning, poison, acid, holy, void, nature, ghosts) off INT. */
 const STATS6=['VIT','STR','AGI','FOC','INT','LCK'];
+for(const k of Object.keys(CHAR)){const C=CHAR[k];if(!C)continue;if(C.melee&&C.melee.flat)C.melee.flat=0;if(C.ranged&&C.ranged.flat)C.ranged.flat=0;}   /* 0.12.572 (Kyle): plain dice; the + comes from stats */
 const STAT_BASE={seekyle:[6,7,9,8,6,9],teeg:[10,8,9,7,3,7],shoshi:[9,3,6,9,10,8],knight:[12,11,4,6,3,6],cheez:[8,8,11,8,4,7],edward:[8,7,6,8,5,8],soldier:[12,7,6,9,3,7],
   jp:[8,5,7,12,6,9],alchemist:[5,2,6,8,13,11],flannel:[10,6,5,12,2,8],chibi:[8,7,12,5,7,7],archer:[15,6,9,13,3,8],druid:[6,2,5,8,14,9],lumberjack:[9,13,6,6,2,7],
   bub:[10,9,6,7,6,6],broodbot:[9,9,4,8,6,4],robot:[11,10,4,7,5,4],eng:[10,6,5,9,9,6],cultist:[7,3,7,6,14,8]};
-const GRADE_PCT={'S+':3,S:2.5,A:2,B:1.5,C:1,D:.5,E:.25};
+/* 0.12.572 (Kyle) DICE + STAT DAMAGE: every attack rolls its plain dice, then adds a flat bonus from stats.
+   Physical bonus = (STR + VIT/2) / P, magic bonus = (INT + FOC/2) / P, where P = how many points buy +1 at that attack's grade
+   (S+ every 3, S 4, A 5, B 6, C 8, D 11, E 15, F 20), rounded down. Ticks (burns, bleeds, poison), item procs and raw damage get no bonus.
+   KNOCKBACK RESIST: nobody has any at base; it comes from VIT only (1.6% a point, soft-capped like every stat). */
+const GRADE_PTS={'S+':3,S:4,A:5,B:6,C:8,D:11,E:15,F:20},KB_PER_VIT=.016;
+function bestGrade(G){let b='F';for(const g of Object.values(G||{}))if((GRADE_PTS[g]||99)<(GRADE_PTS[b]||99))b=g;return b;}
+function heroDmgG(k){const G=HERO_GRADES[k]||{};const mg=x=>!!(x&&x.INT&&bestGrade(x)===x.INT);return {m:bestGrade(G.melee),r:bestGrade(G.ranged),a:bestGrade(G.abil),dt:G.dt||'p',rM:mg(G.ranged)};}
+function statFlat(S,grade,magic){const P=GRADE_PTS[grade]||14;const pts=magic?statEff(S.INT)+statEff(S.FOC)/2:statEff(S.STR)+statEff(S.VIT)/2;return Math.floor(pts/P);}
 /* each hero: melee (basic swing), ranged (basic shot), abil (his abilities), and dt = the damage type of his abilities (p physical, m magic) */
 const HERO_GRADES={seekyle:{melee:{STR:'B',AGI:'C'},ranged:{AGI:'C',FOC:'C'},abil:{STR:'B',INT:'D'},dt:'p'},teeg:{melee:{STR:'C',AGI:'C'},ranged:{AGI:'B',FOC:'C'},abil:{AGI:'B',STR:'D'},dt:'p'},
   shoshi:{melee:{STR:'D'},ranged:{FOC:'C'},abil:{INT:'A'},dt:'m'},knight:{melee:{STR:'A'},ranged:{},abil:{STR:'B',VIT:'D'},dt:'p'},cheez:{melee:{AGI:'A',STR:'C'},ranged:{},abil:{AGI:'B',STR:'C'},dt:'p'},
@@ -1080,12 +1088,10 @@ const HERO_GRADES={seekyle:{melee:{STR:'B',AGI:'C'},ranged:{AGI:'C',FOC:'C'},abi
 function statEff(t){t=Math.max(0,t);return Math.min(t,20)+.5*Math.min(Math.max(0,t-20),20)+.25*Math.max(0,t-40);}
 function heroStats(key,H,gear){const B=STAT_BASE[key]||[8,6,6,8,4,6];const o={};STATS6.forEach((n,i)=>o[n]=B[i]);
   const add=x=>{if(x)for(const n of STATS6)if(x[n])o[n]+=x[n];};if(H)add(H.statAdd);if(H&&TREE6[key])add(tree6StatAdd(key,H));add(gear);return {base:B,tot:o};}
-function gradeMul(G,S,B){if(!G)return 1;let m=0;for(const [n,g] of Object.entries(G)){const i=STATS6.indexOf(n);m+=(GRADE_PCT[g]||0)/100*(statEff(S[n])-statEff(B[i]));}return Math.max(.5,1+m);}
-function gradeTxt(G){const e=Object.entries(G||{});return e.length?e.map(([n,g])=>n+' '+g).join(' · '):'none';}
 function heroBase(key,lvl,teamSize){
   const C=CHAR[key];if(C){const lv=1;   /* 0.12.309 (Kyle): levels never raise damage by themselves. Hero damage only grows from talents, Lucky Dice and items */
     return {hp:C.flatHp+C.stamina*C.hpPerStamina,atk:10*lv*(1+.3*(3-teamSize)),stamina:C.stamina,flatHp:C.flatHp,dice:(C.ranged||C.melee).dice,aspd:1,crit:C.crit,critMul:C.critMul,
-      acc:C.acc,dodge:C.dodge,armorPts:C.armorPts,kbRes:C.kbRes,pow:1,reach:1,luck:C.luck,xpm:1+C.xp/100,char:C,lvMul:lv*(1+.3*(3-teamSize))};}
+      acc:C.acc,dodge:C.dodge,armorPts:C.armorPts,kbRes:0,pow:1,reach:1,luck:C.luck,xpm:1+C.xp/100,char:C,lvMul:lv*(1+.3*(3-teamSize))};}
   const d=heroDef(key),s=d.stats,st=STYLE[key];
   // Kyle's rules: Max Health = Flat Health + Stamina bonus; Stamina = deck lands / 3 (rounded up); 5 HP per Stamina. Base damage = d6.
   const stamina=Math.ceil((d.lands||36)/3);
@@ -1891,9 +1897,10 @@ class Game{
         if(h.courage){h.courageAcc=this.run&&upgT(this.run,'still')>=4?15:20;h.meleeDmg*=1.25;h.acc-=h.courageAcc;h.meleeSpd*=1.15;h.kbRes=Math.min(.95,(h.kbRes||0)+.25);}   /* 0.12.456 (Kyle) Liquid Courage is a drunken brawler's brew: +25% melee damage, +15% melee speed, 20% less damage taken, hard to knock over, -20 accuracy (Still IV: -15) */   /* 0.12.252 (Kyle): +20% dmg, +10% atk speed, -20% accuracy (and 10% less damage taken) */{const sv=this.run&&this.run.heroes&&this.run.heroes[h.key];const hu=(sv&&sv.hunger)||0,th=(sv&&sv.thirst)||0;h.hunger=hu;h.thirst=th;if(hu)h.acc-=HUNGER.acc[hu]*(1-(h.survCut||0));h.injOn=[];if(sv&&sv.inj&&!sv.numb)for(const x of sv.inj)if(INJURY[x.id]&&!h.injOn.includes(x.id)){injApply(h,x.id,1);h.injOn.push(x.id);}h.numb=!!(sv&&sv.numb&&sv.inj&&sv.inj.length);}   /* 0.12.296 injuries */   /* 0.12.72 hunger: shaky aim */   /* Liquid Courage */const gt=upgT(this.run,'gen');if(gt)h.enRegenB+=[0,.25,.5,.75,1][gt];const bt=upgT(this.run,'bench');if(bt){h.flatRanged=(h.flatRanged||0)+bt;h.flatMelee=(h.flatMelee||0)+bt;}const sh=upgT(this.run,'shrine');if(sh)h.luck+=[5,10][sh-1];}
       if(insP(h)==='mountain')h.kbRes=Math.min(.95,(h.kbRes||0)+.5);h.luck+=2*(h.inevN||0);if(hasPerk(h,'superlucky'))h.luck*=2;   /* 0.12.56: The Mountain, Inevitable, Super Lucky */
       if(!h.pet&&STAT_BASE[h.key]){const H=this.slot&&this.slot.heroes&&this.slot.heroes[h.key];const SS=heroStats(h.key,H,null);h.st6=SS.tot;const B=SS.base,d=i=>statEff(SS.tot[STATS6[i]])-statEff(B[i]);   /* 0.12.564 six stats */
-        h.max+=7*d(0);h.kbRes=Math.min(.95,(h.kbRes||0)+.005*d(0)+.01*d(1));h.kbAdd+=d(1);h.meleeSpd*=1+.01*d(2);h.rangedSpd*=1+.01*d(2);h.dodge+=.003*d(2);h.crit+=.0025*d(2);h.mvMul+=.005*d(2);
+        h.max+=7*d(0);h.kbRes=Math.min(.95,(h.kbRes||0)+KB_PER_VIT*statEff(SS.tot.VIT));h.kbAdd+=d(1);h.meleeSpd*=1+.01*d(2);h.rangedSpd*=1+.01*d(2);h.dodge+=.003*d(2);h.crit+=.0025*d(2);h.mvMul+=.005*d(2);
         h.acc+=1.5*d(3);h.enRegenB+=.08*d(3);h.cdr=Math.min(.5,(h.cdr||0)+.004*d(3));h.enMaxB+=2*d(4);h.mCrit=.004*d(4);h.luck+=2.5*d(5);
-        const G=HERO_GRADES[h.key]||{};h.gm={melee:gradeMul(G.melee,SS.tot,B),ranged:gradeMul(G.ranged,SS.tot,B),abil:gradeMul(G.abil,SS.tot,B),magic:gradeMul(Object.assign({INT:'B'},G.dt==='m'?G.abil:{}),SS.tot,B)};h.abMagic=G.dt==='m';}
+        const DG=heroDmgG(h.key);h.fl6={melee:statFlat(SS.tot,DG.m,false),ranged:statFlat(SS.tot,DG.r,DG.rM),abil:statFlat(SS.tot,DG.a,DG.dt==='m'),magic:statFlat(SS.tot,DG.dt==='m'?DG.a:'C',true)};h.abMagic=DG.dt==='m';}
+      else if(h.pet&&!(h.kbRes>0))h.kbRes=Math.min(.95,KB_PER_VIT*statEff((h.base&&h.base.stamina)||5));   /* pets: knockback resist from their own toughness */
       if(h.hp!=null)h.hp=Math.min(h.max,pct*h.max);}
   }
   alive(){return this.heroes.filter(h=>h.alive).concat((this.pets||[]).filter(p=>p.alive));}
@@ -1986,7 +1993,7 @@ class Game{
   hitEnemy(e,amt,src,opt){
     if(src&&src.perch&&src.perch.roofP&&src.perch.st==='fight')amt*=1.15;else if(src&&src.perch&&src.perchDmg&&src.climbT>=1)amt*=1+src.perchDmg;
     if(src&&src.bnIn)amt*=1+src.bnIn.dmg;   /* 0.12.243 standing in the Dice-Boys_Banner */   /* 0.12.236 tower floors: top +15%, tier 2 +7.5% */   /* 0.12.124 (Kyle): shooting down from a storefront roof: +15% damage from the height */
-    if(e.dead||amt<=0)return 0;opt=opt||{};if(opt.fire&&this.wxK==='rain')amt*=.6;   /* 0.12.523 Rainstorm: fire does 40% less */{let o=src,n=0;while(o&&o.owner&&!o.base&&n++<4)o=o.owner;if(src&&this.roles&&this.roles.handler&&amt>0&&(src.pet||src.dog||(src!==o&&src.owner)))amt*=1+this.roles.handler.t.dmg/100;   /* 0.12.465 Handler tag */const M=!opt.raw&&o&&o.base&&HERO_DMG[o.key];if(o&&o.exOn&&this.roles&&this.roles.exalted&&!opt.raw)amt*=1+this.roles.exalted.t.dmg/100;   /* 0.12.509 Exalted lone wolf */if(M)amt*=M;if(o&&o.gm&&!opt.raw&&amt>0){const mg=opt.magic||(o.abMagic&&!opt.ranged&&Object.keys(opt).length>0&&!opt._gp);amt*=mg?o.gm.magic:opt.ranged?o.gm.ranged:Object.keys(opt).length===0?o.gm.melee:o.gm.abil;}   /* 0.12.564 stat grades */if(o&&o.roleDmg&&o.base&&!opt.raw&&!opt.quiet&&!opt.dot&&!opt.ranged&&!opt.sure&&!opt.wave&&amt>0)amt+=o.roleDmg;   /* 0.12.424 Bruiser (0.12.456: melee hits only) */if(o&&o.hdT>0)amt*=1.3;if(e.wolfT>0)amt*=1.15;if(o&&o.evDmg&&!opt.raw)amt*=o.evDmg;if(o&&o.gDmgT>0)amt*=1.2;}   /* opt.raw (0.12.326 turrets): Kyle's exact numbers, still credited to the owner */   /* 0.12.103 (Kyle): every hero's damage tuned so a stage-1 hero averages about 300; healers and utility lower */if(opt.fire&&e.E&&e.E.fireImmune){amt*=.25;if(!opt.quiet&&this.rng()<.3)this.text(e.x,e.y-40,'resist','#9ab');}   /* 0.12.236 (Kyle): damage-type immunity now ignores 75% of the damage (debuff immunities stay 100%) */if(src&&src.key){e.lastHitBy=src;e.grudgeT=1+14*trait(e,'grudge');}
+    if(e.dead||amt<=0)return 0;opt=opt||{};if(opt.fire&&this.wxK==='rain')amt*=.6;   /* 0.12.523 Rainstorm: fire does 40% less */{let o=src,n=0;while(o&&o.owner&&!o.base&&n++<4)o=o.owner;if(src&&this.roles&&this.roles.handler&&amt>0&&(src.pet||src.dog||(src!==o&&src.owner)))amt*=1+this.roles.handler.t.dmg/100;   /* 0.12.465 Handler tag */const M=!opt.raw&&o&&o.base&&HERO_DMG[o.key];if(o&&o.exOn&&this.roles&&this.roles.exalted&&!opt.raw)amt*=1+this.roles.exalted.t.dmg/100;   /* 0.12.509 Exalted lone wolf */if(M)amt*=M;if(o&&o.fl6&&!opt.raw&&!opt.quiet&&!opt.dot&&!opt._gp&&!opt._fx6&&amt>0){const nk=Object.keys(opt).filter(x=>x!=='fr').length;const mg=opt.magic||(o.abMagic&&!opt.ranged&&nk>0);amt+=(mg?o.fl6.magic:opt.ranged?o.fl6.ranged:nk===0?o.fl6.melee:o.fl6.abil)*(opt.fr||1);}   /* 0.12.572 dice + stat flat bonus */if(o&&o.roleDmg&&o.base&&!opt.raw&&!opt.quiet&&!opt.dot&&!opt.ranged&&!opt.sure&&!opt.wave&&amt>0)amt+=o.roleDmg;   /* 0.12.424 Bruiser (0.12.456: melee hits only) */if(o&&o.hdT>0)amt*=1.3;if(e.wolfT>0)amt*=1.15;if(o&&o.evDmg&&!opt.raw)amt*=o.evDmg;if(o&&o.gDmgT>0)amt*=1.2;}   /* opt.raw (0.12.326 turrets): Kyle's exact numbers, still credited to the owner */   /* 0.12.103 (Kyle): every hero's damage tuned so a stage-1 hero averages about 300; healers and utility lower */if(opt.fire&&e.E&&e.E.fireImmune){amt*=.25;if(!opt.quiet&&this.rng()<.3)this.text(e.x,e.y-40,'resist','#9ab');}   /* 0.12.236 (Kyle): damage-type immunity now ignores 75% of the damage (debuff immunities stay 100%) */if(src&&src.key){e.lastHitBy=src;e.grudgeT=1+14*trait(e,'grudge');}
     if(!opt.sure&&e.E&&e.E.dodge&&this.rng()<e.E.dodge){this.text(e.x,e.y-30,'miss','#9aa');this.failAct(src);return 0;}
     let crit=false;if(src&&((src.sureCrit&&opt.ranged)||(src.sureAny&&!opt.dot))&&!opt.nocrit){if(src.sureCrit&&opt.ranged)src.sureCrit=0;else src.sureAny=0;amt*=(opt.critMul||src.critMul||1.75);crit=true;}   /* 0.12.565 Kneecapper: a sure crit */
     else if(src&&!opt.nocrit&&this.rng()<src.crit+(opt.magic?src.mCrit||0:0)+(opt.critAdd||0)+.01*(src.inevN||0)+(src.laughT>0?.05:0)){amt*=(opt.critMul||src.critMul||1.75);crit=true;if(src.raT>0&&src.key==='archer')src.raT*=.5;   /* One Nocked passive: any crit halves its remaining cooldown */if(src.inevN){src.luck-=2*src.inevN*(hasPerk(src,'superlucky')?2:1);src.inevN=0;}
@@ -3261,7 +3268,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
               ok=xb>=e.x-w2&&xa<=e.x+w2&&hb2>=lift&&ha<=lift+hbT.h*sc;}
             if(ok)p.headNow=isHead(e,Math.max(lift,Math.min(p.h,lift+hbT.h*sc))-lift);}
           if(!ok)continue;
-          p.hit.add(e);const big=BIGP[p.kind]||0;const _dl=p.opt.onHit?p.opt.onHit(e,p.dmg,0):this.hitEnemy(e,p.dmg,p.src,{ranged:1,kb:big,critAdd:p.critAdd,critMul:p.critMul,head:!!p.headNow&&!e.fly&&!e.boss,sure:p.sure,nocrit:p.nocrit});p.headNow=false;if(_dl>0&&p.kind==='bullet'&&p.src&&p.src.key==='teeg')this.robHit(p.src,e);
+          p.hit.add(e);const big=BIGP[p.kind]||0;const _dl=p.opt.onHit?p.opt.onHit(e,p.dmg,0):this.hitEnemy(e,p.dmg,p.src,{ranged:1,kb:big,critAdd:p.critAdd,critMul:p.critMul,head:!!p.headNow&&!e.fly&&!e.boss,sure:p.sure,nocrit:p.nocrit,fr:p.opt&&p.opt.fr});p.headNow=false;if(_dl>0&&p.kind==='bullet'&&p.src&&p.src.key==='teeg')this.robHit(p.src,e);
           if(p.blaze){const RY=p.blaze;if(!p.blazeTxt){p.blazeTxt=1;this.text(e.x,(e.y||this.G)-34,'BLAZING ARROW!','#ff9a30');}if(!e.dead){this.addBleed(e,p.dmg*RY.burn,3);this.pfx({s:'status',st:'burn',src:e,x:e.x,life:3,c:'#ff9a30'});}this.pfx({s:'flash',x:e.x,y:(e.gy!=null?e.gy:this.G)-12,life:.2,c:'#ff9a30'});}   /* 0.12.561 Feller's_Rhythm blazing arrow: burns everything it passes through */
           if(p.aimedBy&&e.dead&&p.aimedBy.abT>0){p.aimedBy.abT*=.5;p.aimedBy=null;}   /* 0.12.63 (Kyle): an Aimed Shot kill halves what's left of its cooldown */
           if(p.blowBy&&isUndead(e)&&p.blowBy.bgT>0){p.blowBy.bgT*=.5;p.blowBy=null;}   /* Blow_Gun into a poison-immune target: remaining cooldown halved */
@@ -4094,7 +4101,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
         const WR=(C.abilities||[]).find(a=>a.id==='wind');const far=WR&&Math.abs(tg.x-h.x)>WR.far;   // Wind_Reading
         for(let i=0;i<C.ranged.pellets;i++){const acc=h.moving?Math.max(1,h.acc-C.walkPenalty):h.acc;h._accBonus=acc-h.acc+(far?WR.acc:0)+(C.ranged.burst?(h.shAcc||0):0);
           let T2=tg;if(C.ranged.spread&&i>0){const side=i===1?-1:1;const alt=this.liveE().filter(e=>e!==tg&&Math.abs(e.x-h.x)<=C.ranged.range&&Math.sign((e.gy||this.G)-(tg.gy||this.G))===side).sort((p,q)=>Math.abs(p.x-tg.x)-Math.abs(q.x-tg.x))[0];if(alt&&Math.abs(alt.x-tg.x)<50)T2=alt;}   /* outer pellets go after whoever is up or down a lane from the target */
-          const p=this.shoot(h,T2,C.ranged.proj||st.proj,dmg/C.ranged.pellets*(fellR?1+RYr.rBonus:1),fellR?{pierce:RYr.pierce}:{});if(fellR){p.blaze=RYr;p.pierce=RYr.pierce;}if(h.fx6&&h.fx6.stillpierce&&!h.moving)p.pierce=(p.pierce||0)+1;   /* 0.12.568 Steady Aim */if(C.ranged.spread&&i>0)h._accBonus-=12;this.aim(p,h,T2);h._accBonus=0;if(far)p.critMul=(h.critMul||1.75)+WR.critMul;
+          const p=this.shoot(h,T2,C.ranged.proj||st.proj,dmg/C.ranged.pellets*(fellR?1+RYr.rBonus:1),Object.assign(fellR?{pierce:RYr.pierce}:{},C.ranged.pellets>1?{fr:1/C.ranged.pellets}:{}));if(fellR){p.blaze=RYr;p.pierce=RYr.pierce;}if(h.fx6&&h.fx6.stillpierce&&!h.moving)p.pierce=(p.pierce||0)+1;   /* 0.12.568 Steady Aim */if(C.ranged.spread&&i>0)h._accBonus-=12;this.aim(p,h,T2);h._accBonus=0;if(far)p.critMul=(h.critMul||1.75)+WR.critMul;
           if(C.ranged.spread&&i>0&&T2===tg){const side=i===1?-1:1;p.tgy+=side*(4+this.rng()*3);p.aimH+=(this.rng()*2-1)*8;}   /* wild outer pellets angle off up and down the lanes */
           else if(C.ranged.spread&&i>0){p.tgy+=(this.rng()*2-1)*2;}}};
       const nb=C.ranged.burst||1;for(let b=0;b<nb;b++){const tt=rel+b*(C.ranged.burstGap||.08);if(tt>0)setTimeoutSafe(this,tt,fire);else fire();}}}

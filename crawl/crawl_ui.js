@@ -1526,7 +1526,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.571</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.572</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -1659,25 +1659,24 @@ function statBars(k,lvl){const R=heroRatings(k),b=heroBase(k,lvl,3),P=atkProfile
     <span title="Defense ${R.d}/10: ${b.hp} HP${b.armorPts?`, ${b.armorPts} armor`:''}, plus damage reduction, shields, self-heals and escapes.">🛡️ DEF</span>${pipBar(R.d,'#4cb8ff')}<em>${R.d}</em>
     <span title="Utility ${R.u}/10: what he does for the team: heals, shields, buffs, crowd control (stuns, roots, slows, fear), summons and builds.">✨ UTL</span>${pipBar(R.u,'#7dff5a')}<em>${R.u}</em></div>`+stat6Row(k);}
 /* 0.12.564 (Kyle) the six stats and how his attacks scale with them */
-const STAT6_TIP={VIT:'Vitality: +7 max HP each, a little knockback resist',STR:'Strength: scales physical hits (see grades), knockback dealt and resisted',AGI:'Agility: attack speed, dodge, crit chance, move speed',
-  FOC:'Focus: accuracy, energy regen, shorter cooldowns',INT:'Intelligence: scales magic damage (fire, frost, lightning, poison, holy, void, nature), magic crit, max energy',LCK:'Luck: Lucky Dice and loot'};
+const STAT6_TIP={VIT:'Vitality: +7 max HP and +1.6% knockback resist a point, and counts half toward physical damage',STR:'Strength: the main physical damage stat (adds to every swing, shot and physical ability by its grade), and knockback dealt',AGI:'Agility: attack speed, dodge, crit chance, move speed',
+  FOC:'Focus: accuracy, energy regen, shorter cooldowns, and counts half toward magic damage',INT:'Intelligence: the main magic damage stat (fire, frost, lightning, poison, holy, void, nature), magic crit, max energy',LCK:'Luck: Lucky Dice and loot'};
 /* 0.12.570 card helpers for v6 heroes */
 function tree6Unlocks(k,L){const out=[];for(const [id,r] of Object.entries(L.tree||{})){if(!r)continue;const n=treeNode(k,id);if(!n)continue;const P=n.parts||[];
     if(P.some(p=>p.ult))out.push([n.kind6==='big'?'👑':'⭐',n.name,treeTxt(k,n,r)]);else if(P.some(p=>p.abil))out.push(['⚔',n.name,treeTxt(k,n,r)]);else if(n.kind6==='add'||n.kind6==='pas'||n.kind6==='cap')out.push(['✦',n.name,treeTxt(k,n,r)]);}
   return out;}
 function stat6Chips(k,L){const SS=heroStats(k,L,null),B=SS.base,G=HERO_GRADES[k]||{};const d=i=>statEff(SS.tot[STATS6[i]])-statEff(B[i]);const r1=x=>Math.round(x*10)/10,pc=x=>r1(x*100)+'%';
-  const mul=g=>gradeMul(g,SS.tot,B);const gm=x=>{const v=mul(x);return v>1.0005?' +'+pc(v-1):' +0%';};
+  const D=heroDmgG(k);const fp=g=>' +'+statFlat(SS.tot,g,false),fm=g=>' +'+statFlat(SS.tot,g,true);
   const C=CHAR[k]||{},T6=SS.tot;   /* 0.12.571 (Kyle): show his actual totals, not just what he's gained above base */
-  const what=[`${Math.round((C.flatHp||0)+7*T6.VIT)} max HP (7 per point), ${pc(Math.min(.95,(C.kbRes||0)+.005*d(0)+.01*d(1)))} knockback resist`,
-    `${pc(Math.min(.95,(C.kbRes||0)+.005*d(0)+.01*d(1)))} knockback resist, +${r1(d(1))} knockback · basic swing${gm(G.melee)}, abilities${G.dt==='m'?' +0%':gm(G.abil)} from points over base`,
+  const kb=pc(Math.min(.95,KB_PER_VIT*statEff(T6.VIT)));const phys=`physical damage: swing${fp(D.m)}${D.rM?'':', shot'+fp(D.r)}${D.dt==='p'?', abilities'+fp(D.a):''}`;
+  const what=[`${Math.round((C.flatHp||0)+7*T6.VIT)} max HP (7 per point), ${kb} knockback resist · ${phys}`,`${phys} · +${r1(d(1))} knockback dealt`,
     `${pc((C.dodge||0)+.003*d(2))} dodge, ${pc((C.crit||0)+.0025*d(2))} crit, +${pc(.01*d(2))} attack speed, +${pc(.005*d(2))} move speed`,
-    `${r1((C.acc||0)+1.5*d(3))} accuracy, ${r1((C.enRegen||5)+.08*d(3))} energy/s, −${pc(.004*d(3))} cooldowns · basic shot${gm(G.ranged)} from points over base`,
-    `${Math.round(100+2*d(4))} max energy, ${pc(.004*d(4))} magic crit · magic damage${gm(Object.assign({INT:'B'},G.dt==='m'?G.abil:{}))} from points over base`,
-    `${r1((C.luck||0)+2.5*d(5))} Luck`];
+    `${r1((C.acc||0)+1.5*d(3))} accuracy, ${r1((C.enRegen||5)+.08*d(3))} energy/s, −${pc(.004*d(3))} cooldowns · magic damage${fm(D.dt==='m'?D.a:'C')}`,
+    `${Math.round(100+2*d(4))} max energy, ${pc(.004*d(4))} magic crit · magic damage${fm(D.dt==='m'?D.a:'C')}`,`${r1((C.luck||0)+2.5*d(5))} Luck`];
   return `<div class="cc-chips" style="margin-top:4px">${STATS6.map((n,i)=>`<span class="cc-chip" style="cursor:help;border-color:#c890ff" data-tiph="${esc('<div class="tt-h">'+n+' '+r1(SS.tot[n])+' (base '+B[i]+')</div><div class="tt-b">'+esc(STAT6_TIP[n])+'</div><div class="tt-b"><b>Right now:</b> '+esc(what[i])+'</div>')}"><b>${n}</b> ${r1(SS.tot[n])}</span>`).join('')}</div>`;}
-function stat6Row(k){const B=STAT_BASE[k];if(!B)return '';const G=HERO_GRADES[k]||{};const C=CHAR[k]||{};
-  const g=[];if(C.melee&&Object.keys(G.melee||{}).length)g.push(`🗡️ basic swing: ${gradeTxt(G.melee)}`);if(C.ranged&&Object.keys(G.ranged||{}).length)g.push(`🏹 basic shot: ${gradeTxt(G.ranged)}`);g.push(`✨ abilities: ${gradeTxt(G.abil)} (${G.dt==='m'?'magic':'physical'})`);
-  return `<div class="cc-st6">${STATS6.map((n,i)=>`<span title="${esc(STAT6_TIP[n])}"><b>${n}</b> ${B[i]}</span>`).join('')}</div><div class="cc-grd" title="Grades: how much each attack grows per stat point you add. S+ 3%, S 2.5%, A 2%, B 1.5%, C 1%, D 0.5%, E 0.25% a point.">${g.join('<br>')}</div>`;}
+function stat6Row(k){const B=STAT_BASE[k];if(!B)return '';const D=heroDmgG(k);const C=CHAR[k]||{};const S={};STATS6.forEach((n,i)=>S[n]=B[i]);
+  const g=[];if(C.melee)g.push(`🗡️ swing ${D.m} (+${statFlat(S,D.m,false)})`);if(C.ranged)g.push(`🏹 shot ${D.r} (+${statFlat(S,D.r,D.rM)}${D.rM?', magic':''})`);g.push(`✨ abilities ${D.a} (+${statFlat(S,D.a,D.dt==='m')}, ${D.dt==='m'?'magic':'physical'})`);
+  return `<div class="cc-st6">${STATS6.map((n,i)=>`<span title="${esc(STAT6_TIP[n])}"><b>${n}</b> ${B[i]}</span>`).join('')}</div><div class="cc-grd" title="Each attack rolls its dice, then adds a bonus from stats. Physical: (STR + half VIT) ÷ points per +1. Magic: (INT + half FOC) ÷ points per +1. Points per +1 by grade: S+ 3, S 4, A 5, B 6, C 8, D 11, E 15, F 20.">${g.join(' · ')}</div>`;}
 const ROLE={melee:'Melee',ranged:'Ranged',caster:'Caster',duo:'Duo',gunner:'Rifle + Melee',blade:'Sword'};
 /* 0.12.170 (Kyle): a save keeps one team for good. The party is picked once, when the save is made; later runs restart with that same team. */
 function restartSameTeam(s,team){for(const k of team){const H=s.heroes[k];if(H){H.lvl=1;H.xp=0;H.pts={};H.tal=[];H.offer=null;H.tree={};H.treeV=5;H.tk=k;}}const wasU=!!(s.run&&s.run.uncensored);s.run=newRun(team,s);const M=s.lastModes||{};s.run.hardcore=!!M.hardcore;s.run.dnd=!!M.dnd;s.run.uncensored=wasU;if(s.run.dnd)s.run.rolls=rollPersonas(team);s.runs++;persist();showCamp();}
