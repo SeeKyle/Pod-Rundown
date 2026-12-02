@@ -591,6 +591,11 @@ const INSP={   /* from the Pod Rundown numbers: what each player's decks are bes
 };
 /* old saves stored a deck name: it now means that deck's player */
 const DECK_OWNER={'The Grim Throne':'Kyle','Felothar':'Kyle','Modular Beatdown':'Kyle','A Vile Smashing':'Kyle','Truly Fantastic':'Kyle','Dice Boys Casino':'Kyle','Tame Depala':'Kyle',"Life Swappin' Bounty Poppin'":'Kyle','The Last of Us':'Kyle','House on Haunted Hill':'Kyle','Mothman Cometh!':'Kyle','Ominous Weather':'Kyle','Build a Scare':'Kyle',"Thunder's Decree":'Kyle','Kykar, Zada & Feather':'Cheez','Double Dragons':'Cheez','Turtle Power':'Cheez','Korvold Eats Everything':'Cheez','Armed Robbery':'Cheez','Blood Suckers':'Cheez','Mechanized Mayhem':'Cheez','Family Matters':'Leon','Thranduil':'Leon','Primary Directive 2.0':'Leon','Cosmic Spider':'Leon','Vivi':'Eddie','Bruce Banner':'Eddie','Cloud':'Eddie','Kasla, the Broken Halo':'Eddie','Master Splinter':'Eddie','Miles Morales':'Eddie','Narset, Enlightened Master':'Eddie',"Trostani's Choir":'Kenzie','Gitrog & Gates':'Kenzie',"Bumbleflower's Gifts":'Kenzie'};
+/* what each old deck gave, so a hero moved off a taken player lands on the closest one left */
+const DECK_FX={'The Grim Throne':['haggler','inevitable'],'Felothar':['herbalist'],'Modular Beatdown':['resourceful'],'A Vile Smashing':['pickpocket'],'Truly Fantastic':['mountain'],'Dice Boys Casino':['bankroll','superlucky'],'Tame Depala':[],"Life Swappin' Bounty Poppin'":['bounty'],'The Last of Us':['scavenger'],'House on Haunted Hill':['haunt'],'Mothman Cometh!':['omen'],'Ominous Weather':['raincatch'],'Build a Scare':['medicine'],"Thunder's Decree":['onslaught'],'Kykar, Zada & Feather':[],'Double Dragons':['superlucky'],'Turtle Power':['shell'],'Korvold Eats Everything':['devour','looter'],'Armed Robbery':['pickpocket'],'Blood Suckers':['inevitable'],'Mechanized Mayhem':['scavenger'],'Family Matters':['bodyguard','medicine'],'Thranduil':['herbalist'],'Primary Directive 2.0':['resourceful'],'Cosmic Spider':['webs','sapper'],'Vivi':[],'Bruce Banner':['onslaught'],'Cloud':[],'Kasla, the Broken Halo':['haggler'],'Master Splinter':['forager'],'Miles Morales':['growth'],'Narset, Enlightened Master':[],"Trostani's Choir":['choir'],'Gitrog & Gates':['deathtouch'],"Bumbleflower's Gifts":['gifts']};
+function inspPref(x){const own=inspK(x);const fx=DECK_FX[x]||[];const ps=Object.keys(INSP);const score=p=>(p===own?100:0)+fx.filter(f=>(INSP[p].passives||[]).includes(f)||(INSP[p].perks||[]).includes(f)).length*10;return ps.slice().sort((a,b)=>score(b)-score(a)||Math.random()-.5);}
+/* 0.12.586 (Kyle): saves from before Player Inspirations: give every party hero a player of his own, the closest to what he had, or a random free one */
+function inspFix(slot,team){if(!slot||!slot.heroes)return;const taken=new Set();for(const k of team){const H=slot.heroes[k];if(!H)continue;const was=H.insp;const pick=was?inspPref(was).find(p=>!taken.has(p)):Object.keys(INSP).filter(p=>!taken.has(p)).sort(()=>Math.random()-.5)[0];H.insp=pick||null;if(pick)taken.add(pick);}}
 const inspK=x=>!x?null:INSP[x]?x:(DECK_OWNER[x]||null);
 const inspE=x=>INSP[inspK(x)]||null;
 const PLAYER_ICON={Kyle:'🎩',Cheez:'🧀',Leon:'🪼',Eddie:'♠',Kenzie:'🌿'};
@@ -1802,7 +1807,7 @@ function planKeep(g,u,oldP,newP){const P=oldP||u.lockedPlan;if(!P||!(u.planLock>
 class Game{
   constructor(opt){
     this.W=opt.W||CFG.W;this.H=CFG.H;this.G=CFG.GROUND;
-    this.rng=opt.rng||Math.random;this.demo=!!opt.demo;this.run=opt.run;this.slot=opt.slot;if(!this.demo)setRunModes(this.run);this.hardcore=!this.demo&&!!(this.run&&this.run.hardcore);
+    this.rng=opt.rng||Math.random;this.demo=!!opt.demo;this.run=opt.run;this.slot=opt.slot;if(!this.demo&&this.run&&this.slot&&!this.run.inspV){inspFix(this.slot,this.run.team);this.run.inspV=1;}   /* 0.12.586: runs started before Player Inspirations */if(!this.demo)setRunModes(this.run);this.hardcore=!this.demo&&!!(this.run&&this.run.hardcore);
     this.st=CFG.stage(this.run.stage,this.run.prestige);this.bgD=this.st.biome&&this.st.biome.id==='hood'?HOOD_START:0;   /* 0.12.387 */if(this.run&&(this.run.prestige||0)>0)prestigeUnlocks(this.run);if(this.run&&this.run.alphaKills==null)this.run.alphaKills=Object.keys(runUnlocks(this.run)).length;   /* 0.12.395: older runs count the Alphas they've unlocked */   /* 0.12.387: ★ runs (old saves too) have every special zombie unlocked */
     this.nemQ=[];   /* 0.12.238 (Kyle): promoted zombies never just show up; they only come from the promotion system (a zombie that downs a hero) */   /* 0.12.136: one returning Nemesis per stage, 40% of the way in */
     this.dist=0;this.t=0;this.events=[];this.enemies=[];this.proj=[];this.fx=[];this.texts=[];
@@ -2703,7 +2708,12 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
       const foes=this.enemies.some(e=>!e.dead&&e.x>n.x&&e.x-n.x<230&&e.x<this.W+4);
       if(!n.man&&!this.exiting&&foes&&n.x>this.W*.25&&!al.some(o=>o.mgGo===n)){const c=al.filter(o=>!o.pet&&!o.dog&&!o.perch&&!o.jet&&!o.bwork&&!o.bgo&&!o.mgMan&&!o.mgGo&&!((o.mgCd||0)>this.t)&&!o.building&&!o.repairing&&!o.search&&Math.abs(this.heroX(o)-n.x)<150&&o.hp/o.max>.4).sort((a,b)=>Math.abs(this.heroX(a)-n.x)-Math.abs(this.heroX(b)-n.x))[0];
         if(c&&Math.random()<dt*2){c.mgGo=n;c.plan=null;c.thinkT=1.5;let li=0,bd=1e9;LANES.forEach((l,i)=>{const d=Math.abs(l-n.gy);if(d<bd){bd=d;li=i;}});c.laneI=li;Comms.bubble(this,c,Comms.pick(['I got the gun!','Manning the MG!','On the nest!']),true);}}
-      const M=n.man;if(!M)continue;n.idle=foes?0:(n.idle||0)+dt;if(n.idle>2.5||n.x<this.W*.22){M.mgMan=null;n.man=null;M.mgCd=this.t+6;n.idle=0;continue;}   /* 0.12.429 (Kyle): no camping the gun when the fight's over or the team moves on */
+      const M=n.man;if(!M){   /* 0.12.586 (Kyle): nobody on it, it still fires by itself at 1/3 speed, aiming with only its own (poor) aim */
+        if(this.exiting||!foes)continue;const NA=n.A;if(n.rl>0){n.rl-=dt;if(n.rl<=0)n.ammo=NA.clip;continue;}
+        n.fT=(n.fT||0)-dt;if(n.fT>0)continue;const tg=this.enemies.filter(e=>!e.dead&&e.x>n.x&&e.x-n.x<210&&e.x<this.W+4&&(e.fly||Math.abs((e.gy!=null?e.gy:this.G)-n.gy)<14)).sort((a,b)=>a.x-b.x)[0];if(!tg)continue;
+        n.fT=(NA.fi||.15)*3;n.ammo--;n.flashT=.06;const G0={x:n.x+2,gy:n.gy,face:1,acc:NA.acc||0,style:{},auto:1};
+        const p=this.shoot(G0,tg,'bullet',this.rollDice(NA.dice||[1,6]),{onHit:(e,d)=>{const r=this.hitEnemy(e,d,null,{ranged:1,nest:1});if(!e.dead&&e.hp>0){this.addBleed(e,d*.3,3);if(!e.boss){e.kbv=Math.max(e.kbv||0,e.bossForm?12:30);e.kbDir=1;}}return r;}});if(p){p.y=n.gy-12;this.aim(p,G0,tg);}if(Math.random()<.25)this.ev('gun',{});
+        if(n.ammo<=0){n.rl=NA.rl||7;this.text(n.x,n.gy-26,'RELOADING','#d8c08a');}continue;}n.idle=foes?0:(n.idle||0)+dt;if(n.idle>2.5||n.x<this.W*.22){M.mgMan=null;n.man=null;M.mgCd=this.t+6;n.idle=0;continue;}   /* 0.12.429 (Kyle): no camping the gun when the fight's over or the team moves on */
       M.x=n.x-8;M.moving=false;M.pauseT=Math.max(M.pauseT||0,.05);M.kbv=0;M.face=1;
       if(n.rl>0){n.rl-=dt;if(n.rl<=0)n.ammo=n.A.clip;continue;}const NA=n.A;
       n.fT=(n.fT||0)-dt*(this.overT>0?1+(this.overB||0):1);if(n.fT>0)continue;const tg=this.enemies.filter(e=>!e.dead&&e.x>n.x&&e.x-n.x<210&&e.x<this.W+4&&(e.fly||Math.abs((e.gy!=null?e.gy:this.G)-n.gy)<14)).sort((a,b)=>a.x-b.x)[0];if(!tg)continue;
@@ -2812,7 +2822,8 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
     for(const b of B){if(b.hp<=0&&!b.gone){b.gone=1;this.fx.push({k:'poof',x:b.x,y:b.gy-14,t:0,big:true});if(b.car)b.car.turret=0;this.unperchAll(b);}}
     for(const b of B){if(b.k==='tower'&&!b.gone&&b.x<=-14&&b.owner){b.gone=1;this.unperchAll(b);
         if(b.owner.bcd){for(const k of ['med','ammo','spot'])b.owner.bcd[k]=0;this.text(this.heroX(b.owner),this.G-62,'tower pieces ready!','#ffd23f');}}}   /* 0.12.95 (Kyle): a tower left behind RESETS the tower and Modify cooldowns */
-    for(const b of B)if(b.k==='mgnest'&&!b.kitQ&&(b.hp<=0||b.gone||b.x<=-30)){b.kitQ=1;(this.nestQ=this.nestQ||[]).push({t:this.t+(b.hp<=0?5:15),tier:(b.A&&b.A.tier)||upgT(this.run,'mgnest')||1});}   /* 0.12.461 (Kyle): a nest that's left behind or wrecked comes back */
+    for(const b of B)if(b.k==='mgnest'&&!b.kitQ&&b.hp>0&&!b.man){const ahead=this.enemies.some(e=>!e.dead&&e.x>b.x&&e.x-b.x<230);b.behindT=b.x<this.W*.3&&!ahead?(b.behindT||0)+dt:0;if(b.behindT>=6){b.gone=1;b.packed=1;this.text(b.x,b.gy-30,'PACKED UP','#d8c08a');}}   /* 0.12.586 (Kyle): a nest left behind with nothing coming at it is packed up, so the kit comes back sooner */
+    for(const b of B)if(b.k==='mgnest'&&!b.kitQ&&(b.hp<=0||b.gone||b.x<=-30)){b.kitQ=1;(this.nestQ=this.nestQ||[]).push({t:this.t+(b.packed?3:b.hp<=0?5:15),tier:(b.A&&b.A.tier)||upgT(this.run,'mgnest')||1});}   /* 0.12.461 (Kyle): a nest that's left behind or wrecked comes back */
     this.blds=B.filter(b=>!b.gone&&b.x>-30);
     this.engAuras(dt);}
   engAuras(dt){const B=this.blds||[];
@@ -4767,14 +4778,14 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
       /* 0.12.585 (Kyle): get it up just BEFORE a wave arrives. Waves come in at set distances (this.clusters[].at), and the team marches
          about 18-32 a second, so when the next wave is ~6s of marching away (or is coming in now) he sets the nest down 60-70% of the way
          across the screen in the middle lane, where its spray covers every lane. */
-      {const C0=this.clusters&&this.clusters.find(c=>c.left>0);const away=C0?C0.at-this.dist:1e9,lead=6*Math.max(18,this.scroll||25);
+      {const C0=this.clusters&&this.clusters.find(c=>c.left>0);const away=C0?C0.at-this.dist:1e9,lead=9*Math.max(18,this.scroll||25);
         const haveNest=(this.blds||[]).some(b=>b.k==='mgnest'&&b.hp>0&&b.x>this.W*.4)||(this.founds||[]).some(f=>f.k==='mgnest');
         if(C0&&!haveNest&&away<=lead&&!this.exiting){const hx=this.heroX(h),lo=Math.max(hx+18,this.W*.6),hi=this.W*.7;const tx=lo<hi?this.openSpot(this.W*.65,20,lo,hi):null;
           if(tx!=null){h.nestThrow={t:0,x:tx,gy:LANES[2]};h.animM=.5;h.face=1;Comms.bubble(this,h,Comms.pick(['Wave incoming, nest goes here!','Set the gun up, they\'re coming!','Build the nest, quick!']),true);this.ev('whoosh',{});continue;}}}
       const hx=this.heroX(h),live=this.enemies.filter(e=>!e.dead&&!e.fly&&!e.boss&&e.x<this.W+30&&e.x>hx+20);let best=null;
       for(let li=0;li<LANES.length;li++){const l=LANES[li],ln=live.filter(e=>Math.abs((e.gy!=null?e.gy:this.G)-l)<=8);if(!ln.length)continue;
         const front=Math.min(...ln.map(e=>e.x)),close=ln.filter(e=>e.x-hx<110).length;
-        if((ln.length>=(this.dist>this.st.len*.6?3:4)||close>=3)&&(!best||ln.length>best.n))best={l,n:ln.length,front};}
+        if((ln.length>=(this.dist>this.st.len*.6?2:3)||close>=2)&&(!best||ln.length>best.n))best={l,n:ln.length,front};}
       if(!best)continue;if((this.blds||[]).some(b=>b.k==='mgnest'&&b.hp>0&&b.x>hx)||(this.founds||[]).some(f=>f.k==='mgnest'))continue;
       const tx0=Math.min(this.W*.65,best.front-30);if(tx0<hx+18)continue;const tx=this.openSpot(tx0,20,hx+18,Math.min(this.W*.7,best.front-20));   /* 0.12.585: 60-70% across when it can */if(tx==null)continue;   /* 0.12.491: aim at clear ground only */   /* 0.12.424: close enough to build and man */
       h.nestThrow={t:0,x:tx,gy:best.l};h.animM=.5;h.face=1;Comms.bubble(this,h,Comms.pick(['Setting up the MG!','Help me build this nest!','Gun nest going here!']),true);this.ev('whoosh',{});}}
@@ -5029,9 +5040,9 @@ const PCOL={void:'#b05cff',gat:'#ffd27a',buck:'#ffe0a0',skull:'#7dff9a',hex:'#c0
 // ======================================================================= RUN / PICKS (pure)
 /* 0.12.56: remember who is acting while an ability, proc or signature runs, so heals inside it count as theirs (Medicine Man) */
 for(const nm of ['cast','procs','basic','companion','callPal','sigArea','sigShot','sigMulti','sigChain','sigFront','sigMark','sigDrain']){const f=Game.prototype[nm];if(!f)continue;Game.prototype[nm]=function(h){const p=this._healBy;this._healBy=h&&h.key?h:p;try{return f.apply(this,arguments);}finally{this._healBy=p;}};}
-function newRun(team,slot){if(slot){{const seen={};for(const k of team){const H=slot.heroes&&slot.heroes[k];const p=H&&inspK(H.insp);if(!p)continue;if(seen[p])H.insp=null;else{seen[p]=1;H.insp=p;}}}   /* 0.12.580: one hero per player inspiration */slot.gold=0;slot.parts=0;slot._stash=null;for(const k of team){const H=slot.heroes&&slot.heroes[k];if((((inspE(H&&H.insp)||{}).passives)||[]).includes('bankroll'))slot.gold+=50;const St=H&&(inspE(H.insp)||{}).stash;if(St){slot.gold+=St.gold||0;slot.parts+=St.parts||0;slot._stash=slot._stash||{food:0,water:0};slot._stash.food+=St.food||0;slot._stash.water+=St.water||0;}}}   /* 0.12.41 (Kyle): every new run starts broke: gold and spare parts reset to 0 */
+function newRun(team,slot){if(slot){{const seen={};for(const k of team){const H=slot.heroes&&slot.heroes[k];const p=H&&inspK(H.insp);if(!p)continue;if(seen[p])H.insp=null;else{seen[p]=1;H.insp=p;}}}   /* 0.12.580: one hero per player inspiration (the pick screen already stops doubles) */slot.gold=0;slot.parts=0;slot._stash=null;for(const k of team){const H=slot.heroes&&slot.heroes[k];if((((inspE(H&&H.insp)||{}).passives)||[]).includes('bankroll'))slot.gold+=50;const St=H&&(inspE(H.insp)||{}).stash;if(St){slot.gold+=St.gold||0;slot.parts+=St.parts||0;slot._stash=slot._stash||{food:0,water:0};slot._stash.food+=St.food||0;slot._stash.water+=St.water||0;}}}   /* 0.12.41 (Kyle): every new run starts broke: gold and spare parts reset to 0 */
   if(slot){slot.partySize=3;team=team.slice(0,3);}
-  const run={team:team.slice(),stage:1,prestige:0,score:0,xp:0,lv:0,pending:0,rerolls:1,heroes:{},bag:[]};
+  const run={inspV:1,team:team.slice(),stage:1,prestige:0,score:0,xp:0,lv:0,pending:0,rerolls:1,heroes:{},bag:[]};
   if(slot&&slot.medKeep){run.med=Object.assign({},slot.medKeep);delete slot.medKeep;}   /* 0.12.298 (Kyle): med supplies survive a lost run */
   if(slot&&slot._stash){run.food=slot._stash.food;run.water=slot._stash.water;delete slot._stash;}   /* deck starting stashes */
   run.food=(run.food||0)+START_SUPPLY.food;run.water=(run.water||0)+START_SUPPLY.water;if(slot)slot.parts=(slot.parts||0)+START_SUPPLY.parts;   /* 0.12.344 (Kyle): every new game starts with 5 food, 5 water, 5 spare parts (on top of any deck stash) */
