@@ -244,7 +244,7 @@ function wxBack(ctx,g,W){const k=g.wxK;if(!k||k==='clear')return;const t=g.t,G=g
   if(k==='bloodmoon'){for(let i=0;i<10;i++){const x=((WXR(i,11)*(W+200)-t*(5+i%3*3))%(W+200)+W+200)%(W+200)-100;fogPuff(ctx,x,G-4-WXR(i,12)*14,50+WXR(i,13)*40,.3,.14,'150,20,16');}}
   ctx.restore();}
 function wxFront(ctx,g,W){const k=g.wxK;if(!k||k==='clear')return;const t=g.t,G=g.G,H=CFG.H;ctx.save();
-  if(k==='fog'){ctx.fillStyle='rgba(170,182,196,.10)';ctx.fillRect(0,-200,W,H+400);}   // the whole stage sits in a misty haze (0.12.561 Kyle: ~30% thinner, same effect)
+  if(k==='fog'){ctx.fillStyle='rgba(170,182,196,.10)';ctx.fillRect(0,-200,W,H+400);}   // the whole stage sits in a misty haze (0.12.562 Kyle: ~30% thinner, same effect)
   if(k==='fog'&&g.fog){   // thick clouds rolling right to left: a dense billowing core (hides what's inside) with soft curling edges
     for(const b of g.fog){const ph0=t*.5+b.ph;
       for(let i=0;i<11;i++){const ph=ph0+i*1.7,px=b.x+(i-5)*b.w*.2+Math.sin(ph)*6,py=G-12-((i*5)%4)*8+Math.sin(ph*.7)*3,r=b.w*(.36+.2*WXR(i,b.ph*7|0))*(1+.1*Math.sin(ph*1.3));
@@ -301,7 +301,7 @@ function drawBG(ctx,g,W,oy){
 }
 // projectiles: larger, readable shapes with a soft glow and a short trail
 function glow(ctx,x,y,r,c,a){if(!(r>0))return;ctx.globalAlpha=Math.max(0,Math.min(1,a));ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.globalAlpha=1;}
-/* 0.12.561 (Kyle) PROC FX renderer: projectiles, explosions, shockwaves, auras, chain lightning and status effects for gear procs. */
+/* 0.12.562 (Kyle) PROC FX renderer: projectiles, explosions, shockwaves, auras, chain lightning and status effects for gear procs. */
 function pfxRnd(f,i){const v=Math.sin(f.seed*12.9898+i*78.233)*43758.5453;return v-Math.floor(v);}
 function drawPFX(ctx,g,f,G){const L=f.life||.6,k=Math.min(1,f.t/L),R=(i)=>pfxRnd(f,i);ctx.save();
   const add=()=>{ctx.globalCompositeOperation='lighter';};
@@ -1225,9 +1225,10 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);
       ctx.fillStyle='rgba(200,255,190,.18)';ctx.fillRect(d>0?x-11:x+2,y,9,1);ctx.fillStyle='#d8dde8';ctx.fillRect(X(1),y,2,1);ctx.fillStyle='#5fe04a';ctx.fillRect(X(0),y,1,1);ctx.fillStyle='#2a1e14';ctx.fillRect(d>0?x-4:x+1,y,4,1);
       ctx.fillStyle='#c8302a';ctx.fillRect(X(-5),y-1,1,3);ctx.fillStyle='#f0e6d0';ctx.fillRect(X(-6),y-1,1,1);ctx.fillRect(X(-6),y+1,1,1);ctx.fillStyle='#e04838';ctx.fillRect(X(-6),y,1,1);}   // poison dart: shaft, green-tipped point, little fletch
     else if(p.kind==='kunai'){const d=(p.dir||1);ctx.fillStyle='#2e3040';ctx.fillRect(x-d*6-(d<0?1:0),y,6,1);ctx.fillStyle='#5c3424';for(let i=1;i<5;i+=2)ctx.fillRect(x-d*(1+i),y,1,1);ctx.fillStyle='#a8aec4';ctx.fillRect(d>0?x:x-4,y-1,4,3);ctx.fillStyle='#e0e6f2';ctx.fillRect(d>0?x+3:x-4,y,2,1);ctx.fillStyle='#b0965a';ctx.fillRect(x-d*7,y-1,1,3);}   // spinning-free kunai, pixel drawn
-    else if(p.kind==='yarrow'&&UNITS.archer&&UNITS.archer.arrow){const B=UNITS.archer.arrow,d=(p.dir||1);ctx.save();ctx.globalCompositeOperation='lighter';if(p.pin){for(let i=0;i<5;i++){ctx.strokeStyle=`rgba(255,${200-i*25},${120-i*20},${.5-i*.09})`;ctx.lineWidth=3-i*.45;ctx.beginPath();ctx.moveTo(x-d*(10+i*9),y+i*.15);ctx.lineTo(x-d*(4+i*9),y);ctx.stroke();}glow(ctx,x,y,4,'#ffb050',.3);}   /* 0.12.68 Pinning_Shot: a hot motion trail */
+    else if(p.kind==='yarrow'&&UNITS.archer&&UNITS.archer.arrow){const B=UNITS.archer.arrow,d=(p.dir||1);ctx.save();ctx.globalCompositeOperation='lighter';if(p.blaze){for(let i=0;i<7;i++){ctx.strokeStyle=`rgba(255,${180-i*22},${60-i*8},${.7-i*.09})`;ctx.lineWidth=4-i*.5;ctx.beginPath();ctx.moveTo(x-d*(10+i*8),y+Math.sin(i+performance.now()/40)*.6);ctx.lineTo(x-d*(3+i*8),y);ctx.stroke();}glow(ctx,x,y,7,'#ff7020',.45);glow(ctx,x,y,3,'#fff0b0',.7);}
+      else if(p.pin){for(let i=0;i<5;i++){ctx.strokeStyle=`rgba(255,${200-i*25},${120-i*20},${.5-i*.09})`;ctx.lineWidth=3-i*.45;ctx.beginPath();ctx.moveTo(x-d*(10+i*9),y+i*.15);ctx.lineTo(x-d*(4+i*9),y);ctx.stroke();}glow(ctx,x,y,4,'#ffb050',.3);}   /* 0.12.68 Pinning_Shot: a hot motion trail */
       else{ctx.strokeStyle='rgba(255,240,200,.35)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x-d*26,y);ctx.lineTo(x-d*4,y);ctx.stroke();}ctx.restore();   // faint streak behind it
-      drawUnit(ctx,B,0,x,y,ART_SCALE/B.pre/HS*(p.pin?2.4:1.7),null,0,0,d<0);}   // his own arrow, cut from his Ranged frames
+      drawUnit(ctx,B,0,x,y,ART_SCALE/B.pre/HS*(p.blaze?2.8:p.pin?2.4:1.7),null,0,0,d<0);}   // his own arrow, cut from his Ranged frames
     else if(p.kind==='bullet'&&UNITS.flannel&&UNITS.flannel.bullet){const B=UNITS.flannel.bullet;drawUnit(ctx,B,0,x,y+B.ay*ART_SCALE/HS,ART_SCALE/HS,null,0,0,(p.dir||1)<0);}   // sprite bullet from the character's own sheet
     else if(p.kind==='zap'){const d=(p.dir||1);ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(255,230,90,.75)';ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(x-d*9,y+Math.sin(g.t*40)*1.2);ctx.lineTo(x-d*6,y-1.2);ctx.lineTo(x-d*3,y+1.2);ctx.lineTo(x,y);ctx.stroke();glow(ctx,x,y,4,'#ffe04a',.5);ctx.fillStyle='#fffbe0';ctx.fillRect(x-1,y-1,2,2);ctx.restore();}   /* 0.12.178 the Sorcerer's spark */
     else if(p.kind==='arrow'||p.kind==='quarrel'){const d=p.enemy?-1:1;ctx.fillStyle='#8a6a4a';ctx.fillRect(d>0?x-8:x-1,y,9,1);
@@ -1518,7 +1519,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.561</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.562</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;

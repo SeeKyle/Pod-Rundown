@@ -721,7 +721,7 @@ const ABIL_DESC={
   chop:'Ground_Chop · 31 energy · 10s. A huge overhead chop into the ground: a shockwave 120px ahead for 2d6 that shoves and stuns for 0.8s.',
   leap:'Hatchet_Leap · 41 energy · 18s. Leaps onto an enemy up to 180px away and slams down for 1d10 to everything around the landing, cracking the ground. Everything hit is stunned: 1.2s right under him, down to 0.4s at the edge.',
   rage:'Timber_Rage · 36 energy · 24s. Under half health: +30% damage, +20% attack speed, 25% less damage taken and 5% lifesteal for 6s.',
-  rhythm:'Feller\'s_Rhythm (passive) · every 3rd attack in a row counts axe swings and bow shots alike (each within 5s of the last). If the 3rd is an axe swing it\'s a FELLING BLOW: +50% damage, a 0.4s stagger, and the chop cleaves into the zombie behind it for 50%. TIMBER! If it\'s an arrow it\'s a PINNING SHOT: +35% damage and the zombie is pinned in place for 1s.',
+  rhythm:'Feller\'s_Rhythm (passive) · every 3rd attack in a row counts axe swings and bow shots alike (each within 5s of the last). If the 3rd is an axe swing it\'s a FELLING BLOW: +75% damage, a huge knockback and a 0.4s stagger. TIMBER! If it\'s an arrow it\'s a BLAZING ARROW: a big flaming arrow, +35% damage, that pierces up to 4 zombies in a line and sets each one burning.',
   mend:'Mend · 18 energy · 5s. Instantly heals the most-hurt ally for 10% of their max HP.',
   bloom:'Rejuvenating Bloom · 36 energy · 14s. Wraps an ally in a healing vine heart: 4% of max HP every second for 8s.',
   thorns:'Thorn Wave · 41 energy · 16s. A wave of earth thorns erupts along the ground 400px down her lane: 2d6 to everything it bursts under, plus bleed (12 over 4s) and a 50% chance of a poison stack (undead are immune).',
@@ -895,8 +895,9 @@ CHAR.lumberjack={name:'Lumber_Jack',role:'Axe + Bow',combo:0,flatHp:4,   /* 0.12
     // 0.12.69 (Kyle: replace Log_Roll with a passive of my choosing) Feller's_Rhythm (passive): every 3rd axe hit in a row (each within 3s of the
     //   last) is a FELLING blow: +50% damage and a 0.4s stagger (bosses don't stagger). "TIMBER!" pops over the target.
     // 0.12.561 (Kyle) Feller's_Rhythm rework: every 3rd attack, axe swings AND bow shots both count (each within 5s of the last). What the 3rd one is decides the payoff:
-    //   axe = FELLING BLOW: +50% damage, 0.4s stagger, and the chop cleaves into the zombie behind it (50%). bow = PINNING SHOT: +35% damage and the arrow pins the zombie in place for 1s (0.3s for bosses).
-    {id:'rhythm',name:"Feller's_Rhythm",passive:1,n:3,window:5,bonus:.5,stun:.4,cleave:.5,rBonus:.35,pin:1}]};   /* 0.12.302 (Kyle): hits within 5s of each other (was 3s) */
+    //   axe = FELLING BLOW: +75% damage, a huge knockback (about 65px) and a 0.4s stagger. bow = BLAZING ARROW: a big flaming arrow, +35% damage,
+    //   pierces up to 4 zombies in a line and sets each one burning (50% damage over 3s). (Kyle: melee big hit + big shove, ranged big piercing elemental arrow)
+    {id:'rhythm',name:"Feller's_Rhythm",passive:1,n:3,window:5,bonus:.75,stun:.4,kb:1.6,rBonus:.35,pierce:4,burn:.5}]};   /* 0.12.302 (Kyle): hits within 5s of each other (was 3s) */
 /* 0.12.488 (Kyle) BUB: a Day of the Dead zombie hero. Melee: a rotten arm swing; ranged: a pistol. UNDEAD: normal healing does nothing for him.
    Cannibalize (passive, like WC3): some of his kills stay on the ground; when it's quiet and he's hurt he walks over, kneels and eats one to heal. */
 CHAR.bub={name:'Bub',role:'Arm Swing + Pistol',combo:0,flatHp:4,stamina:10,hpPerStamina:5,armorPts:4,dodge:.03,kbRes:.5,
@@ -3201,7 +3202,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
             if(ok)p.headNow=isHead(e,Math.max(lift,Math.min(p.h,lift+hbT.h*sc))-lift);}
           if(!ok)continue;
           p.hit.add(e);const big=BIGP[p.kind]||0;const _dl=p.opt.onHit?p.opt.onHit(e,p.dmg,0):this.hitEnemy(e,p.dmg,p.src,{ranged:1,kb:big,critAdd:p.critAdd,critMul:p.critMul,head:!!p.headNow&&!e.fly&&!e.boss,sure:p.sure,nocrit:p.nocrit});p.headNow=false;if(_dl>0&&p.kind==='bullet'&&p.src&&p.src.key==='teeg')this.robHit(p.src,e);
-          if(p.pinBy){const RY=p.pinBy;p.pinBy=null;this.text(e.x,(e.y||this.G)-34,'PINNED!','#ffc860');if(!e.dead){e.rootT=Math.max(e.rootT||0,e.boss||e.bossForm?.3:RY.pin);this.pfx({s:'status',st:'pin',src:e,x:e.x,life:e.boss||e.bossForm?.3:RY.pin,c:'#c8a070'});this.pfx({s:'wave',x:e.x,y:e.gy!=null?e.gy:this.G,r:10,life:.3,c:'#c8a070'});}}   /* 0.12.561 Feller's_Rhythm pinning shot */
+          if(p.blaze){const RY=p.blaze;if(!p.blazeTxt){p.blazeTxt=1;this.text(e.x,(e.y||this.G)-34,'BLAZING ARROW!','#ff9a30');}if(!e.dead){this.addBleed(e,p.dmg*RY.burn,3);this.pfx({s:'status',st:'burn',src:e,x:e.x,life:3,c:'#ff9a30'});}this.pfx({s:'flash',x:e.x,y:(e.gy!=null?e.gy:this.G)-12,life:.2,c:'#ff9a30'});}   /* 0.12.561 Feller's_Rhythm blazing arrow: burns everything it passes through */
           if(p.aimedBy&&e.dead&&p.aimedBy.abT>0){p.aimedBy.abT*=.5;p.aimedBy=null;}   /* 0.12.63 (Kyle): an Aimed Shot kill halves what's left of its cooldown */
           if(p.blowBy&&isUndead(e)&&p.blowBy.bgT>0){p.blowBy.bgT*=.5;p.blowBy=null;}   /* Blow_Gun into a poison-immune target: remaining cooldown halved */
           if(p.poison&&!e.dead){let n=1;for(const ch of p.poison)if(this.rng()<ch)n++;this.addPoison(e,n);}
@@ -3677,11 +3678,11 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
         const K=Math.min(100,C.melee.kb+(h.kbAdd||0));const RY=(C.abilities||[]).find(a=>a.id==='rhythm');const fell=RY?this.rhythmTick(h,RY):0;   /* 0.12.69 Feller's_Rhythm */
         const dealt=this.hitEnemy(mt,roll*(fell?1+RY.bonus:1),h,{});if(dealt>0&&h.key==='teeg')this.robHit(h,mt);if(dealt&&!mt.dead&&!mt.boss&&C.melee.stunCh&&this.rng()<C.melee.stunCh){mt.stun=Math.max(mt.stun||0,C.melee.stun);this.text(mt.x,mt.y-30,'CLANG','#d8dce8');}
         {const RH=(C.abilities||[]).find(a=>a.id==='blade'&&a.cut);if(RH&&dealt&&mt.dead&&h.tnT>0){h.tnT=Math.max(0,h.tnT-RH.cut);this.text(h.x,this.G-58,'-'+RH.cut+'s','#b070ff');}}   /* 0.12.97 Ritual_Harvest */
-        {const PBd=(C.abilities||[]).find(a=>a.id==='blade');if(PBd&&!mt.dead){if(mt.poison>0)mt.poisonT=POISON.dur;if(dealt&&this.rng()<PBd.ch*(h.lethalT>0?2:1))this.addPoison(mt,PBd.n*(h.lethalT>0?2:1));}}   /* 0.12.70 Poisoned_Blade */if(fell){if(!mt.dead){if(!mt.boss)mt.stun=Math.max(mt.stun||0,RY.stun);}this.text(mt.x,mt.y-34,'TIMBER!','#ffc860');this.shake=Math.max(this.shake||0,.12);const d=mt.x>=h.x?1:-1;   /* 0.12.561 the felling chop cleaves into the zombie behind */
-          this.pfx({s:'slash2',x:mt.x+d*6,y:(mt.gy!=null?mt.gy:this.G)-12,dir:d,life:.3,c:'#ffc860'});const bh=this.enemies.filter(o=>!o.dead&&o!==mt&&(o.x-mt.x)*d>0&&(o.x-mt.x)*d<26&&Math.abs((o.gy!=null?o.gy:this.G)-(mt.gy!=null?mt.gy:this.G))<12).sort((p,q)=>Math.abs(p.x-mt.x)-Math.abs(q.x-mt.x))[0];if(bh){this.hitEnemy(bh,roll*(1+RY.bonus)*RY.cleave,h,{});this.pfx({s:'burst',x:bh.x,y:(bh.gy!=null?bh.gy:this.G)-12,gy:bh.gy!=null?bh.gy:this.G,life:.45,c:'#c8a070',n:8,bone:1});}}
+        {const PBd=(C.abilities||[]).find(a=>a.id==='blade');if(PBd&&!mt.dead){if(mt.poison>0)mt.poisonT=POISON.dur;if(dealt&&this.rng()<PBd.ch*(h.lethalT>0?2:1))this.addPoison(mt,PBd.n*(h.lethalT>0?2:1));}}   /* 0.12.70 Poisoned_Blade */if(fell){if(!mt.dead){if(!mt.boss)mt.stun=Math.max(mt.stun||0,RY.stun);}this.text(mt.x,mt.y-34,'TIMBER!','#ffc860');this.shake=Math.max(this.shake||0,.12);const d=mt.x>=h.x?1:-1;   /* 0.12.561 a felling blow: big swing arc */
+          this.pfx({s:'slash2',x:mt.x,y:(mt.gy!=null?mt.gy:this.G)-12,dir:mt.x>=h.x?1:-1,life:.3,c:'#ffc860'});this.pfx({s:'wave',x:mt.x,y:mt.gy!=null?mt.gy:this.G,r:16,dir:mt.x>=h.x?1:-1,life:.4,c:'#c8a070'});}
         {const MO=(C.abilities||[]).find(a=>a.id==='momentum');if(MO){h.mom=this.t-(h.momT||0)<=MO.window?Math.min(MO.max,(h.mom||0)+1):1;h.momT=this.t;h.momPer=MO.per;}}   // Momentum
         h._mt=mt;   /* 0.12.107: the Shadow_Clone no longer mirrors his hits from behind him; it peels off and swings on its own (stepClones) */   // knockback, Kyle's scale: 0-100, 100 = about a 40px shove
-        if(dealt&&!mt.dead&&K>0){const res=mt.boss?.9:((mt.E&&mt.E.kbRes)||0);mt.kbv=Math.max(mt.kbv||0,K/100*40*8*(1-res));mt.kbDir=mt.x>=h.x?1:-1;}   
+        if(dealt&&!mt.dead&&(K>0||fell)){const res=mt.boss?.9:((mt.E&&mt.E.kbRes)||0);mt.kbv=Math.max(mt.kbv||0,(fell?Math.max(K/100,RY.kb):K/100)*40*8*(1-res));mt.kbDir=mt.x>=h.x?1:-1;}   
         if(h.surgeT>0&&!mt.dead)this.arcChain(h,mt);
         if(!C.melee.claw&&!C.melee.arc)this.fx.push({k:'slash',x:mt.x-6,y:mt.boss?mt.y-50:mt.y-24,t:0});});}return;}
     const AB=(C.abilities||[]).find(a=>a.id==='aimed');h.sigT=Math.max(0,(h.abT==null?(h.abT=AB?AB.cd*.4:0):h.abT));if(AB&&h.abT>0)h.abT-=dt;
@@ -4033,7 +4034,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
         const WR=(C.abilities||[]).find(a=>a.id==='wind');const far=WR&&Math.abs(tg.x-h.x)>WR.far;   // Wind_Reading
         for(let i=0;i<C.ranged.pellets;i++){const acc=h.moving?Math.max(1,h.acc-C.walkPenalty):h.acc;h._accBonus=acc-h.acc+(far?WR.acc:0)+(C.ranged.burst?(h.shAcc||0):0);
           let T2=tg;if(C.ranged.spread&&i>0){const side=i===1?-1:1;const alt=this.liveE().filter(e=>e!==tg&&Math.abs(e.x-h.x)<=C.ranged.range&&Math.sign((e.gy||this.G)-(tg.gy||this.G))===side).sort((p,q)=>Math.abs(p.x-tg.x)-Math.abs(q.x-tg.x))[0];if(alt&&Math.abs(alt.x-tg.x)<50)T2=alt;}   /* outer pellets go after whoever is up or down a lane from the target */
-          const p=this.shoot(h,T2,C.ranged.proj||st.proj,dmg/C.ranged.pellets*(fellR?1+RYr.rBonus:1),{});if(fellR)p.pinBy=RYr;if(C.ranged.spread&&i>0)h._accBonus-=12;this.aim(p,h,T2);h._accBonus=0;if(far)p.critMul=(h.critMul||1.75)+WR.critMul;
+          const p=this.shoot(h,T2,C.ranged.proj||st.proj,dmg/C.ranged.pellets*(fellR?1+RYr.rBonus:1),fellR?{pierce:RYr.pierce}:{});if(fellR){p.blaze=RYr;p.pierce=RYr.pierce;}if(C.ranged.spread&&i>0)h._accBonus-=12;this.aim(p,h,T2);h._accBonus=0;if(far)p.critMul=(h.critMul||1.75)+WR.critMul;
           if(C.ranged.spread&&i>0&&T2===tg){const side=i===1?-1:1;p.tgy+=side*(4+this.rng()*3);p.aimH+=(this.rng()*2-1)*8;}   /* wild outer pellets angle off up and down the lanes */
           else if(C.ranged.spread&&i>0){p.tgy+=(this.rng()*2-1)*2;}}};
       const nb=C.ranged.burst||1;for(let b=0;b<nb;b++){const tt=rel+b*(C.ranged.burstGap||.08);if(tt>0)setTimeoutSafe(this,tt,fire);else fire();}}}
