@@ -1079,7 +1079,7 @@ const HERO_GRADES={seekyle:{melee:{STR:'B',AGI:'C'},ranged:{AGI:'C',FOC:'C'},abi
   eng:{melee:{STR:'C'},ranged:{FOC:'B'},abil:{INT:'B',FOC:'C'},dt:'p'},cultist:{melee:{STR:'D'},ranged:{INT:'C'},abil:{INT:'S'},dt:'m'}};
 function statEff(t){t=Math.max(0,t);return Math.min(t,20)+.5*Math.min(Math.max(0,t-20),20)+.25*Math.max(0,t-40);}
 function heroStats(key,H,gear){const B=STAT_BASE[key]||[8,6,6,8,4,6];const o={};STATS6.forEach((n,i)=>o[n]=B[i]);
-  const add=x=>{if(x)for(const n of STATS6)if(x[n])o[n]+=x[n];};if(H)add(H.statAdd);add(gear);return {base:B,tot:o};}
+  const add=x=>{if(x)for(const n of STATS6)if(x[n])o[n]+=x[n];};if(H)add(H.statAdd);if(H&&TREE6[key])add(tree6StatAdd(key,H));add(gear);return {base:B,tot:o};}
 function gradeMul(G,S,B){if(!G)return 1;let m=0;for(const [n,g] of Object.entries(G)){const i=STATS6.indexOf(n);m+=(GRADE_PCT[g]||0)/100*(statEff(S[n])-statEff(B[i]));}return Math.max(.5,1+m);}
 function gradeTxt(G){const e=Object.entries(G||{});return e.length?e.map(([n,g])=>n+' '+g).join(' · '):'none';}
 function heroBase(key,lvl,teamSize){
@@ -1870,8 +1870,9 @@ class Game{
         if(m.kbRes)h.kbRes+=m.kbRes/100;if(m.enMax)h.enMaxB+=m.enMax;if(m.enRegen)h.enRegenB+=m.enRegen;if(m.lifesteal)h.lifesteal+=m.lifesteal/100;if(m.move)h.mvMul+=m.move/100;
         if(m.meleeDmg)h.meleeDmg+=m.meleeDmg/100;if(m.rangedDmg)h.rangedDmg+=m.rangedDmg/100;if(m.meleeSpd)h.meleeSpd+=m.meleeSpd/100;if(m.rangedSpd)h.rangedSpd+=m.rangedSpd/100;if(m.kb)h.kbAdd+=m.kb;if(m.cdr)h.cdr=Math.min(.5,(h.cdr||0)+m.cdr/100);}
       {const H=this.slot&&this.slot.heroes&&this.slot.heroes[h.key];const P=(H&&H.pts)||{};   /* level-up stat points (chosen at camp) */
-        {const tl=talPicks(H);h.ults=tl.filter(x=>x.startsWith('ul:')).map(x=>{const n=treeNode(H.tk,x.slice(3));const q=n&&n.parts.find(q=>q.ult||q.abil);return q&&(q.ult?Object.assign({cd:(q.ult.o&&q.ult.o.cd)||50,en:0,ult:1},q.ult):q.abil);}).filter(Boolean);h.pas=new Set(tl.filter(x=>x.startsWith('pa:')).map(x=>x.slice(3)));const m={};let hpP=0,dmP=0;h.healBonus=0;h.revBonus=0;h.cap={};
+        {const tl=talPicks(H);h.ults=tl.filter(x=>x.startsWith('ul:')).map(x=>{const n=treeNode(H.tk,x.slice(3));const q=n&&n.parts.find(q=>q.ult||q.abil);return q&&(q.ult?Object.assign({cd:(q.ult.o&&q.ult.o.cd)||50,en:0,ult:1},q.ult):q.abil);}).filter(Boolean);h.pas=new Set(tl.filter(x=>x.startsWith('pa:')).map(x=>x.slice(3)));h.fx6={};const m={};let hpP=0,dmP=0;h.healBonus=0;h.revBonus=0;h.cap={};
           for(const id of tl){const [t,a,b]=id.split(':');if(t==='st'||t==='tn'){const S=t==='tn'?(treeNode(h.key,a)||{}).st:TAL_STAT[a];if(!S)continue;if(S.hpPct)hpP+=S.hpPct;if(S.dmgPct)dmP+=S.dmgPct;if(S.heal)h.healBonus+=S.heal/100;if(S.rev)h.revBonus+=S.rev/100;for(const [x,v] of Object.entries(S.mod||{}))m[x]=(m[x]||0)+v;}
+            else if(t==='fx'){let rk=1;for(const [nid,r] of Object.entries(H.tree||{})){const nn=treeNode(h.key,nid);if(nn&&r&&nn.parts.some(q=>q.tal==='fx:'+a))rk=r;}h.fx6[a]=rk;}
             else if(t==='cap'){const Cp=HCAP[h.key]&&HCAP[h.key][a]&&HCAP[h.key][a][b];h.cap[(Cp&&Cp.src)||b]=1;   /* 0.12.423: a toned-down row-6 copy keeps the original's switches */if(Cp&&Cp.also)for(const x of Cp.also)h.cap[x]=1;   /* 0.12.287 hero capstones can switch on the big generic tricks too */if(Cp&&Cp.stat){if(Cp.stat.heal)h.healBonus+=Cp.stat.heal/100;if(Cp.stat.hpPct)hpP+=Cp.stat.hpPct;if(Cp.stat.dmgPct)dmP+=Cp.stat.dmgPct;for(const [x,v] of Object.entries(Cp.stat.mod||{}))m[x]=(m[x]||0)+v;}}}
           {const LM=luckyStatMod(H);if(LM){hpP+=LM.hpPct;for(const [x,v] of Object.entries(LM.mod))m[x]=(m[x]||0)+v;}}   /* 0.12.286 Lucky Die stat rungs */
           {const GS=gearStat(this.slot,h.key,h.key==='flannel'?['W','A','T']:null);if(GS){hpP+=GS.hpPct||0;dmP+=GS.dmgPct||0;for(const x of ['acc','crit','dodge','armor','luck','kbRes','enRegen','move','xp','cdr'])if(GS[x])m[x]=(m[x]||0)+GS[x];}h.gp=gearProcs(this.slot,h.key,h.key==='flannel'?['W','A','T']:null);{const E=this.slot&&this.slot.gear&&this.slot.gear.eq&&this.slot.gear.eq[h.key];h.pots=[];if(E&&h.key!=='flannel')for(const sl of ['P','P2','P3']){const it=E[sl];const D=gearDef(it);if(D&&D.u)h.pots.push({U:D.u,m:gearQ(it).m,cd:4+h.pots.length*3,n:D.n});}}}   /* 0.12.338 gear, 0.12.427 potions */
@@ -1987,7 +1988,8 @@ class Game{
     if(src&&src.bnIn)amt*=1+src.bnIn.dmg;   /* 0.12.243 standing in the Dice-Boys_Banner */   /* 0.12.236 tower floors: top +15%, tier 2 +7.5% */   /* 0.12.124 (Kyle): shooting down from a storefront roof: +15% damage from the height */
     if(e.dead||amt<=0)return 0;opt=opt||{};if(opt.fire&&this.wxK==='rain')amt*=.6;   /* 0.12.523 Rainstorm: fire does 40% less */{let o=src,n=0;while(o&&o.owner&&!o.base&&n++<4)o=o.owner;if(src&&this.roles&&this.roles.handler&&amt>0&&(src.pet||src.dog||(src!==o&&src.owner)))amt*=1+this.roles.handler.t.dmg/100;   /* 0.12.465 Handler tag */const M=!opt.raw&&o&&o.base&&HERO_DMG[o.key];if(o&&o.exOn&&this.roles&&this.roles.exalted&&!opt.raw)amt*=1+this.roles.exalted.t.dmg/100;   /* 0.12.509 Exalted lone wolf */if(M)amt*=M;if(o&&o.gm&&!opt.raw&&amt>0){const mg=opt.magic||(o.abMagic&&!opt.ranged&&Object.keys(opt).length>0&&!opt._gp);amt*=mg?o.gm.magic:opt.ranged?o.gm.ranged:Object.keys(opt).length===0?o.gm.melee:o.gm.abil;}   /* 0.12.564 stat grades */if(o&&o.roleDmg&&o.base&&!opt.raw&&!opt.quiet&&!opt.dot&&!opt.ranged&&!opt.sure&&!opt.wave&&amt>0)amt+=o.roleDmg;   /* 0.12.424 Bruiser (0.12.456: melee hits only) */if(o&&o.hdT>0)amt*=1.3;if(e.wolfT>0)amt*=1.15;if(o&&o.evDmg&&!opt.raw)amt*=o.evDmg;if(o&&o.gDmgT>0)amt*=1.2;}   /* opt.raw (0.12.326 turrets): Kyle's exact numbers, still credited to the owner */   /* 0.12.103 (Kyle): every hero's damage tuned so a stage-1 hero averages about 300; healers and utility lower */if(opt.fire&&e.E&&e.E.fireImmune){amt*=.25;if(!opt.quiet&&this.rng()<.3)this.text(e.x,e.y-40,'resist','#9ab');}   /* 0.12.236 (Kyle): damage-type immunity now ignores 75% of the damage (debuff immunities stay 100%) */if(src&&src.key){e.lastHitBy=src;e.grudgeT=1+14*trait(e,'grudge');}
     if(!opt.sure&&e.E&&e.E.dodge&&this.rng()<e.E.dodge){this.text(e.x,e.y-30,'miss','#9aa');this.failAct(src);return 0;}
-    let crit=false;if(src&&!opt.nocrit&&this.rng()<src.crit+(opt.magic?src.mCrit||0:0)+(opt.critAdd||0)+.01*(src.inevN||0)+(src.laughT>0?.05:0)){amt*=(opt.critMul||src.critMul||1.75);crit=true;if(src.raT>0&&src.key==='archer')src.raT*=.5;   /* One Nocked passive: any crit halves its remaining cooldown */if(src.inevN){src.luck-=2*src.inevN*(hasPerk(src,'superlucky')?2:1);src.inevN=0;}
+    let crit=false;if(src&&src.sureCrit&&opt.ranged&&!opt.nocrit){src.sureCrit=0;amt*=(opt.critMul||src.critMul||1.75);crit=true;}   /* 0.12.565 Kneecapper: a sure crit */
+    else if(src&&!opt.nocrit&&this.rng()<src.crit+(opt.magic?src.mCrit||0:0)+(opt.critAdd||0)+.01*(src.inevN||0)+(src.laughT>0?.05:0)){amt*=(opt.critMul||src.critMul||1.75);crit=true;if(src.raT>0&&src.key==='archer')src.raT*=.5;   /* One Nocked passive: any crit halves its remaining cooldown */if(src.inevN){src.luck-=2*src.inevN*(hasPerk(src,'superlucky')?2:1);src.inevN=0;}
       const HR=!opt.fromTent&&src.base&&src.base.char&&(src.base.char.abilities||[]).find(a=>a.id==='herald');if(HR){src.critRegenT=HR.critT;for(const T of this.tentacles||[])T.heraldT=HR.critT;}}   // Herald: his crits (not his tentacles') feed him and every tentacle he has out   // Herald: crits feed energy
     if(src&&src.base&&!this.demo){   /* 0.12.396 proc talents (Deep Wounds, Flurry, Ruthlessness, Clearcasting) */
       if(crit){if(src.pBleed>0&&!opt.dw){e.dwD=(e.dwD||0)+amt*src.pBleed/100;e.dwT=3;e.dwSrc=src;}if(src.pFlurry>0&&!(src.flurT>0)){src.flurT=3;tbuff(src,{sp:src.pFlurry/100},3);}if(src.pCritEn>0)src.en=Math.min(src.enMax||100,(src.en||0)+src.pCritEn);}
@@ -2016,6 +2018,7 @@ class Game{
     if(src&&ls>0&&src.alive&&!isMech(src)){const b0=src.hp;src.hp=Math.min(src.max,src.hp+amt*ls);if(src.key)this.st8(src).heal+=src.hp-b0;}}
     
         if(src&&src.gp&&src.gp.length&&!opt._gp&&src.key){const far=Math.abs(this.heroX(src)-e.x)>40;this.gearFire(src,'hit',e,amt);this.gearFire(src,far?'basicR':'basicM',e,amt);if(crit)this.gearFire(src,'crit',e,amt);}   /* 0.12.338 gear procs */
+    if(src&&src.fx6&&src.key&&!opt._fx6)this.fx6Hit(src,e,amt,crit,opt);   /* 0.12.565 v6 add-ons */
     if(e.hp<=0){if(opt.blast)e._blast={x:opt.bx!=null?opt.bx:(src?src.x:e.x-20)};this.kill(e,src);}
     return amt;
   }
@@ -2329,6 +2332,12 @@ class Game{
   procTarget(h,at,not){const x0=at?at.x:this.heroX(h);let best=null,bn=-1;for(const o of this.enemies){if(o.dead||o.hp<=0||o===not||o.fly)continue;if(Math.abs(o.x-x0)>(at?120:170))continue;
     let n=0;for(const q of this.enemies)if(!q.dead&&q!==o&&Math.abs(q.x-o.x)<30)n++;n-=Math.abs(o.x-x0)/400;if(n>bn){bn=n;best=o;}}return best;}
   /* 0.12.561 Feller's_Rhythm counter: axe swings and bow shots share it; true on every 3rd attack in a row */
+  /* 0.12.565 (Kyle) hero-only talent add-ons (v6 trees) */
+  fx6Hit(h,e,amt,crit,opt){const F=h.fx6;const eg=o=>o.gy!=null?o.gy:this.G;const melee=Object.keys(opt).length===0;
+    if(F.hollowbleed&&crit&&opt.ranged&&!e.dead&&e.hp>0){this.addBleed(e,amt*.3,3);this.pfx({s:'status',st:'bleed',src:e,x:e.x,life:3,c:'#c01828'});}
+    if(F.kneecap&&crit&&melee&&!e.dead&&e.hp>0){if(!e.boss)e.stun=Math.max(e.stun||0,e.bossForm?.3:.5+.5*F.kneecap);h.sureCrit=1;this.text(e.x,e.y-34,'KNEECAPPED','#ffc860');this.pfx({s:'status',st:'stun',src:e,x:e.x,life:1,c:'#ffe060'});}
+    if(F.through&&opt.ranged&&e.hp<=0){const d=e.x>=this.heroX(h)?1:-1;const b=this.enemies.filter(o=>!o.dead&&o!==e&&(o.x-e.x)*d>0&&(o.x-e.x)*d<60&&Math.abs(eg(o)-eg(e))<12).sort((p,q)=>Math.abs(p.x-e.x)-Math.abs(q.x-e.x))[0];
+      if(b){this.pfx({s:'streak',x:e.x,y:eg(e)-12,x1:b.x,y1:eg(b)-12,life:.2,c:'#ffe8a0'});this.hitEnemy(b,amt*.6,h,{ranged:1,_fx6:1,nocrit:1});}}}
   rhythmTick(h,RY){h.rhyN=(this.t-(h.rhyT==null?-99:h.rhyT)<=RY.window)?(h.rhyN||0)+1:1;h.rhyT=this.t;if(h.rhyN>=RY.n){h.rhyN=0;return 1;}return 0;}
   pfx(o){o.k='pfx';o.raw=1;o.t=0;o.seed=o.seed!=null?o.seed:this.rng()*1000;this.fx.push(o);return o;}
   procAnim(h){if(!h||h.dog)return;const C=h.base&&h.base.char;if(C&&C.ranged){if(!(h.animR>0)){h.animR=.4;h.animRT=.4;}}else if(!(h.animM>0))h.animM=.35;}
@@ -5410,7 +5419,8 @@ const TAL_CAP={
       over:{name:'Overclock',icon:'⚙️',txt:'-20% cooldowns, and his abilities cost 20% less energy.'},
       jugg:{name:'Juggernaut',icon:'🦏',txt:'+3 armor, +40% knockback resistance, and every hit on him lands 10% softer.'}}};
 function talKind(L){return L===5||L===10?'cap':'stat';}   /* 0.12.249 (Kyle): 5 and 10 are capstone forks; every other level is a 1-of-3 stat/personality upgrade (0.12.287: signature ability cards moved into the capstones) */
-function talPicks(H){if(H&&H.treeV&&H.tk&&TREES[H.tk]){const out=[];for(const [id,r] of Object.entries(H.tree||{})){const n=treeNode(H.tk,id);if(!n||!r)continue;for(const p of n.parts){if(p.tal)out.push(p.tal);if(p.ult||p.abil)out.push('ul:'+id);if(p.pas)out.push('pa:'+p.pas);}if(n.st)for(let i=0;i<r;i++)out.push('tn:'+id);}return out;}return (H&&H.tal)||[];}
+function talPicks(H){if(H&&H.tk&&TREE6[H.tk]&&H.treeV!==6)treeInit(H);   /* 0.12.565: a hero moved to the v6 tree gets every point back */
+  if(H&&H.treeV&&H.tk&&TREES[H.tk]){const out=[];for(const [id,r] of Object.entries(H.tree||{})){const n=treeNode(H.tk,id);if(!n||!r)continue;for(const p of n.parts){if(p.tal)out.push(p.tal);if(p.ult||p.abil)out.push('ul:'+id);if(p.pas)out.push('pa:'+p.pas);}if(n.st)for(let i=0;i<r;i++)out.push('tn:'+id);}return out;}return (H&&H.tal)||[];}
 function talFree(H){if(H&&H.treeV)return Math.max(0,treePts(H)-treeSpent(H));const used=Object.entries(H.pts||{}).reduce((a,[k,b])=>a+(k==='dmg'?0:b),0)+talPicks(H).length;return Math.max(0,(H.lvl||1)-1-used);}
 /* the level a point came from: points are spent in order, so the next free point belongs to level (spent+2) */
 function talNextLevel(H){const used=Object.entries(H.pts||{}).reduce((a,[k,b])=>a+(k==='dmg'?0:b),0)+talPicks(H).length;return used+2;}
@@ -6106,6 +6116,65 @@ for(const k of Object.keys(TREES)){const T=TREES[k];if(!T)continue;const fx=TAL_
     let pick=null;for(const [re,ics] of ICON_WORDS){if(!re.test(n.name))continue;for(const c of [...ics]){if(c==='️'||c==='‍')continue;if(!seen.has(strip(c))){pick=c;break;}}if(pick)break;}
     if(!pick)for(const c of ICON_SPARE){if(c==='️')continue;if(!seen.has(strip(c))){pick=c;break;}}
     if(pick){n.icon=pick;seen.add(strip(pick));}}}
+/* ===================================================================== 0.12.565 (Kyle) TALENT TREES v6: one sideways tree per hero.
+   - A MASTERY BAR (50 points): each point gives +1 to one of the hero's two main stats (alternating). Points along it open the tree's
+     8 columns (TREE6_COL), and every column it opens (2-8) also opens a MODULE slot: pick any stat for +5.
+   - Nodes sit in the column that fits when they should unlock, any theme anywhere. Ranks per node. Lines (req6) mean "max these first".
+   - Ultimates: 2 mild ones mid-tree and 2 big ones at the far end, each behind its own chain.
+   - v6 heroes get 2 points a level (98 at level 50), shared between the bar and the nodes, so you can't have everything.
+   Heroes not converted yet keep their old three trees. */
+const TREE6_COL=[0,4,9,15,22,30,39,48],TREE6_BAR=50,TREE6_MOD=5;
+const TREE6={flannel:{main:['FOC','VIT'],nodes:[
+  ['f_aimed',1,'Steady Aim',null,3,'tal',{old:'Steady Aim'}],
+  ['f_trip1',1,'Quick Trap',null,3,'tal',{old:'Quick Trap'}],
+  ['f_buddy',1,'Trail Buddy',null,3,'tal',{old:'Trail Buddy'}],
+  ['f_hollow',2,'Hollow Rounds',null,3,'tal',{old:'Hollow Rounds',fx:'hollowbleed',fxTxt:'rifle crits leave a bleed (30% of the hit over 3s)'}],
+  ['f_camp',2,'Good Camper',null,3,'tal',{old:'Good Camper'}],
+  ['f_kick',2,'Kicker',null,4,'tal',{old:'Kicker'}],
+  ['f_grit',3,'Grit',null,3,'tal',{old:'Grit'}],
+  ['f_lunch',3,'Packed Lunch',null,3,'tal',{old:'Packed Lunch'}],
+  ['f_nails',3,'Hard as Nails',null,1,'pas',{old:'Hard as Nails'}],
+  ['f_knee',3,'Kneecapper','🦿',2,'add',{fx:'kneecap',fxTxt:'a crowbar crit drops the zombie (1s stagger), and his next rifle shot is a sure crit',per:'stagger +0.5s per rank'}],
+  ['f_fire',4,'Big Fire',null,3,'tal',{old:'Big Fire'}],
+  ['f_stories',4,'Campfire_Stories',null,1,'act',{old:'Campfire_Stories'}],
+  ['f_pipe',4,'Pipe_Bomb',null,1,'act',{old:'Pipe_Bomb'}],
+  ['f_stick',4,'Stick Together',null,2,'tal',{old:'Stick Together'}],
+  ['f_iron',4,'Iron Will',null,2,'tal',{old:'Iron Will'}],
+  ['f_whistle',5,'Whistle_Up','🐕',1,'mild',{ult:{name:'Whistle_Up',o:{aoe:[60,2,6],stun:1.5,mark:[.2,6],cd:45},abs:['elite']}},['f_buddy','f_stick']],
+  ['f_old',5,'Old_Reliable',null,1,'pas',{old:'Old_Reliable'}],
+  ['f_fuse',5,'Long Fuse',null,3,'tal',{old:'Long Fuse'}],
+  ['f_boom',5,'Bigger Boom',null,1,'pas',{old:'Bigger Boom'}],
+  ['f_through',5,'Through and Through','🎯',1,'add',{fx:'through',fxTxt:'a rifle kill shot keeps going and hits the zombie behind for 60%'}],
+  ['f_tootough',6,'Too_Old_To_Die','👴',1,'mild',{ult:{name:'Too_Old_To_Die',o:{dr:.4,shield:.15,dur:6,invuln:2,cd:70},abs:['grit']}},['f_grit','f_knee']],
+  ['f_hpp',6,'Hollow_Point_Pro',null,1,'cap',{old:'Hollow_Point_Pro'}],
+  ['f_pack',6,'Pack_Leader',null,1,'cap',{old:'Pack_Leader'}],
+  ['f_shrap',6,'Shrapnel',null,2,'tal',{old:'Shrapnel'}],
+  ['f_big',7,'Big Game',null,2,'tal',{old:'Big Game'}],
+  ['f_demo',7,'Demolition_Man',null,1,'cap',{old:'Demolition_Man'}],
+  ['f_road',7,'Road_Warrior',null,1,'cap',{old:'Road_Warrior'}],
+  ['f_mine',7,'Minefield',null,1,'pas',{old:'Minefield'}],
+  ['f_keg',8,'Powder_Keg',null,1,'big',{old:'Powder_Keg'},['f_demo','f_big']],
+  ['f_nta',8,'Never_Travel_Alone',null,1,'big',{old:'Never_Travel_Alone'},['f_pack','f_iron']],
+  ['f_last',8,'Last_Camper_Standing',null,1,'cap',{old:'Last_Camper_Standing'},['f_tootough']]]}};
+const TREE6_FX={};   /* add-on texts by key */
+function tree6Build(k){const D=TREE6[k];const O=TREES[k];if(!D||!O)return;const byName={};for(const B of O)for(const n of B.nodes)byName[n.name]=n;
+  const nodes=[];const rowOf={};
+  for(const [id,col,name,icon,max,kind,spec,req] of D.nodes){const on=spec.old&&byName[spec.old];let parts=on?JSON.parse(JSON.stringify(on.parts)):[];
+    if(spec.ult)parts=[{ult:spec.ult}];if(spec.fx){parts.push({tal:'fx:'+spec.fx});TREE6_FX[spec.fx]=spec.fxTxt+(spec.per?' ('+spec.per+')':'');}
+    rowOf[col]=(rowOf[col]||0)+1;
+    nodes.push({id,row:col,col:'abcdefgh'[rowOf[col]-1],c6:col,r6:rowOf[col],max,st:on&&on.st?JSON.parse(JSON.stringify(on.st)):null,name,icon:icon||(on&&on.icon)||'⭐',parts,kind6:kind,maj:kind==='big'?2:(kind==='mild'||kind==='cap')?1:0,req6:req||null});}
+  TREES[k]=[{name:'Mastery',icon:'⭐',nodes}];}
+for(const k of Object.keys(TREE6))tree6Build(k);
+function tree6(k){return !!TREE6[k];}
+function tree6Open(H){const m=H.mast||0;let c=0;for(let i=0;i<TREE6_COL.length;i++)if(m>=TREE6_COL[i])c=i+1;return c;}   // columns open
+function tree6StatAdd(k,H){const D=TREE6[k];const o={};if(!D||!H)return o;const m=H.mast||0;o[D.main[0]]=(o[D.main[0]]||0)+Math.ceil(m/2);o[D.main[1]]=(o[D.main[1]]||0)+Math.floor(m/2);
+  const open=tree6Open(H);for(const [c,st] of Object.entries(H.mod6||{}))if(+c<=open&&STATS6.includes(st))o[st]=(o[st]||0)+TREE6_MOD;return o;}
+function tree6Why(k,H,tr,mast){const T=TREES[k][0];let sp=mast;for(const [id,r] of Object.entries(tr)){const n=treeNode(k,id);if(!n||r<0)return 'unknown talent';if(r>n.max)return 'already maxed';sp+=r;}
+  if(mast<0||mast>TREE6_BAR)return 'the mastery bar is full';if(sp>treePts(H))return 'no free points (2 per level)';
+  const open=(()=>{let c=0;for(let i=0;i<TREE6_COL.length;i++)if(mast>=TREE6_COL[i])c=i+1;return c;})();
+  for(const n of T.nodes){const r=tr[n.id]||0;if(!r)continue;if(n.c6>open)return `needs ${TREE6_COL[n.c6-1]} points in the mastery bar`;
+    for(const q of n.req6||[]){const Q=treeNode(k,q);if((tr[q]||0)<Q.max)return `needs ${Q.name} maxed first`;}}
+  return '';}
 function treeScaleTxt(t,R){t=t.replace(/^CAPSTONE:\s*/,'');if(!R||(!(R.max>1)&&(R.k||1)===1))return t;let done=0;
   return t.replace(/(\d+(?:\.\d+)?)/,m=>{done=1;return treeSer(+m,x=>String(Math.round(x*100)/100),R);}).replace(/ per rank/,'');}
 function treePartTxt(k,p,R){if(p.abil){const A=p.abil;return `NEW ACTIVE ${A.name} (${A.en?A.en+' energy, ':''}${A.cd}s): ${A.o.custom?CUST_TXT[A.o.custom]:ultTxt(A.o)}`;}
@@ -6113,13 +6182,13 @@ function treePartTxt(k,p,R){if(p.abil){const A=p.abil;return `NEW ACTIVE ${A.nam
   if(p.pasName&&p.eff)return 'PASSIVE '+p.pasName+': '+treeDesc(k,p.eff,1);
   if(p.ult){const U=p.ult,nm=a=>((CHAR[k].abilities||[]).find(z=>z.id===a)||{}).name||a;const ucd=U.o.cd||50;if(U.o.custom)return `ULTIMATE ${U.name} (no energy cost, ${ucd}s): ${CUST_TXT[U.o.custom]}`;return `ULTIMATE ${U.name} (no energy cost, ${ucd}s): ${U.o.refresh&&U.abs.length?'instantly brings back '+U.abs.map(nm).join(' and ')+', refills his energy, and ':''}${ultTxt(U.o)}`;}if(p.tal){const c=treeTalCard(k,p.tal);return c?String(c.txt).replace(/^CAPSTONE:\s*/,''):'';}
   const RR=Object.assign({},R||{max:1},{k:p.k||1});return p.txt?treeScaleTxt(p.txt,RR):treeDesc(k,p.eff,RR);}
-function treeTxt(k,n,cur){return n.parts.map(p=>treePartTxt(k,p,{max:n.max,cur})).filter(Boolean).join(' · ');}
+function treeTxt(k,n,cur){return n.parts.map(p=>p.tal&&p.tal.startsWith('fx:')?'✦ '+(TREE6_FX[p.tal.slice(3)]||''):treePartTxt(k,p,{max:n.max,cur})).filter(Boolean).join(' · ');}
 function treeOf(k){return TREES[k]||null;}
 function treeNode(k,id){const T=TREES[k];if(!T)return null;for(const B of T)for(const n of B.nodes)if(n.id===id)return n;return null;}
-function treeInit(H){if(!H)return;if(H.treeV!==5){H.treeV=5;H.tree={};H.tal=[];H.offer=null;H.pts={};}}   // 0.12.395: trees v3 (WoW-style), every point refunded
-function treeSpent(H){return Object.values(H.tree||{}).reduce((a,b)=>a+b,0);}
+function treeInit(H){if(!H)return;const V=H.tk&&TREE6[H.tk]?6:5;if(H.treeV!==V){H.treeV=V;H.tree={};H.tal=[];H.offer=null;H.pts={};H.mast=0;H.mod6={};}}   // 0.12.395: trees v3 (WoW-style), every point refunded
+function treeSpent(H){return Object.values(H.tree||{}).reduce((a,b)=>a+b,0)+(H.mast||0);}
 function treeBranchPts(k,H,bi){const T=TREES[k];if(!T)return 0;return T[bi].nodes.reduce((a,n)=>a+((H.tree||{})[n.id]||0),0);}
-function treePts(H){return Math.min(TREE_MAXPTS,Math.max(0,(H.lvl||1)-1));}
+function treePts(H){const per=H&&H.tk&&TREE6[H.tk]?2:1;return Math.min(TREE_MAXPTS*per,Math.max(0,((H.lvl||1)-1)*per));}
 /* returns '' when the tree is legal, otherwise the first reason it isn't */
 /* 0.12.400 (Kyle) every tree gets its own shape, and a hero's three trees never share one:
    0 = the main path down the middle, 1 = down the left with the side path on the right, 2 = down the right edge, staggered.
@@ -6144,7 +6213,7 @@ function treeShape(nodes,v,bi,SEC){const S=v==='again'?'again':TREE_SHAPES[v];
       const m=nodes.find(m=>m.row!==r&&!locked.has(m.id)&&![...treeKeys(m)].some(x=>others.has(x))&&![...mine].some(x=>rowKeys(m.row,m).has(x)));
       if(m){[n.row,m.row]=[m.row,n.row];[n.col,m.col]=[m.col,n.col];[n.id,m.id]=[m.id,n.id];break;}}}
   if(!S||S!=='again')treeShape(nodes,'again',bi,SEC);}
-function treeWhy(k,H,tr){const T=TREES[k];if(!T)return 'no tree';let sp=0;
+function treeWhy(k,H,tr){if(TREE6[k])return tree6Why(k,H,tr,H.mast||0);const T=TREES[k];if(!T)return 'no tree';let sp=0;
   for(const [id,r] of Object.entries(tr)){const n=treeNode(k,id);if(!n||r<0)return 'unknown talent';if(r>n.max)return 'already maxed';sp+=r;}
   if(sp>treePts(H))return 'no free points (1 per level)';
   for(let bi=0;bi<T.length;bi++){const N=T[bi].nodes;const R=id=>tr[id]||0;
@@ -6152,12 +6221,13 @@ function treeWhy(k,H,tr){const T=TREES[k];if(!T)return 'no tree';let sp=0;
       if(above<TREE_REQ[n.row-1])return `needs ${TREE_REQ[n.row-1]} points in ${T[bi].name} above tier ${n.row}`;
       if(n.req){const q=N.find(m=>m.id===n.req);if(q&&R(q.id)<q.max)return `needs ${q.max}/${q.max} in ${q.name}`;}}}
   return '';}
+function tree6Bar(k,H,d){treeInit(H);const m=(H.mast||0)+d;if(m<0)return false;if(tree6Why(k,H,H.tree||{},m))return false;H.mast=m;return true;}
 function treeCanWhy(k,H,id){treeInit(H);const n=treeNode(k,id);if(!n)return 'unknown talent';const tr=Object.assign({},H.tree);tr[id]=(tr[id]||0)+1;return treeWhy(k,H,tr);}
 function treeCan(k,H,id){return !treeCanWhy(k,H,id);}
 function treeAdd(k,H,id){if(!treeCan(k,H,id))return false;H.tree[id]=(H.tree[id]||0)+1;return true;}
 function treeCanRemove(k,H,id){const r=(H.tree||{})[id]||0;if(!r)return false;const tr=Object.assign({},H.tree);tr[id]--;if(!tr[id])delete tr[id];return !treeWhy(k,H,tr);}
 function treeRemove(k,H,id){if(!treeCanRemove(k,H,id))return false;H.tree[id]--;if(!H.tree[id])delete H.tree[id];return true;}
-function treeReset(H){H.tree={};}
+function treeReset(H){H.tree={};H.mast=0;H.mod6={};}
 
 
 /*__EVENTS__*/

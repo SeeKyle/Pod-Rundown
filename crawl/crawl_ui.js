@@ -1521,7 +1521,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.564</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.565</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -1863,6 +1863,67 @@ function campScene(host,run){const W=171,H=96;const c=document.createElement('ca
 function treeHL(t){return esc(t).replace(/⟦([^⟧]*)⟧/g,'<b class="tq-on">$1</b>');}
 /* 0.12.395 (Kyle) TALENTS v3: laid out like the old WoW talent calculator. Three trees side by side, each on its own painted backdrop,
    7 tiers x 4 columns of square talent buttons with a rank badge (0/5). Gold arrows show which talent unlocks which. */
+/* 0.12.565 (Kyle) the v6 sideways tree: mastery bar with module slots on top, 8 columns that scroll sideways, chains drawn as lines */
+function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.background='linear-gradient(180deg,#160b20,#07040b)';
+  if(!document.getElementById('cc-tree6-css')){const st=document.createElement('style');st.id='cc-tree6-css';st.textContent=`
+    #cc-tree .t6cols{display:flex;gap:10px;padding:10px 12px 14px;position:relative;min-width:max-content}
+    #cc-tree .t6col{display:flex;flex-direction:column;gap:12px;align-items:center;min-width:64px;padding:6px 4px 10px;border-radius:10px;border:1px solid #2e2240;background:#0c0812aa;position:relative;z-index:1}
+    #cc-tree .t6col.lock{opacity:.45}
+    #cc-tree .t6col h5{margin:0;font:700 10px monospace;color:#c9b8e0;text-align:center;white-space:nowrap}
+    #cc-tree .t6bar{position:relative;height:16px;border-radius:8px;background:#1a1024;border:1px solid #4a3e58;overflow:visible;flex:1}
+    #cc-tree .t6fill{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:linear-gradient(90deg,#7a2bd8,#c890ff)}
+    #cc-tree .t6tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:#ffd23f}
+    #cc-tree .t6mod{position:absolute;top:20px;transform:translateX(-50%);font:700 10px monospace;padding:2px 5px;border-radius:6px;border:1px solid #4a3e58;background:#120a18;color:#9d8fb0;cursor:pointer;white-space:nowrap}
+    #cc-tree .t6mod.open{border-color:#a6ff2e;color:#a6ff2e}#cc-tree .t6mod.set{border-color:#ffd23f;color:#ffd23f}
+    #cc-tree .tt.k-mild{border-radius:50%;border-color:#7ad8ff}#cc-tree .tt.k-big{border-radius:50%;width:calc(var(--ts,46px)*1.15);height:calc(var(--ts,46px)*1.15)}
+    #cc-tree .tt.k-add{border-style:dashed}#cc-tree .tt.k-act{border-color:#ff9a3a}`;document.head.appendChild(st);}
+  const onRs=()=>draw();window.addEventListener('resize',onRs);
+  const close=()=>{ov.remove();window.removeEventListener('resize',onRs);showCamp();};
+  const draw=()=>{const tr=L.tree||{},fr=talFree(L),tot=treePts(L),m=L.mast||0,open=tree6Open(L);const nm=(CHAR[k]||{}).name||k;const OW=ov.clientWidth||window.innerWidth;const sm=OW<700;
+    ov.style.setProperty('--ts',(sm?40:46)+'px');
+    const SS=heroStats(k,L,null);
+    const tile=n=>{const rk=tr[n.id]||0,can=rk<n.max&&treeCan(k,L,n.id);const lock=n.c6>open;
+      const cls=['tt','k-'+n.kind6,rk?'got':'',rk>=n.max?'full':'',can&&fr?'can':'',(!rk&&!can)?'off':'',sel===n.id?'sel':''].filter(Boolean).join(' ');
+      return `<div class="${cls}" data-n="${n.id}" title="${esc(n.name)}">${n.icon}<span class="trk">${rk}/${n.max}</span></div>`;};
+    const cols=[];for(let c=1;c<=8;c++){const N=T.nodes.filter(n=>n.c6===c);cols.push(`<div class="t6col${c>open?' lock':''}"><h5>${c>open?'🔒 '+TREE6_COL[c-1]:'Tier '+c}</h5>${N.map(tile).join('')}</div>`);}
+    const ticks=TREE6_COL.slice(1).map((q,i)=>{const c=i+2,x=q/TREE6_BAR*100,st=(L.mod6||{})[c],on=m>=q;return `<div class="t6tick" style="left:${x}%"></div><div class="t6mod ${st?'set':on?'open':''}" data-mod="${c}" style="left:${x}%" title="Module: tap to pick a stat for +${TREE6_MOD}">${st?st+' +'+TREE6_MOD:on?'＋ pick':'🔒'}</div>`;}).join('');
+    const N=sel&&treeNode(k,sel);let info=`<div class="cc-sub" style="font-size:12px;text-align:center;padding:6px">Fill the <b>mastery bar</b> for stats (+1 ${D.main.join('/')}) and to open columns; each yellow tick opens a <b>module</b> (pick any stat, +${TREE6_MOD}). Tap a talent to read it, tap again or + to add a point. Lines mean "max this first".</div>`;
+    if(N){const rk=tr[N.id]||0,why=rk>=N.max?'':treeCanWhy(k,L,N.id),cr=treeCanRemove(k,L,N.id);const kind={act:'New active',pas:'Passive',tal:'Talent',add:`${(CHAR[k]||{}).name||k}-only add-on`,cap:'Capstone',mild:'Mild ultimate',big:'Ultimate'}[N.kind6]||'Talent';
+      const reqs=(N.req6||[]).map(q=>{const Q=treeNode(k,q);return `${Q.icon} ${esc(Q.name)} ${(tr[q]||0)}/${Q.max}`;}).join(' + ');
+      info=`<div style="display:flex;gap:10px;align-items:flex-start"><div style="font-size:30px;line-height:1">${N.icon}</div><div style="flex:1;min-width:0">
+        <div style="font-weight:800;color:${N.maj?'#ffd23f':'#e8dff5'}">${esc(N.name.replace(/_/g,' '))} <span style="font:700 11px monospace;color:#9d8fb0">Rank ${rk}/${N.max}</span> <span class="cc-sub" style="font-size:10.5px">${kind} · Tier ${N.c6}</span></div>
+        <div style="font-size:12.5px;line-height:1.4;margin-top:2px">${treeHL(treeTxt(k,N,rk||1))}</div>
+        ${reqs?`<div style="font-size:11px;color:#c9b8e0;margin-top:3px">➜ Needs maxed: ${reqs}</div>`:''}
+        ${why?`<div style="font-size:11px;color:#ff9ab8;margin-top:3px">⚠ ${esc(why)}</div>`:''}</div>
+        <div style="display:flex;flex-direction:column;gap:4px"><button class="cc-btn go" data-add ${rk<N.max&&!why?'':'disabled'} style="min-width:46px;font-size:16px">+</button><button class="cc-btn" data-rm ${cr?'':'disabled'} style="min-width:46px;font-size:16px">−</button></div></div>`;}
+    const sx=(ov.querySelector('.t6sc')||{}).scrollLeft||0,sy=(ov.querySelector('.tsc')||{}).scrollTop||0;
+    ov.innerHTML=`<div class="tsc" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;color:#e8dff5;display:flex;flex-direction:column">
+      <div style="position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:8px 10px;background:linear-gradient(180deg,#1a0f24,#1a0f24ee);border-bottom:1px solid #33264a">
+        <div style="flex:1;min-width:0"><b style="font-size:${sm?14:17}px;text-shadow:0 0 10px #a6ff2e66">🌳 ${esc(nm)} · Talents</b><div class="cc-sub" style="font-size:${sm?10:12}px">LV ${L.lvl||1} · <b style="color:#a6ff2e">${fr}</b> of ${tot} points free (2 a level) · Mastery ${m}/${TREE6_BAR}</div></div>
+        <button class="cc-btn" data-treset ${treeSpent(L)?'':'disabled'} style="font-size:${sm?11:13}px">↺ Reset</button>
+        <button class="cc-btn go" data-tclose title="Close" style="min-width:40px;font-size:18px;line-height:1">✕</button></div>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:6px 12px 0;font:700 11px monospace;text-align:center">${STATS6.map((n,i)=>{const b=SS.base[i],t=SS.tot[n];return `<span style="background:#2a1a3a;border-radius:4px;padding:2px 0;color:#d8cce8" title="${esc(STAT6_TIP[n])}">${n} ${t}${t>b?`<b style="color:#a6ff2e"> +${t-b}</b>`:''}</span>`;}).join('')}</div>
+      <div style="display:flex;align-items:center;gap:8px;padding:10px 12px 26px"><button class="cc-btn" data-bm ${m>0?'':'disabled'} style="min-width:34px">−</button><div class="t6bar"><div class="t6fill" style="width:${m/TREE6_BAR*100}%"></div>${ticks}</div><button class="cc-btn go" data-bp ${fr&&m<TREE6_BAR?'':'disabled'} style="min-width:34px">+</button></div>
+      <div class="t6sc" style="overflow-x:auto;-webkit-overflow-scrolling:touch;position:relative"><svg class="t6lines" style="position:absolute;left:0;top:0;pointer-events:none;z-index:2"></svg><div class="t6cols">${cols.join('')}</div></div>
+      <div style="flex:1"></div>
+      <div style="position:sticky;bottom:0;z-index:5;border-top:1px solid #33264a;background:#0c0711f2;padding:8px 12px;min-height:56px">${info}</div></div>`;
+    const scE=ov.querySelector('.t6sc');if(scE)scE.scrollLeft=sx;const sv=ov.querySelector('.tsc');if(sv)sv.scrollTop=sy;
+    ov.querySelectorAll('[data-n]').forEach(e=>{e.onclick=()=>{const id=e.dataset.n;if(sel===id){if(treeAdd(k,L,id)){sfx('level');persist();}}sel=id;draw();};e.oncontextmenu=ev=>{ev.preventDefault();sel=e.dataset.n;if(treeRemove(k,L,sel))persist();draw();};});
+    ov.querySelectorAll('[data-mod]').forEach(e=>e.onclick=()=>{const c=+e.dataset.mod;if((L.mast||0)<TREE6_COL[c-1])return;L.mod6=L.mod6||{};const cur=L.mod6[c];const i=cur?STATS6.indexOf(cur)+1:0;if(i>=STATS6.length)delete L.mod6[c];else L.mod6[c]=STATS6[i];persist();draw();});
+    const bp=ov.querySelector('[data-bp]');if(bp)bp.onclick=()=>{if(tree6Bar(k,L,1)){sfx('level');persist();}draw();};
+    const bm=ov.querySelector('[data-bm]');if(bm)bm.onclick=()=>{if(tree6Bar(k,L,-1))persist();draw();};
+    const ad=ov.querySelector('[data-add]');if(ad)ad.onclick=()=>{if(treeAdd(k,L,sel)){sfx('level');persist();}draw();};
+    const rm=ov.querySelector('[data-rm]');if(rm)rm.onclick=()=>{if(treeRemove(k,L,sel))persist();draw();};
+    ov.querySelector('[data-treset]').onclick=()=>{treeReset(L);persist();draw();};
+    ov.querySelector('[data-tclose]').onclick=close;
+    requestAnimationFrame(lines);};
+  const lines=()=>{const sc=ov.querySelector('.t6sc'),svg=ov.querySelector('.t6lines'),wrap=ov.querySelector('.t6cols');if(!sc||!svg||!wrap)return;const tr=L.tree||{};
+    svg.setAttribute('width',wrap.scrollWidth);svg.setAttribute('height',wrap.scrollHeight);svg.style.width=wrap.scrollWidth+'px';svg.style.height=wrap.scrollHeight+'px';
+    const P=id=>{const e=wrap.querySelector(`[data-n="${id}"]`);if(!e)return null;let x=0,y=0,q=e;while(q&&q!==sc){x+=q.offsetLeft;y+=q.offsetTop;q=q.offsetParent;}return {x:x+e.offsetWidth/2,y:y+e.offsetHeight/2,l:x,r:x+e.offsetWidth};};
+    let h='';for(const n of T.nodes)for(const q of n.req6||[]){const a=P(q),b=P(n.id);if(!a||!b)continue;const Q=treeNode(k,q);const on=(tr[q]||0)>=Q.max;const c=on?'#ffd23f':'#8a7a9c';
+      const d=`M${a.r+2},${a.y} C${(a.r+b.l)/2},${a.y} ${(a.r+b.l)/2},${b.y} ${b.l-6},${b.y}`;h+=`<path d="${d}" stroke="#000" stroke-width="5" fill="none" opacity=".6"/><path d="${d}" stroke="${c}" stroke-width="2.5" fill="none"/><circle cx="${b.l-5}" cy="${b.y}" r="3" fill="${c}"/>`;}
+    svg.innerHTML=h;};
+  ov.onclick=e=>{if(e.target===ov)close();};ovHost().appendChild(ov);draw();}
 function showTree(k){const s=SLOT(),L=s&&s.heroes[k];if(!L)return;L.tk=k;treeInit(L);const T=treeOf(k);if(!T)return;let ov=document.getElementById('cc-tree');if(ov)ov.remove();
   ov=document.createElement('div');ov.id='cc-tree';ov.style.cssText='position:fixed;inset:0;z-index:9000;background:radial-gradient(ellipse at 50% 20%,rgba(60,20,90,.55),rgba(4,2,8,.96));overflow:hidden';   /* 0.12.501 (Kyle): full screen, all three trees at once, scrolls, close in the top-right corner (works on the flipped screen too) */
   if(!document.getElementById('cc-tree-css3')){const st=document.createElement('style');st.id='cc-tree-css3';st.textContent=`
@@ -1885,6 +1946,7 @@ function showTree(k){const s=SLOT(),L=s&&s.heroes[k];if(!L)return;L.tk=k;treeIni
     #cc-tree .tt.got .trk{color:#ffd23f;border-color:#ffd23f88}
     #cc-tree .ttab{flex:1;padding:6px;border-radius:8px;border:1px solid #3a2e48;background:#120a18;color:#e8dff5;font-weight:700;cursor:pointer}
     #cc-tree .ttab.on{border-color:#a6ff2e;color:#a6ff2e;box-shadow:0 0 10px #a6ff2e55}`;document.head.appendChild(st);}
+  if(TREE6[k]){showTree6(k,L,ov);return;}
   let sel=null,tab=0;
   const draw=()=>{const fr=talFree(L),tot=treePts(L);const nm=(CHAR[k]||{}).name||k;const narrow=false;const tr=L.tree||{};const OW=ov.clientWidth||window.innerWidth;const colW=(Math.min(OW,1100)-28)/3;ov.style.setProperty('--ts',Math.max(24,Math.min(46,Math.floor(colW/4-8)))+'px');const sm=OW<700;
     const tile=n=>{const rk=tr[n.id]||0,can=rk<n.max&&treeCan(k,L,n.id);const off=!rk&&!can;
