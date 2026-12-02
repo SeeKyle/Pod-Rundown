@@ -1079,7 +1079,7 @@ const HERO_GRADES={seekyle:{melee:{STR:'B',AGI:'C'},ranged:{AGI:'C',FOC:'C'},abi
   eng:{melee:{STR:'C'},ranged:{FOC:'B'},abil:{INT:'B',FOC:'C'},dt:'p'},cultist:{melee:{STR:'D'},ranged:{INT:'C'},abil:{INT:'S'},dt:'m'}};
 function statEff(t){t=Math.max(0,t);return Math.min(t,20)+.5*Math.min(Math.max(0,t-20),20)+.25*Math.max(0,t-40);}
 function heroStats(key,H,gear){const B=STAT_BASE[key]||[8,6,6,8,4,6];const o={};STATS6.forEach((n,i)=>o[n]=B[i]);
-  const add=x=>{if(x)for(const n of STATS6)if(x[n])o[n]+=x[n];};if(H)add(H.statAdd);add(gear);return {base:B,tot:o};}
+  const add=x=>{if(x)for(const n of STATS6)if(x[n])o[n]+=x[n];};if(H)add(H.statAdd);if(H&&TREE6[key])add(tree6StatAdd(key,H));add(gear);return {base:B,tot:o};}
 function gradeMul(G,S,B){if(!G)return 1;let m=0;for(const [n,g] of Object.entries(G)){const i=STATS6.indexOf(n);m+=(GRADE_PCT[g]||0)/100*(statEff(S[n])-statEff(B[i]));}return Math.max(.5,1+m);}
 function gradeTxt(G){const e=Object.entries(G||{});return e.length?e.map(([n,g])=>n+' '+g).join(' · '):'none';}
 function heroBase(key,lvl,teamSize){
@@ -1870,8 +1870,9 @@ class Game{
         if(m.kbRes)h.kbRes+=m.kbRes/100;if(m.enMax)h.enMaxB+=m.enMax;if(m.enRegen)h.enRegenB+=m.enRegen;if(m.lifesteal)h.lifesteal+=m.lifesteal/100;if(m.move)h.mvMul+=m.move/100;
         if(m.meleeDmg)h.meleeDmg+=m.meleeDmg/100;if(m.rangedDmg)h.rangedDmg+=m.rangedDmg/100;if(m.meleeSpd)h.meleeSpd+=m.meleeSpd/100;if(m.rangedSpd)h.rangedSpd+=m.rangedSpd/100;if(m.kb)h.kbAdd+=m.kb;if(m.cdr)h.cdr=Math.min(.5,(h.cdr||0)+m.cdr/100);}
       {const H=this.slot&&this.slot.heroes&&this.slot.heroes[h.key];const P=(H&&H.pts)||{};   /* level-up stat points (chosen at camp) */
-        {const tl=talPicks(H);h.ults=tl.filter(x=>x.startsWith('ul:')).map(x=>{const n=treeNode(H.tk,x.slice(3));const q=n&&n.parts.find(q=>q.ult||q.abil);return q&&(q.ult?Object.assign({cd:(q.ult.o&&q.ult.o.cd)||50,en:0,ult:1},q.ult):q.abil);}).filter(Boolean);h.pas=new Set(tl.filter(x=>x.startsWith('pa:')).map(x=>x.slice(3)));const m={};let hpP=0,dmP=0;h.healBonus=0;h.revBonus=0;h.cap={};
+        {const tl=talPicks(H);h.ults=tl.filter(x=>x.startsWith('ul:')).map(x=>{const n=treeNode(H.tk,x.slice(3));const q=n&&n.parts.find(q=>q.ult||q.abil);return q&&(q.ult?Object.assign({cd:(q.ult.o&&q.ult.o.cd)||50,en:0,ult:1},q.ult):q.abil);}).filter(Boolean);h.pas=new Set(tl.filter(x=>x.startsWith('pa:')).map(x=>x.slice(3)));h.fx6={};const m={};let hpP=0,dmP=0;h.healBonus=0;h.revBonus=0;h.cap={};
           for(const id of tl){const [t,a,b]=id.split(':');if(t==='st'||t==='tn'){const S=t==='tn'?(treeNode(h.key,a)||{}).st:TAL_STAT[a];if(!S)continue;if(S.hpPct)hpP+=S.hpPct;if(S.dmgPct)dmP+=S.dmgPct;if(S.heal)h.healBonus+=S.heal/100;if(S.rev)h.revBonus+=S.rev/100;for(const [x,v] of Object.entries(S.mod||{}))m[x]=(m[x]||0)+v;}
+            else if(t==='fx'){let rk=1;for(const [nid,r] of Object.entries(H.tree||{})){const nn=treeNode(h.key,nid);if(nn&&r&&nn.parts.some(q=>q.tal==='fx:'+a))rk=r;}h.fx6[a]=rk;}
             else if(t==='cap'){const Cp=HCAP[h.key]&&HCAP[h.key][a]&&HCAP[h.key][a][b];h.cap[(Cp&&Cp.src)||b]=1;   /* 0.12.423: a toned-down row-6 copy keeps the original's switches */if(Cp&&Cp.also)for(const x of Cp.also)h.cap[x]=1;   /* 0.12.287 hero capstones can switch on the big generic tricks too */if(Cp&&Cp.stat){if(Cp.stat.heal)h.healBonus+=Cp.stat.heal/100;if(Cp.stat.hpPct)hpP+=Cp.stat.hpPct;if(Cp.stat.dmgPct)dmP+=Cp.stat.dmgPct;for(const [x,v] of Object.entries(Cp.stat.mod||{}))m[x]=(m[x]||0)+v;}}}
           {const LM=luckyStatMod(H);if(LM){hpP+=LM.hpPct;for(const [x,v] of Object.entries(LM.mod))m[x]=(m[x]||0)+v;}}   /* 0.12.286 Lucky Die stat rungs */
           {const GS=gearStat(this.slot,h.key,h.key==='flannel'?['W','A','T']:null);if(GS){hpP+=GS.hpPct||0;dmP+=GS.dmgPct||0;for(const x of ['acc','crit','dodge','armor','luck','kbRes','enRegen','move','xp','cdr'])if(GS[x])m[x]=(m[x]||0)+GS[x];}h.gp=gearProcs(this.slot,h.key,h.key==='flannel'?['W','A','T']:null);{const E=this.slot&&this.slot.gear&&this.slot.gear.eq&&this.slot.gear.eq[h.key];h.pots=[];if(E&&h.key!=='flannel')for(const sl of ['P','P2','P3']){const it=E[sl];const D=gearDef(it);if(D&&D.u)h.pots.push({U:D.u,m:gearQ(it).m,cd:4+h.pots.length*3,n:D.n});}}}   /* 0.12.338 gear, 0.12.427 potions */
@@ -1987,7 +1988,8 @@ class Game{
     if(src&&src.bnIn)amt*=1+src.bnIn.dmg;   /* 0.12.243 standing in the Dice-Boys_Banner */   /* 0.12.236 tower floors: top +15%, tier 2 +7.5% */   /* 0.12.124 (Kyle): shooting down from a storefront roof: +15% damage from the height */
     if(e.dead||amt<=0)return 0;opt=opt||{};if(opt.fire&&this.wxK==='rain')amt*=.6;   /* 0.12.523 Rainstorm: fire does 40% less */{let o=src,n=0;while(o&&o.owner&&!o.base&&n++<4)o=o.owner;if(src&&this.roles&&this.roles.handler&&amt>0&&(src.pet||src.dog||(src!==o&&src.owner)))amt*=1+this.roles.handler.t.dmg/100;   /* 0.12.465 Handler tag */const M=!opt.raw&&o&&o.base&&HERO_DMG[o.key];if(o&&o.exOn&&this.roles&&this.roles.exalted&&!opt.raw)amt*=1+this.roles.exalted.t.dmg/100;   /* 0.12.509 Exalted lone wolf */if(M)amt*=M;if(o&&o.gm&&!opt.raw&&amt>0){const mg=opt.magic||(o.abMagic&&!opt.ranged&&Object.keys(opt).length>0&&!opt._gp);amt*=mg?o.gm.magic:opt.ranged?o.gm.ranged:Object.keys(opt).length===0?o.gm.melee:o.gm.abil;}   /* 0.12.564 stat grades */if(o&&o.roleDmg&&o.base&&!opt.raw&&!opt.quiet&&!opt.dot&&!opt.ranged&&!opt.sure&&!opt.wave&&amt>0)amt+=o.roleDmg;   /* 0.12.424 Bruiser (0.12.456: melee hits only) */if(o&&o.hdT>0)amt*=1.3;if(e.wolfT>0)amt*=1.15;if(o&&o.evDmg&&!opt.raw)amt*=o.evDmg;if(o&&o.gDmgT>0)amt*=1.2;}   /* opt.raw (0.12.326 turrets): Kyle's exact numbers, still credited to the owner */   /* 0.12.103 (Kyle): every hero's damage tuned so a stage-1 hero averages about 300; healers and utility lower */if(opt.fire&&e.E&&e.E.fireImmune){amt*=.25;if(!opt.quiet&&this.rng()<.3)this.text(e.x,e.y-40,'resist','#9ab');}   /* 0.12.236 (Kyle): damage-type immunity now ignores 75% of the damage (debuff immunities stay 100%) */if(src&&src.key){e.lastHitBy=src;e.grudgeT=1+14*trait(e,'grudge');}
     if(!opt.sure&&e.E&&e.E.dodge&&this.rng()<e.E.dodge){this.text(e.x,e.y-30,'miss','#9aa');this.failAct(src);return 0;}
-    let crit=false;if(src&&!opt.nocrit&&this.rng()<src.crit+(opt.magic?src.mCrit||0:0)+(opt.critAdd||0)+.01*(src.inevN||0)+(src.laughT>0?.05:0)){amt*=(opt.critMul||src.critMul||1.75);crit=true;if(src.raT>0&&src.key==='archer')src.raT*=.5;   /* One Nocked passive: any crit halves its remaining cooldown */if(src.inevN){src.luck-=2*src.inevN*(hasPerk(src,'superlucky')?2:1);src.inevN=0;}
+    let crit=false;if(src&&src.sureCrit&&opt.ranged&&!opt.nocrit){src.sureCrit=0;amt*=(opt.critMul||src.critMul||1.75);crit=true;}   /* 0.12.565 Kneecapper: a sure crit */
+    else if(src&&!opt.nocrit&&this.rng()<src.crit+(opt.magic?src.mCrit||0:0)+(opt.critAdd||0)+.01*(src.inevN||0)+(src.laughT>0?.05:0)){amt*=(opt.critMul||src.critMul||1.75);crit=true;if(src.raT>0&&src.key==='archer')src.raT*=.5;   /* One Nocked passive: any crit halves its remaining cooldown */if(src.inevN){src.luck-=2*src.inevN*(hasPerk(src,'superlucky')?2:1);src.inevN=0;}
       const HR=!opt.fromTent&&src.base&&src.base.char&&(src.base.char.abilities||[]).find(a=>a.id==='herald');if(HR){src.critRegenT=HR.critT;for(const T of this.tentacles||[])T.heraldT=HR.critT;}}   // Herald: his crits (not his tentacles') feed him and every tentacle he has out   // Herald: crits feed energy
     if(src&&src.base&&!this.demo){   /* 0.12.396 proc talents (Deep Wounds, Flurry, Ruthlessness, Clearcasting) */
       if(crit){if(src.pBleed>0&&!opt.dw){e.dwD=(e.dwD||0)+amt*src.pBleed/100;e.dwT=3;e.dwSrc=src;}if(src.pFlurry>0&&!(src.flurT>0)){src.flurT=3;tbuff(src,{sp:src.pFlurry/100},3);}if(src.pCritEn>0)src.en=Math.min(src.enMax||100,(src.en||0)+src.pCritEn);}
@@ -2016,6 +2018,7 @@ class Game{
     if(src&&ls>0&&src.alive&&!isMech(src)){const b0=src.hp;src.hp=Math.min(src.max,src.hp+amt*ls);if(src.key)this.st8(src).heal+=src.hp-b0;}}
     
         if(src&&src.gp&&src.gp.length&&!opt._gp&&src.key){const far=Math.abs(this.heroX(src)-e.x)>40;this.gearFire(src,'hit',e,amt);this.gearFire(src,far?'basicR':'basicM',e,amt);if(crit)this.gearFire(src,'crit',e,amt);}   /* 0.12.338 gear procs */
+    if(src&&src.fx6&&src.key&&!opt._fx6)this.fx6Hit(src,e,amt,crit,opt);   /* 0.12.565 v6 add-ons */
     if(e.hp<=0){if(opt.blast)e._blast={x:opt.bx!=null?opt.bx:(src?src.x:e.x-20)};this.kill(e,src);}
     return amt;
   }
@@ -2329,6 +2332,12 @@ class Game{
   procTarget(h,at,not){const x0=at?at.x:this.heroX(h);let best=null,bn=-1;for(const o of this.enemies){if(o.dead||o.hp<=0||o===not||o.fly)continue;if(Math.abs(o.x-x0)>(at?120:170))continue;
     let n=0;for(const q of this.enemies)if(!q.dead&&q!==o&&Math.abs(q.x-o.x)<30)n++;n-=Math.abs(o.x-x0)/400;if(n>bn){bn=n;best=o;}}return best;}
   /* 0.12.561 Feller's_Rhythm counter: axe swings and bow shots share it; true on every 3rd attack in a row */
+  /* 0.12.565 (Kyle) hero-only talent add-ons (v6 trees) */
+  fx6Hit(h,e,amt,crit,opt){const F=h.fx6;const eg=o=>o.gy!=null?o.gy:this.G;const melee=Object.keys(opt).length===0;
+    if(F.hollowbleed&&crit&&opt.ranged&&!e.dead&&e.hp>0){this.addBleed(e,amt*.3,3);this.pfx({s:'status',st:'bleed',src:e,x:e.x,life:3,c:'#c01828'});}
+    if(F.kneecap&&crit&&melee&&!e.dead&&e.hp>0){if(!e.boss)e.stun=Math.max(e.stun||0,e.bossForm?.3:.5+.5*F.kneecap);h.sureCrit=1;this.text(e.x,e.y-34,'KNEECAPPED','#ffc860');this.pfx({s:'status',st:'stun',src:e,x:e.x,life:1,c:'#ffe060'});}
+    if(F.through&&opt.ranged&&e.hp<=0){const d=e.x>=this.heroX(h)?1:-1;const b=this.enemies.filter(o=>!o.dead&&o!==e&&(o.x-e.x)*d>0&&(o.x-e.x)*d<60&&Math.abs(eg(o)-eg(e))<12).sort((p,q)=>Math.abs(p.x-e.x)-Math.abs(q.x-e.x))[0];
+      if(b){this.pfx({s:'streak',x:e.x,y:eg(e)-12,x1:b.x,y1:eg(b)-12,life:.2,c:'#ffe8a0'});this.hitEnemy(b,amt*.6,h,{ranged:1,_fx6:1,nocrit:1});}}}
   rhythmTick(h,RY){h.rhyN=(this.t-(h.rhyT==null?-99:h.rhyT)<=RY.window)?(h.rhyN||0)+1:1;h.rhyT=this.t;if(h.rhyN>=RY.n){h.rhyN=0;return 1;}return 0;}
   pfx(o){o.k='pfx';o.raw=1;o.t=0;o.seed=o.seed!=null?o.seed:this.rng()*1000;this.fx.push(o);return o;}
   procAnim(h){if(!h||h.dog)return;const C=h.base&&h.base.char;if(C&&C.ranged){if(!(h.animR>0)){h.animR=.4;h.animRT=.4;}}else if(!(h.animM>0))h.animM=.35;}
@@ -5410,7 +5419,8 @@ const TAL_CAP={
       over:{name:'Overclock',icon:'⚙️',txt:'-20% cooldowns, and his abilities cost 20% less energy.'},
       jugg:{name:'Juggernaut',icon:'🦏',txt:'+3 armor, +40% knockback resistance, and every hit on him lands 10% softer.'}}};
 function talKind(L){return L===5||L===10?'cap':'stat';}   /* 0.12.249 (Kyle): 5 and 10 are capstone forks; every other level is a 1-of-3 stat/personality upgrade (0.12.287: signature ability cards moved into the capstones) */
-function talPicks(H){if(H&&H.treeV&&H.tk&&TREES[H.tk]){const out=[];for(const [id,r] of Object.entries(H.tree||{})){const n=treeNode(H.tk,id);if(!n||!r)continue;for(const p of n.parts){if(p.tal)out.push(p.tal);if(p.ult||p.abil)out.push('ul:'+id);if(p.pas)out.push('pa:'+p.pas);}if(n.st)for(let i=0;i<r;i++)out.push('tn:'+id);}return out;}return (H&&H.tal)||[];}
+function talPicks(H){if(H&&H.tk&&TREE6[H.tk]&&H.treeV!==6)treeInit(H);   /* 0.12.565: a hero moved to the v6 tree gets every point back */
+  if(H&&H.treeV&&H.tk&&TREES[H.tk]){const out=[];for(const [id,r] of Object.entries(H.tree||{})){const n=treeNode(H.tk,id);if(!n||!r)continue;for(const p of n.parts){if(p.tal)out.push(p.tal);if(p.ult||p.abil)out.push('ul:'+id);if(p.pas)out.push('pa:'+p.pas);}if(n.st)for(let i=0;i<r;i++)out.push('tn:'+id);}return out;}return (H&&H.tal)||[];}
 function talFree(H){if(H&&H.treeV)return Math.max(0,treePts(H)-treeSpent(H));const used=Object.entries(H.pts||{}).reduce((a,[k,b])=>a+(k==='dmg'?0:b),0)+talPicks(H).length;return Math.max(0,(H.lvl||1)-1-used);}
 /* the level a point came from: points are spent in order, so the next free point belongs to level (spent+2) */
 function talNextLevel(H){const used=Object.entries(H.pts||{}).reduce((a,[k,b])=>a+(k==='dmg'?0:b),0)+talPicks(H).length;return used+2;}
@@ -6106,6 +6116,65 @@ for(const k of Object.keys(TREES)){const T=TREES[k];if(!T)continue;const fx=TAL_
     let pick=null;for(const [re,ics] of ICON_WORDS){if(!re.test(n.name))continue;for(const c of [...ics]){if(c==='️'||c==='‍')continue;if(!seen.has(strip(c))){pick=c;break;}}if(pick)break;}
     if(!pick)for(const c of ICON_SPARE){if(c==='️')continue;if(!seen.has(strip(c))){pick=c;break;}}
     if(pick){n.icon=pick;seen.add(strip(pick));}}}
+/* ===================================================================== 0.12.565 (Kyle) TALENT TREES v6: one sideways tree per hero.
+   - A MASTERY BAR (50 points): each point gives +1 to one of the hero's two main stats (alternating). Points along it open the tree's
+     8 columns (TREE6_COL), and every column it opens (2-8) also opens a MODULE slot: pick any stat for +5.
+   - Nodes sit in the column that fits when they should unlock, any theme anywhere. Ranks per node. Lines (req6) mean "max these first".
+   - Ultimates: 2 mild ones mid-tree and 2 big ones at the far end, each behind its own chain.
+   - v6 heroes get 2 points a level (98 at level 50), shared between the bar and the nodes, so you can't have everything.
+   Heroes not converted yet keep their old three trees. */
+const TREE6_COL=[0,4,9,15,22,30,39,48],TREE6_BAR=50,TREE6_MOD=5;
+const TREE6={flannel:{main:['FOC','VIT'],nodes:[
+  ['f_aimed',1,'Steady Aim',null,3,'tal',{old:'Steady Aim'}],
+  ['f_trip1',1,'Quick Trap',null,3,'tal',{old:'Quick Trap'}],
+  ['f_buddy',1,'Trail Buddy',null,3,'tal',{old:'Trail Buddy'}],
+  ['f_hollow',2,'Hollow Rounds',null,3,'tal',{old:'Hollow Rounds',fx:'hollowbleed',fxTxt:'rifle crits leave a bleed (30% of the hit over 3s)'}],
+  ['f_camp',2,'Good Camper',null,3,'tal',{old:'Good Camper'}],
+  ['f_kick',2,'Kicker',null,4,'tal',{old:'Kicker'}],
+  ['f_grit',3,'Grit',null,3,'tal',{old:'Grit'}],
+  ['f_lunch',3,'Packed Lunch',null,3,'tal',{old:'Packed Lunch'}],
+  ['f_nails',3,'Hard as Nails',null,1,'pas',{old:'Hard as Nails'}],
+  ['f_knee',3,'Kneecapper','🦿',2,'add',{fx:'kneecap',fxTxt:'a crowbar crit drops the zombie (1s stagger), and his next rifle shot is a sure crit',per:'stagger +0.5s per rank'}],
+  ['f_fire',4,'Big Fire',null,3,'tal',{old:'Big Fire'}],
+  ['f_stories',4,'Campfire_Stories',null,1,'act',{old:'Campfire_Stories'}],
+  ['f_pipe',4,'Pipe_Bomb',null,1,'act',{old:'Pipe_Bomb'}],
+  ['f_stick',4,'Stick Together',null,2,'tal',{old:'Stick Together'}],
+  ['f_iron',4,'Iron Will',null,2,'tal',{old:'Iron Will'}],
+  ['f_whistle',5,'Whistle_Up','🐕',1,'mild',{ult:{name:'Whistle_Up',o:{aoe:[60,2,6],stun:1.5,mark:[.2,6],cd:45},abs:['elite']}},['f_buddy','f_stick']],
+  ['f_old',5,'Old_Reliable',null,1,'pas',{old:'Old_Reliable'}],
+  ['f_fuse',5,'Long Fuse',null,3,'tal',{old:'Long Fuse'}],
+  ['f_boom',5,'Bigger Boom',null,1,'pas',{old:'Bigger Boom'}],
+  ['f_through',5,'Through and Through','🎯',1,'add',{fx:'through',fxTxt:'a rifle kill shot keeps going and hits the zombie behind for 60%'}],
+  ['f_tootough',6,'Too_Old_To_Die','👴',1,'mild',{ult:{name:'Too_Old_To_Die',o:{dr:.4,shield:.15,dur:6,invuln:2,cd:70},abs:['grit']}},['f_grit','f_knee']],
+  ['f_hpp',6,'Hollow_Point_Pro',null,1,'cap',{old:'Hollow_Point_Pro'}],
+  ['f_pack',6,'Pack_Leader',null,1,'cap',{old:'Pack_Leader'}],
+  ['f_shrap',6,'Shrapnel',null,2,'tal',{old:'Shrapnel'}],
+  ['f_big',7,'Big Game',null,2,'tal',{old:'Big Game'}],
+  ['f_demo',7,'Demolition_Man',null,1,'cap',{old:'Demolition_Man'}],
+  ['f_road',7,'Road_Warrior',null,1,'cap',{old:'Road_Warrior'}],
+  ['f_mine',7,'Minefield',null,1,'pas',{old:'Minefield'}],
+  ['f_keg',8,'Powder_Keg',null,1,'big',{old:'Powder_Keg'},['f_demo','f_big']],
+  ['f_nta',8,'Never_Travel_Alone',null,1,'big',{old:'Never_Travel_Alone'},['f_pack','f_iron']],
+  ['f_last',8,'Last_Camper_Standing',null,1,'cap',{old:'Last_Camper_Standing'},['f_tootough']]]}};
+const TREE6_FX={};   /* add-on texts by key */
+function tree6Build(k){const D=TREE6[k];const O=TREES[k];if(!D||!O)return;const byName={};for(const B of O)for(const n of B.nodes)byName[n.name]=n;
+  const nodes=[];const rowOf={};
+  for(const [id,col,name,icon,max,kind,spec,req] of D.nodes){const on=spec.old&&byName[spec.old];let parts=on?JSON.parse(JSON.stringify(on.parts)):[];
+    if(spec.ult)parts=[{ult:spec.ult}];if(spec.fx){parts.push({tal:'fx:'+spec.fx});TREE6_FX[spec.fx]=spec.fxTxt+(spec.per?' ('+spec.per+')':'');}
+    rowOf[col]=(rowOf[col]||0)+1;
+    nodes.push({id,row:col,col:'abcdefgh'[rowOf[col]-1],c6:col,r6:rowOf[col],max,st:on&&on.st?JSON.parse(JSON.stringify(on.st)):null,name,icon:icon||(on&&on.icon)||'⭐',parts,kind6:kind,maj:kind==='big'?2:(kind==='mild'||kind==='cap')?1:0,req6:req||null});}
+  TREES[k]=[{name:'Mastery',icon:'⭐',nodes}];}
+for(const k of Object.keys(TREE6))tree6Build(k);
+function tree6(k){return !!TREE6[k];}
+function tree6Open(H){const m=H.mast||0;let c=0;for(let i=0;i<TREE6_COL.length;i++)if(m>=TREE6_COL[i])c=i+1;return c;}   // columns open
+function tree6StatAdd(k,H){const D=TREE6[k];const o={};if(!D||!H)return o;const m=H.mast||0;o[D.main[0]]=(o[D.main[0]]||0)+Math.ceil(m/2);o[D.main[1]]=(o[D.main[1]]||0)+Math.floor(m/2);
+  const open=tree6Open(H);for(const [c,st] of Object.entries(H.mod6||{}))if(+c<=open&&STATS6.includes(st))o[st]=(o[st]||0)+TREE6_MOD;return o;}
+function tree6Why(k,H,tr,mast){const T=TREES[k][0];let sp=mast;for(const [id,r] of Object.entries(tr)){const n=treeNode(k,id);if(!n||r<0)return 'unknown talent';if(r>n.max)return 'already maxed';sp+=r;}
+  if(mast<0||mast>TREE6_BAR)return 'the mastery bar is full';if(sp>treePts(H))return 'no free points (2 per level)';
+  const open=(()=>{let c=0;for(let i=0;i<TREE6_COL.length;i++)if(mast>=TREE6_COL[i])c=i+1;return c;})();
+  for(const n of T.nodes){const r=tr[n.id]||0;if(!r)continue;if(n.c6>open)return `needs ${TREE6_COL[n.c6-1]} points in the mastery bar`;
+    for(const q of n.req6||[]){const Q=treeNode(k,q);if((tr[q]||0)<Q.max)return `needs ${Q.name} maxed first`;}}
+  return '';}
 function treeScaleTxt(t,R){t=t.replace(/^CAPSTONE:\s*/,'');if(!R||(!(R.max>1)&&(R.k||1)===1))return t;let done=0;
   return t.replace(/(\d+(?:\.\d+)?)/,m=>{done=1;return treeSer(+m,x=>String(Math.round(x*100)/100),R);}).replace(/ per rank/,'');}
 function treePartTxt(k,p,R){if(p.abil){const A=p.abil;return `NEW ACTIVE ${A.name} (${A.en?A.en+' energy, ':''}${A.cd}s): ${A.o.custom?CUST_TXT[A.o.custom]:ultTxt(A.o)}`;}
@@ -6113,13 +6182,13 @@ function treePartTxt(k,p,R){if(p.abil){const A=p.abil;return `NEW ACTIVE ${A.nam
   if(p.pasName&&p.eff)return 'PASSIVE '+p.pasName+': '+treeDesc(k,p.eff,1);
   if(p.ult){const U=p.ult,nm=a=>((CHAR[k].abilities||[]).find(z=>z.id===a)||{}).name||a;const ucd=U.o.cd||50;if(U.o.custom)return `ULTIMATE ${U.name} (no energy cost, ${ucd}s): ${CUST_TXT[U.o.custom]}`;return `ULTIMATE ${U.name} (no energy cost, ${ucd}s): ${U.o.refresh&&U.abs.length?'instantly brings back '+U.abs.map(nm).join(' and ')+', refills his energy, and ':''}${ultTxt(U.o)}`;}if(p.tal){const c=treeTalCard(k,p.tal);return c?String(c.txt).replace(/^CAPSTONE:\s*/,''):'';}
   const RR=Object.assign({},R||{max:1},{k:p.k||1});return p.txt?treeScaleTxt(p.txt,RR):treeDesc(k,p.eff,RR);}
-function treeTxt(k,n,cur){return n.parts.map(p=>treePartTxt(k,p,{max:n.max,cur})).filter(Boolean).join(' · ');}
+function treeTxt(k,n,cur){return n.parts.map(p=>p.tal&&p.tal.startsWith('fx:')?'✦ '+(TREE6_FX[p.tal.slice(3)]||''):treePartTxt(k,p,{max:n.max,cur})).filter(Boolean).join(' · ');}
 function treeOf(k){return TREES[k]||null;}
 function treeNode(k,id){const T=TREES[k];if(!T)return null;for(const B of T)for(const n of B.nodes)if(n.id===id)return n;return null;}
-function treeInit(H){if(!H)return;if(H.treeV!==5){H.treeV=5;H.tree={};H.tal=[];H.offer=null;H.pts={};}}   // 0.12.395: trees v3 (WoW-style), every point refunded
-function treeSpent(H){return Object.values(H.tree||{}).reduce((a,b)=>a+b,0);}
+function treeInit(H){if(!H)return;const V=H.tk&&TREE6[H.tk]?6:5;if(H.treeV!==V){H.treeV=V;H.tree={};H.tal=[];H.offer=null;H.pts={};H.mast=0;H.mod6={};}}   // 0.12.395: trees v3 (WoW-style), every point refunded
+function treeSpent(H){return Object.values(H.tree||{}).reduce((a,b)=>a+b,0)+(H.mast||0);}
 function treeBranchPts(k,H,bi){const T=TREES[k];if(!T)return 0;return T[bi].nodes.reduce((a,n)=>a+((H.tree||{})[n.id]||0),0);}
-function treePts(H){return Math.min(TREE_MAXPTS,Math.max(0,(H.lvl||1)-1));}
+function treePts(H){const per=H&&H.tk&&TREE6[H.tk]?2:1;return Math.min(TREE_MAXPTS*per,Math.max(0,((H.lvl||1)-1)*per));}
 /* returns '' when the tree is legal, otherwise the first reason it isn't */
 /* 0.12.400 (Kyle) every tree gets its own shape, and a hero's three trees never share one:
    0 = the main path down the middle, 1 = down the left with the side path on the right, 2 = down the right edge, staggered.
@@ -6144,7 +6213,7 @@ function treeShape(nodes,v,bi,SEC){const S=v==='again'?'again':TREE_SHAPES[v];
       const m=nodes.find(m=>m.row!==r&&!locked.has(m.id)&&![...treeKeys(m)].some(x=>others.has(x))&&![...mine].some(x=>rowKeys(m.row,m).has(x)));
       if(m){[n.row,m.row]=[m.row,n.row];[n.col,m.col]=[m.col,n.col];[n.id,m.id]=[m.id,n.id];break;}}}
   if(!S||S!=='again')treeShape(nodes,'again',bi,SEC);}
-function treeWhy(k,H,tr){const T=TREES[k];if(!T)return 'no tree';let sp=0;
+function treeWhy(k,H,tr){if(TREE6[k])return tree6Why(k,H,tr,H.mast||0);const T=TREES[k];if(!T)return 'no tree';let sp=0;
   for(const [id,r] of Object.entries(tr)){const n=treeNode(k,id);if(!n||r<0)return 'unknown talent';if(r>n.max)return 'already maxed';sp+=r;}
   if(sp>treePts(H))return 'no free points (1 per level)';
   for(let bi=0;bi<T.length;bi++){const N=T[bi].nodes;const R=id=>tr[id]||0;
@@ -6152,12 +6221,13 @@ function treeWhy(k,H,tr){const T=TREES[k];if(!T)return 'no tree';let sp=0;
       if(above<TREE_REQ[n.row-1])return `needs ${TREE_REQ[n.row-1]} points in ${T[bi].name} above tier ${n.row}`;
       if(n.req){const q=N.find(m=>m.id===n.req);if(q&&R(q.id)<q.max)return `needs ${q.max}/${q.max} in ${q.name}`;}}}
   return '';}
+function tree6Bar(k,H,d){treeInit(H);const m=(H.mast||0)+d;if(m<0)return false;if(tree6Why(k,H,H.tree||{},m))return false;H.mast=m;return true;}
 function treeCanWhy(k,H,id){treeInit(H);const n=treeNode(k,id);if(!n)return 'unknown talent';const tr=Object.assign({},H.tree);tr[id]=(tr[id]||0)+1;return treeWhy(k,H,tr);}
 function treeCan(k,H,id){return !treeCanWhy(k,H,id);}
 function treeAdd(k,H,id){if(!treeCan(k,H,id))return false;H.tree[id]=(H.tree[id]||0)+1;return true;}
 function treeCanRemove(k,H,id){const r=(H.tree||{})[id]||0;if(!r)return false;const tr=Object.assign({},H.tree);tr[id]--;if(!tr[id])delete tr[id];return !treeWhy(k,H,tr);}
 function treeRemove(k,H,id){if(!treeCanRemove(k,H,id))return false;H.tree[id]--;if(!H.tree[id])delete H.tree[id];return true;}
-function treeReset(H){H.tree={};}
+function treeReset(H){H.tree={};H.mast=0;H.mod6={};}
 
 
 /* 0.12.325 (Kyle) EVENTS. After every 3rd stage cleared (3, 6, 9, 12, 15, 18, ...) the team runs into an EVENT;
@@ -6328,12 +6398,12 @@ function ccImgRetry(){const im=this,n=(im._rt||0)+1;if(n>4||!im.src)return;im._r
   setTimeout(()=>{try{im.src=base+(base.includes('?')?'&':'?')+'rt='+n;}catch(e){}},[800,2500,6000,12000][n-1]);}
 const Image=function(w,h){const im=w!=null?new window.Image(w,h):new window.Image();im.addEventListener('error',ccImgRetry);return im;};
 {const P=CanvasRenderingContext2D.prototype;if(!P._ccSafe){P._ccSafe=1;const D=P.drawImage;P.drawImage=function(im){if(im&&im instanceof window.HTMLImageElement&&!(im.complete&&im.naturalWidth))return;return D.apply(this,arguments);};}}
-const IMG=new Image();IMG.src='crawl.png?v=1796236557';const BGI=new Image();BGI.src='crawl_bg.png?v=1796236557';
-const SP=ATLAS.sprites,BGA=ATLAS.bg,RES=ATLAS.res||1;const UNITS=ATLAS.units||{};const UIMG=new Image();UIMG.src='crawl_units.png?v=1796236557';const RAIN={f:{fw:5,fh:18,n:1,ax:2,ay:17,x:0,y:0,img:'rain'},s:{fw:5,fh:11,n:1,ax:2,ay:10,x:8,y:7,img:'rain'}};
+const IMG=new Image();IMG.src='crawl.png?v=1796236943';const BGI=new Image();BGI.src='crawl_bg.png?v=1796236943';
+const SP=ATLAS.sprites,BGA=ATLAS.bg,RES=ATLAS.res||1;const UNITS=ATLAS.units||{};const UIMG=new Image();UIMG.src='crawl_units.png?v=1796236943';const RAIN={f:{fw:5,fh:18,n:1,ax:2,ay:17,x:0,y:0,img:'rain'},s:{fw:5,fh:11,n:1,ax:2,ay:10,x:8,y:7,img:'rain'}};
 const CAMPF={fw:34,fh:40,ax:17,ay:37,y:0,img:'camp'};
-const XIMG={cityob:new Image(),cars:new Image(),cultist:new Image(),tentacle:new Image(),robot:new Image(),obst:new Image(),lumberjack:new Image(),camp:new Image(),druid:new Image(),tornado:new Image(),vine:new Image(),thorn:new Image(),rain:new Image(),flannel:new Image(),alchemist:new Image(),boom:new Image(),pal:new Image(),chibi:new Image(),wave:new Image(),archer:new Image()};XIMG.archer.src='crawl_archer.png?v=1796236557';XIMG.wave.src='crawl_wave.png?v=1796236557';XIMG.chibi.src='crawl_chibi.png?v=1796236557';XIMG.flannel.src='crawl_flannel.png?v=1796236557';XIMG.alchemist.src='crawl_alch.png?v=1796236557';XIMG.jp=new Image();XIMG.jp.src='crawl_jp.png?v=1796236557';XIMG.eng=new Image();XIMG.eng.src='crawl_eng.png?v=1796236557';XIMG.shoshi=new Image();XIMG.shoshi.src='crawl_shoshi.png?v=1796236557';XIMG.teeg=new Image();XIMG.teeg.src='crawl_teeg.png?v=1796236557';XIMG.seekyle=new Image();XIMG.seekyle.src='crawl_seekyle.png?v=1796236557';XIMG.kids=new Image();XIMG.kids.src='crawl_kids.png?v=1796236557';XIMG.gear=new Image();XIMG.gear.src='crawl_gear.png?v=1796236557';XIMG.portals=new Image();XIMG.portals.src='crawl_portals.png?v=1796236557';XIMG.skel=new Image();XIMG.skel.src='crawl_skel.png?v=1796236557';XIMG.knight=new Image();XIMG.knight.src='crawl_knight.png?v=1796236557';XIMG.strike=new Image();XIMG.strike.src='crawl_strike.png?v=1796236557';XIMG.soldier=new Image();XIMG.soldier.src='crawl_soldier.png?v=1796236557';XIMG.bghood=new Image();XIMG.bghood.src='crawl_bg_hood.png?v=1796236557';XIMG.bloater=new Image();XIMG.hazmat=new Image();XIMG.hazmat.src='crawl_hazmat.png?v=1796236557';XIMG.bloater.src='crawl_bloater.png?v=1796236557';XIMG.screamer=new Image();XIMG.screamer.src='crawl_screamer.png?v=1796236557';XIMG.tengu=new Image();XIMG.tengu.src='crawl_tengu.png?v=1796236557';XIMG.flame=new Image();XIMG.flame.src='crawl_flame.png?v=1796236557';XIMG.rain.src='crawl_rain.png?v=1796236557';XIMG.druid.src='crawl_druid.png?v=1796236557';XIMG.camp.src='crawl_campfire.png?v=1796236557';XIMG.lumberjack.src='crawl_lumberjack.png?v=1796236557';XIMG.tornado.src='crawl_fx_tornado.png?v=1796236557';XIMG.broodbot=new Image();XIMG.broodbot.src='crawl_broodbot.png?v=1796236557';XIMG.bub=new Image();XIMG.bub.src='crawl_bub.png?v=1796236557';XIMG.vine.src='crawl_fx_vine.png?v=1796236557';XIMG.thorn.src='crawl_fx_thorn.png?v=1796236557';
+const XIMG={cityob:new Image(),cars:new Image(),cultist:new Image(),tentacle:new Image(),robot:new Image(),obst:new Image(),lumberjack:new Image(),camp:new Image(),druid:new Image(),tornado:new Image(),vine:new Image(),thorn:new Image(),rain:new Image(),flannel:new Image(),alchemist:new Image(),boom:new Image(),pal:new Image(),chibi:new Image(),wave:new Image(),archer:new Image()};XIMG.archer.src='crawl_archer.png?v=1796236943';XIMG.wave.src='crawl_wave.png?v=1796236943';XIMG.chibi.src='crawl_chibi.png?v=1796236943';XIMG.flannel.src='crawl_flannel.png?v=1796236943';XIMG.alchemist.src='crawl_alch.png?v=1796236943';XIMG.jp=new Image();XIMG.jp.src='crawl_jp.png?v=1796236943';XIMG.eng=new Image();XIMG.eng.src='crawl_eng.png?v=1796236943';XIMG.shoshi=new Image();XIMG.shoshi.src='crawl_shoshi.png?v=1796236943';XIMG.teeg=new Image();XIMG.teeg.src='crawl_teeg.png?v=1796236943';XIMG.seekyle=new Image();XIMG.seekyle.src='crawl_seekyle.png?v=1796236943';XIMG.kids=new Image();XIMG.kids.src='crawl_kids.png?v=1796236943';XIMG.gear=new Image();XIMG.gear.src='crawl_gear.png?v=1796236943';XIMG.portals=new Image();XIMG.portals.src='crawl_portals.png?v=1796236943';XIMG.skel=new Image();XIMG.skel.src='crawl_skel.png?v=1796236943';XIMG.knight=new Image();XIMG.knight.src='crawl_knight.png?v=1796236943';XIMG.strike=new Image();XIMG.strike.src='crawl_strike.png?v=1796236943';XIMG.soldier=new Image();XIMG.soldier.src='crawl_soldier.png?v=1796236943';XIMG.bghood=new Image();XIMG.bghood.src='crawl_bg_hood.png?v=1796236943';XIMG.bloater=new Image();XIMG.hazmat=new Image();XIMG.hazmat.src='crawl_hazmat.png?v=1796236943';XIMG.bloater.src='crawl_bloater.png?v=1796236943';XIMG.screamer=new Image();XIMG.screamer.src='crawl_screamer.png?v=1796236943';XIMG.tengu=new Image();XIMG.tengu.src='crawl_tengu.png?v=1796236943';XIMG.flame=new Image();XIMG.flame.src='crawl_flame.png?v=1796236943';XIMG.rain.src='crawl_rain.png?v=1796236943';XIMG.druid.src='crawl_druid.png?v=1796236943';XIMG.camp.src='crawl_campfire.png?v=1796236943';XIMG.lumberjack.src='crawl_lumberjack.png?v=1796236943';XIMG.tornado.src='crawl_fx_tornado.png?v=1796236943';XIMG.broodbot=new Image();XIMG.broodbot.src='crawl_broodbot.png?v=1796236943';XIMG.bub=new Image();XIMG.bub.src='crawl_bub.png?v=1796236943';XIMG.vine.src='crawl_fx_vine.png?v=1796236943';XIMG.thorn.src='crawl_fx_thorn.png?v=1796236943';
 const TORN={fw:96,fh:96,n:16,ax:48,ay:90,x:0,y:0,img:'tornado',art:1},VINE={fw:260,fh:116,n:7,ax:130,ay:110,x:0,y:0,img:'vine',art:1};
-const THORNS=[[0,35,53],[37,67,79],[106,36,82],[144,87,74]].map(([x,w,h])=>({fw:w,fh:h,n:1,ax:w/2,ay:81,x,y:82-h,img:'thorn',art:1}));XIMG.pal.src='crawl_pal.png?v=1796236557';XIMG.axe=new Image();XIMG.axe.src='crawl_axe.png?v=1796236557';XIMG.fxp=new Image();XIMG.fxp.src='crawl_fxpack.png?v=1796236557';XIMG.nest=new Image();XIMG.nest.src='crawl_mgnest.png?v=1796236557';XIMG.dog=new Image();XIMG.dog.src='crawl_dog.png?v=1796236557';XIMG.bat=new Image();XIMG.bat.src='crawl_bat.png?v=1796236557';XIMG.edward=new Image();XIMG.edward.src='crawl_edward.png?v=1796236557';XIMG.cheez=new Image();XIMG.cheez.src='crawl_cheez.png?v=1796236557';XIMG.chumboom=new Image();XIMG.chumboom.src='crawl_chumboom.png?v=1796236557';XIMG.cheezhorse=new Image();XIMG.cheezhorse.src='crawl_cheezhorse.png?v=1796236557';XIMG.obst.src='crawl_obst.png?v=1796236557';XIMG.cityob.src='crawl_cityob.png?v=1796236557';XIMG.cars.src='crawl_cars.png?v=1796236557';XIMG.robot.src='crawl_robot.png?v=1796236557';XIMG.cultist.src='crawl_cultist.png?v=1796236557';XIMG.tentacle.src='crawl_tentacle.png?v=1796236557';XIMG.boom.src='crawl_boom.png?v=1796236557';XIMG.firearrow=new Image();XIMG.firearrow.src='crawl_firearrow.png?v=1796236557';
+const THORNS=[[0,35,53],[37,67,79],[106,36,82],[144,87,74]].map(([x,w,h])=>({fw:w,fh:h,n:1,ax:w/2,ay:81,x,y:82-h,img:'thorn',art:1}));XIMG.pal.src='crawl_pal.png?v=1796236943';XIMG.axe=new Image();XIMG.axe.src='crawl_axe.png?v=1796236943';XIMG.fxp=new Image();XIMG.fxp.src='crawl_fxpack.png?v=1796236943';XIMG.nest=new Image();XIMG.nest.src='crawl_mgnest.png?v=1796236943';XIMG.dog=new Image();XIMG.dog.src='crawl_dog.png?v=1796236943';XIMG.bat=new Image();XIMG.bat.src='crawl_bat.png?v=1796236943';XIMG.edward=new Image();XIMG.edward.src='crawl_edward.png?v=1796236943';XIMG.cheez=new Image();XIMG.cheez.src='crawl_cheez.png?v=1796236943';XIMG.chumboom=new Image();XIMG.chumboom.src='crawl_chumboom.png?v=1796236943';XIMG.cheezhorse=new Image();XIMG.cheezhorse.src='crawl_cheezhorse.png?v=1796236943';XIMG.obst.src='crawl_obst.png?v=1796236943';XIMG.cityob.src='crawl_cityob.png?v=1796236943';XIMG.cars.src='crawl_cars.png?v=1796236943';XIMG.robot.src='crawl_robot.png?v=1796236943';XIMG.cultist.src='crawl_cultist.png?v=1796236943';XIMG.tentacle.src='crawl_tentacle.png?v=1796236943';XIMG.boom.src='crawl_boom.png?v=1796236943';XIMG.firearrow=new Image();XIMG.firearrow.src='crawl_firearrow.png?v=1796236943';
 const WAVE={fw:110,fh:68,n:1,ax:48,ay:63,x:0,y:0,img:'wave'};   // Wave Dash energy wave (3 flickering frames)
 const BOOM={fw:128,fh:131,n:15,ax:64,ay:128,x:0,y:0,img:'boom',art:1};   // explosion frames from Kyle's sheet (15 frames, half size)
 const ART_SCALE=21/152;   // full-detail character art drawn at the in-game size Kyle liked (his 152px-tall art = 21 world px)
@@ -6368,7 +6438,7 @@ function musicStop(){try{if(BGM)BGM.pause();}catch(e){}}
 /* 0.12.310 recorded clips (Tee_Grizzle): decoded once, played through the same AudioContext as the synth sounds */
 const SAMP={teeg1:{src:'crawl_teeg1',off:.34},teeg2:{src:'crawl_teeg2',off:0},teeg3:{src:'crawl_teeg3',off:0},jp1:{src:'crawl_jp1',off:0},kidhowl:{src:'crawl_kidhowl',off:0},leiftag:{src:'crawl_leiftag',off:0}};   /* 0.12.394: the boys' howl, Leif's "tag!" */   /* 0.12.380: Tee's Pistol_Play line, JP's No_Scope line */
 function sampLoad(k){const S=SAMP[k];if(!S||S.buf||S.loading||!AC)return;S.loading=1;const ext=(new Audio()).canPlayType('audio/ogg; codecs="vorbis"')?'.ogg':'.mp3';
-  fetch(S.src+ext+'?v=1796236557').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b,d=>{S.buf=d;},()=>{})).catch(()=>{});}
+  fetch(S.src+ext+'?v=1796236943').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b,d=>{S.buf=d;},()=>{})).catch(()=>{});}
 function sampPlay(k,off,vol,soft){const S=SAMP[k];if(!S)return;if(!S.buf){sampLoad(k);return;}const src=AC.createBufferSource(),g=AC.createGain();src.buffer=S.buf;g.gain.value=vol==null?.55:vol;
   if(soft){const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=soft;lp.Q.value=.5;src.playbackRate.value=.94+Math.random()*.1;src.connect(lp);lp.connect(g);}else src.connect(g);g.connect(AC.destination);src.start(0,off==null?S.off:off);}   /* 0.12.329 (Kyle: a bit less annoying): Tee's clips play softer, muffled (low-pass) and with a little pitch wobble */
 function sfx(k,o){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;
@@ -7844,7 +7914,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.564</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.565</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -8108,7 +8178,7 @@ function showKennelBook(run){let ov=document.getElementById('cc-kbook');if(ov)ov
   ovHost().appendChild(ov);ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-kbx]'))ov.remove();};
   ov.querySelectorAll('[data-kpick]').forEach(b=>b.onclick=()=>{const [i,c,n]=b.dataset.kpick.split('|');const D=dogPrefs(run)[+i];D[c]=D[c]===n?null:n;try{persist();}catch(e){}const sc=ov.querySelector('.kb-box').scrollTop;showKennelBook(run);const nb=document.querySelector('#cc-kbook .kb-box');if(nb)nb.scrollTop=sc;});
   ov.querySelectorAll('[data-dogskin]').forEach(cv=>{const A=(UNITS[cv.dataset.dogskin]||{}).idle;if(!A)return;const draw=()=>{const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,124,68);x.drawImage(XIMG.dog,A.x,A.y,A.fw,A.fh,0,0,124,68);};if(XIMG.dog.complete)draw();else XIMG.dog.addEventListener('load',draw,{once:true});});}
-const DENBG=new Image();DENBG.src='crawl_denbg.png?v=1796236557';const DENFG=new Image();DENFG.src='crawl_denfg.png?v=1796236557';   /* 0.12.546 (Kyle): the Hideout den */
+const DENBG=new Image();DENBG.src='crawl_denbg.png?v=1796236943';const DENFG=new Image();DENFG.src='crawl_denfg.png?v=1796236943';   /* 0.12.546 (Kyle): the Hideout den */
 function denScene(host,run,picks,givers,onPick){const keys=picks.map(p=>p[0]);const W=171,H=96,top=CFG.H-H;host.style.position='relative';const c=document.createElement('canvas');c.className='cc-fire';c.style.display='block';c.width=W*RES;c.height=H*RES;host.appendChild(c);
   const x=c.getContext('2d');let g;try{const r2=newRun(keys.slice(),null);r2.stage=run.stage;r2.prestige=run.prestige||0;g=new Game({run:r2,slot:null,demo:true,W});}catch(e){c.remove();return;}
   g.enemies=[];g.obst=[];g.mines=[];g.bomblets=[];g.crates=[];g.loot=[];g.proj=[];g.fx=[];g.texts=[];g.pets=[];g.bgImg=DENBG;
@@ -8186,6 +8256,67 @@ function campScene(host,run){const W=171,H=96;const c=document.createElement('ca
 function treeHL(t){return esc(t).replace(/⟦([^⟧]*)⟧/g,'<b class="tq-on">$1</b>');}
 /* 0.12.395 (Kyle) TALENTS v3: laid out like the old WoW talent calculator. Three trees side by side, each on its own painted backdrop,
    7 tiers x 4 columns of square talent buttons with a rank badge (0/5). Gold arrows show which talent unlocks which. */
+/* 0.12.565 (Kyle) the v6 sideways tree: mastery bar with module slots on top, 8 columns that scroll sideways, chains drawn as lines */
+function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.background='linear-gradient(180deg,#160b20,#07040b)';
+  if(!document.getElementById('cc-tree6-css')){const st=document.createElement('style');st.id='cc-tree6-css';st.textContent=`
+    #cc-tree .t6cols{display:flex;gap:10px;padding:10px 12px 14px;position:relative;min-width:max-content}
+    #cc-tree .t6col{display:flex;flex-direction:column;gap:12px;align-items:center;min-width:64px;padding:6px 4px 10px;border-radius:10px;border:1px solid #2e2240;background:#0c0812aa;position:relative;z-index:1}
+    #cc-tree .t6col.lock{opacity:.45}
+    #cc-tree .t6col h5{margin:0;font:700 10px monospace;color:#c9b8e0;text-align:center;white-space:nowrap}
+    #cc-tree .t6bar{position:relative;height:16px;border-radius:8px;background:#1a1024;border:1px solid #4a3e58;overflow:visible;flex:1}
+    #cc-tree .t6fill{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:linear-gradient(90deg,#7a2bd8,#c890ff)}
+    #cc-tree .t6tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:#ffd23f}
+    #cc-tree .t6mod{position:absolute;top:20px;transform:translateX(-50%);font:700 10px monospace;padding:2px 5px;border-radius:6px;border:1px solid #4a3e58;background:#120a18;color:#9d8fb0;cursor:pointer;white-space:nowrap}
+    #cc-tree .t6mod.open{border-color:#a6ff2e;color:#a6ff2e}#cc-tree .t6mod.set{border-color:#ffd23f;color:#ffd23f}
+    #cc-tree .tt.k-mild{border-radius:50%;border-color:#7ad8ff}#cc-tree .tt.k-big{border-radius:50%;width:calc(var(--ts,46px)*1.15);height:calc(var(--ts,46px)*1.15)}
+    #cc-tree .tt.k-add{border-style:dashed}#cc-tree .tt.k-act{border-color:#ff9a3a}`;document.head.appendChild(st);}
+  const onRs=()=>draw();window.addEventListener('resize',onRs);
+  const close=()=>{ov.remove();window.removeEventListener('resize',onRs);showCamp();};
+  const draw=()=>{const tr=L.tree||{},fr=talFree(L),tot=treePts(L),m=L.mast||0,open=tree6Open(L);const nm=(CHAR[k]||{}).name||k;const OW=ov.clientWidth||window.innerWidth;const sm=OW<700;
+    ov.style.setProperty('--ts',(sm?40:46)+'px');
+    const SS=heroStats(k,L,null);
+    const tile=n=>{const rk=tr[n.id]||0,can=rk<n.max&&treeCan(k,L,n.id);const lock=n.c6>open;
+      const cls=['tt','k-'+n.kind6,rk?'got':'',rk>=n.max?'full':'',can&&fr?'can':'',(!rk&&!can)?'off':'',sel===n.id?'sel':''].filter(Boolean).join(' ');
+      return `<div class="${cls}" data-n="${n.id}" title="${esc(n.name)}">${n.icon}<span class="trk">${rk}/${n.max}</span></div>`;};
+    const cols=[];for(let c=1;c<=8;c++){const N=T.nodes.filter(n=>n.c6===c);cols.push(`<div class="t6col${c>open?' lock':''}"><h5>${c>open?'🔒 '+TREE6_COL[c-1]:'Tier '+c}</h5>${N.map(tile).join('')}</div>`);}
+    const ticks=TREE6_COL.slice(1).map((q,i)=>{const c=i+2,x=q/TREE6_BAR*100,st=(L.mod6||{})[c],on=m>=q;return `<div class="t6tick" style="left:${x}%"></div><div class="t6mod ${st?'set':on?'open':''}" data-mod="${c}" style="left:${x}%" title="Module: tap to pick a stat for +${TREE6_MOD}">${st?st+' +'+TREE6_MOD:on?'＋ pick':'🔒'}</div>`;}).join('');
+    const N=sel&&treeNode(k,sel);let info=`<div class="cc-sub" style="font-size:12px;text-align:center;padding:6px">Fill the <b>mastery bar</b> for stats (+1 ${D.main.join('/')}) and to open columns; each yellow tick opens a <b>module</b> (pick any stat, +${TREE6_MOD}). Tap a talent to read it, tap again or + to add a point. Lines mean "max this first".</div>`;
+    if(N){const rk=tr[N.id]||0,why=rk>=N.max?'':treeCanWhy(k,L,N.id),cr=treeCanRemove(k,L,N.id);const kind={act:'New active',pas:'Passive',tal:'Talent',add:`${(CHAR[k]||{}).name||k}-only add-on`,cap:'Capstone',mild:'Mild ultimate',big:'Ultimate'}[N.kind6]||'Talent';
+      const reqs=(N.req6||[]).map(q=>{const Q=treeNode(k,q);return `${Q.icon} ${esc(Q.name)} ${(tr[q]||0)}/${Q.max}`;}).join(' + ');
+      info=`<div style="display:flex;gap:10px;align-items:flex-start"><div style="font-size:30px;line-height:1">${N.icon}</div><div style="flex:1;min-width:0">
+        <div style="font-weight:800;color:${N.maj?'#ffd23f':'#e8dff5'}">${esc(N.name.replace(/_/g,' '))} <span style="font:700 11px monospace;color:#9d8fb0">Rank ${rk}/${N.max}</span> <span class="cc-sub" style="font-size:10.5px">${kind} · Tier ${N.c6}</span></div>
+        <div style="font-size:12.5px;line-height:1.4;margin-top:2px">${treeHL(treeTxt(k,N,rk||1))}</div>
+        ${reqs?`<div style="font-size:11px;color:#c9b8e0;margin-top:3px">➜ Needs maxed: ${reqs}</div>`:''}
+        ${why?`<div style="font-size:11px;color:#ff9ab8;margin-top:3px">⚠ ${esc(why)}</div>`:''}</div>
+        <div style="display:flex;flex-direction:column;gap:4px"><button class="cc-btn go" data-add ${rk<N.max&&!why?'':'disabled'} style="min-width:46px;font-size:16px">+</button><button class="cc-btn" data-rm ${cr?'':'disabled'} style="min-width:46px;font-size:16px">−</button></div></div>`;}
+    const sx=(ov.querySelector('.t6sc')||{}).scrollLeft||0,sy=(ov.querySelector('.tsc')||{}).scrollTop||0;
+    ov.innerHTML=`<div class="tsc" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;color:#e8dff5;display:flex;flex-direction:column">
+      <div style="position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:8px 10px;background:linear-gradient(180deg,#1a0f24,#1a0f24ee);border-bottom:1px solid #33264a">
+        <div style="flex:1;min-width:0"><b style="font-size:${sm?14:17}px;text-shadow:0 0 10px #a6ff2e66">🌳 ${esc(nm)} · Talents</b><div class="cc-sub" style="font-size:${sm?10:12}px">LV ${L.lvl||1} · <b style="color:#a6ff2e">${fr}</b> of ${tot} points free (2 a level) · Mastery ${m}/${TREE6_BAR}</div></div>
+        <button class="cc-btn" data-treset ${treeSpent(L)?'':'disabled'} style="font-size:${sm?11:13}px">↺ Reset</button>
+        <button class="cc-btn go" data-tclose title="Close" style="min-width:40px;font-size:18px;line-height:1">✕</button></div>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:6px 12px 0;font:700 11px monospace;text-align:center">${STATS6.map((n,i)=>{const b=SS.base[i],t=SS.tot[n];return `<span style="background:#2a1a3a;border-radius:4px;padding:2px 0;color:#d8cce8" title="${esc(STAT6_TIP[n])}">${n} ${t}${t>b?`<b style="color:#a6ff2e"> +${t-b}</b>`:''}</span>`;}).join('')}</div>
+      <div style="display:flex;align-items:center;gap:8px;padding:10px 12px 26px"><button class="cc-btn" data-bm ${m>0?'':'disabled'} style="min-width:34px">−</button><div class="t6bar"><div class="t6fill" style="width:${m/TREE6_BAR*100}%"></div>${ticks}</div><button class="cc-btn go" data-bp ${fr&&m<TREE6_BAR?'':'disabled'} style="min-width:34px">+</button></div>
+      <div class="t6sc" style="overflow-x:auto;-webkit-overflow-scrolling:touch;position:relative"><svg class="t6lines" style="position:absolute;left:0;top:0;pointer-events:none;z-index:2"></svg><div class="t6cols">${cols.join('')}</div></div>
+      <div style="flex:1"></div>
+      <div style="position:sticky;bottom:0;z-index:5;border-top:1px solid #33264a;background:#0c0711f2;padding:8px 12px;min-height:56px">${info}</div></div>`;
+    const scE=ov.querySelector('.t6sc');if(scE)scE.scrollLeft=sx;const sv=ov.querySelector('.tsc');if(sv)sv.scrollTop=sy;
+    ov.querySelectorAll('[data-n]').forEach(e=>{e.onclick=()=>{const id=e.dataset.n;if(sel===id){if(treeAdd(k,L,id)){sfx('level');persist();}}sel=id;draw();};e.oncontextmenu=ev=>{ev.preventDefault();sel=e.dataset.n;if(treeRemove(k,L,sel))persist();draw();};});
+    ov.querySelectorAll('[data-mod]').forEach(e=>e.onclick=()=>{const c=+e.dataset.mod;if((L.mast||0)<TREE6_COL[c-1])return;L.mod6=L.mod6||{};const cur=L.mod6[c];const i=cur?STATS6.indexOf(cur)+1:0;if(i>=STATS6.length)delete L.mod6[c];else L.mod6[c]=STATS6[i];persist();draw();});
+    const bp=ov.querySelector('[data-bp]');if(bp)bp.onclick=()=>{if(tree6Bar(k,L,1)){sfx('level');persist();}draw();};
+    const bm=ov.querySelector('[data-bm]');if(bm)bm.onclick=()=>{if(tree6Bar(k,L,-1))persist();draw();};
+    const ad=ov.querySelector('[data-add]');if(ad)ad.onclick=()=>{if(treeAdd(k,L,sel)){sfx('level');persist();}draw();};
+    const rm=ov.querySelector('[data-rm]');if(rm)rm.onclick=()=>{if(treeRemove(k,L,sel))persist();draw();};
+    ov.querySelector('[data-treset]').onclick=()=>{treeReset(L);persist();draw();};
+    ov.querySelector('[data-tclose]').onclick=close;
+    requestAnimationFrame(lines);};
+  const lines=()=>{const sc=ov.querySelector('.t6sc'),svg=ov.querySelector('.t6lines'),wrap=ov.querySelector('.t6cols');if(!sc||!svg||!wrap)return;const tr=L.tree||{};
+    svg.setAttribute('width',wrap.scrollWidth);svg.setAttribute('height',wrap.scrollHeight);svg.style.width=wrap.scrollWidth+'px';svg.style.height=wrap.scrollHeight+'px';
+    const P=id=>{const e=wrap.querySelector(`[data-n="${id}"]`);if(!e)return null;let x=0,y=0,q=e;while(q&&q!==sc){x+=q.offsetLeft;y+=q.offsetTop;q=q.offsetParent;}return {x:x+e.offsetWidth/2,y:y+e.offsetHeight/2,l:x,r:x+e.offsetWidth};};
+    let h='';for(const n of T.nodes)for(const q of n.req6||[]){const a=P(q),b=P(n.id);if(!a||!b)continue;const Q=treeNode(k,q);const on=(tr[q]||0)>=Q.max;const c=on?'#ffd23f':'#8a7a9c';
+      const d=`M${a.r+2},${a.y} C${(a.r+b.l)/2},${a.y} ${(a.r+b.l)/2},${b.y} ${b.l-6},${b.y}`;h+=`<path d="${d}" stroke="#000" stroke-width="5" fill="none" opacity=".6"/><path d="${d}" stroke="${c}" stroke-width="2.5" fill="none"/><circle cx="${b.l-5}" cy="${b.y}" r="3" fill="${c}"/>`;}
+    svg.innerHTML=h;};
+  ov.onclick=e=>{if(e.target===ov)close();};ovHost().appendChild(ov);draw();}
 function showTree(k){const s=SLOT(),L=s&&s.heroes[k];if(!L)return;L.tk=k;treeInit(L);const T=treeOf(k);if(!T)return;let ov=document.getElementById('cc-tree');if(ov)ov.remove();
   ov=document.createElement('div');ov.id='cc-tree';ov.style.cssText='position:fixed;inset:0;z-index:9000;background:radial-gradient(ellipse at 50% 20%,rgba(60,20,90,.55),rgba(4,2,8,.96));overflow:hidden';   /* 0.12.501 (Kyle): full screen, all three trees at once, scrolls, close in the top-right corner (works on the flipped screen too) */
   if(!document.getElementById('cc-tree-css3')){const st=document.createElement('style');st.id='cc-tree-css3';st.textContent=`
@@ -8208,6 +8339,7 @@ function showTree(k){const s=SLOT(),L=s&&s.heroes[k];if(!L)return;L.tk=k;treeIni
     #cc-tree .tt.got .trk{color:#ffd23f;border-color:#ffd23f88}
     #cc-tree .ttab{flex:1;padding:6px;border-radius:8px;border:1px solid #3a2e48;background:#120a18;color:#e8dff5;font-weight:700;cursor:pointer}
     #cc-tree .ttab.on{border-color:#a6ff2e;color:#a6ff2e;box-shadow:0 0 10px #a6ff2e55}`;document.head.appendChild(st);}
+  if(TREE6[k]){showTree6(k,L,ov);return;}
   let sel=null,tab=0;
   const draw=()=>{const fr=talFree(L),tot=treePts(L);const nm=(CHAR[k]||{}).name||k;const narrow=false;const tr=L.tree||{};const OW=ov.clientWidth||window.innerWidth;const colW=(Math.min(OW,1100)-28)/3;ov.style.setProperty('--ts',Math.max(24,Math.min(46,Math.floor(colW/4-8)))+'px');const sm=OW<700;
     const tile=n=>{const rk=tr[n.id]||0,can=rk<n.max&&treeCan(k,L,n.id);const off=!rk&&!can;
@@ -8215,7 +8347,7 @@ function showTree(k){const s=SLOT(),L=s&&s.heroes[k];if(!L)return;L.tk=k;treeIni
       return `<div class="${cls}" data-n="${n.id}" title="${esc(n.name)}" style="grid-row:${n.row};grid-column:${'abcd'.indexOf(n.col)+1}">${n.icon}<span class="trk">${rk}/${n.max}</span></div>`;};
     const col=(B,bi)=>{const bp=treeBranchPts(k,L,bi);const nxt=TREE_REQ.find(q=>q>bp);
       return `<div class="tbr" data-bi="${bi}" style="flex:1 1 0;min-width:0;max-width:340px;position:relative;border:2px solid #3a2e4a;border-radius:12px;overflow:hidden;box-shadow:0 0 18px #000c;
-          background:linear-gradient(180deg,#0006,#000a 70%),url(crawl_talbg.png?v=1796236557) ${-(B.bg||0)*100}% 0/900% 100%;image-rendering:pixelated">
+          background:linear-gradient(180deg,#0006,#000a 70%),url(crawl_talbg.png?v=1796236943) ${-(B.bg||0)*100}% 0/900% 100%;image-rendering:pixelated">
         <svg class="tlines" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0"></svg>
         <div style="position:relative;z-index:1;text-align:center;font-weight:800;color:#ffe9a8;letter-spacing:.5px;padding-top:6px;text-shadow:0 1px 3px #000;font-size:${sm?11:14}px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${B.icon} ${esc(B.name)}</div>
         <div style="position:relative;z-index:1;font-size:9.5px;text-align:center;color:#c9b8e0;text-shadow:0 1px 2px #000">${bp} point${bp===1?'':'s'} · ${nxt!=null?`next tier at ${nxt}`:'every tier open'}</div>
@@ -8261,7 +8393,7 @@ function showTree(k){const s=SLOT(),L=s&&s.heroes[k];if(!L)return;L.tk=k;treeIni
 /* 0.12.338 (Kyle) GEAR screen: 3 slots per hero (Weapon / Armor / Trinket), a stash, free swaps. Tap anything to see it in full
    (no hover needed). Spare parts raise an item a quality tier (Rusted -> plain -> Fine -> Masterwork); scrapping gives parts back. */
 function gearIcon(it,sz){const D=gearDef(it);if(!D)return '';sz=sz||32;const k=sz/32;const R=GEAR_RAR[D.r];
-  return `<span style="display:inline-block;width:${sz}px;height:${sz}px;background:url(crawl_gear.png?v=1796236557) ${-(D.id%16)*sz}px ${-Math.floor(D.id/16)*sz}px/${512*k}px auto;image-rendering:pixelated;filter:drop-shadow(0 0 3px ${R.c}aa)${it.q===0?' sepia(.7) saturate(.6)':''}"></span>`;}
+  return `<span style="display:inline-block;width:${sz}px;height:${sz}px;background:url(crawl_gear.png?v=1796236943) ${-(D.id%16)*sz}px ${-Math.floor(D.id/16)*sz}px/${512*k}px auto;image-rendering:pixelated;filter:drop-shadow(0 0 3px ${R.c}aa)${it.q===0?' sepia(.7) saturate(.6)':''}"></span>`;}
 function showGear(k0){const s=SLOT();if(!s)return;const run=s.run;const team=(run&&run.team)||[k0];let k=k0;let sel=null,filt='all';gearSlot(s);
   let ov=document.getElementById('cc-gear');if(ov)ov.remove();ov=document.createElement('div');ov.id='cc-gear';
   ov.style.cssText='position:fixed;inset:0;z-index:9000;background:radial-gradient(ellipse at 50% 20%,rgba(40,30,70,.6),rgba(4,2,8,.96));overflow:hidden';   /* 0.12.501 (Kyle): full screen and scrollable, close in the top-right (works on the flipped screen too) */
