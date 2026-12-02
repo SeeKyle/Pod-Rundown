@@ -4764,12 +4764,19 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
         (this.founds=this.founds||[]).push({k:'mgnest',x:nx,gy:T.gy,pct:0,owner:h,t:0,W:{k:'mgnest',tier:h.nestKit,A:Object.assign({depth:8,behind:40,tier:h.nestKit},NEST_T[h.nestKit])}});h.nestKit=0;
         this.fx.push({k:'puff',x:T.x,y:T.gy-2,t:0,life:.6,s:1.4});this.text(T.x,T.gy-34,'MG NEST FOUNDATION','#d8c08a');continue;}
       if((h.sbCd||0)>this.t)continue;h.sbCd=this.t+.4;
+      /* 0.12.585 (Kyle): get it up just BEFORE a wave arrives. Waves come in at set distances (this.clusters[].at), and the team marches
+         about 18-32 a second, so when the next wave is ~6s of marching away (or is coming in now) he sets the nest down 60-70% of the way
+         across the screen in the middle lane, where its spray covers every lane. */
+      {const C0=this.clusters&&this.clusters.find(c=>c.left>0);const away=C0?C0.at-this.dist:1e9,lead=6*Math.max(18,this.scroll||25);
+        const haveNest=(this.blds||[]).some(b=>b.k==='mgnest'&&b.hp>0&&b.x>this.W*.4)||(this.founds||[]).some(f=>f.k==='mgnest');
+        if(C0&&!haveNest&&away<=lead&&!this.exiting){const hx=this.heroX(h),lo=Math.max(hx+18,this.W*.6),hi=this.W*.7;const tx=lo<hi?this.openSpot(this.W*.65,20,lo,hi):null;
+          if(tx!=null){h.nestThrow={t:0,x:tx,gy:LANES[2]};h.animM=.5;h.face=1;Comms.bubble(this,h,Comms.pick(['Wave incoming, nest goes here!','Set the gun up, they\'re coming!','Build the nest, quick!']),true);this.ev('whoosh',{});continue;}}}
       const hx=this.heroX(h),live=this.enemies.filter(e=>!e.dead&&!e.fly&&!e.boss&&e.x<this.W+30&&e.x>hx+20);let best=null;
       for(let li=0;li<LANES.length;li++){const l=LANES[li],ln=live.filter(e=>Math.abs((e.gy!=null?e.gy:this.G)-l)<=8);if(!ln.length)continue;
         const front=Math.min(...ln.map(e=>e.x)),close=ln.filter(e=>e.x-hx<110).length;
         if((ln.length>=(this.dist>this.st.len*.6?3:4)||close>=3)&&(!best||ln.length>best.n))best={l,n:ln.length,front};}
       if(!best)continue;if((this.blds||[]).some(b=>b.k==='mgnest'&&b.hp>0&&b.x>hx)||(this.founds||[]).some(f=>f.k==='mgnest'))continue;
-      const tx0=Math.min(hx+70,this.W*.6,best.front-30);if(tx0<hx+18)continue;const tx=this.openSpot(tx0,20,hx+18,best.front-20);if(tx==null)continue;   /* 0.12.491: aim at clear ground only */   /* 0.12.424: close enough to build and man */
+      const tx0=Math.min(this.W*.65,best.front-30);if(tx0<hx+18)continue;const tx=this.openSpot(tx0,20,hx+18,Math.min(this.W*.7,best.front-20));   /* 0.12.585: 60-70% across when it can */if(tx==null)continue;   /* 0.12.491: aim at clear ground only */   /* 0.12.424: close enough to build and man */
       h.nestThrow={t:0,x:tx,gy:best.l};h.animM=.5;h.face=1;Comms.bubble(this,h,Comms.pick(['Setting up the MG!','Help me build this nest!','Gun nest going here!']),true);this.ev('whoosh',{});}}
   /* 0.12.107 Shadow_Clone, detached (Kyle). The copy steps out and goes its own way: it picks a zombie that ISN'T the one he's
      fighting (one bothering an ally first, else the nearest other one), runs over at 1.5x his speed and swings his sword for
