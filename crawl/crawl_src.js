@@ -5638,7 +5638,7 @@ for(const C of Object.values(CHAR))for(const a of C.abilities||[])if(a.en>0&&typ
    Every hero has 3 branches. 1 point per level (levels 2-20 = 19 points). Rows open at 0/3/6/9/12 points spent in that branch.
    Rows 1, 2 and 4: two talents each (3, 3 and 2 ranks) that push that hero's own abilities or gear. Row 3: one talent that changes how an
    ability works (the old skill mods). Row 5: the capstone (the old hero capstones). Resetting and moving points is free at camp. */
-const TREE_REQ=[0,3,6,9,12,15,18],TREE_MAXPTS=MAX_LVL-1;   /* 0.12.395: 7 tiers, 3 points a tier */
+const TREE_MAXPTS=MAX_LVL-1;
 const TF_LABEL0={cap:'tentacles out at once',fly:'flight time',critT:'crit time',charges:'charges',depth:'lane reach',win:'rewind window',regR:'aura radius',tick:'pulse time',burstGap:'burst gap',mv:'move speed',acc:'accuracy',bashStun:'bash stun',stop:'stop point',under:'trigger HP',ally:'ally bonus',field:'field time',push:'push',bld:'build repair',mech:'robot repair',towerHit:'turret hits',towerMax:'turret max HP',T:'time',lineN:'line hits',auraR:'aura radius',auraAcc:'aura accuracy',tagSlow:'tag slow',rx:'circle size',en2:'energy given',ship:'Ship_It boost',shipT:'Ship_It time',critDmg:'crit damage',hpCost:'HP cost',fuse:'fuse time',max:'throw range',accPen:'accuracy penalty',poisonCh:'poison chance',pullR:'pull radius',pull:'pull strength',arm:'armor',regen:'regen',icd:'cooldown',hic:'hiccups',hold:'hold time',dmgMul:'damage',halveCh:'cooldown-halving chance',cast:'cast time',spread:'spread',cd:'cooldown',en:'energy cost',dur:'duration',r:'radius',range:'range',dist:'distance',n:'count',heal:'healing',stun:'stun',every:'time between attacks',reload:'reload time',clip:'clip size',dmg:'bonus damage',shield:'shield',dr:'damage block',root:'root',count:'arrows',shots:'shots',hp:'HP',dps:'drain',pct:'heal per tick',per:'per tick',life:'lifetime',palHp:'companion max HP',palDmg:'companion damage',spd:'speed',slow:'slow',kb:'knockback',crit:'crit',amp:'damage taken',jump:'jump range',pierce:'pierce',shieldT:'shield time',heal2:'heal',window:'window',bonus:'bonus',mul:'multiplier',share:'share',ls:'lifesteal',ch:'chance',splash:'splash',reach:'reach',cut:'cooldown cut',energy:'energy',zap:'zap',high:'high time',mark:'mark time',fall:'fall time',miss:'miss chance',hit:'hit chance',burst:'burst',critAdd:'crit chance',critMul:'crit damage',move:'move',decay:'decay',steal:'steal',fear:'fear',size:'size',passes:'passes',flat:'flat damage',bleed:'bleed'};
 const TA=(ab,mul,path)=>({ab,mul,path}),TF=(ab,n,path)=>({ab,face:n,path}),TD=(ab,add,path)=>({ab,add,path}),TS=st=>({st});
 function treeSer(v,f,R){const m=(R&&R.k)||1;if(!R||!(R.max>1))return f(v*m);const o=[];for(let i=1;i<=R.max;i++){const s=f(v*m*i);o.push(i===R.cur?'⟦'+s+'⟧':s);}return o.join('/');}
@@ -6273,14 +6273,7 @@ function treeShape(nodes,v,bi,SEC){const S=v==='again'?'again':TREE_SHAPES[v];
       const m=nodes.find(m=>m.row!==r&&!locked.has(m.id)&&![...treeKeys(m)].some(x=>others.has(x))&&![...mine].some(x=>rowKeys(m.row,m).has(x)));
       if(m){[n.row,m.row]=[m.row,n.row];[n.col,m.col]=[m.col,n.col];[n.id,m.id]=[m.id,n.id];break;}}}
   if(!S||S!=='again')treeShape(nodes,'again',bi,SEC);}
-function treeWhy(k,H,tr){if(TREE6[k])return tree6Why(k,H,tr,H.mast||0);const T=TREES[k];if(!T)return 'no tree';let sp=0;
-  for(const [id,r] of Object.entries(tr)){const n=treeNode(k,id);if(!n||r<0)return 'unknown talent';if(r>n.max)return 'already maxed';sp+=r;}
-  if(sp>treePts(H))return 'no free points (1 per level)';
-  for(let bi=0;bi<T.length;bi++){const N=T[bi].nodes;const R=id=>tr[id]||0;
-    for(const n of N){if(!R(n.id))continue;const above=N.filter(m=>m.row<n.row).reduce((a,m)=>a+R(m.id),0);
-      if(above<TREE_REQ[n.row-1])return `needs ${TREE_REQ[n.row-1]} points in ${T[bi].name} above tier ${n.row}`;
-      if(n.req){const q=N.find(m=>m.id===n.req);if(q&&R(q.id)<q.max)return `needs ${q.max}/${q.max} in ${q.name}`;}}}
-  return '';}
+function treeWhy(k,H,tr){return TREES[k]?tree6Why(k,H,tr,H.mast||0):'no tree';}   /* 0.12.578: v6 rules only */
 function tree6Bar(k,H,d){treeInit(H);const m=(H.mast||0)+d;if(m<0)return false;if(tree6Why(k,H,H.tree||{},m))return false;H.mast=m;return true;}
 function treeCanWhy(k,H,id){treeInit(H);const n=treeNode(k,id);if(!n)return 'unknown talent';const tr=Object.assign({},H.tree);tr[id]=(tr[id]||0)+1;return treeWhy(k,H,tr);}
 function treeCan(k,H,id){return !treeCanWhy(k,H,id);}

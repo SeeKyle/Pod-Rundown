@@ -1526,7 +1526,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.577</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.578</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -1969,57 +1969,7 @@ function showTree(k){const s=SLOT(),L=s&&s.heroes[k];if(!L)return;L.tk=k;treeIni
     #cc-tree .tt.got .trk{color:#ffd23f;border-color:#ffd23f88}
     #cc-tree .ttab{flex:1;padding:6px;border-radius:8px;border:1px solid #3a2e48;background:#120a18;color:#e8dff5;font-weight:700;cursor:pointer}
     #cc-tree .ttab.on{border-color:#a6ff2e;color:#a6ff2e;box-shadow:0 0 10px #a6ff2e55}`;document.head.appendChild(st);}
-  if(TREE6[k]){showTree6(k,L,ov);return;}
-  let sel=null,tab=0;
-  const draw=()=>{const fr=talFree(L),tot=treePts(L);const nm=(CHAR[k]||{}).name||k;const narrow=false;const tr=L.tree||{};const OW=ov.clientWidth||window.innerWidth;const colW=(Math.min(OW,1100)-28)/3;ov.style.setProperty('--ts',Math.max(24,Math.min(46,Math.floor(colW/4-8)))+'px');const sm=OW<700;
-    const tile=n=>{const rk=tr[n.id]||0,can=rk<n.max&&treeCan(k,L,n.id);const off=!rk&&!can;
-      const cls=['tt',n.maj===2?'maj2':n.maj?'maj':'',rk?'got':'',rk>=n.max?'full':'',can&&fr?'can':'',off?'off':'',sel===n.id?'sel':''].filter(Boolean).join(' ');
-      return `<div class="${cls}" data-n="${n.id}" title="${esc(n.name)}" style="grid-row:${n.row};grid-column:${'abcd'.indexOf(n.col)+1}">${n.icon}<span class="trk">${rk}/${n.max}</span></div>`;};
-    const col=(B,bi)=>{const bp=treeBranchPts(k,L,bi);const nxt=TREE_REQ.find(q=>q>bp);
-      return `<div class="tbr" data-bi="${bi}" style="flex:1 1 0;min-width:0;max-width:340px;position:relative;border:2px solid #3a2e4a;border-radius:12px;overflow:hidden;box-shadow:0 0 18px #000c;
-          background:linear-gradient(180deg,#0006,#000a 70%),url(crawl_talbg.png?v=__VER__) ${-(B.bg||0)*100}% 0/900% 100%;image-rendering:pixelated">
-        <svg class="tlines" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0"></svg>
-        <div style="position:relative;z-index:1;text-align:center;font-weight:800;color:#ffe9a8;letter-spacing:.5px;padding-top:6px;text-shadow:0 1px 3px #000;font-size:${sm?11:14}px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${B.icon} ${esc(B.name)}</div>
-        <div style="position:relative;z-index:1;font-size:9.5px;text-align:center;color:#c9b8e0;text-shadow:0 1px 2px #000">${bp} point${bp===1?'':'s'} · ${nxt!=null?`next tier at ${nxt}`:'every tier open'}</div>
-        <div class="tg">${B.nodes.map(tile).join('')}</div></div>`;};
-    const N=sel&&treeNode(k,sel);let info='<div class="cc-sub" style="font-size:12px;text-align:center;padding:6px">Tap a talent to read it. Tap it again (or +) to put a point in. Every 3 points in a tree opens the next row.</div>';
-    if(N){const rk=tr[N.id]||0,why=rk>=N.max?'':treeCanWhy(k,L,N.id),cr=treeCanRemove(k,L,N.id);const q=N.req&&treeNode(k,N.req);
-      const kind=N.maj===2?'Ultimate talent':N.maj?'Major talent':'Talent';
-      const now=rk?`<div style="font-size:12px;line-height:1.4"><b style="color:#ffd23f">Now:</b> ${treeHL(treeTxt(k,N,rk))}</div>`:'';
-      const next=rk<N.max?`<div style="font-size:12px;line-height:1.4;margin-top:2px"><b style="color:#a6ff2e">${rk?'Next rank:':'Rank 1:'}</b> ${treeHL(treeTxt(k,N,rk+1))}</div>`:'';
-      info=`<div style="display:flex;gap:10px;align-items:flex-start"><div style="font-size:30px;line-height:1">${N.icon}</div><div style="flex:1;min-width:0">
-        <div style="font-weight:800;color:${N.maj?'#ffd23f':'#e8dff5'}">${esc(N.name)} <span style="font:700 11px monospace;color:#9d8fb0">Rank ${rk}/${N.max}</span> <span class="cc-sub" style="font-size:10.5px">${kind} · Tier ${N.row}</span></div>
-        <div style="font-size:12.5px;line-height:1.4;margin-top:2px">${treeHL(treeTxt(k,N,rk))}</div>${N.max>1?`<div class="cc-sub" style="font-size:10.5px">Each rank adds the next number; your current rank is lit.</div>`:''}
-        ${q?`<div style="font-size:11px;color:#c9b8e0;margin-top:3px">➜ Needs ${q.max}/${q.max} in ${esc(q.name)}</div>`:''}
-        ${why?`<div style="font-size:11px;color:#ff9ab8;margin-top:3px">⚠ ${esc(why)}</div>`:''}</div>
-        <div style="display:flex;flex-direction:column;gap:4px"><button class="cc-btn go" data-add ${rk<N.max&&!why?'':'disabled'} style="min-width:46px;font-size:16px">+</button><button class="cc-btn" data-rm ${cr?'':'disabled'} style="min-width:46px;font-size:16px">−</button></div></div>`;}
-    const sc0=(ov.querySelector('.tsc')||{}).scrollTop||0;
-    ov.innerHTML=`<div class="tsc" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;color:#e8dff5;display:flex;flex-direction:column">
-      <div style="position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:8px 10px;background:linear-gradient(180deg,#1a0f24,#1a0f24ee);border-bottom:1px solid #33264a">
-        <div style="flex:1;min-width:0"><b style="font-size:${sm?14:17}px;text-shadow:0 0 10px #a6ff2e66">🌳 ${esc(nm)} · Talents</b><div class="cc-sub" style="font-size:${sm?10:12}px">LV ${L.lvl||1} · <b style="color:#a6ff2e">${fr}</b> of ${tot} points free · ${T.map((B,bi)=>treeBranchPts(k,L,bi)).join(' / ')}</div></div>
-        <button class="cc-btn" data-treset ${treeSpent(L)?'':'disabled'} style="font-size:${sm?11:13}px">↺ Reset</button>
-        <button class="cc-btn go" data-tclose title="Close" style="min-width:40px;font-size:18px;line-height:1">✕</button></div>
-      <div style="display:flex;gap:6px;justify-content:center;align-items:stretch;padding:8px;max-width:1100px;width:100%;margin:0 auto;box-sizing:border-box">${T.map((B,bi)=>col(B,bi)).join('')}</div>
-      <div style="flex:1"></div>
-      <div style="position:sticky;bottom:0;z-index:5;border-top:1px solid #33264a;background:#0c0711f2;padding:8px 12px;min-height:56px">${info}</div></div>`;
-    const scE=ov.querySelector('.tsc');if(scE)scE.scrollTop=sc0;
-    ov.querySelectorAll('[data-n]').forEach(e=>{e.onclick=()=>{const id=e.dataset.n;if(sel===id){if(treeAdd(k,L,id)){sfx('level');persist();}}sel=id;draw();};e.oncontextmenu=ev=>{ev.preventDefault();sel=e.dataset.n;if(treeRemove(k,L,sel))persist();draw();};});
-    ov.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=+b.dataset.tab;draw();});
-    const ad=ov.querySelector('[data-add]');if(ad)ad.onclick=()=>{if(treeAdd(k,L,sel)){sfx('level');persist();}draw();};
-    const rm=ov.querySelector('[data-rm]');if(rm)rm.onclick=()=>{if(treeRemove(k,L,sel))persist();draw();};
-    ov.querySelector('[data-treset]').onclick=()=>{treeReset(L);persist();draw();};
-    ov.querySelector('[data-tclose]').onclick=()=>{ov.remove();window.removeEventListener('resize',onRs);showCamp();};
-    requestAnimationFrame(lines);};
-  /* prerequisite arrows, measured off the laid-out tiles */
-  const lines=()=>{const tr=L.tree||{};ov.querySelectorAll('.tbr').forEach(br=>{const bi=+br.dataset.bi;const svg=br.querySelector('.tlines');
-    const P=id=>{const e=br.querySelector(`[data-n="${id}"]`);if(!e)return null;let x=0,y=0,q=e;while(q&&q!==br){x+=q.offsetLeft;y+=q.offsetTop;q=q.offsetParent;}const w=e.offsetWidth,hh=e.offsetHeight;return {x:x+w/2,y:y+hh/2,t:y,b:y+hh,l:x,r:x+w};};   /* 0.12.501: layout offsets, so the arrows line up on the flipped screen too */
-    let h='';for(const n of T[bi].nodes){if(!n.req)continue;const a=P(n.req),b=P(n.id);if(!a||!b)continue;const q=treeNode(k,n.req);const on=(tr[n.req]||0)>=q.max;const c=on?'#ffd23f':'#8a7a9c';
-      let d;if(Math.abs(a.x-b.x)<4)d=`M${a.x},${a.b+2} L${b.x},${b.t-7}`;else d=`M${a.x},${a.b+2} L${a.x},${b.y} L${b.x>a.x?b.l-7:b.r+7},${b.y}`;
-      const tip=Math.abs(a.x-b.x)<4?`${b.x-5},${b.t-8} ${b.x+5},${b.t-8} ${b.x},${b.t-2}`:(b.x>a.x?`${b.l-8},${b.y-5} ${b.l-8},${b.y+5} ${b.l-2},${b.y}`:`${b.r+8},${b.y-5} ${b.r+8},${b.y+5} ${b.r+2},${b.y}`);
-      h+=`<path d="${d}" stroke="#000" stroke-width="6" fill="none" opacity=".6"/><path d="${d}" stroke="${c}" stroke-width="3" fill="none"/><polygon points="${tip}" fill="${c}"/>`;}
-    svg.innerHTML=h;});};
-  const onRs=()=>draw();window.addEventListener('resize',onRs);
-  ov.onclick=e=>{if(e.target===ov){ov.remove();window.removeEventListener('resize',onRs);showCamp();}};ovHost().appendChild(ov);draw();}
+  showTree6(k,L,ov);}   /* 0.12.578: every hero uses the v6 tree; the old three-tree screen is gone */
 /* 0.12.338 (Kyle) GEAR screen: 3 slots per hero (Weapon / Armor / Trinket), a stash, free swaps. Tap anything to see it in full
    (no hover needed). Spare parts raise an item a quality tier (Rusted -> plain -> Fine -> Masterwork); scrapping gives parts back. */
 function gearIcon(it,sz){const D=gearDef(it);if(!D)return '';sz=sz||32;const k=sz/32;const R=GEAR_RAR[D.r];
