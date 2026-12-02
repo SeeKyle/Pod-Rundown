@@ -574,51 +574,25 @@ const CHAR={
    Stacks with gear/talent flat bonuses. */
 for(const k in CHAR){const C=CHAR[k],add=A_=>(A_.every||1)>=2&&!(k==='teeg'&&A_===C.ranged)?2:1;   /* Tee's pistol fires 3 bullets an attack, so +1 a bullet */if(C.ranged)C.ranged.flat=(C.ranged.flat||0)+add(C.ranged);if(C.melee)C.melee.flat=(C.melee.flat||0)+add(C.melee);}
 
-// ---- 0.12.3 Inspiration Decks (Kyle): pick a player, then one of their decks. Each deck gives one small, unique bonus tied to
-//   what that deck is best at. sl = slider moves (a move that would go below 0 or above 10 doesn't happen). Easy to retune here.
-const INSP={   /* 0.12.82 (Kyle): every deck now gives exactly TWO things (a passive or perk, a stat, a starting stash, or a slider nudge), as unique as possible and
-   tied to what the deck does best. A slider nudge only counts as one of the two when the other bonus is a particularly strong passive. */
- // Kyle
- 'The Grim Throne':{o:'Kyle',why:'Kenrith\'s royal court: nobody haggles like royalty, and the throne always gets its due in the end',passive:'haggler',perk:'inevitable'},
- 'Felothar':{o:'Kyle',why:'Walls of root and bark: the pod\'s top Survival, and the forest feeds whoever holds behind them',passive:'herbalist',mod:{armor:6}},
- 'Modular Beatdown':{o:'Kyle',why:'Gilgamesh suits up from a pile of spare parts and hits the hardest in the pod',passive:'resourceful',mod:{meleeDmg:20}},
- 'A Vile Smashing':{o:'Kyle',why:'Wheels: the most cards seen, and everyone else\'s hand ends up in yours',passive:'pickpocket',mod:{xp:12}},
- 'Truly Fantastic':{o:'Kyle',why:'The Thing: a walking pile of orange rock that nothing shoves, and the team\'s deep mana pool',passive:'mountain',mod:{enMax:24}},
- 'Dice Boys Casino':{o:'Kyle',why:'Mr. House runs the casino: the house always has money, and the dice always seem to land his way',passive:'bankroll',perk:'superlucky'},
- 'Tame Depala':{o:'Kyle',why:'Dwarf mechanics in plated rigs: hard to shove and they hit like a hammer',mod:{kbRes:20,meleeDmg:10}},
- "Life Swappin' Bounty Poppin'":{o:'Kyle',why:'Mathas puts bounties on the biggest threat and always gets paid',passive:'bounty',sl:{size:2}},
- 'The Last of Us':{o:'Kyle',why:'Survivors who live off what they scrounge from the wrecks and slip every grab',passive:'scavenger',mod:{dodge:4}},
- 'House on Haunted Hill':{o:'Kyle',why:'The house always sees you coming, and things that touch it get scared off',passive:'haunt',mod:{acc:6}},
- 'Mothman Cometh!':{o:'Kyle',why:'A dark omen that is never quite where you hit, and never far behind',passive:'omen',sl:{lane:2}},
- 'Ominous Weather':{o:'Kyle',why:'Isu\'s winter storms push everything back, and every storm fills the barrels',passive:'raincatch',mod:{kb:40}},   // 0.12.104: Rain Catcher instead of Sapper (Sapper stays on Cosmic Spider)   // 0.12.101 review: knockback 30 -> 40 (Sapper is situational)
- 'Build a Scare':{o:'Kyle',why:'Illuna mutates into something bigger, stitched together from whatever is lying around, and stitches up whoever falls apart',perk:'medicine',mod:{stamina:2}},
- "Thunder's Decree":{o:'Kyle',why:'Zurgo only knows one way: forward, and faster every swing',passive:'onslaught',sl:{aggr:2}},
- // Cheez
- 'Kykar, Zada & Feather':{o:'Cheez',why:'Wind\'s Fury: a flurry of cheap spells, one after another, from a flock that never sits still',mod:{cdr:15,move:8}},   // 0.12.100 (Kyle): 15% cooldown reduction, lighter second bonus
- 'Double Dragons':{o:'Cheez',why:'Dragon fire, and two dragons means double the luck: every hoard they stumble on is a big one',perk:'superlucky',mod:{rangedDmg:16}},
- 'Turtle Power':{o:'Cheez',why:'Shells and teamwork: when it gets bad, they pull in and wait it out',passive:'shell',mod:{armor:4}},
- 'Korvold Eats Everything':{o:'Cheez',why:'Korvold feeds on what he kills, and eats (and drinks) everything they were carrying',passive:'devour',perk:'looter'},   // 0.12.104: Lucky Looter instead of a 3-food starting stash
- 'Armed Robbery':{o:'Cheez',why:'Kotis steals from everyone, and his crew gets in and out before anyone notices',passive:'pickpocket',sl:{self:2}},
- 'Blood Suckers':{o:'Cheez',why:'Lifelinking bats: the night always comes, and every bite they miss only makes the next one surer',perk:'inevitable',mod:{lifesteal:5}},
- 'Mechanized Mayhem':{o:'Cheez',why:'Dr. Eggman strips wrecks for parts to overclock his guns',passive:'scavenger',mod:{rangedSpd:15}},
- // Leon
- 'Family Matters':{o:'Leon',why:'Zinnia\'s copies look out for each other and bandage each other up',passive:'bodyguard',perk:'medicine'},
- 'Thranduil':{o:'Leon',why:'Elven eyes and forest lore: knows every herb in the woods and never misses a shot',passive:'herbalist',mod:{acc:8}},
- 'Primary Directive 2.0':{o:'Leon',why:'Optimus\'s rebuild: the Autobots patch themselves up from salvage, and a stack of big mana rocks keeps them charged',passive:'resourceful',mod:{enRegen:1}},
- 'Cosmic Spider':{o:'Leon',why:'Spider-Sense and web shooters: his sense tingles near traps',passive:'webs',perk:'sapper'},
- // Eddie
- 'Vivi':{o:'Eddie',why:'The Black Mage: his commander makes a pile of mana every turn and every spell hits harder',mod:{enRegen:1,rangedDmg:12}},   // 0.12.101 review: energy regen 1.5 -> 1 (was the strongest stat pair)
- 'Bruce Banner':{o:'Eddie',why:'Hulk smash: the longer he runs at you, the harder the first punch lands, and he soaks a lot getting there',passive:'onslaught',mod:{stamina:2}},   // 0.12.101 review: Onslaught instead of +10% XP (more fun, on theme)
- 'Cloud':{o:'Eddie',why:'Omnislash: a suited-up SOLDIER whose every big hit is a Limit Break',mod:{critMul:.3,crit:3}},
- 'Kasla, the Broken Halo':{o:'Eddie',why:'Convoke: the whole angel army chips in, so everything at camp costs less, and she flies in fast',passive:'haggler',mod:{move:10}},
- 'Master Splinter':{o:'Eddie',why:'A sewer rat knows where every scrap of food is, and his shuriken fly fast',passive:'forager',mod:{rangedSpd:15}},   // 0.12.104: Forager instead of Dark Omen (Omen stays on Mothman); shuriken speed 10 -> 15% to make up for it   // 0.12.101 review: Dark Omen (a sure dodge every 12s) instead of +4% dodge
- 'Miles Morales':{o:'Eddie',why:'The rebuilt deck is all +1/+1 counters: he gets stronger with every kill, and grows with every fight',passive:'growth',mod:{xp:8}},   /* 0.12.321: +1/+1 Counters instead of Web Shooter (the rebuild went all in on counters; Web Shooter stays on Cosmic Spider) */   // 0.12.101 review: Web Shooter instead of +6 Luck
- 'Narset, Enlightened Master':{o:'Eddie',why:'A monk who turns every attack into free spells: her abilities come back 20% faster, with a little more energy to spend',mod:{cdr:20,enMax:10}},   // 0.12.98 (Kyle): cooldown reduction
- // Kenzie (0.12.312)
- "Trostani's Choir":{o:'Kenzie',why:'A choir of Angels gaining life off every new body: the whole team heals while she sings, and she can take a beating',passive:'choir',mod:{stamina:2}},   /* 0.12.321 unique passives */
- 'Gitrog & Gates':{o:'Kenzie',why:'Thalia\'s deathtouch: now and then whatever she hits just dies, and she always picks the smartest target',passive:'deathtouch',sl:{exec:2}},
- "Bumbleflower's Gifts":{o:'Kenzie',why:'Group hug: she keeps handing out gifts to whoever needs them, and the bunnies always find a little extra in the grass',passive:'gifts',mod:{luck:6}},
+// ---- 0.12.580 Player Inspirations (Kyle): one inspiration per PLAYER instead of one per deck (there were 38 decks and growing).
+//   Each player gives a bigger bundle themed on how they play across all their decks. Two heroes in the same party can't share one.
+//   passives = INSP_PASSIVE ids, perks = PERKS ids, mod = stats, sl = personality slider nudges. Easy to retune here.
+const INSP={   /* from the Pod Rundown numbers: what each player's decks are best and worst at, compared with the whole pod */
+ Kyle:{o:'Kyle',name:'The Mad Engine',why:'14 decks of big cheats, wheels, horror houses and gadgets: the pod\'s most mana and most cards drawn, a quick clock and plenty of control, but his decks fold the fastest when hit. He finds everything, haunts whatever touches him, and every miss is luck banked for the big one',
+   passives:['scavenger','haunt'],perks:['inevitable'],st:{INT:2,FOC:2},mod:{enMax:20},procs:[{t:'cast',e:'chain',ch:12}]},
+ Cheez:{o:'Cheez',name:'Dragon\'s Hoard',why:'Dragons, thieves, bats and Korvold: the pod\'s best reach by far and lots of threats, but few cards drawn and little control. He takes it from the air, steals from everyone, eats what he kills, and his double luck finds the big hoard',
+   passives:['pickpocket','devour'],perks:['superlucky'],st:{AGI:3,LCK:2},mod:{rangedDmg:10},procs:[{t:'crit',e:'fireBreath',ch:15}]},
+ Leon:{o:'Leon',name:'Autobots, Roll Out',why:'Robots, elves, spiders and Zinnia\'s family: the most threats in the pod, steady and good at tying things down, but a slow clock and not much staying power. Webs things in place, builds from spare parts, knows the woods and the traps',
+   passives:['webs','herbalist','resourceful'],perks:['sapper'],st:{FOC:3,LCK:1},procs:[{t:'hit',e:'root',ch:5}]},
+ Eddie:{o:'Eddie',name:'One Big Hero',why:'Voltron, extra combats, +1/+1 counters and Hulk: the pod\'s best staying power and very consistent, with few threats and little mana. One champion that keeps coming, grows with every kill and hits like a truck after a run-up',
+   passives:['onslaught','growth'],st:{STR:3,VIT:2},mod:{crit:3,critMul:.25},stagMul:1.3,procs:[{t:'crit',e:'kb',ch:20}]},
+ Kenzie:{o:'Kenzie',name:'Choir of Gifts',why:'Angels, group hug and removal: the pod\'s most answers, staying power and control, with the least reach and mana. She keeps everyone alive and topped up, and now and then something just dies',
+   passives:['choir','gifts','deathtouch'],st:{VIT:3,FOC:2},mod:{armor:3},poiseMul:1.25,procs:[{t:'healOther',e:'sanctuary',ch:15}]},
 };
+/* old saves stored a deck name: it now means that deck's player */
+const DECK_OWNER={'The Grim Throne':'Kyle','Felothar':'Kyle','Modular Beatdown':'Kyle','A Vile Smashing':'Kyle','Truly Fantastic':'Kyle','Dice Boys Casino':'Kyle','Tame Depala':'Kyle',"Life Swappin' Bounty Poppin'":'Kyle','The Last of Us':'Kyle','House on Haunted Hill':'Kyle','Mothman Cometh!':'Kyle','Ominous Weather':'Kyle','Build a Scare':'Kyle',"Thunder's Decree":'Kyle','Kykar, Zada & Feather':'Cheez','Double Dragons':'Cheez','Turtle Power':'Cheez','Korvold Eats Everything':'Cheez','Armed Robbery':'Cheez','Blood Suckers':'Cheez','Mechanized Mayhem':'Cheez','Family Matters':'Leon','Thranduil':'Leon','Primary Directive 2.0':'Leon','Cosmic Spider':'Leon','Vivi':'Eddie','Bruce Banner':'Eddie','Cloud':'Eddie','Kasla, the Broken Halo':'Eddie','Master Splinter':'Eddie','Miles Morales':'Eddie','Narset, Enlightened Master':'Eddie',"Trostani's Choir":'Kenzie','Gitrog & Gates':'Kenzie',"Bumbleflower's Gifts":'Kenzie'};
+const inspK=x=>!x?null:INSP[x]?x:(DECK_OWNER[x]||null);
+const inspE=x=>INSP[inspK(x)]||null;
 const PLAYER_ICON={Kyle:'🎩',Cheez:'🧀',Leon:'🪼',Eddie:'♠',Kenzie:'🌿'};
 // what each character is like in a fight (shown when you hover them on the party screen)
 // one line per ability for the party-screen hover boxes
@@ -761,8 +735,13 @@ const INSP_HELP={cdr:'Every ability comes back that much faster (cooldown reduct
   lifesteal:'Heals for part of the damage he deals.',move:'Walks and runs faster.',meleeDmg:'Melee hits deal more damage.',rangedDmg:'Ranged hits deal more damage.',
   meleeSpd:'Swings his melee weapon more often.',rangedSpd:'Shoots and reloads faster.',kb:'Melee hits shove enemies back further.'};
 function stashText(S){return Object.entries(S).map(([k,v])=>`+${v} ${{gold:'gold',parts:'spare parts',food:'food',water:'water'}[k]}`).join(', ');}
-function inspHelp(name){const I=INSP[name];if(!I)return [];const out=[];if(I.perk&&PERKS[I.perk]){const P=PERKS[I.perk];out.push(P[0]+' '+P[1]+' (perk): '+P[2]);}
-  if(I.passive&&INSP_PASSIVE[I.passive])out.unshift('✦ '+INSP_PASSIVE[I.passive][0]+': '+INSP_PASSIVE[I.passive][1]);
+function inspHelp(name){const I=inspE(name);if(!I)return [];const out=[];
+  for(const p of I.passives||[])if(INSP_PASSIVE[p])out.push('✦ '+INSP_PASSIVE[p][0]+': '+INSP_PASSIVE[p][1]);
+  for(const p of I.perks||[])if(PERKS[p]){const P=PERKS[p];out.push(P[0]+' '+P[1]+' (perk): '+P[2]);}
+  for(const [k,v] of Object.entries(I.st||{}))out.push(`+${v} ${k}: ${typeof STAT6_TIP!=='undefined'&&STAT6_TIP[k]||'a core stat'}`);
+  for(const p of I.procs||[])out.push(`💥 ${p.ch}% chance ${GEAR_TRIG[p.t]||p.t}: ${GEAR_EFF[p.e]||p.e} (works like an item effect)`);
+  if(I.stagMul)out.push(`💫 Heavy Hitter: his hits build stagger ${Math.round((I.stagMul-1)*100)}% faster`);
+  if(I.poiseMul)out.push(`🪨 Steady: ${Math.round((I.poiseMul-1)*100)}% harder to stagger`);
   for(const [k,v] of Object.entries(I.mod||{})){const [l,u]=INSP_LABEL[k]||[k,''];out.push(`${v>0?'+':''}${v}${u} ${l}: ${INSP_HELP[k]||''}`);}
   for(const [k,v] of Object.entries(I.sl||{})){const S=SLIDERS.find(s=>s[0]===k);if(!S)continue;const side=v>0?S[2]:S[1];
     out.push(`${side} +${Math.abs(v)}: slides his personality ${Math.abs(v)} step${Math.abs(v)>1?'s':''} toward "${side}" (the ${S[1]} ↔ ${S[2]} slider: ${S[3].toLowerCase()}). If that would go past 0 or 10, it doesn't move.`);}
@@ -786,7 +765,7 @@ const INSP_PASSIVE={
  forager:['Forager','he knows what\'s edible: food drops from the enemies he kills come about twice as often (roughly one per 9 of his kills instead of one per 18).'],
  raincatch:['Rain Catcher','he never lets a storm go to waste: water drops from the enemies he kills come about twice as often (roughly one per 9 of his kills instead of one per 18).'],
  choir:['Angelic Choir','every 6s she and every ally within about 150px regain 2% of their max HP.'],
- deathtouch:['Deathtouch','each of her hits has a 7% chance to kill any non-boss enemy outright (Alphas and bosses are immune).'],
+ deathtouch:['Deathtouch','each of her hits has a 5% chance to kill any non-boss enemy outright (Alphas and bosses are immune).'],
  gifts:['Gift Giver','every 15s the ally near her with the least energy gets a gift: +15 energy and 3% of their max HP.'],
  growth:['+1/+1 Counters','every kill puts a counter on him: +1% damage per counter, up to +15%. Counters clear at the start of each stage.'],
  mountain:['The Mountain','nothing moves him: +50% knockback resistance (up to 95%), so heavy hits, boss slams and blasts barely shove him, and boss hits deal 10% less to him.'],
@@ -799,14 +778,20 @@ const PERKS={
  looter:['🎒','Lucky Looter','nothing goes to waste: food AND water drops from the enemies he kills both come about 50% more often (roughly one of each per 12 of his kills instead of one per 18).'],
  superlucky:['🍀','Super Lucky','everything his Luck does, it does twice as well: his Luck counts double for finds when searching, rare drops, defusing and planting, and anything else Luck touches (Inevitable stacks included).'],
 };
-function deckSkills(name){const I=INSP[name];if(!I)return [];const out=[];if(I.passive&&INSP_PASSIVE[I.passive])out.push(['✦',INSP_PASSIVE[I.passive][0],'Deck passive: '+INSP_PASSIVE[I.passive][1]]);if(I.perk&&PERKS[I.perk])out.push([PERKS[I.perk][0],PERKS[I.perk][1],'Deck perk: '+PERKS[I.perk][2]]);return out;}
-const insP=u=>(u&&u.insp&&INSP[u.insp]&&INSP[u.insp].passive)||(u&&u.key==='flannel'&&(((u.base&&u.base.char)||CHAR.flannel).abilities||[]).some(a=>a.id==='elite')?'scavenger':undefined);   /* 0.12.68: Elite_Survivors = Scavenger built in (a deck perk still wins) */
-function inspText(name){const I=INSP[name];if(!I)return '';const out=[];if(I.passive&&INSP_PASSIVE[I.passive])out.push('✦ '+INSP_PASSIVE[I.passive][0]);
+function deckSkills(name){const I=inspE(name);if(!I)return [];const out=[];for(const p of I.passives||[])if(INSP_PASSIVE[p])out.push(['✦',INSP_PASSIVE[p][0],'Inspiration passive: '+INSP_PASSIVE[p][1]]);for(const p of I.perks||[])if(PERKS[p])out.push([PERKS[p][0],PERKS[p][1],'Inspiration perk: '+PERKS[p][2]]);return out;}
+const ipSet=u=>{const I=u&&inspE(u.insp);const r=(I&&I.passives||[]).slice();if(u&&u.key==='flannel'&&!r.includes('scavenger')&&(((u.base&&u.base.char)||CHAR.flannel).abilities||[]).some(a=>a.id==='elite'))r.push('scavenger');return r;};   /* 0.12.68: Elite_Survivors = Scavenger built in */
+const hasIP=(u,p)=>ipSet(u).includes(p);
+const insP=u=>{const r=ipSet(u);return r.includes('scavenger')?'scavenger':r.includes('herbalist')?'herbalist':r[0];};   /* 0.12.580: the passive that decides what he searches */
+function inspText(name){const I=inspE(name);if(!I)return '';const out=[];for(const p of I.passives||[])if(INSP_PASSIVE[p])out.push('✦ '+INSP_PASSIVE[p][0]);
+  for(const p of I.perks||[])if(PERKS[p])out.push(PERKS[p][0]+' '+PERKS[p][1]);
+  for(const [k,v] of Object.entries(I.st||{}))out.push(`+${v} ${k}`);
+  for(const p of I.procs||[])out.push(`💥 ${p.ch}% ${GEAR_TRIG[p.t]||p.t}: ${(GEAR_EFF[p.e]||p.e).split(' (')[0]}`);
+  if(I.stagMul)out.push('💫 Heavy Hitter');if(I.poiseMul)out.push('🪨 Steady');
   for(const [k,v] of Object.entries(I.mod||{})){const [l,u]=INSP_LABEL[k]||[k,''];out.push(`${v>0?'+':''}${v}${u} ${l}`);}
   for(const [k,v] of Object.entries(I.sl||{})){const S=SLIDERS.find(s=>s[0]===k);if(S)out.push(`${v>0?S[2]:S[1]} +${Math.abs(v)}`);}
   if(I.stash)out.push('🎒 Starts with '+stashText(I.stash));
-  if(I.perk&&PERKS[I.perk])out.push(PERKS[I.perk][0]+' '+PERKS[I.perk][1]);
   return out.join(', ');}
+const inspTitle=x=>{const I=inspE(x);return I?(PLAYER_ICON[I.o]||'')+' '+I.o+': '+I.name:'';};
 // ---- 0.12.5 Flannel_Man's companion: about 1/3 of every stat of his that applies (health, armor, dodge, knockback resistance,
 //   damage, accuracy, crit chance, knockback). Speed, timing, range and energy stay the same so she keeps up and can use her brick.
 // 0.12.6 Tide_Warrior: a quick, sturdy sword fighter (Claude's starting numbers until Kyle fills his sheet). He swings a
@@ -1087,7 +1072,7 @@ const HERO_GRADES={seekyle:{melee:{STR:'B',AGI:'C'},ranged:{AGI:'C',FOC:'C'},abi
   eng:{melee:{STR:'C'},ranged:{FOC:'B'},abil:{INT:'B',FOC:'C'},dt:'p'},cultist:{melee:{STR:'D'},ranged:{INT:'C'},abil:{INT:'S'},dt:'m'}};
 function statEff(t){t=Math.max(0,t);return Math.min(t,20)+.5*Math.min(Math.max(0,t-20),20)+.25*Math.max(0,t-40);}
 function heroStats(key,H,gear){const B=STAT_BASE[key]||[8,6,6,8,4,6];const o={};STATS6.forEach((n,i)=>o[n]=B[i]);
-  const add=x=>{if(x)for(const n of STATS6)if(x[n])o[n]+=x[n];};if(H)add(H.statAdd);if(H&&TREE6[key])add(tree6StatAdd(key,H));add(gear);return {base:B,tot:o};}
+  const add=x=>{if(x)for(const n of STATS6)if(x[n])o[n]+=x[n];};if(H)add(H.statAdd);if(H){const I=inspE(H.insp);if(I)add(I.st);}   /* 0.12.580 player inspiration stats */if(H&&TREE6[key])add(tree6StatAdd(key,H));add(gear);return {base:B,tot:o};}
 function heroBase(key,lvl,teamSize){
   const C=CHAR[key];if(C){const lv=1;   /* 0.12.309 (Kyle): levels never raise damage by themselves. Hero damage only grows from talents, Lucky Dice and items */
     return {hp:C.flatHp+C.stamina*C.hpPerStamina,atk:10*lv*(1+.3*(3-teamSize)),stamina:C.stamina,flatHp:C.flatHp,dice:(C.ranged||C.melee).dice,aspd:1,crit:C.crit,critMul:C.critMul,
@@ -1170,7 +1155,7 @@ const TRAIT_WORDS={aggr:['Careful','Reckless'],aware:['Hunter','Guardian'],pace:
 let DND_ROLLS=null;function setRunModes(run){DND_ROLLS=run&&run.dnd&&run.rolls?run.rolls:null;}
 function rollPersonas(team){const out={};const keys=SLIDERS.map(s=>s[0]);for(const k of team){const r={};for(const s of keys)r[s]=Math.floor(Math.random()*6)+Math.floor(Math.random()*6);out[k]=r;}return out;}
 function personaOf(u){if(!u.persona){const key=u.key||u.type;const b=(u.key&&DND_ROLLS&&DND_ROLLS[key])||PERSONA[key]||PERSONA._default;u.persona={talk:5,listen:5,perc:5,tech:5,nerve:5,noise:5,cover:5,...b};
-  if(u.insp)for(const [k,d] of Object.entries((INSP[u.insp]||{}).sl||{})){const v=u.persona[k]+d;if(v>=0&&v<=10)u.persona[k]=v;}   // Kyle: a slide past 0 or 10 doesn't move at all
+  if(u.insp)for(const [k,d] of Object.entries((inspE(u.insp)||{}).sl||{})){const v=u.persona[k]+d;if(v>=0&&v<=10)u.persona[k]=v;}   // Kyle: a slide past 0 or 10 doesn't move at all
   if(!u.key){for(const k in u.persona)u.persona[k]=Math.max(0,Math.min(10,u.persona[k]+Math.round((Math.random()-.5)*2)));}   // monsters vary a little
   u.moods=[];}return u.persona;}
 function addMood(u,shift,secs,name){personaOf(u);u.moods.push({shift,t:secs,name});}
@@ -1380,7 +1365,7 @@ const Brain={
         if(h.dfDecide.go){if(!h.defuse||h.defuse.M!==M)h.defuse={M,need:(2.4-1.5*trait(h,'tech'))*(hasPerk(h,'sapper')?1:1.3)*(1+.3*(.5-trait(h,'pace')))};return {xoff:0,intent:'defuse',runMul:.45+1.4*pace,goTo:{mine:M},reviveLane:M.l};}}}
     /* 0.12.45 thievery: IF I'm a Pickpocket AND truly Selfish (8+) AND nothing is in my face AND an ally nearby carries something good THEN I may sidle over and lift it.
        More Selfish = more likely; Light-Footed thieves try it more (they don't get caught as much); a Perceptive one spots what's worth taking. */
-    if(insP(h)==='pickpocket'&&selfish>=.75&&!h.pet&&!(bb.heat.get(h)||0)&&(h.thiefCd||0)<=g.t){const goods=o=>(o.defib&&!h.defib)||(o.medkit&&!h.medkit)||((o.kit||[]).length&&(h.kit||[]).length<2)||(o.herbs>0&&(h.herbs||0)<3);
+    if(hasIP(h,'pickpocket')&&selfish>=.75&&!h.pet&&!(bb.heat.get(h)||0)&&(h.thiefCd||0)<=g.t){const goods=o=>(o.defib&&!h.defib)||(o.medkit&&!h.medkit)||((o.kit||[]).length&&(h.kit||[]).length<2)||(o.herbs>0&&(h.herbs||0)<3);
       const V=g.heroes.filter(o=>o!==h&&o.alive&&goods(o)&&Math.abs(g.heroX(o)-g.heroX(h))<70&&!bb.E.some(e=>Math.abs(e.x-g.heroX(o))<35)).sort((p,q)=>Math.abs(g.heroX(p)-g.heroX(h))-Math.abs(g.heroX(q)-g.heroX(h)))[0];
       if(V){if(!h.thDecide||h.thDecide.V!==V||g.t>h.thDecide.until)h.thDecide={V,until:g.t+3+Math.random()*2,go:Math.random()<(selfish-.75)*2.4*(.45+.55*(1-trait(h,'noise')))*(.6+.4*trait(h,'perc'))};
         if(h.thDecide.go)return {xoff:0,intent:'sneak',runMul:.5,goTo:V,reviveLane:V.laneI};}}
@@ -1401,17 +1386,17 @@ const Brain={
        THEN he goes to stand with them (Pack Hunter goes quicker; Ally Awareness picks the worst-off friend, otherwise the nearest hurt one) */
     if(h.key==='edward'&&!(hp<.25)){const al=g.alive().filter(o=>o!==h&&!o.pet&&o.hp/o.max<(h.cap&&h.cap.ed_bond?.6:.35));   /* Unbreakable_Bond: he guards anyone under 60% */const aw=trait(h,'aware');const H=al.sort((p,q)=>aw>.6?p.hp/p.max-q.hp/q.max:Math.abs(g.heroX(p)-g.heroX(h))-Math.abs(g.heroX(q)-g.heroX(h)))[0];
       if(H&&Math.abs(g.heroX(H)-g.heroX(h))>120){h.abWhy='LOYAL: getting to '+Comms.name(H);h.abWhyT=g.t+2;return {xoff:0,intent:'guard',runMul:.6+1.2*(1-trait(h,'pack')),goTo:H,reviveLane:H.laneI};}}
-    if(insP(h)==='bodyguard'){const H=g.alive().filter(o=>o!==h&&!o.pet&&o.hp/o.max<.9).sort((p,q)=>p.hp/p.max-q.hp/q.max)[0];if(H&&!(hp<.25)){const runMul=.45+1.4*pace;return {xoff:0,intent:'guard',runMul,goTo:H,reviveLane:H.laneI};}}
+    if(hasIP(h,'bodyguard')){const H=g.alive().filter(o=>o!==h&&!o.pet&&o.hp/o.max<.9).sort((p,q)=>p.hp/p.max-q.hp/q.max)[0];if(H&&!(hp<.25)){const runMul=.45+1.4*pace;return {xoff:0,intent:'guard',runMul,goTo:H,reviveLane:H.laneI};}}
     // 0.12.28 Herbalist: IF I have room for herbs AND there's unsearched debris close by AND it isn't swarmed THEN go search it
     {const sp=insP(h);if(sp==='scavenger'&&(h.kit||[]).includes('med')){const H=g.alive().filter(o=>o!==h&&!o.pet&&fleshy(o)&&o.hp/o.max<.72-.3*trait(h,'energy')).sort((p,q)=>p.hp/p.max-q.hp/q.max)[0];
       if(H&&Math.random()<.55+.35*(1-selfish)){const runMul=.45+1.4*pace;return {xoff:0,intent:'herb',runMul,goTo:H,reviveLane:H.laneI};}}}
-    if(!h.search&&!h.pet){const look=30+45*trait(h,'perc')+(insP(h)==='scavenger'?20:0);const o=(g.obst||[]).filter(o=>searchFit(h,o)&&g_free(o,h)&&o.x>30&&o.x<g.W-10&&Math.abs(o.x-g.heroX(h))<look).sort((p,q)=>(searchFit(h,p)==='perk'?0:60)+Math.abs(p.x-g.heroX(h))-((searchFit(h,q)==='perk'?0:60)+Math.abs(q.x-g.heroX(h))))[0];
+    if(!h.search&&!h.pet){const look=30+45*trait(h,'perc')+(hasIP(h,'scavenger')?20:0);const o=(g.obst||[]).filter(o=>searchFit(h,o)&&g_free(o,h)&&o.x>30&&o.x<g.W-10&&Math.abs(o.x-g.heroX(h))<look).sort((p,q)=>(searchFit(h,p)==='perk'?0:60)+Math.abs(p.x-g.heroX(h))-((searchFit(h,q)==='perk'?0:60)+Math.abs(q.x-g.heroX(h))))[0];
       if(o){const fit=searchFit(h,o),danger=bb.E.filter(e=>Math.abs(e.x-o.x)<(fit==='perk'?35:60)).length;
         if(!h.srDecide||h.srDecide.o!==o||g.t>h.srDecide.until)h.srDecide={o,until:g.t+1.5+Math.random()*(fit==='perk'?1:3),go:Math.random()<(fit==='perk'?(danger?(.15+.5*aggr):.8+.15*trait(h,'perc')):(danger?0:(.12+.3*trait(h,'perc')+.1*trait(h,'tech'))*(1-.5*trait(h,'aggr'))))*((bb.heat.get(h)||0)?.25:1)*   /* IF something is on me right now THEN I usually fight first; a long shot without the perk is only worth it when it's quiet */(/^car_/.test(o.k)&&bb.E.some(e=>Math.abs(e.x-o.x)<80)?(.45+.55*aggr)*(1.3-.6*trait(h,'noise')):1)};   /* IF it's a car AND enemies are around THEN Calculated units hold off (an alarm would bring more) */
         if(h.srDecide.go){const runMul=.45+1.4*pace;return {xoff:0,intent:'search',runMul,goTo:{ob:o},reviveLane:g.searchSpot(o,h).lane};}}}
     if(h.search&&!h.search.trap&&h.search.o&&h.search.o.lanes)return {xoff:0,intent:'search',runMul:1,goTo:{ob:h.search.o},reviveLane:g.searchSpot(h.search.o,h).lane};
     // 0.12.27 Scavenger: IF I'm carrying an herb AND an ally is under 80% (and not already healing) THEN selfless, ally-aware units go to them
-    if(insP(h)==='herbalist'&&h.herbs>0){const H=g.alive().filter(o=>o!==h&&!o.pet&&fleshy(o)&&o.hp/o.max<.9-.3*trait(h,'energy')&&!(o.herbT>0)).sort((p,q)=>p.hp/p.max-q.hp/q.max)[0];
+    if(hasIP(h,'herbalist')&&h.herbs>0){const H=g.alive().filter(o=>o!==h&&!o.pet&&fleshy(o)&&o.hp/o.max<.9-.3*trait(h,'energy')&&!(o.herbT>0)).sort((p,q)=>p.hp/p.max-q.hp/q.max)[0];
       if(H){if(!h.herbDecide||h.herbDecide.H!==H||g.t>h.herbDecide.until){const danger=bb.E.filter(e=>Math.abs(e.x-g.heroX(H))<35).length;let w=.5+.35*(1-selfish)+.2*A;if(danger)w*=.4+.8*aggr;h.herbDecide={H,until:g.t+1.5+Math.random(),go:Math.random()<Math.min(.95,w)};}
         if(h.herbDecide.go){const runMul=.45+1.4*pace;return {xoff:0,intent:'herb',runMul,goTo:H,reviveLane:H.laneI};}}}
     const AP=abilityPlan(h);
@@ -1870,7 +1855,7 @@ class Game{
       h.max=b.hp*hpM;h.atk=b.atk*atkM*T.dmg*(1+((this.run&&this.run.attendB&&this.run.team.includes('cheez'))?this.run.attendB:0));h.aspd=b.aspd*aspd;h.crit=Math.min(.6,crit);h.acc=b.acc||0;h.dr=Math.min(.45,dr);h.armor=h.dr;h.cdr=Math.min(.5,cdr);
       h.dodge=Math.min(.4,b.dodge+T.dodge);h.luck=luck;h.scoreM=1+score;h.pow=b.pow;h.reach=b.reach;
       h.critMul=b.critMul||1.75;h.armorPts=b.armorPts||0;h.kbRes=b.kbRes||0;h.enMaxB=100;h.enRegenB=5;h.xpBonus=0;h.lifesteal=0;h.mvMul=1;h.meleeDmg=1;h.rangedDmg=1;h.meleeSpd=1;h.rangedSpd=1;h.kbAdd=0;h.flatRanged=this.run?ffT(this.run,'dmg'):0;h.flatMelee=this.run?ffT(this.run,'dmg'):0;
-      const I=INSP[h.insp];if(I){const m=I.mod||{};
+      const I=inspE(h.insp)&&!this.heroes.slice(0,this.heroes.indexOf(h)).some(o=>inspK(o.insp)===inspK(h.insp))?inspE(h.insp):null;if(I){const m=I.mod||{};   /* 0.12.580: one hero per player inspiration */
         if(m.acc)h.acc+=m.acc;if(m.crit)h.crit+=m.crit/100;if(m.critMul)h.critMul+=m.critMul;if(m.dodge)h.dodge+=m.dodge/100;if(m.armor)h.armorPts+=m.armor;
         if(m.stamina){const add=m.stamina*((b.char&&b.char.hpPerStamina)||HP_PER_STAMINA);h.max+=add;}if(m.luck)h.luck+=m.luck;if(m.xp)h.xpBonus+=m.xp/100;
         if(m.kbRes)h.kbRes+=m.kbRes/100;if(m.enMax)h.enMaxB+=m.enMax;if(m.enRegen)h.enRegenB+=m.enRegen;if(m.lifesteal)h.lifesteal+=m.lifesteal/100;if(m.move)h.mvMul+=m.move/100;
@@ -1881,7 +1866,7 @@ class Game{
             else if(t==='fx'){let rk=1;for(const [nid,r] of Object.entries(H.tree||{})){const nn=treeNode(h.key,nid);if(nn&&r&&nn.parts.some(q=>q.tal==='fx:'+a))rk=r;}h.fx6[a]=rk;}
             else if(t==='cap'){const Cp=HCAP[h.key]&&HCAP[h.key][a]&&HCAP[h.key][a][b];h.cap[(Cp&&Cp.src)||b]=1;   /* 0.12.423: a toned-down row-6 copy keeps the original's switches */if(Cp&&Cp.also)for(const x of Cp.also)h.cap[x]=1;   /* 0.12.287 hero capstones can switch on the big generic tricks too */if(Cp&&Cp.stat){if(Cp.stat.heal)h.healBonus+=Cp.stat.heal/100;if(Cp.stat.hpPct)hpP+=Cp.stat.hpPct;if(Cp.stat.dmgPct)dmP+=Cp.stat.dmgPct;for(const [x,v] of Object.entries(Cp.stat.mod||{}))m[x]=(m[x]||0)+v;}}}
           {const LM=luckyStatMod(H);if(LM){hpP+=LM.hpPct;for(const [x,v] of Object.entries(LM.mod))m[x]=(m[x]||0)+v;}}   /* 0.12.286 Lucky Die stat rungs */
-          {const GS=gearStat(this.slot,h.key,h.key==='flannel'?['W','A','T']:null);if(GS){hpP+=GS.hpPct||0;dmP+=GS.dmgPct||0;for(const x of ['acc','crit','dodge','armor','luck','kbRes','enRegen','move','xp','cdr'])if(GS[x])m[x]=(m[x]||0)+GS[x];}h.gp=gearProcs(this.slot,h.key,h.key==='flannel'?['W','A','T']:null);{const E=this.slot&&this.slot.gear&&this.slot.gear.eq&&this.slot.gear.eq[h.key];h.pots=[];if(E&&h.key!=='flannel')for(const sl of ['P','P2','P3']){const it=E[sl];const D=gearDef(it);if(D&&D.u)h.pots.push({U:D.u,m:gearQ(it).m,cd:4+h.pots.length*3,n:D.n});}}}   /* 0.12.338 gear, 0.12.427 potions */
+          {const GS=gearStat(this.slot,h.key,h.key==='flannel'?['W','A','T']:null);if(GS){hpP+=GS.hpPct||0;dmP+=GS.dmgPct||0;for(const x of ['acc','crit','dodge','armor','luck','kbRes','enRegen','move','xp','cdr'])if(GS[x])m[x]=(m[x]||0)+GS[x];}h.gp=gearProcs(this.slot,h.key,h.key==='flannel'?['W','A','T']:null);{const I=inspE(h.insp);h.stagMul=(I&&I.stagMul)||1;h.poiseMul=(I&&I.poiseMul)||1;if(I)for(const p of I.procs||[])h.gp.push({t:p.t,e:p.e,ch:p.ch,it:{insp:1}});}   /* 0.12.580 inspiration procs ride the item-proc system */{const E=this.slot&&this.slot.gear&&this.slot.gear.eq&&this.slot.gear.eq[h.key];h.pots=[];if(E&&h.key!=='flannel')for(const sl of ['P','P2','P3']){const it=E[sl];const D=gearDef(it);if(D&&D.u)h.pots.push({U:D.u,m:gearQ(it).m,cd:4+h.pots.length*3,n:D.n});}}}   /* 0.12.338 gear, 0.12.427 potions */
           h.capF=Object.keys(h.cap).filter(x=>CAPFX[x]);
           h.pBleed=m.pBleed||0;h.pFlurry=m.pFlurry||0;h.pCritEn=m.pCritEn||0;h.pClear=m.pClear||0;h.pExec=m.pExec||0;h.pCraze=m.pCraze||0;h.pReck=m.pReck||0;   /* 0.12.396 WoW-style proc talents */
           if(h.cap.glass){dmP+=15;hpP-=10;}if(h.cap.bulwark){hpP+=20;m.armor=(m.armor||0)+2;}if(h.cap.over)m.cdr=(m.cdr||0)+20;if(h.cap.jugg){m.armor=(m.armor||0)+3;m.kbRes=(m.kbRes||0)+40;}
@@ -1895,7 +1880,7 @@ class Game{
         if(P.hp)h.max*=1+.04*P.hp;if(P.acc)h.acc+=2*P.acc;if(P.crit)h.crit+=.01*P.crit;if(P.luck)h.luck+=3*P.luck;if(P.armor)h.armorPts+=P.armor;
         if(h.focus){h.acc+=12;h.rangedSpd*=1.12;h.crit+=.05;h.meleeDmg*=.75;}if(h.crash){h.acc-=6;h.enRegenB=(h.enRegenB||5)-1;}   /* 0.12.467 Focus Pills / the crash after */
         if(h.courage){h.courageAcc=this.run&&upgT(this.run,'still')>=4?15:20;h.meleeDmg*=1.25;h.acc-=h.courageAcc;h.meleeSpd*=1.15;h.kbRes=Math.min(.95,(h.kbRes||0)+.25);}   /* 0.12.456 (Kyle) Liquid Courage is a drunken brawler's brew: +25% melee damage, +15% melee speed, 20% less damage taken, hard to knock over, -20 accuracy (Still IV: -15) */   /* 0.12.252 (Kyle): +20% dmg, +10% atk speed, -20% accuracy (and 10% less damage taken) */{const sv=this.run&&this.run.heroes&&this.run.heroes[h.key];const hu=(sv&&sv.hunger)||0,th=(sv&&sv.thirst)||0;h.hunger=hu;h.thirst=th;if(hu)h.acc-=HUNGER.acc[hu]*(1-(h.survCut||0));h.injOn=[];if(sv&&sv.inj&&!sv.numb)for(const x of sv.inj)if(INJURY[x.id]&&!h.injOn.includes(x.id)){injApply(h,x.id,1);h.injOn.push(x.id);}h.numb=!!(sv&&sv.numb&&sv.inj&&sv.inj.length);}   /* 0.12.296 injuries */   /* 0.12.72 hunger: shaky aim */   /* Liquid Courage */const gt=upgT(this.run,'gen');if(gt)h.enRegenB+=[0,.25,.5,.75,1][gt];const bt=upgT(this.run,'bench');if(bt){h.flatRanged=(h.flatRanged||0)+bt;h.flatMelee=(h.flatMelee||0)+bt;}const sh=upgT(this.run,'shrine');if(sh)h.luck+=[5,10][sh-1];}
-      if(insP(h)==='mountain')h.kbRes=Math.min(.95,(h.kbRes||0)+.5);h.luck+=2*(h.inevN||0);if(hasPerk(h,'superlucky'))h.luck*=2;   /* 0.12.56: The Mountain, Inevitable, Super Lucky */
+      if(hasIP(h,'mountain'))h.kbRes=Math.min(.95,(h.kbRes||0)+.5);h.luck+=2*(h.inevN||0);if(hasPerk(h,'superlucky'))h.luck*=2;   /* 0.12.56: The Mountain, Inevitable, Super Lucky */
       if(!h.pet&&STAT_BASE[h.key]){const H=this.slot&&this.slot.heroes&&this.slot.heroes[h.key];const SS=heroStats(h.key,H,null);h.st6=SS.tot;const B=SS.base,d=i=>statEff(SS.tot[STATS6[i]])-statEff(B[i]);   /* 0.12.564 six stats */
         h.max+=7*d(0);h.kbRes=Math.min(.95,(h.kbRes||0)+KB_PER_VIT*statEff(SS.tot.VIT));h.kbAdd+=d(1);h.meleeSpd*=1+.01*d(2);h.rangedSpd*=1+.01*d(2);h.dodge+=.003*d(2);h.crit+=.0025*d(2);h.mvMul+=.005*d(2);
         h.acc+=1.5*d(3);h.enRegenB+=.08*d(3);h.cdr=Math.min(.5,(h.cdr||0)+.004*d(3));h.enMaxB+=2*d(4);h.mCrit=.004*d(4);h.luck+=2.5*d(5);
@@ -1985,10 +1970,10 @@ class Game{
     const k=(h&&h.key)||'?';this.stats=this.stats||{};return this.stats[k]||(this.stats[k]={dmg:0,heal:0,kills:0,downs:0,revives:0,searches:0,crits:0,heads:0,taken:0,biggest:0});}
   /* 0.12.56 Inevitable: IF something I try fails THEN +2 Luck and +1% crit (up to 10 stacks) until my next crit */
   failAct(h){if(!h||!h.key||this.demo||!hasPerk(h,'inevitable')||(h.inevN||0)>=10)return;h.inevN=(h.inevN||0)+1;h.luck+=2*(hasPerk(h,'superlucky')?2:1);}
-  inspTick(dt){for(const h of this.alive()){const ip=insP(h);if(ip!=='choir'&&ip!=='gifts')continue;h.ipT=(h.ipT||0)+dt;
+  inspTick(dt){for(const h of this.alive()){const ip=ipSet(h);if(!ip.includes('choir')&&!ip.includes('gifts'))continue;h.ipT=(h.ipT||0)+dt;h.ipT2=(h.ipT2||0)+dt;
       const near=this.alive().filter(o=>!o.pet&&Math.abs(this.heroX(o)-this.heroX(h))<50);
-      if(ip==='choir'&&h.ipT>=6){h.ipT=0;for(const o of near)this.healHero(o,o.max*.02,true,h);this.fx.push({k:'spark',x:h.x,y:this.G-50,t:0,c:'#fff3b0'});}   /* Angelic Choir: every 6s, she and allies within ~150px regain 2% max HP */
-      if(ip==='gifts'&&h.ipT>=15){h.ipT=0;const o=near.filter(q=>q!==h).sort((p,q)=>(p.en||0)/(p.enMax||100)-(q.en||0)/(q.enMax||100))[0];
+      if(ip.includes('choir')&&h.ipT>=6){h.ipT=0;for(const o of near)this.healHero(o,o.max*.02,true,h);this.fx.push({k:'spark',x:h.x,y:this.G-50,t:0,c:'#fff3b0'});}   /* Angelic Choir: every 6s, she and allies within ~150px regain 2% max HP */
+      if(ip.includes('gifts')&&h.ipT2>=15){h.ipT2=0;const o=near.filter(q=>q!==h).sort((p,q)=>(p.en||0)/(p.enMax||100)-(q.en||0)/(q.enMax||100))[0];
         if(o){o.en=Math.min(o.enMax||100,(o.en||0)+15);this.healHero(o,o.max*.03,true,h);this.text(o.x,this.G-58,'🎁','#ffd6f0');}}}}   /* Gift Giver: every 15s, the ally near her with the least energy gets +15 energy and 3% HP */
   hitEnemy(e,amt,src,opt){
     if(src&&src.perch&&src.perch.roofP&&src.perch.st==='fight')amt*=1.15;else if(src&&src.perch&&src.perchDmg&&src.climbT>=1)amt*=1+src.perchDmg;
@@ -2003,13 +1988,13 @@ class Game{
       if(src.pClear>0&&!src.clearOn&&this.rng()<src.pClear/100){src.clearOn=1;this.text(src.x,(src.gy||this.G)-62,'CLEARCAST','#7fe0ff');}}
     if(src&&src.capF&&src.capF.length)amt=capHook('hit',this,src,e,amt,crit,opt);   /* 0.12.249 capstones */
     if(opt.head){amt*=HEADSHOT.mul;this.text(e.x,e.y-(e.fly?24:54),'HEADSHOT!','#ff6040',false);   /* 0.12.36 (Kyle): half the old size */}
-    {const ip=insP(src);   // inspiration passives that trigger on his hits
-     if(ip==='onslaught'&&(src.moveT||0)>1){amt*=2;src.moveT=0;}
-     if(ip==='bounty'&&!e.bounty&&!e.dead){const big=this.enemies.filter(o=>!o.dead).reduce((b,o)=>!b||o.max>b.max?o:b,null);if(big===e){e.bounty=src;e.markT=8;e.markAmp=.25;}}
-     if(ip==='pickpocket'&&!e.picked&&!e.boss){e.picked=1;if(this.rng()<.35)this.text(e.x,e.y-34,'$','#ffd23f');}   /* 0.12.45 (Kyle): picked pockets mean better drops when it dies */
-     if(ip==='webs'&&!e.boss&&this.rng()<.15){e.slow=Math.max(e.slow||0,.6);e.slowT=Math.max(e.slowT||0,2);e.webT=2;}
-     if(ip==='growth'){if(src.growSt!==this.st.n){src.growSt=this.st.n;src.growN=0;}amt*=1+.01*(src.growN||0);}   /* +1/+1 Counters */
-     if(ip==='deathtouch'&&!e.boss&&!e.bossForm&&!e.nem&&this.rng()<.07){amt=Math.max(amt,e.hp*20);opt._dt=1;this.text(e.x,e.y-50,'DEATHTOUCH','#7dff6a');}}   /* 7% to kill any non-boss outright */
+    {const ip=ipSet(src);   // inspiration passives that trigger on his hits
+     if(ip.includes('onslaught')&&(src.moveT||0)>1){amt*=2;src.moveT=0;}
+     if(ip.includes('bounty')&&!e.bounty&&!e.dead){const big=this.enemies.filter(o=>!o.dead).reduce((b,o)=>!b||o.max>b.max?o:b,null);if(big===e){e.bounty=src;e.markT=8;e.markAmp=.25;}}
+     if(ip.includes('pickpocket')&&!e.picked&&!e.boss){e.picked=1;if(this.rng()<.35)this.text(e.x,e.y-34,'$','#ffd23f');}   /* 0.12.45 (Kyle): picked pockets mean better drops when it dies */
+     if(ip.includes('webs')&&!e.boss&&this.rng()<.15){e.slow=Math.max(e.slow||0,.6);e.slowT=Math.max(e.slowT||0,2);e.webT=2;}
+     if(ip.includes('growth')){if(src.growSt!==this.st.n){src.growSt=this.st.n;src.growN=0;}amt*=1+.01*(src.growN||0);}   /* +1/+1 Counters */
+     if(ip.includes('deathtouch')&&!e.boss&&!e.bossForm&&!e.nem&&this.rng()<.05){amt=Math.max(amt,e.hp*20);opt._dt=1;this.text(e.x,e.y-50,'DEATHTOUCH','#7dff6a');}}   /* 7% to kill any non-boss outright */
     if(opt.fire&&this.pools&&this.pools.length){for(const P of this.pools)if(!(P.fire>0)&&e.x>=P.x0&&e.x<=P.x1&&Math.abs((e.gy!=null?e.gy:this.G)-P.gy)<P.dz)this.lightPool(P);}
     amt=mitigate(e,amt,opt.type); if(e.shred>0)amt*=1.2;if(e.markT>0)amt*=1+(e.markAmp||.25);   // Pinning_Shot mark
     if(src&&src.pExec&&e.hp<e.max*.3)amt*=1+src.pExec/100;   /* 0.12.396 Executioner-style talents */
@@ -2025,7 +2010,7 @@ class Game{
     if(src&&ls>0&&src.alive&&!isMech(src)){const b0=src.hp;src.hp=Math.min(src.max,src.hp+amt*ls);if(src.key)this.st8(src).heal+=src.hp-b0;}}
     
         if(src&&src.gp&&src.gp.length&&!opt._gp&&src.key){const far=Math.abs(this.heroX(src)-e.x)>40;this.gearFire(src,'hit',e,amt);this.gearFire(src,far?'basicR':'basicM',e,amt);if(crit)this.gearFire(src,'crit',e,amt);}   /* 0.12.338 gear procs */
-    if(e.hp>0&&!e.dead){let w=1;if(crit)w*=1.5;if(opt.blast)w*=1.5;if(opt.kb>0||Object.keys(opt).length===0)w*=1.3;if(opt.magic)w*=.6;if(opt.quiet||opt.dot)w*=.3;this.stagAdd(e,amt,w,false);}   /* 0.12.576 stagger */
+    if(e.hp>0&&!e.dead){let w=1;if(crit)w*=1.5;if(opt.blast)w*=1.5;if(opt.kb>0||Object.keys(opt).length===0)w*=1.3;if(opt.magic)w*=.6;if(opt.quiet||opt.dot)w*=.3;if(src&&src.stagMul)w*=src.stagMul;this.stagAdd(e,amt,w,false);}   /* 0.12.576 stagger */
     if(src&&src.fx6&&src.key&&!opt._fx6)this.fx6Hit(src,e,amt,crit,opt);   /* 0.12.565 v6 add-ons */
     if(e.hp<=0){if(opt.blast)e._blast={x:opt.bx!=null?opt.bx:(src?src.x:e.x-20)};this.kill(e,src);}
     return amt;
@@ -2055,8 +2040,8 @@ class Game{
     if(src&&src.capF&&src.capF.length)capHook('kill',this,src,e);
     if(src&&src.gp)this.gearFire(src,'kill',e);if(!this.demo&&!e.pet){const al0=this.aliveHeroes();const lk=al0.length?al0.reduce((s2,o)=>s2+(o.luck||0),0)/al0.length:0;this.gearDrop('kill',e.x,e.gy!=null?e.gy:this.G,lk);}
     if(e.bounty&&(e.nem||e.alphaTr)&&!this.demo){this.stageGold+=5;this.text(e.x,e.y-40,'+5','#ffd23f');}   /* 0.12.413 (Kyle): bounty gold only for a marked Promoted or Alpha, +5 */
-    if(insP(src)==='growth'&&src.alive){if(src.growSt!==this.st.n){src.growSt=this.st.n;src.growN=0;}src.growN=Math.min(15,(src.growN||0)+1);}   /* 0.12.321 */
-    if(insP(src)==='devour'&&src.alive){this.healHero(src,src.max*.03,true);src.en=Math.min(src.enMax||100,(src.en||0)+4);}
+    if(hasIP(src,'growth')&&src.alive){if(src.growSt!==this.st.n){src.growSt=this.st.n;src.growN=0;}src.growN=Math.min(15,(src.growN||0)+1);}   /* 0.12.321 */
+    if(hasIP(src,'devour')&&src.alive){this.healHero(src,src.max*.03,true);src.en=Math.min(src.enMax||100,(src.en||0)+4);}
     if(src&&src.key==='knight'&&src.alive){const BO=(src.base.char.abilities||[]).find(a=>a.id==='oath');if(BO)this.healHero(src,src.max*BO.heal,true,src);}   /* 0.12.180 Blood_Oath */
     e.dead=true;if(e.E&&e.E.needle&&!this.demo)(this.hz=this.hz||[]).push({k:'gas',x:e.x,gy:e.gy!=null?e.gy:this.G,r:30*(e.bossForm?1.5:1),t:5,acc:0});this.kills++;if(!this.demo){(this.qK=this.qK||{})[e.type]=(this.qK[e.type]||0)+1;if(e.pack){const mates=this.enemies.filter(o=>!o.dead&&o!==e&&o.pack===e.pack);
       if(e.vengeful)for(const o of mates){o.dmg*=1.25;o.dmgMul*=1.25;o.E=Object.create(o.E);o.E.spd*=1.2;o.big=(o.big||1)*1.05;this.text(o.x,(o.gy||this.G)-48,'ENRAGED!','#ff5a3a');}
@@ -2297,16 +2282,16 @@ class Game{
     if(from&&from.E&&!h.pet)from.dmgDone=(from.dmgDone||0)+amt;   /* for Edward's Paper_Trail */
     {const bc=h.base&&h.base.char&&h.base.char.blockCh;if(bc&&from&&!(h.smoking)&&this.rng()<bc){this.text(h.x,this.G-52,'BLOCK','#e8c890');this.ev('hit',{});h.blockT=.25;return false;}}   /* 0.12.79: shields block */
     if(from&&from.smokeT>0&&this.rng()<(from.smokeMiss||.5)){this.text(h.x,this.G-52,'miss','#c8d0d8');return false;}   // Smoke_Screen: blinded attackers miss half the time
-    if(!this._bgRedirect&&from){const bg=this.alive().find(o=>o!==h&&insP(o)==='bodyguard'&&Math.abs(this.heroX(o)-this.heroX(h))<14&&Math.abs((o.gy||this.G)-(h.gy||this.G))<6);
+    if(!this._bgRedirect&&from){const bg=this.alive().find(o=>o!==h&&hasIP(o,'bodyguard')&&Math.abs(this.heroX(o)-this.heroX(h))<14&&Math.abs((o.gy||this.G)-(h.gy||this.G))<6);
       if(bg){this._bgRedirect=1;this.hurtHero(bg,amt*.3,from);this._bgRedirect=0;amt*=.7;}}   // Bodyguard takes 30% of the hit
-    {const ip=insP(h);
-     if(ip==='omen'&&(h.omenCd||0)<=this.t){h.omenCd=this.t+12;this.text(h.x,this.G-52,'miss','#b8a0ff');return false;}
-     if(ip==='haunt'&&from&&from.E&&!from.boss&&this.rng()<.2){from.retreatT=Math.max(from.retreatT||0,1.5);from.fearT=1.5;}
-     if(ip==='shell'&&h.hp/h.max<.4&&(h.shellCd||0)<=this.t){h.shellCd=this.t+30;h.shellT=3;}}
+    {const ip=ipSet(h);
+     if(ip.includes('omen')&&(h.omenCd||0)<=this.t){h.omenCd=this.t+12;this.text(h.x,this.G-52,'miss','#b8a0ff');return false;}
+     if(ip.includes('haunt')&&from&&from.E&&!from.boss&&this.rng()<.2){from.retreatT=Math.max(from.retreatT||0,1.5);from.fearT=1.5;}
+     if(ip.includes('shell')&&h.hp/h.max<.4&&(h.shellCd||0)<=this.t){h.shellCd=this.t+30;h.shellT=3;}}
     if(h.cloneT>0&&from&&from.E&&(this.clones||[]).some(c=>c.owner===h&&Math.abs(c.x-h.x)<40)&&this.rng()<(h.cloneDecoy||.35)){this.fx.push({k:'spark',x:h.x-(h.face||1)*10,y:this.G-22,t:0,c:'#9ad8ff'});return false;}   // Shadow_Clone soaks it
     if(h.smokeT>0&&this.rng()<.25){this.text(h.x,this.G-52,'dodge','#c8d0d8');return false;}   // ...and heroes inside the smoke are harder to hit
     if(h.invulnT>0){this.text(h.x,this.G-52,'miss','#9ae6ff');return false;}
-    amt=mitigate(h,amt,'physical');if(from&&from.boss&&insP(h)==='mountain')amt*=.9;if(h.rageT>0)amt*=.75;if(h.shellT>0)amt*=.3;if(amt>0&&h.herbT>0)h.herbT=0;   // a hit stops a herb heal
+    amt=mitigate(h,amt,'physical');if(from&&from.boss&&hasIP(h,'mountain'))amt*=.9;if(h.rageT>0)amt*=.75;if(h.shellT>0)amt*=.3;if(amt>0&&h.herbT>0)h.herbT=0;   // a hit stops a herb heal
     if(h.gritT>0)amt*=1-(h.gritDR||0);
     if(h.perch&&h.perch.hp>0&&(h.perch.k!=='tower'||(h.perchSt!=='walk'&&!(from&&from.fly))))return false;   /* 0.12.75: up on the lookout, ground zombies can't reach them. 0.12.326: fliers can, and someone still walking to the ladder can be hit */
     if(h.kitHits>0){h.kitHits--;if(h.kitHits<=0){h.armorPts-=h.kitAdd||0;h.kbRes-=h.kitKb||0;h.kitAdd=0;h.kitKb=0;this.text(h.x,this.G-60,'plating gone','#b8c0cc');}}   /* Field_Plating */
@@ -2370,7 +2355,7 @@ class Game{
      ticks barely. Full = a 0.5s stagger (bosses 0.25s), then 2s before it can build again. It drains after 1.5s without a hit.
      Poise: heroes 0.30 + 0.012 per VIT, zombies 0.35 (Alphas 0.9, bosses 1.4). */
   stagAdd(u,amt,w,hero){if(!(amt>0)||!u||u.dead||(u.stagImm>this.t))return;const mx=u.max||1;
-    const poise=hero?(u.pet?.3:.3+.012*statEff((u.st6&&u.st6.VIT)||8)):u.boss?1.4:u.bossForm?.9:((u.E&&u.E.poise)||.35);
+    const poise=(u.poiseMul||1)*(hero?(u.pet?.3:.3+.012*statEff((u.st6&&u.st6.VIT)||8)):u.boss?1.4:u.bossForm?.9:((u.E&&u.E.poise)||.35));
     u.stag=(u.stag||0)+amt*w/(mx*poise);u.stagLast=this.t;if(u.stag<1)return;u.stag=0;u.stagImm=this.t+2;const d=u.boss?.25:.5;
     if(hero){u.pauseT=Math.max(u.pauseT||0,d);u.mT=0;u.rT=0;u.stagT=this.t+d;this.text(u.pet?u.x:this.heroX(u),(u.gy||this.G)-58,'STAGGERED','#ffb060');}
     else{u.stun=Math.max(u.stun||0,d);this.text(u.x,(u.y||this.G)-38,'STAGGER','#ffe060');}
@@ -4878,7 +4863,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
         if((o.sirT=(o.sirT||0)-dt)<=0&&o.x>-20&&o.x<this.W+20){o.sirT=[.9,1.1,.8][o.alarmV];this.ev('alarm',{v:o.alarmV,vol:avol*(o.k==='city_front'?.6:1)});}   // the alarm keeps pulling zombies in until it runs out or someone shuts it off
         if(o.alarmTick<=0&&o.alarmN>0&&!this.over&&!this.exiting){o.alarmN--;o.alarmTick=o.alarmEvery||1.25;this.spawnEnemy('zombie',{x:this.W+8+this.rng()*24,elite:'roll',alarm:1});}
         if(o.alarmT<=0)o.alarmN=0;}}
-    if(!this.demo)for(const h of this.heroes){if(!h.alive||insP(h)!=='pickpocket'||trait(h,'self')<.75||(h.thiefCd||0)>this.t)continue;const sneaking0=h.plan&&h.plan.intent==='sneak';if(!sneaking0){if((h.thiefChk||0)>this.t)continue;h.thiefChk=this.t+2;}   /* opportunistic check every 2s; a deliberate sneak checks every frame */
+    if(!this.demo)for(const h of this.heroes){if(!h.alive||!hasIP(h,'pickpocket')||trait(h,'self')<.75||(h.thiefCd||0)>this.t)continue;const sneaking0=h.plan&&h.plan.intent==='sneak';if(!sneaking0){if((h.thiefChk||0)>this.t)continue;h.thiefChk=this.t+2;}   /* opportunistic check every 2s; a deliberate sneak checks every frame */
       const sneaking=h.plan&&h.plan.intent==='sneak';if(!sneaking&&this.rng()>.06+.3*(trait(h,'self')-.75))continue;
       const v=this.heroes.filter(o=>o!==h&&o.alive&&Math.abs(this.heroX(o)-this.heroX(h))<16&&Math.abs((o.gy||this.G)-(h.gy||this.G))<8).find(o=>(o.defib&&!h.defib)||(o.medkit&&!h.medkit)||((o.kit||[]).length&&(h.kit||[]).length<2)||(o.herbs>0&&(h.herbs||0)<3));if(!v)continue;
       let what;if(v.defib&&!h.defib){v.defib=0;h.defib=1;what='defib';}else if(v.medkit&&!h.medkit){v.medkit=0;h.medkit=1;h.medkitCamp=v.medkitCamp;v.medkitCamp=0;what='medkit';}
@@ -5018,7 +5003,7 @@ const PCOL={void:'#b05cff',gat:'#ffd27a',buck:'#ffe0a0',skull:'#7dff9a',hex:'#c0
 // ======================================================================= RUN / PICKS (pure)
 /* 0.12.56: remember who is acting while an ability, proc or signature runs, so heals inside it count as theirs (Medicine Man) */
 for(const nm of ['cast','procs','basic','companion','callPal','sigArea','sigShot','sigMulti','sigChain','sigFront','sigMark','sigDrain']){const f=Game.prototype[nm];if(!f)continue;Game.prototype[nm]=function(h){const p=this._healBy;this._healBy=h&&h.key?h:p;try{return f.apply(this,arguments);}finally{this._healBy=p;}};}
-function newRun(team,slot){if(slot){slot.gold=0;slot.parts=0;slot._stash=null;for(const k of team){const H=slot.heroes&&slot.heroes[k];if(H&&H.insp&&INSP[H.insp]&&INSP[H.insp].passive==='bankroll')slot.gold+=50;const St=H&&H.insp&&INSP[H.insp]&&INSP[H.insp].stash;if(St){slot.gold+=St.gold||0;slot.parts+=St.parts||0;slot._stash=slot._stash||{food:0,water:0};slot._stash.food+=St.food||0;slot._stash.water+=St.water||0;}}}   /* 0.12.41 (Kyle): every new run starts broke: gold and spare parts reset to 0 */
+function newRun(team,slot){if(slot){{const seen={};for(const k of team){const H=slot.heroes&&slot.heroes[k];const p=H&&inspK(H.insp);if(!p)continue;if(seen[p])H.insp=null;else{seen[p]=1;H.insp=p;}}}   /* 0.12.580: one hero per player inspiration */slot.gold=0;slot.parts=0;slot._stash=null;for(const k of team){const H=slot.heroes&&slot.heroes[k];if((((inspE(H&&H.insp)||{}).passives)||[]).includes('bankroll'))slot.gold+=50;const St=H&&(inspE(H.insp)||{}).stash;if(St){slot.gold+=St.gold||0;slot.parts+=St.parts||0;slot._stash=slot._stash||{food:0,water:0};slot._stash.food+=St.food||0;slot._stash.water+=St.water||0;}}}   /* 0.12.41 (Kyle): every new run starts broke: gold and spare parts reset to 0 */
   if(slot){slot.partySize=3;team=team.slice(0,3);}
   const run={team:team.slice(),stage:1,prestige:0,score:0,xp:0,lv:0,pending:0,rerolls:1,heroes:{},bag:[]};
   if(slot&&slot.medKeep){run.med=Object.assign({},slot.medKeep);delete slot.medKeep;}   /* 0.12.298 (Kyle): med supplies survive a lost run */
@@ -5546,7 +5531,7 @@ function defuseOdds(h){const sap=hasPerk(h,'sapper');   /* 0.12.156 (Kyle): abou
   let s=.40+(sap?.12:0)+.12*(trait(h,'tech')-.5)+.06*(.5-trait(h,'pace'))+.04*(.5-trait(h,'nerve'))+.04*(trait(h,'exec')-.5)+.002*((h.luck||15)-15);return Math.max(.3,Math.min(.65+(h.techOdds||0),s+(h.techOdds||0)));}
 /* 0.12.55 (Kyle): planting any bomb or mine takes ~3s, shaved by: Sapper -0.8s, Techy up to -0.7s, Optimal up to -0.3s, Slow and Steady up to -0.3s, a little Luck (min 1.2s) */
 function plantTime(h){return Math.max(1.2,3-(hasPerk(h,'sapper')?.8:0)-.7*trait(h,'tech')-.3*trait(h,'exec')-.3*(1-trait(h,'pace'))-.004*Math.max(0,(h.luck||0)-10));}
-function hasPerk(u,p){const I=u&&u.insp&&INSP[u.insp];return !!(I&&I.perk===p);}
+function hasPerk(u,p){const I=u&&inspE(u.insp);return !!(I&&(I.perks||[]).includes(p));}
 for(const U of Object.values(CAMP_UPG))U.tiers=U.tiers.map(x=>x*2);CAMP_UPG.cutters.tiers=[125,225];   /* Wire Cutters only shortens the fix now, so it's cheaper (Kyle) */   /* 0.12.58 (Kyle): every camp upgrade costs twice the gold */
 function upgT(run,id){return (run&&run.upg&&run.upg[id])||0;}
 function campOffers(run){const n=3;const pool=Object.keys(CAMP_UPG).filter(id=>{const t=upgT(run,id),U=CAMP_UPG[id];if(t>=U.tiers.length)return false;const nd=U.needs&&U.needs[t+1];return !nd||upgT(run,nd)>0;});
@@ -5557,12 +5542,12 @@ function upgBase(run,id){const t=upgT(run,id);const h=run.haggle||0;return Math.
    Construction keeps its old price (double the listed tier price). */
 const FIXED_PRICE={still:[125,150,200,225]};   /* 0.12.252 (Kyle): the Still's camp-pick prices exactly */
 function upgPrice(run,id){if(FIXED_PRICE[id]){const p=FIXED_PRICE[id][upgT(run,id)];if(p!=null)return Math.round(p*UPG_MUL*(1-(run.haggle||0))/25)*25;}return Math.max(25,Math.round(upgBase(run,id)*.75/25)*25);}
-function resourcefulOf(s,run){return run.team.some(k=>{const H=s.heroes[k];return H&&H.insp&&INSP[H.insp]&&INSP[H.insp].passive==='resourceful';});}
+function resourcefulOf(s,run){return run.team.some(k=>{const H=s.heroes[k];return (((inspE(H&&H.insp)||{}).passives)||[]).includes('resourceful');});}
 function upgParts(run,id){return Math.ceil(upgPrice(run,id)/4);}function conBase(run,id){if(FIXED_PRICE[id]){const p=FIXED_PRICE[id][upgT(run,id)];if(p!=null)return Math.round(p*2*UPG_MUL*(1-(run.haggle||0))/25)*25;}return Math.max(25,Math.round(upgBase(run,id)*2/25)*25);}
 /* 0.12.93 (Kyle) Construction: build ANY available upgrade or tier, as many as you like in one camp, at double the pick price */
 function conList(run){return Object.keys(CAMP_UPG).filter(id=>{const t=upgT(run,id),U=CAMP_UPG[id];if(t>=U.tiers.length)return false;const nd=U.needs&&U.needs[t+1];return !nd||upgT(run,nd)>0;});}
 function conPrice(run,id){return conBase(run,id);}function conParts(run,id){return Math.ceil(conBase(run,id)/4);}
-function haggleOf(s,run){const n=run.team.filter(k=>{const H=s.heroes[k];return H&&H.insp&&INSP[H.insp]&&INSP[H.insp].passive==='haggler';}).length;return n?.2:0;}   /* 0.12.46 (Kyle): 20% off, doesn't stack */
+function haggleOf(s,run){const n=run.team.filter(k=>{const H=s.heroes[k];return (((inspE(H&&H.insp)||{}).passives)||[]).includes('haggler');}).length;return n?.2:0;}   /* 0.12.46 (Kyle): 20% off, doesn't stack */
 /* back at camp after a cleared stage: the camp's own systems run once, then the player feeds whoever is still hungry */
 function campArrive(s,run){if(run.campAt===run.stage)return [];run.campAt=run.stage;const log=[];
   run.food=run.food||0;run.water=run.water||0;s.parts=s.parts||0;run.fed={};run.triageN=0;run.brewN=0;run.upgBought=0;run.picked=[];run.offers=campOffers(run);if(run.reroll!=null){if(run.reroll>0&&!(run.rerolls>=1))run.rerolls=1;delete run.reroll;delete run.rerollWait;}   /* 0.12.277 (Kyle): one shared reroll for camp offers and level-up picks; old saves fold their camp reroll in */   /* 0.12.188 (Kyle): one camp-pick reroll; after you use it, it comes back 2 camps later */run.scoutOffers=scoutRoll(run);run.scoutPick=null;
