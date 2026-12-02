@@ -669,7 +669,7 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);
       if(e.fearT>0){ctx.fillStyle='#c080ff';ctx.fillRect(Math.round(e.x)-.5,Math.round(y-18),1,3);ctx.fillRect(Math.round(e.x)-.5,Math.round(y-14),1,1);}}
     for(const h of g.alive())if(h.key==='cultist'&&!(h.riseT>0)){const d=h.face||1,ey=(h.gy||g.G)-14.6;ctx.save();ctx.globalCompositeOperation='lighter';for(const ox of[-.1,1.7])glow(ctx,g.heroX(h)+d*(1.2+ox),ey,1.3,'#ff2a20',.32+.12*Math.sin(g.t*3+ox));ctx.restore();}   // his eyes glow red in the dark
     for(const h of g.alive())if(h.defib){const x=Math.round(g.heroX(h)+(h.medkit?12:6)),y=Math.round((h.gy||g.G)-31);ctx.fillStyle='#202020';ctx.fillRect(x-1,y-1,5,5);ctx.fillStyle='#f2d23a';ctx.fillRect(x,y,3,3);ctx.fillStyle='#202020';ctx.fillRect(x+1,y,1,2);ctx.fillRect(x,y+1,1,1);ctx.fillRect(x+2,y+1,1,1);}   /* carrying a Defibrillator: a little yellow pad with a bolt */
-    for(const h of g.alive())if(h.sandbag&&!h.sbThrow){const x=Math.round(g.heroX(h)-7),y=Math.round((h.gy||g.G)-31);ctx.fillStyle='#3a2c18';ctx.fillRect(x-1,y-1,6,5);ctx.fillStyle='#b89c68';ctx.fillRect(x,y,4,3);ctx.fillStyle='#8a7048';ctx.fillRect(x,y+1,4,.6);}   /* 0.12.104 carrying the Sandbag Wall: a little burlap bag */
+    for(const h of g.alive())if(h.nestKit&&!h.nestThrow){const x=Math.round(g.heroX(h)-7),y=Math.round((h.gy||g.G)-31);ctx.fillStyle='#3a2c18';ctx.fillRect(x-1,y-1,6,5);ctx.fillStyle='#b89c68';ctx.fillRect(x,y,4,3);ctx.fillStyle='#8a7048';ctx.fillRect(x,y+1,4,.6);}   /* 0.12.104 carrying the Sandbag Wall: a little burlap bag */
     for(const h of g.alive())if(h.medkit){const x=Math.round(g.heroX(h)+6),y=Math.round((h.gy||g.G)-31);ctx.fillStyle='#202020';ctx.fillRect(x-1,y-1,5,5);ctx.fillStyle='#f2f2f2';ctx.fillRect(x,y,3,3);ctx.fillStyle='#e02020';ctx.fillRect(x+1,y,1,3);ctx.fillRect(x,y+1,3,1);}   /* carrying an ambulance Medkit */
     for(const h of g.alive()){if(h.kit&&h.kit.length){const y=(h.gy||g.G)-30;h.kit.forEach((it,i)=>{const x=g.heroX(h)-3+i*3;if(it==='med'){ctx.fillStyle='#f0f0f0';ctx.fillRect(x,y-1,2,2);ctx.fillStyle='#e02020';ctx.fillRect(x+.5,y-.5,1,1);}else{ctx.fillStyle='#ffd23f';ctx.fillRect(x,y-1.5,1.5,2.5);ctx.fillStyle='#404040';ctx.fillRect(x+.2,y-2,1,.6);}});}
       if(h.herbs>0){const y=(h.gy||g.G)-30;for(let i=0;i<h.herbs;i++){const x=g.heroX(h)-3+i*3;ctx.fillStyle='#2e7a2a';ctx.fillRect(x,y,2,1.5);ctx.fillStyle='#8fe36a';ctx.fillRect(x,y-.6,1.2,1);}}   // Scavenger: herbs carried
@@ -794,7 +794,7 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);
       if(c.t<inT)f=Math.max(0,Math.min(n-1,Math.floor(n/2+(c.t/inT)*(n/2))));else if(left<outT)f=Math.max(0,Math.min(n-1,Math.floor((1-left/outT)*(n/2))));
       if(f>=0){GHOST_A=.6*Math.max(.25,fade);try{drawUnit(ctx,A,f,c.x,c.gy,ART_SCALE/A.pre/HS,null,0,0,(c.face>0)!==!!A.faceR);}finally{GHOST_A=1;}return;}}}
     ctx.save();ctx.globalCompositeOperation='lighter';glow(ctx,c.x,c.gy-12,7,'#b066ff',.13*fade);glow(ctx,c.x,c.gy-12,3.5,'#d9a6ff',.08*fade);ctx.restore();
-    const ghost=Object.assign({},h,{x:c.x,gy:c.gy,face:c.face,ghost:1,moving:c.moving,walkT:c.walkT,animM:c.animM,animT:c.animM>0?.35-c.animM:0,swingAnim:h.swingAnim||'attack1',leapH:0,bleedT:0,shield:0,shieldT:0,hotT:0,cozyT:0,stealthT:0,cloneT:0,smoking:null,dash:null,whirl:null,perch:null,sbThrow:null,climb:null,sandbag:0,medkit:0,defib:0,herbs:0,kit:[],hitFlash:0,downed:0,riseT:0,shoutT:0,rageT:0,courage:0});
+    const ghost=Object.assign({},h,{x:c.x,gy:c.gy,face:c.face,ghost:1,moving:c.moving,walkT:c.walkT,animM:c.animM,animT:c.animM>0?.35-c.animM:0,swingAnim:h.swingAnim||'attack1',leapH:0,bleedT:0,shield:0,shieldT:0,hotT:0,cozyT:0,stealthT:0,cloneT:0,smoking:null,dash:null,whirl:null,perch:null,nestThrow:null,nestKit:0,medkit:0,defib:0,herbs:0,kit:[],hitFlash:0,downed:0,riseT:0,shoutT:0,rageT:0,courage:0});
     GHOST_A=.5*fade;try{drawHero(ghost);}finally{GHOST_A=1;}};
   /* 0.12.337 (Kyle: units look jaggy): the sprite only turns around once the unit has wanted the new direction for 0.18s, so split-second
      back-and-forth facing (aim checks, tiny steps around its spot) doesn't strobe the picture. Visual only. */
@@ -1049,7 +1049,7 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);
   /* 0.12.424 (Kyle) a foundation: a ghost of the finished building, the real thing rising out of the ground in 4 stages, scaffold poles and a progress bar */
   /* 0.12.425 the MG Nest's camo net: an arch from the back of the pile over the gunner, see-through mesh with leaf scraps */
   /* 0.12.425 (Kyle's sketch, detailed): the MG Nest's front layers, drawn in front of the gunner: the gun (level when manned, drooping when not),
-     the sandbag mound covering his legs, then the camo net canopy you can see him through */
+     the bag mound covering his legs, then the camo net canopy you can see him through */
   const drawNestFront=(b,noNet)=>{const IM=XIMG.nest;if(!IM||!IM.complete||!IM.naturalWidth)return;const x=Math.round(b.x),gy=b.gy;ctx.save();ctx.imageSmoothingEnabled=false;
     ctx.drawImage(IM,0,0,80,60,x-20,gy-29.5,40,30);
     const man=!!b.man,ang=man?-.05:.5;ctx.save();ctx.translate(x+1,gy-16.5);ctx.rotate(ang);ctx.drawImage(IM,80,0,80,60,-12,-15,40,30);
@@ -1093,14 +1093,6 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);
       ctx.fillStyle='#f0f0e8';ctx.fillRect(x+6,gy-12,6,4.6);ctx.fillStyle='#d0202a';ctx.fillRect(x+8.4,gy-11.6,1.2,3.8);ctx.fillRect(x+7.1,gy-10.3,3.8,1.2);
       if(b.life!=null){ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(x-8,gy-21,16,1.6);ctx.fillStyle='#7ab8ff';ctx.fillRect(x-8,gy-21,16*Math.max(0,b.life/30),1.6);}}
     else if(b.k==='mgnest'){shadow(ctx,x,gy,16);ctx.strokeStyle='#26262a';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(x+1,gy-16);ctx.lineTo(x-3,gy-9);ctx.moveTo(x+1,gy-16);ctx.lineTo(x+5,gy-9);ctx.stroke();}   /* 0.12.425 MG Nest back layer: shadow and tripod (the rest draws in front of the gunner) */
-    else if(b.k==='sandbag'){shadow(ctx,x,gy,12);   /* 0.12.104 Sandbag Wall: a low, wide pile of burlap bags, staggered like bricks (shorter and wider than a HESCO cell) */
-      const rows=[[-9,-3,3,9],[-6,0,6],[-3,3]];const bw=6.4,bh=3.6;
-      rows.forEach((r,ri)=>{const yy=gy-bh*(ri+1)+ri*.6;for(const dx of r){const cx=x+dx;ctx.fillStyle=ri%2?'#b89c68':'#a88c5a';ctx.beginPath();ctx.ellipse(cx,yy+bh/2,bw/2,bh/2,0,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle='rgba(255,240,200,.25)';ctx.fillRect(cx-bw/2+1,yy+.5,bw-3,.7);ctx.fillStyle='rgba(60,40,20,.45)';ctx.fillRect(cx+bw/2-1.2,yy+1,.6,bh-1.5);   /* lit top edge, tied-off end */
-        if(b.A&&b.A.barb){ctx.strokeStyle='rgba(70,70,74,.9)';ctx.lineWidth=.4;}}});
-      if(b.A&&b.A.barb){const T=gy-bh*3+1;ctx.strokeStyle='#5b5f63';ctx.lineWidth=.45;ctx.beginPath();for(let k=0;k<=12;k++){const px=x-10+k*1.7,py=T-1.2+Math.sin(k*1.9)*1.1;k?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.stroke();ctx.fillStyle='#8a8f94';for(let k=0;k<12;k+=2)ctx.fillRect(x-10+k*1.7,T-1.6+Math.sin(k*1.9)*1.1,.8,.8);}   /* barbed wire along the top (tier III) */
-      if(b.hp<b.max*.5){ctx.fillStyle='#c8b080';for(let k=0;k<5;k++)ctx.fillRect(x-6+k*3,gy-.8,1.4,.8);}   /* split bags, sand spilling */
-      if(b.hp<b.max){ctx.fillStyle='#000a';ctx.fillRect(x-8,gy-17,16,3);ctx.fillStyle='#ffd23f';ctx.fillRect(x-7,gy-16,14*Math.max(0,b.hp/b.max),1);}}
     else if(b.k==='barrier'){const w=7,h=17,L=x-w,R=x+w,T=gy-h;shadow(ctx,x,gy,10);   /* 0.12.76 (Kyle): one HESCO_Barrier cell, like his photos */
       ctx.fillStyle='#a8946c';ctx.fillRect(L,T,2*w,h);ctx.fillStyle='#c2ad84';ctx.fillRect(L+1,T+1,w-1,h-2);ctx.fillStyle='#8e7a56';ctx.fillRect(x+3,T+1,w-3,h-2);   // geotextile, lit from the left
       for(let yy=T+2;yy<gy;yy+=2.6){ctx.fillStyle='rgba(120,100,70,.35)';ctx.fillRect(L,yy,2*w,.5);}   // fabric bulging between the wires
@@ -1526,7 +1518,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.582</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.583</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -1726,7 +1718,7 @@ function showTeam(){
 }
 /* camp panel: supplies, what the camp did on arrival, upgrades (pick 1 of the offers per camp), Triage builds */
 function campPanel(s,run,btn){const gold=s.gold||0,parts=s.parts||0;const food=run.food||0;run.haggle=haggleOf(s,run);run.resource=resourcefulOf(s,run);
-  const owned=Object.keys(run.upg||{}).filter(id=>run.upg[id]&&CAMP_UPG[id]);
+  upgT(run,'mgnest');const owned=Object.keys(run.upg||{}).filter(id=>run.upg[id]&&CAMP_UPG[id]);
   const tentAll='<b>⛺ Every camp upgrade</b><br>'+Object.keys(CAMP_UPG).map(id=>{const U=CAMP_UPG[id],t=upgT(run,id);const mx=U.needs?(Object.keys(U.needs).every(k=>upgT(run,U.needs[k])>0)?U.tiers.length:U.tiers.length-1):U.tiers.length;return `${U.icon} ${U.name}: <b style="color:${t?'#a6ff2e':'#9a90a8'}">${t}/${mx}</b> <span style="opacity:.6">(${U.tiers.map(g=>Math.max(25,Math.round(g*(1-(run.haggle||0))*.75/25)*25)+'g').join(' / ')})</span>`;}).join('<br>')+(run.haggle?`<br><br>🤝 Haggler: upgrades ${Math.round(run.haggle*100)}% off`:'')+(run.resource?`<br>🧰 Resourceful: you can pay in spare parts`:'');   /* 0.12.549 (Kyle): every camp upgrade, now in the tent drawer instead of a hover tip */
   const tent=`<span class="cc-tent" style="cursor:pointer;font-size:clamp(24px,6.4cqw,36px);margin-left:clamp(4px,1.2cqw,8px);display:inline-flex;align-items:center;gap:4px;padding:2px clamp(5px,1.8cqw,12px);vertical-align:middle;border:1px dashed #a6ff2e88;border-radius:10px;animation:ccTentPulse 2.2s ease-in-out infinite" data-tent role="button" tabindex="0" aria-label="Camp upgrades">⛺<span style="font-size:10px;color:#a6ff2e">ⓘ</span></span>`;
   const denB=`<span class="cc-tent" style="cursor:pointer;font-size:clamp(24px,6.4cqw,36px);margin-left:clamp(4px,1.2cqw,8px);display:inline-flex;align-items:center;gap:4px;padding:2px clamp(5px,1.8cqw,12px);vertical-align:middle;border:1px dashed #a6ff2e88;border-radius:10px;animation:ccTentPulse 2.2s ease-in-out infinite" data-hideout role="button" tabindex="0" aria-label="Hideout">🏚️<span style="font-size:10px;color:#a6ff2e">ⓘ</span></span>`;

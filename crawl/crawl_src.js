@@ -2616,7 +2616,7 @@ class Game{
     for(const A of O){A.t+=dt;A.x-=sc*dt;for(const o of al){if(Math.abs(this.heroX(o)-A.x)>A.r||Math.abs((o.gy||this.G)-A.gy)>30)continue;if(o.hp<o.max)this.healHero(o,o.max*A.heal*dt,true,A.src&&A.src.alive?A.src:null);if(o.en!=null)o.en=Math.min(o.enMax||100,(o.en||0)+A.en2*dt);}}
     this.ofr=O.filter(A=>A.t<A.dur);}
   potStep(dt,al){if(this.demo)return;for(const h of al)if(h.key==='alchemist')this.alchStep(h,dt);for(const h of this.heroes)if(h.key==='bub')this.bubStep(h,dt);this.ofrStep(dt);for(const h of this.heroes)if(h.key==='broodbot')this.bbStep(h,dt);this.sbotStep(dt);for(const h of this.heroes)if(h.key==='flannel')this.palBackStep(h,dt);for(const h of al)if(h.mountOn)this.mountStep(h,dt);for(const h of al)if(h.trawl)this.trawlStep(h,dt);
-    if(this.nestQ&&this.nestQ.length&&!this.exiting){this.nestQ=this.nestQ.filter(q=>{if(this.t<q.t)return true;const pool=this.alive().filter(o=>!o.pet&&!o.dog&&!o.sandbag);if(!pool.length)return true;const o=pool[Math.floor(this.rng()*pool.length)];o.sandbag=q.tier;
+    if(this.nestQ&&this.nestQ.length&&!this.exiting){this.nestQ=this.nestQ.filter(q=>{if(this.t<q.t)return true;const pool=this.alive().filter(o=>!o.pet&&!o.dog&&!o.nestKit);if(!pool.length)return true;const o=pool[Math.floor(this.rng()*pool.length)];o.nestKit=q.tier;
       this.text(this.heroX(o),(o.gy||this.G)-56,'+ MG NEST KIT','#d8c08a');Comms.bubble(this,o,Comms.pick(['Got another nest kit.','Nest kit, on me.','I\'ll set the next gun.']));return false;});}   // 5s after it's gone, a random hero carries a fresh kit
 this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.horseFx=this.horseFx.filter(R=>R.t<4);for(const h of al){if(!h.pots||!h.pots.length||h.pet||!h.alive)continue;
       for(const P of h.pots){if(P.cd>0){P.cd-=dt;continue;}if(h.bwork||h.mgMan||h.building)continue;const m0=P.m;if(h.potBoostT>0)P.m=(P.m||1)*(1+(h.potBoost||0));const used=this.usePot(h,P);P.m=m0;if(used){const CA=h.key==='alchemist'&&(((h.base&&h.base.char)||CHAR.alchemist).abilities||[]).find(a=>a.id==='catalyst');P.cd=P.U.cd*(1-(h.cdr||0)*.5)*(1-(CA?CA.pcd:0));if(h.key==='alchemist'||h.alchCast)this.gearFire(h,'cast');break;}}}}
@@ -2705,10 +2705,10 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
         if(c&&Math.random()<dt*2){c.mgGo=n;c.plan=null;c.thinkT=1.5;let li=0,bd=1e9;LANES.forEach((l,i)=>{const d=Math.abs(l-n.gy);if(d<bd){bd=d;li=i;}});c.laneI=li;Comms.bubble(this,c,Comms.pick(['I got the gun!','Manning the MG!','On the nest!']),true);}}
       const M=n.man;if(!M)continue;n.idle=foes?0:(n.idle||0)+dt;if(n.idle>2.5||n.x<this.W*.22){M.mgMan=null;n.man=null;M.mgCd=this.t+6;n.idle=0;continue;}   /* 0.12.429 (Kyle): no camping the gun when the fight's over or the team moves on */
       M.x=n.x-8;M.moving=false;M.pauseT=Math.max(M.pauseT||0,.05);M.kbv=0;M.face=1;
-      if(n.rl>0){n.rl-=dt;if(n.rl<=0)n.ammo=n.A.clip;continue;}
+      if(n.rl>0){n.rl-=dt;if(n.rl<=0)n.ammo=n.A.clip;continue;}const NA=n.A;
       n.fT=(n.fT||0)-dt*(this.overT>0?1+(this.overB||0):1);if(n.fT>0)continue;const tg=this.enemies.filter(e=>!e.dead&&e.x>n.x&&e.x-n.x<210&&e.x<this.W+4&&(e.fly||Math.abs((e.gy!=null?e.gy:this.G)-n.gy)<14)).sort((a,b)=>a.x-b.x)[0];if(!tg)continue;
-      n.fT=.15;n.ammo--;n.flashT=.06;M._accBonus=-15;const p=this.shoot(M,tg,'bullet',1+Math.floor(this.rng()*6),{onHit:(e,d)=>{const r=this.hitEnemy(e,d,M,{ranged:1,nest:1});if(!e.dead&&e.hp>0){this.addBleed(e,d*.3,3);if(!e.boss){e.kbv=Math.max(e.kbv||0,e.bossForm?12:30);e.kbDir=1;}}return r;}});if(p)this.aim(p,M,tg);M._accBonus=0;if(Math.random()<.4)this.ev('gun',{});
-      if(n.ammo<=0){n.rl=7;this.text(n.x,n.gy-26,'RELOADING','#d8c08a');}}
+      n.fT=NA.fi||.15;n.ammo--;n.flashT=.06;M._accBonus=NA.acc!=null?NA.acc:-15;const dc=NA.dice||[1,6];const p=this.shoot(M,tg,'bullet',this.rollDice(dc),{onHit:(e,d)=>{const r=this.hitEnemy(e,d,M,{ranged:1,nest:1});if(!e.dead&&e.hp>0){this.addBleed(e,d*.3,3);if(!e.boss){e.kbv=Math.max(e.kbv||0,e.bossForm?12:30);e.kbDir=1;}}return r;}});if(p)this.aim(p,M,tg);M._accBonus=0;if(Math.random()<.4)this.ev('gun',{});
+      if(n.ammo<=0){n.rl=NA.rl||7;this.text(n.x,n.gy-26,'RELOADING','#d8c08a');}}
     for(const h of al){if(h.mgMan){const n=h.mgMan;const q=this.enemies.filter(e=>!e.dead&&!e.fly&&Math.abs(e.x-this.heroX(h))<16).length;if(q>=2||h.hp/h.max<.3||this.heroes.some(o=>!o.alive&&o.downed)){h.mgMan=null;n.man=null;h.mgCd=this.t+3;}}
       else if(h.mgGo){const n=h.mgGo;if(!B.includes(n)||n.hp<=0||n.man||n.x<this.W*.22){h.mgGo=null;h.mgCd=this.t+3;continue;}h.laneI=LANES.reduce((bi,l,i)=>Math.abs(l-n.gy)<Math.abs(LANES[bi]-n.gy)?i:bi,0);if(Math.abs(this.heroX(h)-(n.x-8))<5&&Math.abs((h.gy||this.G)-n.gy)<4){h.mgGo=null;h.mgMan=n;n.man=h;}}}}
   finishBuild(h,W){if(W.k==='fema'){(this.blds=this.blds||[]).push({bld:1,k:'fema',x:W.x,gy:W.gy,hp:60,max:60,life:30,t:0,A:{r:60},owner:h});this.text(W.x,W.gy-34,'STATION OPEN','#7ab8ff');return;}
@@ -2720,13 +2720,13 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
     else if(W.k==='turret'&&AT){if(W.car){const car=W.car;if(this.obst.includes(car)&&!car.turret){car.turret=1;B.push({bld:1,k:'turret',car,x:car.x,gy:LANES[Math.max(...car.lanes)],hp:40,max:40,A:AT.car,owner:h,t:0,rl:0,shots:0,sT:0,face:-1});}}
       else if(W.tower){const T=W.tower;if(T.hp>0&&W.fl<T.floors.length&&!T.tur.some(q=>q.fl===W.fl&&q.side===W.side)){const q={bld:1,k:'turret',tower:T,fl:W.fl,side:W.side,x:T.x+W.side*11,gy:T.gy,hp:1,max:1,A:AT.tow,owner:h,t:0,rl:0,shots:0,sT:0,face:W.side};T.tur.push(q);B.push(q);}}}}
   bldBlock(e,dt){for(const b of this.blds){if(b.hp<=0)continue;const ey=e.gy!=null?e.gy:this.G;
-      if((b.k==='barrier'||b.k==='sandbag'||b.k==='mgnest')&&Math.abs(ey-b.gy)<=b.A.depth&&e.x>b.x-10&&e.x<b.x+10){const sd=e.hescoSd&&e.hescoB===b?e.hescoSd:(e.x>=b.x?1:-1);e.hescoB=b;e.hescoSd=sd;e.x=sd>0?Math.max(e.x,b.x+10):Math.min(e.x,b.x-10);   /* 0.12.327 (Kyle): a HESCO cell blocks from both sides, as wide as it looks */e.bwT=(e.bwT||0)+dt;if(e.bwT>=(e.E&&e.E.atk||1.2)){e.bwT=0;e.anim=1;e.animT=.3;b.hp-=e.dmg*(this.roles&&this.roles.machine?1-this.roles.machine.t.dr/100:1);b.hitT=.15;if(b.A.barb){e.hp-=b.A.barb;e.hitFlash=.1;if(e.hp<=0)this.hitEnemy(e,1,null,{sure:1,nocrit:1});}}}
+      if((b.k==='barrier'||b.k==='mgnest')&&Math.abs(ey-b.gy)<=b.A.depth&&e.x>b.x-10&&e.x<b.x+10){const sd=e.hescoSd&&e.hescoB===b?e.hescoSd:(e.x>=b.x?1:-1);e.hescoB=b;e.hescoSd=sd;e.x=sd>0?Math.max(e.x,b.x+10):Math.min(e.x,b.x-10);   /* 0.12.327 (Kyle): a HESCO cell blocks from both sides, as wide as it looks */e.bwT=(e.bwT||0)+dt;if(e.bwT>=(e.E&&e.E.atk||1.2)){e.bwT=0;e.anim=1;e.animT=.3;b.hp-=e.dmg*(this.roles&&this.roles.machine?1-this.roles.machine.t.dr/100:1);b.hitT=.15;if(b.A.barb){e.hp-=b.A.barb;e.hitFlash=.1;if(e.hp<=0)this.hitEnemy(e,1,null,{sure:1,nocrit:1});}}}
       else if(b.k==='tower'&&!e.fly&&!e.E.ranged){const up=b.occ.some(o=>o&&o.perchSt!=='walk');
         const near=e.x>b.x-6&&e.x<b.x+(up?55:9)&&Math.abs(ey-b.gy)<=(up?24:5);
         if(near&&(up?!(e.target&&e.target.alive&&!e.target.perch&&Math.abs(this.heroX(e.target)-e.x)<14):true)){   /* heroes up the tower make it a juicy target: nearby zombies (2 lanes either way) go for the legs */
           if(up&&Math.abs(ey-b.gy)>1&&e.gy!=null)e.gy+=Math.sign(b.gy-ey)*Math.min(Math.abs(b.gy-ey),dt*14);
           if(e.x<b.x+9){e.x=Math.max(e.x,b.x+6);e.bwT=(e.bwT||0)+dt*(up?1:.5);if(e.bwT>=(e.E&&e.E.atk||1.2)){e.bwT=0;e.anim=1;e.animT=.3;if(!(this.roles&&this.roles.machine&&this.rng()<this.roles.machine.t.dr/100)){b.hp-=1;b.hitT=.15;}this.text(b.x,b.gy-20,'-1','#ffb070');}}}}   /* 0.12.326 (Kyle): every zombie basic attack is one hit off the tower */
-      else if(b.k!=='barrier'&&b.k!=='sandbag'&&b.k!=='mgnest'&&b.k!=='turret'&&b.k!=='tower'&&Math.abs(e.x-b.x)<9&&Math.abs(ey-b.gy)<5){e.bwT=(e.bwT||0)+dt*.5;if(e.bwT>=(e.E&&e.E.atk||1.2)){e.bwT=0;b.hp-=e.dmg*(this.roles&&this.roles.machine?1-this.roles.machine.t.dr/100:1);b.hitT=.15;}}}}
+      else if(b.k!=='barrier'&&b.k!=='mgnest'&&b.k!=='turret'&&b.k!=='tower'&&Math.abs(e.x-b.x)<9&&Math.abs(ey-b.gy)<5){e.bwT=(e.bwT||0)+dt*.5;if(e.bwT>=(e.E&&e.E.atk||1.2)){e.bwT=0;b.hp-=e.dmg*(this.roles&&this.roles.machine?1-this.roles.machine.t.dr/100:1);b.hitT=.15;}}}}
   satchelBoom(S){S.boom=1;const A=S.A,h=S.owner;this.fx.push({k:'boom',x:S.x,gy:S.gy,t:0,life:1.3,raw:1,big:1},{k:'crack',x:S.x,gy:S.gy,t:0,life:4,raw:1,r:A.r*.8},{k:'slam',x:S.x,gy:S.gy,t:0,life:.9,raw:1,r:A.r,seed:Math.random()*99});this.ev('boom',{});this.shake=Math.max(this.shake||0,1);
     const mul=h&&h.base?(h.atk/h.base.atk)*(h.rangedDmg||1)*(hasPerk(h,'sapper')?1.25:1):1;
     for(const e of this.enemies){if(e.dead)continue;const dx=Math.abs(e.x-S.x)-(e.boss?e.w*.4:0),dz=e.fly?0:Math.abs((e.gy!=null?e.gy:this.G)-S.gy);const d=Math.hypot(Math.max(0,dx),dz*1.6);if(d>A.r)continue;const f=1-.7*d/A.r;
@@ -2812,7 +2812,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
     for(const b of B){if(b.hp<=0&&!b.gone){b.gone=1;this.fx.push({k:'poof',x:b.x,y:b.gy-14,t:0,big:true});if(b.car)b.car.turret=0;this.unperchAll(b);}}
     for(const b of B){if(b.k==='tower'&&!b.gone&&b.x<=-14&&b.owner){b.gone=1;this.unperchAll(b);
         if(b.owner.bcd){for(const k of ['med','ammo','spot'])b.owner.bcd[k]=0;this.text(this.heroX(b.owner),this.G-62,'tower pieces ready!','#ffd23f');}}}   /* 0.12.95 (Kyle): a tower left behind RESETS the tower and Modify cooldowns */
-    for(const b of B)if(b.k==='mgnest'&&!b.kitQ&&(b.hp<=0||b.gone||b.x<=-30)){b.kitQ=1;(this.nestQ=this.nestQ||[]).push({t:this.t+5,tier:(b.A&&b.A.tier)||upgT(this.run,'sandbag')||1});}   /* 0.12.461 (Kyle): a nest that's left behind or wrecked comes back */
+    for(const b of B)if(b.k==='mgnest'&&!b.kitQ&&(b.hp<=0||b.gone||b.x<=-30)){b.kitQ=1;(this.nestQ=this.nestQ||[]).push({t:this.t+5,tier:(b.A&&b.A.tier)||upgT(this.run,'mgnest')||1});}   /* 0.12.461 (Kyle): a nest that's left behind or wrecked comes back */
     this.blds=B.filter(b=>!b.gone&&b.x>-30);
     this.engAuras(dt);}
   engAuras(dt){const B=this.blds||[];
@@ -2823,7 +2823,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
     for(const o of this.alive()){if(o.crateT>0)o.crateT-=dt;if(o.ammoBuffT>0)o.ammoBuffT-=dt;o._bAcc=o._bAcc||0;let acc=0;
       for(const b of B){if(b.hp<=0)continue;const dx=this.heroX(o)-b.x,ad=Math.abs(dx),dz=Math.abs((o.gy||this.G)-b.gy);
         if(b.k==='tower'&&ad<b.A.r){const F=b.floors;if(F.includes('med'))this.healHero(o,o.max*b.A.regen*dt,true,b.owner);if(F.includes('ammo'))o.ammoBuffT=.3;if(F.includes('spot'))acc=Math.max(acc,b.A.acc);}
-        if((b.k==='barrier'||b.k==='sandbag')&&b.A.acc&&dx<0&&dx>-b.A.behind&&dz<=b.A.depth)acc=Math.max(acc,b.A.acc);}
+        if(b.k==='barrier'&&b.A.acc&&dx<0&&dx>-b.A.behind&&dz<=b.A.depth)acc=Math.max(acc,b.A.acc);}
       if(acc!==o._bAcc){o.acc+=acc-o._bAcc;o._bAcc=acc;}}
     /* 0.12.326 (Kyle) manning the tower. Every floor holds one shooter. They WALK to the ladder, CLIMB it, step onto their floor and stand
        on its planks (their lane becomes the tower's lane, so nobody floats). Leaving is the reverse: back to the ladder, climb down. No teleports.
@@ -2924,7 +2924,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
     for(const p of this.pets||[])if(p.dog&&p.alive){if(p.hotT>0){const k=Math.min(dt,p.hotT);p.hp=Math.min(p.max,p.hp+p.hotA*k/p.hotT0);p.hotT-=dt;}p.regT=(p.regT||0)+dt;if(p.regT>=5){p.regT=0;if(p.hp<p.max){const a=Math.min(p.max-p.hp,p.max*.05*(1+(p.regenB||0)));p.hp+=a;this.text(p.x,(p.gy||this.G)-26,'+'+Math.round(a),'#7dff9a');}}}   /* 0.12.582 (Kyle): every dog heals 5% of its life every 5s */   /* dog: one hit back every 15s (10s at Kennel III) */
     if(!this._hearth){this._hearth=1;if(!this.demo&&this.run&&upgT(this.run,'hearth'))for(const h of al)h.hearthC=1;if(!this.demo&&this.run&&upgT(this.run,'jukebox'))for(const h of al)if(!h.pet)addMood(h,{nerve:-2},1e9,'jukebox');
       if(!this.demo&&this.slot)for(const h of al){const H=this.slot.heroes[h.key];for(const id of talPicks(H))if(id.startsWith('ps:')){const P=TAL_PERSONA[id.slice(3)];if(P)addMood(h,P.shift,1e9,'talent');}else if(id.startsWith('cap:')){const [,L,b]=id.split(':');const Cp=HCAP[h.key]&&HCAP[h.key][L]&&HCAP[h.key][L][b];if(Cp&&Cp.shift)addMood(h,Cp.shift,1e9,'capstone');}}   /* 0.12.287 capstones reshape how the AI plays him */   /* 0.12.106 personality talents */   /* 0.12.105 Old Jukebox */
-      const sb=!this.demo&&this.run&&upgT(this.run,'sandbag');if(sb){const pool=al.filter(h=>!h.pet).sort(()=>this.rng()-.5);for(const h of pool.slice(0,sb>=3?2:1)){h.sandbag=sb;Comms.bubble(this,h,Comms.pick(['Got the sandbags.','I\'ll carry the bags.','Sandbags on my back!']));}}}   /* 0.12.104 Sandbag Wall: random carriers */   /* Hearth camp upgrade: everyone starts the stage Cozy */
+      const sb=!this.demo&&this.run&&upgT(this.run,'mgnest');if(sb){const pool=al.filter(h=>!h.pet).sort(()=>this.rng()-.5);for(const h of pool.slice(0,NEST_T[sb].kits)){h.nestKit=sb;Comms.bubble(this,h,Comms.pick(['Got the nest kit.','I\'ll carry the gun.','MG kit on my back!']));}}}      /* Hearth camp upgrade: everyone starts the stage Cozy */
     for(const t of this.timers||[])t.t-=dt;
     if(this.timers){for(const t of this.timers.filter(t=>t.t<=0))t.fn();this.timers=this.timers.filter(t=>t.t>0);}
     // 0.12.2 behavior AI: everyone reads the same snapshot of the battlefield, then each hero thinks on its own clock
@@ -3363,7 +3363,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
     if(this.roles&&this.roles.defender&&!this.demo){const GD=this.roles.defender.t.guard/100;for(const h of this.heroes){if(!h.alive||h.pet||h.dog||h.hp/h.max>=.35||(h.guardCd||0)>this.t)continue;h.guardCd=this.t+20;h.shield=Math.max(h.shield||0,h.max*GD);h.shieldT=Math.max(h.shieldT||0,4);this.text(this.heroX(h),(h.gy||this.G)-58,'GUARD','#5aa8ff');}}
     /* 0.12.510 (Kyle) Undead 2+: an Undead hero who goes down rises on his own (once a stage) */
     if(this.roles&&this.roles.undead&&this.roles.undead.t.rise&&!this.demo)for(const h of this.heroes)if(!h.alive&&h.downed&&!h.rose&&(ROLE_OF[h.key]||[]).includes('undead')&&this.t-(h.downT||0)>=this.roles.undead.t.rise){h.rose=1;this.revive(h,false);this.text(this.heroX(h),(h.gy||this.G)-58,'RISES AGAIN','#c8a8ff');}
-    this.robStep(dt);for(const e of this.enemies)if(e.armorCut>0){e.armorCut-=dt;if(e.armorCut<=0&&e.armor0!=null){e.armorPts=e.armor0;e.armor0=null;}}   /* 0.12.234 Cheez: banner, host buff, override */this.stepBarrels(dt,this.scroll||0);this.stepRadio(dt,this.scroll||0);if(this.nailFields&&this.nailFields.length){for(const F of this.nailFields){F.t-=dt;F.x0-=(this.scroll||0)*dt;F.x1-=(this.scroll||0)*dt;for(const e of this.enemies){if(e.dead||e.fly||e.boss)continue;if(e.x>=F.x0&&e.x<=F.x1&&Math.abs((e.gy!=null?e.gy:this.G)-F.gy)<6){e.slow=Math.max(e.slow||0,F.slow);e.slowT=Math.max(e.slowT||0,.25);}}}this.nailFields=this.nailFields.filter(F=>F.t>0);}   /* 0.12.211 Edward's Nail_Strip nails on the ground */this.stepGlNades(dt,scroll);this.stepClones(dt,scroll);this.stepWatchdog(dt);this.stepSandbags(dt,scroll);this.stepClimb(dt,scroll);this.stepHerbs(dt,scroll);this.stepDisarm(dt);this.stepPortals(dt,this.scroll||0);this.stepPortalWork(dt);
+    this.robStep(dt);for(const e of this.enemies)if(e.armorCut>0){e.armorCut-=dt;if(e.armorCut<=0&&e.armor0!=null){e.armorPts=e.armor0;e.armor0=null;}}   /* 0.12.234 Cheez: banner, host buff, override */this.stepBarrels(dt,this.scroll||0);this.stepRadio(dt,this.scroll||0);if(this.nailFields&&this.nailFields.length){for(const F of this.nailFields){F.t-=dt;F.x0-=(this.scroll||0)*dt;F.x1-=(this.scroll||0)*dt;for(const e of this.enemies){if(e.dead||e.fly||e.boss)continue;if(e.x>=F.x0&&e.x<=F.x1&&Math.abs((e.gy!=null?e.gy:this.G)-F.gy)<6){e.slow=Math.max(e.slow||0,F.slow);e.slowT=Math.max(e.slowT||0,.25);}}}this.nailFields=this.nailFields.filter(F=>F.t>0);}   /* 0.12.211 Edward's Nail_Strip nails on the ground */this.stepGlNades(dt,scroll);this.stepClones(dt,scroll);this.stepWatchdog(dt);this.stepNestKits(dt,scroll);this.stepHerbs(dt,scroll);this.stepDisarm(dt);this.stepPortals(dt,this.scroll||0);this.stepPortalWork(dt);
     for(const h of this.alive()){this.obClamp(h,true);this.mineClamp(h);}for(const e of this.enemies)if(!e.dead)this.obClamp(e,false);
     for(const x of this.fx){x.t+=dt;if(scroll&&(GROUND_FX.has(x.k)||(x.k==='pfx'&&!x.src))){x.x-=scroll*dt;if(x.x0!=null){x.x0-=scroll*dt;x.x1-=scroll*dt;}if(x.x1!=null&&x.x0==null)x.x1-=scroll*dt;if(x.pts)for(const q of x.pts)q[0]-=scroll*dt;}}this.fx=this.fx.filter(x=>x.t<(x.life||.6));
     if(scroll)for(const h of this.heroes.concat(this.pets||[]))if(!h.alive&&h.x!=null)h.x-=scroll*dt;   // fallen heroes stay where they fell
@@ -4754,16 +4754,14 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
       h._wd=null;h.plan=null;h.thinkT=0;h.revDecide={D:P.reviveD||null,until:this.t+5,go:false};h.alDecide=P.intent==='disarm'?{o:tgt,until:this.t+5,go:false}:h.alDecide;
       if(h.search)h.search=null;if(h.defuse&&P.intent==='defuse')h.defuse=null;h.pauseT=0;h.animM=0;
       if(this.debugWD)this.debugWD.push([h.key,P.intent,+this.t.toFixed(1),Math.round(h.x),Math.round(h.gy||0),tgt.key||tgt.k,Math.round(tgt.x),Math.round(tgt.gy||0),!!tgt.alive,!!tgt.downed,+(tgt.revT||0).toFixed(1),!!(h.riseT>0),h.moving]);}}
-  /* 0.12.104 Sandbag Wall (camp item). IF I carry sandbags AND a pack of 4+ is coming down a lane (3+ late in the stage, or 3+ already close)
-     THEN heave the wall into that lane, as far out as it can still land in front of them: aim for about 3/4 across the screen
-     (mid-to-far right), never behind the zombies, never in my own face. 0.7s heave, then it lands. */
-  /* 0.12.424 (Kyle): the Sandbag Wall upgrade is now the MG NEST. The carrier sets a nest FOUNDATION down in front of a pack, the team builds it,
-     then a hero mans it: 1d6 every 0.15s, -15 accuracy, a 15-round belt and a 7s reload. It blocks its lane like the sandbags did. */
-  stepSandbags(dt,scroll){const SB=[null,{hp:70,clip:15},{hp:100,clip:20},{hp:120,clip:20}];this.stepNests(dt,scroll);
-    for(const h of this.alive()){if(!h.sandbag||h.pet)continue;
-      if(h.sbThrow){const T=h.sbThrow;T.t+=dt;T.x-=scroll*dt;h.pauseT=Math.max(h.pauseT||0,.05);if(T.t<.5)continue;h.sbThrow=null;
-        const nx=this.openSpot(T.x,20);if(nx==null){h.sbThrow=null;continue;}   /* 0.12.491: no clear ground, keep the nest for later */
-        (this.founds=this.founds||[]).push({k:'mgnest',x:nx,gy:T.gy,pct:0,owner:h,t:0,W:{k:'mgnest',tier:h.sandbag,A:Object.assign({depth:8,behind:40,acc:0,tier:h.sandbag},SB[h.sandbag])}});h.sandbag=0;
+  /* MG NEST (camp upgrade). The kit carrier sets a nest FOUNDATION down in front of a pack (a lane with 4+ coming, 3+ late in the stage
+     or 3+ close), the team builds it (twice as fast as other buildings), then a hero mans it. It blocks its lane like a wall.
+     0.12.583 (Kyle) tiers: NEST_T below. Belt 30 (40 at tier III). */
+  stepNestKits(dt,scroll){this.stepNests(dt,scroll);
+    for(const h of this.alive()){if(!h.nestKit||h.pet)continue;
+      if(h.nestThrow){const T=h.nestThrow;T.t+=dt;T.x-=scroll*dt;h.pauseT=Math.max(h.pauseT||0,.05);if(T.t<.5)continue;h.nestThrow=null;
+        const nx=this.openSpot(T.x,20);if(nx==null){h.nestThrow=null;continue;}   /* 0.12.491: no clear ground, keep the nest for later */
+        (this.founds=this.founds||[]).push({k:'mgnest',x:nx,gy:T.gy,pct:0,owner:h,t:0,W:{k:'mgnest',tier:h.nestKit,A:Object.assign({depth:8,behind:40,tier:h.nestKit},NEST_T[h.nestKit])}});h.nestKit=0;
         this.fx.push({k:'puff',x:T.x,y:T.gy-2,t:0,life:.6,s:1.4});this.text(T.x,T.gy-34,'MG NEST FOUNDATION','#d8c08a');continue;}
       if((h.sbCd||0)>this.t)continue;h.sbCd=this.t+.4;
       const hx=this.heroX(h),live=this.enemies.filter(e=>!e.dead&&!e.fly&&!e.boss&&e.x<this.W+30&&e.x>hx+20);let best=null;
@@ -4772,20 +4770,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
         if((ln.length>=(this.dist>this.st.len*.6?3:4)||close>=3)&&(!best||ln.length>best.n))best={l,n:ln.length,front};}
       if(!best)continue;if((this.blds||[]).some(b=>b.k==='mgnest'&&b.hp>0&&b.x>hx)||(this.founds||[]).some(f=>f.k==='mgnest'))continue;
       const tx0=Math.min(hx+70,this.W*.6,best.front-30);if(tx0<hx+18)continue;const tx=this.openSpot(tx0,20,hx+18,best.front-20);if(tx==null)continue;   /* 0.12.491: aim at clear ground only */   /* 0.12.424: close enough to build and man */
-      h.sbThrow={t:0,x:tx,gy:best.l};h.animM=.5;h.face=1;Comms.bubble(this,h,Comms.pick(['Setting up the MG!','Help me build this nest!','Gun nest going here!']),true);this.ev('whoosh',{});}}
-  /* 0.12.104 (Kyle): allies don't walk through a HESCO cell any more. It has a little ladder on its left side: a unit
-     that reaches it climbs up and drops down the far side (about 0.9s). Coming back from the right he climbs over it too.
-     A Sandbag Wall is low, so it's a quick hop (0.45s). Downed bodies, pets and anyone mid-ability are left alone. */
-  stepClimb(dt,scroll){const B=(this.blds||[]).filter(b=>b.k==='sandbag'&&b.hp>0);   /* 0.12.327: HESCO cells moved to stepHesco (ladders both sides, stand on top) */
-    for(const h of this.alive()){if(h.dog)continue;const px=h._cpx;h._cpx=h.x;
-      if(h.climb){const C=h.climb;C.t+=dt;C.x0-=scroll*dt;C.x1-=scroll*dt;const u=Math.min(1,C.t/C.T);h.x=C.x0+(C.x1-C.x0)*(u<.55?u*.25/.55:.25+(u-.55)/.45*.75);
-        h.leapH=C.H*(u<.55?u/.55:Math.max(0,1-(u-.55)/.45*1.2));h.pauseT=Math.max(h.pauseT||0,.05);h.face=C.x1>C.x0?1:-1;h._cpx=h.x;
-        if(u>=1){h.climb=null;h.leapH=0;h.x=C.x1;h._cpx=h.x;}continue;}
-      if(px==null||h.jet||h.rush||h.perch||h.sbThrow)continue;
-      for(const b of B){if(Math.abs((h.gy||this.G)-b.gy)>b.A.depth)continue;const L=b.x-8,R=b.x+9;
-        const right=px<L&&h.x>=L,left=px>R&&h.x<=R;if(!right&&!left)continue;
-        if(h._tx!=null&&!this.exiting&&(right?h._tx<R+6:h._tx>L-6)){h.x=right?L:R;h._cpx=h.x;break;}   /* only climb when he's actually going somewhere past it; shuffling around next to it, he just stops at it */
-        const low=b.k==='sandbag';h.climb={t:0,T:low?.45:.9,x0:right?L:R,x1:right?R+1:L-1,H:low?9:19};h.x=h.climb.x0;h._cpx=h.x;break;}}}
+      h.nestThrow={t:0,x:tx,gy:best.l};h.animM=.5;h.face=1;Comms.bubble(this,h,Comms.pick(['Setting up the MG!','Help me build this nest!','Gun nest going here!']),true);this.ev('whoosh',{});}}
   /* 0.12.107 Shadow_Clone, detached (Kyle). The copy steps out and goes its own way: it picks a zombie that ISN'T the one he's
      fighting (one bothering an ally first, else the nearest other one), runs over at 1.5x his speed and swings his sword for
      `mirror` of a normal hit (40%, 60% with Twin Shadows) on his swing timer. Every zombie it hits turns to fight it for a moment
@@ -5131,7 +5116,7 @@ const CAMP_UPG={
   radio:{name:'Radio Shack',icon:'📻',tiers:[100,175],txt:t=>['A scratchy radio picks up chatter about the road ahead: you see what\'s coming, and the team heads out ready: everyone starts each stage at FULL energy, and the first wave finds them ALERT (+10 accuracy for 5s).','Early warning on every wave (ALERT +10 accuracy for 5s), and once a stage the radio guides in a SUPPLY DROP halfway down the road: food, water and spare parts.'][t-1]},   /* 0.12.246 (Kyle: knowing what's coming was useless when the team is set): Radio Shack reworked */
   jukebox:{name:'Old Jukebox',icon:'🎵',tiers:[60],txt:()=>'Music round the fire: everyone heads out with steadier nerves (+2 Steady for the whole stage), so they panic less.'},   /* 0.12.105 (Kyle): a cheap one */
   stretch:{name:'Stretchers',icon:'🩼',tiers:[100,175],txt:t=>`Helping a downed ally up takes ${[20,40][t-1]}% less time (normally 5s).`},   /* 0.12.102 */
-  sandbag:{name:'MG Nest',icon:'🔫',tiers:[175,275,400],   /* 0.12.456 (Kyle): priced like a real gun nest now, not sandbags */txt:t=>['One random hero carries an MG Nest kit into each stage. When a pack comes he sets the nest\'s foundation down in front of them; the team builds it up, then a hero mans it (it goes up twice as fast as other buildings): 1d6 every 0.15s, every bullet knocks the zombie back and leaves a bleed (30% of the hit over 3s), -15 accuracy, a 15-round belt and a 7s reload. The nest (70 HP) blocks its lane like a wall.','The nest is sturdier (100 HP) with a 20-round belt.','Tougher still (120 HP), and it comes in TWO kits a stage.'][t-1]},   /* 0.12.424 (Kyle): MG Nest replaces the Sandbag Wall (same slot, so saves keep their tier) */
+  mgnest:{name:'MG Nest',icon:'🔫',tiers:[175,275,400],txt:t=>['One random hero carries an MG Nest kit into each stage. When a pack comes he sets the nest\'s foundation down in front of them; the team builds it up (twice as fast as other buildings), then a hero mans it. Every bullet knocks the zombie back and leaves a bleed. Tier I: 1d6 every 0.15s, -15 accuracy, a 30-round belt, 6s reload, 80 HP. The nest blocks its lane like a wall.','Tier II: hits for 1d8, fires every 0.13s, -10 accuracy, 5s reload, 110 HP.','Tier III: a 40-round belt, fires every 0.11s, -5 accuracy, 4s reload, 140 HP, and TWO kits a stage.'][t-1]},
   forage:{name:'Foraging Packs',icon:'🎒',tiers:[100,175],txt:t=>`Food and water drop from kills ${[15,30][t-1]}% more often.`},   /* 0.12.102 */
   hearth:{name:'Hearth',icon:'🔥',tiers:[150],txt:t=>`Everyone sets out warm: HEARTH COZY all stage (+0.25 life and energy every 0.5s, +10% melee attack speed and move speed). Stacks with the Flannel_Man's COZY.`},
 };
@@ -5567,7 +5552,9 @@ function defuseOdds(h){const sap=hasPerk(h,'sapper');   /* 0.12.156 (Kyle): abou
 function plantTime(h){return Math.max(1.2,3-(hasPerk(h,'sapper')?.8:0)-.7*trait(h,'tech')-.3*trait(h,'exec')-.3*(1-trait(h,'pace'))-.004*Math.max(0,(h.luck||0)-10));}
 function hasPerk(u,p){const I=u&&inspE(u.insp);return !!(I&&(I.perks||[]).includes(p));}
 for(const U of Object.values(CAMP_UPG))U.tiers=U.tiers.map(x=>x*2);CAMP_UPG.cutters.tiers=[125,225];   /* Wire Cutters only shortens the fix now, so it's cheaper (Kyle) */   /* 0.12.58 (Kyle): every camp upgrade costs twice the gold */
-function upgT(run,id){return (run&&run.upg&&run.upg[id])||0;}
+function upgT(run,id){if(run&&run.upg&&run.upg.sandbag!=null){run.upg.mgnest=Math.max(run.upg.mgnest||0,run.upg.sandbag);delete run.upg.sandbag;}return (run&&run.upg&&run.upg[id])||0;}   /* 0.12.583: the old 'sandbag' save key is now 'mgnest' */
+/* 0.12.583 (Kyle) MG Nest tiers: hp, belt, reload (s), seconds between shots, damage dice, accuracy, kits a stage */
+const NEST_T=[null,{hp:80,clip:30,rl:6,fi:.15,dice:[1,6],acc:-15,kits:1},{hp:110,clip:30,rl:5,fi:.13,dice:[1,8],acc:-10,kits:1},{hp:140,clip:40,rl:4,fi:.11,dice:[1,8],acc:-5,kits:2}];
 function campOffers(run){const n=3;const pool=Object.keys(CAMP_UPG).filter(id=>{const t=upgT(run,id),U=CAMP_UPG[id];if(t>=U.tiers.length)return false;const nd=U.needs&&U.needs[t+1];return !nd||upgT(run,nd)>0;});
   const out=[];const bag=pool.slice();while(out.length<n&&bag.length){const i=Math.floor(Math.random()*bag.length);out.push(bag.splice(i,1)[0]);}return out;}
 const UPG_MUL=1.75;   /* 0.12.470 (Kyle): gear sells for gold now, so every camp upgrade costs 1.75x */
