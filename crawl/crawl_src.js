@@ -2025,6 +2025,7 @@ class Game{
     if(src&&ls>0&&src.alive&&!isMech(src)){const b0=src.hp;src.hp=Math.min(src.max,src.hp+amt*ls);if(src.key)this.st8(src).heal+=src.hp-b0;}}
     
         if(src&&src.gp&&src.gp.length&&!opt._gp&&src.key){const far=Math.abs(this.heroX(src)-e.x)>40;this.gearFire(src,'hit',e,amt);this.gearFire(src,far?'basicR':'basicM',e,amt);if(crit)this.gearFire(src,'crit',e,amt);}   /* 0.12.338 gear procs */
+    if(e.hp>0&&!e.dead){let w=1;if(crit)w*=1.5;if(opt.blast)w*=1.5;if(opt.kb>0||Object.keys(opt).length===0)w*=1.3;if(opt.magic)w*=.6;if(opt.quiet||opt.dot)w*=.3;this.stagAdd(e,amt,w,false);}   /* 0.12.576 stagger */
     if(src&&src.fx6&&src.key&&!opt._fx6)this.fx6Hit(src,e,amt,crit,opt);   /* 0.12.565 v6 add-ons */
     if(e.hp<=0){if(opt.blast)e._blast={x:opt.bx!=null?opt.bx:(src?src.x:e.x-20)};this.kill(e,src);}
     return amt;
@@ -2271,6 +2272,7 @@ class Game{
   hurtHero(h,amt,from){if(amt>0&&from&&from.x!=null&&!from.key){const hx=this.heroX(h);if(this.walls&&this.walls.some(w=>Math.abs(from.x-hx)>30&&Math.sign(from.x-w.x)!==Math.sign(hx-w.x)))return 0;if(h.aerialT>0&&!(this._airOK||from.fly||from.type==='bat'||(from.E&&(from.E.lob||from.E.ranged||from.E.fly||from.type==='skarcher'))))return 0;}   /* 0.12.457 (Kyle): up in the air only bats, lobs, arrows and thrown axes reach him */
     if(amt>0&&!(from&&from.key))amt*=ENEMY_DMG;
     if(h.tooOldT>this.t&&amt>=h.hp)amt=Math.max(0,h.hp-1);   /* 0.12.568 Too_Old_To_Die */
+    if(amt>0&&from&&!from.key)this.stagAdd(h,amt,(from.boss||from.bossForm)?1.4:1,true);   /* 0.12.576 stagger */
     if(amt>0&&h.key==='flannel_pal'&&h.owner&&h.owner.fx6&&h.owner.fx6.snarl&&(h.hp-amt)/h.max<.3&&!(h.snarlT>this.t)){h.snarlT=this.t+15;const px=h.x;for(const e of this.enemies)if(!e.dead&&!e.fly&&Math.abs(e.x-px)<30){if(!e.boss)e.stun=Math.max(e.stun||0,1);this.pfx({s:'status',st:'stun',src:e,x:e.x,life:1,c:'#ffe060'});}this.pfx({s:'wave',x:px,y:h.gy||this.G,r:28,life:.4,c:'#e8d8b0'});this.text(px,this.G-40,'GRRR!','#e8d8b0');}   /* 0.12.568 Trail Buddy */   /* 0.12.564 (Kyle): VIT is 7 HP now (was 5), so enemy hits are 40% harder to match */
     if(amt>0&&!h.pet&&this.run&&this.run.ff)amt*=1-ffT(this.run,'dr');
     if(h.iwT>0&&amt>0)amt*=1-Math.min(.75,h.ulDr||.45);if(h.exOn&&amt>0&&this.roles&&this.roles.exalted)amt*=1-this.roles.exalted.t.dr/100;if(h.profT>0&&amt>0)amt*=1-Math.min(.6,h.profDr||.15);const took=this.hurtHero0(h,amt,from);if(took&&h.alive&&!this.demo){if(h.pCraze>0&&this.rng()<h.pCraze/100){this.healHero(h,h.max*.05,true);this.text(this.heroX(h),(h.gy||this.G)-58,'+','#7dff6a');}if(h.pReck>0&&!(h.reckT>0)&&this.rng()<h.pReck/100){h.reckT=2;tbuff(h,{sp:.4},2);this.text(this.heroX(h),(h.gy||this.G)-62,'RECKONING','#ffb347');}}if(took&&from&&from.nemHas&&!this._trait&&!from.dead){this._trait=1;try{this.traitOnHit(from,h,amt+(from.dmgFlat||0));}finally{this._trait=0;}}return took;}
@@ -2364,6 +2366,15 @@ class Game{
     if(opt.blast&&!e.dead&&e.hp>0){if(F.domino&&!e.boss){e.stun=Math.max(e.stun||0,.4);}if(F.nails){e.slow=Math.max(e.slow||0,.35);e.slowT=Math.max(e.slowT||0,2);if(!(e._nailT>this.t)){e._nailT=this.t+2;this.pfx({s:'status',st:'slow',src:e,x:e.x,life:2,c:'#b8c0c8'});}}}
     if(F.through&&opt.ranged&&e.hp<=0){const d=e.x>=this.heroX(h)?1:-1;const b=this.enemies.filter(o=>!o.dead&&o!==e&&(o.x-e.x)*d>0&&(o.x-e.x)*d<60&&Math.abs(eg(o)-eg(e))<12).sort((p,q)=>Math.abs(p.x-e.x)-Math.abs(q.x-e.x))[0];
       if(b){this.pfx({s:'streak',x:e.x,y:eg(e)-12,x1:b.x,y1:eg(b)-12,life:.2,c:'#ffe8a0'});this.hitEnemy(b,amt*.6,h,{ranged:1,_fx6:1,nocrit:1});}}}
+  /* 0.12.576 (Kyle) STAGGER: damage fills a meter (as a share of max HP over poise). Crits, blasts and knockback hits build more; magic less,
+     ticks barely. Full = a 0.5s stagger (bosses 0.25s), then 2s before it can build again. It drains after 1.5s without a hit.
+     Poise: heroes 0.30 + 0.012 per VIT, zombies 0.35 (Alphas 0.9, bosses 1.4). */
+  stagAdd(u,amt,w,hero){if(!(amt>0)||!u||u.dead||(u.stagImm>this.t))return;const mx=u.max||1;
+    const poise=hero?(u.pet?.3:.3+.012*statEff((u.st6&&u.st6.VIT)||8)):u.boss?1.4:u.bossForm?.9:((u.E&&u.E.poise)||.35);
+    u.stag=(u.stag||0)+amt*w/(mx*poise);u.stagLast=this.t;if(u.stag<1)return;u.stag=0;u.stagImm=this.t+2;const d=u.boss?.25:.5;
+    if(hero){u.pauseT=Math.max(u.pauseT||0,d);u.mT=0;u.rT=0;u.stagT=this.t+d;this.text(u.pet?u.x:this.heroX(u),(u.gy||this.G)-58,'STAGGERED','#ffb060');}
+    else{u.stun=Math.max(u.stun||0,d);this.text(u.x,(u.y||this.G)-38,'STAGGER','#ffe060');}
+    this.pfx({s:'status',st:'stun',src:u,x:u.pet||!hero?u.x:this.heroX(u),life:d,c:'#ffb060'});}
   rhythmTick(h,RY){h.rhyN=(this.t-(h.rhyT==null?-99:h.rhyT)<=RY.window)?(h.rhyN||0)+1:1;h.rhyT=this.t;if(h.rhyN>=RY.n){h.rhyN=0;return 1;}return 0;}
   pfx(o){o.k='pfx';o.raw=1;o.t=0;o.seed=o.seed!=null?o.seed:this.rng()*1000;this.fx.push(o);return o;}
   procAnim(h){if(!h||h.dog)return;const C=h.base&&h.base.char;if(C&&C.ranged){if(!(h.animR>0)){h.animR=.4;h.animRT=.4;}}else if(!(h.animM>0))h.animM=.35;}
@@ -4470,6 +4481,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
      IF I have the Sapper perk AND one is spotted AND it's calm around it THEN I may go defuse it (faster when Techy) and keep it as a one-time mine,
      which I plant in front of zombies coming down my lane. */
   stepMines(dt,scroll){if(this.demo)return;
+    for(const u of this.enemies)if(u.stag>0&&this.t-(u.stagLast||0)>1.5)u.stag=Math.max(0,u.stag-.25*dt);for(const u of this.heroes)if(u.stag>0&&this.t-(u.stagLast||0)>1.5)u.stag=Math.max(0,u.stag-.25*dt);   /* 0.12.576 stagger drains */
     {const CP=this.camp,ow=CP&&CP.owner;if(ow&&ow.fx6&&ow.fx6.firecamp&&ow.alive){this._cfT=(this._cfT||0)-dt;if(this._cfT<=0){this._cfT=1;for(const e of this.enemies)if(!e.dead&&!e.fly&&Math.abs(e.x-CP.x)<22&&Math.abs((e.gy!=null?e.gy:this.G)-(CP.gy||this.G))<14){this.addBleed(e,(ow.atk||10)*.15*3,3);if(!(e._cfFx>this.t)){e._cfFx=this.t+3;this.pfx({s:'status',st:'burn',src:e,x:e.x,life:3,c:'#ff9a30'});}}}}}   /* 0.12.568 Big Fire */this.mines=this.mines||[];this.stepBomblets(dt,scroll);
     if(this.mineAt==null){const n=1+Math.floor(this.rng()*5);   /* 0.12.160 (Kyle): 1-5 traps a stage */this.mineAt=[];for(let i=0;i<n;i++)this.mineAt.push(this.st.len*(.12+.76*this.rng()));this.mineAt.sort((a,b)=>a-b);}
     while(this.mineAt.length&&this.dist>=this.mineAt[0]&&!this.exiting){this.mineAt.shift();let l=Math.floor(this.rng()*LANES.length);for(let k=0;k<5&&this.laneBlocked(l,this.W+20,this.W+44);k++)l=Math.floor(this.rng()*LANES.length);
