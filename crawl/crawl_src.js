@@ -6119,7 +6119,7 @@ for(const k of Object.keys(TREES)){const T=TREES[k];if(!T)continue;const fx=TAL_
 /* ===================================================================== 0.12.565 (Kyle) TALENT TREES v6: one sideways tree per hero.
    - A MASTERY BAR (50 points): each point gives +1 to one of the hero's two main stats (alternating). Points along it open the tree's
      8 columns (TREE6_COL), and every column it opens (2-8) also opens a MODULE slot: pick any stat for +5.
-   - Nodes sit in the column that fits when they should unlock, any theme anywhere. Ranks per node. Lines (req6) mean "max these first".
+   - Nodes sit in the column that fits when they should unlock, any theme anywhere. Ranks per node. Lines (req6) mean "put a point in this one first" (0.12.567, like Grim Dawn).
    - Ultimates: 2 mild ones mid-tree and 2 big ones at the far end, each behind its own chain.
    - v6 heroes get 2 points a level (98 at level 50), shared between the bar and the nodes, so you can't have everything.
    Heroes not converted yet keep their old three trees. */
@@ -6172,7 +6172,7 @@ function tree6Why(k,H,tr,mast){const T=TREES[k][0];let sp=mast;for(const [id,r] 
   if(mast<0||mast>TREE6_BAR)return 'the mastery bar is full';if(sp>treePts(H))return 'no free points (2 per level)';
   const open=(()=>{let c=0;for(let i=0;i<TREE6_COL.length;i++)if(mast>=TREE6_COL[i])c=i+1;return c;})();
   for(const n of T.nodes){const r=tr[n.id]||0;if(!r)continue;if(n.c6>open)return `needs ${TREE6_COL[n.c6-1]} points in the mastery bar`;
-    for(const q of n.req6||[]){const Q=treeNode(k,q);if((tr[q]||0)<Q.max)return `needs ${Q.name} maxed first`;}}
+    for(const q of n.req6||[]){const Q=treeNode(k,q);if(!(tr[q]||0))return `needs a point in ${Q.name} first`;}}   /* 0.12.567 (Kyle): like Grim Dawn / Titan Quest, one point in the step before opens the next */
   return '';}
 function treeScaleTxt(t,R){t=t.replace(/^CAPSTONE:\s*/,'');if(!R||(!(R.max>1)&&(R.k||1)===1))return t;let done=0;
   return t.replace(/(\d+(?:\.\d+)?)/,m=>{done=1;return treeSer(+m,x=>String(Math.round(x*100)/100),R);}).replace(/ per rank/,'');}

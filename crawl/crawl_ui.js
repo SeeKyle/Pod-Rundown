@@ -1521,7 +1521,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.566</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.567</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -1887,13 +1887,13 @@ function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.
       return `<div class="${cls}" data-n="${n.id}" title="${esc(n.name)}">${n.icon}<span class="trk">${rk}/${n.max}</span></div>`;};
     const R=Math.max(...T.nodes.map(n=>n.r6));const cols=[];for(let c=1;c<=8;c++){let body='';for(let r=1;r<=R;r++){const n=T.nodes.find(x=>x.c6===c&&x.r6===r);body+=n?tile(n):'<div class="t6gap"></div>';}cols.push(`<div class="t6col${c>open?' lock':''}"><h5>${c>open?'🔒 '+TREE6_COL[c-1]:'Tier '+c}</h5>${body}</div>`);}
     const ticks=TREE6_COL.slice(1).map((q,i)=>{const c=i+2,x=q/TREE6_BAR*100,st=(L.mod6||{})[c],on=m>=q;return `<div class="t6tick" style="left:${x}%"></div><div class="t6mod ${st?'set':on?'open':''}" data-mod="${c}" style="left:${x}%" title="Module: tap to pick a stat for +${TREE6_MOD}">${st?st+' +'+TREE6_MOD:on?'＋ pick':'🔒'}</div>`;}).join('');
-    const N=sel&&treeNode(k,sel);let info=`<div class="cc-sub" style="font-size:12px;text-align:center;padding:6px">Fill the <b>mastery bar</b> for stats (+1 ${D.main.join('/')}) and to open columns; each yellow tick opens a <b>module</b> (pick any stat, +${TREE6_MOD}). Tap a talent to read it, tap again or + to add a point. Lines mean "max this first".</div>`;
+    const N=sel&&treeNode(k,sel);let info=`<div class="cc-sub" style="font-size:12px;text-align:center;padding:6px">Fill the <b>mastery bar</b> for stats (+1 ${D.main.join('/')}) and to open columns; each yellow tick opens a <b>module</b> (pick any stat, +${TREE6_MOD}). Tap a talent to read it, tap again or + to add a point. A line means "put a point in this one first".</div>`;
     if(N){const rk=tr[N.id]||0,why=rk>=N.max?'':treeCanWhy(k,L,N.id),cr=treeCanRemove(k,L,N.id);const kind={act:'New active',pas:'Passive',tal:'Talent',add:`${(CHAR[k]||{}).name||k}-only add-on`,cap:'Capstone',mild:'Mild ultimate',big:'Ultimate'}[N.kind6]||'Talent';
-      const reqs=(N.req6||[]).map(q=>{const Q=treeNode(k,q);return `${Q.icon} ${esc(Q.name)} ${(tr[q]||0)}/${Q.max}`;}).join(' + ');
+      const reqs=(N.req6||[]).map(q=>{const Q=treeNode(k,q);return `${Q.icon} ${esc(Q.name)} ${(tr[q]||0)?'✓':'needs 1 point'}`;}).join(' + ');
       info=`<div style="display:flex;gap:10px;align-items:flex-start"><div style="font-size:30px;line-height:1">${N.icon}</div><div style="flex:1;min-width:0">
         <div style="font-weight:800;color:${N.maj?'#ffd23f':'#e8dff5'}">${esc(N.name.replace(/_/g,' '))} <span style="font:700 11px monospace;color:#9d8fb0">Rank ${rk}/${N.max}</span> <span class="cc-sub" style="font-size:10.5px">${kind} · Tier ${N.c6}</span></div>
         <div style="font-size:12.5px;line-height:1.4;margin-top:2px">${treeHL(treeTxt(k,N,rk||1))}</div>
-        ${reqs?`<div style="font-size:11px;color:#c9b8e0;margin-top:3px">➜ Needs maxed: ${reqs}</div>`:''}
+        ${reqs?`<div style="font-size:11px;color:#c9b8e0;margin-top:3px">➜ Needs: ${reqs}</div>`:''}
         ${why?`<div style="font-size:11px;color:#ff9ab8;margin-top:3px">⚠ ${esc(why)}</div>`:''}</div>
         <div style="display:flex;flex-direction:column;gap:4px"><button class="cc-btn go" data-add ${rk<N.max&&!why?'':'disabled'} style="min-width:46px;font-size:16px">+</button><button class="cc-btn" data-rm ${cr?'':'disabled'} style="min-width:46px;font-size:16px">−</button></div></div>`;}
     const sx=(ov.querySelector('.t6sc')||{}).scrollLeft||0,sy=(ov.querySelector('.tsc')||{}).scrollTop||0;
@@ -1920,7 +1920,7 @@ function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.
   const lines=()=>{const sc=ov.querySelector('.t6sc'),svg=ov.querySelector('.t6lines'),wrap=ov.querySelector('.t6cols');if(!sc||!svg||!wrap)return;const tr=L.tree||{};
     svg.setAttribute('width',wrap.scrollWidth);svg.setAttribute('height',wrap.scrollHeight);svg.style.width=wrap.scrollWidth+'px';svg.style.height=wrap.scrollHeight+'px';
     const P=id=>{const e=wrap.querySelector(`[data-n="${id}"]`);if(!e)return null;let x=0,y=0,q=e;while(q&&q!==sc){x+=q.offsetLeft;y+=q.offsetTop;q=q.offsetParent;}return {x:x+e.offsetWidth/2,y:y+e.offsetHeight/2,l:x,r:x+e.offsetWidth};};
-    let h='';for(const n of T.nodes)for(const q of n.req6||[]){const a=P(q),b=P(n.id);if(!a||!b)continue;const Q=treeNode(k,q);const on=(tr[q]||0)>=Q.max;const c=on?'#ffd23f':'#8a7a9c';
+    let h='';for(const n of T.nodes)for(const q of n.req6||[]){const a=P(q),b=P(n.id);if(!a||!b)continue;const Q=treeNode(k,q);const on=(tr[q]||0)>=1;const c=on?'#ffd23f':'#8a7a9c';
       b.y=a.y;const d=`M${a.r+2},${a.y} L${b.l-6},${b.y}`;h+=`<path d="${d}" stroke="#000" stroke-width="5" fill="none" opacity=".6"/><path d="${d}" stroke="${c}" stroke-width="2.5" fill="none"/><polygon points="${b.l-9},${b.y-4} ${b.l-9},${b.y+4} ${b.l-3},${b.y}" fill="${c}"/>`;}
     svg.innerHTML=h;};
   ov.onclick=e=>{if(e.target===ov)close();};ovHost().appendChild(ov);draw();}
