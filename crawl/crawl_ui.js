@@ -244,7 +244,7 @@ function wxBack(ctx,g,W){const k=g.wxK;if(!k||k==='clear')return;const t=g.t,G=g
   if(k==='bloodmoon'){for(let i=0;i<10;i++){const x=((WXR(i,11)*(W+200)-t*(5+i%3*3))%(W+200)+W+200)%(W+200)-100;fogPuff(ctx,x,G-4-WXR(i,12)*14,50+WXR(i,13)*40,.3,.14,'150,20,16');}}
   ctx.restore();}
 function wxFront(ctx,g,W){const k=g.wxK;if(!k||k==='clear')return;const t=g.t,G=g.G,H=CFG.H;ctx.save();
-  if(k==='fog'){ctx.fillStyle='rgba(170,182,196,.10)';ctx.fillRect(0,-200,W,H+400);}   // the whole stage sits in a misty haze (0.12.563 Kyle: ~30% thinner, same effect)
+  if(k==='fog'){ctx.fillStyle='rgba(170,182,196,.10)';ctx.fillRect(0,-200,W,H+400);}   // the whole stage sits in a misty haze (0.12.557 Kyle: ~30% thinner, same effect)
   if(k==='fog'&&g.fog){   // thick clouds rolling right to left: a dense billowing core (hides what's inside) with soft curling edges
     for(const b of g.fog){const ph0=t*.5+b.ph;
       for(let i=0;i<11;i++){const ph=ph0+i*1.7,px=b.x+(i-5)*b.w*.2+Math.sin(ph)*6,py=G-12-((i*5)%4)*8+Math.sin(ph*.7)*3,r=b.w*(.36+.2*WXR(i,b.ph*7|0))*(1+.1*Math.sin(ph*1.3));
@@ -301,7 +301,7 @@ function drawBG(ctx,g,W,oy){
 }
 // projectiles: larger, readable shapes with a soft glow and a short trail
 function glow(ctx,x,y,r,c,a){if(!(r>0))return;ctx.globalAlpha=Math.max(0,Math.min(1,a));ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.globalAlpha=1;}
-/* 0.12.563 (Kyle) PROC FX renderer: projectiles, explosions, shockwaves, auras, chain lightning and status effects for gear procs. */
+/* 0.12.560 (Kyle) PROC FX renderer: projectiles, explosions, shockwaves, auras, chain lightning and status effects for gear procs. */
 function pfxRnd(f,i){const v=Math.sin(f.seed*12.9898+i*78.233)*43758.5453;return v-Math.floor(v);}
 function drawPFX(ctx,g,f,G){const L=f.life||.6,k=Math.min(1,f.t/L),R=(i)=>pfxRnd(f,i);ctx.save();
   const add=()=>{ctx.globalCompositeOperation='lighter';};
@@ -1465,6 +1465,7 @@ canvas.cc-fire{display:block;width:100%;image-rendering:pixelated;image-renderin
 .cc-hero .cc-por{width:64px;height:64px;float:left;margin-right:6px}
 .cc-hero .nm{font-weight:700;font-size:13px}.cc-hero .dk{font-size:11px;color:#b8aecb}.cc-hero .lv{font-family:var(--px,monospace);font-size:9px;color:#ffd23f;margin-top:4px}
 .cc-hero .ord{position:absolute;top:6px;right:8px;font-family:var(--px,monospace);font-size:12px;color:#a6ff2e}
+.cc-st6{clear:both;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;font-size:10px;padding-top:6px;color:#d8cce8;text-align:center}.cc-st6 span{background:#2a1a3a;border-radius:3px;padding:1px 0}.cc-st6 b{color:#c890ff;font-weight:600}.cc-grd{font-size:9px;color:#a89cbb;padding-top:3px;line-height:1.35}
 .cc-stat{clear:both;display:grid;grid-template-columns:28px 1fr;gap:2px 6px;font-size:10px;padding-top:6px;color:#b8aecb}.cc-stat i{display:block;height:5px;margin-top:3px;background:#3a2450;border-radius:3px}.cc-stat i b{display:block;height:100%;border-radius:3px;background:#ff8a1f}.cc-stat3{grid-template-columns:44px 1fr 14px;align-items:center;gap:3px 6px}.cc-stat3 span{font-size:9px;white-space:nowrap;cursor:help}.cc-stat3 em{font-style:normal;font-size:10px;font-weight:700;color:#f2ecff;text-align:right}.cc-stat .cc-pips{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;height:7px;margin:0;background:none}.cc-stat .cc-pips b{height:7px;border-radius:1px;background:#2a1c3a}
 .cc-load{display:grid;gap:8px}
 .cc-lh{display:flex;gap:8px;align-items:flex-start}
@@ -1520,7 +1521,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.563</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.564</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -1651,7 +1652,13 @@ function statBars(k,lvl){const R=heroRatings(k),b=heroBase(k,lvl,3),P=atkProfile
   return `<div class="cc-stat cc-stat3">
     <span title="Offense ${R.o}/10: how much damage he puts out (basic attack about ${P.dps.toFixed(1)} a second with ${P.nm||'basic'}, plus his damaging abilities).">⚔️ OFF</span>${pipBar(R.o,'#ff5a3a')}<em>${R.o}</em>
     <span title="Defense ${R.d}/10: ${b.hp} HP${b.armorPts?`, ${b.armorPts} armor`:''}, plus damage reduction, shields, self-heals and escapes.">🛡️ DEF</span>${pipBar(R.d,'#4cb8ff')}<em>${R.d}</em>
-    <span title="Utility ${R.u}/10: what he does for the team: heals, shields, buffs, crowd control (stuns, roots, slows, fear), summons and builds.">✨ UTL</span>${pipBar(R.u,'#7dff5a')}<em>${R.u}</em></div>`;}
+    <span title="Utility ${R.u}/10: what he does for the team: heals, shields, buffs, crowd control (stuns, roots, slows, fear), summons and builds.">✨ UTL</span>${pipBar(R.u,'#7dff5a')}<em>${R.u}</em></div>`+stat6Row(k);}
+/* 0.12.564 (Kyle) the six stats and how his attacks scale with them */
+const STAT6_TIP={VIT:'Vitality: +7 max HP each, a little knockback resist',STR:'Strength: scales physical hits (see grades), knockback dealt and resisted',AGI:'Agility: attack speed, dodge, crit chance, move speed',
+  FOC:'Focus: accuracy, energy regen, shorter cooldowns',INT:'Intelligence: scales magic damage (fire, frost, lightning, poison, holy, void, nature), magic crit, max energy',LCK:'Luck: Lucky Dice and loot'};
+function stat6Row(k){const B=STAT_BASE[k];if(!B)return '';const G=HERO_GRADES[k]||{};const C=CHAR[k]||{};
+  const g=[];if(C.melee&&Object.keys(G.melee||{}).length)g.push(`🗡️ basic swing: ${gradeTxt(G.melee)}`);if(C.ranged&&Object.keys(G.ranged||{}).length)g.push(`🏹 basic shot: ${gradeTxt(G.ranged)}`);g.push(`✨ abilities: ${gradeTxt(G.abil)} (${G.dt==='m'?'magic':'physical'})`);
+  return `<div class="cc-st6">${STATS6.map((n,i)=>`<span title="${esc(STAT6_TIP[n])}"><b>${n}</b> ${B[i]}</span>`).join('')}</div><div class="cc-grd" title="Grades: how much each attack grows per stat point you add. S+ 3%, S 2.5%, A 2%, B 1.5%, C 1%, D 0.5%, E 0.25% a point.">${g.join('<br>')}</div>`;}
 const ROLE={melee:'Melee',ranged:'Ranged',caster:'Caster',duo:'Duo',gunner:'Rifle + Melee',blade:'Sword'};
 /* 0.12.170 (Kyle): a save keeps one team for good. The party is picked once, when the save is made; later runs restart with that same team. */
 function restartSameTeam(s,team){for(const k of team){const H=s.heroes[k];if(H){H.lvl=1;H.xp=0;H.pts={};H.tal=[];H.offer=null;H.tree={};H.treeV=5;H.tk=k;}}const wasU=!!(s.run&&s.run.uncensored);s.run=newRun(team,s);const M=s.lastModes||{};s.run.hardcore=!!M.hardcore;s.run.dnd=!!M.dnd;s.run.uncensored=wasU;if(s.run.dnd)s.run.rolls=rollPersonas(team);s.runs++;persist();showCamp();}

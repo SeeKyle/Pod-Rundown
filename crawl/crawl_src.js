@@ -334,7 +334,7 @@ const WX_KIND={bullet:.35,buck:.3,shell:.3,arrow:1,yarrow:1,kunai:.85,dart:.9,fl
 const TENGU_PER_STAGE=n=>n<6?0:Math.min(3,1+Math.floor((n-6)/5));   // 0.12.522 (Kyle) Karasu-Tengu: 1 from stage 6, 2 from 11, 3 from 16
 const WOLVES_PER_STAGE=n=>n<2?0:Math.min(8,2+Math.floor((n-2)*.5));   // 0.12.84 (Kyle): no werewolves on stage 1; 2 on stage 2, one more every 2 stages, max 8   // 0.12.65 (Kyle: too weak / too few): 3 on stage 1, one more about every 2 stages   // 0.12.13 (Kyle): 2 on stage 1, then one more about every 2-3 stages (2,2,2,3,3,4,4,4,5...)
 const ENEMY_BODY=9;   // px between a melee enemy's centre and the front hero's centre before reach is added
-const HERO_FLAT_HP=0,HP_PER_STAMINA=5,HERO_DICE=[2,4],HERO_BASE_CRIT=.1;   // basic attack = 2d4; every hero starts at 10% crit
+const HERO_FLAT_HP=0,HP_PER_STAMINA=7,HERO_DICE=[2,4],HERO_BASE_CRIT=.1;   // basic attack = 2d4; every hero starts at 10% crit
 // ---- 0.12.3 real characters: every number comes straight from the character sheet Kyle fills out
 const CHAR={
   // 0.12.110 (Kyle) SHOSHI: Kyle's cousin, his go-to tech guy. Smart, funny, always helps when asked. Works at Life360, wife and a 4-year-old girl.
@@ -344,7 +344,7 @@ const CHAR={
   /* 0.12.331 (Kyle) SeeKyle: Kyle himself. Gamer, line cook, dad of Leon and Leif, Magic player, vibe coder. A support/hybrid hero:
      a pistol and a hatchet, his boys on call (Wolf Out!!!), a meetup flare for the whole pod (Everyone, Come Together), a sizzling skillet
      from the line (Order_Up!), whatever Claude cooks up (Vibe_Coding), and the Heart_Warrior_Dad passive. */
-  seekyle:{name:'K-Swiss',role:'Hatchet + Pistol',flatHp:0,stamina:6,hpPerStamina:5,armorPts:3.5,dodge:.04,kbRes:.35,
+  seekyle:{name:'K-Swiss',role:'Hatchet + Pistol',flatHp:0,stamina:6,hpPerStamina:7,armorPts:3.5,dodge:.04,kbRes:.35,
     melee:{dice:[1,7],every:2.13,reach:18,kb:18,hitAt:.3},
     ranged:{dice:[1,5],flat:1,every:.32,range:200,clip:7,reload:4.75,pellets:1,anim:.18}   /* 0.12.394 (Kyle): can fire every 0.2s, 7-round clip, 3s reload */,
     acc:15,walkPenalty:10,crit:.08,critMul:1.8,luck:16,xp:0,run:1.9,turn:.22,enMax:100,enRegen:4.8,
@@ -368,7 +368,7 @@ const CHAR={
       // Heart_Warrior_Dad (passive): when an ally near him (within 180px) drops under 35%, he goes full dad for 6s: +30% damage, +20% move speed,
       //   +15% attack speed, +4 armor, and that ally takes 25% less damage for 4s. 15s internal cooldown.
       {id:'heartdad',name:'Heart_Warrior_Dad',passive:1,cd:22.5,under:.35,r:60,dur:6,dmg:.3,mv:.2,spd:.15,armor:4,shield:.25,shieldT:4}]},
-  teeg:{name:'Tee_Grizzle',role:'Hatchet + Drako',flatHp:0,stamina:10,hpPerStamina:5,armorPts:6,dodge:.03,kbRes:.45,
+  teeg:{name:'Tee_Grizzle',role:'Hatchet + Drako',flatHp:0,stamina:10,hpPerStamina:7,armorPts:6,dodge:.03,kbRes:.45,
     melee:{dice:[1,8],every:1.3,reach:18,kb:20,hitAt:.3},
     ranged:{dice:[1,6],flat:1,every:2.65,range:230,clip:12,reload:7,pellets:1,burst:3,burstGap:.18,anim:.5,tapAcc:0,sprayAcc:-4},   // every trigger pull is a 3-round burst that lands on Shot_1's three bumps
     acc:14,walkPenalty:10,crit:.06,critMul:1.9,luck:12,xp:0,run:2,turn:.22,enMax:100,enRegen:4.2,
@@ -390,7 +390,7 @@ const CHAR={
       //   Each stack takes 3% of the target's armor and gives that same armor to him; it's a debuff and a buff in one, so when the stacks run out
       //   (or the target dies) he loses it again. He can be robbing up to 3 targets at once (a 4th pushes out the one closest to running out).
       {id:'robbery',name:'Robbery',passive:1,steal:.06,keep:.5,max:5,dur:18,targets:3}   /* 0.12.506 (Kyle): each stack takes 6% of the target's armor, he keeps half (3%) */]},
-  shoshi:{name:'Shoshi',role:'Pistol Whip + Automatic_Pistol',flatHp:0,stamina:8.5,hpPerStamina:5,armorPts:4.5,dodge:.07,kbRes:.25,
+  shoshi:{name:'Shoshi',role:'Pistol Whip + Automatic_Pistol',flatHp:0,stamina:8.5,hpPerStamina:7,armorPts:4.5,dodge:.07,kbRes:.25,
     melee:{dice:[1,1],every:99,reach:0,kb:0,hitAt:.1},   // 0.12.110 (Kyle): no melee at all; up close he just keeps shooting
     ranged:{dice:[1,4],flat:0,every:.1,range:230,clip:20,reload:4.15,pellets:1,anim:.12,burst:1,burstGap:.45,tapAcc:15,sprayAcc:-6},   /* 0.12.110 (Kyle): TAP = single aimed shots (+15 acc, ~2/s); UNLOAD = full auto (-6 acc) on a big target or one mauling a hurt ally */   // 0.12.110 (Kyle): auto-switch Glock, 20-round mag (0.12.111, was 33), ~12 rounds/s. Aimed taps normally; he UNLOADS on a big or dangerous target
     acc:16,walkPenalty:8,crit:.08,critMul:1.75,luck:18,xp:0,run:2,turn:.2,enMax:100,enRegen:4.6,
@@ -417,7 +417,7 @@ const CHAR={
   //   Crimson_Charge: IF 3+ zombies are lined up in one lane 25-90 ahead THEN he charges through the line (up to 95px): 2d6 to each and a big shove. 35 energy, 12s.
   //   Leap_Strike: IF a zombie is mauling an ally under 40% (or a Nemesis/boss is) 30-110 away THEN he leaps onto it: 3d6 and a 1s stun to it, 1d6 to anything beside it. 45 energy, 18s.
   //   Blood_Oath (passive): every kill heals him 3% of his max HP, and below half HP he hits 15% harder.
-  knight:{name:'Crimson_Knight',role:'Sword & Shield + Ranged N/A',combo:1,flatHp:5,stamina:12,hpPerStamina:5,armorPts:9,   /* 0.12.413 (Kyle): +5 HP, +1 armor */   /* 0.12.245 (Kyle): base armor 8 */dodge:.03,kbRes:.6,
+  knight:{name:'Crimson_Knight',role:'Sword & Shield + Ranged N/A',combo:1,flatHp:5,stamina:12,hpPerStamina:7,armorPts:9,   /* 0.12.413 (Kyle): +5 HP, +1 armor */   /* 0.12.245 (Kyle): base armor 8 */dodge:.03,kbRes:.6,
     melee:{dice:[1,8],flat:1,every:1.15,reach:20,kb:20,hitAt:.2},
     acc:12,walkPenalty:4,crit:.08,critMul:1.75,luck:14,xp:0,run:2,turn:.2,enMax:100,enRegen:4.6,
     abilities:[
@@ -461,7 +461,7 @@ const CHAR={
   //   Dice-Boys_Banner: IF 2+ friends are within 300px of him and a fight is on (3+ zombies on screen) THEN he plants a waving neon DICE BOYS banner: for 8s friends within
   //     300px of it hit 10% harder and get +1 energy a second; if all three heroes are by it everyone shouts DICE BOYS! (+5% crit for the 8s). 40 energy, 25s.
   //   Perfect_Attendance (passive): never misses game night: once a stage, a hit that would drop him leaves him at 1 HP and untouchable for 2s.
-  cheez:{name:'Cheez',role:'Beam Katana + Ranged N/A',flatHp:0,stamina:7.5,hpPerStamina:5,armorPts:4.5,dodge:.07,kbRes:.3,
+  cheez:{name:'Cheez',role:'Beam Katana + Ranged N/A',flatHp:0,stamina:7.5,hpPerStamina:7,armorPts:4.5,dodge:.07,kbRes:.3,
     melee:{dice:[1,8],flat:1,every:1.12,reach:21,kb:16,hitAt:.15},   /* 0.12.238 (Kyle): longer beam blade, reach 21 (was 18) */
     acc:14,walkPenalty:4,crit:.1,critMul:1.9,luck:15,xp:0,run:2,turn:.2,enMax:100,enRegen:5,
     abilities:[
@@ -470,7 +470,7 @@ const CHAR={
       {id:'sake',name:'Sake_Break',en:36,cd:13.5,dur:10,share:6,vul:.15,   /* 0.12.240 (Kyle): 10s on himself, 10s cd; a share lasts 6s (10s to a friend in the banner) */spd:.25,dodge:.15,acc:10,hic:.15},
       {id:'errfix',name:'Error_Code_Fix',en:32,cd:26.5,heal:.2,r:150,stun:2,arm:6},
       {id:'host',name:'Dice-Boys_Banner',en:36,cd:33.5,dur:8,r:100,dmg:.15,crit:.07,regen:.5}   /* 0.12.243 (Kyle): +15% dmg (was 10%), +0.5 energy/s (was 1), +7% crit (was 5%); all live while you stand in it */]},
-  edward:{name:'Edward',role:'Toolbox + Nail_Gun',flatHp:0,stamina:7.5,hpPerStamina:5,armorPts:5,dodge:.05,kbRes:.35,
+  edward:{name:'Edward',role:'Toolbox + Nail_Gun',flatHp:0,stamina:7.5,hpPerStamina:7,armorPts:5,dodge:.05,kbRes:.35,
     melee:{dice:[1,6],flat:1,every:2.46,reach:14,kb:55,hitAt:.3},   /* 0.12.214 (Kyle): the nailer butt-strike is slow but sends them flying */
     ranged:{dice:[1,4],flat:0,every:.35,range:147,clip:18,   /* 0.12.302 (Kyle): nail gun range -30% (was 210) */   /* 0.12.244 (Kyle): a nail every 0.30s */   /* 0.12.226 (Kyle): 1d4 a nail; 0.12.227: every 0.45s, 3s reload */reload:3.5,pellets:1,anim:.3},
     acc:16,walkPenalty:0,crit:.09,critMul:1.8,luck:16,xp:0,run:2,turn:.2,enMax:100,enRegen:5.5,   /* 0.12.221 (Kyle): no accuracy lost on the move with the nail gun */
@@ -480,7 +480,7 @@ const CHAR={
       {id:'nails',name:'Nail_Strip',en:32,cd:17.5,range:100,dice:[1,4],bleed:[6,3],T:.7,field:5,slow:.3},   /* 0.12.211 (Kyle) */
       {id:'chutz',name:'Chutzpah',en:31,cd:21.5,r:116.7,   /* 0.12.413 (Kyle): 350px reach (was 300) */dur:3,dr:.3,per:.1,max:5},   /* 0.12.220 (Kyle) */
       {id:'friend',name:'Power_of_Friendship',en:40,cd:29.5,dur:6,dmg:.3,spd:.3,ally:.1,r:100}]},
-  soldier:{name:'Soldier',role:'Rifle Butt + Machine_Gun',flatHp:0,stamina:11.5,hpPerStamina:5,armorPts:9.5,dodge:.05,kbRes:.4,
+  soldier:{name:'Soldier',role:'Rifle Butt + Machine_Gun',flatHp:0,stamina:11.5,hpPerStamina:7,armorPts:9.5,dodge:.05,kbRes:.4,
     melee:{dice:[1,6],every:.95,reach:15,kb:24,hitAt:.15},   // rifle-butt
     ranged:{dice:[1,2],flat:1,every:.12,range:240,clip:15,reload:5.55,pellets:1,anim:.15,burst:1,burstGap:.5,tapAcc:-3,sprayAcc:-15},   // 0.12.202 (Kyle) machine gun, hip-fired: 15-round mag, a round every 0.15s when he lets rip (big target or one on a hurt friend), otherwise slower taps; 1d2+1; 7s reload. Wild from the hip: much less accurate than Covering_Fire
     acc:17,walkPenalty:8,crit:.1,critMul:1.8,luck:16,xp:0,run:2,turn:.2,enMax:100,enRegen:4.6,
@@ -497,7 +497,7 @@ const CHAR={
       {id:'ammodrop',name:'Ammo_Drop',en:36,cd:17,dur:8,r:30,reload:.5,dmg:.15}]},
   // 0.12.66 (Kyle) JP: big orange hoodie, dark jeans, Kar98 + a real sword and a homemade wooden shield. A good guy who loves picking on people,
   //   games all day and smokes a lot of weed (not a drinker). Plays sword-fight with his kids. Mixes jokey and sensible.
-  jp:{name:'JP',role:'Sword & Board + Kar98',flatHp:0,stamina:8,hpPerStamina:5,armorPts:5.5,dodge:.05,kbRes:.35,
+  jp:{name:'JP',role:'Sword & Board + Kar98',flatHp:0,stamina:8,hpPerStamina:7,armorPts:5.5,dodge:.05,kbRes:.35,
     melee:{dice:[3,3],every:1.25,reach:18,kb:18,hitAt:.15}   /* 0.12.341 (Kyle): sword 3d3 */,                    // sword: medium speed, low-medium damage
     ranged:{dice:[2,8],flat:0,every:3.67,range:290,   /* 0.12.460 (Kyle): 3.25s between shots */   /* 0.12.394 (Kyle): Kar98 2d8+1 (the +1 is the everyone-gets-it basic bonus), a shot every 1.25s (was 2.25s) */clip:1,reload:3.7,pellets:1,quietReload:1,aimT:.25},   // 0.12.163 (Kyle): Kar98 1d8+4 with a 0.25s aim wind-up before the shot (was 4d4-2, no wind-up); 2.25s; he doesn't call out reloads
     acc:20,walkPenalty:12,crit:.12,critMul:2,luck:18,xp:0,run:2,turn:.22,enMax:100,enRegen:4.6,
@@ -521,12 +521,12 @@ const CHAR={
       //   -6 accuracy, -10% move and attack speed, and he gets grumpy.
       {id:'baked',name:'Wake_n_Bake',passive:1,dodge:.2,dr:.2,en:1,   /* 0.12.151 (Kyle): +1 energy a second (was 2) */mspd:.2,slide:4,soberAfter:10,acc:-6,slow:.1}]},   // 0.12.79: high bonuses doubled + slides 4 toward slasher
   /* 0.12.437 (Kyle) the ALCHEMIST: one trinket and three potion slots. She lobs little flasks, brews bigger ones, and every potion she uses can set off her trinket's on-cast effects. */
-  alchemist:{name:'Undead_Alchemist',role:'Flask Bonk + Poison Flask',flatHp:0,stamina:4.5,hpPerStamina:5,armorPts:2,dodge:.06,kbRes:.25,
+  alchemist:{name:'Undead_Alchemist',role:'Flask Bonk + Poison Flask',flatHp:0,stamina:4.5,hpPerStamina:7,armorPts:2,dodge:.06,kbRes:.25,
     melee:{dice:[1,4],every:1.72,reach:16,kb:8,hitAt:.2},
     ranged:{dice:[1,4],flat:0,every:3.73,range:210,clip:1,reload:3.7,pellets:1},   /* 0.12.466 (Kyle): a touch less (1d6, was 1d6+1) */   /* 0.12.463 (Kyle): a lobbed poison flask every 2.6s */
     acc:16,walkPenalty:10,crit:.08,critMul:1.8,luck:24,xp:0,run:2,turn:.22,enMax:100,enRegen:5,
     abilities:[{id:'flask',name:'Volatile_Flask',en:30,cd:13,pw:1.4,r:26},{id:'panacea',name:'Panacea_Mist',en:35,cd:23,heal:.12,r:60},{id:'brew',name:'Rapid_Brew',en:25,cd:34.5,boost:.3,dur:8},{id:'transmute',name:'Transmute',en:30,cd:28.5,under:.35,range:180,gold:[3,6],r:40,stun:1},{id:'catalyst',name:'Catalyst',passive:true,pcd:.2}]},
-  flannel:{name:'Flannel_Man',role:'Crowbar + Rifle',flatHp:0,stamina:10,hpPerStamina:5,armorPts:6,dodge:.05,kbRes:.40,
+  flannel:{name:'Flannel_Man',role:'Crowbar + Rifle',flatHp:0,stamina:10,hpPerStamina:7,armorPts:6,dodge:.05,kbRes:.40,
     melee:{dice:[1,12],every:1.13,reach:20,kb:23,hitAt:.15},                 // crowbar: d12, swing every 1.5s, 20px reach, knockback 23/100
     ranged:{dice:[1,8],flat:0,every:1.32,range:250,clip:1,reload:1.3,pellets:1},   /* bolt-action rifle: d8, 1.75s between shots (0.12.38: -0.25s), reloads after every shot */
     acc:18,walkPenalty:12,crit:.12,critMul:2,luck:21,xp:0,run:2,turn:.22,enMax:100,enRegen:4.6,
@@ -811,7 +811,7 @@ function inspText(name){const I=INSP[name];if(!I)return '';const out=[];if(I.pas
 //   damage, accuracy, crit chance, knockback). Speed, timing, range and energy stay the same so she keeps up and can use her brick.
 // 0.12.6 Tide_Warrior: a quick, sturdy sword fighter (Claude's starting numbers until Kyle fills his sheet). He swings a
 //   2-hit combo (Attack 1, Attack 2) standing still and a running slash when he's on the move. No gun, no abilities yet.
-CHAR.chibi={name:'Tide_Warrior',role:'Sword + Ranged N/A',combo:1,flatHp:0,stamina:8,hpPerStamina:5,armorPts:6.5,dodge:.06,kbRes:.30,
+CHAR.chibi={name:'Tide_Warrior',role:'Sword + Ranged N/A',combo:1,flatHp:0,stamina:8,hpPerStamina:7,armorPts:6.5,dodge:.06,kbRes:.30,
   melee:{dice:[2,5],every:1.24,reach:28,kb:15,hitAt:.18},   /* 0.12.461 (Kyle): a bit more reach for the bigger sword */   /* 0.12.58 (Kyle): too strong: 2d6/1.1s -> 2d5/1.2s (about -20% damage) */
   // Kunai throw (built from his Attack 1 wind-up + Run+Attack throwing arm): a light 1d4 poke at range while he closes in
   ranged:null,   /* 0.12.457 (Kyle): the kunai toss is gone, he's melee only */
@@ -833,7 +833,7 @@ CHAR.chibi={name:'Tide_Warrior',role:'Sword + Ranged N/A',combo:1,flatHp:0,stami
     {id:'shout',name:'War Cry',en:26,cd:8.5,range:200,dur:7,dmg:.25,spd:.25}]};
 // 0.12.7 Yumi_Archer: a patient longbow marksman (Claude's starting numbers; no abilities yet). His arrow leaves from the
 //   arrow's tip in his draw pose, at the moment of release in his Ranged animation (0.55s into a 0.8s draw). No reloading.
-CHAR.archer={name:'Yumi_Archer',role:'Bow Strike + Longbow',flatHp:0,stamina:14.5,hpPerStamina:5,armorPts:9.5,dodge:.04,kbRes:.25,
+CHAR.archer={name:'Yumi_Archer',role:'Bow Strike + Longbow',flatHp:0,stamina:14.5,hpPerStamina:7,armorPts:9.5,dodge:.04,kbRes:.25,
   melee:{dice:[1,10],flat:1,every:.86,reach:22,kb:18,hitAt:.2},   /* 0.12.495 (Kyle) balance: bow strike 1d10+1 (was 1d8) */
   ranged:{dice:[2,6],flat:2,every:.91,range:280,   /* 0.12.499 (Kyle) balance: longbow 2d6+2 (0.12.496: 1d12+1, before that 1d10) */clip:0,reload:0,pellets:1,anim:.8,releaseAt:.55},
   acc:22,walkPenalty:15,crit:.12,critMul:2,luck:18,xp:0,run:2,turn:.25,enMax:100,enRegen:4.6,
@@ -853,7 +853,7 @@ CHAR.archer={name:'Yumi_Archer',role:'Bow Strike + Longbow',flatHp:0,stamina:14.
     {id:'wind',name:'Wind_Reading',passive:1,far:150,acc:15,critMul:.5}]};
 // 0.12.9 Druid (Claude's starting numbers): a staff-wielding nature caster. Small nature bolts at range, a staff poke up close,
 //   and four abilities: two heals (one instant, one over time) and two nature attacks (thorns, a tornado).
-CHAR.druid={name:'Druid',role:'Staff + Nature Bolts',flatHp:0,stamina:6,hpPerStamina:5,armorPts:2.5,dodge:.05,kbRes:.2,
+CHAR.druid={name:'Druid',role:'Staff + Nature Bolts',flatHp:0,stamina:6,hpPerStamina:7,armorPts:2.5,dodge:.05,kbRes:.2,
   melee:{dice:[1,4],every:1.81,reach:26,kb:10,hitAt:.2,claw:1},   // 0.12.15 (Kyle): she swipes her hand and a glowing green spirit claw lunges off it into the target
   ranged:{dice:[1,6],flat:0,every:2.17,range:220,clip:0,reload:0,pellets:1,anim:.5,releaseAt:.3},   /* 0.12.58: released as the staff swing reaches its full thrust (frame 3), from the staff head */
   acc:16,walkPenalty:8,crit:.08,critMul:1.75,luck:20,xp:0,run:2,turn:.22,enMax:100,enRegen:4.6,
@@ -873,7 +873,7 @@ CHAR.druid={name:'Druid',role:'Staff + Nature Bolts',flatHp:0,stamina:6,hpPerSta
     {id:'resurge',name:'Verdant_Resurgence',passive:1,heal:.3,dur:2,icd:25},   // 0.12.24 (Kyle): no longer once per stage, 25s internal cooldown
     {id:'cyclone',name:'Cyclone',en:47,cd:20.5,ahead:150,near:100,dist:215,dur:5,dice:[1,3],every:.5,pullR:40,pull:16,inR:12,depth:6,spd:20,wander:28,cast:.55}]};
 // 0.12.11 Lumber_Jack (Claude's starting numbers): a burly axeman with a hunting bow. Sturdy, hits hard up close.
-CHAR.lumberjack={name:'Lumber_Jack',role:'Axe + Bow',combo:0,flatHp:4,   /* 0.12.413 (Kyle): +5 HP */stamina:9,hpPerStamina:5,armorPts:5.5,dodge:.03,kbRes:.45,
+CHAR.lumberjack={name:'Lumber_Jack',role:'Axe + Bow',combo:0,flatHp:4,   /* 0.12.413 (Kyle): +5 HP */stamina:9,hpPerStamina:7,armorPts:5.5,dodge:.03,kbRes:.45,
   melee:{dice:[1,12],every:1.2,reach:26.4,kb:28,hitAt:.2},   /* 0.12.302 (Kyle): +20% reach */   /* 0.12.58 (Kyle): a little weak: 1d10/1.3s -> 1d12/1.2s (about +25%) */
   ranged:{dice:[1,6],flat:0,every:2.2,range:200,clip:0,reload:0,pellets:1,anim:.7,releaseAt:.45},
   acc:14,walkPenalty:10,crit:.10,critMul:1.9,luck:16,xp:0,run:2.5,turn:.25,enMax:100,enRegen:4.6,
@@ -900,7 +900,7 @@ CHAR.lumberjack={name:'Lumber_Jack',role:'Axe + Bow',combo:0,flatHp:4,   /* 0.12
     {id:'rhythm',name:"Feller's_Rhythm",passive:1,n:3,window:5,bonus:.75,stun:.4,kb:1.6,rBonus:.35,pierce:4,burn:.5}]};   /* 0.12.302 (Kyle): hits within 5s of each other (was 3s) */
 /* 0.12.488 (Kyle) BUB: a Day of the Dead zombie hero. Melee: a rotten arm swing; ranged: a pistol. UNDEAD: normal healing does nothing for him.
    Cannibalize (passive, like WC3): some of his kills stay on the ground; when it's quiet and he's hurt he walks over, kneels and eats one to heal. */
-CHAR.bub={name:'Bub',role:'Arm Swing + Pistol',combo:0,flatHp:4,stamina:10,hpPerStamina:5,armorPts:4,dodge:.03,kbRes:.5,
+CHAR.bub={name:'Bub',role:'Arm Swing + Pistol',combo:0,flatHp:4,stamina:10,hpPerStamina:7,armorPts:4,dodge:.03,kbRes:.5,
   melee:{dice:[1,8],every:1.3,reach:18,kb:18,hitAt:.2},
   ranged:{dice:[1,6],flat:1,every:1.1,range:180,clip:6,reload:2.4,pellets:1},
   acc:13,walkPenalty:10,crit:.08,critMul:1.8,luck:14,xp:0,run:1/* 0.12.507 (Kyle): moves like the Warhound, a slow shamble that never breaks into a run */,turn:.25,enMax:100,enRegen:4.6,
@@ -912,7 +912,7 @@ CHAR.bub={name:'Bub',role:'Arm Swing + Pistol',combo:0,flatHp:4,stamina:10,hpPer
     {id:'undying',name:'Undying_Appetite',passive:true,ch:.35,heal:.12,eat:2,rot:10,hp:.3}]};
 /* 0.12.489 (Kyle) BROOD_BOT: a robot on tank treads that builds spider-bots. Machine + Handler. Melee: a claw arm; ranged: a rivet gun.
    Spider-bots skitter at the nearest zombie, bite it, and blow up when they're destroyed or their battery runs out. */
-CHAR.broodbot={name:'Brood_Bot',role:'Claw Arm + Rivet Gun',combo:0,flatHp:0,stamina:9,hpPerStamina:5,armorPts:5.5,dodge:.02,kbRes:.6,
+CHAR.broodbot={name:'Brood_Bot',role:'Claw Arm + Rivet Gun',combo:0,flatHp:0,stamina:9,hpPerStamina:7,armorPts:5.5,dodge:.02,kbRes:.6,
   melee:{dice:[1,8],every:1.33,reach:20,kb:20,hitAt:.25},
   ranged:{dice:[1,4],flat:1,every:.89,range:200,clip:8,reload:2.25,pellets:1},
   acc:12,walkPenalty:8,crit:.06,critMul:1.8,luck:10,xp:0,run:1,turn:.3,enMax:100,enRegen:4.6,
@@ -924,7 +924,7 @@ CHAR.broodbot={name:'Brood_Bot',role:'Claw Arm + Rivet Gun',combo:0,flatHp:0,sta
 // 0.12.19: renamed Warhound with Kyle's pick of the new sprite (hunched olive war-walker, brass trim, elbowed blade arm).
 // 0.12.17 Moss_Mech (Kyle): an original moss-grown green war mech with a blue electric arc blade on its near arm and a gatling on
 //   the far arm, plus a missile pod on its back. Heavy and slow, lots of armor. Basic ranged: a short 3-round burst from the gatling.
-CHAR.robot={name:'Warhound',role:'Flamethrower + Targeted Lazer',combo:0,flatHp:0,stamina:10.5,hpPerStamina:5,armorPts:8,dodge:.02,kbRes:.6,
+CHAR.robot={name:'Warhound',role:'Flamethrower + Targeted Lazer',combo:0,flatHp:0,stamina:10.5,hpPerStamina:7,armorPts:8,dodge:.02,kbRes:.6,
   /* 0.12.67 (Kyle): the arc blade is gone: up close he hoses them with the flamethrower (his "melee"); a wide cone about 210 screen px long,
      everything it touches burns for 2s, 1d4 every 0.25s (numbers only on crits) */
   melee:{dice:[1,4],every:1.3,reach:46,kb:0,hitAt:0,flame:{len:56,w0:8,w1:19,burn:3,burnDice:[1,4],hit:2,tick:.25,dur:.75}},   // 0.12.93 (Kyle: way too much DPS): ticks .25->.35s, burn 2->1.5s, every 1.3->1.5s   // 0.12.77: Kyle's burst sprite; a bit shorter, much wider
@@ -961,7 +961,7 @@ CHAR.robot={name:'Warhound',role:'Flamethrower + Targeted Lazer',combo:0,flatHp:
     {id:'nano',name:'Nano-Tech_Repair_Bots',passive:1,en:0,cd:33.5,dur:5,per:.06,under:.4,dr:.2,halveCh:.1}]};   /* 0.12.302 (Kyle): flies at least 350 screen px (117) and at most 600 (200) */
 const JET_SMASH={r:45,dice:[2,6],kb:4};   /* 0.12.236 jetpack landing smash: 135 screen px, 2d6, major knockback */
 // 0.12.75 Engineer (Kyle): hard hat, red shirt + overalls, a heavy wrench and a sawn-off shotgun. Builds things.
-CHAR.eng={name:'Engineer',role:'Wrench + Grenade_Launcher',combo:0,flatHp:0,stamina:9.5,hpPerStamina:5,armorPts:8,dodge:.04,kbRes:.35,
+CHAR.eng={name:'Engineer',role:'Wrench + Grenade_Launcher',combo:0,flatHp:0,stamina:9.5,hpPerStamina:7,armorPts:8,dodge:.04,kbRes:.35,
   melee:{dice:[2,8],every:1.41,reach:20,kb:34,hitAt:.3,stunCh:.25,stun:.8},   // heavy, slow wrench: hits hard, 25% to stun 0.8s
   ranged:{dice:[3,6],flat:0,every:.86,range:165,clip:1,reload:3,pellets:1,anim:.35,gl:{r:25,splash:1,fuse:.45,maxT:3,kb:22}},   /* 0.12.161 (Kyle): one grenade, then a 4s reload. 3d4 to everything within a 75 screen px blast radius (25 world) */   /* 0.12.105 (Kyle) Grenade_Launcher (was a sawn-off): 3 grenades, ~1.15s apart, 4.5s reload. 2d6 to whatever it hits, 55% to everything within ~42 screen px. Misses land, roll and blow 0.45s after they stop */
   acc:14,walkPenalty:10,crit:.08,critMul:1.8,luck:14,xp:0,run:1.8,turn:.22,enMax:100,enRegen:4.6,
@@ -999,7 +999,7 @@ CHAR.eng={name:'Engineer',role:'Wrench + Grenade_Launcher',combo:0,flatHp:0,stam
 // 0.12.21 Void_Cultist (Kyle): an original hooded cultist (crimson robe, navy hood, bone mask with one burning eye, curved ritual
 //   dagger). Void bolts at range, dagger up close. Abilities: a summoned tentacle that can't move but lashes far, a self-bleeding
 //   team buff, a curse that jumps on death, a fear chant, and a passive that feeds on nearby deaths.
-CHAR.cultist={name:'Void_Cultist',role:'Dagger + Void Bolts',combo:0,flatHp:0,stamina:7,hpPerStamina:5,armorPts:2.5,dodge:.06,kbRes:.15,
+CHAR.cultist={name:'Void_Cultist',role:'Dagger + Void Bolts',combo:0,flatHp:0,stamina:7,hpPerStamina:7,armorPts:2.5,dodge:.06,kbRes:.15,
   melee:{dice:[1,6],every:1.49,reach:18,kb:8,hitAt:.2},
   ranged:{dice:[1,4],flat:0,every:1.01,range:210,clip:0,reload:0,pellets:1,anim:.34,releaseAt:.18},   // 0.12.22 (Kyle): weak void bolts, fired about twice as fast as other ranged heroes
   acc:14,walkPenalty:8,crit:.1,critMul:1.8,luck:18,xp:0,run:1.8,turn:.22,enMax:100,enRegen:4.6,
@@ -1044,7 +1044,7 @@ function abilityPlan(h){const C=h.base&&h.base.char;if(!C||!C.abilities||!C.abil
   for(const a of C.abilities){const k=CD_KEY[a.id];const up=!(h[k]>0)&&(h.en||0)>=a.en;if(!up)continue;ready++;
     if(CLOSE_AB.has(a.id))close++;if(FAR_AB.has(a.id)){far++;farRange=Math.max(farRange,a.range||a.dist||(C.ranged&&C.ranged.range)||150);}}
   return {close,far,farRange,allDown:ready===0};}
-CHAR.dog={name:'Guard_Dog',role:'Bite',flatHp:0,stamina:5,hpPerStamina:5,armorPts:2,dodge:.12,kbRes:.15,
+CHAR.dog={name:'Guard_Dog',role:'Bite',flatHp:0,stamina:5,hpPerStamina:7,armorPts:2,dodge:.12,kbRes:.15,
   melee:{dice:[2,3],flat:1,every:.7,reach:14,kb:6,hitAt:.12},ranged:null,   /* 0.12.443 (Kyle): 2d3+1 bite (3-7, avg 5) */
   acc:12,walkPenalty:0,crit:.10,critMul:1.75,luck:0,xp:0,run:2,turn:.15,enMax:100,enRegen:4.6,pet:1,abilities:[]};
 CHAR.flannel_pal=(()=>{const C=CHAR.flannel,f=PAL_FRAC;return {name:'Traveling_Companion',flatHp:C.flatHp*f,stamina:C.stamina*f,hpPerStamina:C.hpPerStamina,armorPts:Math.round(C.armorPts*f),
@@ -1056,6 +1056,32 @@ CHAR.flannel_pal=(()=>{const C=CHAR.flannel,f=PAL_FRAC;return {name:'Traveling_C
     // 0.12.68 (Kyle) Bottle_Distraction: lobs a glass bottle in a big arc 450-500 screen px (150-167 world); it shatters and every zombie within
     //   ~180 screen px (60 world) turns and goes to check the noise for 2.5s (no attacks). IF a pack of 3+ is coming THEN throw it BEHIND them.
     {id:'bottle',name:'Bottle_Distraction',en:31,cd:16,min:150,max:167,r:24,dur:1.8,   /* 0.12.229 (Kyle): shorter (1.8s, was 2.5s); 0.12.230: half the pull radius (24 world, 72px; was 48) */fly:1.1,min3:3}]};})();
+/* 0.12.564 (Kyle) STATS: six stats per hero. VIT (7 HP each), STR, AGI, FOC, INT, LCK.
+   A hero's base spread reproduces his old numbers exactly; points gained on top (mastery bar, modules, gear, talents) add:
+     VIT +7 max HP, +0.5% knockback resist · STR +1% knockback resist, +1 knockback, scales physical damage (grades)
+     AGI +1% attack speed, +0.3% dodge, +0.25% crit, +0.5% move · FOC +1.5 accuracy, +0.08 energy/s, +0.4% cooldowns
+     INT +2 max energy, +0.4% magic crit, scales magic damage (grades) · LCK +2.5 Luck
+   Soft caps like armor: each point up to 20 counts full, 21-40 half, 41+ a quarter.
+   GRADES: how much an attack grows per stat point above base. S+ 3%, S 2.5%, A 2%, B 1.5%, C 1%, D 0.5%, E 0.25%.
+   PHYSICAL (weapons, bullets, arrows, blades, bombs, shrapnel, bleeds) scales off STR/AGI/FOC; MAGIC (fire, frost, lightning, poison, acid, holy, void, nature, ghosts) off INT. */
+const STATS6=['VIT','STR','AGI','FOC','INT','LCK'];
+const STAT_BASE={seekyle:[6,7,9,8,6,9],teeg:[10,8,9,7,3,7],shoshi:[9,3,6,9,10,8],knight:[12,11,4,6,3,6],cheez:[8,8,11,8,4,7],edward:[8,7,6,8,5,8],soldier:[12,7,6,9,3,7],
+  jp:[8,5,7,12,6,9],alchemist:[5,2,6,8,13,11],flannel:[10,6,5,12,2,8],chibi:[8,7,12,5,7,7],archer:[15,6,9,13,3,8],druid:[6,2,5,8,14,9],lumberjack:[9,13,6,6,2,7],
+  bub:[10,9,6,7,6,6],broodbot:[9,9,4,8,6,4],robot:[11,10,4,7,5,4],eng:[10,6,5,9,9,6],cultist:[7,3,7,6,14,8]};
+const GRADE_PCT={'S+':3,S:2.5,A:2,B:1.5,C:1,D:.5,E:.25};
+/* each hero: melee (basic swing), ranged (basic shot), abil (his abilities), and dt = the damage type of his abilities (p physical, m magic) */
+const HERO_GRADES={seekyle:{melee:{STR:'B',AGI:'C'},ranged:{AGI:'C',FOC:'C'},abil:{STR:'B',INT:'D'},dt:'p'},teeg:{melee:{STR:'C',AGI:'C'},ranged:{AGI:'B',FOC:'C'},abil:{AGI:'B',STR:'D'},dt:'p'},
+  shoshi:{melee:{STR:'D'},ranged:{FOC:'C'},abil:{INT:'A'},dt:'m'},knight:{melee:{STR:'A'},ranged:{},abil:{STR:'B',VIT:'D'},dt:'p'},cheez:{melee:{AGI:'A',STR:'C'},ranged:{},abil:{AGI:'B',STR:'C'},dt:'p'},
+  edward:{melee:{STR:'C'},ranged:{FOC:'B'},abil:{FOC:'B',STR:'D'},dt:'p'},soldier:{melee:{STR:'C'},ranged:{FOC:'B',AGI:'C'},abil:{FOC:'B'},dt:'p'},jp:{melee:{STR:'C'},ranged:{FOC:'A'},abil:{FOC:'B',INT:'D'},dt:'p'},
+  alchemist:{melee:{STR:'E'},ranged:{INT:'B'},abil:{INT:'A'},dt:'m'},flannel:{melee:{STR:'B'},ranged:{FOC:'B',AGI:'C'},abil:{FOC:'C',LCK:'D'},dt:'p'},chibi:{melee:{AGI:'A',STR:'C'},ranged:{},abil:{AGI:'B',INT:'C'},dt:'p'},
+  archer:{melee:{STR:'C'},ranged:{FOC:'A',AGI:'C'},abil:{FOC:'B',AGI:'C'},dt:'p'},druid:{melee:{STR:'E'},ranged:{INT:'B'},abil:{INT:'S'},dt:'m'},lumberjack:{melee:{STR:'S'},ranged:{AGI:'C',FOC:'D'},abil:{STR:'A'},dt:'p'},
+  bub:{melee:{STR:'B'},ranged:{FOC:'C'},abil:{STR:'C',INT:'C'},dt:'p'},broodbot:{melee:{STR:'B'},ranged:{FOC:'C'},abil:{FOC:'C',INT:'C'},dt:'p'},robot:{melee:{STR:'B'},ranged:{FOC:'B'},abil:{FOC:'B',STR:'C'},dt:'p'},
+  eng:{melee:{STR:'C'},ranged:{FOC:'B'},abil:{INT:'B',FOC:'C'},dt:'p'},cultist:{melee:{STR:'D'},ranged:{INT:'C'},abil:{INT:'S'},dt:'m'}};
+function statEff(t){t=Math.max(0,t);return Math.min(t,20)+.5*Math.min(Math.max(0,t-20),20)+.25*Math.max(0,t-40);}
+function heroStats(key,H,gear){const B=STAT_BASE[key]||[8,6,6,8,4,6];const o={};STATS6.forEach((n,i)=>o[n]=B[i]);
+  const add=x=>{if(x)for(const n of STATS6)if(x[n])o[n]+=x[n];};if(H)add(H.statAdd);add(gear);return {base:B,tot:o};}
+function gradeMul(G,S,B){if(!G)return 1;let m=0;for(const [n,g] of Object.entries(G)){const i=STATS6.indexOf(n);m+=(GRADE_PCT[g]||0)/100*(statEff(S[n])-statEff(B[i]));}return Math.max(.5,1+m);}
+function gradeTxt(G){const e=Object.entries(G||{});return e.length?e.map(([n,g])=>n+' '+g).join(' · '):'none';}
 function heroBase(key,lvl,teamSize){
   const C=CHAR[key];if(C){const lv=1;   /* 0.12.309 (Kyle): levels never raise damage by themselves. Hero damage only grows from talents, Lucky Dice and items */
     return {hp:C.flatHp+C.stamina*C.hpPerStamina,atk:10*lv*(1+.3*(3-teamSize)),stamina:C.stamina,flatHp:C.flatHp,dice:(C.ranged||C.melee).dice,aspd:1,crit:C.crit,critMul:C.critMul,
@@ -1689,6 +1715,7 @@ const GEAR_EFF={shot:'fires a bonus shot (80% damage)',burn:'sets it on fire (90
   corpse:'its corpse explodes (90% to everything close)',smite:'a pillar of holy light smites it (120%)',thunder:'a lightning bolt from the sky (100%, 50% splash, stuns 0.4s)',
   acid:'leaves a bubbling acid pool (20% every half second for 3s)',sanctuary:'blesses the ground: friends standing in it heal 2% a second for 4s',shieldFriend:'shields that friend for 10% of their max HP',avenge:'flies into a rage: +20% damage for 6s',banner:'friends near him get +20% damage for 4s',gold:'drops a small pile of gold',reload:'instantly reloads',root:'roots it in place for 1.2s'};
 /* 0.12.560 (Kyle) which "Chance on ___" triggers each effect can pair with, so every proc makes sense (used when items are rolled). */
+const PROC_MAGIC=new Set(['burn','poison','chain','fireBreath','meteor','frostNova','cyclone','soul','smite','thunder','acid','slow','root','corpse']);   /* 0.12.564 magic item effects (the rest are physical) */
 const PROC_NEEDT=new Set(['shot','burn','bleed','poison','stun','slow','root','pierce','double','mark','kb','nade','blast','skeleton','chain','meteor','smite','thunder','acid']);
 const GT_HIT=['basicM','basicR','hit','crit'],GT_OFF=[...GT_HIT,'kill','every5','cast','start'],GT_DEF=['taken','dodge','low'],GT_SUP=['healed','healOther','allyDown','low','every5','start'];
 const GEAR_FIT={shot:GT_HIT,double:['basicM','hit','crit'],pierce:['basicR','hit','crit'],
@@ -1862,6 +1889,10 @@ class Game{
         if(h.focus){h.acc+=12;h.rangedSpd*=1.12;h.crit+=.05;h.meleeDmg*=.75;}if(h.crash){h.acc-=6;h.enRegenB=(h.enRegenB||5)-1;}   /* 0.12.467 Focus Pills / the crash after */
         if(h.courage){h.courageAcc=this.run&&upgT(this.run,'still')>=4?15:20;h.meleeDmg*=1.25;h.acc-=h.courageAcc;h.meleeSpd*=1.15;h.kbRes=Math.min(.95,(h.kbRes||0)+.25);}   /* 0.12.456 (Kyle) Liquid Courage is a drunken brawler's brew: +25% melee damage, +15% melee speed, 20% less damage taken, hard to knock over, -20 accuracy (Still IV: -15) */   /* 0.12.252 (Kyle): +20% dmg, +10% atk speed, -20% accuracy (and 10% less damage taken) */{const sv=this.run&&this.run.heroes&&this.run.heroes[h.key];const hu=(sv&&sv.hunger)||0,th=(sv&&sv.thirst)||0;h.hunger=hu;h.thirst=th;if(hu)h.acc-=HUNGER.acc[hu]*(1-(h.survCut||0));h.injOn=[];if(sv&&sv.inj&&!sv.numb)for(const x of sv.inj)if(INJURY[x.id]&&!h.injOn.includes(x.id)){injApply(h,x.id,1);h.injOn.push(x.id);}h.numb=!!(sv&&sv.numb&&sv.inj&&sv.inj.length);}   /* 0.12.296 injuries */   /* 0.12.72 hunger: shaky aim */   /* Liquid Courage */const gt=upgT(this.run,'gen');if(gt)h.enRegenB+=[0,.25,.5,.75,1][gt];const bt=upgT(this.run,'bench');if(bt){h.flatRanged=(h.flatRanged||0)+bt;h.flatMelee=(h.flatMelee||0)+bt;}const sh=upgT(this.run,'shrine');if(sh)h.luck+=[5,10][sh-1];}
       if(insP(h)==='mountain')h.kbRes=Math.min(.95,(h.kbRes||0)+.5);h.luck+=2*(h.inevN||0);if(hasPerk(h,'superlucky'))h.luck*=2;   /* 0.12.56: The Mountain, Inevitable, Super Lucky */
+      if(!h.pet&&STAT_BASE[h.key]){const H=this.slot&&this.slot.heroes&&this.slot.heroes[h.key];const SS=heroStats(h.key,H,null);h.st6=SS.tot;const B=SS.base,d=i=>statEff(SS.tot[STATS6[i]])-statEff(B[i]);   /* 0.12.564 six stats */
+        h.max+=7*d(0);h.kbRes=Math.min(.95,(h.kbRes||0)+.005*d(0)+.01*d(1));h.kbAdd+=d(1);h.meleeSpd*=1+.01*d(2);h.rangedSpd*=1+.01*d(2);h.dodge+=.003*d(2);h.crit+=.0025*d(2);h.mvMul+=.005*d(2);
+        h.acc+=1.5*d(3);h.enRegenB+=.08*d(3);h.cdr=Math.min(.5,(h.cdr||0)+.004*d(3));h.enMaxB+=2*d(4);h.mCrit=.004*d(4);h.luck+=2.5*d(5);
+        const G=HERO_GRADES[h.key]||{};h.gm={melee:gradeMul(G.melee,SS.tot,B),ranged:gradeMul(G.ranged,SS.tot,B),abil:gradeMul(G.abil,SS.tot,B),magic:gradeMul(Object.assign({INT:'B'},G.dt==='m'?G.abil:{}),SS.tot,B)};h.abMagic=G.dt==='m';}
       if(h.hp!=null)h.hp=Math.min(h.max,pct*h.max);}
   }
   alive(){return this.heroes.filter(h=>h.alive).concat((this.pets||[]).filter(p=>p.alive));}
@@ -1954,9 +1985,9 @@ class Game{
   hitEnemy(e,amt,src,opt){
     if(src&&src.perch&&src.perch.roofP&&src.perch.st==='fight')amt*=1.15;else if(src&&src.perch&&src.perchDmg&&src.climbT>=1)amt*=1+src.perchDmg;
     if(src&&src.bnIn)amt*=1+src.bnIn.dmg;   /* 0.12.243 standing in the Dice-Boys_Banner */   /* 0.12.236 tower floors: top +15%, tier 2 +7.5% */   /* 0.12.124 (Kyle): shooting down from a storefront roof: +15% damage from the height */
-    if(e.dead||amt<=0)return 0;opt=opt||{};if(opt.fire&&this.wxK==='rain')amt*=.6;   /* 0.12.523 Rainstorm: fire does 40% less */{let o=src,n=0;while(o&&o.owner&&!o.base&&n++<4)o=o.owner;if(src&&this.roles&&this.roles.handler&&amt>0&&(src.pet||src.dog||(src!==o&&src.owner)))amt*=1+this.roles.handler.t.dmg/100;   /* 0.12.465 Handler tag */const M=!opt.raw&&o&&o.base&&HERO_DMG[o.key];if(o&&o.exOn&&this.roles&&this.roles.exalted&&!opt.raw)amt*=1+this.roles.exalted.t.dmg/100;   /* 0.12.509 Exalted lone wolf */if(M)amt*=M;if(o&&o.roleDmg&&o.base&&!opt.raw&&!opt.quiet&&!opt.dot&&!opt.ranged&&!opt.sure&&!opt.wave&&amt>0)amt+=o.roleDmg;   /* 0.12.424 Bruiser (0.12.456: melee hits only) */if(o&&o.hdT>0)amt*=1.3;if(e.wolfT>0)amt*=1.15;if(o&&o.evDmg&&!opt.raw)amt*=o.evDmg;if(o&&o.gDmgT>0)amt*=1.2;}   /* opt.raw (0.12.326 turrets): Kyle's exact numbers, still credited to the owner */   /* 0.12.103 (Kyle): every hero's damage tuned so a stage-1 hero averages about 300; healers and utility lower */if(opt.fire&&e.E&&e.E.fireImmune){amt*=.25;if(!opt.quiet&&this.rng()<.3)this.text(e.x,e.y-40,'resist','#9ab');}   /* 0.12.236 (Kyle): damage-type immunity now ignores 75% of the damage (debuff immunities stay 100%) */if(src&&src.key){e.lastHitBy=src;e.grudgeT=1+14*trait(e,'grudge');}
+    if(e.dead||amt<=0)return 0;opt=opt||{};if(opt.fire&&this.wxK==='rain')amt*=.6;   /* 0.12.523 Rainstorm: fire does 40% less */{let o=src,n=0;while(o&&o.owner&&!o.base&&n++<4)o=o.owner;if(src&&this.roles&&this.roles.handler&&amt>0&&(src.pet||src.dog||(src!==o&&src.owner)))amt*=1+this.roles.handler.t.dmg/100;   /* 0.12.465 Handler tag */const M=!opt.raw&&o&&o.base&&HERO_DMG[o.key];if(o&&o.exOn&&this.roles&&this.roles.exalted&&!opt.raw)amt*=1+this.roles.exalted.t.dmg/100;   /* 0.12.509 Exalted lone wolf */if(M)amt*=M;if(o&&o.gm&&!opt.raw&&amt>0){const mg=opt.magic||(o.abMagic&&!opt.ranged&&Object.keys(opt).length>0&&!opt._gp);amt*=mg?o.gm.magic:opt.ranged?o.gm.ranged:Object.keys(opt).length===0?o.gm.melee:o.gm.abil;}   /* 0.12.564 stat grades */if(o&&o.roleDmg&&o.base&&!opt.raw&&!opt.quiet&&!opt.dot&&!opt.ranged&&!opt.sure&&!opt.wave&&amt>0)amt+=o.roleDmg;   /* 0.12.424 Bruiser (0.12.456: melee hits only) */if(o&&o.hdT>0)amt*=1.3;if(e.wolfT>0)amt*=1.15;if(o&&o.evDmg&&!opt.raw)amt*=o.evDmg;if(o&&o.gDmgT>0)amt*=1.2;}   /* opt.raw (0.12.326 turrets): Kyle's exact numbers, still credited to the owner */   /* 0.12.103 (Kyle): every hero's damage tuned so a stage-1 hero averages about 300; healers and utility lower */if(opt.fire&&e.E&&e.E.fireImmune){amt*=.25;if(!opt.quiet&&this.rng()<.3)this.text(e.x,e.y-40,'resist','#9ab');}   /* 0.12.236 (Kyle): damage-type immunity now ignores 75% of the damage (debuff immunities stay 100%) */if(src&&src.key){e.lastHitBy=src;e.grudgeT=1+14*trait(e,'grudge');}
     if(!opt.sure&&e.E&&e.E.dodge&&this.rng()<e.E.dodge){this.text(e.x,e.y-30,'miss','#9aa');this.failAct(src);return 0;}
-    let crit=false;if(src&&!opt.nocrit&&this.rng()<src.crit+(opt.critAdd||0)+.01*(src.inevN||0)+(src.laughT>0?.05:0)){amt*=(opt.critMul||src.critMul||1.75);crit=true;if(src.raT>0&&src.key==='archer')src.raT*=.5;   /* One Nocked passive: any crit halves its remaining cooldown */if(src.inevN){src.luck-=2*src.inevN*(hasPerk(src,'superlucky')?2:1);src.inevN=0;}
+    let crit=false;if(src&&!opt.nocrit&&this.rng()<src.crit+(opt.magic?src.mCrit||0:0)+(opt.critAdd||0)+.01*(src.inevN||0)+(src.laughT>0?.05:0)){amt*=(opt.critMul||src.critMul||1.75);crit=true;if(src.raT>0&&src.key==='archer')src.raT*=.5;   /* One Nocked passive: any crit halves its remaining cooldown */if(src.inevN){src.luck-=2*src.inevN*(hasPerk(src,'superlucky')?2:1);src.inevN=0;}
       const HR=!opt.fromTent&&src.base&&src.base.char&&(src.base.char.abilities||[]).find(a=>a.id==='herald');if(HR){src.critRegenT=HR.critT;for(const T of this.tentacles||[])T.heraldT=HR.critT;}}   // Herald: his crits (not his tentacles') feed him and every tentacle he has out   // Herald: crits feed energy
     if(src&&src.base&&!this.demo){   /* 0.12.396 proc talents (Deep Wounds, Flurry, Ruthlessness, Clearcasting) */
       if(crit){if(src.pBleed>0&&!opt.dw){e.dwD=(e.dwD||0)+amt*src.pBleed/100;e.dwT=3;e.dwSrc=src;}if(src.pFlurry>0&&!(src.flurT>0)){src.flurT=3;tbuff(src,{sp:src.pFlurry/100},3);}if(src.pCritEn>0)src.en=Math.min(src.enMax||100,(src.en||0)+src.pCritEn);}
@@ -2213,6 +2244,7 @@ class Game{
       if(o.spTeam||o.mvTeam)for(const q of team)if(q!==h||!(o.sp||o.mv))tbuff(q,{sp:o.spTeam||0,mv:o.mvTeam||0},d);
       h.ulT[U.name]=(U.cd||50)*(1-(h.cdr||0));this.text(hx,gy-62,U.name.replace(/_/g,' ').toUpperCase()+'!','#ffd23f');this.fx.push({k:'ring',x:hx,y:gy-14,r:o.aoe?o.aoe[0]:26,t:0,c:'#ffd23f'});this.ev('shout',{});}}
   hurtHero(h,amt,from){if(amt>0&&from&&from.x!=null&&!from.key){const hx=this.heroX(h);if(this.walls&&this.walls.some(w=>Math.abs(from.x-hx)>30&&Math.sign(from.x-w.x)!==Math.sign(hx-w.x)))return 0;if(h.aerialT>0&&!(this._airOK||from.fly||from.type==='bat'||(from.E&&(from.E.lob||from.E.ranged||from.E.fly||from.type==='skarcher'))))return 0;}   /* 0.12.457 (Kyle): up in the air only bats, lobs, arrows and thrown axes reach him */
+    if(amt>0&&!(from&&from.key))amt*=ENEMY_DMG;   /* 0.12.564 (Kyle): VIT is 7 HP now (was 5), so enemy hits are 40% harder to match */
     if(amt>0&&!h.pet&&this.run&&this.run.ff)amt*=1-ffT(this.run,'dr');
     if(h.iwT>0&&amt>0)amt*=1-Math.min(.75,h.ulDr||.45);if(h.exOn&&amt>0&&this.roles&&this.roles.exalted)amt*=1-this.roles.exalted.t.dr/100;if(h.profT>0&&amt>0)amt*=1-Math.min(.6,h.profDr||.15);const took=this.hurtHero0(h,amt,from);if(took&&h.alive&&!this.demo){if(h.pCraze>0&&this.rng()<h.pCraze/100){this.healHero(h,h.max*.05,true);this.text(this.heroX(h),(h.gy||this.G)-58,'+','#7dff6a');}if(h.pReck>0&&!(h.reckT>0)&&this.rng()<h.pReck/100){h.reckT=2;tbuff(h,{sp:.4},2);this.text(this.heroX(h),(h.gy||this.G)-62,'RECKONING','#ffb347');}}if(took&&from&&from.nemHas&&!this._trait&&!from.dead){this._trait=1;try{this.traitOnHit(from,h,amt+(from.dmgFlat||0));}finally{this._trait=0;}}return took;}
   traitOnHit(e,V,d){if(e.nemHas('rav'))e.hp=Math.min(e.max,e.hp+d*.4);
@@ -2300,7 +2332,7 @@ class Game{
   rhythmTick(h,RY){h.rhyN=(this.t-(h.rhyT==null?-99:h.rhyT)<=RY.window)?(h.rhyN||0)+1:1;h.rhyT=this.t;if(h.rhyN>=RY.n){h.rhyN=0;return 1;}return 0;}
   pfx(o){o.k='pfx';o.raw=1;o.t=0;o.seed=o.seed!=null?o.seed:this.rng()*1000;this.fx.push(o);return o;}
   procAnim(h){if(!h||h.dog)return;const C=h.base&&h.base.char;if(C&&C.ranged){if(!(h.animR>0)){h.animR=.4;h.animRT=.4;}}else if(!(h.animM>0))h.animM=.35;}
-  gearDo(h,P,e,amt,other){const a=(h.atk||10)*(1+((h.procPow&&(h.procPow[P.e]||0)+(h.procPow.all||0))||0));   /* 0.12.560 talent hook: h.procPow={nade:.25,all:.1} makes item procs hit harder */const hx=this.heroX(h),gy=h.gy||this.G;const live=x=>x&&!x.dead&&x.hp>0;const O={sure:1,nocrit:1,_gp:1,quiet:0};
+  gearDo(h,P,e,amt,other){const a=(h.atk||10)*(1+((h.procPow&&(h.procPow[P.e]||0)+(h.procPow.all||0))||0));   /* 0.12.560 talent hook: h.procPow={nade:.25,all:.1} makes item procs hit harder */const hx=this.heroX(h),gy=h.gy||this.G;const live=x=>x&&!x.dead&&x.hp>0;const O={sure:1,nocrit:1,_gp:1,quiet:0,magic:PROC_MAGIC.has(P.e)?1:0};
     const foeNear=(x,g2,r,not)=>this.enemies.filter(o=>!o.dead&&o!==not&&!o.fly===!0&&Math.abs(o.x-x)<r&&Math.abs((o.gy!=null?o.gy:this.G)-g2)<14);
     const tag=(t,c)=>this.text(hx,gy-62,t,c||'#c8f0ff');const E0=e&&e.E?e:null;const F=other&&other.E?other:(e&&e.E?e:null);
     let E=E0;if(PROC_NEEDT.has(P.e)&&!live(E)){E=this.procTarget(h,E0);if(!E)return;}   /* no zombie to aim at (every 5s, on cast, on kill...): aim at the thickest pack nearby */
@@ -4998,7 +5030,7 @@ function newSlot(player){const heroes={};for(const h of DATA.heroes)heroes[h.key
 function stageHpM(n){n=n||1;return Math.pow(1.02,n-1)*Math.pow(1.02,Math.floor(n/5));}   /* 0.12.415 (Kyle) */
 const STAGE_FLAT=n=>Math.floor((n||1)/10);
 const TOWER_CD=9;   /* 0.12.499 (Kyle) balance: Engineer top-2 nerf (0.12.496: 8s, before that 10s) */   /* 0.12.456 (Kyle): the Engineer builds towers far more often */   /* 0.12.424 (Kyle): shared between all three towers */
-const ENEMY_HP=1;   /* 0.12.388 (Kyle): every enemy is 100% of its base life at stage 1 (was .54) */   /* 0.12.104: .63 -> .52 with the bigger waves, to hold ~300 */   /* every enemy's HP; heroes hit for about .76 of before on average, so time-to-kill stays about the same and the numbers land near 300 */
+const ENEMY_DMG=1.4;const ENEMY_HP=1;   /* 0.12.388 (Kyle): every enemy is 100% of its base life at stage 1 (was .54) */   /* 0.12.104: .63 -> .52 with the bigger waves, to hold ~300 */   /* every enemy's HP; heroes hit for about .76 of before on average, so time-to-kill stays about the same and the numbers land near 300 */
 const HERO_DMG={broodbot:.5,bub:.6,seekyle:.55,teeg:.62,cheez:.6,edward:.6,knight:.6,soldier:.62,shoshi:.95,jp:.48,chibi:.58,archer:.64,flannel:.72,alchemist:.5,druid:.50,eng:.37,lumberjack:.61,robot:.46,cultist:.36};
 const CAMP_UPG={
   water:{name:'Water Filtration System',icon:'💧',tiers:[100,175,275],txt:t=>`${[25,50,75][t-1]}% chance to give one hungry unit water by itself when you get back to camp.`},
