@@ -392,6 +392,11 @@ function drawPFX(ctx,g,f,G){const L=f.life||.6,k=Math.min(1,f.t/L),R=(i)=>pfxRnd
     ctx.globalAlpha=(f.s==='acid'?.45:.22)*fade;ctx.fillStyle=f.c;ctx.beginPath();ctx.ellipse(f.x,f.y-.5,r,r*.28,0,0,7);ctx.fill();add();ctx.globalAlpha=.6*fade;ctx.strokeStyle=f.c;ctx.lineWidth=.7;ctx.beginPath();ctx.ellipse(f.x,f.y-.5,r,r*.28,0,0,7);ctx.stroke();
     for(let i=0;i<(f.s==='acid'?6:9);i++){const ph=(R(i)+f.t*(f.s==='acid'?1.3:.7))%1,bx=f.x+(R(i+5)-.5)*r*1.6,by=f.y-1-ph*(f.s==='acid'?4:20);ctx.globalAlpha=fade*(1-ph);ctx.fillStyle=f.s==='acid'?'#d8ff9a':(i%2?f.c:'#ffffff');
       if(f.s==='acid'){ctx.strokeStyle='#d8ff9a';ctx.beginPath();ctx.arc(bx,by,.6+ph,0,7);ctx.stroke();}else ctx.fillRect(Math.round(bx),Math.round(by),1,2);}ctx.restore();return;}
+  if(f.s==='keg'){const u=Math.min(1,k*1.15),x=f.x0+(f.x1-f.x0)*u,y=f.gy-4,bounce=Math.abs(Math.sin(u*Math.PI*3))*2;ctx.translate(x,y-bounce);ctx.rotate(u*Math.PI*6*Math.sign(f.x1-f.x0||1));
+    ctx.fillStyle='#120c0a';ctx.fillRect(-4,-5,8,10);ctx.fillRect(-5,-4,10,8);   /* black outline */
+    ctx.fillStyle='#5a3424';ctx.fillRect(-4,-4,8,8);ctx.fillStyle='#7a4a32';ctx.fillRect(-3,-4,2,8);ctx.fillRect(1,-4,1,8);ctx.fillStyle='#9a6444';ctx.fillRect(-4,-1,8,2);   /* staves + bulge highlight */
+    ctx.fillStyle='#3a2418';ctx.fillRect(-1,-4,1,8);ctx.fillRect(2,-4,1,8);ctx.fillStyle='#9aa0a8';ctx.fillRect(-4,-3,8,1);ctx.fillRect(-4,2,8,1);ctx.fillStyle='#d0d4da';ctx.fillRect(-3,-3,2,1);ctx.fillRect(-3,2,2,1);ctx.restore();   /* iron bands */
+    if(k>.85){ctx.save();ctx.globalCompositeOperation='lighter';glow(ctx,f.x1,f.gy-6,4+Math.random()*2,'#ff9a30',.6);ctx.restore();}return;}   /* 0.12.568 Powder_Keg rolling in */
   if(f.s==='casing'){const tt=f.t,px=f.x+(f.dir||-1)*22*tt,py=Math.min(f.gy-1,f.y-16*tt+80*tt*tt);ctx.translate(px,py);ctx.rotate(tt*25);ctx.fillStyle='#d8a838';ctx.fillRect(-1,-.5,2,1);ctx.restore();return;}
   ctx.restore();}
 function drawProj(ctx,p,x,y,c,t){const k=p.kind;
@@ -1521,7 +1526,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.567</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.568</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -1866,7 +1871,7 @@ function treeHL(t){return esc(t).replace(/⟦([^⟧]*)⟧/g,'<b class="tq-on">$1
 /* 0.12.565 (Kyle) the v6 sideways tree: mastery bar with module slots on top, 8 columns that scroll sideways, chains drawn as lines */
 function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.background='linear-gradient(180deg,#160b20,#07040b)';
   if(!document.getElementById('cc-tree6-css')){const st=document.createElement('style');st.id='cc-tree6-css';st.textContent=`
-    #cc-tree .t6cols{display:flex;gap:18px;padding:10px 12px 14px;position:relative;min-width:max-content}
+    #cc-tree .t6cols{display:flex;justify-content:space-between;gap:14px;padding:10px 54px 14px;position:relative;min-width:max-content;width:100%;box-sizing:border-box}
     #cc-tree .t6col{display:flex;flex-direction:column;gap:12px;align-items:center;min-width:64px;padding:6px 4px 10px;border-radius:10px;border:1px solid #2e2240;background:#0c0812aa;position:relative;z-index:1}
     #cc-tree .t6col.lock{opacity:.45}#cc-tree .t6gap{width:var(--ts,46px);height:var(--ts,46px)}
     #cc-tree .t6col h5{margin:0;font:700 10px monospace;color:#c9b8e0;text-align:center;white-space:nowrap}
@@ -1885,9 +1890,9 @@ function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.
     const tile=n=>{const rk=tr[n.id]||0,can=rk<n.max&&treeCan(k,L,n.id);const lock=n.c6>open;
       const cls=['tt','k-'+n.kind6,rk?'got':'',rk>=n.max?'full':'',can&&fr?'can':'',(!rk&&!can)?'off':'',sel===n.id?'sel':''].filter(Boolean).join(' ');
       return `<div class="${cls}" data-n="${n.id}" title="${esc(n.name)}">${n.icon}<span class="trk">${rk}/${n.max}</span></div>`;};
-    const R=Math.max(...T.nodes.map(n=>n.r6));const cols=[];for(let c=1;c<=8;c++){let body='';for(let r=1;r<=R;r++){const n=T.nodes.find(x=>x.c6===c&&x.r6===r);body+=n?tile(n):'<div class="t6gap"></div>';}cols.push(`<div class="t6col${c>open?' lock':''}"><h5>${c>open?'🔒 '+TREE6_COL[c-1]:'Tier '+c}</h5>${body}</div>`);}
+    const R=Math.max(...T.nodes.map(n=>n.r6));const cols=[];const colX=c=>`calc(${(TREE6_COL[c-1]/TREE6_BAR*100).toFixed(2)}% * (1 - ${c===1?0:1}*0) )`;for(let c=1;c<=8;c++){let body='';for(let r=1;r<=R;r++){const n=T.nodes.find(x=>x.c6===c&&x.r6===r);body+=n?tile(n):'<div class="t6gap"></div>';}cols.push(`<div class="t6col${c>open?' lock':''}" style="flex:0 0 auto"><h5>${c>open?'🔒 '+TREE6_COL[c-1]:'Tier '+c}</h5>${body}</div>`);}
     const ticks=TREE6_COL.slice(1).map((q,i)=>{const c=i+2,x=q/TREE6_BAR*100,st=(L.mod6||{})[c],on=m>=q;return `<div class="t6tick" style="left:${x}%"></div><div class="t6mod ${st?'set':on?'open':''}" data-mod="${c}" style="left:${x}%" title="Module: tap to pick a stat for +${TREE6_MOD}">${st?st+' +'+TREE6_MOD:on?'＋ pick':'🔒'}</div>`;}).join('');
-    const N=sel&&treeNode(k,sel);let info=`<div class="cc-sub" style="font-size:12px;text-align:center;padding:6px">Fill the <b>mastery bar</b> for stats (+1 ${D.main.join('/')}) and to open columns; each yellow tick opens a <b>module</b> (pick any stat, +${TREE6_MOD}). Tap a talent to read it, tap again or + to add a point. A line means "put a point in this one first".</div>`;
+    const N=sel&&treeNode(k,sel);let info=`<div class="cc-sub" style="font-size:12px;text-align:center;padding:6px">Fill the <b>mastery bar</b>: every point gives +0.2 to all stats and opens columns as it goes; each yellow tick opens a <b>module</b> (pick any stat, +${TREE6_MOD}). Tap a talent to read it, tap again or + to add a point. A line means "put a point in this one first".</div>`;
     if(N){const rk=tr[N.id]||0,why=rk>=N.max?'':treeCanWhy(k,L,N.id),cr=treeCanRemove(k,L,N.id);const kind={act:'New active',pas:'Passive',tal:'Talent',add:`${(CHAR[k]||{}).name||k}-only add-on`,cap:'Capstone',mild:'Mild ultimate',big:'Ultimate'}[N.kind6]||'Talent';
       const reqs=(N.req6||[]).map(q=>{const Q=treeNode(k,q);return `${Q.icon} ${esc(Q.name)} ${(tr[q]||0)?'✓':'needs 1 point'}`;}).join(' + ');
       info=`<div style="display:flex;gap:10px;align-items:flex-start"><div style="font-size:30px;line-height:1">${N.icon}</div><div style="flex:1;min-width:0">
@@ -1902,14 +1907,17 @@ function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.
         <div style="flex:1;min-width:0"><b style="font-size:${sm?14:17}px;text-shadow:0 0 10px #a6ff2e66">🌳 ${esc(nm)} · Talents</b><div class="cc-sub" style="font-size:${sm?10:12}px">LV ${L.lvl||1} · <b style="color:#a6ff2e">${fr}</b> of ${tot} points free (2 a level) · Mastery ${m}/${TREE6_BAR}</div></div>
         <button class="cc-btn" data-treset ${treeSpent(L)?'':'disabled'} style="font-size:${sm?11:13}px">↺ Reset</button>
         <button class="cc-btn go" data-tclose title="Close" style="min-width:40px;font-size:18px;line-height:1">✕</button></div>
-      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:6px 12px 0;font:700 11px monospace;text-align:center">${STATS6.map((n,i)=>{const b=SS.base[i],t=SS.tot[n];return `<span style="background:#2a1a3a;border-radius:4px;padding:2px 0;color:#d8cce8" title="${esc(STAT6_TIP[n])}">${n} ${t}${t>b?`<b style="color:#a6ff2e"> +${t-b}</b>`:''}</span>`;}).join('')}</div>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:6px 12px 0;font:700 11px monospace;text-align:center">${STATS6.map((n,i)=>{const b=SS.base[i],t=SS.tot[n];return `<span style="background:#2a1a3a;border-radius:4px;padding:2px 0;color:#d8cce8" title="${esc(STAT6_TIP[n])} · base ${b}, +${Math.round((t-b)*10)/10} from mastery and modules">${n} <b style="color:${t>b?'#a6ff2e':'#e8dff5'}">${Math.round(t*10)/10}</b></span>`;}).join('')}</div>
       <div style="display:flex;align-items:center;gap:8px;padding:10px 12px 26px"><button class="cc-btn" data-bm ${m>0?'':'disabled'} style="min-width:34px">−</button><div class="t6bar"><div class="t6fill" style="width:${m/TREE6_BAR*100}%"></div>${ticks}</div><button class="cc-btn go" data-bp ${fr&&m<TREE6_BAR?'':'disabled'} style="min-width:34px">+</button></div>
       <div class="t6sc" style="overflow-x:auto;-webkit-overflow-scrolling:touch;position:relative"><svg class="t6lines" style="position:absolute;left:0;top:0;pointer-events:none;z-index:2"></svg><div class="t6cols">${cols.join('')}</div></div>
       <div style="flex:1"></div>
       <div style="position:sticky;bottom:0;z-index:5;border-top:1px solid #33264a;background:#0c0711f2;padding:8px 12px;min-height:56px">${info}</div></div>`;
     const scE=ov.querySelector('.t6sc');if(scE)scE.scrollLeft=sx;const sv=ov.querySelector('.tsc');if(sv)sv.scrollTop=sy;
     ov.querySelectorAll('[data-n]').forEach(e=>{e.onclick=()=>{const id=e.dataset.n;if(sel===id){if(treeAdd(k,L,id)){sfx('level');persist();}}sel=id;draw();};e.oncontextmenu=ev=>{ev.preventDefault();sel=e.dataset.n;if(treeRemove(k,L,sel))persist();draw();};});
-    ov.querySelectorAll('[data-mod]').forEach(e=>e.onclick=()=>{const c=+e.dataset.mod;if((L.mast||0)<TREE6_COL[c-1])return;L.mod6=L.mod6||{};const cur=L.mod6[c];const i=cur?STATS6.indexOf(cur)+1:0;if(i>=STATS6.length)delete L.mod6[c];else L.mod6[c]=STATS6[i];persist();draw();});
+    ov.querySelectorAll('[data-mod]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();const c=+e.dataset.mod;if((L.mast||0)<TREE6_COL[c-1])return;const old=ov.querySelector('.t6pick');if(old)old.remove();
+      const pk=document.createElement('div');pk.className='t6pick';pk.style.cssText='position:fixed;z-index:9100;left:50%;top:30%;transform:translateX(-50%);background:#1a0f24;border:2px solid #a6ff2e;border-radius:12px;padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;box-shadow:0 0 30px #000;min-width:240px';
+      pk.innerHTML=`<div style="grid-column:1/-1;font-weight:800;color:#e8dff5;text-align:center">Module ${c-1}: pick a stat for +${TREE6_MOD}</div>`+STATS6.map(n=>`<button class="cc-btn${(L.mod6||{})[c]===n?' go':''}" data-pk="${n}" title="${esc(STAT6_TIP[n])}">${n}</button>`).join('')+`<button class="cc-btn" data-pk="" style="grid-column:1/-1">Clear</button>`;
+      pk.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{L.mod6=L.mod6||{};if(b.dataset.pk)L.mod6[c]=b.dataset.pk;else delete L.mod6[c];pk.remove();persist();draw();});ov.appendChild(pk);});
     const bp=ov.querySelector('[data-bp]');if(bp)bp.onclick=()=>{if(tree6Bar(k,L,1)){sfx('level');persist();}draw();};
     const bm=ov.querySelector('[data-bm]');if(bm)bm.onclick=()=>{if(tree6Bar(k,L,-1))persist();draw();};
     const ad=ov.querySelector('[data-add]');if(ad)ad.onclick=()=>{if(treeAdd(k,L,sel)){sfx('level');persist();}draw();};

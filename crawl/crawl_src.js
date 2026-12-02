@@ -1988,7 +1988,7 @@ class Game{
     if(src&&src.bnIn)amt*=1+src.bnIn.dmg;   /* 0.12.243 standing in the Dice-Boys_Banner */   /* 0.12.236 tower floors: top +15%, tier 2 +7.5% */   /* 0.12.124 (Kyle): shooting down from a storefront roof: +15% damage from the height */
     if(e.dead||amt<=0)return 0;opt=opt||{};if(opt.fire&&this.wxK==='rain')amt*=.6;   /* 0.12.523 Rainstorm: fire does 40% less */{let o=src,n=0;while(o&&o.owner&&!o.base&&n++<4)o=o.owner;if(src&&this.roles&&this.roles.handler&&amt>0&&(src.pet||src.dog||(src!==o&&src.owner)))amt*=1+this.roles.handler.t.dmg/100;   /* 0.12.465 Handler tag */const M=!opt.raw&&o&&o.base&&HERO_DMG[o.key];if(o&&o.exOn&&this.roles&&this.roles.exalted&&!opt.raw)amt*=1+this.roles.exalted.t.dmg/100;   /* 0.12.509 Exalted lone wolf */if(M)amt*=M;if(o&&o.gm&&!opt.raw&&amt>0){const mg=opt.magic||(o.abMagic&&!opt.ranged&&Object.keys(opt).length>0&&!opt._gp);amt*=mg?o.gm.magic:opt.ranged?o.gm.ranged:Object.keys(opt).length===0?o.gm.melee:o.gm.abil;}   /* 0.12.564 stat grades */if(o&&o.roleDmg&&o.base&&!opt.raw&&!opt.quiet&&!opt.dot&&!opt.ranged&&!opt.sure&&!opt.wave&&amt>0)amt+=o.roleDmg;   /* 0.12.424 Bruiser (0.12.456: melee hits only) */if(o&&o.hdT>0)amt*=1.3;if(e.wolfT>0)amt*=1.15;if(o&&o.evDmg&&!opt.raw)amt*=o.evDmg;if(o&&o.gDmgT>0)amt*=1.2;}   /* opt.raw (0.12.326 turrets): Kyle's exact numbers, still credited to the owner */   /* 0.12.103 (Kyle): every hero's damage tuned so a stage-1 hero averages about 300; healers and utility lower */if(opt.fire&&e.E&&e.E.fireImmune){amt*=.25;if(!opt.quiet&&this.rng()<.3)this.text(e.x,e.y-40,'resist','#9ab');}   /* 0.12.236 (Kyle): damage-type immunity now ignores 75% of the damage (debuff immunities stay 100%) */if(src&&src.key){e.lastHitBy=src;e.grudgeT=1+14*trait(e,'grudge');}
     if(!opt.sure&&e.E&&e.E.dodge&&this.rng()<e.E.dodge){this.text(e.x,e.y-30,'miss','#9aa');this.failAct(src);return 0;}
-    let crit=false;if(src&&src.sureCrit&&opt.ranged&&!opt.nocrit){src.sureCrit=0;amt*=(opt.critMul||src.critMul||1.75);crit=true;}   /* 0.12.565 Kneecapper: a sure crit */
+    let crit=false;if(src&&((src.sureCrit&&opt.ranged)||(src.sureAny&&!opt.dot))&&!opt.nocrit){if(src.sureCrit&&opt.ranged)src.sureCrit=0;else src.sureAny=0;amt*=(opt.critMul||src.critMul||1.75);crit=true;}   /* 0.12.565 Kneecapper: a sure crit */
     else if(src&&!opt.nocrit&&this.rng()<src.crit+(opt.magic?src.mCrit||0:0)+(opt.critAdd||0)+.01*(src.inevN||0)+(src.laughT>0?.05:0)){amt*=(opt.critMul||src.critMul||1.75);crit=true;if(src.raT>0&&src.key==='archer')src.raT*=.5;   /* One Nocked passive: any crit halves its remaining cooldown */if(src.inevN){src.luck-=2*src.inevN*(hasPerk(src,'superlucky')?2:1);src.inevN=0;}
       const HR=!opt.fromTent&&src.base&&src.base.char&&(src.base.char.abilities||[]).find(a=>a.id==='herald');if(HR){src.critRegenT=HR.critT;for(const T of this.tentacles||[])T.heraldT=HR.critT;}}   // Herald: his crits (not his tentacles') feed him and every tentacle he has out   // Herald: crits feed energy
     if(src&&src.base&&!this.demo){   /* 0.12.396 proc talents (Deep Wounds, Flurry, Ruthlessness, Clearcasting) */
@@ -2171,6 +2171,21 @@ class Game{
     case 'trashtalk':{const nz=E.filter(e=>!e.boss&&Math.abs(e.x-hx)<=70);const onAlly=this.alive().some(a=>a!==h&&!a.pet&&E.filter(e=>Math.abs(e.x-this.heroX(a))<22).length>=2);
       if(check)return nz.length>=2&&(onAlly||(h.hp/h.max>.5&&nz.length>=3));h.trashT=4;for(const e of nz){e.tauntT=4;e.tauntBy=h;e.target=h;}for(const a of this.alive())if(!a.pet)a.laughT=6;
       Comms.bubble(this,h,Comms.pick(['Your mom walks faster than that!','Bro, you smell worse than my gaming chair.','Is that your best? My kids hit harder!','Come here, you rotten nerds!','Zero kills, all deaths. Classic.']),true);return true;}   /* 0.12.454 (Kyle) Trash_Talk, now a 1-point Gaming talent */
+    case 'whistle':{const P=this.heroes.find(p=>p.owner===h&&p.key==='flannel_pal'&&p.alive);const T0=near(200).sort((a,b)=>(b.max||0)-(a.max||0))[0];if(check||!P||!T0)return !!P&&!!T0&&!!check;   /* 0.12.568 (Kyle) Flannel's ultimates */
+      const px=P.x,pg=P.gy||this.G,tg=T0.gy!=null?T0.gy:this.G;this.pfx({s:'streak',x:px,y:pg-8,x1:T0.x,y1:tg-8,life:.3,c:'#e8d8b0'});this.pfx({s:'wave',x:T0.x,y:tg,r:18,life:.4,c:'#e8d8b0'});P.x+=(T0.x-(T0.x>=px?10:-10))-px;
+      this.hitEnemy(T0,roll(2,8),h,{sure:1});if(!T0.dead){T0.stun=Math.max(T0.stun||0,T0.boss||T0.bossForm?.5:2);T0.markT=Math.max(T0.markT||0,6);T0.markAmp=Math.max(T0.markAmp||0,.25);this.pfx({s:'status',st:'mark',src:T0,x:T0.x,life:6,c:'#ff3040'});this.pfx({s:'status',st:'stun',src:T0,x:T0.x,life:2,c:'#ffe060'});}
+      this.text(px,pg-50,"SIC 'EM!",'#e8d8b0');return true;}
+    case 'tooold':{if(check)return h.hp/h.max<.35&&near(60).length>=1;this.healHero(h,h.max*.15,false,h);h.tooOldT=this.t+6;tbuff(h,{sp:.5,mv:0},6);this.pfx({s:'aura',st:'dmg',src:h,x:hx,life:6,c:'#ff7a2a'});
+      Comms.bubble(this,h,Comms.pick(["I'm too old to die, you rotten things.","Not today. Not ever.","I've buried tougher than you."]),true);return true;}
+    case 'keg':{const [c,n]=dense(240);if(check)return c&&n>=3;const cx=c.x,cg=c.gy!=null?c.gy:this.G;this.pfx({s:'keg',x:hx,y:gy,x0:hx,x1:cx,gy:cg,life:.8});this.procAnim(h);
+      setTimeoutSafe(this,.8,()=>{if(!h.alive)return;this.pfx({s:'proj',p:'tracer',x:this.heroX(h),y:(h.gy||this.G)-13,x0:this.heroX(h),y0:(h.gy||this.G)-13,x1:cx,y1:cg-4,arc:0,life:.08,c:'#fff0a0'});this.procAnim(h);});
+      setTimeoutSafe(this,.9,()=>{this.pfx({s:'boom',x:cx,y:cg,r:34,life:.9});this.pfx({s:'wave',x:cx,y:cg,r:48,life:.55,c:'#ff9a3a'});this.pfx({s:'scorch',x:cx,y:cg,life:4});this.shake=Math.max(this.shake||0,.3);this.ev('boom',{});
+        for(const e of this.enemies){if(e.dead||e.fly)continue;if(Math.abs(e.x-cx)<40&&Math.abs((e.gy!=null?e.gy:this.G)-cg)<18){this.hitEnemy(e,roll(6,6),h,{sure:1,blast:1,bx:cx,kb:8});if(!e.dead){if(!e.boss)e.stun=Math.max(e.stun||0,.5);this.addBleed(e,roll(2,6),3);this.pfx({s:'status',st:'burn',src:e,x:e.x,life:3,c:'#ff9a30'});}}}});
+      this.text(hx,gy-56,'POWDER KEG!','#ff9a3a');return true;}
+    case 'nta':{const A=this.alive().filter(q=>q!==h&&!q.pet).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];if(check)return !!A&&A.hp/A.max<.5;
+      A.shield=Math.max(A.shield||0,A.max*.25);A.shieldT=Math.max(A.shieldT||0,8);this.healHero(A,A.max*.2,false,h);this.pfx({s:'aura',st:'shield',src:A,x:this.heroX(A),life:8,c:'#7ad8ff'});
+      h.x+=(this.heroX(A)+(A.face||1)*10)-this.heroX(h);h.iwT=8;h.ulDr=.3;tbuff(h,{sp:.4,mv:0},8);this.pfx({s:'aura',st:'armor',src:h,x:this.heroX(h),life:8,c:'#ffd23f'});
+      Comms.bubble(this,h,Comms.pick(['Get behind me. I got you.','Nobody gets left behind.','Stay down, I\'ll cover you.']),true);return true;}
     case 'mount':{if(check)return !(h.horse&&h.horse.hp>0)&&h.alive;this.mountUp(h);return true;}
     case 'nailrain':{if(check)return near(160).length>=2;h.nrT=8;h.nrAmmo=h.ammo;return true;}
     case 'spear':{const T0=near(260).sort((a,b)=>Math.abs(a.x-hx)-Math.abs(b.x-hx))[0];if(check)return !!T0&&near(400).length>=2;const dir=Math.sign(T0.x-hx)||1,land=Math.max(14,Math.min(this.W-14,hx+dir*400));
@@ -2247,7 +2262,9 @@ class Game{
       if(o.spTeam||o.mvTeam)for(const q of team)if(q!==h||!(o.sp||o.mv))tbuff(q,{sp:o.spTeam||0,mv:o.mvTeam||0},d);
       h.ulT[U.name]=(U.cd||50)*(1-(h.cdr||0));this.text(hx,gy-62,U.name.replace(/_/g,' ').toUpperCase()+'!','#ffd23f');this.fx.push({k:'ring',x:hx,y:gy-14,r:o.aoe?o.aoe[0]:26,t:0,c:'#ffd23f'});this.ev('shout',{});}}
   hurtHero(h,amt,from){if(amt>0&&from&&from.x!=null&&!from.key){const hx=this.heroX(h);if(this.walls&&this.walls.some(w=>Math.abs(from.x-hx)>30&&Math.sign(from.x-w.x)!==Math.sign(hx-w.x)))return 0;if(h.aerialT>0&&!(this._airOK||from.fly||from.type==='bat'||(from.E&&(from.E.lob||from.E.ranged||from.E.fly||from.type==='skarcher'))))return 0;}   /* 0.12.457 (Kyle): up in the air only bats, lobs, arrows and thrown axes reach him */
-    if(amt>0&&!(from&&from.key))amt*=ENEMY_DMG;   /* 0.12.564 (Kyle): VIT is 7 HP now (was 5), so enemy hits are 40% harder to match */
+    if(amt>0&&!(from&&from.key))amt*=ENEMY_DMG;
+    if(h.tooOldT>this.t&&amt>=h.hp)amt=Math.max(0,h.hp-1);   /* 0.12.568 Too_Old_To_Die */
+    if(amt>0&&h.key==='flannel_pal'&&h.owner&&h.owner.fx6&&h.owner.fx6.snarl&&(h.hp-amt)/h.max<.3&&!(h.snarlT>this.t)){h.snarlT=this.t+15;const px=this.heroX(h);for(const e of this.enemies)if(!e.dead&&!e.fly&&Math.abs(e.x-px)<30){if(!e.boss)e.stun=Math.max(e.stun||0,1);this.pfx({s:'status',st:'stun',src:e,x:e.x,life:1,c:'#ffe060'});}this.pfx({s:'wave',x:px,y:h.gy||this.G,r:28,life:.4,c:'#e8d8b0'});this.text(px,this.G-40,'GRRR!','#e8d8b0');}   /* 0.12.568 Trail Buddy */   /* 0.12.564 (Kyle): VIT is 7 HP now (was 5), so enemy hits are 40% harder to match */
     if(amt>0&&!h.pet&&this.run&&this.run.ff)amt*=1-ffT(this.run,'dr');
     if(h.iwT>0&&amt>0)amt*=1-Math.min(.75,h.ulDr||.45);if(h.exOn&&amt>0&&this.roles&&this.roles.exalted)amt*=1-this.roles.exalted.t.dr/100;if(h.profT>0&&amt>0)amt*=1-Math.min(.6,h.profDr||.15);const took=this.hurtHero0(h,amt,from);if(took&&h.alive&&!this.demo){if(h.pCraze>0&&this.rng()<h.pCraze/100){this.healHero(h,h.max*.05,true);this.text(this.heroX(h),(h.gy||this.G)-58,'+','#7dff6a');}if(h.pReck>0&&!(h.reckT>0)&&this.rng()<h.pReck/100){h.reckT=2;tbuff(h,{sp:.4},2);this.text(this.heroX(h),(h.gy||this.G)-62,'RECKONING','#ffb347');}}if(took&&from&&from.nemHas&&!this._trait&&!from.dead){this._trait=1;try{this.traitOnHit(from,h,amt+(from.dmgFlat||0));}finally{this._trait=0;}}return took;}
   traitOnHit(e,V,d){if(e.nemHas('rav'))e.hp=Math.min(e.max,e.hp+d*.4);
@@ -2264,7 +2281,7 @@ class Game{
       if(h.hits<=0){h.alive=false;h.downed=0;h.gone=1;h.hp=0;h.plan=null;this.fx.push({k:'corpse',gy:h.gy,type:h.skin||'dog',skin:h.skin||'dog',x:h.x,y:h.gy,t:0,life:1.6,hero:1});this.fx.push({k:'poof',x:h.x,y:this.G-14,t:0});Comms.bubble(this,h,'*yelp*',true);if(this.slot)this.st8(h).downs++;
         this.pets=(this.pets||[]).filter(p=>p!==h);(this.dogQ=this.dogQ||[]).push(this.t+40);for(const o of this.alive())if(!o.pet&&this.rng()<.35){Comms.bubble(this,o,Comms.pick(['NO! Not the dog!','Good boy... rest easy.','They got the dog!','The kennel will send another.']));break;}}return true;}   /* 0.12.204 (Kyle): a dog that goes down is gone (no helping it up); the kennel sends a fresh one 40s later */if(from&&from.E){h.lastHitBy=from;h.grudgeT=1+19*trait(h,'grudge');}   // Forgiving forgets in a second; Vengeful holds it 20s
     if(h.gBlock&&from){h.gBlock=0;this.text(h.x,this.G-52,'BLOCK','#e8c890');return false;}   /* gear: block the next hit */
-    if(!this._noDodge&&this.rng()<h.dodge+this.eliteDodge(h)){this.text(h.x,this.G-52,'dodge','#9ae6ff');if(h.gp)this.gearFire(h,'dodge',from);return false;}   /* 0.12.232: enemy traps can't be dodged */
+    if(!this._noDodge&&this.rng()<h.dodge+this.eliteDodge(h)){this.text(h.x,this.G-52,'dodge','#9ae6ff');if(h.gp)this.gearFire(h,'dodge',from);{const ow=h.key==='flannel_pal'?h.owner:h.key==='flannel'?h:null;if(ow&&ow.fx6&&ow.fx6.stickcrit){const other=h===ow?this.heroes.find(p=>p.owner===ow&&p.key==='flannel_pal'&&p.alive):ow;if(other){other.sureAny=1;this.text(this.heroX(other),this.G-58,'OPENING!','#ffd23f');}}}return false;}   /* 0.12.568 Stick Together */   /* 0.12.232: enemy traps can't be dodged */
     if(from&&from.E&&!h.pet&&h.key!=='edward'&&!this._loyal){const ED=this.heroes.find(o=>o.key==='edward'&&o.alive&&o!==h);if(ED){const LY=(ED.base.char.abilities||[]).find(a=>a.id==='loyal');
       if(LY&&h.hp/h.max<LY.under&&Math.abs(this.heroX(ED)-this.heroX(h))<LY.r){const part=amt*LY.share;amt-=part;this._loyal=1;this.hurtHero(ED,part,from);this._loyal=0;if(ED.cap&&ED.cap.ed_bond)this.healHero(h,h.max*.04,true,ED);ED.en=Math.min(ED.enMax||100,(ED.en||0)+(LY.en||0));if(this.rng()<.08)Comms.bubble(this,ED,Comms.pick(['I got you!','Lean on me!','Not on my watch!','That one\'s on me!']),true);}}}   /* 0.12.207 Edward: Loyal_to_a_Fault */
     if(h.chutzT>0){amt*=1-(h.czDR||.3);h.chzStk=Math.min(5,(h.chzStk||0)+1);}   /* 0.12.220 Chutzpah: soaks 30% and every hit stores +10% for his next shot */
@@ -2336,6 +2353,8 @@ class Game{
   fx6Hit(h,e,amt,crit,opt){const F=h.fx6;const eg=o=>o.gy!=null?o.gy:this.G;const melee=Object.keys(opt).length===0;
     if(F.hollowbleed&&crit&&opt.ranged&&!e.dead&&e.hp>0){this.addBleed(e,amt*.3,3);this.pfx({s:'status',st:'bleed',src:e,x:e.x,life:3,c:'#c01828'});}
     if(F.kneecap&&crit&&melee&&!e.dead&&e.hp>0){if(!e.boss)e.stun=Math.max(e.stun||0,e.bossForm?.3:.5+.5*F.kneecap);h.sureCrit=1;this.text(e.x,e.y-34,'KNEECAPPED','#ffc860');this.pfx({s:'status',st:'stun',src:e,x:e.x,life:1,c:'#ffe060'});}
+    if(F.biggame&&opt.ranged&&(e.boss||e.bossForm||e.elite)&&!e.dead&&e.hp>0){if(!(e.markT>0))this.pfx({s:'status',st:'mark',src:e,x:e.x,life:5,c:'#ff3040'});e.markT=Math.max(e.markT||0,5);e.markAmp=Math.max(e.markAmp||0,.15);}
+    if(opt.blast&&!e.dead&&e.hp>0){if(F.domino&&!e.boss){e.stun=Math.max(e.stun||0,.4);}if(F.nails){e.slow=Math.max(e.slow||0,.35);e.slowT=Math.max(e.slowT||0,2);if(!(e._nailT>this.t)){e._nailT=this.t+2;this.pfx({s:'status',st:'slow',src:e,x:e.x,life:2,c:'#b8c0c8'});}}}
     if(F.through&&opt.ranged&&e.hp<=0){const d=e.x>=this.heroX(h)?1:-1;const b=this.enemies.filter(o=>!o.dead&&o!==e&&(o.x-e.x)*d>0&&(o.x-e.x)*d<60&&Math.abs(eg(o)-eg(e))<12).sort((p,q)=>Math.abs(p.x-e.x)-Math.abs(q.x-e.x))[0];
       if(b){this.pfx({s:'streak',x:e.x,y:eg(e)-12,x1:b.x,y1:eg(b)-12,life:.2,c:'#ffe8a0'});this.hitEnemy(b,amt*.6,h,{ranged:1,_fx6:1,nocrit:1});}}}
   rhythmTick(h,RY){h.rhyN=(this.t-(h.rhyT==null?-99:h.rhyT)<=RY.window)?(h.rhyN||0)+1:1;h.rhyT=this.t;if(h.rhyN>=RY.n){h.rhyN=0;return 1;}return 0;}
@@ -3728,7 +3747,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
         if(!C.melee.claw&&!C.melee.arc)this.fx.push({k:'slash',x:mt.x-6,y:mt.boss?mt.y-50:mt.y-24,t:0});});}return;}
     const AB=(C.abilities||[]).find(a=>a.id==='aimed');h.sigT=Math.max(0,(h.abT==null?(h.abT=AB?AB.cd*.4:0):h.abT));if(AB&&h.abT>0)h.abT-=dt;
     // ---- Set_Camp (Flannel_Man)
-    const GR=(C.abilities||[]).find(a=>a.id==='grit');if(GR){if(h.grT==null)h.grT=GR.cd*.2;if(h.grT>0)h.grT-=dt;if(h.gritT>0)h.gritT-=dt;
+    const GR=(C.abilities||[]).find(a=>a.id==='grit');if(GR){if(h.grT==null)h.grT=GR.cd*.2;if(h.grT>0)h.grT-=dt;if(h.gritT>0){h.gritT-=dt;if(h.gritT<=0&&h.fx6&&h.fx6.gritshove){const hx=this.heroX(h),gy=h.gy||this.G;this.pfx({s:'slash2',x:hx+(h.face||1)*8,y:gy-12,dir:h.face||1,life:.3,c:'#f0e0c0'});this.pfx({s:'wave',x:hx,y:gy,r:26,life:.4,c:'#e8dcc0'});this.procAnim(h);for(const e of this.enemies)if(!e.dead&&!e.fly&&Math.abs(e.x-hx)<26&&Math.abs((e.gy!=null?e.gy:this.G)-gy)<14){this.hitEnemy(e,this.rollDice([1,8]),h,{});const res=e.boss?.9:((e.E&&e.E.kbRes)||0);e.kbv=Math.max(e.kbv||0,50*8*(1-res)/10);e.kbDir=e.x>=hx?1:-1;}}}   /* 0.12.568 Iron Will */
       const close=this.enemies.filter(e=>!e.dead&&!e.fly&&Math.abs(e.x-h.x)<45).length,hf=h.hp/h.max,onMe=(this.bb&&this.bb.heat.get(h))||0;
       if(h.grT<=0&&!(h.gritT>0)&&!h.camping&&(h.en||0)>=GR.en&&((hf<GR.under&&(close>=1||onMe>=1))||close>=3)&&spendEnergy(h,GR.en,GR)){
         h.grT=GR.cd*(1-(h.cdr||0));h.gritT=GR.dur;h.gritDR=GR.dr;h.gritMv=GR.move||0;addMood(h,{range:10,aggr:10},GR.dur,'grit');h.thinkT=0;
@@ -4075,7 +4094,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
         const WR=(C.abilities||[]).find(a=>a.id==='wind');const far=WR&&Math.abs(tg.x-h.x)>WR.far;   // Wind_Reading
         for(let i=0;i<C.ranged.pellets;i++){const acc=h.moving?Math.max(1,h.acc-C.walkPenalty):h.acc;h._accBonus=acc-h.acc+(far?WR.acc:0)+(C.ranged.burst?(h.shAcc||0):0);
           let T2=tg;if(C.ranged.spread&&i>0){const side=i===1?-1:1;const alt=this.liveE().filter(e=>e!==tg&&Math.abs(e.x-h.x)<=C.ranged.range&&Math.sign((e.gy||this.G)-(tg.gy||this.G))===side).sort((p,q)=>Math.abs(p.x-tg.x)-Math.abs(q.x-tg.x))[0];if(alt&&Math.abs(alt.x-tg.x)<50)T2=alt;}   /* outer pellets go after whoever is up or down a lane from the target */
-          const p=this.shoot(h,T2,C.ranged.proj||st.proj,dmg/C.ranged.pellets*(fellR?1+RYr.rBonus:1),fellR?{pierce:RYr.pierce}:{});if(fellR){p.blaze=RYr;p.pierce=RYr.pierce;}if(C.ranged.spread&&i>0)h._accBonus-=12;this.aim(p,h,T2);h._accBonus=0;if(far)p.critMul=(h.critMul||1.75)+WR.critMul;
+          const p=this.shoot(h,T2,C.ranged.proj||st.proj,dmg/C.ranged.pellets*(fellR?1+RYr.rBonus:1),fellR?{pierce:RYr.pierce}:{});if(fellR){p.blaze=RYr;p.pierce=RYr.pierce;}if(h.fx6&&h.fx6.stillpierce&&!h.moving)p.pierce=(p.pierce||0)+1;   /* 0.12.568 Steady Aim */if(C.ranged.spread&&i>0)h._accBonus-=12;this.aim(p,h,T2);h._accBonus=0;if(far)p.critMul=(h.critMul||1.75)+WR.critMul;
           if(C.ranged.spread&&i>0&&T2===tg){const side=i===1?-1:1;p.tgy+=side*(4+this.rng()*3);p.aimH+=(this.rng()*2-1)*8;}   /* wild outer pellets angle off up and down the lanes */
           else if(C.ranged.spread&&i>0){p.tgy+=(this.rng()*2-1)*2;}}};
       const nb=C.ranged.burst||1;for(let b=0;b<nb;b++){const tt=rel+b*(C.ranged.burstGap||.08);if(tt>0)setTimeoutSafe(this,tt,fire);else fire();}}}
@@ -4443,7 +4462,8 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
      IF an unspotted one is right underfoot THEN a last-second dodge (better when Perceptive), ELSE it blows: hurts heroes AND zombies nearby.
      IF I have the Sapper perk AND one is spotted AND it's calm around it THEN I may go defuse it (faster when Techy) and keep it as a one-time mine,
      which I plant in front of zombies coming down my lane. */
-  stepMines(dt,scroll){if(this.demo)return;this.mines=this.mines||[];this.stepBomblets(dt,scroll);
+  stepMines(dt,scroll){if(this.demo)return;
+    {const CP=this.camp,ow=CP&&CP.owner;if(ow&&ow.fx6&&ow.fx6.firecamp&&ow.alive){this._cfT=(this._cfT||0)-dt;if(this._cfT<=0){this._cfT=1;for(const e of this.enemies)if(!e.dead&&!e.fly&&Math.abs(e.x-CP.x)<22&&Math.abs((e.gy!=null?e.gy:this.G)-(CP.gy||this.G))<14){this.addBleed(e,(ow.atk||10)*.15*3,3);if(!(e._cfFx>this.t)){e._cfFx=this.t+3;this.pfx({s:'status',st:'burn',src:e,x:e.x,life:3,c:'#ff9a30'});}}}}}   /* 0.12.568 Big Fire */this.mines=this.mines||[];this.stepBomblets(dt,scroll);
     if(this.mineAt==null){const n=1+Math.floor(this.rng()*5);   /* 0.12.160 (Kyle): 1-5 traps a stage */this.mineAt=[];for(let i=0;i<n;i++)this.mineAt.push(this.st.len*(.12+.76*this.rng()));this.mineAt.sort((a,b)=>a-b);}
     while(this.mineAt.length&&this.dist>=this.mineAt[0]&&!this.exiting){this.mineAt.shift();let l=Math.floor(this.rng()*LANES.length);for(let k=0;k<5&&this.laneBlocked(l,this.W+20,this.W+44);k++)l=Math.floor(this.rng()*LANES.length);
       {const r=this.rng();this.mines.push({x:this.W+30,l,gy:LANES[l],t:0,armed:true,spotted:false,chk:0,cluster:r<.3,shotgun:r>=.3&&r<.6});}}   /* 0.12.160 (Kyle): 30% cluster mines, 30% tripwire shotguns, 40% rust mines */
@@ -6005,7 +6025,11 @@ Object.assign(ABIL_DESC,{flask:'Volatile_Flask · 30 energy · 13s. She lobs a b
   brew:'Rapid_Brew · 20 energy · 34.5s. She brews on the run when 3+ zombies are close: her Volatile_Flask is ready again at once, she throws 25% faster for 8s, and every potion she has equipped is ready again and 30% stronger for 8s.',
   transmute:'Transmute · 30 energy · 28.5s. She turns a nearly dead zombie (under 35% life, not an Alpha, Promoted or boss) within 180px into solid gold: it\'s gone, it drops a big gold pile, and the flash stuns every zombie within 40px for 1s.',
   catalyst:'Catalyst (passive) · her potions come back 20% sooner, and every potion she uses (drunk, thrown or shared) can set off her trinket\'s on-cast effects.'});
-const CUST_TXT={chumbomb:'plants a bucket of chum (with a bomb under the fish) in front of the thickest crowd within 180. For 2.5s every zombie within 70 smells it and drifts toward the bucket, slowed; then it blows: 3d6 to everything within 45, knocked back, and fish gibs everywhere. He tosses it out past the middle of the field so the smell pulls them away from the team',trashtalk:'IF 2+ zombies are on an ally near him THEN he talks trash: every zombie within 70 comes for HIM for 4s while he hides behind his shield (30% less damage), and his friends laugh it off: +5% crit for 6s',mount:'Cheez rides into every stage on an armored neon warhorse. The horse takes the hits first (50 life, +3 a stage). While mounted: +30% move speed, +25% melee damage and 50% longer reach; his attack becomes a big overhead beam katana chop off the side of the horse that throws a small green wave through the zombies behind his target, and riding through zombies tramples them aside. If the horse runs out of life he\'s thrown off and it bolts; he whistles it back 30s later.',fema:'sets down a FEMA supply station foundation just behind the team. Once it\'s built it stands 30s (60 HP; zombies can wreck it): everyone within 180px heals 1% of max HP a second and gets +2 energy a second.',rapidcon:'instantly repairs every friendly building to full, finishes anything being built and gives towers 10s more',
+const CUST_TXT={whistle:'he whistles and the Traveling_Companion charges the biggest zombie within 200: 2d8, it is knocked down for 2s (0.5s for bosses) and marked so everyone does 25% more to it for 6s. Needs her out.',
+  tooold:'when he is under 35% HP: he grits out "too old to die" and heals 15%. For 6s nothing can take him below 1 HP and he swings 50% faster.',
+  keg:'he rolls a powder keg into the thickest pack (within 240), then puts a rifle round in it: 6d6 to everything within 40, knocked back and stunned 0.5s, and they burn. Scales with his FOC.',
+  nta:'he runs to the most hurt friend (not himself) and covers them for 8s: they get a shield worth 25% of their max HP and heal 20%, and he takes 30% less damage and shoots 40% faster while he guards them.',
+  chumbomb:'plants a bucket of chum (with a bomb under the fish) in front of the thickest crowd within 180. For 2.5s every zombie within 70 smells it and drifts toward the bucket, slowed; then it blows: 3d6 to everything within 45, knocked back, and fish gibs everywhere. He tosses it out past the middle of the field so the smell pulls them away from the team',trashtalk:'IF 2+ zombies are on an ally near him THEN he talks trash: every zombie within 70 comes for HIM for 4s while he hides behind his shield (30% less damage), and his friends laugh it off: +5% crit for 6s',mount:'Cheez rides into every stage on an armored neon warhorse. The horse takes the hits first (50 life, +3 a stage). While mounted: +30% move speed, +25% melee damage and 50% longer reach; his attack becomes a big overhead beam katana chop off the side of the horse that throws a small green wave through the zombies behind his target, and riding through zombies tramples them aside. If the horse runs out of life he\'s thrown off and it bolts; he whistles it back 30s later.',fema:'sets down a FEMA supply station foundation just behind the team. Once it\'s built it stands 30s (60 HP; zombies can wreck it): everyone within 180px heals 1% of max HP a second and gets +2 energy a second.',rapidcon:'instantly repairs every friendly building to full, finishes anything being built and gives towers 10s more',
  nailrain:'for 8s his nail gun fires 3-nail bursts that arc high and rain down, and he never runs dry (his clip is just as he left it afterward)',
  herbspec:'every herb anyone on the team finds goes to K-Swiss, his herbs heal 40% more, and he has +10 Luck for finding them',
  spear:'hurls a crackling crimson spear 400 ahead: 4d6 to every zombie in its line, then he blinks to where it landed',
@@ -6126,36 +6150,36 @@ for(const k of Object.keys(TREES)){const T=TREES[k];if(!T)continue;const fx=TAL_
 const TREE6_COL=[0,4,9,15,22,30,39,48],TREE6_BAR=50,TREE6_MOD=5;
 const TREE6={flannel:{main:['FOC','VIT'],nodes:[   /* [id, column, row, name, icon, ranks, kind, spec, needs]: chains run straight along one row */
   ['f_trip1',1,1,'Quick Trap',null,3,'tal',{old:'Quick Trap'}],
-  ['f_aimed',1,2,'Steady Aim',null,3,'tal',{old:'Steady Aim'}],
+  ['f_aimed',1,2,'Steady Aim',null,3,'tal',{old:'Steady Aim',fx:'stillpierce',fxTxt:'rifle shots fired while he stands still pierce one extra zombie'}],
   ['f_lunch',1,3,'Packed Lunch',null,3,'tal',{old:'Packed Lunch'}],
-  ['f_kick',2,1,'Kicker',null,4,'tal',{old:'Kicker'}],
+  ['f_kick',2,1,'Kicker',null,4,'tal',{old:'Kicker',fx:'domino',fxTxt:'his bomb blasts stagger every zombie they hit (0.4s)'}],
   ['f_hollow',2,2,'Hollow Rounds',null,3,'tal',{old:'Hollow Rounds',fx:'hollowbleed',fxTxt:'rifle crits leave a bleed (30% of the hit over 3s)'}],
   ['f_camp',2,3,'Good Camper',null,3,'tal',{old:'Good Camper'}],
-  ['f_buddy',3,1,'Trail Buddy',null,3,'tal',{old:'Trail Buddy'}],
+  ['f_buddy',3,1,'Trail Buddy',null,3,'tal',{old:'Trail Buddy',fx:'snarl',fxTxt:'when the Companion drops under 30% HP she snarls: zombies around her are staggered 1s (once every 15s)'}],
   ['f_stories',3,2,'Campfire_Stories',null,1,'act',{old:'Campfire_Stories'}],
   ['f_pipe',3,3,'Pipe_Bomb',null,1,'act',{old:'Pipe_Bomb'}],
-  ['f_stick',4,1,'Stick Together',null,2,'tal',{old:'Stick Together'},['f_buddy']],
+  ['f_stick',4,1,'Stick Together',null,2,'tal',{old:'Stick Together',fx:'stickcrit',fxTxt:'when he or the Companion dodges, the other one\'s next hit is a sure crit'},['f_buddy']],
   ['f_grit',4,2,'Grit',null,3,'tal',{old:'Grit'}],
-  ['f_fire',4,3,'Big Fire',null,3,'tal',{old:'Big Fire'}],
+  ['f_fire',4,3,'Big Fire',null,3,'tal',{old:'Big Fire',fx:'firecamp',fxTxt:'zombies that come near his campfire catch fire (15% of his damage a second, 3s)'}],
   ['f_fuse',4,4,'Long Fuse',null,3,'tal',{old:'Long Fuse'}],
-  ['f_whistle',5,1,'Whistle_Up','🐕',1,'mild',{ult:{name:'Whistle_Up',o:{aoe:[60,2,6],stun:1.5,mark:[.2,6],cd:45},abs:['elite']}},['f_stick']],
+  ['f_whistle',5,1,'Whistle_Up','🐕',1,'mild',{ult:{name:'Whistle_Up',o:{custom:'whistle',cd:40},abs:[]}},['f_stick']],
   ['f_knee',5,2,'Kneecapper','🦿',2,'add',{fx:'kneecap',fxTxt:'a crowbar crit drops the zombie (1s stagger), and his next rifle shot is a sure crit',per:'stagger +0.5s per rank'},['f_grit']],
   ['f_old',5,3,'Old_Reliable',null,1,'pas',{old:'Old_Reliable'}],
   ['f_boom',5,4,'Bigger Boom',null,1,'pas',{old:'Bigger Boom'}],
   ['f_through',5,5,'Through and Through','🎯',1,'add',{fx:'through',fxTxt:'a rifle kill shot keeps going and hits the zombie behind for 60%'}],
   ['f_hpp',6,1,'Hollow_Point_Pro',null,1,'cap',{old:'Hollow_Point_Pro'}],
-  ['f_tootough',6,2,'Too_Old_To_Die','👴',1,'mild',{ult:{name:'Too_Old_To_Die',o:{dr:.4,shield:.15,dur:6,invuln:2,cd:70},abs:['grit']}},['f_knee']],
-  ['f_big',6,3,'Big Game',null,2,'tal',{old:'Big Game'}],
+  ['f_tootough',6,2,'Too_Old_To_Die','👴',1,'mild',{ult:{name:'Too_Old_To_Die',o:{custom:'tooold',cd:75},abs:[]}},['f_knee']],
+  ['f_big',6,3,'Big Game',null,2,'tal',{old:'Big Game',fx:'biggame',fxTxt:'his rifle hits mark bosses, Alphas and elites: the whole team does 15% more to them for 5s'}],
   ['f_pack',6,4,'Pack_Leader',null,1,'cap',{old:'Pack_Leader'}],
-  ['f_shrap',6,5,'Shrapnel',null,2,'tal',{old:'Shrapnel'}],
+  ['f_shrap',6,5,'Shrapnel',null,2,'tal',{old:'Shrapnel',fx:'nails',fxTxt:'his bomb blasts scatter nails: zombies hit are 35% slower for 2s'}],
   ['f_road',7,1,'Road_Warrior',null,1,'cap',{old:'Road_Warrior'}],
   ['f_nails',7,2,'Hard as Nails',null,1,'pas',{old:'Hard as Nails'},['f_tootough']],
   ['f_demo',7,3,'Demolition_Man',null,1,'cap',{old:'Demolition_Man'},['f_big']],
-  ['f_iron',7,4,'Iron Will',null,2,'tal',{old:'Iron Will'},['f_pack']],
+  ['f_iron',7,4,'Iron Will',null,2,'tal',{old:'Iron Will',fx:'gritshove',fxTxt:'when True_Grit ends he sweeps the crowbar round: zombies close by take 1d8 and are knocked back'},['f_pack']],
   ['f_mine',7,5,'Minefield',null,1,'pas',{old:'Minefield'}],
   ['f_last',8,2,'Last_Camper_Standing',null,1,'cap',{old:'Last_Camper_Standing'},['f_nails']],
-  ['f_keg',8,3,'Powder_Keg',null,1,'big',{old:'Powder_Keg'},['f_demo']],
-  ['f_nta',8,4,'Never_Travel_Alone',null,1,'big',{old:'Never_Travel_Alone'},['f_iron']]]}};
+  ['f_keg',8,3,'Powder_Keg','🛢️',1,'big',{ult:{name:'Powder_Keg',o:{custom:'keg',cd:60},abs:[]}},['f_demo']],
+  ['f_nta',8,4,'Never_Travel_Alone','🫂',1,'big',{ult:{name:'Never_Travel_Alone',o:{custom:'nta',cd:75},abs:[]}},['f_iron']]]}};
 const TREE6_FX={};   /* add-on texts by key */
 function tree6Build(k){const D=TREE6[k];const O=TREES[k];if(!D||!O)return;const byName={};for(const B of O)for(const n of B.nodes)byName[n.name]=n;
   const nodes=[];const rowOf={};
@@ -6166,7 +6190,7 @@ function tree6Build(k){const D=TREE6[k];const O=TREES[k];if(!D||!O)return;const 
 for(const k of Object.keys(TREE6))tree6Build(k);
 function tree6(k){return !!TREE6[k];}
 function tree6Open(H){const m=H.mast||0;let c=0;for(let i=0;i<TREE6_COL.length;i++)if(m>=TREE6_COL[i])c=i+1;return c;}   // columns open
-function tree6StatAdd(k,H){const D=TREE6[k];const o={};if(!D||!H)return o;const m=H.mast||0;o[D.main[0]]=(o[D.main[0]]||0)+Math.ceil(m/2);o[D.main[1]]=(o[D.main[1]]||0)+Math.floor(m/2);
+function tree6StatAdd(k,H){const D=TREE6[k];const o={};if(!D||!H)return o;const m=H.mast||0;const all=Math.round(m*.2*10)/10;for(const n of STATS6)o[n]=all;   /* 0.12.568 (Kyle): every bar point gives +0.2 to all six stats */
   const open=tree6Open(H);for(const [c,st] of Object.entries(H.mod6||{}))if(+c<=open&&STATS6.includes(st))o[st]=(o[st]||0)+TREE6_MOD;return o;}
 function tree6Why(k,H,tr,mast){const T=TREES[k][0];let sp=mast;for(const [id,r] of Object.entries(tr)){const n=treeNode(k,id);if(!n||r<0)return 'unknown talent';if(r>n.max)return 'already maxed';sp+=r;}
   if(mast<0||mast>TREE6_BAR)return 'the mastery bar is full';if(sp>treePts(H))return 'no free points (2 per level)';
