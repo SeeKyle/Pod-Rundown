@@ -1526,7 +1526,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.568</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.569</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -1871,7 +1871,7 @@ function treeHL(t){return esc(t).replace(/⟦([^⟧]*)⟧/g,'<b class="tq-on">$1
 /* 0.12.565 (Kyle) the v6 sideways tree: mastery bar with module slots on top, 8 columns that scroll sideways, chains drawn as lines */
 function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.background='linear-gradient(180deg,#160b20,#07040b)';
   if(!document.getElementById('cc-tree6-css')){const st=document.createElement('style');st.id='cc-tree6-css';st.textContent=`
-    #cc-tree .t6cols{display:flex;justify-content:space-between;gap:14px;padding:10px 54px 14px;position:relative;min-width:max-content;width:100%;box-sizing:border-box}
+    #cc-tree .t6cols{position:relative;margin:0 34px 0 34px}
     #cc-tree .t6col{display:flex;flex-direction:column;gap:12px;align-items:center;min-width:64px;padding:6px 4px 10px;border-radius:10px;border:1px solid #2e2240;background:#0c0812aa;position:relative;z-index:1}
     #cc-tree .t6col.lock{opacity:.45}#cc-tree .t6gap{width:var(--ts,46px);height:var(--ts,46px)}
     #cc-tree .t6col h5{margin:0;font:700 10px monospace;color:#c9b8e0;text-align:center;white-space:nowrap}
@@ -1890,7 +1890,7 @@ function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.
     const tile=n=>{const rk=tr[n.id]||0,can=rk<n.max&&treeCan(k,L,n.id);const lock=n.c6>open;
       const cls=['tt','k-'+n.kind6,rk?'got':'',rk>=n.max?'full':'',can&&fr?'can':'',(!rk&&!can)?'off':'',sel===n.id?'sel':''].filter(Boolean).join(' ');
       return `<div class="${cls}" data-n="${n.id}" title="${esc(n.name)}">${n.icon}<span class="trk">${rk}/${n.max}</span></div>`;};
-    const R=Math.max(...T.nodes.map(n=>n.r6));const cols=[];const colX=c=>`calc(${(TREE6_COL[c-1]/TREE6_BAR*100).toFixed(2)}% * (1 - ${c===1?0:1}*0) )`;for(let c=1;c<=8;c++){let body='';for(let r=1;r<=R;r++){const n=T.nodes.find(x=>x.c6===c&&x.r6===r);body+=n?tile(n):'<div class="t6gap"></div>';}cols.push(`<div class="t6col${c>open?' lock':''}" style="flex:0 0 auto"><h5>${c>open?'🔒 '+TREE6_COL[c-1]:'Tier '+c}</h5>${body}</div>`);}
+    const R=Math.max(...T.nodes.map(n=>n.r6));const cols=[];for(let c=1;c<=8;c++){let body='';for(let r=1;r<=R;r++){const n=T.nodes.find(x=>x.c6===c&&x.r6===r);body+=n?tile(n):'<div class="t6gap"></div>';}cols.push(`<div class="t6col${c>open?' lock':''}" style="position:absolute;top:0;left:${(TREE6_COL[c-1]/TREE6_BAR*100).toFixed(2)}%;transform:translateX(-50%)"><h5>${c>open?'🔒 '+TREE6_COL[c-1]:'Tier '+c}</h5>${body}</div>`);}
     const ticks=TREE6_COL.slice(1).map((q,i)=>{const c=i+2,x=q/TREE6_BAR*100,st=(L.mod6||{})[c],on=m>=q;return `<div class="t6tick" style="left:${x}%"></div><div class="t6mod ${st?'set':on?'open':''}" data-mod="${c}" style="left:${x}%" title="Module: tap to pick a stat for +${TREE6_MOD}">${st?st+' +'+TREE6_MOD:on?'＋ pick':'🔒'}</div>`;}).join('');
     const N=sel&&treeNode(k,sel);let info=`<div class="cc-sub" style="font-size:12px;text-align:center;padding:6px">Fill the <b>mastery bar</b>: every point gives +0.2 to all stats and opens columns as it goes; each yellow tick opens a <b>module</b> (pick any stat, +${TREE6_MOD}). Tap a talent to read it, tap again or + to add a point. A line means "put a point in this one first".</div>`;
     if(N){const rk=tr[N.id]||0,why=rk>=N.max?'':treeCanWhy(k,L,N.id),cr=treeCanRemove(k,L,N.id);const kind={act:'New active',pas:'Passive',tal:'Talent',add:`${(CHAR[k]||{}).name||k}-only add-on`,cap:'Capstone',mild:'Mild ultimate',big:'Ultimate'}[N.kind6]||'Talent';
@@ -1907,9 +1907,11 @@ function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.
         <div style="flex:1;min-width:0"><b style="font-size:${sm?14:17}px;text-shadow:0 0 10px #a6ff2e66">🌳 ${esc(nm)} · Talents</b><div class="cc-sub" style="font-size:${sm?10:12}px">LV ${L.lvl||1} · <b style="color:#a6ff2e">${fr}</b> of ${tot} points free (2 a level) · Mastery ${m}/${TREE6_BAR}</div></div>
         <button class="cc-btn" data-treset ${treeSpent(L)?'':'disabled'} style="font-size:${sm?11:13}px">↺ Reset</button>
         <button class="cc-btn go" data-tclose title="Close" style="min-width:40px;font-size:18px;line-height:1">✕</button></div>
-      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:6px 12px 0;font:700 11px monospace;text-align:center">${STATS6.map((n,i)=>{const b=SS.base[i],t=SS.tot[n];return `<span style="background:#2a1a3a;border-radius:4px;padding:2px 0;color:#d8cce8" title="${esc(STAT6_TIP[n])} · base ${b}, +${Math.round((t-b)*10)/10} from mastery and modules">${n} <b style="color:${t>b?'#a6ff2e':'#e8dff5'}">${Math.round(t*10)/10}</b></span>`;}).join('')}</div>
-      <div style="display:flex;align-items:center;gap:8px;padding:10px 12px 26px"><button class="cc-btn" data-bm ${m>0?'':'disabled'} style="min-width:34px">−</button><div class="t6bar"><div class="t6fill" style="width:${m/TREE6_BAR*100}%"></div>${ticks}</div><button class="cc-btn go" data-bp ${fr&&m<TREE6_BAR?'':'disabled'} style="min-width:34px">+</button></div>
-      <div class="t6sc" style="overflow-x:auto;-webkit-overflow-scrolling:touch;position:relative"><svg class="t6lines" style="position:absolute;left:0;top:0;pointer-events:none;z-index:2"></svg><div class="t6cols">${cols.join('')}</div></div>
+      <div style="display:flex;gap:8px;padding:8px 8px 0;min-width:0">
+        <div style="flex:0 0 74px;display:flex;flex-direction:column;gap:4px;font:700 11px monospace">${STATS6.map((n,i)=>{const b=SS.base[i],t=SS.tot[n];return `<span style="background:#2a1a3a;border-radius:6px;padding:5px 4px;color:#d8cce8;display:flex;justify-content:space-between" title="${esc(STAT6_TIP[n])} · base ${b}, +${Math.round((t-b)*10)/10} from mastery and modules">${n} <b style="color:${t>b?'#a6ff2e':'#e8dff5'}">${Math.round(t*10)/10}</b></span>`;}).join('')}</div>
+        <div class="t6sc" style="flex:1;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;position:relative"><div style="min-width:820px;position:relative">
+          <div style="display:flex;align-items:center;gap:8px;padding:6px 0 26px"><button class="cc-btn" data-bm ${m>0?'':'disabled'} style="min-width:26px;padding:4px 6px">−</button><div class="t6bar"><div class="t6fill" style="width:${m/TREE6_BAR*100}%"></div>${ticks}</div><button class="cc-btn go" data-bp ${fr&&m<TREE6_BAR?'':'disabled'} style="min-width:26px;padding:4px 6px">+</button></div>
+          <svg class="t6lines" style="position:absolute;left:0;top:0;pointer-events:none;z-index:2"></svg><div class="t6cols" style="height:${R*Math.round((sm?40:46)+12)+40}px">${cols.join('')}</div></div></div></div>
       <div style="flex:1"></div>
       <div style="position:sticky;bottom:0;z-index:5;border-top:1px solid #33264a;background:#0c0711f2;padding:8px 12px;min-height:56px">${info}</div></div>`;
     const scE=ov.querySelector('.t6sc');if(scE)scE.scrollLeft=sx;const sv=ov.querySelector('.tsc');if(sv)sv.scrollTop=sy;
@@ -1925,8 +1927,8 @@ function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.
     ov.querySelector('[data-treset]').onclick=()=>{treeReset(L);persist();draw();};
     ov.querySelector('[data-tclose]').onclick=close;
     requestAnimationFrame(lines);};
-  const lines=()=>{const sc=ov.querySelector('.t6sc'),svg=ov.querySelector('.t6lines'),wrap=ov.querySelector('.t6cols');if(!sc||!svg||!wrap)return;const tr=L.tree||{};
-    svg.setAttribute('width',wrap.scrollWidth);svg.setAttribute('height',wrap.scrollHeight);svg.style.width=wrap.scrollWidth+'px';svg.style.height=wrap.scrollHeight+'px';
+  const lines=()=>{const svg=ov.querySelector('.t6lines'),wrap=ov.querySelector('.t6cols');if(!svg||!wrap)return;const sc=svg.parentElement;const tr=L.tree||{};
+    svg.setAttribute('width',sc.scrollWidth);svg.setAttribute('height',sc.scrollHeight);svg.style.width=sc.scrollWidth+'px';svg.style.height=sc.scrollHeight+'px';
     const P=id=>{const e=wrap.querySelector(`[data-n="${id}"]`);if(!e)return null;let x=0,y=0,q=e;while(q&&q!==sc){x+=q.offsetLeft;y+=q.offsetTop;q=q.offsetParent;}return {x:x+e.offsetWidth/2,y:y+e.offsetHeight/2,l:x,r:x+e.offsetWidth};};
     let h='';for(const n of T.nodes)for(const q of n.req6||[]){const a=P(q),b=P(n.id);if(!a||!b)continue;const Q=treeNode(k,q);const on=(tr[q]||0)>=1;const c=on?'#ffd23f':'#8a7a9c';
       b.y=a.y;const d=`M${a.r+2},${a.y} L${b.l-6},${b.y}`;h+=`<path d="${d}" stroke="#000" stroke-width="5" fill="none" opacity=".6"/><path d="${d}" stroke="${c}" stroke-width="2.5" fill="none"/><polygon points="${b.l-9},${b.y-4} ${b.l-9},${b.y+4} ${b.l-3},${b.y}" fill="${c}"/>`;}
