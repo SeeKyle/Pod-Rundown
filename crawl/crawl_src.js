@@ -5027,7 +5027,6 @@ const Save={
 const SAVE_EPOCH=2;   // 0.12.1: runs reset when the roster was cut to two heroes   // bump only for a change so big that runs in progress can't be carried over (hero levels still stay)
 function migrateSlot(slot,player){
   if(!slot.supReset459){slot.supReset459=1;slot.parts=5;if(slot.run){slot.run.food=5;slot.run.water=5;}}   /* 0.12.459 (Kyle): every save's spare parts, food and water set to 5 once; collect from there */
-  if(!slot.flTree472){slot.flTree472=1;const H=slot.heroes&&slot.heroes.flannel;if(H&&H.tree){H.tree={};H.offer=null;}}   /* 0.12.472 Flannel_Man's trees rebuilt: his talent points come back */
   if(!slot.upgHalf471){slot.upgHalf471=1;const U=slot.run&&slot.run.upg;if(U){let back=0;for(const [id,t] of Object.entries(U)){const C=CAMP_UPG[id];if(!C||!t)continue;const keep=Math.max(1,Math.floor(t/2));
       for(let i=keep;i<t;i++){const p=(FIXED_PRICE[id]&&FIXED_PRICE[id][i]!=null)?FIXED_PRICE[id][i]:(C.tiers[i]||0);back+=p*.2;}U[id]=keep;}
     back=Math.round(back);if(back>0){slot.gold=(slot.gold||0)+back;slot.upgRefund471=back;}}}   /* 0.12.471 (Kyle): camp upgrades cut in half once (rounded down, tier I stays), 20% of what those tiers cost back as gold */
