@@ -6199,13 +6199,32 @@ const TREE6={flannel:{main:['FOC','VIT'],nodes:[   /* [id, column, row, name, ic
   ['f_keg',8,3,'Powder_Keg','🛢️',1,'big',{ult:{name:'Powder_Keg',o:{custom:'keg',cd:60},abs:[]}},['f_demo']],
   ['f_nta',8,4,'Never_Travel_Alone','🫂',1,'big',{ult:{name:'Never_Travel_Alone',o:{custom:'nta',cd:75},abs:[]}},['f_iron']]]}};
 const TREE6_FX={};   /* add-on texts by key */
-function tree6Build(k){const D=TREE6[k];const O=TREES[k];if(!D||!O)return;const byName={};for(const B of O)for(const n of B.nodes)byName[n.name]=n;
+function tree6Build(k){const D=TREE6[k];const O=TREES[k];if(!D||!O||D.auto)return;const byName={};for(const B of O)for(const n of B.nodes)byName[n.name]=n;
   const nodes=[];const rowOf={};
   for(const [id,col,row,name,icon,max,kind,spec,req] of D.nodes){const on=spec.old&&byName[spec.old];let parts=on?JSON.parse(JSON.stringify(on.parts)):[];
     if(spec.ult)parts=[{ult:spec.ult}];if(spec.fx){parts.push({tal:'fx:'+spec.fx});TREE6_FX[spec.fx]=spec.fxTxt+(spec.per?' ('+spec.per+')':'');}
     nodes.push({id,row:col,col:'abcdefgh'[row-1],c6:col,r6:row,max,st:on&&on.st?JSON.parse(JSON.stringify(on.st)):null,name,icon:icon||(on&&on.icon)||'⭐',parts,kind6:kind,maj:kind==='big'?2:(kind==='mild'||kind==='cap')?1:0,req6:req||null});}
   TREES[k]=[{name:'Mastery',icon:'⭐',nodes}];}
+/* 0.12.577 (Kyle) every other hero moves to the v6 tree, laid out from his own talents: each old path becomes a chain row ending in an
+   ultimate (two big ones at the far end, the quickest one becomes a mild ultimate mid-tree), stat-bump fillers are dropped (the mastery bar
+   gives stats now), and the rest fill each column by when they used to unlock. Shapes differ hero to hero. */
+function tree6Auto(k){const O=TREES[k];if(!O||O.length<2)return;
+  const filler=n=>!n.maj&&n.parts.length&&n.parts.every(p=>p.eff&&p.eff.st&&!p.eff.ab&&!p.pasName);
+  const ultOf=B=>B.nodes.find(n=>n.parts.some(p=>p.ult));const cdOf=n=>{const u=n&&n.parts.find(p=>p.ult);return u?((u.ult.o&&u.ult.o.cd)||60):999;};
+  const ults=O.map(ultOf);let mild=0;ults.forEach((u,i)=>{if(cdOf(u)<cdOf(ults[mild]))mild=i;});
+  const used=new Set(),place=[];
+  O.forEach((B,bi)=>{const chain=[];let cur=ults[bi];while(cur&&!used.has(cur.id)){chain.unshift(cur);used.add(cur.id);cur=cur.req?B.nodes.find(m=>m.id===cur.req):null;}
+    let last=0;chain.forEach((n,i)=>{const isU=n===ults[bi];let col=isU?(bi===mild?6:8):Math.max(last+1,Math.min(n.row,bi===mild?5:7));if(!isU&&i===chain.length-2)col=Math.min(col,(bi===mild?6:8)-1);last=col;place.push({n,col,row:bi+1,req:i?chain[i-1].id:null,kind:isU?(bi===mild?'mild':'big'):null});});});
+  const occ={};place.forEach(P=>occ[P.col+':'+P.row]=1);{const byRow={};place.forEach(P=>(byRow[P.row]=byRow[P.row]||[]).push(P.col));for(const [r,cs] of Object.entries(byRow)){cs.sort((a,b)=>a-b);for(let c=cs[0];c<=cs[cs.length-1];c++)occ[c+':'+r]=1;}}   /* keep the cells chain arrows cross clear */
+  const SHAPES6=[[3,5,4,4,5,3,4],[5,3,4,5,3,4,4],[4,4,3,5,4,5,3],[3,4,5,3,5,4,4],[5,4,3,4,4,3,5],[4,3,5,4,3,5,4],[3,5,3,5,4,4,4]];const SHP=SHAPES6[Object.keys(TREES).indexOf(k)%SHAPES6.length];   /* each hero's own shape */
+  const cnt={};const rest=[];for(const B of O)for(const n of B.nodes)if(!used.has(n.id)&&!filler(n))rest.push(n);rest.sort((a,b)=>a.row-b.row||(b.maj||0)-(a.maj||0));
+  for(const n of rest){const c0=Math.min(7,Math.max(1,Math.round(1+(n.row-1)*6/5)));let col=0;for(const dc of [0,1,-1,2,-2,3,-3]){const c=c0+dc;if(c>=1&&c<=7&&(cnt[c]||0)<SHP[c-1]){col=c;break;}}if(!col)continue;   /* at most 4 regular talents a column, spilling to the next one */
+    cnt[col]=(cnt[col]||0)+1;let row=1;while(occ[col+':'+row])row++;occ[col+':'+row]=1;place.push({n,col,row,req:null,kind:null});}
+  const nodes=place.map(P=>{const n=P.n,pt=n.parts||[];const kind=P.kind||(pt.some(p=>p.abil)?'act':pt.some(p=>p.pasName||p.pas)?'pas':pt.some(p=>p.tal&&p.tal.startsWith('cap:'))?'cap':pt.some(p=>p.tal)?'pas':'tal');
+    return {id:n.id,row:P.col,col:'abcdefghijklmnop'[P.row-1],c6:P.col,r6:P.row,max:n.max,st:n.st?JSON.parse(JSON.stringify(n.st)):null,name:n.name,icon:n.icon,parts:JSON.parse(JSON.stringify(pt)),kind6:kind,maj:kind==='big'?2:(kind==='mild'||kind==='cap')?1:0,req6:P.req?[P.req]:null};});
+  TREES[k]=[{name:'Mastery',icon:'⭐',nodes}];TREE6[k]={main:['VIT','STR'],auto:1};}
 for(const k of Object.keys(TREE6))tree6Build(k);
+for(const k of Object.keys(TREES))if(!TREE6[k]&&CHAR[k]&&k!=='flannel_pal'&&k!=='dog')tree6Auto(k);
 function tree6(k){return !!TREE6[k];}
 function tree6Open(H){const m=H.mast||0;let c=0;for(let i=0;i<TREE6_COL.length;i++)if(m>=TREE6_COL[i])c=i+1;return c;}   // columns open
 function tree6StatAdd(k,H){const D=TREE6[k];const o={};if(!D||!H)return o;const m=H.mast||0;const all=Math.round(m*.2*10)/10;for(const n of STATS6)o[n]=all;   /* 0.12.568 (Kyle): every bar point gives +0.2 to all six stats */
