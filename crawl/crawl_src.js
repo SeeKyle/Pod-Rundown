@@ -6124,45 +6124,44 @@ for(const k of Object.keys(TREES)){const T=TREES[k];if(!T)continue;const fx=TAL_
    - v6 heroes get 2 points a level (98 at level 50), shared between the bar and the nodes, so you can't have everything.
    Heroes not converted yet keep their old three trees. */
 const TREE6_COL=[0,4,9,15,22,30,39,48],TREE6_BAR=50,TREE6_MOD=5;
-const TREE6={flannel:{main:['FOC','VIT'],nodes:[
-  ['f_aimed',1,'Steady Aim',null,3,'tal',{old:'Steady Aim'}],
-  ['f_trip1',1,'Quick Trap',null,3,'tal',{old:'Quick Trap'}],
-  ['f_buddy',1,'Trail Buddy',null,3,'tal',{old:'Trail Buddy'}],
-  ['f_hollow',2,'Hollow Rounds',null,3,'tal',{old:'Hollow Rounds',fx:'hollowbleed',fxTxt:'rifle crits leave a bleed (30% of the hit over 3s)'}],
-  ['f_camp',2,'Good Camper',null,3,'tal',{old:'Good Camper'}],
-  ['f_kick',2,'Kicker',null,4,'tal',{old:'Kicker'}],
-  ['f_grit',3,'Grit',null,3,'tal',{old:'Grit'}],
-  ['f_lunch',3,'Packed Lunch',null,3,'tal',{old:'Packed Lunch'}],
-  ['f_nails',3,'Hard as Nails',null,1,'pas',{old:'Hard as Nails'}],
-  ['f_knee',3,'Kneecapper','🦿',2,'add',{fx:'kneecap',fxTxt:'a crowbar crit drops the zombie (1s stagger), and his next rifle shot is a sure crit',per:'stagger +0.5s per rank'}],
-  ['f_fire',4,'Big Fire',null,3,'tal',{old:'Big Fire'}],
-  ['f_stories',4,'Campfire_Stories',null,1,'act',{old:'Campfire_Stories'}],
-  ['f_pipe',4,'Pipe_Bomb',null,1,'act',{old:'Pipe_Bomb'}],
-  ['f_stick',4,'Stick Together',null,2,'tal',{old:'Stick Together'}],
-  ['f_iron',4,'Iron Will',null,2,'tal',{old:'Iron Will'}],
-  ['f_whistle',5,'Whistle_Up','🐕',1,'mild',{ult:{name:'Whistle_Up',o:{aoe:[60,2,6],stun:1.5,mark:[.2,6],cd:45},abs:['elite']}},['f_buddy','f_stick']],
-  ['f_old',5,'Old_Reliable',null,1,'pas',{old:'Old_Reliable'}],
-  ['f_fuse',5,'Long Fuse',null,3,'tal',{old:'Long Fuse'}],
-  ['f_boom',5,'Bigger Boom',null,1,'pas',{old:'Bigger Boom'}],
-  ['f_through',5,'Through and Through','🎯',1,'add',{fx:'through',fxTxt:'a rifle kill shot keeps going and hits the zombie behind for 60%'}],
-  ['f_tootough',6,'Too_Old_To_Die','👴',1,'mild',{ult:{name:'Too_Old_To_Die',o:{dr:.4,shield:.15,dur:6,invuln:2,cd:70},abs:['grit']}},['f_grit','f_knee']],
-  ['f_hpp',6,'Hollow_Point_Pro',null,1,'cap',{old:'Hollow_Point_Pro'}],
-  ['f_pack',6,'Pack_Leader',null,1,'cap',{old:'Pack_Leader'}],
-  ['f_shrap',6,'Shrapnel',null,2,'tal',{old:'Shrapnel'}],
-  ['f_big',7,'Big Game',null,2,'tal',{old:'Big Game'}],
-  ['f_demo',7,'Demolition_Man',null,1,'cap',{old:'Demolition_Man'}],
-  ['f_road',7,'Road_Warrior',null,1,'cap',{old:'Road_Warrior'}],
-  ['f_mine',7,'Minefield',null,1,'pas',{old:'Minefield'}],
-  ['f_keg',8,'Powder_Keg',null,1,'big',{old:'Powder_Keg'},['f_demo','f_big']],
-  ['f_nta',8,'Never_Travel_Alone',null,1,'big',{old:'Never_Travel_Alone'},['f_pack','f_iron']],
-  ['f_last',8,'Last_Camper_Standing',null,1,'cap',{old:'Last_Camper_Standing'},['f_tootough']]]}};
+const TREE6={flannel:{main:['FOC','VIT'],nodes:[   /* [id, column, row, name, icon, ranks, kind, spec, needs]: chains run straight along one row */
+  ['f_trip1',1,1,'Quick Trap',null,3,'tal',{old:'Quick Trap'}],
+  ['f_aimed',1,2,'Steady Aim',null,3,'tal',{old:'Steady Aim'}],
+  ['f_lunch',1,3,'Packed Lunch',null,3,'tal',{old:'Packed Lunch'}],
+  ['f_kick',2,1,'Kicker',null,4,'tal',{old:'Kicker'}],
+  ['f_hollow',2,2,'Hollow Rounds',null,3,'tal',{old:'Hollow Rounds',fx:'hollowbleed',fxTxt:'rifle crits leave a bleed (30% of the hit over 3s)'}],
+  ['f_camp',2,3,'Good Camper',null,3,'tal',{old:'Good Camper'}],
+  ['f_buddy',3,1,'Trail Buddy',null,3,'tal',{old:'Trail Buddy'}],
+  ['f_stories',3,2,'Campfire_Stories',null,1,'act',{old:'Campfire_Stories'}],
+  ['f_pipe',3,3,'Pipe_Bomb',null,1,'act',{old:'Pipe_Bomb'}],
+  ['f_stick',4,1,'Stick Together',null,2,'tal',{old:'Stick Together'},['f_buddy']],
+  ['f_grit',4,2,'Grit',null,3,'tal',{old:'Grit'}],
+  ['f_fire',4,3,'Big Fire',null,3,'tal',{old:'Big Fire'}],
+  ['f_fuse',4,4,'Long Fuse',null,3,'tal',{old:'Long Fuse'}],
+  ['f_whistle',5,1,'Whistle_Up','🐕',1,'mild',{ult:{name:'Whistle_Up',o:{aoe:[60,2,6],stun:1.5,mark:[.2,6],cd:45},abs:['elite']}},['f_stick']],
+  ['f_knee',5,2,'Kneecapper','🦿',2,'add',{fx:'kneecap',fxTxt:'a crowbar crit drops the zombie (1s stagger), and his next rifle shot is a sure crit',per:'stagger +0.5s per rank'},['f_grit']],
+  ['f_old',5,3,'Old_Reliable',null,1,'pas',{old:'Old_Reliable'}],
+  ['f_boom',5,4,'Bigger Boom',null,1,'pas',{old:'Bigger Boom'}],
+  ['f_through',5,5,'Through and Through','🎯',1,'add',{fx:'through',fxTxt:'a rifle kill shot keeps going and hits the zombie behind for 60%'}],
+  ['f_hpp',6,1,'Hollow_Point_Pro',null,1,'cap',{old:'Hollow_Point_Pro'}],
+  ['f_tootough',6,2,'Too_Old_To_Die','👴',1,'mild',{ult:{name:'Too_Old_To_Die',o:{dr:.4,shield:.15,dur:6,invuln:2,cd:70},abs:['grit']}},['f_knee']],
+  ['f_big',6,3,'Big Game',null,2,'tal',{old:'Big Game'}],
+  ['f_pack',6,4,'Pack_Leader',null,1,'cap',{old:'Pack_Leader'}],
+  ['f_shrap',6,5,'Shrapnel',null,2,'tal',{old:'Shrapnel'}],
+  ['f_road',7,1,'Road_Warrior',null,1,'cap',{old:'Road_Warrior'}],
+  ['f_nails',7,2,'Hard as Nails',null,1,'pas',{old:'Hard as Nails'},['f_tootough']],
+  ['f_demo',7,3,'Demolition_Man',null,1,'cap',{old:'Demolition_Man'},['f_big']],
+  ['f_iron',7,4,'Iron Will',null,2,'tal',{old:'Iron Will'},['f_pack']],
+  ['f_mine',7,5,'Minefield',null,1,'pas',{old:'Minefield'}],
+  ['f_last',8,2,'Last_Camper_Standing',null,1,'cap',{old:'Last_Camper_Standing'},['f_nails']],
+  ['f_keg',8,3,'Powder_Keg',null,1,'big',{old:'Powder_Keg'},['f_demo']],
+  ['f_nta',8,4,'Never_Travel_Alone',null,1,'big',{old:'Never_Travel_Alone'},['f_iron']]]}};
 const TREE6_FX={};   /* add-on texts by key */
 function tree6Build(k){const D=TREE6[k];const O=TREES[k];if(!D||!O)return;const byName={};for(const B of O)for(const n of B.nodes)byName[n.name]=n;
   const nodes=[];const rowOf={};
-  for(const [id,col,name,icon,max,kind,spec,req] of D.nodes){const on=spec.old&&byName[spec.old];let parts=on?JSON.parse(JSON.stringify(on.parts)):[];
+  for(const [id,col,row,name,icon,max,kind,spec,req] of D.nodes){const on=spec.old&&byName[spec.old];let parts=on?JSON.parse(JSON.stringify(on.parts)):[];
     if(spec.ult)parts=[{ult:spec.ult}];if(spec.fx){parts.push({tal:'fx:'+spec.fx});TREE6_FX[spec.fx]=spec.fxTxt+(spec.per?' ('+spec.per+')':'');}
-    rowOf[col]=(rowOf[col]||0)+1;
-    nodes.push({id,row:col,col:'abcdefgh'[rowOf[col]-1],c6:col,r6:rowOf[col],max,st:on&&on.st?JSON.parse(JSON.stringify(on.st)):null,name,icon:icon||(on&&on.icon)||'⭐',parts,kind6:kind,maj:kind==='big'?2:(kind==='mild'||kind==='cap')?1:0,req6:req||null});}
+    nodes.push({id,row:col,col:'abcdefgh'[row-1],c6:col,r6:row,max,st:on&&on.st?JSON.parse(JSON.stringify(on.st)):null,name,icon:icon||(on&&on.icon)||'⭐',parts,kind6:kind,maj:kind==='big'?2:(kind==='mild'||kind==='cap')?1:0,req6:req||null});}
   TREES[k]=[{name:'Mastery',icon:'⭐',nodes}];}
 for(const k of Object.keys(TREE6))tree6Build(k);
 function tree6(k){return !!TREE6[k];}
