@@ -1443,11 +1443,13 @@ let FTIP=null;function installTips(){if(FTIP)return;FTIP=document.createElement(
   }
 /* 0.12.400 (Kyle): Timber_Rage makes the Lumber_Jack 25% bigger, growing in over 2s */
 function rgGrow(h){if(h&&h.hound)return 1.35;return h&&h.rageT>0&&h.key==='lumberjack'?1+.25*Math.min(1,((h.rage0||8)-h.rageT)/2,h.rageT/.4):1;}
+/* 0.12.625 (Kyle): Talon flaps just above the Falconer's shoulder in his portrait */
+function pFalc(x,f){const F=XIMG.falcon;if(!F||!F.complete)return;const fi=((f||0)*2)%6,k=.42,bob=Math.sin((f||0)*1.3)*1.5;x.save();x.shadowColor='rgba(255,236,200,.55)';x.shadowBlur=2;x.drawImage(F,fi*120,0,120,100,73-60*k,45+bob-92*k,120*k,100*k);x.restore();}
 function portrait(key,size){const U=UNITS[key];if(U&&U.idle&&!SP['h_'+key]){const c=document.createElement('canvas');const A=U.idle;c.width=A.fw;c.height=A.fh;c.className='cc-por';
-    const go=()=>{const x=c.getContext('2d');x.imageSmoothingEnabled=false;const k=A.pk||(A.art?3.4:A.pre?3.4*A.pre:1),w=30*k,hh=(A.ph||46)*k,z=A.art?1:2,sx=A.x+A.ax-w/2+(A.pox||0),sy=A.y+A.ay-hh;   /* 0.12.518: per-hero crop shape (ph) and centre (pox) */c.width=w*z;c.height=hh*z;x.imageSmoothingEnabled=!!A.art;if(key==='jp')x.scale(z,z);else{x.translate(c.width,0);x.scale(-z,z);}   /* 0.12.143 (Kyle): JP faces the other way in character select */x.drawImage(A.img?XIMG[A.img]:UIMG,sx,sy,w,hh,0,0,w,hh);};
+    const go=()=>{const x=c.getContext('2d');x.imageSmoothingEnabled=false;const k=A.pk||(A.art?3.4:A.pre?3.4*A.pre:1),w=30*k,hh=(A.ph||46)*k,z=A.art?1:2,sx=A.x+A.ax-w/2+(A.pox||0),sy=A.y+A.ay-hh;   /* 0.12.518: per-hero crop shape (ph) and centre (pox) */c.width=w*z;c.height=hh*z;x.imageSmoothingEnabled=!!A.art;if(key==='jp')x.scale(z,z);else{x.translate(c.width,0);x.scale(-z,z);}   /* 0.12.143 (Kyle): JP faces the other way in character select */x.drawImage(A.img?XIMG[A.img]:UIMG,sx,sy,w,hh,0,0,w,hh);if(key==='falconer')pFalc(x,0);};
     const IM0=A.img?XIMG[A.img]:UIMG;if(IM0.complete)go();else IM0.addEventListener('load',go,{once:true});if(size)c.style.width=size+'px';
     if(A.n>1){let f=0;const tick=()=>{if(!c.isConnected&&f>2)return;f++;const x=c.getContext('2d'),k=A.pk||(A.art?3.4:A.pre?3.4*A.pre:1),w=30*k,hh=(A.ph||46)*k,z=A.art?1:2,fi=f%A.n,sx=A.x+fi*A.fw+A.ax-w/2+(A.pox||0),sy=A.y+A.ay-hh;
-      if(IM0.complete){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.imageSmoothingEnabled=!!A.art;if(key==='jp')x.scale(z,z);else{x.translate(c.width,0);x.scale(-z,z);}x.drawImage(IM0,sx,sy,w,hh,0,0,w,hh);}
+      if(IM0.complete){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.imageSmoothingEnabled=!!A.art;if(key==='jp')x.scale(z,z);else{x.translate(c.width,0);x.scale(-z,z);}x.drawImage(IM0,sx,sy,w,hh,0,0,w,hh);if(key==='falconer')pFalc(x,f);}
       setTimeout(tick,key==='edward'?(fi>=5&&fi<12?150:220):260);};setTimeout(tick,300+Math.random()*400);}   /* 0.12.217 (Kyle): every hero card breathes with its idle; Edward's idle is his own (he tinkers with the nail gun and pushes his glasses up) */
     return c;}
   const c=document.createElement('canvas');const a=SP['h_'+key];c.width=a[2];c.height=a[3];c.className='cc-por';
@@ -1606,7 +1608,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.624</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.625</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
