@@ -594,15 +594,15 @@ for(const k in CHAR){const C=CHAR[k],add=A_=>(A_.every||1)>=2&&!(k==='teeg'&&A_=
 const INSP={   /* from the Pod Rundown numbers: what each player's decks are best and worst at, compared with the whole pod.
    0.12.592 (Kyle): every player gets the SAME amount: 3 named passives (from their own decks), 1 perk, +3/+2 core stats, 1 bonus, 1 chance effect, 1 signature trait */
  Kyle:{o:'Kyle',name:'The Mad Engine',why:'14 decks of big cheats, wheels, horror houses and gadgets: the pod\'s most mana and most cards drawn, a quick clock and plenty of control, but his decks fold the fastest when hit. His haunted houses spook whatever touches him, a dark omen lets the first blow pass through, he puts a bounty on the biggest thing out there, and every miss is luck banked for the big one',
-   passives:['haunt','omen','bounty'],perks:['inevitable'],st:{INT:3,FOC:2},mod:{enMax:20},procs:[{t:'cast',e:'chain',ch:12}],trait:{n:'Card Advantage',i:'🃏',d:'his abilities come back 8% faster',mod:{cdr:8}}},
+   passives:['haunt','bounty'],perks:['inevitable'],st:{INT:3,FOC:2},mod:{enMax:20},trait:{n:'Card Advantage',i:'🃏',d:'his abilities come back 8% faster',mod:{cdr:8}}},
  Cheez:{o:'Cheez',name:'Dragon\'s Hoard',why:'Dragons, vampires, thieves and Korvold: the pod\'s best reach by far and lots of threats, but few cards drawn and little control. He takes it from the air, drinks from what he bites, eats what he kills, pulls into his turtle shell when it goes bad, and his double luck finds the big hoard',
-   passives:['devour','shell','vamp'],perks:['superlucky'],st:{AGI:3,LCK:2},mod:{rangedDmg:10},procs:[{t:'crit',e:'fireBreath',ch:15}],trait:{n:'On the Wing',i:'🪽',d:'8% faster on his feet',mod:{move:8}}},
+   passives:['devour','vamp'],perks:['superlucky'],st:{AGI:3,LCK:2},mod:{rangedDmg:10},trait:{n:'On the Wing',i:'🪽',d:'8% faster on his feet',mod:{move:8}}},
  Leon:{o:'Leon',name:'Autobots, Roll Out',why:'Robots, elves, spiders and Zinnia\'s family: the most threats in the pod, steady and good at tying things down, but a slow clock and not much staying power. Webs things in place, guards whoever in the family is hurt worst, transforms when things get bad, and patches everyone up',
-   passives:['webs','bodyguard','transform'],perks:['medicine'],st:{FOC:3,LCK:2},mod:{acc:6},procs:[{t:'hit',e:'root',ch:5}],trait:{n:'Team Up',i:'🤝',d:'+5% damage for every other hero within 100px of him',teamup:.05}},
+   passives:['webs','transform'],perks:['medicine'],st:{FOC:3,LCK:2},mod:{acc:6},trait:{n:'Team Up',i:'🤝',d:'+5% damage for every other hero within 100px of him',teamup:.05}},
  Eddie:{o:'Eddie',name:'One Big Hero',why:'Voltron, extra combats, +1/+1 counters, Hulk and Final Fantasy: the pod\'s best staying power and very consistent, with few threats and little mana. One champion that keeps coming, grows with every kill, hits like a truck after a run-up and saves his pain up for a Limit Break',
-   passives:['onslaught','growth','limit'],perks:['enlightened'],st:{STR:3,VIT:2},mod:{critMul:.25},procs:[{t:'crit',e:'kb',ch:20}],trait:{n:'Heavy Hitter',i:'💫',d:'his hits build stagger 30% faster',stagMul:1.3}},
+   passives:['onslaught','limit'],perks:['enlightened'],st:{STR:3,VIT:2},mod:{critMul:.25},trait:{n:'Heavy Hitter',i:'💫',d:'his hits build stagger 30% faster',stagMul:1.3}},
  Kenzie:{o:'Kenzie',name:'Choir of Gifts',why:'Angels, group hug and removal: the pod\'s most answers, staying power and control, with the least reach and mana. She keeps everyone alive and topped up, and now and then something just dies',
-   passives:['choir','gifts','deathtouch'],perks:['grouphug'],st:{VIT:3,FOC:2},mod:{armor:3},procs:[{t:'healOther',e:'sanctuary',ch:15}],trait:{n:'Steady',i:'🪨',d:'25% harder to stagger',poiseMul:1.25}},
+   passives:['choir','deathtouch'],perks:['grouphug'],st:{VIT:3,FOC:2},mod:{armor:3},trait:{n:'Steady',i:'🪨',d:'25% harder to stagger',poiseMul:1.25}},
 };
 /* old saves stored a deck name: it now means that deck's player */
 const DECK_OWNER={'The Grim Throne':'Kyle','Felothar':'Kyle','Modular Beatdown':'Kyle','A Vile Smashing':'Kyle','Truly Fantastic':'Kyle','Dice Boys Casino':'Kyle','Tame Depala':'Kyle',"Life Swappin' Bounty Poppin'":'Kyle','The Last of Us':'Kyle','House on Haunted Hill':'Kyle','Mothman Cometh!':'Kyle','Ominous Weather':'Kyle','Build a Scare':'Kyle',"Thunder's Decree":'Kyle','Kykar, Zada & Feather':'Cheez','Double Dragons':'Cheez','Turtle Power':'Cheez','Korvold Eats Everything':'Cheez','Armed Robbery':'Cheez','Blood Suckers':'Cheez','Mechanized Mayhem':'Cheez','Family Matters':'Leon','Thranduil':'Leon','Primary Directive 2.0':'Leon','Cosmic Spider':'Leon','Vivi':'Eddie','Bruce Banner':'Eddie','Cloud':'Eddie','Kasla, the Broken Halo':'Eddie','Master Splinter':'Eddie','Miles Morales':'Eddie','Narset, Enlightened Master':'Eddie',"Trostani's Choir":'Kenzie','Gitrog & Gates':'Kenzie',"Bumbleflower's Gifts":'Kenzie'};
@@ -756,15 +756,21 @@ const INSP_HELP={cdr:'Every ability comes back that much faster (cooldown reduct
   lifesteal:'Heals for part of the damage he deals.',move:'Walks and runs faster.',meleeDmg:'Melee hits deal more damage.',rangedDmg:'Ranged hits deal more damage.',
   meleeSpd:'Swings his melee weapon more often.',rangedSpd:'Shoots and reloads faster.',kb:'Melee hits shove enemies back further.'};
 function stashText(S){return Object.entries(S).map(([k,v])=>`+${v} ${{gold:'gold',parts:'spare parts',food:'food',water:'water'}[k]}`).join(', ');}
+/* 0.12.632 (Kyle): inspirations trimmed and short: 2 passives, 1 perk, 1 signature, one stat line */
+const INSP_SHORT={haunt:'hits on him can spook the attacker away',bounty:'marks the biggest enemy (+25% damage taken); Alpha kills pay +5 gold',omen:'every 12s, one hit passes through him',
+  devour:'kills heal him 3% and give 4 energy',vamp:'heals 4% of the damage he deals',shell:'under 40% HP he shells up: 70% less damage for 3s',
+  webs:'15% of his hits web the target (60% slower, 2s)',transform:'under 50% HP he transforms: tougher and faster for 4s',bodyguard:'guards the most hurt ally, taking 30% of their hits',
+  onslaught:'after moving 1s, his next hit deals double',limit:'every 100 damage taken charges a triple-damage hit',growth:'+1% damage per kill, up to +15%',
+  choir:'every 6s, she and nearby allies heal 2%',deathtouch:'5% of her hits kill a normal zombie outright',gifts:'every 15s, the lowest-energy ally gets +15 energy'};
+const PERK_SHORT={inevitable:'every miss banks Luck and crit; his next crit cashes it in',superlucky:'his Luck counts double',medicine:'his heals are 30% stronger',enlightened:'abilities cost 15% less energy',grouphug:'heals she gives heal her for a quarter too'};
 function inspHelp(name){const I=inspE(name);if(!I)return [];const out=[];
-  for(const p of I.passives||[])if(INSP_PASSIVE[p])out.push('✦ '+INSP_PASSIVE[p][0]+': '+INSP_PASSIVE[p][1]);
-  for(const p of I.perks||[])if(PERKS[p]){const P=PERKS[p];out.push(P[0]+' '+P[1]+' (perk): '+P[2]);}
-  for(const [k,v] of Object.entries(I.st||{}))out.push(`+${v} ${k}: ${typeof STAT6_TIP!=='undefined'&&STAT6_TIP[k]||'a core stat'}`);
-  for(const p of I.procs||[])out.push(`💥 ${p.ch}% chance ${GEAR_TRIG[p.t]||p.t}: ${GEAR_EFF[p.e]||p.e} (works like an item effect)`);
-  if(I.trait)out.push(`${I.trait.i} ${I.trait.n} (signature): ${I.trait.d}`);
-  for(const [k,v] of Object.entries(I.mod||{})){const [l,u]=INSP_LABEL[k]||[k,''];out.push(`${v>0?'+':''}${v}${u} ${l}: ${INSP_HELP[k]||''}`);}
-  for(const [k,v] of Object.entries(I.sl||{})){const S=SLIDERS.find(s=>s[0]===k);if(!S)continue;const side=v>0?S[2]:S[1];
-    out.push(`${side} +${Math.abs(v)}: slides his personality ${Math.abs(v)} step${Math.abs(v)>1?'s':''} toward "${side}" (the ${S[1]} ↔ ${S[2]} slider: ${S[3].toLowerCase()}). If that would go past 0 or 10, it doesn't move.`);}
+  for(const p of I.passives||[])if(INSP_PASSIVE[p])out.push('✦ '+INSP_PASSIVE[p][0]+': '+(INSP_SHORT[p]||INSP_PASSIVE[p][1]));
+  for(const p of I.perks||[])if(PERKS[p]){const P=PERKS[p];out.push(P[0]+' '+P[1]+': '+(PERK_SHORT[p]||P[2]));}
+  if(I.trait)out.push(`${I.trait.i} ${I.trait.n}: ${I.trait.d}`);
+  const sl=Object.entries(I.st||{}).map(([k,v])=>`+${v} ${k}`);for(const [k,v] of Object.entries(I.mod||{})){const [l,u]=INSP_LABEL[k]||[k,''];sl.push(`${v>0?'+':''}${v}${u} ${l.toLowerCase()}`);}
+  if(sl.length)out.push('📈 '+sl.join(' · '));
+  for(const p of I.procs||[])out.push(`💥 ${p.ch}% chance ${GEAR_TRIG[p.t]||p.t}: ${GEAR_EFF[p.e]||p.e}`);
+  for(const [k,v] of Object.entries(I.sl||{})){const S=SLIDERS.find(s=>s[0]===k);if(!S)continue;const side=v>0?S[2]:S[1];out.push(`${side} +${Math.abs(v)}`);}
   return out;}
 // 0.12.27 (Kyle): more decks give one unique passive instead of a small stat; fewer give two things at once
 const INSP_PASSIVE={

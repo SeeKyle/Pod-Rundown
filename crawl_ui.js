@@ -1657,7 +1657,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.631</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.632</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -1840,7 +1840,7 @@ function showTeam(){
   P.querySelectorAll('[data-por]').forEach(e=>{try{e.replaceWith(portrait(e.dataset.por));}catch(err){console.warn('portrait',e.dataset.por,err);}});   /* 0.12.428: one bad portrait can't break the pick screen */
   // Inspiration: player first, then that player's decks (each option shows its bonus). Saved per hero on this save slot.
   P.querySelectorAll('.cc-insp').forEach(box=>{try{const k=box.dataset.ik,H=s.heroes[k];if(H.insp)H.insp=inspK(H.insp);const ip=box.querySelector('[data-ip]'),ib=box.querySelector('.cc-ibx');
-    const show=()=>{const d=H.insp,I=inspE(d);ib.innerHTML=I?`<b>${esc(inspTitle(d))}</b><br><span style="opacity:.7">${esc(I.why)}</span><ul style="margin:4px 0 0;padding-left:14px">${inspHelp(d).map(t=>`<li style="margin-top:2px">${esc(t)}</li>`).join('')}</ul>${cdrTable(k,d)}`:'<span style="opacity:.6">No inspiration yet</span>';
+    const show=()=>{const d=H.insp,I=inspE(d);ib.innerHTML=I?`<b>${esc(inspTitle(d))}</b><ul style="margin:4px 0 0;padding-left:14px">${inspHelp(d).map(t=>`<li style="margin-top:2px">${esc(t)}</li>`).join('')}</ul>${cdrTable(k,d)}`:'<span style="opacity:.6">No inspiration yet</span>';
       const b=box.parentNode.querySelector('.cc-hero');if(b){b.dataset.tiph=howTip(k,H.insp);const pt=b.querySelector('.dk b');if(pt)pt.textContent=personaTitle({key:k,insp:H.insp});}};
     ip.onchange=()=>{H.insp=ip.value||null;   /* 0.12.580: taking a player off another picked hero frees it for this one */
       if(H.insp&&pick.includes(k))for(const o of pick)if(o!==k&&s.heroes[o]&&inspK(s.heroes[o].insp)===H.insp){s.heroes[o].insp=null;const ob=P.querySelector(`.cc-insp[data-ik="${o}"] [data-ip]`);if(ob){ob.value='';ob.dispatchEvent(new Event('change',{bubbles:true}));}}
