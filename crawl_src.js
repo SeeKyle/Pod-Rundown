@@ -1275,7 +1275,8 @@ function giveCozy(o){o.cozyT=Math.max(o.cozyT||0,COZY.dur);}
 /* 0.12.64 (Kyle): proximity zone shared by Proximity_Bomb and the enemy rust mines: half-width w0 in its own lane, w1 one lane up or down */
 var DEFUSE_D=12;   /* 0.12.156: where a defuser stands, world px left of the mine (tested for a safe sweet spot) */
 function inSmoke(g,x,gy){return (g.clouds||[]).some(S=>S.A&&S.A.rev&&Math.abs(S.x-x)<S.r&&Math.abs((S.gy)-(gy!=null?gy:g.G))<14);}   /* 0.12.199 inside the Soldier's smoke */
-const SG_SENSE=42;   /* 0.12.203: shotgun trap sensor reach, world px (125 screen px) */
+const SG_SENSE=52;   /* 0.12.651 (Kyle): goes off from further out (was 42) */
+const TRAP_DMG=1.5;   /* 0.12.651 (Kyle): heroes have more HP since the stat changeover, so enemy mines, cluster bomblets and tripwire shotguns hit 50% harder */   /* 0.12.203: shotgun trap sensor reach, world px (125 screen px) */
 function bombTrig(g,x,gy,Z,who){Z=Z||{w0:6.7,w1:3.3};for(const e of (who||g.enemies)){if(e.dead||e.fly||e.rush)continue;   /* 0.12.201: JP mid-Familia-dash triggers nothing */const ex=e.key?g.heroX(e):e.x,dz=Math.abs(((e.gy!=null?e.gy:g.G))-gy),dx=Math.abs(ex-x)-(e.boss?e.w*.5:0);
     if((dz<=3.5&&dx<=Z.w0)||(dz>3.5&&dz<=11.5&&dx<=Z.w1))return e;}return null;}
 function dynMv(h){let m=1-(h.hunger>0?HUNGER.spd[h.hunger]:0);if(h.key==='jp'&&!(h.highT>0)&&(h.soberT||0)>10)m-=.1;if(h.gritT>0)m+=h.gritMv||0;if(h.cozyT>0)m+=.1;if(h.hearthC)m+=.1;if(h.hdT>0)m+=.2;return m*(h.evMv||1);}
@@ -4656,7 +4657,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
   hitOb(o,amt){if(!o||!o.max||o.gone||!(amt>0))return;o.hp-=amt;o.hitFlash=.12;o.hitT=this.t;
     if(o.hp<=0){o.gone=1;o.hp=0;const gy=LANES[Math.max(...o.lanes)];for(let i=0;i<4;i++)this.fx.push({k:'spark',x:o.x+(this.rng()*16-8),y:gy-6-this.rng()*14,t:0,c:/^bush/.test(o.k)?'#5a8a3a':/^(log_|trunk|stump|deadtree|city_crate)/.test(o.k)?'#8a6a40':'#9a9488'});
       this.fx.push({k:'poof',x:o.x,y:gy-8,t:0});this.ev('hit',{});this.text(o.x,gy-30,/^bush/.test(o.k)?'SHREDDED':/^rock_/.test(o.k)?'SMASHED':'BROKEN','#d8c8a8');}}
-  laneBlocked(l,x0,x1){for(const P of this.pools||[]){if(P.fire>0&&Math.abs(P.gy-LANES[l])<P.dz&&P.x1>x0&&P.x0<x1)return {pool:P};}for(const B of this.barrels||[]){if(!B.gone&&B.l===l&&B.x+5>x0&&B.x-5<x1)return {barrel:B};}for(const M of this.mines||[]){if(M===this._ignoreMine||M.owner||!M.armed||!M.spotted)continue;if(M.l===l&&M.x+9>x0&&M.x-9<x1)return {mine:M};if(M.shotgun&&M.avoid&&Math.abs(M.l-l)<=1&&M.x+6>x0&&M.x-SG_SENSE<x1)return {mine:M};}for(const o of this.obst||[]){if(OBST[o.k].flat||OBST[o.k].pass||!o.lanes.includes(l))continue;const [a,b]=this.obSpan(o,l);if(b>x0&&a<x1)return o;}return null;}
+  laneBlocked(l,x0,x1){for(const P of this.pools||[]){if(P.fire>0&&Math.abs(P.gy-LANES[l])<P.dz&&P.x1>x0&&P.x0<x1)return {pool:P};}for(const B of this.barrels||[]){if(!B.gone&&B.l===l&&B.x+5>x0&&B.x-5<x1)return {barrel:B};}for(const M of this.mines||[]){if(M===this._ignoreMine||M.owner||!M.armed||!M.spotted)continue;if(M.l===l&&M.x+13>x0&&M.x-13<x1)return {mine:M};if(M.shotgun&&M.avoid&&Math.abs(M.l-l)<=1&&M.x+6>x0&&M.x-SG_SENSE<x1)return {mine:M};}for(const o of this.obst||[]){if(OBST[o.k].flat||OBST[o.k].pass||!o.lanes.includes(l))continue;const [a,b]=this.obSpan(o,l);if(b>x0&&a<x1)return o;}return null;}
   // IF the lane I want is blocked just ahead THEN take the nearest open lane (ties go to whichever way I was already heading)
   freeLane(want,cur,x0,x1){if(!this.laneBlocked(want,x0,x1))return want;let best=null,bd=99;for(let l=0;l<LANES.length;l++){if(this.laneBlocked(l,x0,x1))continue;const d=Math.abs(l-want)+Math.abs(l-cur)*.3;if(d<bd){bd=d;best=l;}}return best==null?want:best;}
   onKillDark(e){
@@ -4780,7 +4781,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
       if(!M.spotted){M.chk-=dt;if(M.chk<=0){M.chk=1.25;   /* 0.12.191 (Kyle): checked every 1.25s (was 0.8s) */   /* 0.12.64 (Kyle): checked less often (0.5s -> 0.8s) and harder to spot */for(const h of al){const d=M.x-this.heroX(h);if(d<-10||d>85)continue;   /* 0.12.192 (Kyle): spotted from 85 world px out (was 75) */const sp=(hasPerk(h,'sapper')?.3:0)+trait(h,'perc');
           const far=Math.max(.15,1-Math.max(0,d-15)/85),lane=Math.abs((h.gy||this.G)-M.gy)>4?.55:1;   /* 0.12.429 (Kyle): out-of-sight things are harder to spot: chance falls off with distance, and in another lane it's about half */
           if(this.rng()<(.03+.031*sp+(Math.abs(d)<=15?.02:0))*(M.shotgun?1.6:1)*far*lane){M.spotted=true;M.avoid=this.rng()<.8;   /* 0.12.203 (Kyle): shotgun traps are easier to spot (x1.6); once seen, most of the time the team routes around its wire */   /* 0.12.194 (Kyle): +2% when it's right in front of them (15 world px; the trigger is 9) */   /* 0.12.193 (Kyle): 3% a check with no Perception, ~6% sharp-eyed, ~7% sharp-eyed with Sapper (+0.3 Perception) */   /* 0.12.189 (Kyle): harder to spot again, about 15 of 27 for a team with no perception (.11 -> .052; was .14 before 0.12.156) */M.by=h;this.fx.push({k:'ring',x:M.x,y:M.gy-3,t:0,r:8,c:'#ff4a3a'});Comms.bubble(this,h,Comms.pick(['Trap!','Mine, watch it!','Tripwire!','Careful, mine!']),true);for(const o of al)o.thinkT=Math.min(o.thinkT||1,.1);break;}}}}
-      for(const h of al){if(h.leap||h.rush)continue;if(M.shotgun){const d=M.x-this.heroX(h);if(d<-6||d>SG_SENSE||Math.abs((h.gy||this.G)-M.gy)>11.5)continue;}else if(bombTrig(this,M.x,M.gy,{w0:9,w1:4.5},[h])!==h)continue;   /* 0.12.203 (Kyle): the shotgun's wire covers its lane and the lanes either side, 125px out */   /* 0.12.156 (Kyle): a wider trigger zone (was 6.7 / 3.3) */   /* 0.12.64 (Kyle): 40px wide in its lane, 20px wide one lane up/down (defusers work from 27px out, safely outside it) */
+      for(const h of al){if(h.leap||h.rush)continue;if(M.shotgun){const d=M.x-this.heroX(h);if(d<-6||d>SG_SENSE||Math.abs((h.gy||this.G)-M.gy)>11.5)continue;}else if(bombTrig(this,M.x,M.gy,M.owner?{w0:9,w1:4.5}:{w0:12.5,w1:6.5},[h])!==h)continue;   /* 0.12.651 (Kyle): enemy mines go off from further out (was 9 / 4.5) */   /* 0.12.203 (Kyle): the shotgun's wire covers its lane and the lanes either side, 125px out */   /* 0.12.156 (Kyle): a wider trigger zone (was 6.7 / 3.3) */   /* 0.12.64 (Kyle): 40px wide in its lane, 20px wide one lane up/down (defusers work from 27px out, safely outside it) */
         if(h.defuse&&h.defuse.M===M)continue;
         if(!M.spotted&&!M.dodged){M.dodged=1;}
         if(!M.spotted||this.rng()<dt*8){this.mineBoom(M);break;}}}   /* 0.12.156: a spotted mine still goes off almost at once if you step on it (was ~2 a second) */
@@ -4811,7 +4812,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
     /* 0.12.157 (Kyle): an enemy rust mine is 2d4+4 (+5% a stage), 24 world px blast (72 screen px), full damage in the inner third, 60% out to the edge.
        A CLUSTER mine pops for 2d4+2 in a 30-50 screen px blast and throws 5-6 bomblets 50-150 screen px out either side (random lanes too);
        each arcs, lands, and goes off 0.25s later for 2d4+2 in its own 30-50 screen px blast. Our own planted mines are unchanged (4d4 x who set it). */
-    const sc=M.owner?M.mult:(1+.05*(this.st.n-1));
+    const sc=M.owner?M.mult:(1+.05*(this.st.n-1))*TRAP_DMG;
     if(M.shotgun&&!M.owner){this._noDodge=1;try{this.shotgunFire(M,sc);}finally{this._noDodge=0;}return;}
     if(M.cluster&&!M.owner){const R=15+this.rng()*10;   /* 0.12.267 (Kyle): bigger blasts, x1.5 (45-75 screen px) */this.blastAt(M.x,M.gy,R,R*.45,(this.rollDice([2,4])+2)*sc,null,0,1);
       const n=5+(this.rng()<.5?1:0);for(let i=0;i<n;i++){const dir=this.rng()<.5?-1:1,dx=dir*(16.7+this.rng()*33.3),dl=Math.floor(this.rng()*3)-1,l=Math.max(0,Math.min(LANES.length-1,(M.l!=null?M.l:2)+dl));
@@ -5359,7 +5360,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
   /* 0.12.156 (Kyle): heroes don't walk onto a SPOTTED enemy mine: in its lane they stop 11 px short (the trigger reaches 9), one lane over
      they keep 6 px clear. Whoever is defusing it, leaping or jetting is exempt. Unspotted mines still catch them. */
   mineClamp(h){if(!this.mines||h.leap||h.jet||h.perch||h.dog&&false)return;const gy=h.gy;if(gy==null)return;
-    for(const M of this.mines){if(M.owner||!M.armed||!M.spotted)continue;if(h.defuse&&h.defuse.M===M)continue;const dz=Math.abs(gy-M.gy);const R=dz<=3.5?11:dz<=11.5?6:0;if(!R)continue;
+    for(const M of this.mines){if(M.owner||!M.armed||!M.spotted)continue;if(h.defuse&&h.defuse.M===M)continue;const dz=Math.abs(gy-M.gy);const R=dz<=3.5?14:dz<=11.5?8:0;if(!R)continue;   /* 0.12.651: kept clear of the wider trigger (was 11 / 6) */
       if(h.building&&h.walkTo==null)continue;const hx=this.heroX(h),d=hx-M.x;if(Math.abs(d)<R){h.x+=(d>=0?R-d:-R-d);}}}
   /* 0.12.641 (Kyle): summons that walk (Snappy!, paint slimes, portraits and shadow clones, Spider_Bots) can't stand inside cars and rocks either:
      pushed out like heroes, and when one is in the way they step to the nearest clear lane to get round it */
