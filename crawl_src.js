@@ -5422,10 +5422,10 @@ function radioForecast(run){const st=CFG.stage(run.stage,run.prestige);const n=s
   const base=waveSizes(n).reduce((a,v)=>a+v,0);
   const foes=Math.round(base*scoutMods({scoutNow:run.scoutPick,scoutTier:upgT(run,'tower')}).foes+WOLVES_PER_STAGE(n));return {waves:WAVES_PER_STAGE,foes,wolves:n>=2,firemen:n>=3};}
 function scoutRoll(run){const t=upgT(run,'tower');if(!t)return null;const k=Object.keys(SCOUT).filter(id=>!(SCOUT[id].min>t)).sort(()=>Math.random()-.5);return k.slice(0,[0,3,4,5,6][Math.min(4,t)]);}   /* 0.12.539: more reports to choose from */
-function takeFocus(run,slot,k){if(!upgT(run,'medcab'))return 'no';if(k==='robot')return 'no';if((slot.meds||0)<1)return 'meds';const cr=run.heroes[k].carry=run.heroes[k].carry||{kit:[]};if(cr.focus)return 'has';cr.focus=1;slot.meds--;return 'ok';}
+function takeFocus(run,slot,k){if(!upgT(run,'medcab'))return 'no';if(MECH_KEYS.has(k))return 'no';if((slot.meds||0)<1)return 'meds';const cr=run.heroes[k].carry=run.heroes[k].carry||{kit:[]};if(cr.focus)return 'has';cr.focus=1;slot.meds--;return 'ok';}
 const STILL_FOOD=[3,2.5,2,2];   /* 0.12.456 (Kyle): 3 food + 3 water a jar, down to 2 + 2 */   /* 0.12.252 (Kyle): food per jar by tier (plus 1 water); no per-camp cap, one jar per hero */
 function brewCourage(run,k){const t=upgT(run,'still');if(!t)return 'no';const cost=STILL_FOOD[t-1];if((run.food||0)<cost-1e-9)return 'food';if((run.water||0)<cost-1e-9)return 'water';   /* 0.12.251 (Kyle): fruit AND liquid: tier I 2 food + 1 water, tier II 1 food + 1 water */
-  if(k==='robot')return 'no';const cr=run.heroes[k].carry=run.heroes[k].carry||{kit:[]};if(cr.courage)return 'has';cr.courage=1;run.food=Math.round((run.food-cost)*2)/2;run.water=Math.round((run.water-cost)*2)/2;run.brewN=(run.brewN||0)+1;return 'ok';}
+  if(MECH_KEYS.has(k))return 'no';const cr=run.heroes[k].carry=run.heroes[k].carry||{kit:[]};if(cr.courage)return 'has';cr.courage=1;run.food=Math.round((run.food-cost)*2)/2;run.water=Math.round((run.water-cost)*2)/2;run.brewN=(run.brewN||0)+1;return 'ok';}
 const TRIAGE={med:[15,13,11],bat:[12,10,8],defib:[25,22,19],max:[1,1,2]};
 /* 0.12.296 (Kyle, Tarkov-style): INJURIES. Going down or taking a huge hit can leave a lasting injury that sticks for whole stages
    (it ticks down one stage at a time, starting after the stage you got it in) unless you treat it with the right item at camp.
@@ -5456,7 +5456,7 @@ function injApply(h,id,sign){const s=sign||1;if(id==='leg'){h.mvMul=(h.mvMul||1)
 function repairCost(run,id){const I=INJURY[id];return I&&I.cost?Math.ceil(I.cost*(run.team.includes('eng')?.5:1)):0;}
 function repairInjury(s,run,k,id){const H=run.heroes[k];if(!H||!H.inj)return 'no';const i=H.inj.findIndex(x=>x.id===id);if(i<0)return 'clean';const c=repairCost(run,id);if((s.parts||0)<c)return 'parts';s.parts-=c;H.inj.splice(i,1);return 'ok';}
 function treatInjury(run,k,med){const H=run.heroes[k];if(!H)return 'no';run.med=run.med||{};if(!(run.med[med]>0))return 'none';const L=H.inj||[];
-  if(med==='pills'){if(k==='robot')return 'clean';const had=L.filter(x=>!INJURY[x.id].robot).length;H.inj=L.filter(x=>x.id!=='concuss');if(!had)return 'clean';if(H.inj.length)H.numb=1;run.med.pills--;return 'ok';}
+  if(med==='pills'){if(MECH_KEYS.has(k))return 'clean';const had=L.filter(x=>!INJURY[x.id].robot).length;H.inj=L.filter(x=>x.id!=='concuss');if(!had)return 'clean';if(H.inj.length)H.numb=1;run.med.pills--;return 'ok';}
   const i=L.findIndex(x=>INJURY[x.id]&&INJURY[x.id].fix===med);if(i<0)return 'clean';L.splice(i,1);run.med[med]--;return 'ok';}
 function injTick(run){for(const k of run.team){const H=run.heroes[k];if(!H)continue;H.numb=0;if(!H.inj)continue;for(const x of H.inj){if(x.fresh)x.fresh=0;else x.st--;}H.inj=H.inj.filter(x=>x.st>0);}}
 /* ======================================================================= 0.12.106 (Kyle) TALENTS: the level-up revamp
@@ -5800,9 +5800,9 @@ function haggleOf(s,run){const n=run.team.filter(k=>slotHasIP(s.heroes[k],'haggl
 /* back at camp after a cleared stage: the camp's own systems run once, then the player feeds whoever is still hungry */
 function campArrive(s,run){if(run.campAt===run.stage)return [];run.campAt=run.stage;const log=[];
   run.food=run.food||0;run.water=run.water||0;s.parts=s.parts||0;run.fed={};run.triageN=0;run.brewN=0;run.upgBought=0;run.picked=[];run.offers=campOffers(run);if(run.reroll!=null){if(run.reroll>0&&!(run.rerolls>=1))run.rerolls=1;delete run.reroll;delete run.rerollWait;}   /* 0.12.277 (Kyle): one shared reroll for camp offers and level-up picks; old saves fold their camp reroll in */   /* 0.12.188 (Kyle): one camp-pick reroll; after you use it, it comes back 2 camps later */run.scoutOffers=scoutRoll(run);run.scoutPick=null;
-  run.needFeed0=(run.needFeed||[]).slice();const hungry=(run.needFeed||[]).filter(k=>run.team.includes(k)&&k!=='robot');run.needFeed=hungry;
+  run.needFeed0=(run.needFeed||[]).slice();const hungry=(run.needFeed||[]).filter(k=>run.team.includes(k)&&!MECH_KEYS.has(k));run.needFeed=hungry;
   for(const k of hungry){const hv=run.heroes[k];if(!hv||hv.dead)continue;hv.hunger=Math.min(3,(hv.hunger||0)+1);hv.thirst=Math.min(3,(hv.thirst||0)+1);}   /* 0.12.72 Hunger & Thirst */
-  if(run.team.includes('robot')&&(run.needFeed0||[]).includes('robot')){const hv=run.heroes.robot;   /* only after a stage he actually ran (not on the first camp of a new game) */if(hv&&!hv.dead){hv.hunger=Math.min(3,(hv.hunger||0)+1);hv.thirst=hv.hunger;}}   /* 0.12.342 (Kyle): the Warhound wears down every camp; spare parts are his food and water */
+  for(const mk of MECH_KEYS)if(run.team.includes(mk)&&(run.needFeed0||[]).includes(mk)){const hv=run.heroes[mk];   /* 0.12.626 (Kyle): Brood Bot wears down like the Warhound */   /* only after a stage he actually ran (not on the first camp of a new game) */if(hv&&!hv.dead){hv.hunger=Math.min(3,(hv.hunger||0)+1);hv.thirst=hv.hunger;}}   /* 0.12.342 (Kyle): the Warhound wears down every camp; spare parts are his food and water */
   const g=upgT(run,'garden');if(g){const n=g===1?(Math.random()<.5?1:0):g===2?1:2;if(n){run.food+=n;log.push(`🌱 Garden: +${n} food`);}}
   const r=upgT(run,'rain');if(r){const n=r===1?(Math.random()<.5?1:0):1;if(n){run.water+=n;log.push(`🛢️ Rain Barrels: +1 water`);}}
   if(upgT(run,'kennel')){const kc=[2,2,1.5,1.5,1,1][upgT(run,'kennel')-1]||1;const f0=run.food||0,w0=run.water||0;run.food=Math.max(0,Math.round((f0-kc)*2)/2);run.water=Math.max(0,Math.round((w0-kc)*2)/2);   /* 0.12.456 (Kyle): 2 food + 2 water a camp, down to 1 + 1 */log.push(`🐕 Feeding the doggos: -${f0-run.food} food, -${w0-run.water} water`);}   /* 0.12.204 (Kyle): the kennel eats 0.5 food and 0.5 water every camp */
@@ -5818,21 +5818,21 @@ function campArrive(s,run){if(run.campAt===run.stage)return [];run.campAt=run.st
 const HUNGER={names:['Satiated','Hungry','Very Hungry','Starving'],heal:[0,.15,.3,.5],spd:[0,.06,.13,.22],acc:[0,2,5,9],hp:[0,.1,.2,.35]};
 const THIRST={names:['Quenched','Parched','Mildly Dehydrated','Severely Dehydrated'],perc:[0,2,4,7],think:[0,1,2,4],slow:[1,1.15,1.35,1.65],drain:[0,.0004,.001,.002]};
 function needsOf(run,k){const hv=run.heroes&&run.heroes[k];return {h:(hv&&hv.hunger)||0,t:(hv&&hv.thirst)||0};}
-function missingOf(run,k){if(!run.team.includes(k))return 0;const n=needsOf(run,k);return k==='robot'?n.h:n.h+n.t;}
+function missingOf(run,k){if(!run.team.includes(k))return 0;const n=needsOf(run,k);return MECH_KEYS.has(k)?n.h:n.h+n.t;}
 /* 0.12.342 (Kyle) WARHOUND UPKEEP: 1 spare part per wear tier. Left worn he gets the full hunger AND thirst penalties for that tier. */
 const BOT_WEAR=['Tuned Up','Worn','Rattling','Breaking Down'];
-function maintainBot(s,run){const hv=run.heroes.robot;if(!hv||hv.dead||!(hv.hunger>0)||(s.parts||0)<1)return false;s.parts--;hv.hunger--;hv.thirst=hv.hunger;return true;}
-function feedUnit(run,k,what){if(k==='robot')return false;const hv=run.heroes[k];if(!hv||hv.dead)return false;const key=what==='water'?'thirst':'hunger';if(!(hv[key]>0))return false;
+function maintainBot(s,run,k){const hv=k?run.heroes[k]:[...MECH_KEYS].map(m=>run.team.includes(m)&&run.heroes[m]).find(h=>h&&!h.dead&&h.hunger>0);if(!hv||hv.dead||!(hv.hunger>0)||(s.parts||0)<1)return false;s.parts--;hv.hunger--;hv.thirst=hv.hunger;return true;}
+function feedUnit(run,k,what){if(MECH_KEYS.has(k))return false;const hv=run.heroes[k];if(!hv||hv.dead)return false;const key=what==='water'?'thirst':'hunger';if(!(hv[key]>0))return false;
   if(what==='water'){if(run.water<1)return false;run.water-=1;}else{const cost=upgT(run,'smoker')?.5:1;if(run.food<cost-1e-9)return false;run.food=Math.round((run.food-cost)*2)/2;}
   hv[key]=Math.max(0,hv[key]-(upgT(run,what==='water'?'purifier':'kitchen')?2:1));return true;}
 /* Feed all: spends what's in the pack on whoever needs it most: the worst tiers first, then lowest HP; never wastes a ration on someone who's fine */
 /* 0.12.394 (Kyle) EXTRA RATIONS (camp): a real meal for the hurt. Every injured (flesh-and-blood) hero who gets one has every injury knocked
    down a stage (gone at 0). Costs 2 food + 2 water a hero (feeding is 1 of each). Whoever you can't afford goes without. */
 const RATION_COST={food:2,water:2};
-function rationsOf(run){return run.team.filter(k=>k!=='robot'&&run.heroes[k]&&!run.heroes[k].dead&&((run.heroes[k].inj||[]).length||(run.heroes[k].hpf!=null&&run.heroes[k].hpf<.999)));}
+function rationsOf(run){return run.team.filter(k=>!MECH_KEYS.has(k)&&run.heroes[k]&&!run.heroes[k].dead&&((run.heroes[k].inj||[]).length||(run.heroes[k].hpf!=null&&run.heroes[k].hpf<.999)));}
 function extraRations(run){let n=0;for(const k of rationsOf(run)){if((run.food||0)<RATION_COST.food-1e-9||(run.water||0)<RATION_COST.water)break;run.food=Math.round((run.food-RATION_COST.food)*2)/2;run.water-=RATION_COST.water;
     const hv=run.heroes[k];hv.hpf=Math.min(1,(hv.hpf==null?1:hv.hpf)+.5);for(const I of (hv.inj||[]))I.st-=1;hv.inj=(hv.inj||[]).filter(I=>I.st>0);n++;}return n;}   /* 0.12.456 (Kyle): a real meal heals 50% of their life too */
-function feedAll(run){let n=0;for(let guard=0;guard<40;guard++){const L=run.team.filter(k=>k!=='robot'&&run.heroes[k]&&!run.heroes[k].dead&&missingOf(run,k));if(!L.length)break;
+function feedAll(run){let n=0;for(let guard=0;guard<40;guard++){const L=run.team.filter(k=>!MECH_KEYS.has(k)&&run.heroes[k]&&!run.heroes[k].dead&&missingOf(run,k));if(!L.length)break;
     const pick=(key)=>L.filter(k=>run.heroes[k][key]>0).sort((a,b)=>(run.heroes[b][key]-run.heroes[a][key])||((run.heroes[a].hpf==null?1:run.heroes[a].hpf)-(run.heroes[b].hpf==null?1:run.heroes[b].hpf)))[0];
     const a=pick('hunger'),b=pick('thirst');let did=0;if(a&&feedUnit(run,a,'food')){n++;did=1;}if(b&&feedUnit(run,b,'water')){n++;did=1;}if(!did)break;}return n;}
 /* leaving camp: Hunger takes its bite out of their HP for the next stage (Thirst works during the stage) */
@@ -6279,6 +6279,15 @@ const TIER5={
 const ULT7_CD={brickhouse:70,rez:90,knives:55,aegis:70,hound:60,driveby:60,aerial:65,bigone:65};   /* 0.12.500 (Kyle): every ultimate has its own cooldown */
 const ULT7={edward:{0:['Brick_House','🧱','brickhouse'],2:['Back_On_Your_Feet','🙌','rez']},seekyle:{1:['Knife_Storm','🔪','knives']},knight:{0:['Aegis_Of_The_Crimson','🛡️','aegis'],1:['Crimson_Hound','🐺','hound']},
  teeg:{2:['Drive_By','🚗','driveby']},robot:{0:['Aerial_Assault','🛩️','aerial']},jp:{1:['The_Big_One','🐋','bigone']}};
+/* 0.12.626 (Kyle): Falconer and Painter tooltips */
+Object.assign(ABIL_DESC,{talon:'Talon_the_Falcon · Passive. His falcon flies with him and dives a zombie within about 170px every 3.2s (2-4 damage). The zombie it hits is marked (takes 12% more damage for 4s) and bleeds. Talon has 45 HP; if he gets clawed down he flies back 18s later.',
+  dive:'Talon_Dive · 32 energy · 12s. Talon dives 3 zombies in a row (up to 200px away), each for 2-6 damage, stunning each one for 0.5s.',
+  pbolt:'Piercing_Bolt · 36 energy · 11s. A heavy crossbow bolt down his lane (up to 260px): 2-6 damage to up to 3 zombies in its path, knocking them back.',
+  paintally:'Living_Portrait · 34 energy · 16s. She paints a rainbow copy of a teammate that fights beside them for 9s. It hits like a weaker copy of them, slows what it hits, and its damage counts as hers. Ranged teammates\' portraits shoot.',
+  snappy:'Sketch_Snappy! · 38 energy · 22s. She paints Snappy!, a three-headed snapping plant, out of a paint swirl. Snappy! has 70 HP, bites anything in reach every 1.1s for 2-4 magic damage that slows it 40%, and soaks hits for 14s before it wilts.',
+  splash:'Color_Splash · 24 energy · 8s. A sweeping brush stroke sends a wave of paint out in front of her: 2-6 magic damage to everything it hits, slowing them 25% for 2s.',
+  partillery:'Paint_Artillery · 40 energy · 18s. She lobs a big block of paint high into the air at a pack up to 230px away. It splats over a wide area for 2-4 magic damage and a 20% slow, and 4 droplets fly off and turn into paint slimes (like Muse).',
+  muse:'Muse · Passive. Her hits have a 15% chance to fling off a paint droplet that becomes a little paint slime (6 at most, each lives 10s). Slimes inch toward her nearest paint summon, lunging through zombies on the way, and merge into it: it heals 12% and gets +15% damage and attack speed for 5s. With no summon out, slimes wiggle and dash-attack zombies for tiny damage.'});
 Object.assign(ABIL_DESC,{flask:'Volatile_Flask · 30 energy · 13s. She lobs a big unstable flask at the thickest pack: 1.4x her damage to everything in the splash, plus a random brew: fire (burns), acid (eats at them over 5s), frost (50% slower for 3s) or thunder (stunned 1s).',
   panacea:'Panacea_Mist · 35 energy · 23s. A cloud of healing mist: everyone within 180px of her heals 12% of their max HP and is cleared of bleeds, poison and slows. (Machines like the Warhound get nothing.)',
   brew:'Rapid_Brew · 20 energy · 34.5s. She brews on the run when 3+ zombies are close: her Volatile_Flask is ready again at once, she throws 25% faster for 8s, and every potion she has equipped is ready again and 30% stronger for 8s.',
