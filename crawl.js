@@ -6514,11 +6514,12 @@ const EV_EVERY=3,EV_MAJOR=10;
 function eventKind(cleared){return cleared%EV_MAJOR===0?'major':cleared%EV_EVERY===0?'normal':null;}
 function evCtx(s,run){const st=CFG.stage(run.stage,run.prestige);const T=run.team;const inj=T.reduce((a,k)=>a+((run.heroes[k]&&run.heroes[k].inj)||[]).length,0);
   const hungry=T.filter(k=>run.heroes[k]&&((run.heroes[k].hunger||0)>0||(run.heroes[k].thirst||0)>0)).length;
-  return {s,run,T,city:st.biome&&st.biome.id==='city',gold:s.gold||0,parts:s.parts||0,food:run.food||0,water:run.water||0,inj,hungry,falls:run.falls||0,
+  return {sc:Math.min(3,1+Math.max(0,(run.stage||1)-1)*.04+(run.prestige||0)*.25),s,run,T,city:st.biome&&(st.biome.id==='city'||st.biome.id==='qz'),gold:s.gold||0,parts:s.parts||0,food:run.food||0,water:run.water||0,inj,hungry,falls:run.falls||0,
     has:k=>T.includes(k),low:(run.food||0)+(run.water||0)<3,rich:(s.gold||0)>=250,hurt:T.filter(k=>run.heroes[k]&&(run.heroes[k].hpf==null?1:run.heroes[k].hpf)<.6).length};}
 /* ---- effect helpers (all return a short log line) ---- */
 const EVX={
   give(c,o){const L=[];const s=c.s,run=c.run;
+    if(o.gold>0&&!o.raw)o.gold=Math.round(o.gold*(c.sc||1));if(o.parts>0&&!o.raw)o.parts=Math.round(o.parts*(c.sc||1));   /* 0.12.614 (Kyle): event rewards grow the deeper you are */
     if(o.gold){s.gold=Math.max(0,(s.gold||0)+o.gold);L.push((o.gold>0?'+':'')+o.gold+' gold');}
     if(o.parts){s.parts=Math.max(0,(s.parts||0)+o.parts);L.push((o.parts>0?'+':'')+o.parts+' spare parts');}
     if(o.food){run.food=Math.max(0,(run.food||0)+o.food);L.push((o.food>0?'+':'')+o.food+' food');}
@@ -6538,7 +6539,9 @@ const EVX={
   perm(c,o,why){const P=c.run.evPerm=c.run.evPerm||{why:[]};for(const [k,v] of Object.entries(o))P[k]=(P[k]||1)*v;if(why)P.why.push(why);return 'for the rest of the run: '+why;},
   rnd(a){return a[Math.floor(Math.random()*a.length)];},
   pick(c){return EVX.rnd(c.T.filter(k=>!(c.run.heroes[k]&&c.run.heroes[k].dead)));},
-  roll(p,c){const lk=c.T.reduce((a,k)=>a+((c.s.heroes[k]&&c.s.heroes[k].insp&&INSP[c.s.heroes[k].insp]&&INSP[c.s.heroes[k].insp].mod&&INSP[c.s.heroes[k].insp].mod.luck)||0),0);return Math.random()<Math.min(.95,p+lk*.004);}};
+  roll(p,c){const lk=c.T.reduce((a,k)=>a+((c.s.heroes[k]&&c.s.heroes[k].insp&&INSP[c.s.heroes[k].insp]&&INSP[c.s.heroes[k].insp].mod&&INSP[c.s.heroes[k].insp].mod.luck)||0),0);
+    const need=Math.min(.95,p+lk*.004),v=Math.random(),ok=v<need;(EVX._rolls=EVX._rolls||[]).push({need,v,ok});return ok;},   /* 0.12.614: every roll is shown on the results screen */
+  later(c,o,why){c.run.evNext2=Object.assign({},c.run.evNext2||{},o,{why:[...((c.run.evNext2&&c.run.evNext2.why)||[]),why]});return 'the stage after: '+why;}};
 const nm=k=>heroDef(k)?heroDef(k).name:k;
 /* each choice: t = button text, d = what it does (shown under the button), need(c) -> false or a reason it can't be picked, fx(c) -> log line */
 const EVENTS=[
@@ -6554,7 +6557,7 @@ const EVENTS=[
       {t:'Wave him off',d:'Nothing happens.',fx:()=>'he shrugs and pushes his cart on'}]},
  {id:'raiders',icon:'🏴',title:'Raiders Want a Toll',w:c=>(c.rich?3:.8)*(c.gold>=50?1:.2),text:()=>'Three armed survivors block the road. "Nice gear. Pay up, or we take it from whoever we drop."',
   ch:[{t:'Pay the toll',d:'Lose 30% of your gold.',fx:c=>EVX.give(c,{gold:-Math.round(c.gold*.3)})},
-      {t:'Fight them',d:'Keep your gold. 50/50: win and take theirs (+60 gold), or everyone takes a beating (-30% HP).',fx:c=>EVX.roll(.5,c)?'you ran them off: '+EVX.give(c,{gold:60}):'they hit hard before running: '+EVX.hp(c,-.3)},
+      {t:'Fight them',d:'Keep your gold. 50%: win and take theirs (+90 gold, +1 Lucky Die). Fail: everyone -35% HP and one of you is injured.',fx:c=>EVX.roll(.5,c)?'you ran them off: '+EVX.give(c,{gold:90,lucky:1}):'they hit hard before running: '+EVX.hp(c,-.35)+'; '+EVX.injure(c,EVX.pick(c))},
       {t:'Take the long way around',d:'Next stage: 15% more zombies, but they never find you.',fx:c=>EVX.next(c,{foes:1.15},'15% more zombies (the long way)')}]},
  {id:'stranger',icon:'🩸',title:'A Bitten Stranger',w:c=>1,text:()=>'A woman sits against a wall, pressing a rag to her arm. "It\'s not a bite. I swear it\'s not a bite." She has a full backpack.',
   ch:[{t:'Patch her up',d:'Costs 1 Hemostat or 8 spare parts. She gives you her pack: +2 food, +2 water, +1 Lucky Die.',need:c=>!((c.run.med&&c.run.med.hemo)>0)&&c.parts<8&&'Need a Hemostat or 8 spare parts',fx:c=>{if(c.run.med&&c.run.med.hemo>0)c.run.med.hemo--;else c.s.parts-=8;return 'she thanks you: '+EVX.give(c,{food:2,water:2,lucky:1});}},
@@ -6626,9 +6629,35 @@ const EVENTS=[
   ch:[{t:'Drink up and fill the bottles',d:'+3 water. 25% chance it\'s bad: next stage everyone deals 6% less damage.',fx:c=>{let L=EVX.give(c,{water:3});if(!EVX.roll(.75,c))L+='; '+EVX.next(c,{dmg:.94},'-6% damage (bad water)');return L;}},
       {t:'Boil it first (1 spare part for fuel)',d:'+2 water, no risk.',need:c=>c.parts<1&&'Need 1 spare part',fx:c=>EVX.give(c,{parts:-1,water:2})}]},
  {id:'gambler',icon:'🎲',title:'The Dice Man',w:c=>(c.s.lucky||0)>0?1.5:1,text:()=>'A man in a stained suit sits on a crate, rolling dice. "Double or nothing, friend? The dead don\'t play, so I get bored."',
-  ch:[{t:'Bet 50 gold',d:'50/50: win 100 gold or lose the 50.',need:c=>c.gold<50&&'Not enough gold',fx:c=>EVX.roll(.5,c)?EVX.give(c,{gold:50}):EVX.give(c,{gold:-50})},
+  ch:[{t:'Bet 50 gold',d:'50/50: win 100 gold or lose the 50.',need:c=>c.gold<50&&'Not enough gold',fx:c=>EVX.roll(.5,c)?EVX.give(c,{gold:50,raw:1}):EVX.give(c,{gold:-50})},
+      {t:'Bet half of everything',d:'40%: double half your gold. Fail: lose that half.',need:c=>c.gold<40&&'Not enough gold',fx:c=>{const h=Math.round(c.gold/2);return EVX.roll(.4,c)?EVX.give(c,{gold:h,raw:1}):EVX.give(c,{gold:-h});}},
       {t:'Bet a Lucky Die',d:'50/50: win 2 more or lose it.',need:c=>!((c.s.lucky||0)>0)&&'No Lucky Dice',fx:c=>EVX.roll(.5,c)?EVX.give(c,{lucky:2}):EVX.give(c,{lucky:-1})},
       {t:'Pass',d:'Nothing happens.',fx:()=>'he laughs'}]},
+
+ /* ---------- 0.12.614 (Kyle) harder-hitting events: bigger swings, real risks ---------- */
+ {id:'mall',icon:'🧱',title:'The Barricaded Mall',w:c=>c.city?1.6:.7,text:()=>'Shopping carts welded into a wall across the mall entrance. Spray paint: "WE HAVE FOOD. WE HAVE GUNS. KEEP WALKING." Something big is banging on the inside of the loading dock.',
+  ch:[{t:'Storm the barricade',d:'55%: you take the place (+120 gold, +3 food, +2 Lucky Dice). Fail: two of you get hurt badly (injuries) and everyone -30% HP.',fx:c=>{if(EVX.roll(.55,c))return 'the mall is yours: '+EVX.give(c,{gold:120,food:3,lucky:2});const a=EVX.pick(c);let L=EVX.injure(c,a);const b=c.T.filter(k=>k!==a&&!(c.run.heroes[k]&&c.run.heroes[k].dead))[0];if(b)L+='; '+EVX.injure(c,b);return 'they were ready for you: '+L+'; '+EVX.hp(c,-.3);}},
+      {t:'Bargain at the wall',d:'Costs 1 food and 1 water. They point you to a safe road: next stage 20% fewer zombies, +1 reroll.',need:c=>(c.food<1||c.water<1)&&'Need 1 food and 1 water',fx:c=>EVX.give(c,{food:-1,water:-1,reroll:1})+'; '+EVX.next(c,{foes:.8},'20% fewer zombies (safe road)')},
+      {t:'Keep walking',d:'Nothing happens.',fx:()=>'you keep walking'}]},
+ {id:'scratch',icon:'🦠',title:'One of You Was Scratched',w:c=>c.run.stage>4?1.3:.4,text:c=>'After the last fight, a thin red line on the arm. Nobody says the word. Everybody is thinking it.',
+  ch:[{t:'Burn it out now',d:'Whoever it is gets a Deep Wound, but there is no chance it turns.',fx:c=>EVX.injure(c,EVX.pick(c),'wound')+' (burned it out)'},
+      {t:'Treat it (1 Hemostat or 1 Painkillers)',d:'Clean and safe.',need:c=>!((c.run.med&&(c.run.med.hemo>0||c.run.med.pills>0)))&&'Need a Hemostat or Painkillers',fx:c=>{const m=c.run.med;if(m.hemo>0){m.hemo--;return 'used a Hemostat, it\'s clean';}m.pills--;return 'used Painkillers, it\'s clean';}},
+      {t:'Watch and wait',d:'60%: it was nothing. Fail: the fever hits: everyone -35% HP and next stage the team takes 15% more damage.',fx:c=>EVX.roll(.6,c)?'it was just a scratch':'the fever hits: '+EVX.hp(c,-.35)+'; '+EVX.next(c,{taken:1.15},'15% more damage taken (fever)')}]},
+ {id:'redmoon',icon:'🌕',title:'A Red Moon Rising',w:c=>c.run.stage>6?1.2:.3,text:()=>'The moon comes up the color of a fresh wound. Every dead thing for miles starts walking toward it. Toward you.',
+  ch:[{t:'Fight under it',d:'Next stage: 25% more zombies that hit 20% harder, but double gold piles and +75% XP.',fx:c=>EVX.next(c,{foes:1.25,zdmg:1.2,gold:2,xp:1.75},'25% more zombies, +20% zombie damage, 2x gold, +75% XP')},
+      {t:'Hide and wait for dawn',d:'Costs 2 food and 2 water. Nothing else.',need:c=>(c.food<2||c.water<2)&&'Need 2 food and 2 water',fx:c=>EVX.give(c,{food:-2,water:-2})}]},
+ {id:'sniper',icon:'🎯',title:'Pinned by a Sniper',w:c=>c.city?1.3:.9,text:c=>'A crack from a rooftop and '+nm(EVX.pick(c))+' hits the dirt. Another shot sparks off the car you\'re hiding behind.',
+  ch:[{t:'Rush the building',d:'Everyone -15% HP getting there. 50%: you take his rifle (for the rest of the run +5% damage). Fail: one of you takes a bullet (injury).',fx:c=>{let L=EVX.hp(c,-.15);return L+'; '+(EVX.roll(.5,c)?'got him: '+EVX.perm(c,{dmg:1.05},'+5% damage (his rifle)'):'he got one of you first: '+EVX.injure(c,EVX.pick(c),'arm'));}},
+      {t:'Smoke and crawl out (3 spare parts)',d:'Safe, but slow: next stage -8% move speed.',need:c=>c.parts<3&&'Need 3 spare parts',fx:c=>EVX.give(c,{parts:-3})+'; '+EVX.next(c,{mv:.92},'-8% move speed')},
+      {t:'Wait for nightfall',d:'Costs 1 food and 1 water. Next stage starts with an ambush.',need:c=>(c.food<1||c.water<1)&&'Need 1 food and 1 water',fx:c=>EVX.give(c,{food:-1,water:-1})+'; '+EVX.next(c,{ambush:1},'an ambush at the start')}]},
+ {id:'bigone',icon:'🧬',title:'Something Bigger',w:c=>c.run.stage>5?1.2:.4,text:()=>'Footprints twice the size of a man\'s, pressed deep into the mud. A car nearby has been folded in half.',
+  ch:[{t:'Hunt it',d:'Next stage: zombies hit 15% harder and there are 10% more, but double XP and 50% more gold.',fx:c=>EVX.next(c,{zdmg:1.15,foes:1.1,xp:2,gold:1.5},'tougher zombies, 2x XP, +50% gold')},
+      {t:'Set a trap (6 spare parts)',d:'Next stage: 15% fewer zombies and +25% XP.',need:c=>c.parts<6&&'Need 6 spare parts',fx:c=>EVX.give(c,{parts:-6})+'; '+EVX.next(c,{foes:.85,xp:1.25},'15% fewer zombies, +25% XP')},
+      {t:'Steer well clear',d:'The long way eats your supplies: -2 food.',fx:c=>EVX.give(c,{food:-Math.min(2,c.food)})||'you go the long way'}]},
+ {id:'choir',icon:'🕯️',title:'The Hollow Choir',w:c=>1,text:()=>'Robed survivors chant around a pit full of the dead, swaying in time. Their leader smiles with too many teeth. "Bleed with us, and the dead will fear you."',
+  ch:[{t:'Take the blood pact',d:'For the rest of the run: +8% damage, but the team takes 5% more damage.',fx:c=>EVX.perm(c,{dmg:1.08,taken:1.05},'+8% damage, +5% damage taken (blood pact)')},
+      {t:'Rob their altar',d:'60%: +2 Lucky Dice and 80 gold. Fail: they curse you: everyone -25% HP and next stage 20% more zombies.',fx:c=>EVX.roll(.6,c)?'you got away with it: '+EVX.give(c,{lucky:2,gold:80}):'the choir screams: '+EVX.hp(c,-.25)+'; '+EVX.next(c,{foes:1.2},'20% more zombies (cursed)')},
+      {t:'Back away slowly',d:'Nothing happens.',fx:()=>'the chanting follows you for a mile'}]},
  /* ---------- MAJOR (every 10th stage) ---------- */
  {id:'m_outpost',major:1,icon:'🏰',title:'The Outpost',w:c=>1,text:()=>'A walled-off survivor outpost. Real beds, a mess hall, guards on the wall. They\'ll let you in, but nothing\'s free.',
   ch:[{t:'Rest and resupply',d:'Everyone back to full HP, everyone fed, +3 food, +3 water.',fx:c=>EVX.hp(c,1)+'; '+EVX.feed(c,3)+'; '+EVX.give(c,{food:3,water:3})},
@@ -6650,6 +6679,15 @@ const EVENTS=[
   ch:[{t:'Clear the convoy',d:'Everyone -25% HP. +200 gold, +20 spare parts.',fx:c=>EVX.hp(c,-.25)+'; '+EVX.give(c,{gold:200,parts:20})},
       {t:'Grab the lead truck\'s crates and go',d:'+80 gold, +8 spare parts, +2 food.',fx:c=>EVX.give(c,{gold:80,parts:8,food:2})},
       {t:'Siphon the fuel tanks',d:'For the rest of the run: camp gets +2 spare parts every time you come back... starting next camp.',fx:c=>{c.run.evPerm=c.run.evPerm||{why:[]};c.run.evPerm.partsCamp=(c.run.evPerm.partsCamp||0)+2;c.run.evPerm.why.push('+2 spare parts every camp');return 'for the rest of the run: +2 spare parts every camp';}}]},
+
+ {id:'m_overpass',major:1,icon:'🏚️',title:'The Collapsing Overpass',w:c=>c.city?1.5:1,text:()=>'The only road across the river is an overpass with half its supports gone. It groans every time the wind blows. The horde is twenty minutes behind you.',
+  ch:[{t:'Sprint across',d:'Each of you rolls: 70% to make it clean, otherwise an injury. Then +60 gold from a wrecked armored car on the far side.',fx:c=>{const L=[];for(const k of c.T){if(c.run.heroes[k]&&c.run.heroes[k].dead)continue;if(!EVX.roll(.7,c))L.push(EVX.injure(c,k));}return (L.length?L.join('; '):'everyone made it')+'; '+EVX.give(c,{gold:60});}},
+      {t:'Rope your way over (8 spare parts)',d:'Safe. Next stage -10% move speed (rope burns).',need:c=>c.parts<8&&'Need 8 spare parts',fx:c=>EVX.give(c,{parts:-8})+'; '+EVX.next(c,{mv:.9},'-10% move speed')},
+      {t:'Detour upriver',d:'The horde catches up: next stage AND the one after have 15% more zombies.',fx:c=>EVX.next(c,{foes:1.15},'15% more zombies')+'; '+EVX.later(c,{foes:1.15},'15% more zombies')}]},
+ {id:'m_arena',major:1,icon:'👹',title:'The Warlord\'s Arena',w:c=>c.rich?1.6:1,text:()=>'A stadium turned fortress. A man in a crown of rebar watches from the box seats. "Fight my champions for my crowd and walk away rich. Or pay, like everyone pays."',
+  ch:[{t:'Fight in the arena',d:'50%: +300 gold, +3 Lucky Dice, and for the rest of the run +6% damage. Fail: everyone -50% HP and two injuries.',fx:c=>{if(EVX.roll(.5,c))return 'the crowd roars for you: '+EVX.give(c,{gold:300,lucky:3})+'; '+EVX.perm(c,{dmg:1.06},'+6% damage (arena-hardened)');let L=EVX.hp(c,-.5);const a=EVX.pick(c);L+='; '+EVX.injure(c,a);const b=c.T.find(k=>k!==a&&!(c.run.heroes[k]&&c.run.heroes[k].dead));if(b)L+='; '+EVX.injure(c,b);return 'they dragged you out: '+L;}},
+      {t:'Pay tribute (half your gold)',d:'You get the Warlord\'s protection: for the rest of the run the team takes 5% less damage.',fx:c=>EVX.give(c,{gold:-Math.round(c.gold*.5),raw:1})+'; '+EVX.perm(c,{taken:.95},'5% less damage taken')},
+      {t:'Sneak around the stadium',d:'Next stage starts with an ambush and has 20% more zombies.',fx:c=>EVX.next(c,{ambush:1,foes:1.2},'an ambush, 20% more zombies')}]},
 ];
 function pickEvent(s,run,kind){const c=evCtx(s,run);const pool=EVENTS.filter(E=>!!E.major===(kind==='major')&&E.id!==run.lastEvent);
   const ws=pool.map(E=>Math.max(0,E.w(c)));let tot=ws.reduce((a,b)=>a+b,0),r=Math.random()*tot;for(let i=0;i<pool.length;i++){r-=ws[i];if(r<=0)return pool[i];}return pool[0];}
@@ -6668,12 +6706,12 @@ function ccImgRetry(){const im=this,n=(im._rt||0)+1;if(n>4||!im.src)return;im._r
   setTimeout(()=>{try{im.src=base+(base.includes('?')?'&':'?')+'rt='+n;}catch(e){}},[800,2500,6000,12000][n-1]);}
 const Image=function(w,h){const im=w!=null?new window.Image(w,h):new window.Image();im.addEventListener('error',ccImgRetry);return im;};
 {const P=CanvasRenderingContext2D.prototype;if(!P._ccSafe){P._ccSafe=1;const D=P.drawImage;P.drawImage=function(im){if(im&&im instanceof window.HTMLImageElement&&!(im.complete&&im.naturalWidth))return;return D.apply(this,arguments);};}}
-const IMG=new Image();IMG.src='crawl.png?v=1796287481';const BGI=new Image();BGI.src='crawl_bg.png?v=1796287481';
-const SP=ATLAS.sprites,BGA=ATLAS.bg,RES=ATLAS.res||1;const UNITS=ATLAS.units||{};const UIMG=new Image();UIMG.src='crawl_units.png?v=1796287481';const RAIN={f:{fw:5,fh:18,n:1,ax:2,ay:17,x:0,y:0,img:'rain'},s:{fw:5,fh:11,n:1,ax:2,ay:10,x:8,y:7,img:'rain'}};
+const IMG=new Image();IMG.src='crawl.png?v=1796287602';const BGI=new Image();BGI.src='crawl_bg.png?v=1796287602';
+const SP=ATLAS.sprites,BGA=ATLAS.bg,RES=ATLAS.res||1;const UNITS=ATLAS.units||{};const UIMG=new Image();UIMG.src='crawl_units.png?v=1796287602';const RAIN={f:{fw:5,fh:18,n:1,ax:2,ay:17,x:0,y:0,img:'rain'},s:{fw:5,fh:11,n:1,ax:2,ay:10,x:8,y:7,img:'rain'}};
 const CAMPF={fw:34,fh:40,ax:17,ay:37,y:0,img:'camp'};
-const XIMG={cityob:new Image(),cars:new Image(),cultist:new Image(),tentacle:new Image(),robot:new Image(),obst:new Image(),lumberjack:new Image(),camp:new Image(),druid:new Image(),tornado:new Image(),vine:new Image(),thorn:new Image(),rain:new Image(),flannel:new Image(),alchemist:new Image(),boom:new Image(),pal:new Image(),chibi:new Image(),wave:new Image(),archer:new Image()};XIMG.archer.src='crawl_archer.png?v=1796287481';XIMG.wave.src='crawl_wave.png?v=1796287481';XIMG.chibi.src='crawl_chibi.png?v=1796287481';XIMG.flannel.src='crawl_flannel.png?v=1796287481';XIMG.alchemist.src='crawl_alch.png?v=1796287481';XIMG.jp=new Image();XIMG.jp.src='crawl_jp.png?v=1796287481';XIMG.eng=new Image();XIMG.eng.src='crawl_eng.png?v=1796287481';XIMG.shoshi=new Image();XIMG.shoshi.src='crawl_shoshi.png?v=1796287481';XIMG.teeg=new Image();XIMG.teeg.src='crawl_teeg.png?v=1796287481';XIMG.seekyle=new Image();XIMG.seekyle.src='crawl_seekyle.png?v=1796287481';XIMG.kids=new Image();XIMG.kids.src='crawl_kids.png?v=1796287481';XIMG.gear=new Image();XIMG.gear.src='crawl_gear.png?v=1796287481';XIMG.portals=new Image();XIMG.portals.src='crawl_portals.png?v=1796287481';XIMG.skel=new Image();XIMG.skel.src='crawl_skel.png?v=1796287481';XIMG.knight=new Image();XIMG.knight.src='crawl_knight.png?v=1796287481';XIMG.strike=new Image();XIMG.strike.src='crawl_strike.png?v=1796287481';XIMG.soldier=new Image();XIMG.soldier.src='crawl_soldier.png?v=1796287481';XIMG.bghood=new Image();XIMG.bghood.src='crawl_bg_hood.png?v=1796287481';XIMG.milcars=new Image();XIMG.milcars.src='crawl_milcars.png?v=1796287481';XIMG.bgqz=new Image();XIMG.bgqz.src='crawl_bg_qz.png?v=1796287481';XIMG.qz=new Image();XIMG.qz.src='crawl_qz.png?v=1796287481';XIMG.bloater=new Image();XIMG.hazmat=new Image();XIMG.hazmat.src='crawl_hazmat.png?v=1796287481';XIMG.bloater.src='crawl_bloater.png?v=1796287481';XIMG.screamer=new Image();XIMG.screamer.src='crawl_screamer.png?v=1796287481';XIMG.tengu=new Image();XIMG.tengu.src='crawl_tengu.png?v=1796287481';XIMG.flame=new Image();XIMG.flame.src='crawl_flame.png?v=1796287481';XIMG.rain.src='crawl_rain.png?v=1796287481';XIMG.druid.src='crawl_druid.png?v=1796287481';XIMG.camp.src='crawl_campfire.png?v=1796287481';XIMG.lumberjack.src='crawl_lumberjack.png?v=1796287481';XIMG.tornado.src='crawl_fx_tornado.png?v=1796287481';XIMG.broodbot=new Image();XIMG.broodbot.src='crawl_broodbot.png?v=1796287481';XIMG.bub=new Image();XIMG.bub.src='crawl_bub.png?v=1796287481';XIMG.vine.src='crawl_fx_vine.png?v=1796287481';XIMG.thorn.src='crawl_fx_thorn.png?v=1796287481';
+const XIMG={cityob:new Image(),cars:new Image(),cultist:new Image(),tentacle:new Image(),robot:new Image(),obst:new Image(),lumberjack:new Image(),camp:new Image(),druid:new Image(),tornado:new Image(),vine:new Image(),thorn:new Image(),rain:new Image(),flannel:new Image(),alchemist:new Image(),boom:new Image(),pal:new Image(),chibi:new Image(),wave:new Image(),archer:new Image()};XIMG.archer.src='crawl_archer.png?v=1796287602';XIMG.wave.src='crawl_wave.png?v=1796287602';XIMG.chibi.src='crawl_chibi.png?v=1796287602';XIMG.flannel.src='crawl_flannel.png?v=1796287602';XIMG.alchemist.src='crawl_alch.png?v=1796287602';XIMG.jp=new Image();XIMG.jp.src='crawl_jp.png?v=1796287602';XIMG.eng=new Image();XIMG.eng.src='crawl_eng.png?v=1796287602';XIMG.shoshi=new Image();XIMG.shoshi.src='crawl_shoshi.png?v=1796287602';XIMG.teeg=new Image();XIMG.teeg.src='crawl_teeg.png?v=1796287602';XIMG.seekyle=new Image();XIMG.seekyle.src='crawl_seekyle.png?v=1796287602';XIMG.kids=new Image();XIMG.kids.src='crawl_kids.png?v=1796287602';XIMG.gear=new Image();XIMG.gear.src='crawl_gear.png?v=1796287602';XIMG.portals=new Image();XIMG.portals.src='crawl_portals.png?v=1796287602';XIMG.skel=new Image();XIMG.skel.src='crawl_skel.png?v=1796287602';XIMG.knight=new Image();XIMG.knight.src='crawl_knight.png?v=1796287602';XIMG.strike=new Image();XIMG.strike.src='crawl_strike.png?v=1796287602';XIMG.soldier=new Image();XIMG.soldier.src='crawl_soldier.png?v=1796287602';XIMG.bghood=new Image();XIMG.bghood.src='crawl_bg_hood.png?v=1796287602';XIMG.milcars=new Image();XIMG.milcars.src='crawl_milcars.png?v=1796287602';XIMG.bgqz=new Image();XIMG.bgqz.src='crawl_bg_qz.png?v=1796287602';XIMG.qz=new Image();XIMG.qz.src='crawl_qz.png?v=1796287602';XIMG.bloater=new Image();XIMG.hazmat=new Image();XIMG.hazmat.src='crawl_hazmat.png?v=1796287602';XIMG.bloater.src='crawl_bloater.png?v=1796287602';XIMG.screamer=new Image();XIMG.screamer.src='crawl_screamer.png?v=1796287602';XIMG.tengu=new Image();XIMG.tengu.src='crawl_tengu.png?v=1796287602';XIMG.flame=new Image();XIMG.flame.src='crawl_flame.png?v=1796287602';XIMG.rain.src='crawl_rain.png?v=1796287602';XIMG.druid.src='crawl_druid.png?v=1796287602';XIMG.camp.src='crawl_campfire.png?v=1796287602';XIMG.lumberjack.src='crawl_lumberjack.png?v=1796287602';XIMG.tornado.src='crawl_fx_tornado.png?v=1796287602';XIMG.broodbot=new Image();XIMG.broodbot.src='crawl_broodbot.png?v=1796287602';XIMG.bub=new Image();XIMG.bub.src='crawl_bub.png?v=1796287602';XIMG.vine.src='crawl_fx_vine.png?v=1796287602';XIMG.thorn.src='crawl_fx_thorn.png?v=1796287602';
 const TORN={fw:96,fh:96,n:16,ax:48,ay:90,x:0,y:0,img:'tornado',art:1},VINE={fw:260,fh:116,n:7,ax:130,ay:110,x:0,y:0,img:'vine',art:1};
-const THORNS=[[0,35,53],[37,67,79],[106,36,82],[144,87,74]].map(([x,w,h])=>({fw:w,fh:h,n:1,ax:w/2,ay:81,x,y:82-h,img:'thorn',art:1}));XIMG.pal.src='crawl_pal.png?v=1796287481';XIMG.axe=new Image();XIMG.axe.src='crawl_axe.png?v=1796287481';XIMG.fxp=new Image();XIMG.fxp.src='crawl_fxpack.png?v=1796287481';XIMG.nest=new Image();XIMG.nest.src='crawl_mgnest.png?v=1796287481';XIMG.dog=new Image();XIMG.dog.src='crawl_dog.png?v=1796287481';XIMG.bat=new Image();XIMG.bat.src='crawl_bat.png?v=1796287481';XIMG.edward=new Image();XIMG.edward.src='crawl_edward.png?v=1796287481';XIMG.cheez=new Image();XIMG.cheez.src='crawl_cheez.png?v=1796287481';XIMG.chumboom=new Image();XIMG.chumboom.src='crawl_chumboom.png?v=1796287481';XIMG.cheezhorse=new Image();XIMG.cheezhorse.src='crawl_cheezhorse.png?v=1796287481';XIMG.obst.src='crawl_obst.png?v=1796287481';XIMG.cityob.src='crawl_cityob.png?v=1796287481';XIMG.cars.src='crawl_cars.png?v=1796287481';XIMG.robot.src='crawl_robot.png?v=1796287481';XIMG.cultist.src='crawl_cultist.png?v=1796287481';XIMG.tentacle.src='crawl_tentacle.png?v=1796287481';XIMG.boom.src='crawl_boom.png?v=1796287481';XIMG.firearrow=new Image();XIMG.firearrow.src='crawl_firearrow.png?v=1796287481';
+const THORNS=[[0,35,53],[37,67,79],[106,36,82],[144,87,74]].map(([x,w,h])=>({fw:w,fh:h,n:1,ax:w/2,ay:81,x,y:82-h,img:'thorn',art:1}));XIMG.pal.src='crawl_pal.png?v=1796287602';XIMG.axe=new Image();XIMG.axe.src='crawl_axe.png?v=1796287602';XIMG.fxp=new Image();XIMG.fxp.src='crawl_fxpack.png?v=1796287602';XIMG.nest=new Image();XIMG.nest.src='crawl_mgnest.png?v=1796287602';XIMG.dog=new Image();XIMG.dog.src='crawl_dog.png?v=1796287602';XIMG.bat=new Image();XIMG.bat.src='crawl_bat.png?v=1796287602';XIMG.edward=new Image();XIMG.edward.src='crawl_edward.png?v=1796287602';XIMG.cheez=new Image();XIMG.cheez.src='crawl_cheez.png?v=1796287602';XIMG.chumboom=new Image();XIMG.chumboom.src='crawl_chumboom.png?v=1796287602';XIMG.cheezhorse=new Image();XIMG.cheezhorse.src='crawl_cheezhorse.png?v=1796287602';XIMG.obst.src='crawl_obst.png?v=1796287602';XIMG.cityob.src='crawl_cityob.png?v=1796287602';XIMG.cars.src='crawl_cars.png?v=1796287602';XIMG.robot.src='crawl_robot.png?v=1796287602';XIMG.cultist.src='crawl_cultist.png?v=1796287602';XIMG.tentacle.src='crawl_tentacle.png?v=1796287602';XIMG.boom.src='crawl_boom.png?v=1796287602';XIMG.firearrow=new Image();XIMG.firearrow.src='crawl_firearrow.png?v=1796287602';
 const WAVE={fw:110,fh:68,n:1,ax:48,ay:63,x:0,y:0,img:'wave'};   // Wave Dash energy wave (3 flickering frames)
 const BOOM={fw:128,fh:131,n:15,ax:64,ay:128,x:0,y:0,img:'boom',art:1};   // explosion frames from Kyle's sheet (15 frames, half size)
 const ART_SCALE=21/152;   // full-detail character art drawn at the in-game size Kyle liked (his 152px-tall art = 21 world px)
@@ -6708,7 +6746,7 @@ function musicStop(){try{if(BGM)BGM.pause();}catch(e){}}
 /* 0.12.310 recorded clips (Tee_Grizzle): decoded once, played through the same AudioContext as the synth sounds */
 const SAMP={teeg1:{src:'crawl_teeg1',off:.34},teeg2:{src:'crawl_teeg2',off:0},teeg3:{src:'crawl_teeg3',off:0},jp1:{src:'crawl_jp1',off:0},kidhowl:{src:'crawl_kidhowl',off:0},leiftag:{src:'crawl_leiftag',off:0}};   /* 0.12.394: the boys' howl, Leif's "tag!" */   /* 0.12.380: Tee's Pistol_Play line, JP's No_Scope line */
 function sampLoad(k){const S=SAMP[k];if(!S||S.buf||S.loading||!AC)return;S.loading=1;const ext=(new Audio()).canPlayType('audio/ogg; codecs="vorbis"')?'.ogg':'.mp3';
-  fetch(S.src+ext+'?v=1796287481').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b,d=>{S.buf=d;},()=>{})).catch(()=>{});}
+  fetch(S.src+ext+'?v=1796287602').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b,d=>{S.buf=d;},()=>{})).catch(()=>{});}
 function sampPlay(k,off,vol,soft){const S=SAMP[k];if(!S)return;if(!S.buf){sampLoad(k);return;}const src=AC.createBufferSource(),g=AC.createGain();src.buffer=S.buf;g.gain.value=vol==null?.55:vol;
   if(soft){const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=soft;lp.Q.value=.5;src.playbackRate.value=.94+Math.random()*.1;src.connect(lp);lp.connect(g);}else src.connect(g);g.connect(AC.destination);src.start(0,off==null?S.off:off);}   /* 0.12.329 (Kyle: a bit less annoying): Tee's clips play softer, muffled (low-pass) and with a little pitch wobble */
 function sfx(k,o){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;
@@ -8095,6 +8133,11 @@ function idlePortrait(key,W,H){const U=UNITS[key],A=U&&U.idle;if(!A)return portr
   if(IM.complete)draw();else IM.addEventListener('load',draw,{once:true});setTimeout(tick,200);return c;}
 // ---------------------------------------------------------------- styles
 const CSS=`
+.evr-ban{margin:10px 0 4px;text-align:center;font:900 22px/1.2 Georgia,serif;letter-spacing:3px;border:2px solid;border-radius:6px;padding:4px;animation:evrPop .45s ease-out}
+@keyframes evrPop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.evr-rolls{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}.evr-die{font:700 12px monospace;padding:3px 8px;border-radius:5px;border:1px solid}.evr-die.ok{color:#7dff9a;border-color:#3a8a4a;background:#0c2a14}.evr-die.bad{color:#ff8a8a;border-color:#8a3a3a;background:#2a0c0c}
+.evr-sec{margin:10px 0 4px;font:700 11px monospace;letter-spacing:1px;color:#c8a0ff;text-transform:uppercase;border-bottom:1px solid #3a2a4a;padding-bottom:2px}
+.evr-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:2px 0;flex-wrap:wrap}
 #cc{position:fixed;inset:0;z-index:9000;container-type:size;   /* 0.12.502: sizes inside the game follow the game box (cqw/cqh), so they stay right when it is turned sideways */overscroll-behavior:contain;overflow-anchor:none;background:#07040a;color:#e9e3f2;display:flex;flex-direction:column;font-size:14px;-webkit-tap-highlight-color:transparent;user-select:none}
 #cc[hidden]{display:none}
 #cc .px{font-family:var(--px,'Press Start 2P',monospace);letter-spacing:.5px}
@@ -8220,7 +8263,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.613</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.614</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -8498,7 +8541,7 @@ function showKennelBook(run){let ov=document.getElementById('cc-kbook');if(ov)ov
   ovHost().appendChild(ov);ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-kbx]'))ov.remove();};
   ov.querySelectorAll('[data-kpick]').forEach(b=>b.onclick=()=>{const [i,c,n]=b.dataset.kpick.split('|');const D=dogPrefs(run)[+i];D[c]=D[c]===n?null:n;try{persist();}catch(e){}const sc=ov.querySelector('.kb-box').scrollTop;showKennelBook(run);const nb=document.querySelector('#cc-kbook .kb-box');if(nb)nb.scrollTop=sc;});
   ov.querySelectorAll('[data-dogskin]').forEach(cv=>{const A=(UNITS[cv.dataset.dogskin]||{}).idle;if(!A)return;const draw=()=>{const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,124,68);x.drawImage(XIMG.dog,A.x,A.y,A.fw,A.fh,0,0,124,68);};if(XIMG.dog.complete)draw();else XIMG.dog.addEventListener('load',draw,{once:true});});}
-const DENBG=new Image();DENBG.src='crawl_denbg.png?v=1796287481';const DENFG=new Image();DENFG.src='crawl_denfg.png?v=1796287481';   /* 0.12.546 (Kyle): the Hideout den */
+const DENBG=new Image();DENBG.src='crawl_denbg.png?v=1796287602';const DENFG=new Image();DENFG.src='crawl_denfg.png?v=1796287602';   /* 0.12.546 (Kyle): the Hideout den */
 function denScene(host,run,picks,givers,onPick){const keys=picks.map(p=>p[0]);const W=171,H=96,top=CFG.H-H;host.style.position='relative';const c=document.createElement('canvas');c.className='cc-fire';c.style.display='block';c.width=W*RES;c.height=H*RES;host.appendChild(c);
   const x=c.getContext('2d');let g;try{const r2=newRun(keys.slice(),null);r2.stage=run.stage;r2.prestige=run.prestige||0;g=new Game({run:r2,slot:null,demo:true,W});}catch(e){c.remove();return;}
   g.enemies=[];g.obst=[];g.mines=[];g.bomblets=[];g.crates=[];g.loot=[];g.proj=[];g.fx=[];g.texts=[];g.pets=[];g.bgImg=DENBG;
@@ -8746,7 +8789,7 @@ function showTree(k){const s=SLOT(),L=s&&s.heroes[k];if(!L)return;L.tk=k;treeIni
 /* 0.12.338 (Kyle) GEAR screen: 3 slots per hero (Weapon / Armor / Trinket), a stash, free swaps. Tap anything to see it in full
    (no hover needed). Spare parts raise an item a quality tier (Rusted -> plain -> Fine -> Masterwork); scrapping gives parts back. */
 function gearIcon(it,sz){const D=gearDef(it);if(!D)return '';sz=sz||32;const k=sz/32;const R=GEAR_RAR[D.r];
-  return `<span style="display:inline-block;width:${sz}px;height:${sz}px;background:url(crawl_gear.png?v=1796287481) ${-(D.id%16)*sz}px ${-Math.floor(D.id/16)*sz}px/${512*k}px auto;image-rendering:pixelated;filter:drop-shadow(0 0 3px ${R.c}aa)${it.q===0?' sepia(.7) saturate(.6)':''}"></span>`;}
+  return `<span style="display:inline-block;width:${sz}px;height:${sz}px;background:url(crawl_gear.png?v=1796287602) ${-(D.id%16)*sz}px ${-Math.floor(D.id/16)*sz}px/${512*k}px auto;image-rendering:pixelated;filter:drop-shadow(0 0 3px ${R.c}aa)${it.q===0?' sepia(.7) saturate(.6)':''}"></span>`;}
 function showGear(k0){const s=SLOT();if(!s)return;const run=s.run;const team=(run&&run.team)||[k0];let k=k0;let sel=null,filt='all';gearSlot(s);
   let ov=document.getElementById('cc-gear');if(ov)ov.remove();ov=document.createElement('div');ov.id='cc-gear';
   ov.style.cssText='position:fixed;inset:0;z-index:9000;background:radial-gradient(ellipse at 50% 20%,rgba(40,30,70,.6),rgba(4,2,8,.96));overflow:hidden';   /* 0.12.501 (Kyle): full screen and scrollable, close in the top-right (works on the flipped screen too) */
@@ -8821,8 +8864,40 @@ function showEvent(){const s=SLOT(),run=s.run;const kind=run.eventPending;let E=
       <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${E.ch.map((C,i)=>{const no=C.need&&C.need(c);return `<button class="cc-btn" data-evc="${i}" ${no?'disabled':''} style="text-align:left;padding:8px 10px;${no?'opacity:.45':''}"><b>${esc(C.t)}</b><br><span style="font-size:12px;opacity:.85">${esc(C.d)}${no?` <i style="color:#ff8a8a">(${esc(no)})</i>`:''}</span></button>`;}).join('')}</div>
     </div><p class="cc-sub" style="font-size:11px">💰 ${fmt(s.gold||0)} gold · ⚙️ ${s.parts||0} parts · 🥫 ${run.food||0} food · 💧 ${run.water||0} water · 🎲 ${s.lucky||0} Lucky Dice</p>`);
   P.querySelectorAll('[data-evc]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const C=E.ch[+b.dataset.evc];if(C.need&&C.need(evCtx(s,run)))return;
-    let log='';try{log=C.fx(evCtx(s,run))||'';}catch(err){console.error(err);}
-    run.eventLog=`${E.icon} <b>${esc(E.title)}</b>: ${esc(C.t)}${log?' → '+esc(log):''}`;run.lastEvent=E.id;delete run.eventPending;delete run.eventId;persist();showCamp();});}
+    const before=evSnap(s,run);EVX._rolls=[];let log='';try{log=C.fx(evCtx(s,run))||'';}catch(err){console.error(err);}const rolls=EVX._rolls||[];EVX._rolls=null;
+    run.eventLog=`${E.icon} <b>${esc(E.title)}</b>: ${esc(C.t)}${log?' → '+esc(log):''}`;run.lastEvent=E.id;delete run.eventPending;delete run.eventId;persist();
+    showEventResult(s,run,E,C,log,rolls,before,evSnap(s,run),major);});}
+/* 0.12.614 (Kyle) the event RESULTS screen: what you picked, how the dice fell, and every single thing that changed */
+function evSnap(s,run){const H={};for(const k of run.team){const h=run.heroes[k]||{};H[k]={hp:h.hpf==null?1:h.hpf,inj:(h.inj||[]).map(x=>x.id),hu:h.hunger||0,th:h.thirst||0};}
+  return {gold:s.gold||0,parts:s.parts||0,food:run.food||0,water:run.water||0,lucky:s.lucky||0,rer:run.rerolls||0,med:Object.assign({},run.med||{}),H,
+    nx:((run.evNext&&run.evNext.why)||[]).slice(),nx2:((run.evNext2&&run.evNext2.why)||[]).slice(),pm:((run.evPerm&&run.evPerm.why)||[]).slice()};}
+function showEventResult(s,run,E,C,log,rolls,A,B,major){
+  const rows=[];const res=(ic,nm,a,b)=>{if(a===b)return;const up=b>a;rows.push(`<div class="evr-row"><span>${ic} ${nm}</span><span><s style="opacity:.55">${fmt(a)}</s> → <b style="color:${up?'#7dff9a':'#ff8a8a'}">${fmt(b)}</b> <small style="color:${up?'#7dff9a':'#ff8a8a'}">(${up?'+':''}${fmt(b-a)})</small></span></div>`);};
+  res('💰','Gold',A.gold,B.gold);res('⚙️','Spare parts',A.parts,B.parts);res('🥫','Food',A.food,B.food);res('💧','Water',A.water,B.water);res('🎲','Lucky Dice',A.lucky,B.lucky);res('🔄','Rerolls',A.rer,B.rer);
+  for(const m of new Set([...Object.keys(A.med),...Object.keys(B.med)]))if(MEDS[m])res(MEDS[m].icon,MEDS[m].name,A.med[m]||0,B.med[m]||0);
+  const hero=[];for(const k of run.team){const a=A.H[k],b=B.H[k];if(!a||!b)continue;const d=heroDef(k),L=[];
+    if(Math.round(a.hp*100)!==Math.round(b.hp*100))L.push(`HP <s style="opacity:.55">${Math.round(a.hp*100)}%</s> → <b style="color:${b.hp>a.hp?'#7dff9a':'#ff8a8a'}">${Math.round(b.hp*100)}%</b>`);
+    for(const x of b.inj)if(!a.inj.includes(x))L.push(`<b style="color:#ff8a5a">🩸 new injury: ${esc(INJURY[x].name)}</b>`);
+    for(const x of a.inj)if(!b.inj.includes(x))L.push(`<b style="color:#7dff9a">✚ ${esc(INJURY[x].name)} cured</b>`);
+    if(b.hu<a.hu||b.th<a.th)L.push('<span style="color:#7dff9a">fed and watered</span>');if(b.hu>a.hu||b.th>a.th)L.push('<span style="color:#ffb070">hungrier and thirstier</span>');
+    if(L.length)hero.push(`<div class="evr-row"><span>${d.icon} ${esc(d.name)}</span><span>${L.join(' · ')}</span></div>`);}
+  const newOf=(a,b)=>b.slice(a.length);const nx=newOf(A.nx,B.nx),nx2=newOf(A.nx2,B.nx2),pm=newOf(A.pm,B.pm);
+  const ok=rolls.length?rolls.every(r=>r.ok):null;const mixed=rolls.length>1&&rolls.some(r=>r.ok)&&rolls.some(r=>!r.ok);
+  const ban=ok===null?['DONE','#9ad0ff']:mixed?['MIXED LUCK','#ffd23f']:ok?['SUCCESS','#7dff9a']:['FAILURE','#ff5a5a'];
+  const P=showPanel(`<div class="cc-h" style="${major?'color:#ff9a3c':''}">${major?'★ MAJOR EVENT ★':'EVENT'} · RESULTS</div>
+    <div class="cc-card evr" style="text-align:left;max-width:560px;margin:8px auto;border-color:${ban[1]}">
+      <div style="display:flex;gap:12px;align-items:center"><div style="font-size:40px;line-height:1">${E.icon}</div><div><b style="font-size:16px">${esc(E.title)}</b><div class="cc-sub" style="margin:2px 0 0">You chose: <b>${esc(C.t)}</b></div></div></div>
+      <div class="evr-ban" style="color:${ban[1]};border-color:${ban[1]}">${ban[0]}</div>
+      ${rolls.length?`<div class="evr-rolls">${rolls.map(r=>`<span class="evr-die ${r.ok?'ok':'bad'}" title="You needed under ${Math.round(r.need*100)} on a 1-100 roll">🎲 needed ≤${Math.round(r.need*100)} · rolled <b>${Math.max(1,Math.ceil(r.v*100))}</b> ${r.ok?'✔':'✘'}</span>`).join('')}</div>`:''}
+      ${log?`<p class="cc-sub" style="margin:8px 0;font-size:13px;color:#ffd27a">${esc(log.charAt(0).toUpperCase()+log.slice(1))}.</p>`:''}
+      ${rows.length?`<div class="evr-sec">Supplies</div>${rows.join('')}`:''}
+      ${hero.length?`<div class="evr-sec">Your team</div>${hero.join('')}`:''}
+      ${nx.length?`<div class="evr-sec">⏭️ Next stage</div>${nx.map(w=>`<div class="evr-row"><span>• ${esc(w)}</span></div>`).join('')}`:''}
+      ${nx2.length?`<div class="evr-sec">⏩ The stage after</div>${nx2.map(w=>`<div class="evr-row"><span>• ${esc(w)}</span></div>`).join('')}`:''}
+      ${pm.length?`<div class="evr-sec">♾️ For the rest of the run</div>${pm.map(w=>`<div class="evr-row"><span>• ${esc(w)}</span></div>`).join('')}`:''}
+      ${!rows.length&&!hero.length&&!nx.length&&!nx2.length&&!pm.length?'<p class="cc-sub">Nothing changed.</p>':''}
+      <div style="text-align:center;margin-top:12px"><button class="cc-btn go" data-evok style="padding:8px 26px;font-size:15px">Continue to camp ▶</button></div></div>`);
+  P.querySelector('[data-evok]').onclick=()=>showCamp();}
 function showCamp(){
   {const s0=SLOT(),r0=s0&&s0.run;if(r0&&r0.eventPending)return showEvent();}   /* 0.12.325 an event comes first */
   const s=SLOT();const run=s.run;migrate(s,CC.player);run.pending=0;run.bag=[];   /* 0.12.354: the old deck-card skills/items/backpack system is gone */const st=CFG.stage(run.stage,run.prestige);
@@ -9022,7 +9097,7 @@ function finishStage(g){
     if(cleared===CFG.strangerStage&&run.team.length<3&&!run.strangerDone){run.strangerDone=1;const free=s.forsook?[]:DATA.heroes.filter(h=>!run.team.includes(h.key));
       if(CFG.stage(cleared,run.prestige).boss)run.shopAt=cleared+1;run.stage++;persist();CC.game=null;return showStranger(free);}
     if(CFG.stage(cleared,run.prestige).boss)run.shopAt=cleared+1;
-    {const nx2=run.evNext2;delete run.evNext;delete run.evNext2;if(nx2)run.evNext={why:['25% more zombies (the bunker alarm)'],...nx2};const ek=eventKind(cleared);if(ek)run.eventPending=ek;}   /* 0.12.325 events */
+    {const nx2=run.evNext2;delete run.evNext;delete run.evNext2;if(nx2)run.evNext=Object.assign({why:['25% more zombies (the bunker alarm)']},nx2);const ek=eventKind(cleared);if(ek)run.eventPending=ek;}   /* 0.12.325 events */
     run.stage++;rerollRefill(run);   /* 0.12.239 (Kyle): a win refills the reroll 50% */
     if(run.prestige*100+run.stage-1>s.best.prestige*100+s.best.stage){s.best.stage=run.stage-1;s.best.prestige=run.prestige;}
     persist();CC.game=null;
