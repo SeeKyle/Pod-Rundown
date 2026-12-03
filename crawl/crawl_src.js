@@ -156,7 +156,7 @@ const ROLES={defender:{name:'Defender',icon:'🛡️',c:'#5aa8ff',tiers:[{armor:
   builder:{name:'Builder',icon:'🔨',c:'#ffb43a',tiers:[{bld:3},{bld:4},{bld:5}],txt:t=>`builds +${t.bld}% a second faster (base 7%)`},
   /* 0.12.465 (Kyle) three more tags, each doing its own thing */
   medic:{name:'Medic',icon:'⛑️',c:'#ff7aa8',tiers:[{heal:8},{heal:13},{heal:18}],txt:t=>`all healing ${t.heal}% stronger`},
-  machine:{name:'Machine',icon:'⚙️',c:'#9aa8b8',tiers:[{dr:12,spd:25,odds:4},{dr:18,spd:40,odds:7},{dr:24,spd:55,odds:10}],txt:t=>`machines and buildings take ${t.dr}% less damage; mines, traps and alarms ${t.spd}% faster, mine defuses ${t.odds}% safer`},
+  machine:{name:'Tech',icon:'🔌',c:'#ff5ae0',   /* 0.12.600 (Kyle): shown as Tech (Shoshi isn't a robot); key stays 'machine' so saves and code don't change */tiers:[{dr:12,spd:25,odds:4},{dr:18,spd:40,odds:7},{dr:24,spd:55,odds:10}],txt:t=>`machines and buildings take ${t.dr}% less damage; mines, traps and alarms ${t.spd}% faster, mine defuses ${t.odds}% safer`},
   handler:{name:'Handler',icon:'🦮',c:'#d8a060',tiers:[{dmg:13,dr:10},{dmg:20,dr:13},{dmg:26,dr:16}],txt:t=>`pets and summons hit ${t.dmg}% harder and take ${t.dr}% less damage`},
   /* 0.12.488 (Kyle) Undead (Bub): potions, herbs and healing magic do nothing for an undead hero (like a Machine); the team gets zombies that half think they're one of them */
   /* 0.12.509 (Kyle) Exalted: no team bonus. An Exalted hero fights better as a lone wolf (no ally within 300px), and every Exalted on the team makes each one stronger */
