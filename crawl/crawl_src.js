@@ -148,12 +148,12 @@ const STYLE={
 const ORDER={melee:0,blade:.5,duo:1,gunner:1.5,ranged:2,caster:3};
 // walking pace per hero (px/s): heavy/armored/stone slow, light and quick ones faster
 /* 0.12.424 (Kyle) TFT-style ROLES. Each hero has one or two. The more of a role on the team (1/2/3), the bigger the bonus, and it goes to the WHOLE team. */
-const ROLE_OF={seekyle:['medic','handler','familia'],teeg:['ranger','support','exalted'],archer:['ranger','exalted','survivor'],edward:['builder','defender','familia'],knight:['defender','bruiser','undead'],robot:['defender','machine','bruiser'],cheez:['bruiser','exalted','familia'],soldier:['ranger','defender','survivor'],chibi:['bruiser','exalted','support'],jp:['ranger','support','familia'],druid:['support','medic','survivor'],flannel:['ranger','handler','survivor'],alchemist:['medic','undead','machine'],cultist:['support','handler','undead'],eng:['builder','machine','defender'],shoshi:['machine','familia','support'],lumberjack:['bruiser','exalted','survivor'],bub:['undead','bruiser','survivor'],broodbot:['machine','handler','builder']};   /* 0.12.599 (Kyle): Tech folded into Machine; roles that were only there to make 3 were dropped (Tide_Warrior Medic, Alchemist Builder, Bub Support), Shoshi gets Support (Tech_Support). 3 roles a hero again with better fits: Warhound Bruiser, Tide_Warrior Support, Alchemist Tech, Engineer Defender, Bub Survivor */   /* 0.12.511 (Kyle): every hero has 3 roles */   /* 0.12.465: never more than 2 tags a hero */
+const ROLE_OF={seekyle:['medic','handler','familia'],teeg:['ranger','support','exalted'],archer:['ranger','exalted','survivor'],edward:['builder','defender','familia'],knight:['defender','bruiser','berserker'],robot:['defender','machine','demolition'],cheez:['bruiser','exalted','familia'],soldier:['ranger','defender','survivor'],chibi:['bruiser','exalted','berserker'],jp:['ranger','support','familia'],druid:['support','medic','survivor'],flannel:['ranger','handler','demolition'],alchemist:['medic','undead','demolition'],cultist:['support','handler','undead'],eng:['builder','machine','demolition'],shoshi:['machine','familia','support'],lumberjack:['bruiser','berserker','survivor'],bub:['undead','bruiser','berserker'],broodbot:['machine','handler','builder']};   /* 0.12.599 (Kyle): Tech folded into Machine; roles that were only there to make 3 were dropped (Tide_Warrior Medic, Alchemist Builder, Bub Support), Shoshi gets Support (Tech_Support). 3 roles a hero. 0.12.605 (Kyle): two new roles so the odd ones out get roles that fit them: Demolition (Warhound, Engineer, Undead_Alchemist, Flannel_Man) and Berserker (Crimson_Knight, Tide_Warrior, Lumber_Jack, Bub) */   /* 0.12.511 (Kyle): every hero has 3 roles */   /* 0.12.465: never more than 2 tags a hero */
 const ROLES={defender:{name:'Defender',icon:'🛡️',c:'#4a8aff',tiers:[{armor:3,guard:7},{armor:5,guard:10},{armor:6.5,guard:13}],txt:t=>`+${t.armor} armor. Guard: a hero under 35% HP gets a ${t.guard}% max-HP shield (once per 20s)`},   /* 0.12.510 (Kyle): regen swapped for Guard (everyone has base regen now) */
-  bruiser:{name:'Bruiser',icon:'👊',c:'#ff3e3e',tiers:[{atk:2,ls:6},{atk:3,ls:8},{atk:4,ls:10}],txt:t=>`melee attacks hit +${t.atk} harder and have ${t.ls}% lifesteal`},
+  bruiser:{name:'Bruiser',icon:'👊',c:'#ff7a4a',tiers:[{atk:2,ls:6},{atk:3,ls:8},{atk:4,ls:10}],txt:t=>`melee attacks hit +${t.atk} harder and have ${t.ls}% lifesteal`},
   ranger:{name:'Ranger',icon:'🏹',c:'#8ae03a',tiers:[{range:9,acc:4},{range:14,acc:6},{range:19,acc:7}],txt:t=>`+${t.range}% attack range, +${t.acc} accuracy`},
   support:{name:'Support',icon:'💠',c:'#a46aff',tiers:[{cdr:10},{cdr:13},{cdr:16}],txt:t=>`cooldowns ${t.cdr}% faster`},
-  builder:{name:'Builder',icon:'🔨',c:'#ff8a1a',tiers:[{bld:3},{bld:4},{bld:5}],txt:t=>`builds +${t.bld}% a second faster (base 7%)`},
+  builder:{name:'Builder',icon:'🔨',c:'#b8804a',tiers:[{bld:3},{bld:4},{bld:5}],txt:t=>`builds +${t.bld}% a second faster (base 7%)`},
   /* 0.12.465 (Kyle) three more tags, each doing its own thing */
   medic:{name:'Medic',icon:'⛑️',c:'#f2eee6',tiers:[{heal:8},{heal:13},{heal:18}],txt:t=>`all healing ${t.heal}% stronger`},
   machine:{name:'Tech',icon:'🔌',c:'#36e2ff',   /* 0.12.600 (Kyle): shown as Tech (Shoshi isn't a robot); key stays 'machine' so saves and code don't change */tiers:[{dr:12,spd:25,odds:4},{dr:18,spd:40,odds:7},{dr:24,spd:55,odds:10}],txt:t=>`machines and buildings take ${t.dr}% less damage; mines, traps and alarms ${t.spd}% faster, mine defuses ${t.odds}% safer`},
@@ -164,8 +164,12 @@ const ROLES={defender:{name:'Defender',icon:'🛡️',c:'#4a8aff',tiers:[{armor:
   /* 0.12.599: Tech merged into Machine */
   /* 0.12.511 (Kyle) two new roles so no role has more than 5 heroes */
   familia:{name:'Familia',icon:'🎲',c:'#ff4ad2',tiers:[{dmg:12,spd:12,dur:5},{dmg:16,spd:16,dur:6},{dmg:20,spd:20,dur:7}],txt:t=>`when a hero goes down, the rest get +${t.dmg}% damage and attack speed for ${t.dur}s`},
-  survivor:{name:'Survivor',icon:'🏕️',c:'#c8a272',tiers:[{dodge:2.5,pt:30,safe:5},{dodge:3.5,pt:50,safe:8},{dodge:5,pt:70,safe:12}],txt:t=>`+${t.dodge}% dodge; trails, doors and windows ${t.pt}% faster and ${t.safe}% safer to check. Immune to cold`},   /* 0.12.530 (Kyle): trail work instead of the hunger/thirst cut */
+  survivor:{name:'Survivor',icon:'🏕️',c:'#ddc88e',tiers:[{dodge:2.5,pt:30,safe:5},{dodge:3.5,pt:50,safe:8},{dodge:5,pt:70,safe:12}],txt:t=>`+${t.dodge}% dodge; trails, doors and windows ${t.pt}% faster and ${t.safe}% safer to check. Immune to cold`},   /* 0.12.530 (Kyle): trail work instead of the hunger/thirst cut */
   exalted:{name:'Exalted',icon:'👑',c:'#ffd83a',self:1,tiers:[{dmg:10,spd:7,dr:5},{dmg:14,spd:10,dr:7},{dmg:18,spd:13,dr:9}],txt:t=>`Exalted heroes alone (no ally within 350px): +${t.dmg}% damage, +${t.spd}% attack speed, ${t.dr}% less damage taken`},
+  /* 0.12.605 (Kyle) Demolition: explosions and fire (team-wide) hit harder and punch through part of a zombie's armor. Firemen still shrug off most fire */
+  demolition:{name:'Demolition',icon:'💥',c:'#ffa21a',tiers:[{dmg:12,pen:25},{dmg:18,pen:40},{dmg:24,pen:55}],txt:t=>`explosions and fire hit ${t.dmg}% harder and ignore ${t.pen}% of zombie armor`},
+  /* 0.12.605 (Kyle) Berserker: self only (like Exalted). The more HP a Berserker is missing, the harder his physical hits land, the faster he swings and the more his hits stagger. Full rage at 25% HP */
+  berserker:{name:'Berserker',icon:'🩸',c:'#e8183a',self:1,tiers:[{dmg:14,spd:8,stag:25},{dmg:20,spd:12,stag:35},{dmg:26,spd:16,stag:45}],txt:t=>`Berserkers get stronger as they're hurt: at 25% HP or less, physical hits +${t.dmg}% damage, +${t.spd}% attack speed, ${t.stag}% more stagger`},
   undead:{name:'Undead',icon:'💀',c:'#a9b89a',tiers:[{miss:6,rise:0},{miss:9,rise:10},{miss:12,rise:7}],txt:t=>`${t.miss}% of zombie bites miss`+(t.rise?`; downed Undead get back up after ${t.rise}s (once a stage)`:'')}   /* 0.12.510: Knight and Cultist join Bub. Only Bub himself can't use potions or healing (that's his body, not the role) */};
 const EX_R=350/3;   /* 0.12.509 (Kyle): lone wolf = no ally within 350px */
 function teamRoles(keys){const n={};for(const k of keys)for(const r of ROLE_OF[k]||[])n[r]=(n[r]||0)+1;const out={};for(const [r,c] of Object.entries(n))out[r]={n:c,t:ROLES[r].tiers[Math.min(3,c)-1]};return out;}
@@ -179,12 +183,13 @@ const MOVE={seekyle:16,teeg:15,cheez:17,edward:16,knight:15,soldier:16,shoshi:17
 // (e.g. CFG.enemies.zombie.resist={fire:-0.5, cold:0.3} = weak to fire, resists cold).
 // Kyle's armor rule: points 1-20 = 2% less damage each, 21-40 = 1% each, 41+ = 0.5% each (capped at 90%)
 function armorReduction(a){a=Math.max(0,a||0);return Math.min(.9,Math.min(a,20)*.02+Math.min(Math.max(a-20,0),20)*.01+Math.max(a-40,0)*.005);}
-function mitigate(target,amt,type){
+function o0B(s){let o=s,n=0;while(o&&o.owner&&!o.base&&n++<4)o=o.owner;return o&&o.base?o:null;}   /* the hero behind a hit (pets count as their owner) */
+function mitigate(target,amt,type,pen){
   type=type||'physical';
   const armor=target.armor!=null?target.armor:((target.E&&target.E.armor)||(target.B&&target.B.armor)||0);
   const res=(target.resist||(target.E&&target.E.resist)||(target.B&&target.B.resist)||{})[type]||0;
   const pts=target.E&&target.armorPts!=null?target.armorPts:((target.E&&target.E.armorPts)||(target.B&&target.B.armorPts)||target.armorPts||0);   /* enemies carry their own stage-scaled armor */
-  const pts2=Math.max(0,pts-(target.robA||0))+(target.robGain||0);   /* 0.12.494 Robbery: armor taken from a target, given to Tee_Grizzle */
+  const pts2=(Math.max(0,pts-(target.robA||0))+(target.robGain||0))*(1-(pen||0));   /* 0.12.605 pen: Demolition armor punch */   /* 0.12.494 Robbery: armor taken from a target, given to Tee_Grizzle */
   return Math.max(1,amt*(1-Math.min(.75,armor))*(1-armorReduction(pts2))*(1-res));
 }
 
@@ -2019,7 +2024,9 @@ class Game{
      if(ip.includes('growth')){if(src.growSt!==this.st.n){src.growSt=this.st.n;src.growN=0;}amt*=1+.01*(src.growN||0);}   /* +1/+1 Counters */
      if(ip.includes('deathtouch')&&!e.boss&&!e.bossForm&&!e.nem&&this.rng()<.05){amt=Math.max(amt,e.hp*20);opt._dt=1;this.text(e.x,e.y-50,'DEATHTOUCH','#7dff6a');}}   /* 7% to kill any non-boss outright */
     if(opt.fire&&this.pools&&this.pools.length){for(const P of this.pools)if(!(P.fire>0)&&e.x>=P.x0&&e.x<=P.x1&&Math.abs((e.gy!=null?e.gy:this.G)-P.gy)<P.dz)this.lightPool(P);}
-    amt=mitigate(e,amt,opt.type); if(e.shred>0)amt*=1.2;if(e.markT>0)amt*=1+(e.markAmp||.25);   // Pinning_Shot mark
+    {const DM=this.roles&&this.roles.demolition&&!opt.raw&&(opt.blast||opt.fire)?this.roles.demolition.t:null;if(DM)amt*=1+DM.dmg/100;const BH=o0B(src);
+     if(BH&&BH.berK>0&&this.roles&&this.roles.berserker&&!opt.magic&&!opt.raw)amt*=1+this.roles.berserker.t.dmg/100*BH.berK;   /* 0.12.605 Berserker rage (physical only) */
+     amt=mitigate(e,amt,opt.type,DM?DM.pen/100:0);} if(e.shred>0)amt*=1.2;if(e.markT>0)amt*=1+(e.markAmp||.25);   // Pinning_Shot mark
     if(src&&src.pExec&&e.hp<e.max*.3)amt*=1+src.pExec/100;   /* 0.12.396 Executioner-style talents */
     if(opt.execute&&e.hp<e.max*.3)amt*=2;if(src&&src.cap&&src.cap.exec&&e.hp<e.max*.25)amt*=1.6;   /* Executioner talent */
     amt=Math.max(1,amt);const hp0=Math.max(0,e.hp);e.hp-=amt;e.hitFlash=.12;this.lastHit=this.t;
@@ -2033,7 +2040,7 @@ class Game{
     if(src&&ls>0&&src.alive&&!isMech(src)){const b0=src.hp;src.hp=Math.min(src.max,src.hp+amt*ls);if(src.key)this.st8(src).heal+=src.hp-b0;}}
     
         if(src&&src.gp&&src.gp.length&&!opt._gp&&src.key){const far=Math.abs(this.heroX(src)-e.x)>40;this.gearFire(src,'hit',e,amt);this.gearFire(src,far?'basicR':'basicM',e,amt);if(crit)this.gearFire(src,'crit',e,amt);}   /* 0.12.338 gear procs */
-    if(e.hp>0&&!e.dead){let w=1;if(crit)w*=1.5;if(opt.blast)w*=1.5;if(opt.kb>0||Object.keys(opt).length===0)w*=1.3;if(opt.magic)w*=.6;if(opt.quiet||opt.dot)w*=.3;if(src&&src.stagMul)w*=src.stagMul;this.stagAdd(e,amt,w,false);}   /* 0.12.576 stagger */
+    if(e.hp>0&&!e.dead){let w=1;if(crit)w*=1.5;if(opt.blast)w*=1.5;if(opt.kb>0||Object.keys(opt).length===0)w*=1.3;if(opt.magic)w*=.6;if(opt.quiet||opt.dot)w*=.3;if(src&&src.stagMul)w*=src.stagMul;if(src&&src.berK>0&&this.roles&&this.roles.berserker)w*=1+this.roles.berserker.t.stag/100*src.berK;this.stagAdd(e,amt,w,false);}   /* 0.12.576 stagger */
     if(src&&src.fx6&&src.key&&!opt._fx6)this.fx6Hit(src,e,amt,crit,opt);   /* 0.12.565 v6 add-ons */
     if(e.hp<=0){if(opt.blast)e._blast={x:opt.bx!=null?opt.bx:(src?src.x:e.x-20)};this.kill(e,src);}
     return amt;
@@ -2775,7 +2782,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
   satchelBoom(S){S.boom=1;const A=S.A,h=S.owner;this.fx.push({k:'boom',x:S.x,gy:S.gy,t:0,life:1.3,raw:1,big:1},{k:'crack',x:S.x,gy:S.gy,t:0,life:4,raw:1,r:A.r*.8},{k:'slam',x:S.x,gy:S.gy,t:0,life:.9,raw:1,r:A.r,seed:Math.random()*99});this.ev('boom',{});this.shake=Math.max(this.shake||0,1);
     const mul=h&&h.base?(h.atk/h.base.atk)*(h.rangedDmg||1)*(hasPerk(h,'sapper')?1.25:1):1;
     for(const e of this.enemies){if(e.dead)continue;const dx=Math.abs(e.x-S.x)-(e.boss?e.w*.4:0),dz=e.fly?0:Math.abs((e.gy!=null?e.gy:this.G)-S.gy);const d=Math.hypot(Math.max(0,dx),dz*1.6);if(d>A.r)continue;const f=1-.7*d/A.r;
-      this.hitEnemy(e,(this.rollDice(A.dice)+((h&&h.flatRanged)||0))*mul*f,h&&h.alive?h:null,{sure:1});if(!e.dead&&!e.boss){const res=(e.E&&e.E.kbRes)||0;e.kbv=Math.max(e.kbv||0,A.kb/100*40*8*(1-res)*f);e.kbDir=e.x>=S.x?1:-1;e.stun=Math.max(e.stun||0,.5*f);}}
+      this.hitEnemy(e,(this.rollDice(A.dice)+((h&&h.flatRanged)||0))*mul*f,h&&h.alive?h:null,{sure:1,blast:1,bx:S.x});if(!e.dead&&!e.boss){const res=(e.E&&e.E.kbRes)||0;e.kbv=Math.max(e.kbv||0,A.kb/100*40*8*(1-res)*f);e.kbDir=e.x>=S.x?1:-1;e.stun=Math.max(e.stun||0,.5*f);}}
     if(this.hardcore)for(const o of this.alive()){const d=Math.abs(this.heroX(o)-S.x);if(d<A.r&&Math.abs((o.gy||this.G)-S.gy)<14)this.hurtHero(o,this.rollDice(A.dice)*(1-.7*d/A.r)*.8,null);}
     for(const o of this.obst||[])if(/^car_/.test(o.k)&&Math.abs(o.x-S.x)<A.r&&o.alarmed==null&&!this.demo){o.alarmed=this.rng()<.35;if(o.alarmed)this.carAlarm(o);}}
   /* 0.12.399 (Kyle): HESCO cells have no ladders and can't be climbed. Allies walk past them; only zombies are stopped. */
@@ -3131,7 +3138,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
       if(!e.boss)regenEnergy(e,dt);e.walkT+=dt;if(e.hitFlash>0)e.hitFlash-=dt;if(e.animT>0)e.animT-=dt;if(e.shred>0)e.shred-=dt;
 
       if(e.fb){const F=e.fb;F.T-=dt;F.tick+=dt;while(F.tick>=.25&&!e.dead){F.tick-=.25;if(F.per!=null){F.acc=(F.acc||0)+F.per*F.mul;if(F.acc>=1){const d=Math.floor(F.acc);F.acc-=d;this.hitEnemy(e,d,F.src&&F.src.alive?F.src:null,{fire:1,quiet:1,sure:1});}}else this.hitEnemy(e,(this.rollDice([1,4])+(F.flat||0))*F.mul,F.src&&F.src.alive?F.src:null,{fire:1,quiet:1,sure:1});   /* 0.12.247: a spread-out burn piles up fractions so 2d4 really is 2d4 */}if(F.T<=0||e.dead)e.fb=null;}   /* 0.12.62 flamethrower burn: 1d4 every 0.25s for 2s */
-      if(e.burnT>0){const wet=this.wxK==='rain';e.burnT-=dt*(wet?1.6:1);e.hp-=e.burn*dt*(e.E&&e.E.fireImmune?.25:1)*(wet?.6:1);   /* 0.12.236 Firemen take 25% from burns */if(e.hp<=0){this.kill(e,null);continue;}}
+      if(e.burnT>0){const wet=this.wxK==='rain';e.burnT-=dt*(wet?1.6:1);e.hp-=e.burn*dt*(e.E&&e.E.fireImmune?.25:1)*(wet?.6:1)*(this.roles&&this.roles.demolition?1+this.roles.demolition.t.dmg/100:1);   /* 0.12.236 Firemen take 25% from burns */if(e.hp<=0){this.kill(e,null);continue;}}
       if(e.dwT>0){e.dwT-=dt;e.dwTick=(e.dwTick||0)+dt;if(e.dwTick>=1||e.dwT<=0){const share=e.dwT<=0?e.dwD:e.dwD/(Math.ceil(e.dwT)+1);e.dwTick=0;e.dwD-=share;if(share>=.5)this.hitEnemy(e,share,e.dwSrc,{nocrit:1,sure:1,raw:1,dw:1});if(e.dead)continue;}if(e.dwT<=0){e.dwD=0;e.dwSrc=null;}}   /* 0.12.396 Deep Wounds bleed */
       if(e.poisonT>0){e.poisonT-=dt;e.poisonTick=(e.poisonTick||0)+dt;
         if(e.poisonTick>=POISON.tick){e.poisonTick-=POISON.tick;const d=e.max*POISON.pct*e.poison;e.hp-=d;this.text(e.x+4,e.y-38,Math.round(d),'#7dff6a');if(e.hp<=0){this.kill(e,null);continue;}}
@@ -3399,6 +3406,10 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
         h.exAl=alone?(h.exAl||0)+dt:0;h.exNo=alone?0:(h.exNo||0)+dt;
         if(!h.exOn&&h.exAl>=.5){h.exOn=1;tbuff(h,{sp:XT.spd/100},1e9);h.exB=h.tb[h.tb.length-1];if(this.rng()<.3)this.text(hx,(h.gy||this.G)-58,'LONE WOLF','#ffd86a');}
         else if(h.exOn&&h.exNo>=1){h.exOn=0;if(h.exB)h.exB.T=0;h.exB=null;}}}
+    /* 0.12.605 (Kyle) Berserker rage: 0 at full HP, full at 25% HP or less. Attack speed comes in 4 steps */
+    if(this.roles&&this.roles.berserker&&!this.demo){const BT=this.roles.berserker.t;for(const h of this.heroes){if(h.pet||h.dog||!(ROLE_OF[h.key]||[]).includes('berserker'))continue;
+        const k=h.alive&&h.max>0?Math.max(0,Math.min(1,(1-h.hp/h.max)/.75)):0;h.berK=k;const st=Math.floor(k*4+1e-6)/4;
+        if(st!==(h.berSt||0)){if(h.berB)h.berB.T=0;h.berB=null;if(st>0&&h.alive){tbuff(h,{sp:BT.spd/100*st},1e9);h.berB=h.tb[h.tb.length-1];}if(st===1&&(h.berSt||0)<1&&h.alive)this.text(this.heroX(h),(h.gy||this.G)-58,'BERSERK!','#e8183a');h.berSt=st;}}}
     /* 0.12.523 weather, every frame */
     if(this.wxK&&this.wxK!=='clear'&&!this.demo){const sc=dt>0&&this._wxD!=null?Math.max(0,(this.dist-this._wxD)/dt):0;this._wxD=this.dist;
       /* 0.12.525 (Kyle) Rolling Fog: thick clouds roll in from the right and drift left across the road a little faster than a zombie walks
@@ -4910,7 +4921,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
     this.glNades=this.glNades.filter(N=>!N.done);}
   nadeBoom(N,hitE){if(N.done)return;N.done=1;const GL=N.GL,h=N.src&&N.src.alive?N.src:null;this.fx.push({k:'boom',x:N.x,gy:N.gy,t:0,life:.9,raw:1},{k:'crack',x:N.x,gy:N.gy,t:0,life:2.5,raw:1,r:GL.r*.6});this.ev('boom',{});this.shake=Math.max(this.shake||0,.35);
     for(const e of this.enemies){if(e.dead)continue;const dx=Math.max(0,Math.abs(e.x-N.x)-(e.boss?e.w*.4:0)),dz=e.fly?0:Math.abs((e.gy!=null?e.gy:this.G)-N.gy);const d=Math.hypot(dx,dz*1.6);
-      const full=e===hitE||d<3;if(!full&&d>GL.r)continue;this.hitEnemy(e,N.dmg*(full?1:GL.splash),h,{sure:1,nocrit:!full,quiet:1});
+      const full=e===hitE||d<3;if(!full&&d>GL.r)continue;this.hitEnemy(e,N.dmg*(full?1:GL.splash),h,{sure:1,nocrit:!full,quiet:1,blast:1,bx:N.x});
       if(!e.dead&&!e.boss){const res=(e.E&&e.E.kbRes)||0;e.kbv=Math.max(e.kbv||0,GL.kb/100*40*8*(1-res)*(full?1:.5));e.kbDir=e.x>=N.x?1:-1;}}}
   stepRobot(dt,scroll){
     if(this.bottles&&this.bottles.length){for(const B of this.bottles){B.t+=dt;B.x0-=scroll*dt;B.x1-=scroll*dt;B.rot+=dt*11;const u=Math.min(1,B.t/B.T);B.x=B.x0+(B.x1-B.x0)*u;B.gy=B.gy0+(B.gy1-B.gy0)*u;B.hgt=14*(1-u)+62*Math.sin(Math.PI*u);
