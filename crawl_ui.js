@@ -1668,7 +1668,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.664</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.665</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -2073,7 +2073,7 @@ function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.
     #cc-tree .gd .tt.got{border-color:#e8b850;background:radial-gradient(circle at 50% 38%,#6a4a1c,#1c1206 75%);box-shadow:0 0 0 2px #120c08,inset 0 0 10px #000,0 0 12px #ffc04088}
     #cc-tree .gd .tt.full{border-color:#ffd870;box-shadow:0 0 0 2px #120c08,inset 0 0 10px #ffd23f44,0 0 16px #ffd23faa}
     #cc-tree .gd .trk{right:50%;bottom:-11px;transform:translateX(50%);border-color:#5a4630;background:#0c0806;color:#b89c78}
-    #cc-tree .gdbarrow{position:relative;display:flex;align-items:center;padding:192px 0 34px;margin-top:4px}#cc-tree .gdpm{position:absolute;top:112px;display:flex;flex-direction:column;gap:3px}#cc-tree .gdmod{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;cursor:pointer;z-index:2}
+    #cc-tree .gdbarrow{position:relative;display:flex;align-items:center;padding:192px 0 34px;margin-top:4px}#cc-tree .gdpm{position:absolute;top:166px;display:flex;flex-direction:column;gap:5px;z-index:5}#cc-tree .gdmod{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;cursor:pointer;z-index:2}
     #cc-tree .gdmod.r1{top:-60px;z-index:4}#cc-tree .gdmod.r2{top:-116px}#cc-tree .gdmod.r3{top:-176px}#cc-tree .gdmod.r3:before{height:30px;top:30px}#cc-tree .gdmod.lk .gdms{border-color:#5a8aa0;font-size:13px}#cc-tree .gdmod.lk.got .gdms{border-color:#7ad8ff;color:#7ad8ff}#cc-tree .gdmod.lk.sel .gdms{outline:2px solid #fff}
     #cc-tree .gdmod:before{content:'';position:absolute;left:50%;top:30px;width:2px;transform:translateX(-50%);background:#6b5438;z-index:-1}#cc-tree .gdmod.r1:before{height:30px}#cc-tree .gdmod.r2:before{height:86px}
     #cc-tree .gdms{width:30px;height:30px;box-sizing:border-box;border-radius:50%;border:2px solid #6b5438;background:radial-gradient(circle at 50% 38%,#3a2c26,#120c0c 75%);box-shadow:0 0 0 2px #120c08,inset 0 0 8px #000,0 3px 6px #000c;display:flex;align-items:center;justify-content:center;font:700 10px Georgia,serif;color:#b89c78}
@@ -2089,7 +2089,7 @@ function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.
     #cc-tree .gdmod.set .gdml{color:#ffd870}#cc-tree .gdmod.ab.set .gdml{color:#7ad8ff}#cc-tree .gdmod.qk.set .gdml{color:#ff9ad8}#cc-tree .gdmod.open .gdml{color:#a6ff2e}
     #cc-tree .gdrow{position:absolute;height:2px;background:#3a2c1e;z-index:1;pointer-events:none}#cc-tree .gdrow.r1{top:-46px}#cc-tree .gdrow.r2{top:-102px}
     #cc-tree .gdrow.lit{background:linear-gradient(90deg,#c88a2a,#ffd870);box-shadow:0 0 6px #ffc04088}
-    #cc-tree .gdpm .cc-btn{min-width:24px;padding:2px 5px;line-height:1.1}#cc-tree .gdpm.l{left:-31px}#cc-tree .gdpm.r{right:-31px}   /* 0.12.610 (Kyle): + over − on both ends of the bar */
+    #cc-tree .gdpm .cc-btn{min-width:36px;height:32px;padding:0 6px;font-size:18px;font-weight:800;line-height:1}#cc-tree .gdpm.l{left:-50px}#cc-tree .gdpm.r{right:-50px}   /* 0.12.610 (Kyle): + over − on both ends of the bar */
     #cc-tree .gd .t6bar{height:14px;border-radius:3px;background:linear-gradient(180deg,#0a0604,#1e140e);border:2px solid #6b5438;box-shadow:inset 0 2px 4px #000,0 0 0 1px #1a120c}
     #cc-tree .gd .t6fill{border-radius:2px;background:linear-gradient(180deg,#ffe08a,#c88a2a 55%,#8a5a18);box-shadow:0 0 10px #ffc04088}
     #cc-tree .gd .t6tick{background:#c8a060;width:2px}
@@ -2140,7 +2140,7 @@ function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.
         <div class="gdleft">
           <div class="gdport"></div>
           <div class="gdstats">${STATS6.map((n,i)=>{const b=SS.base[i],t=SS.tot[n];return `<span title="${esc(STAT6_TIP[n])} · base ${b}, +${Math.round((t-b)*10)/10} from mastery and modules">${n}<b style="color:${t>b?'#a6ff2e':'#e8dff5'}">${Math.round(t*10)/10}</b></span>`;}).join('')}</div></div>
-        <div class="t6sc" style="flex:1;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;position:relative"><div style="min-width:${sm?760:820}px;position:relative;padding:10px 30px 0">
+        <div class="t6sc" style="flex:1;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;position:relative"><div style="min-width:${sm?800:860}px;position:relative;padding:10px 56px 0">
           <div class="gdgrid" style="position:relative"><svg class="t6lines" style="position:absolute;left:0;top:0;pointer-events:none;z-index:2"></svg><div class="t6cols" style="position:relative;height:${R*rowH}px">${cols.join('')}</div></div>
           <div class="gdbarrow">${['l'].map(sd=>`<div class="gdpm ${sd}"><button class="cc-btn go" data-bp ${fr&&m<TREE6_BAR?'':'disabled'}>+</button><button class="cc-btn" data-bm ${m>0?'':'disabled'}>−</button></div>`).join('')}<div class="t6bar"><div class="t6fill" style="width:${m/TREE6_BAR*100}%"></div>${ticks}${abTicks}${quirkTick}${tickLbl}</div><div class="gdpm r"><button class="cc-btn go" data-bp ${fr&&m<TREE6_BAR?'':'disabled'}>+</button><button class="cc-btn" data-bm ${m>0?'':'disabled'}>−</button></div></div>
         </div></div></div>
