@@ -5546,7 +5546,7 @@ const TAL_CAP={
       over:{name:'Overclock',icon:'⚙️',txt:'-20% cooldowns, and his abilities cost 20% less energy.'},
       jugg:{name:'Juggernaut',icon:'🦏',txt:'+3 armor, +40% knockback resistance, and every hit on him lands 10% softer.'}}};
 function talKind(L){return L===5||L===10?'cap':'stat';}   /* 0.12.249 (Kyle): 5 and 10 are capstone forks; every other level is a 1-of-3 stat/personality upgrade (0.12.287: signature ability cards moved into the capstones) */
-function talPicks(H){if(H&&H.tk&&TREE6[H.tk]&&H.treeV!==7)treeInit(H);   /* 0.12.565: a hero moved to the v6 tree gets every point back */
+function talPicks(H){if(H&&H.tk&&TREE6[H.tk]&&H.treeV!==8)treeInit(H);   /* 0.12.565: a hero moved to the v6 tree gets every point back */
   if(H&&H.treeV&&H.tk&&TREES[H.tk]){const out=[];for(const [id,r] of Object.entries(H.tree||{})){const n=treeNode(H.tk,id);if(!n||!r)continue;for(const p of n.parts){if(p.tal)out.push(p.tal);if(p.ult||p.abil)out.push('ul:'+id);if(p.pas)out.push('pa:'+p.pas);}if(n.st)for(let i=0;i<r;i++)out.push('tn:'+id);}
     for(const v of (TREE6[H.tk]?ab6Picks(H):[]))if(v.startsWith('n:')){const id=v.slice(2),n=treeNode(H.tk,id);if(!n)continue;for(const p of n.parts){if(p.tal)out.push(p.tal);if(p.ult||p.abil)out.push('ul:'+id);if(p.pas)out.push('pa:'+p.pas);}if(n.st)out.push('tn:'+id);}   /* 0.12.579 ability slots */
     return out;}return (H&&H.tal)||[];}
@@ -6257,7 +6257,7 @@ for(const k of Object.keys(TREES)){const T=TREES[k];if(!T)continue;const fx=TAL_
      8 columns (TREE6_COL), and every column it opens (2-8) also opens a MODULE slot: pick any stat for +5.
    - Nodes sit in the column that fits when they should unlock, any theme anywhere. Ranks per node. Lines (req6) mean "put a point in this one first" (0.12.567, like Grim Dawn).
    - Ultimates: 2 mild ones mid-tree and 2 big ones at the far end, each behind its own chain.
-   - v6 heroes get 2 points a level (98 at level 50), shared between the bar and the nodes, so you can't have everything.
+   - v6 heroes get 3 points a level (147 at level 50; 0.12.613, was 2), shared between the bar and the nodes, so you can't have everything.
    Heroes not converted yet keep their old three trees. */
 const TREE6_COL=[0,4,9,15,22,30,39,48],TREE6_BAR=50,TREE6_MOD=5;
 const TREE6={flannel:{main:['FOC','VIT'],nodes:[   /* [id, column, row, name, icon, ranks, kind, spec, needs]: chains run straight along one row */
@@ -6378,6 +6378,32 @@ function talFloor(k){const C=CHAR[k]||{};const abOf=id=>(C.abilities||[]).find(a
       if(ch){chN=1;if(p.txt)delete p.txt;}}
     if(talFloorSt(n.st))chN=1;if(chN&&n.txt&&typeof treeTxt==='function'){try{n.txt=treeTxt(k,n,0);}catch(_){}}}}
 for(const k of Object.keys(TREES))if(TREE6[k])talFloor(k);
+/* 0.12.613 (Kyle) talent overhaul: 3 points a level, and every hero gets about 6 more talents placed in the tree's open spots:
+   heavier dice + a bigger number for his opening abilities, one for his opening passive, and one for each of his first two roles.
+   His best damage/healing talents also get one more rank. A full tree now costs more than you'll ever have, so picks still matter. */
+const ROLE_TAL={defender:['Bulwark','🛡️',{hpPct:3,mod:{armor:2}}],bruiser:['Brawler','👊',{mod:{meleeDmg:4,lifesteal:1}}],ranger:['Marksman','🏹',{mod:{rangedDmg:4,acc:2}}],
+  support:['Tactician','💠',{mod:{cdr:3,enRegen:.2}}],builder:['Hard Hat','⛑️',{hpPct:3,mod:{kbRes:6}}],medic:['Field Medic','🩹',{heal:5,hpPct:3}],tech:['Tinkerer','🔌',{mod:{cdr:2,luck:2},hpPct:3}],
+  handler:['Pack Bond','🤝',{dmgPct:3,hpPct:3}],familia:['Blood Brothers','🎲',{dmgPct:3,mod:{luck:2}}],survivor:['Hardy','🏕️',{hpPct:3,mod:{dodge:1.5}}],exalted:['Lone Wolf','👑',{mod:{crit:2,critMul:6}}],
+  undead:['Grave Hunger','💀',{hpPct:4,mod:{lifesteal:1}}],demolition:['Powder Hands','💥',{dmgPct:3,mod:{kbRes:6}}],berserker:['Bloodlust','🩸',{mod:{meleeDmg:4,meleeSpd:3}}],arcane:['Spellweaver','🔮',{dmgPct:3,mod:{enRegen:.2}}]};
+const NUM_PRI=[['heal','Soothing','💚',.12],['shield','Sturdy','🛡️',.12],['r','Wide','⭕',.12],['dur','Lasting','⏳',.12],['range','Far-Reaching','🎯',.1],['hits','Extra','➕',.25],['n','Extra','➕',.25],['slow','Clinging','🧊',.15],['kb','Crushing','💨',.15],['stun','Stunning','💫',.15]];
+const PAS_PRI=['dmg','dr','heal','dodge','per','bonus','shield','dur','r','steal','spd','share','rep','pcd','move'];
+function talExtra(k){const T=TREES[k];if(!T||!T[0])return;const N=T[0].nodes;const C=CHAR[k]||{};const AB=id=>(C.abilities||[]).find(a=>a.id===id);
+  const used={};for(const n of N)if(n.c6>0){(used[n.c6]=used[n.c6]||new Set()).add(n.r6);}
+  const colCnt=c=>used[c]?used[c].size:0;
+  const put=(cols,node)=>{let c=cols[0];for(const x of cols)if(colCnt(x)<colCnt(c))c=x;let r=1;while(used[c]&&used[c].has(r))r++;(used[c]=used[c]||new Set()).add(r);
+    node.c6=c;node.row=c;node.r6=r;node.col='abcdefghijklmnopqrstuvwxyz'[r-1]||'z';node.kind6=node.kind6||'tal';node.maj=0;node.req6=null;N.push(node);};
+  const short=a=>(a.name||a.id).replace(/_/g,' ');let i=0;const mk=(name,icon,max,parts,st)=>({id:'x6_'+k+'_'+(i++),name,icon,max,parts,st:st||null});
+  const S=START6[k]||[];const acts=S.map(AB).filter(a=>a&&!a.passive).slice(0,2);const pas=S.map(AB).find(a=>a&&a.passive);
+  acts.forEach((A,j)=>{if(Array.isArray(A.dice))put(j?[3,4]:[2,3],mk('Heavy '+short(A),'💢',5,[{eff:{ab:A.id,face:1}}]));
+    if(j===0||!Array.isArray(A.dice)){const P=NUM_PRI.find(([f])=>typeof A[f]==='number'&&A[f]>0);if(P)put([3,4,5],mk(P[1]+' '+short(A),P[2],5,[{eff:{ab:A.id,mul:{[P[0]]:P[3]}}}]));}});
+  if(pas){const f=PAS_PRI.find(f=>typeof pas[f]==='number'&&pas[f]>0);if(f)put([4,5],mk('Deeper '+short(pas),'✨',4,[{eff:{ab:pas.id,mul:{[f]:.15}}}]));}
+  (ROLE_OF[k]||[]).forEach((r,j)=>{const R=ROLE_TAL[r];if(R)put(j===0?[5,6]:j===1?[6,7]:[3,4,5],mk(R[0],R[1],4,[{eff:{st:JSON.parse(JSON.stringify(R[2]))}}],JSON.parse(JSON.stringify(R[2]))));});
+  let up=0;for(const n of N){if(up>=3)break;if(n.kind6!=='tal'||!(n.max>=2&&n.max<5)||String(n.id).startsWith('x6_'))continue;if((n.parts||[]).some(p=>p.eff&&(p.eff.face||(p.eff.mul&&(p.eff.mul.dmg||p.eff.mul.heal||p.eff.mul.dmgMul)))||(p.eff&&p.eff.add&&(p.eff.add.heal||p.eff.add.dmg)))){n.max++;up++;}}
+  /* fill to about 172 points for the whole tree (+50 bar +1 quirk) against 147 to spend: one more rank on the smallest talents first */
+  const cost=()=>N.filter(n=>n.c6>0&&!((n.max||1)===1&&(n.kind6==='pas'||n.kind6==='cap'))).reduce((a,n)=>a+(n.max||1),0)+51;   /* 1-point passives/capstones move to the ability pool later, so they don't count */let guard=0;
+  while(cost()<172&&guard++<200){const c=N.filter(n=>n.c6>0&&n.kind6==='tal'&&n.max<6).sort((a,b)=>a.max-b.max||a.c6-b.c6)[0];if(!c)break;c.max++;}
+  for(const n of N)if((String(n.id).startsWith('x6_')||n.max>1)&&typeof treeTxt==='function'){try{n.txt=treeTxt(k,n,0);}catch(_){}}}
+for(const k of Object.keys(TREES))if(TREE6[k])talExtra(k);
 /* 0.12.579 (Kyle) START KIT + ABILITY SLOTS: every hero starts with 2 key actives and his passive. The rest of his abilities (other actives,
    talent actives and 1-point passives) go into a pool; the mastery bar opens 4 ABILITY SLOTS at 13/25/38/50 points, and in each you pick
    one from the pool. Tree talents that only help an ability he might not own are taken out, so no tree point is ever wasted. */
@@ -6428,7 +6454,7 @@ function treePartTxt(k,p,R){if(p.abil){const A=p.abil;return `NEW ACTIVE ${A.nam
 function treeTxt(k,n,cur){return n.parts.map(p=>p.tal&&p.tal.startsWith('fx:')?'✦ '+(TREE6_FX[p.tal.slice(3)]||''):treePartTxt(k,p,{max:n.max,cur})).filter(Boolean).join(' · ');}
 function treeOf(k){return TREES[k]||null;}
 function treeNode(k,id){const T=TREES[k];if(!T)return null;for(const B of T)for(const n of B.nodes)if(n.id===id)return n;return null;}
-function treeInit(H){if(!H)return;const V=H.tk&&TREE6[H.tk]?7:5;if(H.treeV!==V){H.treeV=V;H.tree={};H.tal=[];H.offer=null;H.pts={};H.mast=0;H.mod6={};H.ab6={};}}   // 0.12.395: trees v3 (WoW-style), every point refunded
+function treeInit(H){if(!H)return;const V=H.tk&&TREE6[H.tk]?8:5;   /* 0.12.613: v8 = 3 points a level + new talents, so every point comes back */if(H.treeV!==V){H.treeV=V;H.tree={};H.tal=[];H.offer=null;H.pts={};H.mast=0;H.mod6={};H.ab6={};}}   // 0.12.395: trees v3 (WoW-style), every point refunded
 function treeSpent(H){return Object.values(H.tree||{}).reduce((a,b)=>a+b,0)+(H.mast||0)+(H.quirk&&QUIRK6_POOL.includes(H.quirk)?QUIRK6_COST:0);}
 /* 0.12.588 (Kyle) QUIRK module: once the mastery bar reaches QUIRK6_AT (Tier 5 opens), 1 talent point buys one survival / supply passive
    (QUIRK6_POOL) for this hero. His own Player Inspiration's passives aren't offered (he already has them). */
@@ -6439,7 +6465,7 @@ const QUIRK6_POOL=['scavenger','herbalist','forager','raincatch','pickpocket','r
 function quirkPool(H){const own=((inspE(H&&H.insp)||{}).passives)||[];return QUIRK6_POOL.filter(p=>!own.includes(p));}
 function slotHasIP(H,p){return !!H&&((((inspE(H.insp)||{}).passives)||[]).includes(p)||quirkOf(H)===p);}
 function treeBranchPts(k,H,bi){const T=TREES[k];if(!T)return 0;return T[bi].nodes.reduce((a,n)=>a+((H.tree||{})[n.id]||0),0);}
-function treePts(H){const per=H&&H.tk&&TREE6[H.tk]?2:1;return Math.min(TREE_MAXPTS*per,Math.max(0,((H.lvl||1)-1)*per));}
+function treePts(H){const per=H&&H.tk&&TREE6[H.tk]?3:1;   /* 0.12.613 (Kyle): 3 points a level (147 at level 50) */return Math.min(TREE_MAXPTS*per,Math.max(0,((H.lvl||1)-1)*per));}
 /* returns '' when the tree is legal, otherwise the first reason it isn't */
 /* 0.12.400 (Kyle) every tree gets its own shape, and a hero's three trees never share one:
    0 = the main path down the middle, 1 = down the left with the side path on the right, 2 = down the right edge, staggered.
