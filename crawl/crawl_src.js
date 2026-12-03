@@ -879,7 +879,7 @@ CHAR.painter={name:'Painter',role:'Paintbrush + Paint Flick',flatHp:0,stamina:8,
   abilities:[{id:'paintally',name:'Living_Portrait',en:34,cd:16,dur:9,mirror:.5,slow:.3},
     {id:'snappy',name:'Sketch_Snappy!',en:38,cd:22,dur:14,hp:70,dice:[2,6],every:1.1,reach:26,slow:.4},   // 0.12.617 (Kyle): paints Snappy, a three-headed snapping plant that bites, slows and soaks hits until it wilts   // paints a rainbow copy of a teammate that fights for 9s at 50% of their swing; it drips into a sticky puddle when it's done
     {id:'splash',name:'Color_Splash',en:24,cd:8,dice:[2,6],r:55,slow:.25,slowT:2},   // a sweeping brush stroke: a wave of paint in front of her (magic) that slows
-    {id:'muse',name:'Muse',passive:1,ch:.15,mark:.1,markT:4}]};   // 15% of her hits paint the zombie: it takes 10% more damage for 4s
+    {id:'muse',name:'Muse',passive:1,ch:.18,icd:.6,heal:.12,buff:.15,buffT:5,life:10,spd:12}]};   // 0.12.619 (Kyle): her hits can fling off a droplet that becomes a little paint slime; it inches to her nearest paint summon and merges in: heals it a little and pumps it up (+15% damage and attack speed for 5s)
 
 
 CHAR.druid={name:'Druid',role:'Staff + Nature Bolts',flatHp:0,stamina:6,hpPerStamina:7,armorPts:2.5,dodge:.05,kbRes:.2,
@@ -2046,7 +2046,8 @@ class Game{
      if(ip.includes('growth')){if(src.growSt!==this.st.n){src.growSt=this.st.n;src.growN=0;}amt*=1+.01*(src.growN||0);}   /* +1/+1 Counters */
      if(ip.includes('deathtouch')&&!e.boss&&!e.bossForm&&!e.nem&&this.rng()<.05){amt=Math.max(amt,e.hp*20);opt._dt=1;this.text(e.x,e.y-50,'DEATHTOUCH','#7dff6a');}}   /* 7% to kill any non-boss outright */
     if(opt.fire&&this.pools&&this.pools.length){for(const P of this.pools)if(!(P.fire>0)&&e.x>=P.x0&&e.x<=P.x1&&Math.abs((e.gy!=null?e.gy:this.G)-P.gy)<P.dz)this.lightPool(P);}
-    {const DM=this.roles&&this.roles.demolition&&!opt.raw&&(opt.blast||opt.fire)?this.roles.demolition.t:null;if(DM)amt*=1+DM.dmg/100;const BH=o0B(src);if(BH&&BH.key==='painter'&&!opt.raw&&!opt.dot&&amt>0&&!e.dead){const MU=((BH.base&&BH.base.char&&BH.base.char.abilities)||[]).find(x=>x.id==='muse');if(MU&&this.rng()<MU.ch){e.markT=Math.max(e.markT||0,MU.markT);e.markAmp=Math.max(e.markAmp||0,MU.mark);this.pfx({s:'flash',x:e.x,y:(e.gy!=null?e.gy:this.G)-16,life:.3,c:'#ff7ad8'});}}   /* 0.12.616 Muse */if(BH&&this.roles&&this.roles.arcane&&!opt.raw&&(opt.magic||(BH.abMagic&&!opt.ranged&&Object.keys(opt).filter(x=>x!=='fr').length>0)))amt*=1+this.roles.arcane.t.dmg/100;   /* 0.12.607 Arcane */
+    {const DM=this.roles&&this.roles.demolition&&!opt.raw&&(opt.blast||opt.fire)?this.roles.demolition.t:null;if(DM)amt*=1+DM.dmg/100;const BH=o0B(src);if(BH&&BH.key==='painter'&&src===BH&&!opt.raw&&!opt.dot&&amt>0){const MU=((BH.base&&BH.base.char&&BH.base.char.abilities)||[]).find(x=>x.id==='muse');if(MU&&this.t>=(BH.museCd||0)&&this.rng()<MU.ch){BH.museCd=this.t+(MU.icd||.6);   /* 0.12.619 Muse: a paint droplet flies off and becomes a little paint slime */
+       (this.pslimes=this.pslimes||[]).push({owner:BH,M:MU,x:e.x,gy:e.gy!=null?e.gy:this.G,h:14,vh:55+this.rng()*30,vx:(this.rng()-.5)*50,ph:'fly',t:0,col:Math.floor(this.rng()*5),face:1});}}if(BH&&this.roles&&this.roles.arcane&&!opt.raw&&(opt.magic||(BH.abMagic&&!opt.ranged&&Object.keys(opt).filter(x=>x!=='fr').length>0)))amt*=1+this.roles.arcane.t.dmg/100;   /* 0.12.607 Arcane */
      if(BH&&BH.berK>0&&this.roles&&this.roles.berserker&&!opt.magic&&!opt.raw)amt*=1+this.roles.berserker.t.dmg/100*BH.berK;   /* 0.12.605 Berserker rage (physical only) */
      amt=mitigate(e,amt,opt.type,DM?DM.pen/100:0);} if(e.shred>0)amt*=1.2;if(e.markT>0)amt*=1+(e.markAmp||.25);   // Pinning_Shot mark
     if(src&&src.pExec&&e.hp<e.max*.3)amt*=1+src.pExec/100;   /* 0.12.396 Executioner-style talents */
@@ -4927,8 +4928,8 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
      fighting (one bothering an ally first, else the nearest other one), runs over at 1.5x his speed and swings his sword for
      `mirror` of a normal hit (40%, 60% with Twin Shadows) on his swing timer. Every zombie it hits turns to fight it for a moment
      (they stop going for the party). It fades when its time runs out or if he goes down. */
-  snapStep(dt,scroll){if(!this.snaps||!this.snaps.length)return;
-    for(const q of this.snaps){const h=q.owner,SN=q.A;q.t+=dt;q.animT+=dt;q.x-=scroll*dt;
+  snapStep(dt,scroll){this.slimeStep(dt,scroll);if(!this.snaps||!this.snaps.length)return;
+    for(const q of this.snaps){const h=q.owner,SN=q.A;q.t+=dt;q.animT+=dt;q.x-=scroll*dt;if(q.buffT>0)q.buffT-=dt;if(q.flashT>0)q.flashT-=dt;
       if(q.dying){if(q.animT>1.1)q.done=1;continue;}
       if(q.hp<=0||q.t>=q.life||!h.alive){q.dying=1;q.anim='death';q.animT=0;this.pfx({s:'bloom',x:q.x,y:q.gy,r:12,life:.7,c:'#4ad86a'});continue;}
       const live=this.enemies.filter(e=>!e.dead&&!e.fly&&e.x<this.W+4&&e.x>-4);
@@ -4939,16 +4940,31 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
       if(hurt>0){q.hp-=hurt;if(q.anim!=='atk'&&this.rng()<dt*1.5){q.anim='hurt';q.animT=0;}}
       if(q.anim==='hurt'&&q.animT>.4){q.anim='idle';q.animT=0;}
       const T=q.tgt;q.atkT-=dt;
-      if(q.anim==='atk'){if(!q.hitDone&&q.animT>=.3){q.hitDone=1;if(T&&!T.dead&&Math.abs(T.x-q.x)<=SN.reach+4){const am=(h.atk||1)/((h.base&&h.base.atk)||1);this.hitEnemy(T,this.rollDice(SN.dice)*am,h,{magic:1,kb:4,snap:1});if(!T.dead){T.slow=Math.max(T.slow||0,SN.slow);T.slowT=Math.max(T.slowT||0,1.2);}this.fx.push({k:'spark',x:T.x,y:(T.gy!=null?T.gy:this.G)-12,t:0,c:'#c04aff'});}}
+      if(q.anim==='atk'){if(!q.hitDone&&q.animT>=.3){q.hitDone=1;if(T&&!T.dead&&Math.abs(T.x-q.x)<=SN.reach+4){const am=(h.atk||1)/((h.base&&h.base.atk)||1)*(q.buffT>0?1+(q.buff||0):1);this.hitEnemy(T,this.rollDice(SN.dice)*am,h,{magic:1,kb:4,snap:1});if(!T.dead){T.slow=Math.max(T.slow||0,SN.slow);T.slowT=Math.max(T.slowT||0,1.2);}this.fx.push({k:'spark',x:T.x,y:(T.gy!=null?T.gy:this.G)-12,t:0,c:'#c04aff'});}}
         if(q.animT>=.6){q.anim='idle';q.animT=0;}continue;}
       if(!T){q.anim='idle';continue;}
       const tgy=T.gy!=null?T.gy:this.G,dx=T.x-q.x;q.face=dx>=0?1:-1;
       if(Math.abs(dx)>SN.reach||Math.abs(tgy-q.gy)>3){const sp=18*dt;if(Math.abs(dx)>SN.reach)q.x+=Math.sign(dx)*Math.min(Math.abs(dx)-SN.reach+1,sp);q.gy+=Math.sign(tgy-q.gy)*Math.min(Math.abs(tgy-q.gy),sp*.6);if(q.anim!=='hurt'&&q.anim!=='walk'){q.anim='walk';q.animT=0;}}
-      else if(q.atkT<=0){q.atkT=SN.every;q.anim='atk';q.animT=0;q.hitDone=0;q.atkRow=this.rng()<.5?'attack1':'attack2';}
+      else if(q.atkT<=0){q.atkT=SN.every/(q.buffT>0?1+(q.buff||0):1);q.anim='atk';q.animT=0;q.hitDone=0;q.atkRow=this.rng()<.5?'attack1':'attack2';}
       else if(q.anim==='walk'){q.anim='idle';q.animT=0;}}
     this.snaps=this.snaps.filter(q=>!q.done);}
+  /* 0.12.619 (Kyle) Muse paint slimes: fly off, land, inch toward the nearest paint summon (Snappy or a Living_Portrait), merge in: heal + a 5s pump */
+  slimeStep(dt,scroll){if(!this.pslimes||!this.pslimes.length)return;
+    for(const p of this.pslimes){p.t+=dt;p.x-=scroll*dt;const M=p.M,o=p.owner;
+      if(p.ph==='fly'){p.vh-=220*dt;p.h+=p.vh*dt;p.x+=p.vx*dt;if(p.h<=0){p.h=0;p.ph='crawl';p.t=0;}continue;}
+      if(p.ph==='merge'){if(p.t>.3)p.done=1;continue;}
+      if(p.t>(M.life||10)){p.done=1;continue;}
+      const cand=[...(this.snaps||[]).filter(q=>q.owner===o&&!q.dying&&q.t>=.6).map(q=>({k:'s',q,x:q.x,gy:q.gy})),...(this.clones||[]).filter(c=>c.paint&&c.painter===o&&!c.done&&c.t>=.6).map(c=>({k:'c',q:c,x:c.x,gy:c.gy}))];
+      if(!cand.length){p.moving=0;continue;}
+      const tg=cand.sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];const dx=tg.x-p.x,dz=tg.gy-p.gy;p.face=dx>=0?1:-1;
+      if(Math.abs(dx)<7&&Math.abs(dz)<5){p.ph='merge';p.t=0;const q=tg.q;   /* merge: heal it a little and pump it up */
+        if(tg.k==='s')q.hp=Math.min(q.max,q.hp+q.max*(M.heal||.12));else q.life+=1.5;
+        q.buffT=M.buffT||5;q.buff=M.buff||.15;q.flashT=.3;this.pfx({s:'bloom',x:q.x,y:q.gy,r:9,life:.45,c:['#ff4a6a','#ffd23a','#4ad86a','#4aa8ff','#c04aff'][p.col]});this.text(q.x,q.gy-30,'+PAINT','#ffd23a');continue;}
+      const inch=(.35+.65*Math.max(0,Math.sin(p.t*9)));const sp=(M.spd||12)*inch*dt;p.moving=1;
+      p.x+=Math.sign(dx)*Math.min(Math.abs(dx),sp);p.gy+=Math.sign(dz)*Math.min(Math.abs(dz),sp*.7);}
+    this.pslimes=this.pslimes.filter(p=>!p.done);}
   stepClones(dt,scroll){if(!this.clones||!this.clones.length)return;
-    for(const c of this.clones){const h=c.owner;c.t+=dt;c.x-=scroll*dt;if(c.animM>0)c.animM-=dt;if(c.paint&&c.t<.6)continue;   /* 0.12.617: still rising out of the paint portal */if(!h.alive||c.t>=c.life){c.done=1;this.fx.push({k:'poof',x:c.x,y:c.gy-20,t:0});if(c.paint){for(const e of this.enemies)if(!e.dead&&!e.fly&&Math.abs(e.x-c.x)<30&&Math.abs((e.gy!=null?e.gy:this.G)-c.gy)<14){e.slow=Math.max(e.slow||0,c.slow||.3);e.slowT=Math.max(e.slowT||0,2.5);}this.pfx({s:'bloom',x:c.x,y:c.gy,r:16,life:.8,c:'#c04aff'});}continue;}   /* 0.12.616: a painted friend melts into a sticky puddle */
+    for(const c of this.clones){const h=c.owner;c.t+=dt;c.x-=scroll*dt;if(c.animM>0)c.animM-=dt;if(c.buffT>0)c.buffT-=dt;if(c.flashT>0)c.flashT-=dt;const cb=c.buffT>0?1+(c.buff||0):1;if(c.paint&&c.t<.6)continue;   /* 0.12.617: still rising out of the paint portal */if(!h.alive||c.t>=c.life){c.done=1;this.fx.push({k:'poof',x:c.x,y:c.gy-20,t:0});if(c.paint){for(const e of this.enemies)if(!e.dead&&!e.fly&&Math.abs(e.x-c.x)<30&&Math.abs((e.gy!=null?e.gy:this.G)-c.gy)<14){e.slow=Math.max(e.slow||0,c.slow||.3);e.slowT=Math.max(e.slowT||0,2.5);}this.pfx({s:'bloom',x:c.x,y:c.gy,r:16,life:.8,c:'#c04aff'});}continue;}   /* 0.12.616: a painted friend melts into a sticky puddle */
       const live=this.enemies.filter(e=>!e.dead&&!e.fly&&e.x<this.W+4);const mine=h._mt&&!h._mt.dead?h._mt:null;
       if(!c.tgt||c.tgt.dead){const bother=live.filter(e=>e!==mine&&this.alive().some(o=>o!==h&&!o.pet&&Math.abs(this.heroX(o)-e.x)<26));
         const pool=(bother.length?bother:live.filter(e=>e!==mine)).length?(bother.length?bother:live.filter(e=>e!==mine)):live;
@@ -4958,17 +4974,17 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
       {const C0=h.base.char,ST=STYLE[h.key]||{};if(ST.atk==='gunner'&&C0.ranged&&(C0.ranged.range||0)>60){   /* 0.12.617 (Kyle): clones of ranged heroes shoot: they keep their distance and fire the hero's own shot */
         const tgy0=T.gy!=null?T.gy:this.G,dist=Math.abs(T.x-c.x),want=Math.min(C0.ranged.range*.5,110);c.face=T.x>=c.x?1:-1;
         if(dist>want||Math.abs(tgy0-c.gy)>2){const sp=(MOVE.chibi||20)*1.5*dt;if(dist>want)c.x+=Math.sign(T.x-c.x)*Math.min(dist-want,sp);c.gy+=Math.sign(tgy0-c.gy)*Math.min(Math.abs(tgy0-c.gy),sp*.6);c.moving=true;c.walkT+=dt;}else c.moving=false;
-        c.atkT-=dt;if(c.atkT<=0&&dist<C0.ranged.range*.85){c.atkT=(C0.ranged.every||1)/((h.rangedSpd||1)*(h.aspd||1));c.animR=.45;
-          const roll=(this.rollDice(C0.ranged.dice)+(C0.ranged.flat||0)+(h.flatRanged||0))*(h.atk/h.base.atk)*(h.rangedDmg||1)*(c.mirror||.4);
+        c.atkT-=dt;if(c.atkT<=0&&dist<C0.ranged.range*.85){c.atkT=(C0.ranged.every||1)/((h.rangedSpd||1)*(h.aspd||1)*cb);c.animR=.45;
+          const roll=(this.rollDice(C0.ranged.dice)+(C0.ranged.flat||0)+(h.flatRanged||0))*(h.atk/h.base.atk)*(h.rangedDmg||1)*(c.mirror||.4)*cb;
           const p=this.shoot(h,T,ST.proj||'bullet',roll,{nocrit:1});if(p&&!p.dead){p.x=c.x+(c.face<0?-10:10);p.y=c.gy-(MUZZLE[h.key]||[10,30])[1];}
           if(!T.dead&&!T.boss){T.distractT=Math.max(T.distractT||0,.9);T.distractX=c.x;}}
         continue;}}
       const tgy=T.gy!=null?T.gy:this.G;const dx=T.x-c.x-(T.x>c.x?9:-9),dz=tgy-c.gy;c.face=T.x>=c.x?1:-1;
       if(Math.abs(dx)>1.5||Math.abs(dz)>1){const sp=(MOVE.chibi||20)*1.5*dt;c.x+=Math.sign(dx)*Math.min(Math.abs(dx),sp);c.gy+=Math.sign(dz)*Math.min(Math.abs(dz),sp*.6);c.moving=true;c.walkT+=dt;}else c.moving=false;
       c.atkT-=dt;const C=h.base.char;
-      if(Math.abs(T.x-c.x)<=12&&Math.abs(tgy-c.gy)<=4&&c.atkT<=0){c.atkT=(C.melee.every||1.2)/((h.meleeSpd||1)*(h.aspd||1));c.animM=.35;
+      if(Math.abs(T.x-c.x)<=12&&Math.abs(tgy-c.gy)<=4&&c.atkT<=0){c.atkT=(C.melee.every||1.2)/((h.meleeSpd||1)*(h.aspd||1)*cb);c.animM=.35;
         const roll=(this.rollDice(C.melee.dice)+(C.melee.flat||0)+(h.flatMelee||0))*(h.atk/h.base.atk)*(h.meleeDmg||1)*(h.cryDmg||1);
-        this.hitEnemy(T,roll*(c.mirror||.4),h,{nocrit:1});this.fx.push({k:'slash',x:T.x-2,y:(tgy)-20,t:0});
+        this.hitEnemy(T,roll*(c.mirror||.4)*cb,h,{nocrit:1});this.fx.push({k:'slash',x:T.x-2,y:(tgy)-20,t:0});
         if(!T.dead&&!T.boss){T.distractT=Math.max(T.distractT||0,.9);T.distractX=c.x;}}}   /* the zombie turns on the clone */
     this.clones=this.clones.filter(c=>!c.done);for(const h of this.heroes)if(h.cloneT>0&&!(this.clones||[]).some(c=>c.owner===h))h.cloneT=0;}
   stepRevive(dt){const downs=this.heroes.filter(h=>!h.alive&&h.downed);   /* 0.12.204: dogs aren't helped up any more */if(!downs.length)return;
@@ -5886,7 +5902,7 @@ const TREE_SPEC={
    TB('Hunt','🏹',[TN('Pin Down','📌',TD('pin',{root:.3})),TN('Hunter Mark','🎯',TD('pin',{amp:.03}))],[TN('Quick Pin','⚡',TA('pin',{cd:-.06})),TN('Heavy Arrow','🪨',TF('_ranged',1))],'mod:deeppin',[TN('Long Mark','⏳',TD('pin',{mark:1})),TN('Predator','✴️',TS({mod:{crit:2}}))],['cap:5:ar_hunt']),
    TB('Silent','🌙',[TN('Dart Craft','🎯',TA('blowgun',{cd:-.06})),TN('Wind Sense','🍃',TD('wind',{acc:2}))],[TN('Toxin','☠️',TF('blowgun',1)),TN('Soft Step','👣',TS({mod:{dodge:1.5}}))],TN('Far Sight','🔭',TD('wind',{far:-30,critMul:.2}),'Wind_Reading kicks in 30px closer and crits hit 20% harder'),[TN('Patient Hunter','⏳',TA('_ranged',{every:-.04})),TN('Ghost','👻',TS({mod:{dodge:2}}))],['cap:10:ar_whisper'])],painter:[TB('Canvas','🎨',[TN('Bold Strokes','🖌️',TA('paintally',{mirror:.1})),TN('Quick Sketch','⚡',TA('paintally',{cd:-.08}))],[TN('Long Drying','⏳',TA('paintally',{dur:.12})),TN('Thick Coat','🧱',TS({hpPct:4}))],TN('Gallery Opening','🖼️',TA('paintally',{mirror:.15}),'Painted friends hit 15% harder'),[TN('Sticky Puddles','🫧',TA('paintally',{slow:.2})),TN('Fresh Palette','🎨',TS({mod:{enRegen:.2}}))],[]),
    TB('Splash','🌈',[TN('Big Splash','🌊',TA('splash',{r:.1})),TN('Heavy Paint','💢',TF('splash',1))],[TN('Quick Wrist','⚡',TA('splash',{cd:-.08})),TN('Tacky','🧊',TA('splash',{slow:.2}))],TN('Rainbow Arc','🌈',TF('splash',1)),[TN('Loaded Brush','🖌️',TF('_ranged',1)),TN('Long Flick','🎯',TA('_ranged',{range:.08}))],[]),
-   TB('Muse','✨',[TN('Inspiration','💡',TD('muse',{ch:.05})),TN('Wet Paint','🎯',TD('muse',{mark:.03}))],[TN('Artist Eye','✴️',TS({mod:{crit:2}})),TN('Light Step','👣',TS({mod:{move:3}}))],TN('Studio Light','☀️',TS({dmgPct:3,mod:{cdr:2}})),[TN('Smock','🥼',TS({hpPct:4})),TN('Fame','⭐',TS({mod:{luck:2}}))],[])],falconer:[TB('Talon','🦅',[TN('Sharp Talons','🦅',TF('talon',1)),TN('Quick Wings','💨',TA('talon',{cd:-.08}))],[TN('Hardy Bird','❤️',TA('talon',{hp:.15})),TN('Deep Cuts','🩸',TA('talon',{bleed:.2}))],TN('Hunting Mark','🎯',TD('talon',{mark:.05}),"Talon's mark makes zombies take 5% more damage"),[TN('Swift Return','⏱️',TA('talon',{respawn:-.15})),TN("Bird's Eye",'👁️',TS({mod:{acc:2}}))],[]),
+   TB('Muse','✨',[TN('Inspiration','💡',TD('muse',{ch:.05})),TN('Wet Paint','🎯',TD('muse',{buff:.05}),'Paint slimes pump summons up 5% more')],[TN('Artist Eye','✴️',TS({mod:{crit:2}})),TN('Light Step','👣',TS({mod:{move:3}}))],TN('Studio Light','☀️',TS({dmgPct:3,mod:{cdr:2}})),[TN('Smock','🥼',TS({hpPct:4})),TN('Fame','⭐',TS({mod:{luck:2}}))],[])],falconer:[TB('Talon','🦅',[TN('Sharp Talons','🦅',TF('talon',1)),TN('Quick Wings','💨',TA('talon',{cd:-.08}))],[TN('Hardy Bird','❤️',TA('talon',{hp:.15})),TN('Deep Cuts','🩸',TA('talon',{bleed:.2}))],TN('Hunting Mark','🎯',TD('talon',{mark:.05}),"Talon's mark makes zombies take 5% more damage"),[TN('Swift Return','⏱️',TA('talon',{respawn:-.15})),TN("Bird's Eye",'👁️',TS({mod:{acc:2}}))],[]),
    TB('Crossbow','🏹',[TN('Heavy Bolts','🪨',TF('_ranged',1)),TN('Quick Crank','⚡',TA('_ranged',{every:-.06}))],[TN('Piercing Tips','📍',TD('pbolt',{pierce:1})),TN('Steady Rest','🎯',TS({mod:{rangedDmg:4}}))],TN('Bolt Storm','🌩️',TA('pbolt',{cd:-.1})),[TN("Hunter's Eye",'✴️',TS({mod:{crit:2}})),TN('Broadhead','💢',TF('pbolt',1))],[]),
    TB('Wilds','🌲',[TN('Dive Training','🪶',TD('dive',{n:1})),TN('Swoop','💨',TA('dive',{cd:-.08}))],[TN('Stunning Dive','💫',TD('dive',{stun:.25})),TN('Trail Sense','🏕️',TS({mod:{dodge:1.5}}))],TN('Killer Dive','🦅',TF('dive',1)),[TN('Leather Coat','🧥',TS({hpPct:4})),TN('Light Feet','👣',TS({mod:{move:3}}))],[])],
  alchemist:[TB('Volatile','⚗️',[TN('Unstable Mix','💥',TA('flask',{pw:.06})),TN('Quick Cork','⚡',TA('flask',{cd:-.05}))],[TN('Wide Splash','🌊',TA('flask',{r:.08})),TN('Steady Arm','💪',TS({mod:{acc:2}}))],'mod:volatile',[TN('Reactive Agents','🧪',TD('flask',{pw:.12})),TN('Pocket Flasks','🎒',TA('flask',{en:-.08}))],['cap:5:al_bomb','cap:10:al_chain']),
