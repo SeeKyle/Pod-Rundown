@@ -5060,7 +5060,11 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
       if(q.dying){if(q.animT>1.1)q.done=1;continue;}
       if(q.hp<=0||q.t>=q.life||!h.alive){q.dying=1;q.anim='death';q.animT=0;this.pfx({s:'bloom',x:q.x,y:q.gy,r:12,life:.7,c:'#4ad86a'});continue;}
       const live=this.enemies.filter(e=>!e.dead&&!e.fly&&e.x<this.W+4&&e.x>-4);
-      if(!q.tgt||q.tgt.dead)q.tgt=live.sort((a,b)=>Math.abs(a.x-q.x)-Math.abs(b.x-q.x))[0]||null;
+      /* 0.12.635 (Kyle): Snappy! hangs out on the front line: by the team's Defender or Bruiser (else whoever is out front), and only bites zombies near them */
+      const al=this.alive().filter(o=>!o.dog&&!o.pet);const tank=al.filter(o=>(ROLE_OF[o.key]||[]).some(r=>r==='defender'||r==='bruiser')).sort((a,b)=>this.heroX(b)-this.heroX(a))[0]||al.sort((a,b)=>this.heroX(b)-this.heroX(a))[0];
+      const ax=tank?this.heroX(tank):q.x,agy=tank?(tank.gy||this.G):q.gy;q.ax=ax;q.agy=agy;
+      if(q.tgt&&(q.tgt.dead||Math.abs(q.tgt.x-ax)>110))q.tgt=null;
+      if(!q.tgt)q.tgt=live.filter(e=>Math.abs(e.x-ax)<80).sort((a,b)=>Math.abs(a.x-q.x)-Math.abs(b.x-q.x))[0]||null;
       for(const e of live)if(Math.abs(e.x-q.x)<40&&Math.abs((e.gy!=null?e.gy:this.G)-q.gy)<14&&!e.boss){e.distractT=Math.max(e.distractT||0,.6);e.distractX=q.x;}   /* zombies turn on it */
       if(q.t<.6)continue;   /* still coming up through the paint portal */
       let hurt=0,nb=0;for(const e of live)if(nb<3&&Math.abs(e.x-q.x)<15&&Math.abs((e.gy!=null?e.gy:this.G)-q.gy)<10){hurt+=(e.dmg||3)*.3*dt*((q.SC&&q.SC.dr)||1);nb++;}
@@ -5069,7 +5073,9 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
       const T=q.tgt;q.atkT-=dt;
       if(q.anim==='atk'){if(!q.hitDone&&q.animT>=.3){q.hitDone=1;if(T&&!T.dead&&Math.abs(T.x-q.x)<=SN.reach+4){const SC=q.SC||{flat:0,dmg:1};const am=(h.atk||1)/((h.base&&h.base.atk)||1)*(q.buffT>0?1+(q.buff||0):1)*SC.dmg;this.hitEnemy(T,(this.rollDice(SN.dice)+SC.flat)*am,h,{magic:1,kb:4,snap:1,summon:1,sumRef:q});if(!T.dead){T.slow=Math.max(T.slow||0,SN.slow);T.slowT=Math.max(T.slowT||0,1.2);}this.fx.push({k:'spark',x:T.x,y:(T.gy!=null?T.gy:this.G)-12,t:0,c:'#c04aff'});}}
         if(q.animT>=.6){q.anim='idle';q.animT=0;}continue;}
-      if(!T){q.anim='idle';continue;}
+      if(!T){const hx2=q.ax+((tank&&tank.face)||1)*14,hgy=Math.min(this.G+30,q.agy+4),ddx=hx2-q.x;   /* nothing to bite: stand just in front of the tank */
+        if(Math.abs(ddx)>6||Math.abs(hgy-q.gy)>3){const sp=31.5*dt;q.face=ddx>=0?1:-1;if(Math.abs(ddx)>6)q.x+=Math.sign(ddx)*Math.min(Math.abs(ddx),sp);q.gy+=Math.sign(hgy-q.gy)*Math.min(Math.abs(hgy-q.gy),sp*.6);if(q.anim!=='hurt'&&q.anim!=='walk'){q.anim='walk';q.animT=0;}}
+        else if(q.anim!=='hurt'){q.anim='idle';}continue;}
       const tgy=T.gy!=null?T.gy:this.G,dx=T.x-q.x;q.face=dx>=0?1:-1;
       if(Math.abs(dx)>SN.reach||Math.abs(tgy-q.gy)>3){const sp=31.5*dt;   /* 0.12.635 (Kyle): Snappy! moves 75% faster */if(Math.abs(dx)>SN.reach)q.x+=Math.sign(dx)*Math.min(Math.abs(dx)-SN.reach+1,sp);q.gy+=Math.sign(tgy-q.gy)*Math.min(Math.abs(tgy-q.gy),sp*.6);if(q.anim!=='hurt'&&q.anim!=='walk'){q.anim='walk';q.animT=0;}}
       else if(q.atkT<=0){q.atkT=SN.every/(q.buffT>0?1+(q.buff||0):1)/((q.SC&&q.SC.spd)||1);q.anim='atk';q.animT=0;q.hitDone=0;q.atkRow=this.rng()<.5?'attack1':'attack2';}
