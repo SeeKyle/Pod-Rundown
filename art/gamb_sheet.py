@@ -43,7 +43,7 @@ W=FW*6;sheet=Image.new('RGBA',(W,FH*len(ROWS)));at={}
 for ri,(nm,frs) in enumerate(ROWS):
     for i,f in enumerate(frs):sheet.alpha_composite(f,(i*FW,ri*FH))
     at[nm]={'fw':FW,'fh':FH,'n':len(frs),'ax':AX,'ay':AY,'x':0,'y':ri*FH,'img':'gambler','pre':0.5,'art':1,'faceR':1}
-at['death']['fall']=0;at['idle']['pk']=1.65;at['idle']['ph']=50
+at['death']['fall']=0;at['idle']['pk']=1.6
 sheet.save('/home/claude/pod2/crawl_gambler.png')
 A=json.load(open('/home/claude/pod2/crawl_atlas.json'));A['units']['gambler']=at;json.dump(A,open('/home/claude/pod2/crawl_atlas.json','w'),separators=(',',':'))
 print('ok',sheet.size)
