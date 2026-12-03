@@ -1663,7 +1663,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.646</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.648</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -1941,6 +1941,7 @@ function showKennelBook(run){let ov=document.getElementById('cc-kbook');if(ov)ov
   ovHost().appendChild(ov);ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-kbx]'))ov.remove();};
   ov.querySelectorAll('[data-kpick]').forEach(b=>b.onclick=()=>{const [i,c,n]=b.dataset.kpick.split('|');const D=dogPrefs(run)[+i];D[c]=D[c]===n?null:n;try{persist();}catch(e){}const sc=ov.querySelector('.kb-box').scrollTop;showKennelBook(run);const nb=document.querySelector('#cc-kbook .kb-box');if(nb)nb.scrollTop=sc;});
   ov.querySelectorAll('[data-dogskin]').forEach(cv=>{const A=(UNITS[cv.dataset.dogskin]||{}).idle;if(!A)return;const draw=()=>{const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,124,68);x.drawImage(XIMG.dog,A.x,A.y,A.fw,A.fh,0,0,124,68);};if(XIMG.dog.complete)draw();else XIMG.dog.addEventListener('load',draw,{once:true});});}
+const DEN_BLANK=document.createElement('canvas');DEN_BLANK.width=DEN_BLANK.height=1;const DEN_BAR_Y=77;   /* 0.12.648: feet lower than this (in the den picture) stand in front of the bar */
 const DENBG=new Image();DENBG.src='crawl_denbg.png?v=__VER__';const DENFG=new Image();DENFG.src='crawl_denfg.png?v=__VER__';   /* 0.12.546 (Kyle): the Hideout den */
 function denScene(host,run,picks,givers,onPick){const keys=picks.map(p=>p[0]);const W=171,H=96,top=CFG.H-H;host.style.position='relative';const c=document.createElement('canvas');c.className='cc-fire';c.style.display='block';c.width=W*RES;c.height=H*RES;host.appendChild(c);
   const x=c.getContext('2d');let g;try{const r2=newRun(keys.slice(),null);r2.stage=run.stage;r2.prestige=run.prestige||0;g=new Game({run:r2,slot:null,demo:true,W});}catch(e){c.remove();return;}
@@ -1952,8 +1953,15 @@ function denScene(host,run,picks,givers,onPick){const keys=picks.map(p=>p[0]);co
   let last=performance.now(),nf=0;
   const frame=now=>{if(!c.isConnected)return;requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);if(dt<1/31)return;last=now;g.t+=dt;
     for(const h of g.heroes){h.animT=0;h.hitFlash=0;h.turnT-=dt;if(h.turnT<0){h.turnT=3+Math.random()*7;if(Math.random()<.5)h.face=-h.face;}}
-    if(!(IMG.complete&&DENBG.complete&&DENFG.complete))return;PLATE_OFF=true;try{drawGame(x,g,W,top);}catch(e){PLATE_OFF=false;return;}PLATE_OFF=false;
-    const RR=c.width/W;x.setTransform(RR,0,0,RR,0,0);x.imageSmoothingEnabled=false;x.drawImage(DENFG,0,0,W,H);   // the bar counter, in front of whoever is behind it
+    if(!(IMG.complete&&DENBG.complete&&DENFG.complete))return;
+    /* 0.12.648 (Kyle): the bar counter only covers people standing behind it. Draw the room with everyone behind the bar, then the counter,
+       then the people in front of it (on the floor by the stools) on top, with nothing else drawn again. */
+    const front=g.heroes.filter(h=>h.alive&&h.gy-top>DEN_BAR_Y);const RR=c.width/W;
+    PLATE_OFF=true;try{for(const h of front)h.alive=false;drawGame(x,g,W,top);}catch(e){for(const h of front)h.alive=true;PLATE_OFF=false;return;}for(const h of front)h.alive=true;
+    x.setTransform(RR,0,0,RR,0,0);x.imageSmoothingEnabled=false;x.drawImage(DENFG,0,0,W,H);   // the bar counter, in front of whoever is behind it
+    if(front.length){const back=g.heroes.filter(h=>h.alive&&!front.includes(h)),bg=g.bgImg;try{for(const h of back)h.alive=false;g.bgImg=DEN_BLANK;drawGame(x,g,W,top);}catch(e){}finally{for(const h of back)h.alive=true;g.bgImg=bg;}
+      x.setTransform(RR,0,0,RR,0,0);x.imageSmoothingEnabled=false;}
+    PLATE_OFF=false;
     x.fillStyle='rgba(6,4,14,.16)';x.fillRect(0,0,W,H);
     x.globalCompositeOperation='lighter';const fl=1+.06*Math.sin(g.t*9)+.04*Math.sin(g.t*23.1);
     let gr=x.createRadialGradient(55,21,1,55,40,60*fl);gr.addColorStop(0,'rgba(255,200,110,.22)');gr.addColorStop(1,'rgba(255,160,60,0)');x.fillStyle=gr;x.fillRect(0,0,W,H);
@@ -2571,7 +2579,7 @@ function showHideout(){   /* 0.12.540 (Kyle): the Hideout: everyone you haven't 
   const free=(run.den||[]).map(p=>heroDef(p[0])).filter(Boolean).sort((a,b)=>(offers.some(o=>o.giver===b.key)?1:0)-(offers.some(o=>o.giver===a.key)?1:0));   /* quest-givers first */
   const qRow=(q,act)=>`<div style="margin-top:6px;padding:6px 8px;border-radius:8px;background:#1a1024;border-left:3px solid ${QDIFF[q.d].c}"><b style="color:${QDIFF[q.d].c}">${QDIFF[q.d].n}</b> · ${esc(questText(q))}${act?` <b>${q.have}/${q.need}</b>`:''}<div class="cc-sub" style="font-size:11px;margin:2px 0 4px">Reward: ${esc(questRewText(q.rew))}</div>
     ${act?`${q.kind==='give'?`<button class="cc-btn" data-give="${q.id}" ${have(q.tgt)>=q.need?'':'disabled'} style="padding:8px 12px;min-height:40px">Hand over (you have ${have(q.tgt)})</button> `:''}<button class="cc-btn" data-drop="${q.id}" style="padding:8px 12px;min-height:40px">Drop</button>`:`<button class="cc-btn" data-take="${q.id}" ${full?'disabled':''} style="padding:8px 12px;min-height:40px">${full?'3 quests already':'Take quest'}</button>`}</div>`;
-  const P=showPanel(`<div class="cc-h">🏚 THE HIDEOUT</div><div class="cc-h2">Who's hanging out tonight</div><div class="cc-denhost" style="margin:8px 0;border-radius:10px;overflow:hidden;border:2px solid #2a1838"></div><div class="cc-sub" style="font-size:11px;margin:-2px 0 6px">Tap anyone in the den to see what they want. <b style="color:#ffd23f">!</b> = they have a quest for you.</div>
+  const P=showPanel(`<div class="cc-h">🏚 THE HIDEOUT</div><div class="cc-row" style="margin:2px 0 4px"><button class="cc-btn" data-back>← Back to camp</button></div><div class="cc-h2">Who's hanging out tonight</div><div class="cc-denhost" style="margin:8px 0;border-radius:10px;overflow:hidden;border:2px solid #2a1838"></div><div class="cc-sub" style="font-size:11px;margin:-2px 0 6px">Tap anyone in the den to see what they want. <b style="color:#ffd23f">!</b> = they have a quest for you.</div>
     <p class="cc-sub">🪙 <b>${s.gold||0}</b> gold · reserve slots: <b>${run.reserve.length}/${reserveSlots(run)}</b>${reserveSlots(run)<3?` (a new one opens at stage ${[10,20,30][reserveSlots(run)]})`:''} · quests: <b>${run.quests.length}/${QMAX}</b>. Every quest you finish for a hero takes <b>5%</b> off their hire price (up to <b>50%</b>), and they keep offering new ones. <span style="color:#9ad0ff">Who's here (and who you can hire or take work from) changes after every stage you beat, and again when Fall Forward reaches 3. Anyone you're doing a quest for always shows up.</span></p>
     <div class="cc-card"><b>📜 Your quests</b>${run.quests.length?run.quests.map(q=>`<div style="display:flex;gap:8px;align-items:center"><span data-por="${q.giver}"></span><div style="flex:1">${esc(heroDef(q.giver).name)}${qRow(q,true)}</div></div>`).join(''):'<div class="cc-sub" style="font-size:12px">None yet. Ask around below.</div>'}</div>
     <div class="cc-heroes">${free.map(h=>{const q=offers.find(o=>o.giver===h.key),c=hireCost(run,h.key),L=run.qLike&&run.qLike[h.key];return `<div class="cc-hero" data-card="${h.key}"><span data-por="${h.key}"></span><div class="nm"><span class="ic">${h.icon}</span><span class="tx" style="${h.name.length>12?'font-size:.86em':''}">${esc(h.name)}</span></div><div class="cc-rchips">${roleChips(h.key)}</div><div class="lv">LV ${s.heroes[h.key].lvl}${L?` · ❤ ${+L} quest${+L===1?'':'s'} done (−${Math.round(hireDisc(run,h.key)*100)}% hire)`:''}</div>
@@ -2580,7 +2588,7 @@ function showHideout(){   /* 0.12.540 (Kyle): the Hideout: everyone you haven't 
   P.querySelectorAll('[data-por]').forEach(e=>{const c=portrait(e.dataset.por);if(!e.closest('.cc-hero')){c.style.width='48px';c.style.height='48px';c.style.flex='0 0 48px';}e.replaceWith(c);});
   {const host=P.querySelector('.cc-denhost');if(host){const gv=offers.map(o=>o.giver);
     denScene(host,run,run.den||[],gv,k=>{const cd=P.querySelector(`[data-card="${k}"]`);if(!cd)return;cd.scrollIntoView({block:'center',behavior:'smooth'});cd.style.transition='box-shadow .3s';cd.style.boxShadow='0 0 0 3px #ffd23f';setTimeout(()=>{cd.style.boxShadow='';},1600);});}}
-  P.querySelector('[data-back]').onclick=()=>showCamp();
+  P.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>showCamp());
   P.querySelectorAll('[data-hire]').forEach(b=>b.onclick=()=>{const k=b.dataset.hire,c=hireCost(run,k);if(reserveSlots(run)-run.reserve.length<1||(s.gold||0)<c)return;s.gold-=c;run.reserve.push(k);run.heroes[k]=run.heroes[k]||{hpf:1,dead:false,spells:[],items:[]};run.qOffers=(run.qOffers||[]).filter(o=>o.giver!==k);sfx('level');persist();campToast('🪑 '+heroDef(k).name+' joins your reserve');showHideout();});
   P.querySelectorAll('[data-take]').forEach(b=>b.onclick=()=>{if(run.quests.length>=QMAX)return;const q=run.qOffers.find(o=>o.id===b.dataset.take);if(!q)return;run.qOffers=run.qOffers.filter(o=>o!==q);run.quests.push(q);sfx('level');persist();showHideout();});
   P.querySelectorAll('[data-drop]').forEach(b=>b.onclick=()=>{run.quests=run.quests.filter(q=>q.id!==b.dataset.drop);persist();showHideout();});
