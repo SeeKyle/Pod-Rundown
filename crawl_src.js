@@ -5089,11 +5089,11 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
       const T=q.tgt;q.atkT-=dt;
       if(q.anim==='atk'){if(!q.hitDone&&q.animT>=.3){q.hitDone=1;if(T&&!T.dead&&Math.abs(T.x-q.x)<=SN.reach+4){const SC=q.SC||{flat:0,dmg:1};const am=(h.atk||1)/((h.base&&h.base.atk)||1)*(q.buffT>0?1+(q.buff||0):1)*SC.dmg;this.hitEnemy(T,(this.rollDice(SN.dice)+SC.flat)*am,h,{magic:1,kb:4,snap:1,summon:1,sumRef:q});if(!T.dead){T.slow=Math.max(T.slow||0,SN.slow);T.slowT=Math.max(T.slowT||0,1.2);}this.fx.push({k:'spark',x:T.x,y:(T.gy!=null?T.gy:this.G)-12,t:0,c:'#c04aff'});}}
         if(q.animT>=.6){q.anim='idle';q.animT=0;}continue;}
-      if(!T){const hx2=q.ax+((tank&&tank.face)||1)*14,hgy=Math.min(this.G+30,q.agy+4),ddx=hx2-q.x;   /* nothing to bite: stand just in front of the tank */
-        if(Math.abs(ddx)>6||Math.abs(hgy-q.gy)>3){const sp=31.5*dt;q.face=ddx>=0?1:-1;if(Math.abs(ddx)>6)q.x+=Math.sign(ddx)*Math.min(Math.abs(ddx),sp);q.gy+=Math.sign(hgy-q.gy)*Math.min(Math.abs(hgy-q.gy),sp*.6);if(q.anim!=='hurt'&&q.anim!=='walk'){q.anim='walk';q.animT=0;}}
+      if(!T){const hx2=q.ax+((tank&&tank.face)||1)*14;let hgy=Math.min(this.G+30,q.agy+4);if(this.obAhead(hx2,hgy,0,0)){const fl=this.obFreeLane(hx2,hgy);if(fl!=null)hgy=fl;}if(q.obDet!=null)hgy=q.obDet;const ddx=hx2-q.x;   /* nothing to bite: stand just in front of the tank */
+        if(Math.abs(ddx)>6||Math.abs(hgy-q.gy)>3){const sp=31.5*dt;q.face=ddx>=0?1:-1;if(Math.abs(ddx)>6&&!(q.obDet!=null&&Math.abs(q.obDet-q.gy)>1))q.x+=Math.sign(ddx)*Math.min(Math.abs(ddx),sp);q.gy+=Math.sign(hgy-q.gy)*Math.min(Math.abs(hgy-q.gy),sp*.6);if(q.anim!=='hurt'&&q.anim!=='walk'){q.anim='walk';q.animT=0;}}
         else if(q.anim!=='hurt'){q.anim='idle';}continue;}
-      const tgy=q.obDet!=null?q.obDet:q.obHold>0?q.gy:(T.gy!=null?T.gy:this.G),dx=T.x-q.x;q.face=dx>=0?1:-1;
-      if(Math.abs(dx)>SN.reach||Math.abs(tgy-q.gy)>3){const sp=31.5*dt;   /* 0.12.635 (Kyle): Snappy! moves 75% faster */if(Math.abs(dx)>SN.reach)q.x+=Math.sign(dx)*Math.min(Math.abs(dx)-SN.reach+1,sp);q.gy+=Math.sign(tgy-q.gy)*Math.min(Math.abs(tgy-q.gy),sp*.6);if(q.anim!=='hurt'&&q.anim!=='walk'){q.anim='walk';q.animT=0;}}
+      const tgy=q.obDet!=null?q.obDet:(T.gy!=null?T.gy:this.G),dx=T.x-q.x;q.face=dx>=0?1:-1;
+      if(Math.abs(dx)>SN.reach||Math.abs(tgy-q.gy)>3){const sp=31.5*dt;   /* 0.12.635 (Kyle): Snappy! moves 75% faster */if(Math.abs(dx)>SN.reach&&!(q.obDet!=null&&Math.abs(q.obDet-q.gy)>1))q.x+=Math.sign(dx)*Math.min(Math.abs(dx)-SN.reach+1,sp);q.gy+=Math.sign(tgy-q.gy)*Math.min(Math.abs(tgy-q.gy),sp*.6);if(q.anim!=='hurt'&&q.anim!=='walk'){q.anim='walk';q.animT=0;}}
       else if(q.atkT<=0){q.atkT=SN.every/(q.buffT>0?1+(q.buff||0):1)/((q.SC&&q.SC.spd)||1);q.anim='atk';q.animT=0;q.hitDone=0;q.atkRow=this.rng()<.5?'attack1':'attack2';}
       else if(q.anim==='walk'){q.anim='idle';q.animT=0;}}
     this.snaps=this.snaps.filter(q=>!q.done);}
@@ -5365,9 +5365,15 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
      pushed out like heroes, and when one is in the way they step to the nearest clear lane to get round it */
   obFreeLane(x,gy){const L=LANES.map((y,l)=>l).sort((a,b)=>Math.abs(LANES[a]-gy)-Math.abs(LANES[b]-gy));
     for(const l of L){if(!(this.obst||[]).some(o=>!o.gone&&!OBST[o.k].flat&&!OBST[o.k].pass&&o.lanes.includes(l)&&(()=>{const [a,b]=this.obSpan(o,l);return x>a-8&&x<b+8;})()))return LANES[l];}return null;}
-  sumObst(u,dt){if(!u||u.gy==null)return;const x0=u.x;this.obClamp(u,false);if(Math.abs(u.x-x0)>.01&&u.obDet==null){const fl=this.obFreeLane(u.x,u.gy);if(fl!=null&&Math.abs(fl-u.gy)>1)u.obDet=fl;}
-    if(u.obDet!=null){const d=u.obDet-u.gy;u.gy+=Math.sign(d)*Math.min(Math.abs(d),42*dt);if(Math.abs(d)<.6){u.gy=u.obDet;u.obDet=null;u.obHold=.8;}}
-    if(u.obHold>0)u.obHold-=dt;}
+  obAhead(x,gy,dir,look){let best=null;for(const o of this.obst||[]){if(o.gone||OBST[o.k].flat||OBST[o.k].pass)continue;const l=o.lanes.find(l=>Math.abs(LANES[l]-gy)<3.5);if(l==null)continue;const [a,b]=this.obSpan(o,l);
+      const hit=dir>0?(b>x-2&&a<x+look):dir<0?(a<x+2&&b>x-look):(x>a-3&&x<b+3);if(hit&&(!best||Math.abs((a+b)/2-x)<Math.abs((best.a+best.b)/2-x)))best={o,a,b,l};}return best;}
+  sumObst(u,dt){if(!u||u.gy==null)return;const sc=(this.scroll||0)*dt;const lx=u.lx!=null?u.lx-sc:u.x;const dir=Math.abs(u.x-lx)>.02?Math.sign(u.x-lx):0;
+    if(u.obDet!=null){u.obPast-=sc;const d=u.obDet-u.gy;u.gy+=Math.sign(d)*Math.min(Math.abs(d),42*dt);u.obT=(u.obT||0)+dt;
+      if((u.obDir>0?u.x>u.obPast:u.x<u.obPast)||u.obT>4||(dir&&dir!==u.obDir&&Math.abs(d)<.6)){u.obDet=null;u.obT=0;}}
+    else if(dir){const B=this.obAhead(u.x,u.gy,dir,22);if(B){const fl=this.obFreeLane((B.a+B.b)/2,u.gy);if(fl!=null){u.obDet=fl;u.obDir=dir;u.obPast=dir>0?B.b+6:B.a-6;u.obT=0;}}}
+    {const B=this.obAhead(u.x,u.gy,0,0);if(B){const from=lx<=(B.a+B.b)/2?-1:1;u.x=from<0?B.a-2.5:B.b+2.5;   /* never inside: back out the side it came from */
+      if(u.obDet==null){const fl=this.obFreeLane((B.a+B.b)/2,u.gy);if(fl!=null&&Math.abs(fl-u.gy)>.6){u.obDet=fl;u.obDir=-from;u.obPast=from<0?B.b+6:B.a-6;u.obT=0;}}}}   /* and go round it instead of trying again */
+    u.lx=u.x;}
   sumObstAll(dt){if(!this.obst||!this.obst.length)return;for(const q of this.snaps||[])if(!q.dying)this.sumObst(q,dt);for(const c of this.clones||[])if(!c.done)this.sumObst(c,dt);
     for(const b of this.sbots||[])if(!b.dead)this.sumObst(b,dt);for(const p of this.pslimes||[])if(p.ph!=='fly'&&!p.done)this.sumObst(p,dt);}
   obClamp(u,isHero){if(!this.obst||!this.obst.length||u.fly||u.boss)return;const gy=u.gy;if(gy==null)return;
