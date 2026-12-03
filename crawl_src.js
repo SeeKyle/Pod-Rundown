@@ -3631,7 +3631,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
     /* 0.12.510 (Kyle) Undead 2+: an Undead hero who goes down rises on his own (once a stage) */
     if(this.roles&&this.roles.undead&&this.roles.undead.t.rise&&!this.demo)for(const h of this.heroes)if(!h.alive&&h.downed&&!h.rose&&(ROLE_OF[h.key]||[]).includes('undead')&&this.t-(h.downT||0)>=this.roles.undead.t.rise){h.rose=1;this.revive(h,false);this.text(this.heroX(h),(h.gy||this.G)-58,'RISES AGAIN','#c8a8ff');}
     this.robStep(dt);for(const e of this.enemies)if(e.armorCut>0){e.armorCut-=dt;if(e.armorCut<=0&&e.armor0!=null){e.armorPts=e.armor0;e.armor0=null;}}   /* 0.12.234 Cheez: banner, host buff, override */this.stepBarrels(dt,this.scroll||0);this.stepRadio(dt,this.scroll||0);if(this.nailFields&&this.nailFields.length){for(const F of this.nailFields){F.t-=dt;F.x0-=(this.scroll||0)*dt;F.x1-=(this.scroll||0)*dt;for(const e of this.enemies){if(e.dead||e.fly||e.boss)continue;if(e.x>=F.x0&&e.x<=F.x1&&Math.abs((e.gy!=null?e.gy:this.G)-F.gy)<6){e.slow=Math.max(e.slow||0,F.slow);e.slowT=Math.max(e.slowT||0,.25);}}}this.nailFields=this.nailFields.filter(F=>F.t>0);}   /* 0.12.211 Edward's Nail_Strip nails on the ground */this.stepGlNades(dt,scroll);this.stepClones(dt,scroll);this.snapStep(dt,scroll);this.stepWatchdog(dt);this.stepNestKits(dt,scroll);this.stepHerbs(dt,scroll);this.stepDisarm(dt);this.stepPortals(dt,this.scroll||0);this.stepPortalWork(dt);
-    for(const h of this.alive()){this.obClamp(h,true);this.mineClamp(h);}for(const e of this.enemies)if(!e.dead)this.obClamp(e,false);
+    for(const h of this.alive()){this.obClamp(h,true);this.mineClamp(h);}for(const e of this.enemies)if(!e.dead)this.obClamp(e,false);this.sumObstAll(dt);
     for(const x of this.fx){x.t+=dt;if(scroll&&(GROUND_FX.has(x.k)||(x.k==='pfx'&&!x.src))){x.x-=scroll*dt;if(x.x0!=null){x.x0-=scroll*dt;x.x1-=scroll*dt;}if(x.x1!=null&&x.x0==null)x.x1-=scroll*dt;if(x.pts)for(const q of x.pts)q[0]-=scroll*dt;}}this.fx=this.fx.filter(x=>x.t<(x.life||.6));
     if(scroll)for(const h of this.heroes.concat(this.pets||[]))if(!h.alive&&h.x!=null)h.x-=scroll*dt;   // fallen heroes stay where they fell
     for(const x of this.texts){x.t+=dt;x.y-=dt*14;}this.texts=this.texts.filter(x=>x.t<.9);
@@ -5092,7 +5092,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
       if(!T){const hx2=q.ax+((tank&&tank.face)||1)*14,hgy=Math.min(this.G+30,q.agy+4),ddx=hx2-q.x;   /* nothing to bite: stand just in front of the tank */
         if(Math.abs(ddx)>6||Math.abs(hgy-q.gy)>3){const sp=31.5*dt;q.face=ddx>=0?1:-1;if(Math.abs(ddx)>6)q.x+=Math.sign(ddx)*Math.min(Math.abs(ddx),sp);q.gy+=Math.sign(hgy-q.gy)*Math.min(Math.abs(hgy-q.gy),sp*.6);if(q.anim!=='hurt'&&q.anim!=='walk'){q.anim='walk';q.animT=0;}}
         else if(q.anim!=='hurt'){q.anim='idle';}continue;}
-      const tgy=T.gy!=null?T.gy:this.G,dx=T.x-q.x;q.face=dx>=0?1:-1;
+      const tgy=q.obDet!=null?q.obDet:q.obHold>0?q.gy:(T.gy!=null?T.gy:this.G),dx=T.x-q.x;q.face=dx>=0?1:-1;
       if(Math.abs(dx)>SN.reach||Math.abs(tgy-q.gy)>3){const sp=31.5*dt;   /* 0.12.635 (Kyle): Snappy! moves 75% faster */if(Math.abs(dx)>SN.reach)q.x+=Math.sign(dx)*Math.min(Math.abs(dx)-SN.reach+1,sp);q.gy+=Math.sign(tgy-q.gy)*Math.min(Math.abs(tgy-q.gy),sp*.6);if(q.anim!=='hurt'&&q.anim!=='walk'){q.anim='walk';q.animT=0;}}
       else if(q.atkT<=0){q.atkT=SN.every/(q.buffT>0?1+(q.buff||0):1)/((q.SC&&q.SC.spd)||1);q.anim='atk';q.animT=0;q.hitDone=0;q.atkRow=this.rng()<.5?'attack1':'attack2';}
       else if(q.anim==='walk'){q.anim='idle';q.animT=0;}}
@@ -5361,6 +5361,15 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
   mineClamp(h){if(!this.mines||h.leap||h.jet||h.perch||h.dog&&false)return;const gy=h.gy;if(gy==null)return;
     for(const M of this.mines){if(M.owner||!M.armed||!M.spotted)continue;if(h.defuse&&h.defuse.M===M)continue;const dz=Math.abs(gy-M.gy);const R=dz<=3.5?11:dz<=11.5?6:0;if(!R)continue;
       if(h.building&&h.walkTo==null)continue;const hx=this.heroX(h),d=hx-M.x;if(Math.abs(d)<R){h.x+=(d>=0?R-d:-R-d);}}}
+  /* 0.12.641 (Kyle): summons that walk (Snappy!, paint slimes, portraits and shadow clones, Spider_Bots) can't stand inside cars and rocks either:
+     pushed out like heroes, and when one is in the way they step to the nearest clear lane to get round it */
+  obFreeLane(x,gy){const L=LANES.map((y,l)=>l).sort((a,b)=>Math.abs(LANES[a]-gy)-Math.abs(LANES[b]-gy));
+    for(const l of L){if(!(this.obst||[]).some(o=>!o.gone&&!OBST[o.k].flat&&!OBST[o.k].pass&&o.lanes.includes(l)&&(()=>{const [a,b]=this.obSpan(o,l);return x>a-8&&x<b+8;})()))return LANES[l];}return null;}
+  sumObst(u,dt){if(!u||u.gy==null)return;const x0=u.x;this.obClamp(u,false);if(Math.abs(u.x-x0)>.01&&u.obDet==null){const fl=this.obFreeLane(u.x,u.gy);if(fl!=null&&Math.abs(fl-u.gy)>1)u.obDet=fl;}
+    if(u.obDet!=null){const d=u.obDet-u.gy;u.gy+=Math.sign(d)*Math.min(Math.abs(d),42*dt);if(Math.abs(d)<.6){u.gy=u.obDet;u.obDet=null;u.obHold=.8;}}
+    if(u.obHold>0)u.obHold-=dt;}
+  sumObstAll(dt){if(!this.obst||!this.obst.length)return;for(const q of this.snaps||[])if(!q.dying)this.sumObst(q,dt);for(const c of this.clones||[])if(!c.done)this.sumObst(c,dt);
+    for(const b of this.sbots||[])if(!b.dead)this.sumObst(b,dt);for(const p of this.pslimes||[])if(p.ph!=='fly'&&!p.done)this.sumObst(p,dt);}
   obClamp(u,isHero){if(!this.obst||!this.obst.length||u.fly||u.boss)return;const gy=u.gy;if(gy==null)return;
     for(const o of this.obst){if(OBST[o.k].flat||OBST[o.k].pass)continue;const l=o.lanes.find(l=>Math.abs(LANES[l]-gy)<3.5);if(l==null)continue;const pad=isHero?3:2;const [a,b]=this.obSpan(o,l);if(u.x>a-pad&&u.x<b+pad)u.x=(u.x-(a+b)/2)>=0?b+pad:a-pad;}}   // where a hero actually stands right now
   stepZones(dt){
