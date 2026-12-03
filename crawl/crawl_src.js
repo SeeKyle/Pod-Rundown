@@ -876,8 +876,8 @@ CHAR.painter={name:'Painter',role:'Paintbrush + Paint Flick',flatHp:0,stamina:8,
   melee:{dice:[1,6],flat:1,every:.9,reach:20,kb:10,hitAt:.3},
   ranged:{dice:[1,8],flat:1,every:1.0,range:220,clip:0,reload:0,pellets:1,anim:.5,releaseAt:.3},
   acc:18,walkPenalty:6,crit:.08,critMul:1.8,luck:18,xp:0,run:2,turn:.22,enMax:100,enRegen:4.8,
-  abilities:[{id:'paintally',name:'Painted_Clone',en:34,cd:16,dur:9,mirror:.5,slow:.3},
-    {id:'snappy',name:'Summon_Snappy!',en:38,cd:22,dur:14,hp:70,dice:[2,6],every:1.1,reach:26,slow:.4},   // 0.12.617 (Kyle): paints Snappy, a three-headed snapping plant that bites, slows and soaks hits until it wilts   // paints a rainbow copy of a teammate that fights for 9s at 50% of their swing; it drips into a sticky puddle when it's done
+  abilities:[{id:'paintally',name:'Living_Portrait',en:34,cd:16,dur:9,mirror:.5,slow:.3},
+    {id:'snappy',name:'Sketch_Snappy!',en:38,cd:22,dur:14,hp:70,dice:[2,6],every:1.1,reach:26,slow:.4},   // 0.12.617 (Kyle): paints Snappy, a three-headed snapping plant that bites, slows and soaks hits until it wilts   // paints a rainbow copy of a teammate that fights for 9s at 50% of their swing; it drips into a sticky puddle when it's done
     {id:'splash',name:'Color_Splash',en:24,cd:8,dice:[2,6],r:55,slow:.25,slowT:2},   // a sweeping brush stroke: a wave of paint in front of her (magic) that slows
     {id:'muse',name:'Muse',passive:1,ch:.15,mark:.1,markT:4}]};   // 15% of her hits paint the zombie: it takes 10% more damage for 4s
 
@@ -2695,13 +2695,13 @@ class Game{
       if(near.length>=2){const mates=this.alive().filter(o=>!o.pet&&!o.dog&&o!==h&&o.base&&o.base.char&&o.base.char.melee);const mate=mates.length?mates[Math.floor(this.rng()*mates.length)]:h;
         h.en-=PA.en;T.paintally=PA.cd*(1-(h.cdr||0));this.abilXp(h,PA);h.paintT=.7;h.face=near[0].x>hx?1:-1;const cx=(hx+near[0].x)/2;
         (this.clones=this.clones||[]).push({owner:mate,x:cx,gy:gy,face:h.face,t:0,life:PA.dur+.6,atkT:.3,tgt:null,animM:0,walkT:0,moving:false,mirror:PA.mirror,paint:1,painter:h,slow:PA.slow});
-        this.text(hx,gy-56,'PAINTED CLONE!','#ff7ad8');this.ev('whoosh',{});}}
+        this.text(hx,gy-56,'LIVING PORTRAIT!','#ff7ad8');this.ev('whoosh',{});}}
     /* 0.12.617 (Kyle) Summon_Snappy!: she paints Snappy, a three-headed snapping plant. It walks to the pack, its heads lunge out and bite (magic, slows),
        zombies turn on it, and it wilts when its time or HP runs out */
     const SN=A('snappy');if(T.snappy==null)T.snappy=4;if(SN&&T.snappy<=0&&en>=SN.en&&!(this.snaps||[]).some(q=>q.owner===h&&!q.dying)){const near=live.filter(e=>!e.fly&&Math.abs(e.x-hx)<180).sort((a,b)=>Math.abs(a.x-hx)-Math.abs(b.x-hx));
       if(near.length>=2){h.en-=SN.en;T.snappy=SN.cd*(1-(h.cdr||0));this.abilXp(h,SN);h.paintT=.7;h.face=near[0].x>hx?1:-1;const sx=hx+h.face*22;const mx=(1+.04*((h.lvl||1)-1));
         (this.snaps=this.snaps||[]).push({owner:h,A:SN,x:sx,gy,face:h.face,hp:SN.hp*mx,max:SN.hp*mx,t:0,life:SN.dur+.6,atkT:.25,anim:'idle',animT:0,tgt:null,dying:0});
-        this.text(hx,gy-56,'SUMMON SNAPPY!','#4ad86a');this.ev('whoosh',{});}}
+        this.text(hx,gy-56,'SNAPPY!','#4ad86a');this.ev('whoosh',{});}}
     const SP=A('splash');if(SP&&T.splash<=0&&en>=SP.en){const fr=live.filter(e=>!e.fly&&Math.abs(e.x-hx)<SP.r+10&&Math.abs((e.gy!=null?e.gy:this.G)-gy)<16);
       if(fr.length>=2){const d=fr.reduce((a,e)=>a+(e.x>hx?1:-1),0)>=0?1:-1;h.face=d;h.en-=SP.en;T.splash=SP.cd*(1-(h.cdr||0));this.abilXp(h,SP);h.animM=.45;h.swingAnim=null;
         setTimeoutSafe(this,.18,()=>{if(!h.alive)return;const x2=this.heroX(h);for(const e of this.enemies){if(e.dead||e.fly)continue;const dx=(e.x-x2)*d;if(dx<-6||dx>SP.r||Math.abs((e.gy!=null?e.gy:this.G)-gy)>16)continue;
