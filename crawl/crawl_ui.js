@@ -1242,7 +1242,13 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);
     if(k>.7)for(let i=0;i<5;i++){const a=i*1.26+g.t*2,r=(k-.7)*40;ctx.globalAlpha=Math.max(0,1-(k-.7)/.3);ctx.fillStyle=H[i];ctx.fillRect(Math.round(cx+Math.cos(a)*r),Math.round(cy+Math.sin(a)*r*.7),2,2);}
     ctx.restore();}
   /* 0.12.619 (Kyle) Muse paint slimes: a droplet arcs off, lands as a tiny slime and inches toward her summon */
+  /* 0.12.620 Paint_Artillery: a big tumbling block of paint on a high arc, with its landing spot marked */
+  for(const L of g.plobs||[]){const k=L.t/L.T,x=L.x0+(L.x1-L.x0)*k,gy=L.gy0+(L.gy1-L.gy0)*k,y=gy-4*L.arc*k*(1-k)*HS-6;
+    ctx.save();ctx.globalAlpha=.25+.35*k;ctx.strokeStyle='#ffd23a';ctx.setLineDash([2,2]);ctx.beginPath();ctx.ellipse(L.x1,L.gy1,L.A.r*.5,L.A.r*.15,0,0,7);ctx.stroke();ctx.restore();
+    ctx.save();ctx.translate(x,y);ctx.rotate(g.t*7);const H=PAINT_H;for(let i=0;i<4;i++){ctx.fillStyle=H[(i+Math.floor(g.t*6))%5];ctx.fillRect(i%2?0:-4,i<2?-4:0,4,4);}ctx.strokeStyle='#120a14';ctx.lineWidth=1;ctx.strokeRect(-4,-4,8,8);ctx.restore();
+    ctx.save();ctx.globalAlpha=.2;ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(x,gy,3+2*k,1,0,0,7);ctx.fill();ctx.restore();}
   if(UNITS.pslime)for(const p of g.pslimes||[]){const A=UNITS.pslime['c'+p.col];if(!A)continue;let fr=p.ph==='fly'?2:p.moving?Math.floor(p.t*12)%A.n:0;let al=1;
+    if(p.st==='charge')fr=(Math.floor(p.t2*(10+p.t2*30))%2)?5:6;else if(p.st==='dash')fr=4;else if(p.st==='rest')fr=0;   /* squash and wiggle faster, then lunge */
     if(p.ph==='merge'){fr=6;al=Math.max(0,1-p.t/.3);}else if(p.ph==='crawl'&&p.t>(p.M.life||10)-1)al=Math.max(0,(p.M.life||10)-p.t);
     const y=p.gy-p.h*HS;if(p.ph!=='fly'){ctx.save();ctx.globalAlpha=.2*al;ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(Math.round(p.x),p.gy,3,.9,0,0,7);ctx.fill();ctx.restore();}
     ctx.save();shrinkAt(ctx,p.x,y,HS);drawUnit(ctx,A,fr,p.x,y,ART_SCALE/A.pre/HS,al<1?al:null,0,0,((p.face||1)>0)!==!!A.faceR);ctx.restore();}
@@ -1600,7 +1606,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.619</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.620</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
