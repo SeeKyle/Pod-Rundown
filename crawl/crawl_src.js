@@ -880,7 +880,7 @@ CHAR.painter={name:'Painter',role:'Paintbrush + Paint Flick',flatHp:0,stamina:8,
     {id:'snappy',name:'Sketch_Snappy!',en:38,cd:22,dur:14,hp:70,dice:[2,4],every:1.1,reach:26,slow:.4},   // 0.12.617 (Kyle): paints Snappy, a three-headed snapping plant that bites, slows and soaks hits until it wilts   // paints a rainbow copy of a teammate that fights for 9s at 50% of their swing; it drips into a sticky puddle when it's done
     {id:'splash',name:'Color_Splash',en:24,cd:8,dice:[2,6],r:55,slow:.25,slowT:2},   // a sweeping brush stroke: a wave of paint in front of her (magic) that slows
     {id:'partillery',name:'Paint_Artillery',en:40,cd:18,r:55,dice:[2,4],slow:.2,drops:4,range:230},   // 0.12.620 (Kyle) an ability-slot pick: lobs a big paint block high in the air; it splats over a wide area and its droplets become paint slimes
-    {id:'muse',name:'Muse',passive:1,ch:.15,icd:.6,dmg:[1,3],cap:6,heal:.12,buff:.15,buffT:5,life:10,spd:12}]};   // 0.12.619 (Kyle): her hits can fling off a droplet that becomes a little paint slime; it inches to her nearest paint summon and merges in: heals it a little and pumps it up (+15% damage and attack speed for 5s)
+    {id:'muse',name:'Muse',passive:1,ch:.15,icd:.6,dmg:[1,2],cap:6,heal:.12,buff:.15,buffT:5,life:10,spd:12}]};   // 0.12.619 (Kyle): her hits can fling off a droplet that becomes a little paint slime; it inches to her nearest paint summon and merges in: heals it a little and pumps it up (+15% damage and attack speed for 5s)
 
 
 CHAR.druid={name:'Druid',role:'Staff + Nature Bolts',flatHp:0,stamina:6,hpPerStamina:7,armorPts:2.5,dodge:.05,kbRes:.2,
@@ -4969,11 +4969,12 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
       if(p.ph==='fly'){p.vh-=220*dt;p.h+=p.vh*dt;p.x+=p.vx*dt;if(p.h<=0){p.h=0;p.ph='crawl';p.t=0;}continue;}
       if(p.ph==='merge'){if(p.t>.3)p.done=1;continue;}
       if(p.t>(M.life||10)){p.done=1;continue;}
+      /* lunge states (0.12.621: shared by hunting and by slimes lunging through a zombie on their way to a summon) */
+      if(p.st==='dash'){const k=Math.min(1,p.t2/.22);p.x=p.dx0+(p.dx1-p.dx0)*k;p.t2+=dt;if(k>=1){const e=p.dtg;if(e&&!e.dead&&Math.abs(e.x-p.x)<12){const am=(o.atk||1)/((o.base&&o.base.atk)||1);const SC=this.sumScale(o);this.hitEnemy(e,(this.rollDice(M.dmg||[1,2])+SC.flat*.15)*am*SC.dmg,o,{magic:1,kb:4,slime:1});this.pfx({s:'flash',x:e.x,y:(e.gy!=null?e.gy:this.G)-8,life:.2,c:['#ff4a6a','#ffd23a','#4ad86a','#4aa8ff','#c04aff'][p.col]});}p.st=p.thru?null:'rest';p.thru=0;p.t2=0;}continue;}
+      if(p.st==='charge'){p.t2+=dt;p.moving=0;if(p.t2>=(p.thru?.3:.5)){const e=p.dtg;if(!e||e.dead){p.st=p.thru?null:'rest';p.thru=0;p.t2=0;continue;}p.st='dash';p.t2=0;p.dx0=p.x;p.dx1=p.thru?e.x+Math.sign(e.x-p.x)*10:e.x-Math.sign(e.x-p.x)*4;p.face=e.x>=p.x?1:-1;}continue;}
+      if(p.st==='rest'){p.t2+=dt;p.moving=0;if(p.t2<1.1)continue;p.st=null;}
       const cand=[...(this.snaps||[]).filter(q=>q.owner===o&&!q.dying&&q.t>=.6).map(q=>({k:'s',q,x:q.x,gy:q.gy})),...(this.clones||[]).filter(c=>c.paint&&c.painter===o&&!c.done&&c.t>=.6).map(c=>({k:'c',q:c,x:c.x,gy:c.gy}))];
       if(!cand.length){   /* 0.12.620 (Kyle) no summon out: like Stardew's slimes, it bounces toward the nearest zombie, squashes and wiggles, then lunges */
-        if(p.st==='dash'){const k=Math.min(1,p.t2/.22);p.x=p.dx0+(p.dx1-p.dx0)*k;p.t2+=dt;if(k>=1){const e=p.dtg;if(e&&!e.dead&&Math.abs(e.x-p.x)<10){const am=(o.atk||1)/((o.base&&o.base.atk)||1);const SC=this.sumScale(o);this.hitEnemy(e,(this.rollDice(M.dmg||[1,4])+SC.flat*.3)*am*SC.dmg,o,{magic:1,kb:5,slime:1});this.pfx({s:'flash',x:e.x,y:(e.gy!=null?e.gy:this.G)-8,life:.2,c:['#ff4a6a','#ffd23a','#4ad86a','#4aa8ff','#c04aff'][p.col]});}p.st='rest';p.t2=0;}continue;}
-        if(p.st==='charge'){p.t2+=dt;p.moving=0;if(p.t2>=.5){const e=p.dtg;if(!e||e.dead){p.st='rest';p.t2=0;continue;}p.st='dash';p.t2=0;p.dx0=p.x;p.dx1=e.x-Math.sign(e.x-p.x)*4;p.face=e.x>=p.x?1:-1;}continue;}
-        if(p.st==='rest'){p.t2+=dt;p.moving=0;if(p.t2<1.1)continue;p.st=null;}
         const e=this.enemies.filter(z=>!z.dead&&!z.fly&&Math.abs(z.x-p.x)<130).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];
         if(!e){p.moving=0;continue;}const ex=e.x-p.x,ez=(e.gy!=null?e.gy:this.G)-p.gy;p.face=ex>=0?1:-1;
         if(Math.abs(ex)<34&&Math.abs(ez)<5){p.st='charge';p.t2=0;p.dtg=e;continue;}
@@ -4983,6 +4984,8 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
       if(Math.abs(dx)<7&&Math.abs(dz)<5){p.ph='merge';p.t=0;const q=tg.q;   /* merge: heal it a little and pump it up */
         if(tg.k==='s')q.hp=Math.min(q.max,q.hp+q.max*(M.heal||.12));else q.life+=1.5;
         q.buffT=M.buffT||5;q.buff=M.buff||.15;q.flashT=.3;this.pfx({s:'bloom',x:q.x,y:q.gy,r:9,life:.45,c:['#ff4a6a','#ffd23a','#4ad86a','#4aa8ff','#c04aff'][p.col]});this.text(q.x,q.gy-30,'+PAINT','#ffd23a');continue;}
+      {const blk=this.enemies.find(z=>!z.dead&&!z.fly&&Math.sign(z.x-p.x)===Math.sign(dx)&&Math.abs(z.x-p.x)<26&&Math.abs(z.x-p.x)<Math.abs(dx)&&Math.abs((z.gy!=null?z.gy:this.G)-p.gy)<6);
+        if(blk&&this.t>=(p.thruCd||0)){p.st='charge';p.t2=0;p.dtg=blk;p.thru=1;p.thruCd=this.t+1.2;continue;}}   /* a zombie in the way: lunge through it, toward the summon */
       const inch=(.35+.65*Math.max(0,Math.sin(p.t*9)));const sp=(M.spd||12)*inch*dt;p.moving=1;
       p.x+=Math.sign(dx)*Math.min(Math.abs(dx),sp);p.gy+=Math.sign(dz)*Math.min(Math.abs(dz),sp*.7);}
     this.pslimes=this.pslimes.filter(p=>!p.done);}
