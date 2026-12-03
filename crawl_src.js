@@ -5070,6 +5070,19 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
       if(!q.tgt)q.tgt=live.filter(e=>Math.abs(e.x-ax)<80).sort((a,b)=>Math.abs(a.x-q.x)-Math.abs(b.x-q.x))[0]||null;
       for(const e of live)if(Math.abs(e.x-q.x)<40&&Math.abs((e.gy!=null?e.gy:this.G)-q.gy)<14&&!e.boss){e.distractT=Math.max(e.distractT||0,.6);e.distractX=q.x;}   /* zombies turn on it */
       if(q.t<.6)continue;   /* still coming up through the paint portal */
+      /* 0.12.639 (Kyle) Vine_Lash: Snappy! whips a vine round a downed friend nobody is kneeling by and drags him back next to the nearest hero who can help him up */
+      if(q.vlCd>0)q.vlCd-=dt;
+      if(q.vine){const V=q.vine,a=V.a;V.t+=dt;V.x0-=(scroll||0)*dt;V.tx-=(scroll||0)*dt;
+        if(!a||a.alive||!a.downed){if(a)a.dragged=0;q.vine=null;}
+        else{q.anim='atk';q.animT=Math.min(q.animT,.25);let k=0;if(V.t>V.cast){k=Math.min(1,(V.t-V.cast)/V.dur);const e2=1-Math.pow(1-k,2);a.x=V.x0+(V.tx-V.x0)*e2;a.gy=V.gy0+(V.tgy-V.gy0)*e2;}
+          const lx=V.t>V.cast?a.x:q.x+(a.x-q.x)*Math.min(1,V.t/V.cast);this.fx.push({k:'nstrace',x1:q.x,x2:lx,y:q.gy-14,y2:(a.gy||this.G)-4,t:0,c:'#4ad86a'});
+          if(k>=1){a.dragged=0;q.vine=null;q.anim='idle';this.text(a.x,(a.gy||this.G)-40,'PULLED BACK','#4ad86a');}continue;}}
+      if(!(q.vlCd>0)){const helpers=this.alive().filter(o=>!o.pet&&!o.dog);
+        const dn=this.heroes.filter(a=>!a.alive&&a.downed&&!a.pet&&!a.dragged&&Math.abs(a.x-q.x)<=150&&!helpers.some(o=>Math.abs(this.heroX(o)-a.x)<12&&Math.abs((o.gy||this.G)-(a.gy||this.G))<6))
+          .sort((p,r)=>this.enemies.filter(e=>!e.dead&&Math.abs(e.x-r.x)<40).length-this.enemies.filter(e=>!e.dead&&Math.abs(e.x-p.x)<40).length)[0];
+        if(dn&&helpers.length){const hp=helpers.sort((p,r)=>Math.abs(this.heroX(p)-dn.x)-Math.abs(this.heroX(r)-dn.x))[0];const px=this.heroX(hp),side=dn.x>px?1:-1;
+          if(Math.abs(px-dn.x)>18){q.vlCd=12;const tx=px+side*8;q.vine={a:dn,t:0,cast:.3,dur:.5+Math.abs(tx-dn.x)/170,x0:dn.x,gy0:dn.gy!=null?dn.gy:this.G,tx,tgy:hp.gy||this.G};dn.dragged=1;q.face=dn.x>q.x?1:-1;q.anim='atk';q.animT=0;q.hitDone=1;
+            this.text(q.x,q.gy-34,'VINE LASH!','#4ad86a');this.ev('whoosh',{});continue;}}}
       let hurt=0,nb=0;for(const e of live)if(nb<3&&Math.abs(e.x-q.x)<15&&Math.abs((e.gy!=null?e.gy:this.G)-q.gy)<10){hurt+=(e.dmg||3)*.3*dt*((q.SC&&q.SC.dr)||1);nb++;}
       if(hurt>0){q.hp-=hurt;if(q.anim!=='atk'&&this.rng()<dt*1.5){q.anim='hurt';q.animT=0;}}
       if(q.anim==='hurt'&&q.animT>.4){q.anim='idle';q.animT=0;}
@@ -6425,7 +6438,7 @@ talon:'Talon_the_Falcon · Passive. His falcon flies with him and dives a zombie
   dive:'Talon_Dive · 32 energy · 12s. Talon dives 3 zombies in a row (up to 200px away), each for 2-6 damage, stunning each one for 0.5s.',
   pbolt:'Piercing_Bolt · 36 energy · 11s. A heavy crossbow bolt down his lane (up to 260px): 2-6 damage to up to 3 zombies in its path, knocking them back.',
   paintally:'Living_Portrait · 34 energy · 16s. She paints a rainbow copy of a teammate that fights beside them for 9s. It hits like a weaker copy of them, slows what it hits, and its damage counts as hers. Ranged teammates\' portraits shoot.',
-  snappy:'Sketch_Snappy! · 38 energy · 30s. She paints Snappy!, a three-headed snapping plant, out of a paint swirl. It stays on the front line by the team\'s tank until it dies: 35 HP, bites anything in reach every 1.5s for 2-4 magic damage that slows it 40%. Casting it again while Snappy! is hurt touches it up for 40% of its health instead.',
+  snappy:'Sketch_Snappy! · 38 energy · 30s. She paints Snappy!, a three-headed snapping plant, out of a paint swirl. It stays on the front line by the team\'s tank until it dies: 35 HP, bites anything in reach every 1.5s for 2-4 magic damage that slows it 40%. Casting it again while Snappy! is hurt touches it up for 40% of its health instead. Vine_Lash: every 12s, if a friend is down and nobody is by him, Snappy! whips a vine round him and drags him back next to the nearest hero so he can be helped up.',
   splash:'Color_Splash · 24 energy · 8s. A sweeping brush stroke sends a wave of paint out in front of her: 2-6 magic damage to everything it hits, slowing them 25% for 2s.',
   partillery:'Paint_Artillery · 40 energy · 18s. She lobs a big block of paint high into the air at a pack up to 230px away. It splats over a wide area for 2-4 magic damage and a 20% slow, and 4 droplets fly off and turn into paint slimes (like Muse).',
   muse:'Muse · Passive. Her hits have a 15% chance to fling off a paint droplet that becomes a little paint slime (6 at most, each lives 10s). Slimes inch toward her nearest paint summon, lunging through zombies on the way, and merge into it: it heals 12% and gets +15% damage and attack speed for 5s. With no summon out, slimes wiggle and dash-attack zombies for tiny damage.'});
