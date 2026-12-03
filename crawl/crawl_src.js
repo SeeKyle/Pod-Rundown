@@ -578,14 +578,14 @@ for(const k in CHAR){const C=CHAR[k],add=A_=>(A_.every||1)>=2&&!(k==='teeg'&&A_=
 //   Each player gives a bigger bundle themed on how they play across all their decks. Two heroes in the same party can't share one.
 //   passives = INSP_PASSIVE ids, perks = PERKS ids, mod = stats, sl = personality slider nudges. Easy to retune here.
 const INSP={   /* from the Pod Rundown numbers: what each player's decks are best and worst at, compared with the whole pod */
- Kyle:{o:'Kyle',name:'The Mad Engine',why:'14 decks of big cheats, wheels, horror houses and gadgets: the pod\'s most mana and most cards drawn, a quick clock and plenty of control, but his decks fold the fastest when hit. His haunted houses spook whatever touches him, a dark omen lets the first blow pass through, his walls let him shell up when it goes bad, and every miss is luck banked for the big one',
-   passives:['haunt','omen','shell'],perks:['inevitable'],st:{INT:2,FOC:2},mod:{enMax:20},procs:[{t:'cast',e:'chain',ch:12}]},
- Cheez:{o:'Cheez',name:'Dragon\'s Hoard',why:'Dragons, thieves, bats and Korvold: the pod\'s best reach by far and lots of threats, but few cards drawn and little control. He takes it from the air, puts a bounty on the biggest thing out there, eats what he kills, and his double luck finds the big hoard',
-   passives:['bounty','devour'],perks:['superlucky'],st:{AGI:3,LCK:2},mod:{rangedDmg:10},procs:[{t:'crit',e:'fireBreath',ch:15}]},
+ Kyle:{o:'Kyle',name:'The Mad Engine',why:'14 decks of big cheats, wheels, horror houses and gadgets: the pod\'s most mana and most cards drawn, a quick clock and plenty of control, but his decks fold the fastest when hit. His haunted houses spook whatever touches him, a dark omen lets the first blow pass through, he puts a bounty on the biggest thing out there, nothing moves him, and every miss is luck banked for the big one',
+   passives:['haunt','omen','bounty','mountain'],perks:['inevitable'],st:{INT:2,FOC:2},mod:{enMax:20},procs:[{t:'cast',e:'chain',ch:12}]},
+ Cheez:{o:'Cheez',name:'Dragon\'s Hoard',why:'Dragons, thieves, bats and Korvold: the pod\'s best reach by far and lots of threats, but few cards drawn and little control. He takes it from the air, eats what he kills, pulls into his turtle shell when it goes bad, and his double luck finds the big hoard',
+   passives:['devour','shell'],perks:['superlucky'],st:{AGI:3,LCK:2},mod:{rangedDmg:10},procs:[{t:'crit',e:'fireBreath',ch:15}]},
  Leon:{o:'Leon',name:'Autobots, Roll Out',why:'Robots, elves, spiders and Zinnia\'s family: the most threats in the pod, steady and good at tying things down, but a slow clock and not much staying power. Webs things in place, guards whoever in the family is hurt worst, and knows the traps',
    passives:['webs','bodyguard'],perks:['sapper'],st:{FOC:3,LCK:1},procs:[{t:'hit',e:'root',ch:5}]},
- Eddie:{o:'Eddie',name:'One Big Hero',why:'Voltron, extra combats, +1/+1 counters and Hulk: the pod\'s best staying power and very consistent, with few threats and little mana. One champion that nothing can move, keeps coming, grows with every kill and hits like a truck after a run-up',
-   passives:['onslaught','growth','mountain'],st:{STR:3,VIT:2},mod:{crit:3,critMul:.25},stagMul:1.3,procs:[{t:'crit',e:'kb',ch:20}]},
+ Eddie:{o:'Eddie',name:'One Big Hero',why:'Voltron, extra combats, +1/+1 counters and Hulk: the pod\'s best staying power and very consistent, with few threats and little mana. One champion that keeps coming, grows with every kill and hits like a truck after a run-up',
+   passives:['onslaught','growth'],st:{STR:3,VIT:2},mod:{crit:3,critMul:.25},stagMul:1.3,procs:[{t:'crit',e:'kb',ch:20}]},
  Kenzie:{o:'Kenzie',name:'Choir of Gifts',why:'Angels, group hug and removal: the pod\'s most answers, staying power and control, with the least reach and mana. She keeps everyone alive and topped up, and now and then something just dies',
    passives:['choir','gifts','deathtouch'],st:{VIT:3,FOC:2},mod:{armor:3},poiseMul:1.25,procs:[{t:'healOther',e:'sanctuary',ch:15}]},
 };
