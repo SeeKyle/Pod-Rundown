@@ -5071,7 +5071,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
         if(q.animT>=.6){q.anim='idle';q.animT=0;}continue;}
       if(!T){q.anim='idle';continue;}
       const tgy=T.gy!=null?T.gy:this.G,dx=T.x-q.x;q.face=dx>=0?1:-1;
-      if(Math.abs(dx)>SN.reach||Math.abs(tgy-q.gy)>3){const sp=18*dt;if(Math.abs(dx)>SN.reach)q.x+=Math.sign(dx)*Math.min(Math.abs(dx)-SN.reach+1,sp);q.gy+=Math.sign(tgy-q.gy)*Math.min(Math.abs(tgy-q.gy),sp*.6);if(q.anim!=='hurt'&&q.anim!=='walk'){q.anim='walk';q.animT=0;}}
+      if(Math.abs(dx)>SN.reach||Math.abs(tgy-q.gy)>3){const sp=31.5*dt;   /* 0.12.635 (Kyle): Snappy! moves 75% faster */if(Math.abs(dx)>SN.reach)q.x+=Math.sign(dx)*Math.min(Math.abs(dx)-SN.reach+1,sp);q.gy+=Math.sign(tgy-q.gy)*Math.min(Math.abs(tgy-q.gy),sp*.6);if(q.anim!=='hurt'&&q.anim!=='walk'){q.anim='walk';q.animT=0;}}
       else if(q.atkT<=0){q.atkT=SN.every/(q.buffT>0?1+(q.buff||0):1)/((q.SC&&q.SC.spd)||1);q.anim='atk';q.animT=0;q.hitDone=0;q.atkRow=this.rng()<.5?'attack1':'attack2';}
       else if(q.anim==='walk'){q.anim='idle';q.animT=0;}}
     this.snaps=this.snaps.filter(q=>!q.done);}
