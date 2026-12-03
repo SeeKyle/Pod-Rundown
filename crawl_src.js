@@ -874,7 +874,7 @@ CHAR.falconer={name:'Falconer',role:'Crossbow + Falcon',flatHp:0,stamina:11,hpPe
 const GAMB_K=.27;   /* 0.12.628 balance: the Gambler's area blasts hit many zombies at once, so each hit is trimmed */
 /* 0.12.628 (Kyle) the GAMBLER: magic area damage with a gambler's luck. Flicks lucky coins that burst, pulls a little slot machine out of his trenchcoat
    (the reels decide what it does), flips a giant coin (double or nothing) and can throw loaded dice. Wins build a Lucky Streak; a bust or tails resets it. */
-CHAR.gambler={name:'Gambler',role:'Lucky Coins + Slot Machine',flatHp:0,stamina:8.5,hpPerStamina:7,armorPts:4,dodge:.07,kbRes:.25,
+CHAR.gambler={name:'The_Gambler',role:'Lucky Coins + Slot Machine',flatHp:0,stamina:8.5,hpPerStamina:7,armorPts:4,dodge:.07,kbRes:.25,
   melee:{dice:[1,6],flat:1,every:.9,reach:20,kb:12,hitAt:.3},
   ranged:{dice:[1,8],flat:1,every:1.0,range:225,clip:0,reload:0,pellets:1,anim:.5,releaseAt:.3},
   acc:18,walkPenalty:6,crit:.08,critMul:1.9,luck:24,xp:0,run:2,turn:.22,enMax:100,enRegen:4.8,
@@ -883,7 +883,7 @@ CHAR.gambler={name:'Gambler',role:'Lucky Coins + Slot Machine',flatHp:0,stamina:
     {id:'streak',name:'Lucky_Streak',passive:1,max:5,dmg:.06,nudge:.006},   // every win stacks his magic damage; a bust or tails resets it
     {id:'ldice',name:'Loaded_Dice',en:28,cd:12,r:40,range:200,pip:1.6}]};   // an ability-slot pick: two big dice that explode for their pips; doubles explode twice
 /* 0.12.616 (Kyle) the PAINTER: a summoner who paints allies to fight for her (free sprite sheet; her hurt and falling death are built from her idle) */
-CHAR.painter={name:'Painter',role:'Paintbrush + Paint Flick',flatHp:0,stamina:8,hpPerStamina:7,armorPts:4,dodge:.06,kbRes:.25,
+CHAR.painter={name:'The_Painter',role:'Paintbrush + Paint Flick',flatHp:0,stamina:8,hpPerStamina:7,armorPts:4,dodge:.06,kbRes:.25,
   melee:{dice:[1,6],flat:1,every:.9,reach:20,kb:10,hitAt:.3},
   ranged:{dice:[1,8],flat:1,every:1.0,range:220,clip:0,reload:0,pellets:1,anim:.5,releaseAt:.3},
   acc:18,walkPenalty:6,crit:.08,critMul:1.8,luck:18,xp:0,run:2,turn:.22,enMax:100,enRegen:4.8,
