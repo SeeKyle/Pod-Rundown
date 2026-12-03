@@ -34,34 +34,34 @@ const CFG={
     // rebuilt roster: only the zombie so far. animAtk = attack animation length (s), hitAt = when in it the blow lands (s)
     // Kyle's zombie: 25 HP (0.12.3, was 15), 1d6 per hit, swings every 1.25s, 12px reach, very slow, 3 armor (=6% less damage), small-medium knockback resistance,
     // 25% on hit to Bleed (20 dmg over 5s), item 4% / small gold 17.5%. Three looks (skins), identical stats.
-    zombie:  {dmgF:2,score:2,undead:1,scale:.88,aimScale:.88,hp:25,   /* 0.12.508 (Kyle): 25 HP (was 20) */   /* 0.12.388 (Kyle) */ dmgDie:6,spd:11,   /* 0.12.527 (Kyle): 11 (was 10.3) */   /* 0.12.201 (Kyle): all base mobs a touch faster */   /* 0.12.136 (Kyle): 9.5 (was 8.8) */   /* 0.12.38 (Kyle): 12% smaller, about the size of our humanoids */atk:1.25,reach:12,armorPts:5,kbRes:.35,bleed:{chance:.15,dmg:20,dur:7},
+    zombie:  {dmgF:2,score:2,undead:1,scale:.88,aimScale:.88,hp:30,   /* 0.12.597 (Kyle): +20% (was 25) */   /* 0.12.508 (Kyle): 25 HP (was 20) */   /* 0.12.388 (Kyle) */ dmgDie:6,spd:11,   /* 0.12.527 (Kyle): 11 (was 10.3) */   /* 0.12.201 (Kyle): all base mobs a touch faster */   /* 0.12.136 (Kyle): 9.5 (was 8.8) */   /* 0.12.38 (Kyle): 12% smaller, about the size of our humanoids */atk:1.25,reach:12,armorPts:5,kbRes:.35,bleed:{chance:.15,dmg:20,dur:7},
               itemChance:.04,goldChance:.29,goldAmt:[3,7],stack:true,xp:2,pts:10,cost:1.2,animAtk:.6,hitAt:.38,skins:['zombie','zombie_f','zombie_b']},
     // 0.12.62 (Kyle) Fireman_Zombie: a zombie in turnout gear. A touch slower than a normal zombie, 1.25x the life, triple the armor,
     //   hits slightly harder, and can't be burned (fire and burn damage do nothing to him). Swings a heavy gloved arm.
     // 0.12.65 (Kyle): now 4x a zombie's health (100) and armor (12) at 2/5 its speed
-    fireman: {dmgN:2,score:7,undead:1,scale:.88,aimScale:.88,hp:85,   /* 0.12.388 (Kyle) */ dmgDie:6,spd:5.5,   /* 0.12.136 (Kyle): 5 (was 3.5) */atk:1.25,reach:15+5/3,armorPts:15,kbRes:1,ccHalf:1,cleave:1,   /* 0.12.238 (Kyle): reach +5 screen px (15 -> 16.7). 0.12.201 (Kyle): longer reach, immune to knockback, slows/stuns/dazes last half as long, swings cleave everything in reach in front */bleed:{chance:.2,dmg:20,dur:6},fireImmune:1,name:'Fireman_Zombie',
+    fireman: {dmgN:2,score:7,undead:1,scale:.88,aimScale:.88,hp:105,   /* 0.12.597 (Kyle): +20% (was 85) */   /* 0.12.388 (Kyle) */ dmgDie:6,spd:5.5,   /* 0.12.136 (Kyle): 5 (was 3.5) */atk:1.25,reach:15+5/3,armorPts:15,kbRes:1,ccHalf:1,cleave:1,   /* 0.12.238 (Kyle): reach +5 screen px (15 -> 16.7). 0.12.201 (Kyle): longer reach, immune to knockback, slows/stuns/dazes last half as long, swings cleave everything in reach in front */bleed:{chance:.2,dmg:20,dur:6},fireImmune:1,name:'Fireman_Zombie',
               itemChance:.05,goldChance:.35,goldAmt:[4,8],stack:true,xp:5,pts:30,cost:3.2,animAtk:.6,hitAt:.4,skins:['zombie_fire']},
     // 0.12.183 (Kyle) Skeleton_Archer (CraftPix free skeleton pack): hangs back near the right edge and shoots arrows (1d6) every 2.6s,
     //   with a 0.6s draw before each shot. Fragile, slow, can't bleed (no blood). From stage 3 on.
-    skarcher:{dmgF:1,score:5,undead:1,acc:22,scale:.88,aimScale:.88,hp:45,   /* 0.12.388 (Kyle) */ dmgDie:8,spd:8.6,atk:2.6,ranged:1,stop:270,proj:'arrow',reach:12,armorPts:5,kbRes:.25,noBleed:1,name:'Skeleton_Archer',
+    skarcher:{dmgF:1,score:5,undead:1,acc:22,scale:.88,aimScale:.88,hp:55,   /* 0.12.597 (Kyle): +20% (was 45) */   /* 0.12.388 (Kyle) */ dmgDie:8,spd:8.6,atk:2.6,ranged:1,stop:270,proj:'arrow',reach:12,armorPts:5,kbRes:.25,noBleed:1,name:'Skeleton_Archer',
               itemChance:.05,goldChance:.32,goldAmt:[3,7],stack:true,xp:4,pts:25,cost:2.5,animAtk:1.0,shotAt:.6,hitAt:.5,skins:['skarcher']},
     // 0.12.175 (Kyle) Screamer: a fast, lanky zombie woman (CraftPix freebie art). Fragile, hits light, runs. When she gets near the party she stops and
     //   SHRIEKS (1.4s): if she finishes it, 2-4 more zombies come running in (+1 every 5 stages, max 6). Kill or stun her mid-scream and nobody comes.
     //   Up to 2 shrieks, 14s apart. Stage 1: exactly one, in the last wave. Later stages: 1 (stage 2-4), 1-2 (5-9), 2 (10-14), 2-3 (15+), all in the back half of the waves.
-    screamer:{dmgN:2,score:6,undead:1,scale:.88,aimScale:.88,hp:50,   /* 0.12.388 (Kyle) */ dmgDie:4,spd:12,   /* 0.12.527 (Kyle): 12, one faster than a zombie (11) */   /* 0.12.231 (Kyle): 27 HP (was 23) */   /* 0.12.201 (Kyle): +3 HP, speed between zombie and werewolf */atk:1.0,reach:12,armorPts:4,kbRes:.15,name:'Screamer',fps:11,
+    screamer:{dmgN:2,score:6,undead:1,scale:.88,aimScale:.88,hp:60,   /* 0.12.597 (Kyle): +20% (was 50) */   /* 0.12.388 (Kyle) */ dmgDie:4,spd:12,   /* 0.12.527 (Kyle): 12, one faster than a zombie (11) */   /* 0.12.231 (Kyle): 27 HP (was 23) */   /* 0.12.201 (Kyle): +3 HP, speed between zombie and werewolf */atk:1.0,reach:12,armorPts:4,kbRes:.15,name:'Screamer',fps:11,
               itemChance:.04,goldChance:.31,goldAmt:[3,7],stack:true,xp:4,pts:25,cost:2,animAtk:.5,hitAt:.35,skins:['screamer'],scream:{r:115,T:1.4,cd:7,max:4,n:[2,4]}},
     /* 0.12.522 (Kyle) Karasu-Tengu: a crow-headed swordsman with great black wings (Kyle's sheets). From stage 6. Hunts the back line:
        out of reach he beats his wings, climbs high and DIVES in a long arc onto a hero (cutting everyone under the dive), then fights
        on foot with an overhead cleave until he can take off again. Tougher than a werewolf, slower on foot. */
-    tengu:{hitbox:0.9,dmgN:1,score:6,hp:80,dmgDie:7,spd:30,atk:1.3,reach:16,armorPts:7,kbRes:.4,name:'Karasu-Tengu',fps:11,scale:1,
+    tengu:{hitbox:0.9,dmgN:1,score:6,hp:100,   /* 0.12.597 (Kyle): +20% (was 80) */dmgDie:7,spd:30,atk:1.3,reach:16,armorPts:7,kbRes:.4,name:'Karasu-Tengu',fps:11,scale:1,
               itemChance:.07,goldChance:.45,goldAmt:[5,11],xp:6,pts:30,cost:3,animAtk:.55,hitAt:.35,backline:true,
               leap:{basic:1,swing:1,minD:34,range:150,dur:1.05,past:18,every:3.4,wide:1,wide2:1.15,arc:46}},
     // 0.12.206 (Kyle) Giant_Bat: a big flier (bigger than a real bat next to a person). It circles above a hero with a small up/down bob
     //   (no dodge chance: shots simply have to connect with it), then swoops down and strikes for 1d3 and climbs back up. From stage 2.
-    bat:{hitbox:0.82,dmgF:1,score:1,undead:0,hp:10,   /* 0.12.339 (Kyle): 10 HP, come in threes */dmgDie:3,spd:34,atk:2.0,fly:1,reach:10,armorPts:1,kbRes:.2,name:'Giant_Bat',noLoot:0,
+    bat:{hitbox:0.82,dmgF:1,score:1,undead:0,hp:15,   /* 0.12.597 (Kyle): +20% (was 10) */   /* 0.12.339 (Kyle): 10 HP, come in threes */dmgDie:3,spd:34,atk:2.0,fly:1,reach:10,armorPts:1,kbRes:.2,name:'Giant_Bat',noLoot:0,
               itemChance:.03,goldChance:.22,goldAmt:[3,7],xp:3,pts:14,cost:1.6,animAtk:.4,hitAt:.2},
     // Kyle's werewolf, the first fast enemy: zombie stats except 30 HP (0.12.3, was 40) and fast; hunts the back-line heroes first
-    werewolf:{lungeBleed:[20,8],hitbox:0.8,dmgN:2,score:4,hp:55,   /* 0.12.388 (Kyle) */ dmgDie:4,spd:54,atk:1.2,reach:17.3,   /* 0.12.201 (Kyle): faster, a little more reach */armorPts:9,   /* 0.12.65: a bit sturdier and meaner (was 30 HP, 1d6, 3 armor) */kbRes:.35,
+    werewolf:{lungeBleed:[20,8],hitbox:0.8,dmgN:2,score:4,hp:70,   /* 0.12.597 (Kyle): +20% (was 55) */   /* 0.12.388 (Kyle) */ dmgDie:4,spd:54,atk:1.2,reach:17.3,   /* 0.12.201 (Kyle): faster, a little more reach */armorPts:9,   /* 0.12.65: a bit sturdier and meaner (was 30 HP, 1d6, 3 armor) */kbRes:.35,
               itemChance:.04,goldChance:.32,goldAmt:[3,7],xp:3,pts:16,cost:2.2,animAtk:.7,hitAt:.45,backline:true,fps:12,scale:.77,
               leap:{dmg:5,gap:25,dur:.8,cd:8,bleed:[30,6],wide:1.2,basic:1,range:700/3,full:700/3,minD:30,wide2:1.6,every:3.5,swing:1}},   /* 0.12.582 (Kyle): a claw swipe up close again; the dash can start from anywhere up to 700px and always runs the full 700px through the target (shorter only when the screen runs out) */   /* 0.12.339 (Kyle) werewolf rework: the lunge IS his basic attack (no plain swing). He leaps from up to 300px (100 world), sails ~100px (33 world) past his target, wider line (x1.6), hits everyone he passes with a claw (his 1d7 + bleed), and lands with an arm swipe. One every 2s. */   /* 0.12.203 (Kyle): the leap is a line attack: it bounds 25% further, right through its target, and every hero it passes through takes 10 and bleeds */   // jumping attack: bounds over a 20px gap and lands for 10 damage
     // 0.12.383 (Kyle) Bloater: a huge, fat, stitched-together zombie (our own mash-up art: torn bloody shirt, a sewn-on extra arm,
@@ -71,13 +71,13 @@ const CFG={
     //   sides like the cluster mine's bomblets; each gib arcs, lands and pops in its own smaller splash (1d4+1). It bursts when it dies.
     //   0.12.385 (Kyle): at 25% health or less it starts to SWELL: it stops throwing, flashes (faster and faster) and lurches at the party.
     //   Kill it within 4s or it blows up: it dies and everyone in a big blast (about 240 screen px across, nearly every lane) takes 4d6+6.
-    bloater:{dmgN:3,score:6,undead:1,scale:.88,aimScale:.88,hp:65,   /* 0.12.388 (Kyle) */ dmgDie:4,spd:6.5,atk:4.2,reach:12,armorPts:8,kbRes:.8,name:'Bloater',fps:6,
-              lob:{dice:[3,4],flat:0,rx:16,ry:7.2,T0:.9,v:260,H:70,h0:56,range:250,relAt:.45,gib:{n:[4,6],dice:[1,4],flat:1,r:[9,12],d:[12,40]}},corpseLife:1.9,fuse:{at:.25,T:4,spd:2.5,rx:32,ry:12.8,dice:[4,6],flat:6,kb:{r:1.25,d:60}},
+    bloater:{dmgN:3,score:6,undead:1,scale:.88,aimScale:.88,hp:80,   /* 0.12.597 (Kyle): +20% (was 65) */   /* 0.12.388 (Kyle) */ dmgDie:4,spd:6.5,atk:4.2,reach:12,armorPts:8,kbRes:.8,name:'Bloater',fps:6,
+              lob:{dice:[4,4],flat:0,rx:16,ry:7.2,T0:.9,v:260,H:70,h0:56,range:250,relAt:.45,gib:{n:[4,6],dice:[2,4],flat:1,r:[9,12],d:[12,40]}},corpseLife:1.9,fuse:{at:.25,T:4,spd:2.5,rx:32,ry:12.8,dice:[5,6],flat:6,kb:{r:1.25,d:60}},
               itemChance:.06,goldChance:.4,goldAmt:[4,9],stack:true,xp:6,pts:35,cost:3.5,animAtk:.9,hitAt:.45,skins:['bloater']},
     /* 0.12.402 (Kyle) Hazmat_Zombie (art: a free hazmat-suit sheet, bloodied up). The only zombie immune to poison.
        NEEDLE: every 10-15s, IF another plain zombie is within 140 THEN he walks to it and sticks it; it flashes green for 1.75s and rises a 1-star Promoted (he moves on right away).
        CONTAINMENT BREACH: when he dies his suit splits: a green gas cloud (30 px) for 5s that hurts heroes standing in it. */
-    hazmat:{score:6,undead:1,poisonImm:1,scale:.88,aimScale:.88,hp:40,dmgDie:4,spd:12,   /* 0.12.527 (Kyle): 12, one faster than a zombie (11) (was 7) */atk:1.4,reach:12,armorPts:3,kbRes:.3,name:'Hazmat_Zombie',needle:{cd:[5,8],T:1.75,r:160},
+    hazmat:{score:6,undead:1,poisonImm:1,scale:.88,aimScale:.88,hp:50,   /* 0.12.597 (Kyle): +20% (was 40) */dmgDie:4,spd:12,   /* 0.12.527 (Kyle): 12, one faster than a zombie (11) (was 7) */atk:1.4,reach:12,armorPts:3,kbRes:.3,name:'Hazmat_Zombie',needle:{cd:[5,8],T:1.75,r:160},
               itemChance:.06,goldChance:.4,goldAmt:[4,9],stack:true,xp:6,pts:35,cost:3,animAtk:.6,hitAt:.4,skins:['hazmat']},
   },
      /* 0.12.302 (Kyle): bosses off for now (events are coming) */   /* 0.12.127 (Kyle): switched on to try him */
@@ -209,7 +209,8 @@ const OBST_POOL=[['car_ambulance',.5],['car_muscle',1.4],['car_hatch',1.5],['car
    (grenades, mines, explosions) chip them down; at 0 they crumble and the lane opens. Cars, loot boxes and storefronts can't be broken. Spawning
    already keeps at most 2 lanes walled off near each other, so there's always a way through. */
 function obHp(k){if(/^rock_/.test(k))return 45;if(/^(log_|trunk)/.test(k))return 35;if(/^stump/.test(k))return 30;if(/^deadtree/.test(k))return 30;if(/^bush/.test(k))return 12;if(/^city_crate/.test(k))return 20;return 0;}
-function zRoll(g,e){const E=e.E,n=E.dmgN||1;let t=E.dmgF||0;for(let i=0;i<n;i++)t+=1+Math.floor(g.rng()*E.dmgDie);return t;}   /* 0.12.413 (Kyle): zombie hits roll NdX+flat */
+const ZDIE_ADD=1;   /* 0.12.597 (Kyle): every zombie attack rolls one more die (2d3 -> 3d3) */
+function zRoll(g,e){const E=e.E,n=(E.dmgN||1)+ZDIE_ADD;let t=E.dmgF||0;for(let i=0;i<n;i++)t+=1+Math.floor(g.rng()*E.dmgDie);return t;}   /* 0.12.413 (Kyle): zombie hits roll NdX+flat */
 const SEARCHABLE=/^rock_|^log_|^stump|^trunk|^bush|^deadtree|^city_moss/;const MILCAR=/^car_mil/;const CONTAINER=/^car_|^city_crate|^city_lootbox|^city_front|^hood_front/;const ALARMABLE=/^car_(?!mil)|^city_front/;const SEARCH_RE={herbalist:SEARCHABLE,scavenger:CONTAINER},SEARCH_T={herbalist:1.5,scavenger:2};   // 0.12.28 Herbalist searches these (foliage too)
 const GROUND_FX=new Set(['axestuck','gutboom','gutgibs','gutsplat','corpse','stuck','thorn','poof','boom','quake','mend','spark','blood','splat','scorch','ring']);
 // Units are drawn at half size (the world reads bigger); heights for aiming/hitboxes are in 'ruler units' = full-size sprite pixels
@@ -1950,7 +1951,7 @@ class Game{
     const E=CFG.enemies[type];const st0=this.st;const elite=false;
     let st=st0;if(UNLOCK_ORDER.includes(type)&&!this.demo&&!(type==='werewolf'&&(this.wxK==='fullmoon'||this.wxK==='bloodmoon'))){const n=st0.n||1;const U=this.run?runUnlocks(this.run)[type]:null;const k=noStage||U==null?0:Math.max(0,n-U);const f=stageHpM(k+1)/stageHpM(n);st=Object.assign({},st0,{hpMul:st0.hpMul*f,n:k+1});}   /* 0.12.306 (Kyle): specialty zombies get no +3%/stage until unlocked, then scale from the unlock stage; Alphas never stage-scale */   /* 0.12.87 (Kyle): no elite zombies for now (was 7% +1% a stage) */
     const hp=Math.max(1,Math.round(E.hp*st.hpMul*ENEMY_HP))*(elite?2.6:1);   /* 0.12.103: zombies trimmed with hero damage so fights take as long as before */
-    const e={type,E,stFlat:this.demo?0:STAGE_FLAT(st0.n),x:this.W+10+this.rng()*20,y:E.fly?this.G-100+this.rng()*30:this.G,hp,max:hp,dmg:(E.dmg||E.dmgDie/2+.5)*st.dmgMul*(elite?1.5:1),dmgMul:st.dmgMul*(elite?1.5:1),skin:E.skins?E.skins[Math.floor(this.rng()*E.skins.length)]:type,atkT:this.rng()*.5,
+    const e={type,E,stFlat:this.demo?0:STAGE_FLAT(st0.n),x:this.W+10+this.rng()*20,y:E.fly?this.G-100+this.rng()*30:this.G,hp,max:hp,dmg:(E.dmg||(E.dmgDie/2+.5)*(1+ZDIE_ADD))*st.dmgMul*(elite?1.5:1),dmgMul:st.dmgMul*(elite?1.5:1),skin:E.skins?E.skins[Math.floor(this.rng()*E.skins.length)]:type,atkT:this.rng()*.5,
       walkT:this.rng(),anim:0,animT:0,slow:0,slowT:0,stun:0,burn:0,burnT:0,shred:0,elite,armorPts:(E.armorPts||0),fly:!!E.fly,ranged:!!E.ranged,acc:E.acc||0,hitFlash:0,phase:this.rng()*6,target:null};
     if(opt)Object.assign(e,opt);e.elite=false;if(this.evm&&!this.demo){if(this.evm.zdmg!==1){e.dmg*=this.evm.zdmg;e.dmgMul*=this.evm.zdmg;}if(this.evm.zspd!==1){e.E=Object.create(e.E);e.E.spd*=this.evm.zspd;}}   /* 0.12.325 events */   /* 0.12.142 (Kyle): no elites at all (the leftover elite:'roll' made every wave zombie secretly elite); only promoted Nemeses are different */
     {const ak=(this.run&&!this.demo&&this.run.alphaKills)||0;if(ak){const m=1+.01*ak;e.hp=e.max=Math.max(1,Math.round(e.max*m));e.dmg*=m;e.dmgMul*=m;e.armorPts=Math.floor(e.armorPts*m);}}   /* 0.12.395 (Kyle): +1% life, damage and armor per Alpha beaten this run */
@@ -4318,7 +4319,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
     // Fire_Volley (Skeleton_Archer): every 9-12s, IF a hero is in bow range THEN 3 fire arrows land around him and leave burning patches for 4s.
     if(e.type==='skarcher'){e.fvT=(e.fvT==null?6:e.fvT)-dt;if(e.fvT<=0&&d<(e.E.stop||270)){e.fvT=9+this.rng()*3;this.text(e.x,gy-36,'FIRE VOLLEY!','#ff9a3a');
         for(let i=0;i<3;i++){const x=tx+(i-1)*12+(this.rng()-.5)*8,g2=(tg.gy||this.G)+(this.rng()-.5)*6;setTimeoutSafe(this,.7+i*.12,()=>{(this.hz=this.hz||[]).push({k:'burn',x,gy:g2,r:20,t:5,acc:0});
-          this.fx.push({k:'ring',x,y:g2-2,t:0,r:10,c:'#ff8a3a'});for(const h of this.alive())if(Math.abs(this.heroX(h)-x)<8&&Math.abs((h.gy||this.G)-g2)<6)this.hurtHero(h,1+Math.floor(this.rng()*4),null);});}}}}
+          this.fx.push({k:'ring',x,y:g2-2,t:0,r:10,c:'#ff8a3a'});for(const h of this.alive())if(Math.abs(this.heroX(h)-x)<8&&Math.abs((h.gy||this.G)-g2)<6)this.hurtHero(h,this.rollDice([2,4]),null);});}}}}
   /* NEEDLE: walk to a plain zombie and stick it; it flashes green and rises Promoted */
   hazmatAI(e,dt,al){const N=e.E.needle;if(e.ndT==null)e.ndT=N.cd[0]+this.rng()*(N.cd[1]-N.cd[0]);if(e.ndT>0){e.ndT-=dt;return false;}
     let T=e.ndTg;if(!T||T.dead||T.nem||T.needleT>0){T=e.ndTg=this.enemies.filter(z=>!z.dead&&z!==e&&z.type==='zombie'&&!z.nem&&!z.bossForm&&!(z.needleT>0)&&Math.abs(z.x-e.x)<N.r).sort((a,b)=>Math.abs(a.x-e.x)-Math.abs(b.x-e.x))[0];}
@@ -4327,12 +4328,12 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
     T.needleT=N.T;e.ndTg=null;e.ndT=N.cd[0]+this.rng()*(N.cd[1]-N.cd[0]);this.text(T.x,(T.gy!=null?T.gy:this.G)-36,'*STAB*','#7dff5a');return false;}
   /* gas clouds and burning patches */
   stepHz(dt){if(this.axes&&this.axes.length){const sc=this.scroll||0;for(const a of this.axes){a.t+=dt;a.x0-=sc*dt;a.x1-=sc*dt;if(a.t>=a.T&&!a.done){a.done=1;
-        let hit=null;for(const h of this.alive())if(!h.pet&&Math.abs(this.heroX(h)-a.x1)<8&&Math.abs((h.gy||this.G)-a.gy1)<6){this._airOK=1;const t2=this.hurtHero(h,Math.round((2+Math.floor(this.rng()*6)+Math.floor(this.rng()*6))*a.dmg),a.src);this._airOK=0;hit=h;if(t2&&h.alive)this.bleed(h,12,6);}
+        let hit=null;for(const h of this.alive())if(!h.pet&&Math.abs(this.heroX(h)-a.x1)<8&&Math.abs((h.gy||this.G)-a.gy1)<6){this._airOK=1;const t2=this.hurtHero(h,Math.round(this.rollDice([3,6])*a.dmg),a.src);this._airOK=0;hit=h;if(t2&&h.alive)this.bleed(h,12,6);}
         const dir=Math.sign(a.x1-a.x0||1);   /* 0.12.421 (Kyle): a hit splatters blood with a flash of impact; a miss buries the axe in the ground, it blinks and is gone */
         if(hit){const hy=(hit.gy||this.G);this.fx.push({k:'blood',raw:1,x:this.heroX(hit),y:hy-16,gy:hy,dir,n:18,big:true,seed:this.rng()*1000,t:0,life:.9},{k:'spark',x:this.heroX(hit),y:hy-16,t:0,c:'#ffffff'});this.shake=Math.max(this.shake||0,.18);}
         else this.fx.push({k:'axestuck',x:a.x1,gy:a.gy1,dir,t:0,life:1.4},{k:'puff',x:a.x1,y:a.gy1-1,t:0,life:.35,s:.7});}}this.axes=this.axes.filter(a=>!a.done);}   /* 0.12.403 Fireman Axe_Toss */
     const H=this.hz;if(!H||!H.length)return;const sc=this.scroll||0;
-    for(const z of H){z.t-=dt;z.x-=sc*dt;z.acc+=dt;if(z.acc>=.5){z.acc-=.5;for(const h of this.alive())if(!h.pet&&Math.abs(this.heroX(h)-z.x)<z.r&&Math.abs((h.gy||this.G)-z.gy)<z.r*.45)this.hurtHero(h,z.k==='gas'?2:(z.acc2=!z.acc2)?1+Math.floor(this.rng()*4):0,null);}}
+    for(const z of H){z.t-=dt;z.x-=sc*dt;z.acc+=dt;if(z.acc>=.5){z.acc-=.5;for(const h of this.alive())if(!h.pet&&Math.abs(this.heroX(h)-z.x)<z.r&&Math.abs((h.gy||this.G)-z.gy)<z.r*.45)this.hurtHero(h,z.k==='gas'?2:(z.acc2=!z.acc2)?this.rollDice([2,4]):0,null);}}
     this.hz=H.filter(z=>z.t>0);}
   bloaterAI(e,dt,scroll,al,sp){const L=e.E.lob,sc=(e.E.scale||.88)/.88,F=e.E.fuse;
     if(e.laneI==null){e.laneI=1+Math.floor(this.rng()*3);e.gy=LANES[e.laneI];}
