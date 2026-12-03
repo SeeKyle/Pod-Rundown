@@ -876,7 +876,8 @@ CHAR.painter={name:'Painter',role:'Paintbrush + Paint Flick',flatHp:0,stamina:8,
   melee:{dice:[1,6],flat:1,every:.9,reach:20,kb:10,hitAt:.3},
   ranged:{dice:[1,8],flat:1,every:1.0,range:220,clip:0,reload:0,pellets:1,anim:.5,releaseAt:.3},
   acc:18,walkPenalty:6,crit:.08,critMul:1.8,luck:18,xp:0,run:2,turn:.22,enMax:100,enRegen:4.8,
-  abilities:[{id:'paintally',name:'Paint_a_Friend',en:34,cd:16,dur:9,mirror:.5,slow:.3},   // paints a rainbow copy of a teammate that fights for 9s at 50% of their swing; it drips into a sticky puddle when it's done
+  abilities:[{id:'paintally',name:'Painted_Clone',en:34,cd:16,dur:9,mirror:.5,slow:.3},
+    {id:'snappy',name:'Summon_Snappy!',en:38,cd:22,dur:14,hp:70,dice:[2,6],every:1.1,reach:26,slow:.4},   // 0.12.617 (Kyle): paints Snappy, a three-headed snapping plant that bites, slows and soaks hits until it wilts   // paints a rainbow copy of a teammate that fights for 9s at 50% of their swing; it drips into a sticky puddle when it's done
     {id:'splash',name:'Color_Splash',en:24,cd:8,dice:[2,6],r:55,slow:.25,slowT:2},   // a sweeping brush stroke: a wave of paint in front of her (magic) that slows
     {id:'muse',name:'Muse',passive:1,ch:.15,mark:.1,markT:4}]};   // 15% of her hits paint the zombie: it takes 10% more damage for 4s
 
@@ -2687,14 +2688,20 @@ class Game{
   /* 0.12.615 (Kyle) the Falconer's bird, Talon: hovers over his shoulder, dives the nearest zombie every few seconds (a mark + a bleed),
      can get clawed on the way down, falls when out of HP and flies back 18s later. Talon_Dive: 3 dives in a row. Piercing_Bolt: a bolt through his whole lane. */
   /* 0.12.616 (Kyle) the Painter: Paint_a_Friend (a rainbow copy of a teammate fights for a while, then melts into a sticky puddle) and Color_Splash */
-  paintStep(h,dt){const C=(h.base&&h.base.char)||CHAR.painter,A=id=>(C.abilities||[]).find(a=>a.id===id);const T=h.ptT=h.ptT||{paintally:3,splash:2};for(const k in T)if(T[k]>0)T[k]-=dt;if(h.paintT>0)h.paintT-=dt;
+  paintStep(h,dt){const C=(h.base&&h.base.char)||CHAR.painter,A=id=>(C.abilities||[]).find(a=>a.id===id);const T=h.ptT=h.ptT||{paintally:3,splash:2,snappy:4};for(const k in T)if(T[k]>0)T[k]-=dt;if(h.paintT>0)h.paintT-=dt;
     if(!h.alive||h.bwork||h.mgMan)return;const hx=this.heroX(h),gy=h.gy||this.G,en=h.en||0,am=(h.atk||1)/((h.base&&h.base.atk)||1);
     const live=this.enemies.filter(e=>!e.dead&&e.x<this.W+4&&e.x>-4);
     const PA=A('paintally');if(PA&&T.paintally<=0&&en>=PA.en){const near=live.filter(e=>!e.fly&&Math.abs(e.x-hx)<170).sort((a,b)=>Math.abs(a.x-hx)-Math.abs(b.x-hx));
       if(near.length>=2){const mates=this.alive().filter(o=>!o.pet&&!o.dog&&o!==h&&o.base&&o.base.char&&o.base.char.melee);const mate=mates.length?mates[Math.floor(this.rng()*mates.length)]:h;
         h.en-=PA.en;T.paintally=PA.cd*(1-(h.cdr||0));this.abilXp(h,PA);h.paintT=.7;h.face=near[0].x>hx?1:-1;const cx=(hx+near[0].x)/2;
-        (this.clones=this.clones||[]).push({owner:mate,x:cx,gy:gy,face:h.face,t:0,life:PA.dur,atkT:.3,tgt:null,animM:0,walkT:0,moving:false,mirror:PA.mirror,paint:1,painter:h,slow:PA.slow});
-        this.pfx({s:'bloom',x:cx,y:gy,r:18,life:.7,c:'#ff7ad8'});this.pfx({s:'bloom',x:cx,y:gy,r:12,life:.6,c:'#7ad8ff'});this.text(hx,gy-56,'PAINT A FRIEND!','#ff7ad8');this.ev('whoosh',{});}}
+        (this.clones=this.clones||[]).push({owner:mate,x:cx,gy:gy,face:h.face,t:0,life:PA.dur+.6,atkT:.3,tgt:null,animM:0,walkT:0,moving:false,mirror:PA.mirror,paint:1,painter:h,slow:PA.slow});
+        this.text(hx,gy-56,'PAINTED CLONE!','#ff7ad8');this.ev('whoosh',{});}}
+    /* 0.12.617 (Kyle) Summon_Snappy!: she paints Snappy, a three-headed snapping plant. It walks to the pack, its heads lunge out and bite (magic, slows),
+       zombies turn on it, and it wilts when its time or HP runs out */
+    const SN=A('snappy');if(T.snappy==null)T.snappy=4;if(SN&&T.snappy<=0&&en>=SN.en&&!(this.snaps||[]).some(q=>q.owner===h&&!q.dying)){const near=live.filter(e=>!e.fly&&Math.abs(e.x-hx)<180).sort((a,b)=>Math.abs(a.x-hx)-Math.abs(b.x-hx));
+      if(near.length>=2){h.en-=SN.en;T.snappy=SN.cd*(1-(h.cdr||0));this.abilXp(h,SN);h.paintT=.7;h.face=near[0].x>hx?1:-1;const sx=hx+h.face*22;const mx=(1+.04*((h.lvl||1)-1));
+        (this.snaps=this.snaps||[]).push({owner:h,A:SN,x:sx,gy,face:h.face,hp:SN.hp*mx,max:SN.hp*mx,t:0,life:SN.dur+.6,atkT:.25,anim:'idle',animT:0,tgt:null,dying:0});
+        this.text(hx,gy-56,'SUMMON SNAPPY!','#4ad86a');this.ev('whoosh',{});}}
     const SP=A('splash');if(SP&&T.splash<=0&&en>=SP.en){const fr=live.filter(e=>!e.fly&&Math.abs(e.x-hx)<SP.r+10&&Math.abs((e.gy!=null?e.gy:this.G)-gy)<16);
       if(fr.length>=2){const d=fr.reduce((a,e)=>a+(e.x>hx?1:-1),0)>=0?1:-1;h.face=d;h.en-=SP.en;T.splash=SP.cd*(1-(h.cdr||0));this.abilXp(h,SP);h.animM=.45;h.swingAnim=null;
         setTimeoutSafe(this,.18,()=>{if(!h.alive)return;const x2=this.heroX(h);for(const e of this.enemies){if(e.dead||e.fly)continue;const dx=(e.x-x2)*d;if(dx<-6||dx>SP.r||Math.abs((e.gy!=null?e.gy:this.G)-gy)>16)continue;
@@ -3492,7 +3499,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
     if(this.roles&&this.roles.defender&&!this.demo){const GD=this.roles.defender.t.guard/100;for(const h of this.heroes){if(!h.alive||h.pet||h.dog||h.hp/h.max>=.35||(h.guardCd||0)>this.t)continue;h.guardCd=this.t+20;h.shield=Math.max(h.shield||0,h.max*GD);h.shieldT=Math.max(h.shieldT||0,4);this.text(this.heroX(h),(h.gy||this.G)-58,'GUARD','#5aa8ff');}}
     /* 0.12.510 (Kyle) Undead 2+: an Undead hero who goes down rises on his own (once a stage) */
     if(this.roles&&this.roles.undead&&this.roles.undead.t.rise&&!this.demo)for(const h of this.heroes)if(!h.alive&&h.downed&&!h.rose&&(ROLE_OF[h.key]||[]).includes('undead')&&this.t-(h.downT||0)>=this.roles.undead.t.rise){h.rose=1;this.revive(h,false);this.text(this.heroX(h),(h.gy||this.G)-58,'RISES AGAIN','#c8a8ff');}
-    this.robStep(dt);for(const e of this.enemies)if(e.armorCut>0){e.armorCut-=dt;if(e.armorCut<=0&&e.armor0!=null){e.armorPts=e.armor0;e.armor0=null;}}   /* 0.12.234 Cheez: banner, host buff, override */this.stepBarrels(dt,this.scroll||0);this.stepRadio(dt,this.scroll||0);if(this.nailFields&&this.nailFields.length){for(const F of this.nailFields){F.t-=dt;F.x0-=(this.scroll||0)*dt;F.x1-=(this.scroll||0)*dt;for(const e of this.enemies){if(e.dead||e.fly||e.boss)continue;if(e.x>=F.x0&&e.x<=F.x1&&Math.abs((e.gy!=null?e.gy:this.G)-F.gy)<6){e.slow=Math.max(e.slow||0,F.slow);e.slowT=Math.max(e.slowT||0,.25);}}}this.nailFields=this.nailFields.filter(F=>F.t>0);}   /* 0.12.211 Edward's Nail_Strip nails on the ground */this.stepGlNades(dt,scroll);this.stepClones(dt,scroll);this.stepWatchdog(dt);this.stepNestKits(dt,scroll);this.stepHerbs(dt,scroll);this.stepDisarm(dt);this.stepPortals(dt,this.scroll||0);this.stepPortalWork(dt);
+    this.robStep(dt);for(const e of this.enemies)if(e.armorCut>0){e.armorCut-=dt;if(e.armorCut<=0&&e.armor0!=null){e.armorPts=e.armor0;e.armor0=null;}}   /* 0.12.234 Cheez: banner, host buff, override */this.stepBarrels(dt,this.scroll||0);this.stepRadio(dt,this.scroll||0);if(this.nailFields&&this.nailFields.length){for(const F of this.nailFields){F.t-=dt;F.x0-=(this.scroll||0)*dt;F.x1-=(this.scroll||0)*dt;for(const e of this.enemies){if(e.dead||e.fly||e.boss)continue;if(e.x>=F.x0&&e.x<=F.x1&&Math.abs((e.gy!=null?e.gy:this.G)-F.gy)<6){e.slow=Math.max(e.slow||0,F.slow);e.slowT=Math.max(e.slowT||0,.25);}}}this.nailFields=this.nailFields.filter(F=>F.t>0);}   /* 0.12.211 Edward's Nail_Strip nails on the ground */this.stepGlNades(dt,scroll);this.stepClones(dt,scroll);this.snapStep(dt,scroll);this.stepWatchdog(dt);this.stepNestKits(dt,scroll);this.stepHerbs(dt,scroll);this.stepDisarm(dt);this.stepPortals(dt,this.scroll||0);this.stepPortalWork(dt);
     for(const h of this.alive()){this.obClamp(h,true);this.mineClamp(h);}for(const e of this.enemies)if(!e.dead)this.obClamp(e,false);
     for(const x of this.fx){x.t+=dt;if(scroll&&(GROUND_FX.has(x.k)||(x.k==='pfx'&&!x.src))){x.x-=scroll*dt;if(x.x0!=null){x.x0-=scroll*dt;x.x1-=scroll*dt;}if(x.x1!=null&&x.x0==null)x.x1-=scroll*dt;if(x.pts)for(const q of x.pts)q[0]-=scroll*dt;}}this.fx=this.fx.filter(x=>x.t<(x.life||.6));
     if(scroll)for(const h of this.heroes.concat(this.pets||[]))if(!h.alive&&h.x!=null)h.x-=scroll*dt;   // fallen heroes stay where they fell
@@ -4920,13 +4927,42 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
      fighting (one bothering an ally first, else the nearest other one), runs over at 1.5x his speed and swings his sword for
      `mirror` of a normal hit (40%, 60% with Twin Shadows) on his swing timer. Every zombie it hits turns to fight it for a moment
      (they stop going for the party). It fades when its time runs out or if he goes down. */
+  snapStep(dt,scroll){if(!this.snaps||!this.snaps.length)return;
+    for(const q of this.snaps){const h=q.owner,SN=q.A;q.t+=dt;q.animT+=dt;q.x-=scroll*dt;
+      if(q.dying){if(q.animT>1.1)q.done=1;continue;}
+      if(q.hp<=0||q.t>=q.life||!h.alive){q.dying=1;q.anim='death';q.animT=0;this.pfx({s:'bloom',x:q.x,y:q.gy,r:12,life:.7,c:'#4ad86a'});continue;}
+      const live=this.enemies.filter(e=>!e.dead&&!e.fly&&e.x<this.W+4&&e.x>-4);
+      if(!q.tgt||q.tgt.dead)q.tgt=live.sort((a,b)=>Math.abs(a.x-q.x)-Math.abs(b.x-q.x))[0]||null;
+      for(const e of live)if(Math.abs(e.x-q.x)<40&&Math.abs((e.gy!=null?e.gy:this.G)-q.gy)<14&&!e.boss){e.distractT=Math.max(e.distractT||0,.6);e.distractX=q.x;}   /* zombies turn on it */
+      if(q.t<.6)continue;   /* still coming up through the paint portal */
+      let hurt=0,nb=0;for(const e of live)if(nb<3&&Math.abs(e.x-q.x)<15&&Math.abs((e.gy!=null?e.gy:this.G)-q.gy)<10){hurt+=(e.dmg||3)*.3*dt;nb++;}
+      if(hurt>0){q.hp-=hurt;if(q.anim!=='atk'&&this.rng()<dt*1.5){q.anim='hurt';q.animT=0;}}
+      if(q.anim==='hurt'&&q.animT>.4){q.anim='idle';q.animT=0;}
+      const T=q.tgt;q.atkT-=dt;
+      if(q.anim==='atk'){if(!q.hitDone&&q.animT>=.3){q.hitDone=1;if(T&&!T.dead&&Math.abs(T.x-q.x)<=SN.reach+4){const am=(h.atk||1)/((h.base&&h.base.atk)||1);this.hitEnemy(T,this.rollDice(SN.dice)*am,h,{magic:1,kb:4,snap:1});if(!T.dead){T.slow=Math.max(T.slow||0,SN.slow);T.slowT=Math.max(T.slowT||0,1.2);}this.fx.push({k:'spark',x:T.x,y:(T.gy!=null?T.gy:this.G)-12,t:0,c:'#c04aff'});}}
+        if(q.animT>=.6){q.anim='idle';q.animT=0;}continue;}
+      if(!T){q.anim='idle';continue;}
+      const tgy=T.gy!=null?T.gy:this.G,dx=T.x-q.x;q.face=dx>=0?1:-1;
+      if(Math.abs(dx)>SN.reach||Math.abs(tgy-q.gy)>3){const sp=18*dt;if(Math.abs(dx)>SN.reach)q.x+=Math.sign(dx)*Math.min(Math.abs(dx)-SN.reach+1,sp);q.gy+=Math.sign(tgy-q.gy)*Math.min(Math.abs(tgy-q.gy),sp*.6);if(q.anim!=='hurt'&&q.anim!=='walk'){q.anim='walk';q.animT=0;}}
+      else if(q.atkT<=0){q.atkT=SN.every;q.anim='atk';q.animT=0;q.hitDone=0;q.atkRow=this.rng()<.5?'attack1':'attack2';}
+      else if(q.anim==='walk'){q.anim='idle';q.animT=0;}}
+    this.snaps=this.snaps.filter(q=>!q.done);}
   stepClones(dt,scroll){if(!this.clones||!this.clones.length)return;
-    for(const c of this.clones){const h=c.owner;c.t+=dt;c.x-=scroll*dt;if(c.animM>0)c.animM-=dt;if(!h.alive||c.t>=c.life){c.done=1;this.fx.push({k:'poof',x:c.x,y:c.gy-20,t:0});if(c.paint){for(const e of this.enemies)if(!e.dead&&!e.fly&&Math.abs(e.x-c.x)<30&&Math.abs((e.gy!=null?e.gy:this.G)-c.gy)<14){e.slow=Math.max(e.slow||0,c.slow||.3);e.slowT=Math.max(e.slowT||0,2.5);}this.pfx({s:'bloom',x:c.x,y:c.gy,r:16,life:.8,c:'#c04aff'});}continue;}   /* 0.12.616: a painted friend melts into a sticky puddle */
+    for(const c of this.clones){const h=c.owner;c.t+=dt;c.x-=scroll*dt;if(c.animM>0)c.animM-=dt;if(c.paint&&c.t<.6)continue;   /* 0.12.617: still rising out of the paint portal */if(!h.alive||c.t>=c.life){c.done=1;this.fx.push({k:'poof',x:c.x,y:c.gy-20,t:0});if(c.paint){for(const e of this.enemies)if(!e.dead&&!e.fly&&Math.abs(e.x-c.x)<30&&Math.abs((e.gy!=null?e.gy:this.G)-c.gy)<14){e.slow=Math.max(e.slow||0,c.slow||.3);e.slowT=Math.max(e.slowT||0,2.5);}this.pfx({s:'bloom',x:c.x,y:c.gy,r:16,life:.8,c:'#c04aff'});}continue;}   /* 0.12.616: a painted friend melts into a sticky puddle */
       const live=this.enemies.filter(e=>!e.dead&&!e.fly&&e.x<this.W+4);const mine=h._mt&&!h._mt.dead?h._mt:null;
       if(!c.tgt||c.tgt.dead){const bother=live.filter(e=>e!==mine&&this.alive().some(o=>o!==h&&!o.pet&&Math.abs(this.heroX(o)-e.x)<26));
         const pool=(bother.length?bother:live.filter(e=>e!==mine)).length?(bother.length?bother:live.filter(e=>e!==mine)):live;
         c.tgt=pool.sort((p,q)=>Math.abs(p.x-c.x)+Math.abs((p.gy||this.G)-c.gy)*2-Math.abs(q.x-c.x)-Math.abs((q.gy||this.G)-c.gy)*2)[0]||null;}
       const T=c.tgt;if(!T){c.moving=false;const hx=this.heroX(h)-(h.face||1)*12;const d=hx-c.x;if(Math.abs(d)>2){c.x+=Math.sign(d)*Math.min(Math.abs(d),(MOVE.chibi||20)*1.5*dt);c.moving=true;c.face=d>0?1:-1;c.walkT+=dt;}continue;}
+      if(c.animR>0)c.animR-=dt;
+      {const C0=h.base.char,ST=STYLE[h.key]||{};if(ST.atk==='gunner'&&C0.ranged&&(C0.ranged.range||0)>60){   /* 0.12.617 (Kyle): clones of ranged heroes shoot: they keep their distance and fire the hero's own shot */
+        const tgy0=T.gy!=null?T.gy:this.G,dist=Math.abs(T.x-c.x),want=Math.min(C0.ranged.range*.5,110);c.face=T.x>=c.x?1:-1;
+        if(dist>want||Math.abs(tgy0-c.gy)>2){const sp=(MOVE.chibi||20)*1.5*dt;if(dist>want)c.x+=Math.sign(T.x-c.x)*Math.min(dist-want,sp);c.gy+=Math.sign(tgy0-c.gy)*Math.min(Math.abs(tgy0-c.gy),sp*.6);c.moving=true;c.walkT+=dt;}else c.moving=false;
+        c.atkT-=dt;if(c.atkT<=0&&dist<C0.ranged.range*.85){c.atkT=(C0.ranged.every||1)/((h.rangedSpd||1)*(h.aspd||1));c.animR=.45;
+          const roll=(this.rollDice(C0.ranged.dice)+(C0.ranged.flat||0)+(h.flatRanged||0))*(h.atk/h.base.atk)*(h.rangedDmg||1)*(c.mirror||.4);
+          const p=this.shoot(h,T,ST.proj||'bullet',roll,{nocrit:1});if(p&&!p.dead){p.x=c.x+(c.face<0?-10:10);p.y=c.gy-(MUZZLE[h.key]||[10,30])[1];}
+          if(!T.dead&&!T.boss){T.distractT=Math.max(T.distractT||0,.9);T.distractX=c.x;}}
+        continue;}}
       const tgy=T.gy!=null?T.gy:this.G;const dx=T.x-c.x-(T.x>c.x?9:-9),dz=tgy-c.gy;c.face=T.x>=c.x?1:-1;
       if(Math.abs(dx)>1.5||Math.abs(dz)>1){const sp=(MOVE.chibi||20)*1.5*dt;c.x+=Math.sign(dx)*Math.min(Math.abs(dx),sp);c.gy+=Math.sign(dz)*Math.min(Math.abs(dz),sp*.6);c.moving=true;c.walkT+=dt;}else c.moving=false;
       c.atkT-=dt;const C=h.base.char;
@@ -6400,7 +6436,7 @@ const MILD6={
  teeg:['Smoke_Em','💨',{line:[140,3,6],bleed:[6,3],mv:.25,dur:4,cd:40,vis:[['streak','#ffe0a0'],['flash','#fff0a0']]}]};
 const START6={flannel:['aimed','trip','elite'],soldier:['frag','suppress','hardened'],lumberjack:['whirl','chop','rhythm'],druid:['mend','thorns','resurge'],
   cheez:['iai','sake','attend'],edward:['toolbox','nails','loyal'],knight:['charge','bash','oath'],robot:['missiles','surge','nano'],jp:['noscope','trash','baked'],
-  chibi:['dash','shout','momentum'],archer:['rapid','pin','wind'],painter:['paintally','splash','muse'],falconer:['talon','dive','pbolt'],alchemist:['flask','panacea','catalyst'],cultist:['syphon','tentacle','blade'],eng:['build','satchel','plating'],
+  chibi:['dash','shout','momentum'],archer:['rapid','pin','wind'],painter:['paintally','snappy','muse'],falconer:['talon','dive','pbolt'],alchemist:['flask','panacea','catalyst'],cultist:['syphon','tentacle','blade'],eng:['build','satchel','plating'],
   shoshi:['trial','reboot','online'],seekyle:['wolfout','beatbox','heartdad'],teeg:['thechop','noeffort','robbery'],broodbot:['spiderbot','detonate','scrapper'],bub:['fanhammer','gravebite','undying']};   /* 0.12.612: moved up so the tree builder can see each hero's starting kit */
 function tree6Auto(k){const O=TREES[k];if(!O||O.length<2)return;
   /* 0.12.612 (Kyle): talents for an ability the hero doesn't START with can't sit before column 4 (the first ability slot opens at 13), so the opening columns are about his opening kit */
