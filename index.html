@@ -613,9 +613,10 @@ body{background-color:var(--page-bg);background-image:
 .lt-sprite{width:100%;height:100%;background:url(faces.png) no-repeat;background-size:800% 600%;image-rendering:pixelated}
 .lt-life{font-family:var(--px);font-size:clamp(28px,11vmin,96px);color:#ff3b30;text-shadow:3px 3px 0 #3a0000,0 0 18px rgba(255,59,48,.35);line-height:1}
 .lt-life.dead{color:#8a8a8a;text-shadow:3px 3px 0 #000}
-.lt-delta{position:absolute;right:6%;top:8%;font-family:var(--px);font-size:clamp(10px,3vmin,18px);opacity:0;transition:opacity .2s}
+.lt-delta{position:absolute;right:6%;top:8%;font-family:var(--px);font-size:clamp(12px,3.8vmin,24px);opacity:0;transition:opacity .2s;text-shadow:2px 2px 0 #000;color:#ddd}
 .lt-delta.show{opacity:1}.lt-delta.neg{color:#ff7a7a}.lt-delta.pos{color:var(--acid)}
-.lt-btns{display:grid;grid-template-columns:1fr;grid-template-rows:repeat(4,1fr);gap:5px;width:clamp(44px,13vmin,84px);flex:0 0 auto}
+.lt-btns{display:grid;grid-template-columns:1fr;grid-template-rows:repeat(2,1fr);gap:5px;width:clamp(44px,13vmin,84px);flex:0 0 auto}
+html.lt-open body>*:not(#lt){display:none!important}html.lt-open body{overflow:hidden}
 .lt-p{flex-direction:row!important;gap:8px}
 .lt-main{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;min-height:0;column-gap:8px}
 .lt-main .lt-top{grid-column:1;grid-row:1}
@@ -624,7 +625,7 @@ body{background-color:var(--page-bg);background-image:
 .lt-main .lt-mid{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 .lt-main .lt-facebox{height:98%!important;width:auto!important;max-width:100%;flex:none;aspect-ratio:60/64}
 .lt-main .lt-life{font-size:clamp(22px,8vmin,64px);margin:2px 0 4px;text-align:left}
-.lt-main .lt-delta{position:absolute;right:4px;top:0}
+.lt-main .lt-delta{position:static;grid-column:1;grid-row:2;align-self:end;justify-self:start;margin-bottom:2px}
 /* phones held upright: turn the overlay sideways so it fills the screen in landscape */
 .rot-side{position:fixed!important;inset:auto!important;top:0!important;left:0!important;width:100vh!important;height:100vw!important;width:100dvh!important;height:100dvw!important;transform-origin:top left;transform:rotate(90deg) translateY(-100%)}
 .lt-b{font-family:var(--px);font-size:clamp(10px,2.6vmin,16px);height:auto;min-height:0;border:2px solid #000;border-radius:6px;cursor:pointer;color:#fff;touch-action:manipulation;
@@ -905,7 +906,40 @@ html[data-skin]:not([data-skin="halloween"]) .pl-tab:not([aria-selected="true"])
   <div class="pg" id="pg-notes" hidden>
     <section class="pr-card notes" id="notes">
       <h2>What's new</h2>
-<div class="nt-tabs" style="display:flex;gap:6px;margin:6px 0 10px"><button class="nt-tab on" data-nt="crawl" style="padding:5px 14px;border-radius:8px;border:1px solid #a6ff2e;background:#1a2a10;color:#a6ff2e;font-weight:700;cursor:pointer">⚰️ Crypt Crawl</button><button class="nt-tab" data-nt="web" style="padding:5px 14px;border-radius:8px;border:1px solid #555;background:#141018;color:#ddd;font-weight:700;cursor:pointer">🌐 Website</button></div><div class="nt-e" data-k="crawl"></div><div class="nt-e" data-k="web"><h3>Pod Rundown v0.12.647 — Scoring: Lifegain Matters, easier Typal, Snow and token cap retuned, tag fixes</h3>
+<div class="nt-tabs" style="display:flex;gap:6px;margin:6px 0 10px"><button class="nt-tab on" data-nt="crawl" style="padding:5px 14px;border-radius:8px;border:1px solid #a6ff2e;background:#1a2a10;color:#a6ff2e;font-weight:700;cursor:pointer">⚰️ Crypt Crawl</button><button class="nt-tab" data-nt="web" style="padding:5px 14px;border-radius:8px;border:1px solid #555;background:#141018;color:#ddd;font-weight:700;cursor:pointer">🌐 Website</button></div><div class="nt-e" data-k="crawl"></div><div class="nt-e" data-k="crawl"><h3>Crypt Crawl v0.12.652</h3>
+<ul>
+<li><b>Enemy traps rebuilt:</b> Rust_Mine 250 blast, 4d8, trips from 115. Cluster mine 200 blast, 3d6, then 6 bomblets that scatter further (125 blast, 2d4 each), trips from 95. Tripwire shotgun: 10 pellets, 2d4 each, every pellet bleeds 20 over 6s, slightly smaller sensor. New <b>Grenade_Launcher</b> trap: crossing its wire lobs an Engineer-style grenade back at you.</li>
+<li>Every trap goes <i>ting</i> (pin pulled) and blows about half a second later, so whoever tripped it can wander in deeper. A trap the team has spotted only goes off if someone steps right on it.</li>
+<li><b>Shoot boxes:</b> where shots land on zombies now follows Kyle's chart (standing 40/30 miss, 5 head, 15 body, 10 legs at 25 accuracy; crawlers and bats have their own). Every 2 accuracy over or under 25 slides 0.33% toward better or worse boxes.</li>
+<li>Stagger meters are twice as big, and once staggered a unit builds stagger 50% slower for the rest of the stage.</li>
+<li>Every zombie +5 max life. Stages are one screen longer, the 10 waves spread over it, and the trickle sends 2 at a time.</li>
+<li>Ultimates (mid-tree and the big end ones) are module picks now, not tree nodes. Any points in them come back.</li>
+<li>The_Painter: slower basic attacks; paint slimes drip off her brush in front of her; slimes heal Snappy! 5% (was 12%); Snappy! 24 HP, half the VIT bonus, wears down faster.</li>
+<li>Falconer: Talon can't be hurt (HP/respawn talents swapped for Long Mark and Swift Wings); Talon dives every 6s (was 3.2); ~12% less HP, armor and damage; slower attacks.</li>
+<li>K-Swiss: Handler swapped for Support.</li>
+<li>Fixed heroes lying dead in the Hideout.</li>
+</ul>
+</div><div class="nt-e" data-k="crawl"><h3>Life counter</h3>
+<ul>
+<li>+ buttons on one side of each panel, − on the other.</li>
+<li>Shows the total change from the last 10 seconds, like (−7); it clears 10s after the last tap.</li>
+<li>Battery saver: while the counter is open the rest of the site is hidden and every animation behind it (theme effects, the Crypt Crawl banner and game) sleeps. Faces glance around much less often.</li>
+</ul>
+</div><div class="nt-e" data-k="crawl"><h3>Crypt Crawl v0.12.651</h3>
+<ul><li>Enemy traps hit 50% harder now that heroes have more HP: rust mines, cluster mines and their bomblets, and tripwire shotguns.</li>
+<li>Enemy mines go off from further away (about 40% wider trigger), and tripwire shotguns sense from 52 out (was 42).</li>
+<li>Heroes who've spotted a mine keep a wider berth so they don't set it off by accident.</li></ul>
+</div><div class="nt-e" data-k="crawl"><h3>Crypt Crawl v0.12.650</h3>
+<ul><li>Basic zombies are tougher: 35 starting life (was 30) and 7 armor (was 5).</li></ul>
+</div><div class="nt-e" data-k="crawl"><h3>Crypt Crawl v0.12.649 — Quest XP that keeps up, no more XP banking at max level</h3>
+<ul>
+<li>Quest XP is now a share of what your team's next level costs, so quests stay worth doing at high levels: Easy 5% of a level, Medium 12%, Hard 25%, Very Hard 45%, Extreme 70% (bounty hunts x1.5). Early on it's about the same as before. At level 30 an Extreme quest went from about 1,080 XP to about 6,700. Quests you already took pay the new amount if it's more.</li>
+<li>Found the real cause of the big level jump: heroes at max level kept piling up XP they couldn't use. When the cap went from 30 to 50, the first XP after that (your three Easy quests) cashed it all in at once. Heroes at max level don't store XP anymore.</li>
+</ul>
+</div><div class="nt-e" data-k="crawl"><h3>Crypt Crawl v0.12.648 — Hideout fixes</h3>
+<ul><li>In the Hideout, people standing in front of the bar are drawn in front of it now. The counter only covers people behind it.</li>
+<li>The Hideout has a "← Back to camp" button at the top too, so you don't have to scroll to the bottom.</li></ul>
+</div><div class="nt-e" data-k="web"><h3>Pod Rundown v0.12.647 — Scoring: Lifegain Matters, easier Typal, Snow and token cap retuned, tag fixes</h3>
 <ul>
 <li><b>Lifegain Matters (new):</b> decks that gain a lot of life now boost their lifegain payoffs (Sanguine Bond, Vito, Starscape Cleric, "whenever you gain life" cards). It counts cards that gain you life; past 12 of them, each one adds 4% to the payoffs. Blood Suckers has 27, so its payoffs get +60%.</li>
 <li><b>Typal Matters rebuilt:</b> much easier to get, with a lower ceiling. It now kicks in at 15 creatures of a type (was 35), token makers of that type count, and the type's own creatures get the boost too, not just the lords. The type needs at least 2 cards that mention it, so random Humans don't count. The boost tops out at +12% a card and 3 points for the whole deck, so Thranduil and Double Dragons stay where they were. Bats, Spiders, Warriors, Zombies, Dwarves, Ninjas and Constructs now count.</li>
@@ -5162,16 +5196,20 @@ Zombies caught in any of it get hurt too.</li>
       else{sidewaysPref(!ov.classList.contains('rot-side'));fitSideways(ov);}}catch(e){sidewaysPref(true);fitSideways(ov);}}
   window.PodSideways={isPhone:isHandset,sidewaysPref,fitSideways,goBig};
   addEventListener('resize',()=>{const ov=document.getElementById('lt');if(ov&&!ov.hidden)fitSideways(ov);});
-  function openLife(){
+  /* 0.12.652 (Kyle: phones drained over a game night): while the life counter is open the rest of the page is hidden and every
+     animation behind it (theme effects, the Crypt Crawl banner and game) sleeps; it all wakes back up when the counter closes. */
+  let ltScroll=0;function ltSleep(on){const d=document.documentElement;if(on){if(!d.classList.contains('lt-open'))ltScroll=scrollY;d.classList.add('lt-open');}
+    else if(d.classList.contains('lt-open')){d.classList.remove('lt-open');scrollTo(0,ltScroll);document.dispatchEvent(new Event('lt-close'));const f=window.__fxResume;window.__fxResume=null;if(f)try{f();}catch(e){}}}
+  function openLife(){ltSleep(true);
     let ov=document.getElementById('lt');if(ov){ov.hidden=false;renderLife();return;}
     ov=el('div','lt');ov.id='lt';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Life tracker');document.body.appendChild(ov);renderLife();
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeLife();});
   }
-  function closeLife(){const ov=document.getElementById('lt');if(!ov)return;ov.hidden=true;try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}}
+  function closeLife(){const ov=document.getElementById('lt');if(!ov)return;ov.hidden=true;ltSleep(false);try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}}
   // idle: every face keeps looking around on its own (left, ahead, right), even when nobody touches the buttons
   const glances={};const busyFace={};setInterval(()=>{const ov=document.getElementById('lt');if(!ov||ov.hidden)return;
     for(let i=0;i<LT.n;i++){if(busyFace[i])continue;const r=Math.random();const g=glances[i]||0;
-      const next=g!==0?(r<.75?0:-g):(r<.55?0:r<.78?-1:1);if(next!==g){glances[i]=next;drawFace(i);}}},650);
+      const next=g!==0?0:(r<.7?0:r<.85?-1:1);if(next!==g){glances[i]=next;drawFace(i);}}},3000);   /* 0.12.652 (Kyle): faces glance around far less (was every 0.65s) to save battery */
   const moods={};
   // 0.10.23: the status-bar faces come from the sprite sheet you sent (faces.png: 8 columns x 6 rows).
   // Rows 0-4 = healthy -> beat up (by life left); columns: 0 grin (heal), 2 ouch (big hit), 3/4/5 look left/ahead/right (idle), 6/7 head knocked sideways (taking damage). Row 5 cols 2-6 = five 0-life faces (make_deaths.py): skull and crossbones, pile of bones, rotting zombie, half skull, tombstone; each knocked-out player gets the next one.
@@ -5212,18 +5250,18 @@ Zombies caught in any of it get hurt too.</li>
       const top=el('div','lt-top');top.appendChild(nm);const fl=el('button','lt-flip','⇅');fl.type='button';fl.title='Flip this panel';fl.addEventListener('click',()=>{p.flip=!p.flip;ltSave(LT);place(pan,o,p.flip);});top.appendChild(fl);main.appendChild(top);
       const life=el('div','lt-life',String(p.life));main.appendChild(life);
       const mid=el('div','lt-mid');const face=el('div','lt-facebox');face.dataset.face=i;mid.appendChild(face);
-      const dl=el('div','lt-delta');mid.appendChild(dl);main.appendChild(mid);
-      const btns=el('div','lt-btns');let dsum=0,dt=null;
-      [5,1,-1,-5].forEach(v=>{const b=el('button','lt-b '+(v<0?'minus':'plus'),(v>0?'+':'−')+Math.abs(v));b.type='button';b.addEventListener('click',()=>{
+      const dl=el('div','lt-delta');main.appendChild(mid);main.appendChild(dl);   /* 0.12.652: the (±N) sits under the life total */
+      const btnsP=el('div','lt-btns plus'),btnsM=el('div','lt-btns minus');let dsum=0,dt=null;   /* 0.12.652 (Kyle): + on one side of the panel, − on the other, so they don't get mixed up */
+      [5,1,-1,-5].forEach(v=>{const btns=v>0?btnsP:btnsM;const b=el('button','lt-b '+(v<0?'minus':'plus'),(v>0?'+':'−')+Math.abs(v));b.type='button';b.addEventListener('click',()=>{
         p.life+=v;life.textContent=p.life;
         if(p.life<=0&&p.dead==null){p.dead=(LT.deathNext||0)%5;LT.deathNext=(LT.deathNext||0)+1;}else if(p.life>0)p.dead=null;
-        ltSave(LT);dsum+=v;dl.textContent=(dsum>0?'+':'')+dsum;dl.className='lt-delta show '+(dsum<0?'neg':'pos');clearTimeout(dt);dt=setTimeout(()=>{dsum=0;dl.className='lt-delta';},1600);
+        ltSave(LT);dsum+=v;dl.textContent='('+(dsum>0?'+':dsum<0?'−':'±')+Math.abs(dsum)+')';dl.className='lt-delta show '+(dsum<0?'neg':dsum>0?'pos':'');clearTimeout(dt);dt=setTimeout(()=>{dsum=0;dl.className='lt-delta';},10000);   /* 0.12.652 (Kyle): total change, clears 10s after the last tap */
         pan.classList.remove('hit','heal');void pan.offsetWidth;pan.classList.add(v<0?'hit':'heal');clearTimeout(busyFace[i]);
         if(v<0){moods[i]=Math.random()<.5?'hitL':'hitR';drawFace(i);const big=v<=-5||dsum<=-5;
           busyFace[i]=setTimeout(()=>{moods[i]=big?'ouch':null;drawFace(i);busyFace[i]=setTimeout(()=>{moods[i]=null;busyFace[i]=0;drawFace(i);},big?450:0);},380);}
         else{moods[i]='grin';drawFace(i);busyFace[i]=setTimeout(()=>{moods[i]=null;busyFace[i]=0;drawFace(i);},800);}
         life.classList.toggle('dead',p.life<=0);});btns.appendChild(b);});
-      pan.appendChild(btns);pan.appendChild(main);grid.appendChild(seat);life.classList.toggle('dead',p.life<=0);drawFace(i);}
+      pan.appendChild(btnsP);pan.appendChild(main);pan.appendChild(btnsM);grid.appendChild(seat);life.classList.toggle('dead',p.life<=0);drawFace(i);}
   }
   // ---- 0.10.21 who goes first: deal one card to each player from a stack of Treasure tokens plus one Piss Boy. Whoever gets Piss Boy goes first.
   // party popper + party horn (WebAudio, no files)
@@ -5448,7 +5486,7 @@ Zombies caught in any of it get hurt too.</li>
 
 <p class="site-foot">Last updated Nov 4, 2026 · Card text from Scryfall · Salt scores from EDHREC</p>
 </div>
-<script src="crawl.js?v=1796317855" defer></script>
+<script src="crawl.js?v=1796323511" defer></script>
 <script>/* 2026-11-11: owner icons drawn as little pictures so they look the same on every device:
    Leon's jellyfish is green, his favourite colour (the 🪼 emoji is orange-red on some systems) and Eddie gets a blue spade (♠). */
 (function(){const IC={'\u{1FABC}':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iYmVsbCIgY3g9IjUwJSIgY3k9IjM4JSIgcj0iNjIlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZWFmZmQ5IiBzdG9wLW9wYWNpdHk9Ii45NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii4zNSIgc3RvcC1jb2xvcj0iIzhmZjA5YSIgc3RvcC1vcGFjaXR5PSIuOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii44IiBzdG9wLWNvbG9yPSIjMmZhZTUyIiBzdG9wLW9wYWNpdHk9Ii44NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNDYzMmMiIHN0b3Atb3BhY2l0eT0iLjkiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImNvcmUiIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y0ZmZiMCIgc3RvcC1vcGFjaXR5PSIuOTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjZmZjVhIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InRlbnQiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjN2NmMDhmIiBzdG9wLW9wYWNpdHk9Ii45NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzZmNmNWEiIHN0b3Atb3BhY2l0eT0iLjE1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJhcm0iIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZDhmZmMwIiBzdG9wLW9wYWNpdHk9Ii45NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2ZmUyN2YiIHN0b3Atb3BhY2l0eT0iLjMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDwhLS0gdHJhaWxpbmcgdGVudGFjbGVzIC0tPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCN0ZW50KSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0xNCAzMCBDMTEgMzggMTcgNDMgMTMgNTEgQzEwIDU3IDE0IDYxIDEyIDYzIiBzdHJva2Utd2lkdGg9IjEuNiIvPgogICAgPHBhdGggZD0iTTIxIDMyIEMxOSA0MCAyNCA0NSAyMSA1MyBDMTkgNTggMjIgNjEgMjEgNjMiIHN0cm9rZS13aWR0aD0iMS40Ii8+CiAgICA8cGF0aCBkPSJNNDMgMzIgQzQ1IDQwIDQwIDQ1IDQzIDUzIEM0NSA1OCA0MiA2MSA0MyA2MyIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KICAgIDxwYXRoIGQ9Ik01MCAzMCBDNTMgMzggNDcgNDMgNTEgNTEgQzU0IDU3IDUwIDYxIDUyIDYzIiBzdHJva2Utd2lkdGg9IjEuNiIvPgogIDwvZz4KICA8IS0tIGZyaWxseSBvcmFsIGFybXMgLS0+CiAgPGcgZmlsbD0idXJsKCNhcm0pIiBzdHJva2U9IiMyYTlhNDgiIHN0cm9rZS13aWR0aD0iLjYiIHN0cm9rZS1vcGFjaXR5PSIuNiI+CiAgICA8cGF0aCBkPSJNMjYgMzEgQzI0IDM3IDI4IDM5IDI2IDQ0IEMyNCA0OSAyOCA1MiAyNyA1NyBDMzAgNTIgMzEgNDcgMzAgNDIgQzMyIDM4IDMwIDM0IDMxIDMxIFoiLz4KICAgIDxwYXRoIGQ9Ik0zOCAzMSBDNDAgMzcgMzYgMzkgMzggNDQgQzQwIDQ5IDM2IDUyIDM3IDU3IEMzNCA1MiAzMyA0NyAzNCA0MiBDMzIgMzggMzQgMzQgMzMgMzEgWiIvPgogICAgPHBhdGggZD0iTTMxIDMxIEMzMCAzOSAzMyA0NCAzMSA1MCBDMzAgNTQgMzIgNTggMzIgNjAgQzMzIDU2IDM1IDUyIDM0IDQ3IEMzMyA0MSAzNCAzNiAzMyAzMSBaIiBmaWxsLW9wYWNpdHk9Ii44Ii8+CiAgPC9nPgogIDwhLS0gYmVsbCAtLT4KICA8cGF0aCBkPSJNOCAzMSBDOCAxNSAxOSA2IDMyIDYgQzQ1IDYgNTYgMTUgNTYgMzEgQzUzIDI5LjUgNTEgMzIgNDggMzAuNSBDNDUgMzIuNSA0MyAzMCA0MCAzMS41IEMzNyAyOS44IDM1IDMyLjMgMzIgMzAuOCBDMjkgMzIuMyAyNyAyOS44IDI0IDMxLjUgQzIxIDMwIDE5IDMyLjUgMTYgMzAuNSBDMTMgMzIgMTEgMjkuNSA4IDMxIFoiCiAgICAgICAgZmlsbD0idXJsKCNiZWxsKSIgc3Ryb2tlPSIjMGM0YTFlIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwhLS0gaW5uZXIgZ2xvdyBhbmQgZ29uYWRzICh0aGUgZm91ci1sZWFmIHBhdHRlcm4gcmVhbCBtb29uIGplbGxpZXMgaGF2ZSkgLS0+CiAgPGVsbGlwc2UgY3g9IjMyIiBjeT0iMjAiIHJ4PSIxMiIgcnk9IjgiIGZpbGw9InVybCgjY29yZSkiLz4KICA8ZyBmaWxsPSIjYzlmZjZhIiBmaWxsLW9wYWNpdHk9Ii41NSIgc3Ryb2tlPSIjNGZkMDZhIiBzdHJva2Utb3BhY2l0eT0iLjYiIHN0cm9rZS13aWR0aD0iLjYiPgogICAgPGVsbGlwc2UgY3g9IjI3IiBjeT0iMTguNSIgcng9IjMuNCIgcnk9IjIuNCIgdHJhbnNmb3JtPSJyb3RhdGUoLTI1IDI3IDE4LjUpIi8+CiAgICA8ZWxsaXBzZSBjeD0iMzciIGN5PSIxOC41IiByeD0iMy40IiByeT0iMi40IiB0cmFuc2Zvcm09InJvdGF0ZSgyNSAzNyAxOC41KSIvPgogICAgPGVsbGlwc2UgY3g9IjI3LjUiIGN5PSIyMy41IiByeD0iMy4yIiByeT0iMi4yIiB0cmFuc2Zvcm09InJvdGF0ZSgyNSAyNy41IDIzLjUpIi8+CiAgICA8ZWxsaXBzZSBjeD0iMzYuNSIgY3k9IjIzLjUiIHJ4PSIzLjIiIHJ5PSIyLjIiIHRyYW5zZm9ybT0icm90YXRlKC0yNSAzNi41IDIzLjUpIi8+CiAgPC9nPgogIDwhLS0gcmFkaWFsIGNhbmFscyAtLT4KICA8ZyBzdHJva2U9IiMxZjhhM2MiIHN0cm9rZS1vcGFjaXR5PSIuNDUiIHN0cm9rZS13aWR0aD0iLjciIGZpbGw9Im5vbmUiPgogICAgPHBhdGggZD0iTTMyIDkgTDMyIDMwIi8+PHBhdGggZD0iTTIwIDEyIEMyNCAxOCAyNCAyNSAyMiAzMCIvPjxwYXRoIGQ9Ik00NCAxMiBDNDAgMTggNDAgMjUgNDIgMzAiLz4KICAgIDxwYXRoIGQ9Ik0xMiAyMCBDMTYgMjQgMTYgMjcgMTUgMzAiLz48cGF0aCBkPSJNNTIgMjAgQzQ4IDI0IDQ4IDI3IDQ5IDMwIi8+CiAgPC9nPgogIDwhLS0gcmltIGRvdHMgYW5kIHNoaW5lIC0tPgogIDxnIGZpbGw9IiNlZmZmZTgiIGZpbGwtb3BhY2l0eT0iLjg1Ij4KICAgIDxjaXJjbGUgY3g9IjEyIiBjeT0iMjkuNSIgcj0iLjkiLz48Y2lyY2xlIGN4PSIyMCIgY3k9IjMwLjgiIHI9Ii45Ii8+PGNpcmNsZSBjeD0iMjgiIGN5PSIzMC42IiByPSIuOSIvPgogICAgPGNpcmNsZSBjeD0iMzYiIGN5PSIzMC42IiByPSIuOSIvPjxjaXJjbGUgY3g9IjQ0IiBjeT0iMzAuOCIgcj0iLjkiLz48Y2lyY2xlIGN4PSI1MiIgY3k9IjI5LjUiIHI9Ii45Ii8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0xNSAyMCBDMTcgMTMgMjMgOS41IDI5IDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii43NSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8ZWxsaXBzZSBjeD0iMjEiIGN5PSIxNSIgcng9IjEuNiIgcnk9IjEiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iLjgiLz4KPC9zdmc+Cg==','\u2660':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3Y2M0ZmYiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzJmN2ZlOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE3NDdhNiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHBhdGggZD0iTTMyIDQgQzI2IDE0IDggMjQgOCAzNyBDOCA0NiAxNSA1MSAyMiA1MSBDMjYgNTEgMjkgNDkgMzAgNDcgQzI5LjUgNTIgMjcgNTYgMjIgNTkgTDQyIDU5IEMzNyA1NiAzNC41IDUyIDM0IDQ3IEMzNSA0OSAzOCA1MSA0MiA1MSBDNDkgNTEgNTYgNDYgNTYgMzcgQzU2IDI0IDM4IDE0IDMyIDQgWiIKICAgICAgICBmaWxsPSJ1cmwoI2cpIiBzdHJva2U9IiMwYjJhNjYiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTIwIDMwIEMyMiAyMyAyNyAxOCAzMSAxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDhmMGZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjgiLz4KPC9zdmc+Cg=='};
@@ -5563,11 +5601,11 @@ Zombies caught in any of it get hurt too.</li>
   function startFx(){cancelAnimationFrame(raf);const fx=SKINS[cur].fx;if(!cv){cv=document.createElement('canvas');cv.id='skin-fx';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);ctx=cv.getContext('2d');
       const rs=()=>{cv.width=innerWidth;cv.height=innerHeight;piles=null;const f=SKINS[cur].fx;if(f&&f.kind!=='lights')parts.forEach(p=>{const s=spawn(f,true);p.x=s.x;});};addEventListener('resize',rs);rs();}
     parts=[];jellies=[];shooter=null;piles=null;ctx.clearRect(0,0,cv.width,cv.height);if(!fx){cv.style.display='none';return;}cv.style.display='';
-    if(fx.kind==='lights'){if(innerWidth<700){cv.style.display='none';return;}const still=matchMedia('(prefers-reduced-motion: reduce)').matches;const t0=performance.now();const lp=now=>{drawLights(fx,still?0:(now-t0)/1000);if(!still)raf=requestAnimationFrame(lp);};raf=requestAnimationFrame(lp);return;}
+    if(fx.kind==='lights'){if(innerWidth<700){cv.style.display='none';return;}const still=matchMedia('(prefers-reduced-motion: reduce)').matches;const t0=performance.now();const lp=now=>{if(document.documentElement.classList.contains('lt-open')){raf=0;window.__fxResume=startFx;return;}drawLights(fx,still?0:(now-t0)/1000);if(!still)raf=requestAnimationFrame(lp);};raf=requestAnimationFrame(lp);return;}
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){if(fx.piles)drawPiles();else cv.style.display='none';return;}
     for(let i=0;i<fx.n;i++)parts.push(spawn(fx,true));
     if(fx.jelly)for(let i=0;i<4;i++){const G=gutters(),s=G[i%2];jellies.push({x:s[0]+Math.random()*(s[1]-s[0]),y:Math.random()*innerHeight,t:Math.random()*9,c:['#ff8ad8','#5effc8','#c39bff','#9fe8ff'][i]});}
-    let last=performance.now();const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;draw(fx,dt);raf=requestAnimationFrame(loop);};raf=requestAnimationFrame(loop);}
+    let last=performance.now();const loop=now=>{if(document.documentElement.classList.contains('lt-open')){raf=0;window.__fxResume=startFx;return;}const dt=Math.min(.05,(now-last)/1000);last=now;draw(fx,dt);raf=requestAnimationFrame(loop);};   /* 0.12.652: sleeps while the life counter is open */raf=requestAnimationFrame(loop);}
   function apply(k){cur=SKINS[k]?k:'halloween';document.documentElement.dataset.skin=cur;try{localStorage.setItem('pod-skin',cur);}catch(e){}
     const S=SKINS[cur];const cb=document.getElementById('coin-btn');if(cb)cb.textContent=`${S.coin} INSERT COIN FOR LIFE COUNTER ${S.coin}`;
     document.querySelectorAll('.sw-wait').forEach(e=>{if(/^Tap the/.test(e.textContent))e.textContent=S.hint;});
