@@ -2837,17 +2837,19 @@ class Game{
     else if(F.st==='fly'){const k=Math.min(1,dt*4);F.x+=(hoverX-F.x)*k;F.y+=(hoverY-F.y)*k;F.face=(h.face||1);F.cd-=dt;
       if(h.alive&&(F.flur>0||F.cd<=0)){const R=F.flur>0?(A('dive')||TA).range:TA.range;
         const tg=live.filter(e=>Math.abs(e.x-hx)<R).sort((a,b)=>((a.markT>0)-(b.markT>0))||Math.abs(a.x-hx)-Math.abs(b.x-hx))[0];
-        if(tg){F.st='dive';F.t=0;F.tg=tg;F.x0=F.x;F.y0=F.y;}else{F.flur=0;F.cd=.6;}}}
-    else if(F.st==='dive'){const tg=F.tg,D=F.flur>0?.24:.32,k=Math.min(1,F.t/D);
+        if(tg){F.st='wind';F.t=0;F.tg=tg;F.wx=F.x;F.wy=F.y;}else{F.flur=0;F.cd=.6;}}}
+    else if(F.st==='wind'){const W=F.flur>0?.14:.22,k=Math.min(1,F.t/W);const tg=F.tg;if(tg)F.face=tg.x>F.x?1:-1;F.x=F.wx-F.face*6*k;F.y=F.wy-10*Math.sin(k*Math.PI/2);   /* 0.12.634 (Kyle): pulls up and back before the swoop */
+      if(k>=1){F.st='dive';F.t=0;F.x0=F.x;F.y0=F.y;}}
+    else if(F.st==='dive'){const tg=F.tg,D=F.flur>0?.42:.55,k=Math.min(1,F.t/D);
       if(!tg||tg.dead){F.st='rise';F.t=0;F.x1=F.x;F.y1=F.y;}
-      else{const tx=tg.x,ty=(tg.gy!=null?tg.gy:this.G)-(tg.fly?30:15);F.x=F.x0+(tx-F.x0)*k;F.y=F.y0+(ty-F.y0)*k*k;F.face=tx>F.x0?1:-1;
+      else{const tx=tg.x,ty=(tg.gy!=null?tg.gy:this.G)-(tg.fly?30:15);{const kx=1-Math.pow(1-k,1.6);F.x=F.x0+(tx-F.x0)*kx;F.y=F.y0+(ty-F.y0)*k*k;F.sw=k;}F.face=tx>F.x0?1:-1;
         if(k>=1){const DV=F.flur>0?A('dive'):null;const SC=F.SC||{flat:0,dmg:1,spd:1,dr:1};const dmg=(this.rollDice(DV?DV.dice:TA.dice)+SC.flat)*am*SC.dmg;this.hitEnemy(tg,dmg*(F.buffT>0?1+(F.buff||0):1),h,{falcon:1,kb:4,sure:1,summon:1,sumRef:F});
           if(!tg.dead){tg.markT=Math.max(tg.markT||0,TA.markT);tg.markAmp=Math.max(tg.markAmp||0,TA.mark);{const HS2=A('hood');if(HS2&&!tg.boss){tg.slow=Math.max(tg.slow||0,HS2.slow);tg.slowT=Math.max(tg.slowT||0,TA.markT);}}if(TA.bleed)this.addBleed(tg,TA.bleed*am,3);if(DV&&DV.stun)tg.stun=Math.max(tg.stun||0,DV.stun);}
           this.fx.push({k:'spark',x:tx,y:ty,t:0,c:'#e8e0d0'});this.fx.push({k:'spark',x:tx,y:ty+3,t:0,c:'#c0202c'});
           if(!tg.dead&&this.rng()<.3){F.hp-=(tg.dmg||3)*.6*((F.SC&&F.SC.dr)||1);F.hit=.2;   /* clawed on the way down */
             if(F.hp<=0){F.st='dead';F.t=0;F.vy=-40;F.deadT=TA.respawn;this.text(F.x,gy-60,'TALON IS DOWN','#ff8a8a');return;}}
           F.st='rise';F.t=0;F.x1=F.x;F.y1=F.y;if(F.flur>0)F.flur--;else F.cd=TA.cd*(1-(h.cdr||0))/((F.SC&&F.SC.spd)||1)/(F.buffT>0?1+(F.buff||0):1);}}}
-    else if(F.st==='rise'){const k=Math.min(1,F.t/(F.flur>0?.2:.35));F.x=F.x1+(hoverX-F.x1)*k;F.y=F.y1+(hoverY-F.y1)*k;if(k>=1){F.st='fly';F.t=0;if(F.flur>0)F.cd=0;}}
+    else if(F.st==='rise'){const k=Math.min(1,F.t/(F.flur>0?.32:.5));F.x=F.x1+(hoverX-F.x1)*k;F.y=F.y1+(hoverY-F.y1)*k;if(k>=1){F.st='fly';F.t=0;if(F.flur>0)F.cd=0;}}
     if(!h.alive||h.bwork||h.mgMan)return;const en=h.en||0;
     const DV=A('dive');if(DV&&T.dive<=0&&F.st!=='dead'&&en>=DV.en&&live.filter(e=>Math.abs(e.x-hx)<DV.range).length>=2){h.en-=DV.en;T.dive=DV.cd*(1-(h.cdr||0));this.abilXp(h,DV);F.flur=Math.round(DV.n);F.cd=0;this.text(hx,gy-56,'TALON, DIVE!','#c8d0e0');}
     const PB=A('pbolt');if(PB&&T.pbolt<=0&&en>=PB.en){const ln=live.filter(e=>!e.fly&&Math.abs((e.gy!=null?e.gy:this.G)-gy)<12&&Math.abs(e.x-hx)<PB.range);

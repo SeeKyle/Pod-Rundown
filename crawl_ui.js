@@ -1273,7 +1273,7 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);
     if(q.anim!=='death'&&q.hp<q.max){const w=14,x0=Math.round(q.x-w/2),y0=Math.round(q.gy-26);ctx.fillStyle='#000a';ctx.fillRect(x0-1,y0-1,w+2,3);ctx.fillStyle='#4ad86a';ctx.fillRect(x0,y0,Math.round(w*Math.max(0,q.hp/q.max)),1);}}
   /* 0.12.615 (Kyle) Talon, the Falconer's bird: flying, swooping, or tumbling down */
   if(UNITS.falcon)for(const h of g.heroes){const F=h.falc;if(!F)continue;const gy=h.gy||G,U=UNITS.falcon;const sy=gy+(F.y-gy)*HS;let A=U.fly,fr=Math.floor(g.t*11+(F.x*.05))%U.fly.n,al=null;
-    if(F.st==='dead'){A=U.death;fr=Math.min(A.n-1,Math.floor(F.t*5));if(F.y>=gy-3)al=Math.max(0,Math.min(1,(F.deadT||0)/3));}else if(F.st==='dive')A=U.swoop,fr=0;
+    if(F.st==='dead'){A=U.death;fr=Math.min(A.n-1,Math.floor(F.t*5));if(F.y>=gy-3)al=Math.max(0,Math.min(1,(F.deadT||0)/3));}else if(F.st==='dive')A=U.swoop,fr=0;else if(F.st==='wind'||F.st==='rise')fr=Math.floor(g.t*18)%U.fly.n;   /* 0.12.634 hard wingbeats pulling up before the swoop and climbing after */
     if(al===0)continue;if(F.st!=='dead'){ctx.save();ctx.globalAlpha=.25;ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(Math.round(F.x),gy,4,1.2,0,0,7);ctx.fill();ctx.restore();}
     ctx.save();shrinkAt(ctx,F.x,sy,HS);drawUnit(ctx,A,fr,F.x,sy,ART_SCALE/A.pre/HS,al,F.hit>0?F.hit:0,0,((F.face||1)>0)!==!!A.faceR);ctx.restore();}
   for(const p of g.proj){const x=Math.round(p.x),y=p.aimed?Math.round(p.y):Math.round(G+(p.y-G)*HS);const c=PCOL[p.kind]||'#ff3a3a';ctx.save();shrinkAt(ctx,x,y,HS);
@@ -1657,7 +1657,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.633</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.634</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
