@@ -2605,9 +2605,10 @@ class Game{
         this.gearFire(h,'cast');if(this.rng()<.35)Comms.bubble(this,h,Comms.pick(['Chow time.','Here. Eat.','Rrrrah!']));return;}}
     /* Fan_The_Hammer: empties the pistol into the nearest zombies */
     const FH=A('fanhammer');if(FH&&T.fanhammer<=0&&en>=FH.en&&!(h.fanT>0)){const tg=near(FH.range,40).concat(live.filter(e=>e.fly&&Math.abs(e.x-hx)<FH.range));   /* 0.12.503 (Kyle): bats count too */if(tg.length>=2||(tg.length&&T.fanhammer<-4)){h.en-=FH.en;T.fanhammer=cd(FH);this.abilXp(h,FH);
-        const n=Math.max(1,Math.round(FH.shots||6)),gap=Math.min(.18,1/n);h.fanT=n*gap+.1;h.animR=h.fanT;h.animRT=h.fanT;this.text(hx,gy-56,'FAN THE HAMMER!','#ffb040');
+        const n=Math.max(1,Math.round(FH.shots||6)),gap=Math.min(.18,1/n);h.fanT=n*gap+.1;h.fanT0=this.t;h.fanG=gap;h.animR=h.fanT;h.animRT=h.fanT;this.text(hx,gy-56,'FAN THE HAMMER!','#ffb040');
         for(let i=0;i<n;i++)setTimeoutSafe(this,i*gap,()=>{if(!h.alive)return;const hx2=this.heroX(h);const T2=this.enemies.filter(e=>!e.dead&&Math.abs(e.x-hx2)<FH.range*1.1).sort((a,b)=>Math.abs(a.x-hx2)-Math.abs(b.x-hx2));const t=T2[i%Math.max(1,Math.min(3,T2.length))];if(!t)return;h.face=t.x>hx2?1:-1;
-          this.shoot(h,t,'bullet',this.rollDice(FH.dice)+(FH.flat||0)+((h&&h.flatRanged)||0),{});this.ev('gun',{revolver:1,fan:i});});
+          this.shoot(h,t,'bullet',this.rollDice(FH.dice)+(FH.flat||0)+((h&&h.flatRanged)||0),{});this.ev('fanshot',{i});   /* 0.12.608 (Kyle): its own sound and a big bright muzzle flash */
+          {const fx=hx2+(h.face<0?-15:15),fy=(h.gy||this.G)-15.5;this.pfx({s:'fanflash',x:fx,y:fy,dir:h.face||1,life:.13});}});
         this.gearFire(h,'cast');if(this.rng()<.3)Comms.bubble(this,h,Comms.pick(['Dance, dead boys!','Six for six!','Bang bang bang!']));return;}}
     if(h.fanT>0)h.fanT-=dt;
     /* Ode_To_Joy (was Ofrenda, 0.12.513): his tape player blasting Beethoven heals and energizes everyone near it (not him: he's undead) */
