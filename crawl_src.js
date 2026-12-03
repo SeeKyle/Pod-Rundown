@@ -1305,7 +1305,7 @@ const TRAP_DMG=1;   /* 0.12.652: Kyle gave exact numbers for each trap, so no bl
    (Kyle's sizes are the full width across, so the radius is half: world radius = screen width / 6)
    RUST_MINE  250 wide blast (radius 41.7), 4d8, goes off when a hero comes within a 115-wide zone (19.2 either side) in its lane
    CLUSTER    200 wide blast (radius 33.3), 3d6, then 6 bomblets land at random, each 125 wide (20.8) for 2d4; 95-wide trigger (15.8)
-   SHOTGUN    10 pellets, 2d4 each, every pellet that hits also bleeds 20 over 6s
+   SHOTGUN    10 pellets, 2d4 each; getting hit by any of them also bleeds 20 over 8s (once, however many pellets hit)
    GRENADE    a tripwire launcher: lobs one grenade back at whoever crossed it, the Engineer's grenade (75 blast, 3d6, rolls and blows)
    Every trap pings (a pin being pulled) and goes off about 0.35-0.5s after it's tripped, so whoever tripped it can wander in closer. Once the team has SPOTTED one they step
    carefully: it only goes off if someone walks right onto it (9 in lane / 4.5 next lane). */
@@ -4868,9 +4868,9 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
     const hits=new Map();
     for(const o of offs){let best=null,bd=1e9;for(const t of T){const dx=M.x-t.x;if(dx<-4||dx>RNG)continue;const py=M.gy+o*Math.max(0,dx)/RNG;if(Math.abs(t.gy-py)>4)continue;if(dx<bd){bd=dx;best=t;}}
       if(best)hits.set(best,(hits.get(best)||0)+1);}
-    for(const [t,n] of hits){let d=0;for(let i=0;i<n;i++)d+=this.rollDice([2,4]);d*=sc;const u=t.u;   /* 0.12.652 (Kyle): 2d4 a pellet, each one bleeds 20 over 6s */
-      if(t.hero){this.hurtHero(u,d,null);if(u.alive){this.bleed(u,20*n*sc,6);u.slow=Math.max(u.slow||0,.3);u.slowT=Math.max(u.slowT||0,2.5);}u.x-=1.5*n*(1-Math.min(.95,u.kbRes||0));}
-      else{this.hitEnemy(u,d,null,{sure:1,kb:.15*n});if(!u.dead){this.addBleed(u,20*n*sc,6);u.slow=Math.max(u.slow||0,.3);u.slowT=Math.max(u.slowT||0,2.5);}}}}
+    for(const [t,n] of hits){let d=0;for(let i=0;i<n;i++)d+=this.rollDice([2,4]);d*=sc;const u=t.u;   /* 0.12.652 (Kyle): 2d4 a pellet; ANY pellet hit = one bleed, 20 over 8s (pellets don't stack it) */
+      if(t.hero){this.hurtHero(u,d,null);if(u.alive){this.bleed(u,20*sc,8);u.slow=Math.max(u.slow||0,.3);u.slowT=Math.max(u.slowT||0,2.5);}u.x-=1.5*n*(1-Math.min(.95,u.kbRes||0));}
+      else{this.hitEnemy(u,d,null,{sure:1,kb:.15*n});if(!u.dead){this.addBleed(u,20*sc,8);u.slow=Math.max(u.slow||0,.3);u.slowT=Math.max(u.slowT||0,2.5);}}}}
   /* 0.12.652 (Kyle) GRENADE LAUNCHER trap: a tube in a bush. Crossing its wire lobs one grenade back up the lane at whoever tripped it,
      the Engineer's grenade exactly: lands, rolls, blows the moment it rolls into a hero (or a zombie), or 0.45s after it stops. 75 blast, 3d6. */
   trapNade(M,sc){const tg=M.tripBy&&M.tripBy.alive?M.tripBy:null;const tx=tg?this.heroX(tg)+(this.rng()-.5)*16:M.x-40-this.rng()*50,tgy=tg?(tg.gy||this.G):M.gy;
