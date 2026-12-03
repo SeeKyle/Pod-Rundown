@@ -1783,6 +1783,9 @@ const GEAR_FIT={shot:GT_HIT,double:['basicM','hit','crit'],pierce:['basicR','hit
   heal:[...GT_DEF,'every5','start','kill','cast','summon'],shield:[...GT_DEF,'every5','start','kill','cast'],armor:[...GT_DEF,'every5','start','cast'],block:[...GT_DEF,'every5','start','cast'],
   healTeam:[...GT_SUP,'cast','kill','summon'],bloom:[...GT_SUP,'cast','kill'],banner:[...GT_SUP,'cast','kill','crit'],sanctuary:[...GT_SUP,'cast'],
   sumHeal:['summon'],sumFrenzy:['summon'],haste:null,dmgbuff:null,move:null,energy:null,reload:['basicR','kill','dodge','cast','every5']};   /* null = any trigger */
+/* 0.12.631 (Kyle): when nothing is being hit (casting, every 5s, a kill...), an aimed proc picks a zombie in the thickest pack nearby; say so */
+const PROC_AIM=new Set(['cast','every5','start','kill','low','healed','healOther','allyDown']);
+function procTxt(p){const t=GEAR_EFF[p.e]||p.e;if(!PROC_AIM.has(p.t)||!PROC_NEEDT.has(p.e)||/thickest pack/.test(t))return t;return /\bit\b/.test(t)?t.replace(/\bit\b/,'a zombie in the thickest pack nearby'):t+' (on a zombie in the thickest pack nearby)';}
 function gearFits(t,e){const F=GEAR_FIT[e];return F===null||(F&&F.includes(t));}
 function gearDef(it){return it&&GEAR_DB[it.g];}
 /* 0.12.427 (Kyle) POTIONS: each one is a little ability of its own. The hero uses it by himself when it fits (drinks it, throws it at the thickest pack, or pops it for the team). */
@@ -1818,7 +1821,7 @@ function gearScrap(slot,si){const G=gearSlot(slot);const it=G.stash[si];if(!it)r
 function gearTxt(it){const D=gearDef(it);if(!D)return {stats:[],procs:[]};const m=gearQ(it).m;const r1=x=>Math.round(x*10)/10;if(D.u){const T0=gearTxt0(it);T0.procs.unshift(potTxt(D.u,m));return T0;}return gearTxt0(it);}
 function gearTxt0(it){const D=gearDef(it);const m=gearQ(it).m;const r1=x=>Math.round(x*10)/10;
   return {stats:Object.entries(D.st).map(([x,v])=>{const L=GEAR_STAT[x]||[' '+x,0];return `+${r1(v*m)}${L[0]}`;}),
-    procs:D.p.map((p,i)=>{const c=Math.min(60,Math.round(((it.ch||[])[i]||p.lo)*m));return p.t==='every5'||p.t==='start'?`${p.t==='start'?'At the start of a stage':'Every 5s'}, ${c}% chance: ${GEAR_EFF[p.e]||p.e}`:p.t==='summon'?`${c}% Chance on Summon attack: ${GEAR_EFF[p.e]||p.e}`:`${c}% chance ${GEAR_TRIG[p.t]||p.t}: ${GEAR_EFF[p.e]||p.e}`;})};}
+    procs:D.p.map((p,i)=>{const c=Math.min(60,Math.round(((it.ch||[])[i]||p.lo)*m));return p.t==='every5'||p.t==='start'?`${p.t==='start'?'At the start of a stage':'Every 5s'}, ${c}% chance: ${procTxt(p)}`:p.t==='summon'?`${c}% Chance on Summon attack: ${GEAR_EFF[p.e]||p.e}`:`${c}% chance ${GEAR_TRIG[p.t]||p.t}: ${procTxt(p)}`;})};}
 /* 0.12.357 (Kyle) OMINOUS TRAILS (Blackwater Lake) and DOORS/WINDOWS (Downtown). Now and then one shows up along the back edge.
    - A hero can CHECK it (Perceptive units are keener and better at it). Pass: it's just scenery. Fail: he calls it out and it becomes a SPAWNER.
    - Every bit of panning while it's unchecked rolls a chance it turns into a spawner by itself; the chance climbs the further left it is,
