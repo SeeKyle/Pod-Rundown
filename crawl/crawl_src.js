@@ -5742,7 +5742,8 @@ function treeDesc(k,e,R){const C=CHAR[k]||{};const TF_LABEL=Object.assign({},TF_
   const CNT=['cap','n','count','shots','clip','pierce','passes','flat','burst'],SEC=['dur','stun','root','shieldT','window','mark','markT','high','shipT','cdCut'];
   if(e.mul)for(const [f,v] of Object.entries(e.mul))out.push(`${nm} ${TF_LABEL[f]||f} ${v<0?'−':'+'}${S(Math.abs(v),P)}%`);
   if(e.add)for(const [f,v] of Object.entries(e.add)){const a=Math.abs(v),sg=v<0?'−':'+';
-    if(a<1&&!CNT.includes(f)&&!SEC.includes(f))out.push(`${nm} ${TF_LABEL[f]||f} ${sg}${S(a,P)}%`);
+    if(e.rel&&e.rel[f])out.push(`${nm} ${TF_LABEL[f]||f} ${sg}${S(a/e.rel[f],P)}%`);   /* 0.12.612: shown as how much bigger it makes that number (Mend heal +20%), not the raw add (+2%) */
+    else if(a<1&&!CNT.includes(f)&&!SEC.includes(f))out.push(`${nm} ${TF_LABEL[f]||f} ${sg}${S(a,P)}%`);
     else out.push(`${nm} ${TF_LABEL[f]||f} ${sg}${S(a,N)}${SEC.includes(f)?'s':''}`);}
   if(e.face)out.push(`${nm}: dice +${S(e.face,N)} face`);
   if(e.st){const T=e.st;if(T.hpPct)out.push(`+${S(T.hpPct,N)}% max HP`);if(T.dmgPct)out.push(`+${S(T.dmgPct,N)}% damage`);if(T.heal)out.push(`+${S(T.heal,N)}% healing done`);if(T.rev)out.push(`revives ${S(T.rev,N)}% faster`);
@@ -6265,14 +6266,14 @@ const TREE6={flannel:{main:['FOC','VIT'],nodes:[   /* [id, column, row, name, ic
   ['f_lunch',1,3,'Packed Lunch',null,3,'tal',{old:'Packed Lunch'}],
   ['f_kick',2,1,'Kicker',null,4,'tal',{old:'Kicker',fx:'domino',fxTxt:'his bomb blasts stagger every zombie they hit (0.4s)'}],
   ['f_hollow',2,2,'Hollow Rounds',null,3,'tal',{old:'Hollow Rounds',fx:'hollowbleed',fxTxt:'rifle crits leave a bleed (30% of the hit over 3s)'}],
-  ['f_camp',2,3,'Good Camper',null,3,'tal',{old:'Good Camper'}],
+  ['f_camp',4,4,'Good Camper',null,3,'tal',{old:'Good Camper'}],
   ['f_buddy',3,1,'Trail Buddy',null,3,'tal',{old:'Trail Buddy',fx:'snarl',fxTxt:'when the Companion drops under 30% HP she snarls: zombies around her are staggered 1s (once every 15s)'}],
   ['f_stories',3,2,'Campfire_Stories',null,1,'act',{old:'Campfire_Stories'}],
   ['f_pipe',3,3,'Pipe_Bomb',null,1,'act',{old:'Pipe_Bomb'}],
   ['f_stick',4,1,'Stick Together',null,2,'tal',{old:'Stick Together',fx:'stickcrit',fxTxt:'when he or the Companion dodges, the other one\'s next hit is a sure crit'},['f_buddy']],
   ['f_grit',4,2,'Grit',null,3,'tal',{old:'Grit'}],
   ['f_fire',4,3,'Big Fire',null,3,'tal',{old:'Big Fire',fx:'firecamp',fxTxt:'zombies that come near his campfire catch fire (15% of his damage a second, 3s)'}],
-  ['f_fuse',4,4,'Long Fuse',null,3,'tal',{old:'Long Fuse'}],
+  ['f_fuse',2,3,'Long Fuse',null,3,'tal',{old:'Long Fuse'}],
   ['f_whistle',5,1,'Whistle_Up','🐕',1,'mild',{ult:{name:'Whistle_Up',o:{custom:'whistle',cd:40},abs:[]}},['f_stick']],
   ['f_knee',5,2,'Kneecapper','🦿',2,'add',{fx:'kneecap',fxTxt:'a crowbar crit drops the zombie (1s stagger), and his next rifle shot is a sure crit',per:'stagger +0.5s per rank'},['f_grit']],
   ['f_old',5,3,'Old_Reliable',null,1,'pas',{old:'Old_Reliable'}],
@@ -6331,17 +6332,23 @@ const MILD6={
  shoshi:['Hard_Reset','🔄',{cdTeam:4,energyTeam:15,cd:45,vis:[['motes','#7ad8ff'],['nova','#7ad8ff']]}],
  seekyle:['Dad_Joke','😂',{aoe:[70,1,4],stun:.8,spTeam:.1,dur:4,cd:40,vis:[['nova','#ffd23f'],['burst','#ffd23f']]}],
  teeg:['Smoke_Em','💨',{line:[140,3,6],bleed:[6,3],mv:.25,dur:4,cd:40,vis:[['streak','#ffe0a0'],['flash','#fff0a0']]}]};
+const START6={flannel:['aimed','trip','elite'],soldier:['frag','suppress','hardened'],lumberjack:['whirl','chop','rhythm'],druid:['mend','thorns','resurge'],
+  cheez:['iai','sake','attend'],edward:['toolbox','nails','loyal'],knight:['charge','bash','oath'],robot:['missiles','surge','nano'],jp:['noscope','trash','baked'],
+  chibi:['dash','shout','momentum'],archer:['rapid','pin','wind'],alchemist:['flask','panacea','catalyst'],cultist:['syphon','tentacle','blade'],eng:['build','satchel','plating'],
+  shoshi:['trial','reboot','online'],seekyle:['wolfout','beatbox','heartdad'],teeg:['thechop','noeffort','robbery'],broodbot:['spiderbot','detonate','scrapper'],bub:['fanhammer','gravebite','undying']};   /* 0.12.612: moved up so the tree builder can see each hero's starting kit */
 function tree6Auto(k){const O=TREES[k];if(!O||O.length<2)return;
+  /* 0.12.612 (Kyle): talents for an ability the hero doesn't START with can't sit before column 4 (the first ability slot opens at 13), so the opening columns are about his opening kit */
+  const ST6=new Set(START6[k]||[]);const late=n=>{const D=nodeDeps(k,n);return D.size>0&&[...D].every(a=>!ST6.has(a));};
   const filler=n=>!n.maj&&n.parts.length&&n.parts.every(p=>p.eff&&p.eff.st&&!p.eff.ab&&!p.pasName);
   const ultOf=B=>B.nodes.find(n=>n.parts.some(p=>p.ult));const cdOf=n=>{const u=n&&n.parts.find(p=>p.ult);return u?((u.ult.o&&u.ult.o.cd)||60):999;};
   const ults=O.map(ultOf);let mild=0;ults.forEach((u,i)=>{if(cdOf(u)<cdOf(ults[mild]))mild=i;});
   const used=new Set(),place=[];
   O.forEach((B,bi)=>{const chain=[];let cur=ults[bi];while(cur&&!used.has(cur.id)){chain.unshift(cur);used.add(cur.id);cur=cur.req?B.nodes.find(m=>m.id===cur.req):null;}
-    let last=0;chain.forEach((n,i)=>{const isU=n===ults[bi];let col=isU?(bi===mild?6:8):Math.max(last+1,Math.min(n.row,bi===mild?5:7));if(!isU&&i===chain.length-2)col=Math.min(col,(bi===mild?6:8)-1);last=col;place.push({n,col,row:bi+1,req:i?chain[i-1].id:null,kind:isU?(bi===mild?'mild':'big'):null});});});
+    let last=0;chain.forEach((n,i)=>{const isU=n===ults[bi],UC=bi===mild?6:8;let col=isU?UC:Math.max(last+1,Math.min(n.row,UC-1));if(!isU&&late(n))col=Math.max(col,4);if(!isU)col=Math.min(col,UC-(chain.length-1-i));col=Math.max(col,last+1);last=col;place.push({n,col,row:bi+1,req:i?chain[i-1].id:null,kind:isU?(bi===mild?'mild':'big'):null});});});
   const occ={};place.forEach(P=>occ[P.col+':'+P.row]=1);{const byRow={};place.forEach(P=>(byRow[P.row]=byRow[P.row]||[]).push(P.col));for(const [r,cs] of Object.entries(byRow)){cs.sort((a,b)=>a-b);for(let c=cs[0];c<=cs[cs.length-1];c++)occ[c+':'+r]=1;}}   /* keep the cells chain arrows cross clear */
   const SHAPES6=[[3,5,4,4,5,3,4],[5,3,4,5,3,4,4],[4,4,3,5,4,5,3],[3,4,5,3,5,4,4],[5,4,3,4,4,3,5],[4,3,5,4,3,5,4],[3,5,3,5,4,4,4]];const SHP=SHAPES6[Object.keys(TREES).indexOf(k)%SHAPES6.length];   /* each hero's own shape */
   const cnt={};const rest=[];for(const B of O)for(const n of B.nodes)if(!used.has(n.id)&&!filler(n))rest.push(n);rest.sort((a,b)=>a.row-b.row||(b.maj||0)-(a.maj||0));
-  for(const n of rest){const c0=Math.min(7,Math.max(1,Math.round(1+(n.row-1)*6/5)));let col=0;for(const dc of [0,1,-1,2,-2,3,-3]){const c=c0+dc;if(c>=1&&c<=7&&(cnt[c]||0)<SHP[c-1]){col=c;break;}}if(!col)continue;   /* at most 4 regular talents a column, spilling to the next one */
+  for(const n of rest){const lo=late(n)?4:1;const c0=Math.min(7,Math.max(lo,Math.round(1+(n.row-1)*6/5)));let col=0;for(const dc of [0,1,-1,2,-2,3,-3]){const c=c0+dc;if(c>=lo&&c<=7&&(cnt[c]||0)<SHP[c-1]){col=c;break;}}if(!col){let b=lo;for(let c=lo;c<=7;c++)if((cnt[c]||0)<(cnt[b]||0))b=c;col=b;}   /* full columns: spill to the emptiest allowed one instead of dropping the talent */   /* at most 4 regular talents a column, spilling to the next one */
     cnt[col]=(cnt[col]||0)+1;let row=1;while(occ[col+':'+row])row++;occ[col+':'+row]=1;place.push({n,col,row,req:null,kind:null});}
   if(MILD6[k]){const M=MILD6[k];let row=1;const refd=new Set(place.map(P=>P.req).filter(Boolean));
     const lead=place.filter(P=>!P.kind&&!P.req&&!refd.has(P.n.id)&&P.col>=2&&P.col<=4&&!(P.n.parts||[]).some(p=>p.abil)).sort((a,b)=>b.col-a.col)[0];
@@ -6354,13 +6361,27 @@ function tree6Auto(k){const O=TREES[k];if(!O||O.length<2)return;
   TREES[k]=[{name:'Mastery',icon:'⭐',nodes}];TREE6[k]={main:['VIT','STR'],auto:1};}
 for(const k of Object.keys(TREE6))tree6Build(k);
 for(const k of Object.keys(TREES))if(!TREE6[k]&&CHAR[k]&&k!=='flannel_pal'&&k!=='dog')tree6Auto(k);
+/* 0.12.612 (Kyle): no talent rank is a throwaway. Floors per rank (crit and armor can stay small):
+   an ability tweak that adds to one of its numbers is worth at least +20% of that number; % changes at least 6%; stat bumps have a minimum too. */
+const TAL_FLOOR_MOD={meleeDmg:4,rangedDmg:4,move:3,meleeSpd:3,rangedSpd:3,kbRes:6,acc:2,dodge:1.5,luck:2,cdr:2,enRegen:.2,lifesteal:1};
+const TAL_ADD_SKIP=['under','ch','poisonCh','halveCh','crit','critAdd','armor','pct','per','cap','n','count','shots','clip','pierce','passes','flat','burst','dur','stun','root','shieldT','window','mark','markT','high','shipT','cdCut','hp','life','energy','en2','acc','auraAcc','hitAdd','hits','max','targets','charges','r','far','every','win','slowT','bleed','critMul'];
+function talFloorSt(T){if(!T)return 0;let ch=0;if(T.hpPct&&T.hpPct<3){T.hpPct=3;ch=1;}if(T.heal&&T.heal<4){T.heal=4;ch=1;}if(T.dmgPct&&T.dmgPct<3){T.dmgPct=3;ch=1;}
+  for(const [x,v] of Object.entries(T.mod||{})){const f=TAL_FLOOR_MOD[x];if(f&&v>0&&v<f){T.mod[x]=f;ch=1;}}return ch;}
+function talFloor(k){const C=CHAR[k]||{};const abOf=id=>(C.abilities||[]).find(a=>a.id===id);
+  for(const B of TREES[k]||[])for(const n of B.nodes||[]){let chN=0;
+    for(const p of n.parts||[]){const e=p.eff;if(!e)continue;let ch=0;
+      if(e.mul)for(const [f,v] of Object.entries(e.mul)){if(f==='T'||f==='hold')continue;const fl=['heal','dmg','dmgMul','shield','ls','life','burn'].includes(f)?.1:.06;if(v&&Math.abs(v)<fl){e.mul[f]=Math.sign(v)*fl;ch=1;}}
+      if(e.add){const A=abOf(e.ab)||{};for(const [f,v] of Object.entries(e.add)){if(TAL_ADD_SKIP.includes(f)||!v||Math.abs(v)>=1)continue;const base=typeof A[f]==='number'&&A[f]>0&&A[f]<1?A[f]:null;
+        if(base){if(Math.abs(v)/base<.2){e.add[f]=Math.sign(v)*Math.round(base*.2*1000)/1000;ch=1;}e.rel=Object.assign(e.rel||{},{[f]:base});}
+        else if(Math.abs(v)<.03){e.add[f]=Math.sign(v)*.03;ch=1;}}}
+      if(talFloorSt(e.st))ch=1;
+      if(ch){chN=1;if(p.txt)delete p.txt;}}
+    if(talFloorSt(n.st))chN=1;if(chN&&n.txt&&typeof treeTxt==='function'){try{n.txt=treeTxt(k,n,0);}catch(_){}}}}
+for(const k of Object.keys(TREES))if(TREE6[k])talFloor(k);
 /* 0.12.579 (Kyle) START KIT + ABILITY SLOTS: every hero starts with 2 key actives and his passive. The rest of his abilities (other actives,
    talent actives and 1-point passives) go into a pool; the mastery bar opens 4 ABILITY SLOTS at 13/25/38/50 points, and in each you pick
    one from the pool. Tree talents that only help an ability he might not own are taken out, so no tree point is ever wasted. */
-const START6={flannel:['aimed','trip','elite'],soldier:['frag','suppress','hardened'],lumberjack:['whirl','chop','rhythm'],druid:['mend','thorns','resurge'],
-  cheez:['iai','sake','attend'],edward:['toolbox','nails','loyal'],knight:['charge','bash','oath'],robot:['missiles','surge','nano'],jp:['noscope','trash','baked'],
-  chibi:['dash','shout','momentum'],archer:['rapid','pin','wind'],alchemist:['flask','panacea','catalyst'],cultist:['syphon','tentacle','blade'],eng:['build','satchel','plating'],
-  shoshi:['trial','reboot','online'],seekyle:['wolfout','beatbox','heartdad'],teeg:['thechop','noeffort','robbery'],broodbot:['spiderbot','detonate','scrapper'],bub:['fanhammer','gravebite','undying']};
+
 const AB6_SLOTS=[13,25,38,50],POOL6={};const FX6_DEP={firecamp:'camp',gritshove:'grit'};
 function nodeDeps(k,n){const D=new Set();for(const p of n.parts||[]){if(p.eff&&p.eff.ab&&p.eff.ab[0]!=='_')D.add(p.eff.ab);
     if(p.tal&&p.tal.startsWith('mod:')){const M=(TAL_MOD[k]||{})[p.tal.slice(4)];if(M&&M.ab&&M.ab[0]!=='_')D.add(M.ab);}
