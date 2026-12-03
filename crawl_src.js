@@ -901,7 +901,7 @@ CHAR.painter={name:'The_Painter',role:'Paintbrush + Paint Flick',flatHp:0,stamin
   ranged:{dice:[1,8],flat:1,every:1.0,range:220,clip:0,reload:0,pellets:1,anim:.5,releaseAt:.3},
   acc:18,walkPenalty:6,crit:.08,critMul:1.8,luck:18,xp:0,run:2,turn:.22,enMax:100,enRegen:4.8,
   abilities:[{id:'paintally',name:'Living_Portrait',en:34,cd:16,dur:9,mirror:.15,slow:.3},
-    {id:'snappy',name:'Sketch_Snappy!',en:38,cd:22,dur:14,hp:70,dice:[2,4],every:1.1,reach:26,slow:.4},   // 0.12.617 (Kyle): paints Snappy, a three-headed snapping plant that bites, slows and soaks hits until it wilts   // paints a rainbow copy of a teammate that fights for 9s at 50% of their swing; it drips into a sticky puddle when it's done
+    {id:'snappy',name:'Sketch_Snappy!',en:38,cd:66,heal:.4,hp:50,dice:[2,4],every:1.5,reach:26,slow:.4},   // 0.12.617 (Kyle): paints Snappy, a three-headed snapping plant that bites, slows and soaks hits until it wilts   // paints a rainbow copy of a teammate that fights for 9s at 50% of their swing; it drips into a sticky puddle when it's done
     {id:'splash',name:'Color_Splash',en:24,cd:8,dice:[2,6],r:55,slow:.25,slowT:2},   // a sweeping brush stroke: a wave of paint in front of her (magic) that slows
     {id:'partillery',name:'Paint_Artillery',en:40,cd:18,r:55,dice:[2,4],slow:.2,drops:4,range:230},   // 0.12.620 (Kyle) an ability-slot pick: lobs a big paint block high in the air; it splats over a wide area and its droplets become paint slimes
     {id:'muse',name:'Muse',passive:1,ch:.15,icd:.6,dmg:[1,2],cap:6,heal:.12,buff:.15,buffT:5,life:10,spd:12},
@@ -2812,9 +2812,12 @@ class Game{
         this.text(hx,gy-56,'LIVING PORTRAIT!','#ff7ad8');this.ev('whoosh',{});}}
     /* 0.12.617 (Kyle) Summon_Snappy!: she paints Snappy, a three-headed snapping plant. It walks to the pack, its heads lunge out and bite (magic, slows),
        zombies turn on it, and it wilts when its time or HP runs out */
-    const SN=A('snappy');if(T.snappy==null)T.snappy=4;if(SN&&T.snappy<=0&&en>=SN.en&&!(this.snaps||[]).some(q=>q.owner===h&&!q.dying)){const near=live.filter(e=>!e.fly&&Math.abs(e.x-hx)<180).sort((a,b)=>Math.abs(a.x-hx)-Math.abs(b.x-hx));
+    const SN=A('snappy');if(T.snappy==null)T.snappy=4;const SQ=(this.snaps||[]).find(q=>q.owner===h&&!q.dying);
+    if(SN&&SQ&&T.snappy<=0&&en>=SN.en&&SQ.hp<SQ.max*.6){h.en-=SN.en;T.snappy=SN.cd*(1-(h.cdr||0));this.abilXp(h,SN);h.paintT=.7;SQ.hp=Math.min(SQ.max,SQ.hp+SQ.max*(SN.heal||.4));   /* 0.12.637 (Kyle): Snappy! stays until it dies; casting again touches it up */
+      this.pfx({s:'bloom',x:SQ.x,y:SQ.gy,r:14,life:.7,c:'#4ad86a'});this.pfx({s:'motes',x:SQ.x,y:SQ.gy,life:.8,c:'#7dff9a',plus:1});this.text(SQ.x,SQ.gy-34,'TOUCH-UP!','#4ad86a');}
+    if(SN&&T.snappy<=0&&en>=SN.en&&!SQ){const near=live.filter(e=>!e.fly&&Math.abs(e.x-hx)<180).sort((a,b)=>Math.abs(a.x-hx)-Math.abs(b.x-hx));
       if(near.length>=2){h.en-=SN.en;T.snappy=SN.cd*(1-(h.cdr||0));this.abilXp(h,SN);h.paintT=.7;h.face=near[0].x>hx?1:-1;const sx=hx+h.face*22;const mx=(1+.04*((h.lvl||1)-1));const SC=this.sumScale(h);
-        (this.snaps=this.snaps||[]).push({owner:h,A:SN,SC,x:sx,gy,face:h.face,hp:SN.hp*mx+SC.hp,max:SN.hp*mx+SC.hp,t:0,life:SN.dur+.6,atkT:.25,anim:'idle',animT:0,tgt:null,dying:0});
+        (this.snaps=this.snaps||[]).push({owner:h,A:SN,SC,x:sx,gy,face:h.face,hp:SN.hp*mx+SC.hp,max:SN.hp*mx+SC.hp,t:0,life:1e9,atkT:.25,anim:'idle',animT:0,tgt:null,dying:0});
         this.text(hx,gy-56,'SNAPPY!','#4ad86a');this.ev('whoosh',{});}}
     /* 0.12.620 (Kyle) Paint_Artillery: a big paint block lobbed high at the thickest crowd; splat + droplet slimes */
     const PA2=A('partillery');if(T.partillery==null)T.partillery=5;if(PA2&&T.partillery<=0&&en>=PA2.en){let best=null,bn=0;for(const e of live){if(e.fly||Math.abs(e.x-hx)>PA2.range)continue;const n=live.filter(o=>!o.fly&&Math.abs(o.x-e.x)<PA2.r*.8&&Math.abs((o.gy!=null?o.gy:this.G)-(e.gy!=null?e.gy:this.G))<16).length;if(n>bn){bn=n;best=e;}}
@@ -6422,7 +6425,7 @@ talon:'Talon_the_Falcon · Passive. His falcon flies with him and dives a zombie
   dive:'Talon_Dive · 32 energy · 12s. Talon dives 3 zombies in a row (up to 200px away), each for 2-6 damage, stunning each one for 0.5s.',
   pbolt:'Piercing_Bolt · 36 energy · 11s. A heavy crossbow bolt down his lane (up to 260px): 2-6 damage to up to 3 zombies in its path, knocking them back.',
   paintally:'Living_Portrait · 34 energy · 16s. She paints a rainbow copy of a teammate that fights beside them for 9s. It hits like a weaker copy of them, slows what it hits, and its damage counts as hers. Ranged teammates\' portraits shoot.',
-  snappy:'Sketch_Snappy! · 38 energy · 22s. She paints Snappy!, a three-headed snapping plant, out of a paint swirl. Snappy! has 70 HP, bites anything in reach every 1.1s for 2-4 magic damage that slows it 40%, and soaks hits for 14s before it wilts.',
+  snappy:'Sketch_Snappy! · 38 energy · 66s. She paints Snappy!, a three-headed snapping plant, out of a paint swirl. It stays on the front line by the team\'s tank until it dies: 50 HP, bites anything in reach every 1.5s for 2-4 magic damage that slows it 40%. Casting it again while Snappy! is hurt touches it up for 40% of its health instead.',
   splash:'Color_Splash · 24 energy · 8s. A sweeping brush stroke sends a wave of paint out in front of her: 2-6 magic damage to everything it hits, slowing them 25% for 2s.',
   partillery:'Paint_Artillery · 40 energy · 18s. She lobs a big block of paint high into the air at a pack up to 230px away. It splats over a wide area for 2-4 magic damage and a 20% slow, and 4 droplets fly off and turn into paint slimes (like Muse).',
   muse:'Muse · Passive. Her hits have a 15% chance to fling off a paint droplet that becomes a little paint slime (6 at most, each lives 10s). Slimes inch toward her nearest paint summon, lunging through zombies on the way, and merge into it: it heals 12% and gets +15% damage and attack speed for 5s. With no summon out, slimes wiggle and dash-attack zombies for tiny damage.'});
