@@ -1663,7 +1663,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.648</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.649</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -2485,7 +2485,7 @@ function statsBrief(g){const S=g.stats||{};const keys=Object.keys(S).filter(k=>k
 function finishStage(g){
   const s=SLOT(),run=s.run;const first=!g._fin;g._fin=1;   /* 0.12.73: 'give up' after a retry offer comes back through here: don't count the stage twice */
   if(first)run.campLog2=null;
-  if(first&&run.reserve&&run.reserve.length){const x=reserveXp(run,g.over==='clear');for(const k of run.reserve){const H=s.heroes[k];if(!H)continue;H.xp=(H.xp||0)+x;while(H.lvl<MAX_LVL&&H.xp>=needHeroXp(H.lvl)){H.xp-=needHeroXp(H.lvl);H.lvl++;run.campLog2=(run.campLog2?run.campLog2+' ':'')+'🪑 '+heroDef(k).name+' trained at camp: LV '+H.lvl+'.';}}}   /* 0.12.539 (Kyle): reserves train at camp: +50 XP when the team wins a stage, +20 when it loses or retries (more with the Training Dummy) */
+  if(first&&run.reserve&&run.reserve.length){const x=reserveXp(run,g.over==='clear');for(const k of run.reserve){const H=s.heroes[k];if(!H)continue;H.xp=(H.xp||0)+x;while(H.lvl<MAX_LVL&&H.xp>=needHeroXp(H.lvl)){H.xp-=needHeroXp(H.lvl);H.lvl++;run.campLog2=(run.campLog2?run.campLog2+' ':'')+'🪑 '+heroDef(k).name+' trained at camp: LV '+H.lvl+'.';}if(H.lvl>=MAX_LVL)H.xp=0;}}   /* 0.12.539 (Kyle): reserves train at camp: +50 XP when the team wins a stage, +20 when it loses or retries (more with the Training Dummy) */
   if(first&&run.quests&&run.quests.length){questTick(run,g);for(const q of run.quests.slice())if(q.kind!=='give'&&q.have>=q.need){run.quests=run.quests.filter(x=>x!==q);const r=questPay(s,run,q);run.campLog2=(run.campLog2?run.campLog2+' ':'')+'📜 Quest done for '+heroDef(q.giver).name+' ('+QDIFF[q.d].n+'): '+r+'.';}}   /* 0.12.540 quests */
   if(first&&g.wxScout==='wx_omen'&&g.over==='clear'){g.stageScore+=Math.round(g.stageScore*.5*(g.wxS||1));}   /* Blood Moon Omen: +50% score */
   if(first){run.eventLog=null;g.saveBack();run.score+=Math.round(g.stageScore);s.gold=(s.gold||0)+g.stageGold;

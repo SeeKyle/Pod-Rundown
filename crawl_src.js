@@ -2170,14 +2170,14 @@ class Game{
     const lv=this.heroes.map(h=>this.slot.heroes[h.key].lvl);const ref=Math.max(Math.max(...lv),1+(this.st.n-1)*1.3+this.run.prestige*12);
     const PL=al.find(o=>o.pas&&o.pas.has('powerlvl')),PLv=PL&&this.slot.heroes[PL.key]?this.slot.heroes[PL.key].lvl:0;
     for(const h of al){const H=this.slot.heroes[h.key];const plm=!PL?1:h===PL?1.25:(H.lvl<PLv?1.5:1);const cu=plm*Math.min(5,1+.4*Math.max(0,ref-H.lvl));H.xp+=xp*((this.mods&&this.mods.xp)||1)*1.5*h.base.xpm*(1+(h.xpBonus||0)+[0,.1,.2,.3][upgT(this.run,'dummy')])*cu/al.length;
-      while(H.lvl<MAX_LVL&&H.xp>=needHeroXp(H.lvl)){H.xp-=needHeroXp(H.lvl);H.lvl++;this.ev('herolevel',{key:h.key,lvl:H.lvl});this.text(h.x,this.G-70,'LV '+H.lvl,'#7dff9a',true);}}
+      while(H.lvl<MAX_LVL&&H.xp>=needHeroXp(H.lvl)){H.xp-=needHeroXp(H.lvl);H.lvl++;this.ev('herolevel',{key:h.key,lvl:H.lvl});this.text(h.x,this.G-70,'LV '+H.lvl,'#7dff9a',true);}if(H.lvl>=MAX_LVL)H.xp=0;}
   }
   /* 0.12.146 (Kyle): a really tiny XP trickle for doing supporty things: 0.03 XP per HP healed on someone else (or repaired on a building),
      3 XP for helping someone up, 0.25 XP per ally Tech_Support reaches. Goes straight to that hero. */
   /* 0.12.456 (Kyle) every ability used gives the caster +3 XP, support/healing ones +2 more */
   abilXp(h,A){if(!h||this.demo)return;const o=A.o||A;const sup=!!(o.heal||o.shield||o.cleanse||o.shieldTeam||o.energyTeam||o.spTeam||o.medic||SUP_ABIL.has(A.id||o.custom||''));this.supXp(h,sup?5:3);}
   supXp(h,x){if(!h||!h.key||this.demo||!this.slot||!(x>0))return;x*=(1+ffT(this.run,'xp'));while(h&&h.owner&&!h.base)h=h.owner;   /* 0.12.456: the new XP amounts are exact (no hidden multiplier) */const H=h&&this.slot.heroes[h.key];if(!H)return;H.xp+=x;
-    while(H.lvl<MAX_LVL&&H.xp>=needHeroXp(H.lvl)){H.xp-=needHeroXp(H.lvl);H.lvl++;this.ev('herolevel',{key:h.key,lvl:H.lvl});this.text(h.x,this.G-70,'LV '+H.lvl,'#7dff9a',true);}}
+    while(H.lvl<MAX_LVL&&H.xp>=needHeroXp(H.lvl)){H.xp-=needHeroXp(H.lvl);H.lvl++;this.ev('herolevel',{key:h.key,lvl:H.lvl});this.text(h.x,this.G-70,'LV '+H.lvl,'#7dff9a',true);}if(H.lvl>=MAX_LVL)H.xp=0;}
   healHero(h,amt,quiet,by){if(!h||!h.alive||amt<=0||h.dog)return;if(by&&by!==h&&by.alive&&hasPerk(by,'grouphug'))this.healHero(by,amt*.25,true,null);   /* 0.12.592 Group Hug */if(by&&by.fx6&&by.fx6.overgrowth&&h.hp/h.max<.5&&!(h._ogT>this.t)){h._ogT=this.t+4;h.shield=Math.max(h.shield||0,h.max*.03*by.fx6.overgrowth);h.shieldT=Math.max(h.shieldT||0,4);this.pfx({s:'bloom',x:this.heroX(h),y:h.gy||this.G,r:16,life:.6,c:'#7dff6a'});}   /* 0.12.581 Overgrowth */if(h.gp&&h.gp.length&&amt>=1)this.gearFire(h,'healed');if(by&&by!==h&&by.gp&&by.gp.length&&amt>=1)this.gearFire(by,'healOther',null,0,h);if(h.healTakenMul)amt*=h.healTakenMul;if(this.roles&&this.roles.medic)amt*=1+this.roles.medic.t.heal/100;   /* 0.12.465 Medic tag */   /* 0.12.296 Deep Wound */if(h.hunger>0)amt*=1-HUNGER.heal[h.hunger];   /* 0.12.72: a starving body heals badly */if(!fleshy(h)&&!this._mech)return;   /* 0.12.58: herbs, medkits and healing magic do nothing for the Warhound */{const M=by||this._healBy;if(M&&M.healBonus)amt*=1+M.healBonus;if(M&&hasPerk(M,'medicine'))amt*=1.3;}/* 0.12.56 Medicine Man: heals he gives +30% */const before=h.hp;h.hp=Math.min(h.max,h.hp+amt);{const B=by||this._healBy||h;if(B&&B.key&&!this.demo){this.st8(B).heal+=h.hp-before;}}if(!quiet&&h.hp-before>=1)this.text(h.x,this.G-56,'+'+Math.round(h.hp-before),'#7dff9a');}
   weakest(){const a=this.alive().filter(fleshy);return a.length?a.reduce((m,h)=>h.hp/h.max<m.hp/m.max?h:m,a[0]):null;}
   // hit visual: a spray of blood thrown away from the blow, drops falling to the ground and leaving a fading spatter
@@ -5539,7 +5539,12 @@ function bountyOk(run,id){const B=BOUNTY[id],st=run.stage||1;if(st<B.min)return 
 const QRES={food:'🥫 food',water:'💧 water',parts:'⚙️ spare parts',meds:'💊 medicine'};
 function hireDisc(run,k){return Math.min(.5,.05*(+((run.qLike||{})[k])||0));}   /* 0.12.555 (Kyle): every quest you finish for a hero takes 5% off their hire price, up to 50% */
 function hireCost(run,k){const base=HIRE_COST[Math.min(HIRE_COST.length-1,(run.reserve||[]).length)];return Math.round(base*(1-hireDisc(run,k))/5)*5;}   /* 0.12.554 (Kyle): 1st hire 1,000, 2nd 1,500, 3rd 2,000 (by how many reserves you have now); finishing their quest still takes 25% off */
-function questReward(run,d,rng){const m=1+.04*((run.stage||1)-1),r5=v=>Math.max(5,Math.round(v*m/5)*5);const R={gold:r5([0,25,75,175,350,600][d]),xp:r5([0,25,75,150,300,500][d])};
+/* 0.12.649 (Kyle): quest XP is a share of what the team's next level costs, so quests stay worth it at level 30+ (it was a flat amount that
+   barely moved while levels got 10% dearer each time). Easy 5%, Medium 12%, Hard 25%, Very Hard 45%, Extreme 70% of a level; bounty hunts x1.5. */
+const QXP_SHARE=[0,.05,.12,.25,.45,.70];
+function questXp(run,d){let L=1;try{const S=SLOT();const lv=(run.team||[]).map(k=>S&&S.heroes[k]?S.heroes[k].lvl:0).filter(x=>x>0);if(lv.length)L=Math.round(lv.reduce((a,b)=>a+b,0)/lv.length);}catch(e){}
+  return Math.max(5,Math.round(needHeroXp(Math.min(L,MAX_LVL-1))*QXP_SHARE[d]/5)*5);}
+function questReward(run,d,rng){const m=1+.04*((run.stage||1)-1),r5=v=>Math.max(5,Math.round(v*m/5)*5);const R={gold:r5([0,25,75,175,350,600][d]),xp:questXp(run,d)};
   if(d<=2){const k=['food','water','parts','meds','gear'][Math.floor(rng()*5)];if(k==='gear')R.gear=[0,d-1];else R[k]=(k==='parts'||k==='meds'?1:2)*d;}
   else{R.gear=[[0,0,0,2,3,4][d],[0,0,0,3,4,6][d]];R.parts=[0,0,0,2,3,5][d];}
   if(d>=5)R.lucky=1;return R;}
@@ -5561,7 +5566,8 @@ function questTick(run,g){const clear=g.over==='clear',w=g.wxK,moon=w==='fullmoo
 function questPay(s,run,q){const R=q.rew,o=[];if(R.gold){s.gold=(s.gold||0)+R.gold;o.push('+'+R.gold+' gold');}
   for(const k of ['food','water'])if(R[k]){run[k]=(run[k]||0)+R[k];o.push('+'+R[k]+' '+k);}
   if(R.parts){s.parts=(s.parts||0)+R.parts;o.push('+'+R.parts+' parts');}if(R.meds){s.meds=(s.meds||0)+R.meds;o.push('+'+R.meds+' medicine');}if(R.lucky){s.lucky=(s.lucky||0)+R.lucky;o.push('+1 Lucky Die');}
-  if(R.xp){for(const k of run.team){const H=s.heroes[k];if(!H)continue;H.xp=(H.xp||0)+R.xp;while(H.lvl<MAX_LVL&&H.xp>=needHeroXp(H.lvl)){H.xp-=needHeroXp(H.lvl);H.lvl++;}}o.push('+'+R.xp+' XP to the team');}
+  if(R.xp&&q.d){const nx=questXp(run,q.d)*(q.kind==='hunt'?1.5:1);if(nx>R.xp)R.xp=Math.round(nx/5)*5;}   /* 0.12.649: a quest taken before the change pays the new amount if it's more */
+  if(R.xp){for(const k of run.team){const H=s.heroes[k];if(!H)continue;H.xp=(H.xp||0)+R.xp;while(H.lvl<MAX_LVL&&H.xp>=needHeroXp(H.lvl)){H.xp-=needHeroXp(H.lvl);H.lvl++;}if(H.lvl>=MAX_LVL)H.xp=0;}o.push('+'+R.xp+' XP to the team');}
   if(R.gear){const G=gearSlot(s),ri=R.gear[0]+Math.floor(Math.min(Math.random(),Math.random())*(R.gear[1]-R.gear[0]+1)),pool=GEAR_DB.filter(d=>d.r===ri),D=pool[Math.floor(Math.random()*pool.length)];
     if(G&&D&&G.stash.length<GEAR_STASH){const it=newGear(D.id,Math.random,1);G.stash.push(it);o.push(GEAR_RAR[ri].n+' '+gearName(it));}else{const gv=[10,20,40,80,160,320,640,1000][ri];s.gold=(s.gold||0)+gv;o.push('+'+gv+' gold (gear stash full)');}}
   (run.qLike=run.qLike||{})[q.giver]=(+run.qLike[q.giver]||0)+1;return o.join(', ');}
