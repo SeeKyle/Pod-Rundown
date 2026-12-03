@@ -1432,6 +1432,11 @@ function idlePortrait(key,W,H){const U=UNITS[key],A=U&&U.idle;if(!A)return portr
   if(IM.complete)draw();else IM.addEventListener('load',draw,{once:true});setTimeout(tick,200);return c;}
 // ---------------------------------------------------------------- styles
 const CSS=`
+.evr-ban{margin:10px 0 4px;text-align:center;font:900 22px/1.2 Georgia,serif;letter-spacing:3px;border:2px solid;border-radius:6px;padding:4px;animation:evrPop .45s ease-out}
+@keyframes evrPop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.evr-rolls{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}.evr-die{font:700 12px monospace;padding:3px 8px;border-radius:5px;border:1px solid}.evr-die.ok{color:#7dff9a;border-color:#3a8a4a;background:#0c2a14}.evr-die.bad{color:#ff8a8a;border-color:#8a3a3a;background:#2a0c0c}
+.evr-sec{margin:10px 0 4px;font:700 11px monospace;letter-spacing:1px;color:#c8a0ff;text-transform:uppercase;border-bottom:1px solid #3a2a4a;padding-bottom:2px}
+.evr-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:2px 0;flex-wrap:wrap}
 #cc{position:fixed;inset:0;z-index:9000;container-type:size;   /* 0.12.502: sizes inside the game follow the game box (cqw/cqh), so they stay right when it is turned sideways */overscroll-behavior:contain;overflow-anchor:none;background:#07040a;color:#e9e3f2;display:flex;flex-direction:column;font-size:14px;-webkit-tap-highlight-color:transparent;user-select:none}
 #cc[hidden]{display:none}
 #cc .px{font-family:var(--px,'Press Start 2P',monospace);letter-spacing:.5px}
@@ -1557,7 +1562,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.613</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.614</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -2158,8 +2163,40 @@ function showEvent(){const s=SLOT(),run=s.run;const kind=run.eventPending;let E=
       <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${E.ch.map((C,i)=>{const no=C.need&&C.need(c);return `<button class="cc-btn" data-evc="${i}" ${no?'disabled':''} style="text-align:left;padding:8px 10px;${no?'opacity:.45':''}"><b>${esc(C.t)}</b><br><span style="font-size:12px;opacity:.85">${esc(C.d)}${no?` <i style="color:#ff8a8a">(${esc(no)})</i>`:''}</span></button>`;}).join('')}</div>
     </div><p class="cc-sub" style="font-size:11px">💰 ${fmt(s.gold||0)} gold · ⚙️ ${s.parts||0} parts · 🥫 ${run.food||0} food · 💧 ${run.water||0} water · 🎲 ${s.lucky||0} Lucky Dice</p>`);
   P.querySelectorAll('[data-evc]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const C=E.ch[+b.dataset.evc];if(C.need&&C.need(evCtx(s,run)))return;
-    let log='';try{log=C.fx(evCtx(s,run))||'';}catch(err){console.error(err);}
-    run.eventLog=`${E.icon} <b>${esc(E.title)}</b>: ${esc(C.t)}${log?' → '+esc(log):''}`;run.lastEvent=E.id;delete run.eventPending;delete run.eventId;persist();showCamp();});}
+    const before=evSnap(s,run);EVX._rolls=[];let log='';try{log=C.fx(evCtx(s,run))||'';}catch(err){console.error(err);}const rolls=EVX._rolls||[];EVX._rolls=null;
+    run.eventLog=`${E.icon} <b>${esc(E.title)}</b>: ${esc(C.t)}${log?' → '+esc(log):''}`;run.lastEvent=E.id;delete run.eventPending;delete run.eventId;persist();
+    showEventResult(s,run,E,C,log,rolls,before,evSnap(s,run),major);});}
+/* 0.12.614 (Kyle) the event RESULTS screen: what you picked, how the dice fell, and every single thing that changed */
+function evSnap(s,run){const H={};for(const k of run.team){const h=run.heroes[k]||{};H[k]={hp:h.hpf==null?1:h.hpf,inj:(h.inj||[]).map(x=>x.id),hu:h.hunger||0,th:h.thirst||0};}
+  return {gold:s.gold||0,parts:s.parts||0,food:run.food||0,water:run.water||0,lucky:s.lucky||0,rer:run.rerolls||0,med:Object.assign({},run.med||{}),H,
+    nx:((run.evNext&&run.evNext.why)||[]).slice(),nx2:((run.evNext2&&run.evNext2.why)||[]).slice(),pm:((run.evPerm&&run.evPerm.why)||[]).slice()};}
+function showEventResult(s,run,E,C,log,rolls,A,B,major){
+  const rows=[];const res=(ic,nm,a,b)=>{if(a===b)return;const up=b>a;rows.push(`<div class="evr-row"><span>${ic} ${nm}</span><span><s style="opacity:.55">${fmt(a)}</s> → <b style="color:${up?'#7dff9a':'#ff8a8a'}">${fmt(b)}</b> <small style="color:${up?'#7dff9a':'#ff8a8a'}">(${up?'+':''}${fmt(b-a)})</small></span></div>`);};
+  res('💰','Gold',A.gold,B.gold);res('⚙️','Spare parts',A.parts,B.parts);res('🥫','Food',A.food,B.food);res('💧','Water',A.water,B.water);res('🎲','Lucky Dice',A.lucky,B.lucky);res('🔄','Rerolls',A.rer,B.rer);
+  for(const m of new Set([...Object.keys(A.med),...Object.keys(B.med)]))if(MEDS[m])res(MEDS[m].icon,MEDS[m].name,A.med[m]||0,B.med[m]||0);
+  const hero=[];for(const k of run.team){const a=A.H[k],b=B.H[k];if(!a||!b)continue;const d=heroDef(k),L=[];
+    if(Math.round(a.hp*100)!==Math.round(b.hp*100))L.push(`HP <s style="opacity:.55">${Math.round(a.hp*100)}%</s> → <b style="color:${b.hp>a.hp?'#7dff9a':'#ff8a8a'}">${Math.round(b.hp*100)}%</b>`);
+    for(const x of b.inj)if(!a.inj.includes(x))L.push(`<b style="color:#ff8a5a">🩸 new injury: ${esc(INJURY[x].name)}</b>`);
+    for(const x of a.inj)if(!b.inj.includes(x))L.push(`<b style="color:#7dff9a">✚ ${esc(INJURY[x].name)} cured</b>`);
+    if(b.hu<a.hu||b.th<a.th)L.push('<span style="color:#7dff9a">fed and watered</span>');if(b.hu>a.hu||b.th>a.th)L.push('<span style="color:#ffb070">hungrier and thirstier</span>');
+    if(L.length)hero.push(`<div class="evr-row"><span>${d.icon} ${esc(d.name)}</span><span>${L.join(' · ')}</span></div>`);}
+  const newOf=(a,b)=>b.slice(a.length);const nx=newOf(A.nx,B.nx),nx2=newOf(A.nx2,B.nx2),pm=newOf(A.pm,B.pm);
+  const ok=rolls.length?rolls.every(r=>r.ok):null;const mixed=rolls.length>1&&rolls.some(r=>r.ok)&&rolls.some(r=>!r.ok);
+  const ban=ok===null?['DONE','#9ad0ff']:mixed?['MIXED LUCK','#ffd23f']:ok?['SUCCESS','#7dff9a']:['FAILURE','#ff5a5a'];
+  const P=showPanel(`<div class="cc-h" style="${major?'color:#ff9a3c':''}">${major?'★ MAJOR EVENT ★':'EVENT'} · RESULTS</div>
+    <div class="cc-card evr" style="text-align:left;max-width:560px;margin:8px auto;border-color:${ban[1]}">
+      <div style="display:flex;gap:12px;align-items:center"><div style="font-size:40px;line-height:1">${E.icon}</div><div><b style="font-size:16px">${esc(E.title)}</b><div class="cc-sub" style="margin:2px 0 0">You chose: <b>${esc(C.t)}</b></div></div></div>
+      <div class="evr-ban" style="color:${ban[1]};border-color:${ban[1]}">${ban[0]}</div>
+      ${rolls.length?`<div class="evr-rolls">${rolls.map(r=>`<span class="evr-die ${r.ok?'ok':'bad'}" title="You needed under ${Math.round(r.need*100)} on a 1-100 roll">🎲 needed ≤${Math.round(r.need*100)} · rolled <b>${Math.max(1,Math.ceil(r.v*100))}</b> ${r.ok?'✔':'✘'}</span>`).join('')}</div>`:''}
+      ${log?`<p class="cc-sub" style="margin:8px 0;font-size:13px;color:#ffd27a">${esc(log.charAt(0).toUpperCase()+log.slice(1))}.</p>`:''}
+      ${rows.length?`<div class="evr-sec">Supplies</div>${rows.join('')}`:''}
+      ${hero.length?`<div class="evr-sec">Your team</div>${hero.join('')}`:''}
+      ${nx.length?`<div class="evr-sec">⏭️ Next stage</div>${nx.map(w=>`<div class="evr-row"><span>• ${esc(w)}</span></div>`).join('')}`:''}
+      ${nx2.length?`<div class="evr-sec">⏩ The stage after</div>${nx2.map(w=>`<div class="evr-row"><span>• ${esc(w)}</span></div>`).join('')}`:''}
+      ${pm.length?`<div class="evr-sec">♾️ For the rest of the run</div>${pm.map(w=>`<div class="evr-row"><span>• ${esc(w)}</span></div>`).join('')}`:''}
+      ${!rows.length&&!hero.length&&!nx.length&&!nx2.length&&!pm.length?'<p class="cc-sub">Nothing changed.</p>':''}
+      <div style="text-align:center;margin-top:12px"><button class="cc-btn go" data-evok style="padding:8px 26px;font-size:15px">Continue to camp ▶</button></div></div>`);
+  P.querySelector('[data-evok]').onclick=()=>showCamp();}
 function showCamp(){
   {const s0=SLOT(),r0=s0&&s0.run;if(r0&&r0.eventPending)return showEvent();}   /* 0.12.325 an event comes first */
   const s=SLOT();const run=s.run;migrate(s,CC.player);run.pending=0;run.bag=[];   /* 0.12.354: the old deck-card skills/items/backpack system is gone */const st=CFG.stage(run.stage,run.prestige);
@@ -2359,7 +2396,7 @@ function finishStage(g){
     if(cleared===CFG.strangerStage&&run.team.length<3&&!run.strangerDone){run.strangerDone=1;const free=s.forsook?[]:DATA.heroes.filter(h=>!run.team.includes(h.key));
       if(CFG.stage(cleared,run.prestige).boss)run.shopAt=cleared+1;run.stage++;persist();CC.game=null;return showStranger(free);}
     if(CFG.stage(cleared,run.prestige).boss)run.shopAt=cleared+1;
-    {const nx2=run.evNext2;delete run.evNext;delete run.evNext2;if(nx2)run.evNext={why:['25% more zombies (the bunker alarm)'],...nx2};const ek=eventKind(cleared);if(ek)run.eventPending=ek;}   /* 0.12.325 events */
+    {const nx2=run.evNext2;delete run.evNext;delete run.evNext2;if(nx2)run.evNext=Object.assign({why:['25% more zombies (the bunker alarm)']},nx2);const ek=eventKind(cleared);if(ek)run.eventPending=ek;}   /* 0.12.325 events */
     run.stage++;rerollRefill(run);   /* 0.12.239 (Kyle): a win refills the reroll 50% */
     if(run.prestige*100+run.stage-1>s.best.prestige*100+s.best.stage){s.best.stage=run.stage-1;s.best.prestige=run.prestige;}
     persist();CC.game=null;
