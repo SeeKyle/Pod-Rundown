@@ -784,7 +784,7 @@ const PERKS={
  superlucky:['🍀','Super Lucky','everything his Luck does, it does twice as well: his Luck counts double for finds when searching, rare drops, defusing and planting, and anything else Luck touches (Inevitable stacks included).'],
 };
 function deckSkills(name){const I=inspE(name);if(!I)return [];const out=[];for(const p of I.passives||[])if(INSP_PASSIVE[p])out.push(['✦',INSP_PASSIVE[p][0],'Inspiration passive: '+INSP_PASSIVE[p][1]]);for(const p of I.perks||[])if(PERKS[p])out.push([PERKS[p][0],PERKS[p][1],'Inspiration perk: '+PERKS[p][2]]);return out;}
-const ipSet=u=>{const I=u&&inspE(u.insp);const r=(I&&I.passives||[]).slice();if(u&&u.key==='flannel'&&!r.includes('scavenger')&&(((u.base&&u.base.char)||CHAR.flannel).abilities||[]).some(a=>a.id==='elite'))r.push('scavenger');return r;};   /* 0.12.68: Elite_Survivors = Scavenger built in */
+const ipSet=u=>{const I=u&&inspE(u.insp);const r=(I&&I.passives||[]).slice();if(u&&u.quirk&&!r.includes(u.quirk))r.push(u.quirk);   /* 0.12.588 Quirk module */if(u&&u.key==='flannel'&&!r.includes('scavenger')&&(((u.base&&u.base.char)||CHAR.flannel).abilities||[]).some(a=>a.id==='elite'))r.push('scavenger');return r;};   /* 0.12.68: Elite_Survivors = Scavenger built in */
 const hasIP=(u,p)=>ipSet(u).includes(p);
 const insP=u=>{const r=ipSet(u);return r.includes('scavenger')?'scavenger':r.includes('herbalist')?'herbalist':r[0];};   /* 0.12.580: the passive that decides what he searches */
 function inspText(name){const I=inspE(name);if(!I)return '';const out=[];for(const p of I.passives||[])if(INSP_PASSIVE[p])out.push('✦ '+INSP_PASSIVE[p][0]);
@@ -1840,9 +1840,9 @@ class Game{
   }
   makeHero(key){
     const sv=this.run.heroes[key];const lvl=(this.slot&&this.slot.heroes[key]||{lvl:1}).lvl;
-    const insp=(this.slot&&this.slot.heroes[key]||{}).insp||null;
+    const insp=(this.slot&&this.slot.heroes[key]||{}).insp||null;const quirk=quirkOf(this.slot&&this.slot.heroes[key]);
     const TH=this.slot&&this.slot.heroes[key];if(TH){TH.tk=key;treeInit(TH);}const bse=heroBase(key,lvl,this.run.team.length);if(TH&&bse.char)bse.char=abFilter6(key,TH,talChar(key,TH));   /* 0.12.106 skill-mod talents */
-    return {key,insp,def:heroDef(key),style:STYLE[key],lvl,base:bse,spells:[],
+    return {key,insp,quirk,def:heroDef(key),style:STYLE[key],lvl,base:bse,spells:[],
       items:sv.items.slice(),alive:true,x:0,atkT:Math.random()*.5,anim:0,animT:0,walkT:Math.random(),shield:0,shieldT:0,buffT:0,lowT:0,nearT:0,hitFlash:0,alt:0};
   }
   isMeleeHero(h){return h.style.atk==='melee'||h.style.atk==='duo'||h.style.atk==='blade';}
@@ -2075,7 +2075,7 @@ class Game{
            That's about one of each every ~18 kills per hero (0.12.94). Bosses and elites still drop extra. */
         const K=src&&!src.pet&&this.run.team&&this.run.team.includes(src.key)?src:null;
         if(K){const P=this.run.pity=this.run.pity||{},q=P[K.key]=P[K.key]||{food:0,water:0};const boost=((this.mods&&this.mods.supply)||1)*PK.s*(1+(K.luck||0)/200)*(1+[0,.15,.3][upgT(this.run,'forage')||0]);const kp=insP(K);   /* 0.12.104 Forager / Rain Catcher / Lucky Looter */
-          for(const kind of ['food','water']){const ch=Math.min(1,(.0085+.00105*q[kind])*boost*m*   /* 0.12.394 (Kyle): a little lower again (was 1% + 0.125% a miss) */   /* 0.12.344 (Kyle): halved again: 1% + 0.125% a miss (was 2% + 0.25%) */   /* 0.12.140 (Kyle: too much food and water): 1.2% + 0.15% a miss (was 2% + 0.3%) */((kp==='forager'&&kind==='food')||(kp==='raincatch'&&kind==='water')?2.5:hasPerk(K,'looter')?1.8:1));if(this.rng()<ch){q[kind]=0;this.loot.push({kind,x:e.x+(this.rng()*10-5),gy:e.gy,amt:1,t:0});}else q[kind]++;}}
+          for(const kind of ['food','water']){const ch=Math.min(1,(.0085+.00105*q[kind])*boost*m*   /* 0.12.394 (Kyle): a little lower again (was 1% + 0.125% a miss) */   /* 0.12.344 (Kyle): halved again: 1% + 0.125% a miss (was 2% + 0.25%) */   /* 0.12.140 (Kyle: too much food and water): 1.2% + 0.15% a miss (was 2% + 0.3%) */((hasIP(K,'forager')&&kind==='food')||(hasIP(K,'raincatch')&&kind==='water')?2.5:hasPerk(K,'looter')?1.8:1));if(this.rng()<ch){q[kind]=0;this.loot.push({kind,x:e.x+(this.rng()*10-5),gy:e.gy,amt:1,t:0});}else q[kind]++;}}
         else if(m>1&&this.rng()<.0125*m)this.loot.push({kind:this.rng()<.5?'water':'food',x:e.x+(this.rng()*10-5),gy:e.gy,amt:1,t:0});
         if(this.rng()<.04*m*((this.mods&&this.mods.parts)||1)*PK.p)this.loot.push({kind:'parts',x:e.x+(this.rng()*10-5),gy:e.gy,amt:1+(this.rng()<.5?1:0),t:0});}
       if(!this.demo&&(e.boss||e.elite)&&this.rng()<(e.boss?.25:.04))this.gainMed(e.x,(e.gy||this.G)-40);   /* 0.12.296 med supplies off elites and bosses */
@@ -5040,7 +5040,7 @@ const PCOL={void:'#b05cff',gat:'#ffd27a',buck:'#ffe0a0',skull:'#7dff9a',hex:'#c0
 // ======================================================================= RUN / PICKS (pure)
 /* 0.12.56: remember who is acting while an ability, proc or signature runs, so heals inside it count as theirs (Medicine Man) */
 for(const nm of ['cast','procs','basic','companion','callPal','sigArea','sigShot','sigMulti','sigChain','sigFront','sigMark','sigDrain']){const f=Game.prototype[nm];if(!f)continue;Game.prototype[nm]=function(h){const p=this._healBy;this._healBy=h&&h.key?h:p;try{return f.apply(this,arguments);}finally{this._healBy=p;}};}
-function newRun(team,slot){if(slot){{const seen={};for(const k of team){const H=slot.heroes&&slot.heroes[k];const p=H&&inspK(H.insp);if(!p)continue;if(seen[p])H.insp=null;else{seen[p]=1;H.insp=p;}}}   /* 0.12.580: one hero per player inspiration (the pick screen already stops doubles) */slot.gold=0;slot.parts=0;slot._stash=null;for(const k of team){const H=slot.heroes&&slot.heroes[k];if((((inspE(H&&H.insp)||{}).passives)||[]).includes('bankroll'))slot.gold+=50;const St=H&&(inspE(H.insp)||{}).stash;if(St){slot.gold+=St.gold||0;slot.parts+=St.parts||0;slot._stash=slot._stash||{food:0,water:0};slot._stash.food+=St.food||0;slot._stash.water+=St.water||0;}}}   /* 0.12.41 (Kyle): every new run starts broke: gold and spare parts reset to 0 */
+function newRun(team,slot){if(slot){{const seen={};for(const k of team){const H=slot.heroes&&slot.heroes[k];const p=H&&inspK(H.insp);if(!p)continue;if(seen[p])H.insp=null;else{seen[p]=1;H.insp=p;}}}   /* 0.12.580: one hero per player inspiration (the pick screen already stops doubles) */slot.gold=0;slot.parts=0;slot._stash=null;for(const k of team){const H=slot.heroes&&slot.heroes[k];if(slotHasIP(H,'bankroll'))slot.gold+=50;const St=H&&(inspE(H.insp)||{}).stash;if(St){slot.gold+=St.gold||0;slot.parts+=St.parts||0;slot._stash=slot._stash||{food:0,water:0};slot._stash.food+=St.food||0;slot._stash.water+=St.water||0;}}}   /* 0.12.41 (Kyle): every new run starts broke: gold and spare parts reset to 0 */
   if(slot){slot.partySize=3;team=team.slice(0,3);}
   const run={inspV:1,team:team.slice(),stage:1,prestige:0,score:0,xp:0,lv:0,pending:0,rerolls:1,heroes:{},bag:[]};
   if(slot&&slot.medKeep){run.med=Object.assign({},slot.medKeep);delete slot.medKeep;}   /* 0.12.298 (Kyle): med supplies survive a lost run */
@@ -5581,12 +5581,12 @@ function upgBase(run,id){const t=upgT(run,id);const h=run.haggle||0;return Math.
    Construction keeps its old price (double the listed tier price). */
 const FIXED_PRICE={still:[125,150,200,225]};   /* 0.12.252 (Kyle): the Still's camp-pick prices exactly */
 function upgPrice(run,id){if(FIXED_PRICE[id]){const p=FIXED_PRICE[id][upgT(run,id)];if(p!=null)return Math.round(p*UPG_MUL*(1-(run.haggle||0))/25)*25;}return Math.max(25,Math.round(upgBase(run,id)*.75/25)*25);}
-function resourcefulOf(s,run){return run.team.some(k=>{const H=s.heroes[k];return (((inspE(H&&H.insp)||{}).passives)||[]).includes('resourceful');});}
+function resourcefulOf(s,run){return run.team.some(k=>slotHasIP(s.heroes[k],'resourceful'));}
 function upgParts(run,id){return Math.ceil(upgPrice(run,id)/4);}function conBase(run,id){if(FIXED_PRICE[id]){const p=FIXED_PRICE[id][upgT(run,id)];if(p!=null)return Math.round(p*2*UPG_MUL*(1-(run.haggle||0))/25)*25;}return Math.max(25,Math.round(upgBase(run,id)*2/25)*25);}
 /* 0.12.93 (Kyle) Construction: build ANY available upgrade or tier, as many as you like in one camp, at double the pick price */
 function conList(run){return Object.keys(CAMP_UPG).filter(id=>{const t=upgT(run,id),U=CAMP_UPG[id];if(t>=U.tiers.length)return false;const nd=U.needs&&U.needs[t+1];return !nd||upgT(run,nd)>0;});}
 function conPrice(run,id){return conBase(run,id);}function conParts(run,id){return Math.ceil(conBase(run,id)/4);}
-function haggleOf(s,run){const n=run.team.filter(k=>{const H=s.heroes[k];return (((inspE(H&&H.insp)||{}).passives)||[]).includes('haggler');}).length;return n?.2:0;}   /* 0.12.46 (Kyle): 20% off, doesn't stack */
+function haggleOf(s,run){const n=run.team.filter(k=>slotHasIP(s.heroes[k],'haggler')).length;return n?.2:0;}   /* 0.12.46 (Kyle): 20% off, doesn't stack */
 /* back at camp after a cleared stage: the camp's own systems run once, then the player feeds whoever is still hungry */
 function campArrive(s,run){if(run.campAt===run.stage)return [];run.campAt=run.stage;const log=[];
   run.food=run.food||0;run.water=run.water||0;s.parts=s.parts||0;run.fed={};run.triageN=0;run.brewN=0;run.upgBought=0;run.picked=[];run.offers=campOffers(run);if(run.reroll!=null){if(run.reroll>0&&!(run.rerolls>=1))run.rerolls=1;delete run.reroll;delete run.rerollWait;}   /* 0.12.277 (Kyle): one shared reroll for camp offers and level-up picks; old saves fold their camp reroll in */   /* 0.12.188 (Kyle): one camp-pick reroll; after you use it, it comes back 2 camps later */run.scoutOffers=scoutRoll(run);run.scoutPick=null;
@@ -6339,7 +6339,13 @@ function treeTxt(k,n,cur){return n.parts.map(p=>p.tal&&p.tal.startsWith('fx:')?'
 function treeOf(k){return TREES[k]||null;}
 function treeNode(k,id){const T=TREES[k];if(!T)return null;for(const B of T)for(const n of B.nodes)if(n.id===id)return n;return null;}
 function treeInit(H){if(!H)return;const V=H.tk&&TREE6[H.tk]?7:5;if(H.treeV!==V){H.treeV=V;H.tree={};H.tal=[];H.offer=null;H.pts={};H.mast=0;H.mod6={};H.ab6={};}}   // 0.12.395: trees v3 (WoW-style), every point refunded
-function treeSpent(H){return Object.values(H.tree||{}).reduce((a,b)=>a+b,0)+(H.mast||0);}
+function treeSpent(H){return Object.values(H.tree||{}).reduce((a,b)=>a+b,0)+(H.mast||0)+(H.quirk?QUIRK6_COST:0);}
+/* 0.12.588 (Kyle) QUIRK module: once the mastery bar reaches QUIRK6_AT (Tier 5 opens), 1 talent point buys one of the old deck
+   inspiration passives for this hero. His own Player Inspiration's passives aren't offered (he already has them). */
+const QUIRK6_AT=22,QUIRK6_COST=1;
+function quirkOf(H){return H&&H.treeV&&H.quirk&&(H.mast||0)>=QUIRK6_AT&&INSP_PASSIVE[H.quirk]?H.quirk:null;}
+function quirkPool(H){const own=((inspE(H&&H.insp)||{}).passives)||[];return Object.keys(INSP_PASSIVE).filter(p=>!own.includes(p));}
+function slotHasIP(H,p){return !!H&&((((inspE(H.insp)||{}).passives)||[]).includes(p)||quirkOf(H)===p);}
 function treeBranchPts(k,H,bi){const T=TREES[k];if(!T)return 0;return T[bi].nodes.reduce((a,n)=>a+((H.tree||{})[n.id]||0),0);}
 function treePts(H){const per=H&&H.tk&&TREE6[H.tk]?2:1;return Math.min(TREE_MAXPTS*per,Math.max(0,((H.lvl||1)-1)*per));}
 /* returns '' when the tree is legal, otherwise the first reason it isn't */
@@ -6367,13 +6373,13 @@ function treeShape(nodes,v,bi,SEC){const S=v==='again'?'again':TREE_SHAPES[v];
       if(m){[n.row,m.row]=[m.row,n.row];[n.col,m.col]=[m.col,n.col];[n.id,m.id]=[m.id,n.id];break;}}}
   if(!S||S!=='again')treeShape(nodes,'again',bi,SEC);}
 function treeWhy(k,H,tr){return TREES[k]?tree6Why(k,H,tr,H.mast||0):'no tree';}   /* 0.12.578: v6 rules only */
-function tree6Bar(k,H,d){treeInit(H);const m=(H.mast||0)+d;if(m<0)return false;if(tree6Why(k,H,H.tree||{},m))return false;H.mast=m;return true;}
+function tree6Bar(k,H,d){treeInit(H);const m=(H.mast||0)+d;if(m<0)return false;if(tree6Why(k,H,H.tree||{},m))return false;H.mast=m;if(m<QUIRK6_AT&&H.quirk)H.quirk=null;return true;}   /* the quirk point comes back if the bar drops below its tick */
 function treeCanWhy(k,H,id){treeInit(H);const n=treeNode(k,id);if(!n)return 'unknown talent';const tr=Object.assign({},H.tree);tr[id]=(tr[id]||0)+1;return treeWhy(k,H,tr);}
 function treeCan(k,H,id){return !treeCanWhy(k,H,id);}
 function treeAdd(k,H,id){if(!treeCan(k,H,id))return false;H.tree[id]=(H.tree[id]||0)+1;return true;}
 function treeCanRemove(k,H,id){const r=(H.tree||{})[id]||0;if(!r)return false;const tr=Object.assign({},H.tree);tr[id]--;if(!tr[id])delete tr[id];return !treeWhy(k,H,tr);}
 function treeRemove(k,H,id){if(!treeCanRemove(k,H,id))return false;H.tree[id]--;if(!H.tree[id])delete H.tree[id];return true;}
-function treeReset(H){H.tree={};H.mast=0;H.mod6={};H.ab6={};}
+function treeReset(H){H.tree={};H.mast=0;H.mod6={};H.ab6={};H.quirk=null;}
 
 
 /*__EVENTS__*/
