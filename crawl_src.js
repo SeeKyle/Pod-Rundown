@@ -90,7 +90,7 @@ const CFG={
     const bi=Math.min(this.biomes.length-1,Math.floor((n-1)/this.stagesPerBiome)), b=this.biomes[bi];
     const P=prestige||0;
     return {n,biome:b,bi,boss:null,   /* 0.12.304 (Kyle): Harvest Knight and Hollow Wraith scrapped; every 5th stage has an Alpha zombie instead */   /* 0.12.84 (Kyle): no bosses for now (the table stays for later) */
-      len:1.25*1.5*820,   /* 0.12.415 (Kyle): every stage is the same length */   /* 0.12.407 (Kyle): one panel longer (4 -> 5); waves are placed as fractions of the length, so they spread out on their own */   // 5 stages per biome; each about 25% shorter than before
+      len:1.25*1.5*820+384,   /* 0.12.652 (Kyle): one full screen-frame longer (5 frames, was 4); the 10 waves spread over it on their own */   /* 0.12.415 (Kyle): every stage is the same length */   /* 0.12.407 (Kyle): one panel longer (4 -> 5); waves are placed as fractions of the length, so they spread out on their own */   // 5 stages per biome; each about 25% shorter than before
       rate:1.5*0.62*(1+0.3*P),   /* 0.12.415 (Kyle): spawn budget no longer grows per stage */   // spawn budget per second
       // 0.12.13 (Kyle): each stage ~10-20% harder on average (was ~25%): +8% enemy HP, +5% damage and +4% more enemies per stage
       //   = about 1.08*1.05*1.04 = +18% total threat per stage (plus the extra werewolves and strays).
@@ -148,7 +148,7 @@ const STYLE={
 const ORDER={melee:0,blade:.5,duo:1,gunner:1.5,ranged:2,caster:3};
 // walking pace per hero (px/s): heavy/armored/stone slow, light and quick ones faster
 /* 0.12.424 (Kyle) TFT-style ROLES. Each hero has one or two. The more of a role on the team (1/2/3), the bigger the bonus, and it goes to the WHOLE team. */
-const ROLE_OF={seekyle:['medic','handler','familia'],teeg:['ranger','support','exalted'],archer:['ranger','exalted','survivor'],painter:['arcane','handler','support'],gambler:['arcane','demolition','familia'],falconer:['ranger','handler','survivor'],edward:['builder','tech','familia'],knight:['defender','undead','berserker'],robot:['defender','tech','demolition'],cheez:['bruiser','exalted','familia'],soldier:['ranger','defender','survivor'],chibi:['bruiser','exalted','berserker'],jp:['ranger','support','familia'],druid:['support','arcane','medic'],flannel:['ranger','handler','demolition'],alchemist:['medic','undead','arcane'],cultist:['support','arcane','medic'],eng:['builder','tech','demolition'],shoshi:['tech','familia','support'],lumberjack:['bruiser','berserker','survivor'],bub:['undead','bruiser','berserker'],broodbot:['tech','handler','builder']};   /* 0.12.599 (Kyle): Tech folded into Machine; roles that were only there to make 3 were dropped (Tide_Warrior Medic, Alchemist Builder, Bub Support), Shoshi gets Support (Tech_Support). 3 roles a hero. 0.12.605 (Kyle): two new roles so the odd ones out get roles that fit them: Demolition (Warhound, Engineer, Undead_Alchemist, Flannel_Man) and Berserker (Crimson_Knight, Tide_Warrior, Lumber_Jack, Bub). 0.12.607: Machine folded into Tech, Arcane added, Druid and Cultist are Support/Arcane/Medic, Knight back to Undead */   /* 0.12.511 (Kyle): every hero has 3 roles */   /* 0.12.465: never more than 2 tags a hero */
+const ROLE_OF={seekyle:['medic','support','familia'],teeg:['ranger','support','exalted'],archer:['ranger','exalted','survivor'],painter:['arcane','handler','support'],gambler:['arcane','demolition','familia'],falconer:['ranger','handler','survivor'],edward:['builder','tech','familia'],knight:['defender','undead','berserker'],robot:['defender','tech','demolition'],cheez:['bruiser','exalted','familia'],soldier:['ranger','defender','survivor'],chibi:['bruiser','exalted','berserker'],jp:['ranger','support','familia'],druid:['support','arcane','medic'],flannel:['ranger','handler','demolition'],alchemist:['medic','undead','arcane'],cultist:['support','arcane','medic'],eng:['builder','tech','demolition'],shoshi:['tech','familia','support'],lumberjack:['bruiser','berserker','survivor'],bub:['undead','bruiser','berserker'],broodbot:['tech','handler','builder']};   /* 0.12.599 (Kyle): Tech folded into Machine; roles that were only there to make 3 were dropped (Tide_Warrior Medic, Alchemist Builder, Bub Support), Shoshi gets Support (Tech_Support). 3 roles a hero. 0.12.605 (Kyle): two new roles so the odd ones out get roles that fit them: Demolition (Warhound, Engineer, Undead_Alchemist, Flannel_Man) and Berserker (Crimson_Knight, Tide_Warrior, Lumber_Jack, Bub). 0.12.607: Machine folded into Tech, Arcane added, Druid and Cultist are Support/Arcane/Medic, Knight back to Undead */   /* 0.12.511 (Kyle): every hero has 3 roles */   /* 0.12.465: never more than 2 tags a hero */
 const ROLES={defender:{name:'Defender',icon:'🛡️',c:'#4a8aff',tiers:[{armor:3,guard:7},{armor:5,guard:10},{armor:6.5,guard:13}],txt:t=>`+${t.armor} armor. Guard: a hero under 35% HP gets a ${t.guard}% max-HP shield (once per 20s)`},   /* 0.12.510 (Kyle): regen swapped for Guard (everyone has base regen now) */
   bruiser:{name:'Bruiser',icon:'👊',c:'#ff7a4a',tiers:[{atk:2,ls:6},{atk:3,ls:8},{atk:4,ls:10}],txt:t=>`melee attacks hit +${t.atk} harder and have ${t.ls}% lifesteal`},
   ranger:{name:'Ranger',icon:'🏹',c:'#8ae03a',tiers:[{range:9,acc:4},{range:14,acc:6},{range:19,acc:7}],txt:t=>`+${t.range}% attack range, +${t.acc} accuracy`},
@@ -267,18 +267,42 @@ function isUndead(e){return !!((e.E&&e.E.undead)||(e.B&&e.B.undead)||(CFG.bosses
 // ---- 0.12.4 Headshots (Kyle): a shot that hits a body inside its MIDDLE box (the head box from the aim boxes, current pose) is a
 //   headshot: extra damage that stacks with crits (both multiply). Melee can't headshot.
 const HEADSHOT={mul:1.5};
-function isHead(tg,h){const B=aimBoxesOf(tg);return h>=B.mid[0]&&h<=B.mid[1];}   // % moved per accuracy point
+function isHead(tg,h){const B=aimBoxesOf(tg);return B.list?h>=B.head[1]&&h<=B.head[2]:h>=B.mid[0]&&h<=B.mid[1];}   // % moved per accuracy point
 function aimPose(tg){const B=AIM_BOXES[tg&&tg.type];if(!B)return null;
   if(B.tall&&tg.anim===1&&tg.animT>0&&tg.E){const f=1-tg.animT/(tg.E.animAtk||.3);if(f>.12&&f<.62)return B.tall;}return B;}
-function aimBoxesOf(tg){const B=aimPose(tg);if(B){const s=tg&&tg.E&&tg.E.aimScale;if(!s)return B;const S=a=>[a[0]*s,a[1]*s,a[2]];return {top:S(B.top),mid:S(B.mid),bot:S(B.bot)};}
+function aimBoxesOf(tg){if(tg&&!tg.key&&!tg.boss&&!tg.fly)return shootBoxes(tg);   /* 0.12.652: zombies use Kyle's shoot boxes */
+  const B=aimPose(tg);if(B){const s=tg&&tg.E&&tg.E.aimScale;if(!s)return B;const S=a=>[a[0]*s,a[1]*s,a[2]];return {top:S(B.top),mid:S(B.mid),bot:S(B.bot)};}
   const h=hbOf(tg).h*((tg&&tg.E&&tg.E.scale)||1);   // anyone without their own boxes (heroes too) uses the zombie's shape scaled to their height
   return {top:[1.065*h,1.85*h,40],mid:[.61*h,1.065*h,10],bot:[0,.61*h,50]};}
+/* 0.12.652 (Kyle) SHOOT BOXES, from his drawing. Every zombie a hero shoots at has stacked boxes; the shot picks a box by its %, then a
+   random spot inside it. Above the head = a clean miss (the shot flies on and may hit something behind). Numbers are at 25 accuracy.
+     STANDING (zombies and the like), top to bottom: 40% high miss, 30% just over the head, 5% HEAD, 15% body, 10% legs
+     CRAWLERS (werewolf):                            30% high miss, 30% over the back,   5% HEAD, 20% body, 15% legs
+     FLIERS (bats): 10% body (the only hit), 30% over it, 15% under it, 15% past one side, 30% past the other
+   Accuracy: every 2 points over 25 slides 0.33% from each box to the next better one (worst miss -> ... -> legs -> body -> HEAD),
+   every 2 under 25 slides it the other way. The head is always the best box, the body second. */
+const SHOOT_BOX={
+  stand:[['miss2',1.42,1.9,40],['miss1',1.0,1.42,30],['legs',0,.22,10],['body',.22,.76,15],['head',.76,1.0,5]],   // worst -> best; [name, low, high (x the body's height), %]
+  crawl:[['miss2',1.4,1.85,30],['miss1',1.0,1.4,30],['legs',0,.34,15],['body',.34,.78,20],['head',.78,1.0,5]],
+  fly:[['over',0,0,30],['sideB',0,0,30],['sideA',0,0,15],['under',0,0,15],['body',0,0,10]]};
+const SHOOT_BASE=25,SHOOT_STEP=.33/2;   // % slid per accuracy point
+function shootOdds(list,acc){const p=list.map(b=>b[3]);const k=SHOOT_STEP*((acc||0)-SHOOT_BASE);
+  if(k>=0){for(let i=0;i<p.length-1;i++){const a=Math.min(p[i],k);p[i]-=a;p[i+1]+=a;}}
+  else{for(let i=p.length-1;i>0;i--){const a=Math.min(p[i],-k);p[i]-=a;p[i-1]+=a;}}
+  return p;}
+function shootBoxes(tg){const crawl=tg.type==='werewolf'||(tg.E&&tg.E.crawler);const hb=HITBOX[tg.type]||{w:16,h:44};
+  const tall=tg.type==='werewolf'&&aimPose(tg)===AIM_BOXES.werewolf.tall;const H=(tall?66:hb.h)*((tg.E&&tg.E.scale)||1)*(tg.elite?1.1:1);
+  const L=SHOOT_BOX[crawl&&!tall?'crawl':'stand'],o={list:L.map(b=>[b[0],b[1]*H,b[2]*H,b[3]])};for(const b of o.list)o[b[0]]=b;
+  o.mid=o.head;o.bot=o.body;o.top=o.miss1;return o;}
 function aimOdds(B,acc){let t=B.top[2],b=B.bot[2],m=B.mid[2];const k=AIM_STEP*ACC_EFF*(acc||0);
   if(k>=0){const a=Math.min(t,k);t-=a;b+=a;const c=Math.min(b,k);b-=c;m+=c;}
   else{const a=Math.min(m,-k);m-=a;b+=a;const c=Math.min(b,-k);b-=c;t+=c;}
   return {top:t,mid:m,bot:b};}
-function reticleBox(tg,box,rng){const B=aimBoxesOf(tg);const [lo,hi]=B[box];return {h:lo+rng()*(hi-lo),off:0,lo,hi,box};}   // sure shots: no accuracy roll
+function reticleBox(tg,box,rng){const B=aimBoxesOf(tg);const bx=B[box];const lo=B.list?bx[1]:bx[0],hi=B.list?bx[2]:bx[1];return {h:lo+rng()*(hi-lo),off:0,lo,hi,box};}   // sure shots: no accuracy roll
 function reticle(acc,tg,dist,rng){const hb=hbOf(tg);const m=accTighten(acc);
+  if(tg&&!tg.key&&!tg.boss&&!tg.fly){const B=shootBoxes(tg),P=shootOdds(B.list,acc);let r=rng()*P.reduce((a,v)=>a+v,0),i=0;for(;i<P.length-1;i++){if(r<P[i])break;r-=P[i];}
+    const [box,lo,hi]=B.list[i];const hit=box==='head'||box==='body'||box==='legs';const h=lo+rng()*(hi-lo);const side=((rng()+rng()+rng())/1.5-1)*(hit?.75:1);
+    return {h,off:side*depthHalf(hb),lo:0,hi:B.list[0][2],box,odds:P};}   /* 0.12.652 Kyle's shoot boxes */
   const B=aimBoxesOf(tg),P=aimOdds(B,acc);let r=rng()*(P.top+P.mid+P.bot),box;
   box=r<P.top?'top':r<P.top+P.mid?'mid':'bot';const [lo,hi]=B[box];
   const h=lo+rng()*(hi-lo);
@@ -749,7 +773,7 @@ const BEHAVIOR={
 const INSP_LABEL={acc:['Accuracy',''],crit:['Crit chance','%'],critMul:['Crit damage','x'],dodge:['Dodge','%'],armor:['Armor',' pts'],stamina:['Stamina',''],luck:['Luck',''],xp:['XP gain','%'],
   kbRes:['Knockback resistance','%'],enMax:['Max energy',''],enRegen:['Energy regen','/s'],lifesteal:['Life steal','%'],move:['Move speed','%'],meleeDmg:['Melee damage','%'],rangedDmg:['Ranged damage','%'],
   meleeSpd:['Melee speed','%'],rangedSpd:['Ranged speed','%'],kb:['Melee knockback',''],cdr:['Cooldown reduction','%']};
-const INSP_HELP={cdr:'Every ability comes back that much faster (cooldown reduction tops out at 50%).',acc:'More shots land on the body and head instead of flying over (each point moves 0.25% of shots down a box).',
+const INSP_HELP={cdr:'Every ability comes back that much faster (cooldown reduction tops out at 50%).',acc:'Where your shots land on a zombie. At 25 accuracy: standing zombies 5% head, 15% body, 10% legs, the rest fly over; bats only 10% connect. Every 2 points over 25 slides 0.33% of shots toward a better box (head is best, then body); under 25 slides them the other way.',
   crit:'Higher chance for any hit to be a critical hit.',critMul:'Critical hits deal more damage.',dodge:'Chance for an enemy hit to miss him completely.',
   armor:'Takes less damage from every hit (each point = 2% less, up to 20 points).',stamina:'More max health (each Stamina = 5 HP).',luck:'Better odds of rare items and gold.',
   xp:'Levels up faster.',kbRes:'Gets shoved around less by heavy hits.',enMax:'Can store more energy for abilities.',enRegen:'Energy refills faster, so abilities come back sooner.',
@@ -870,15 +894,15 @@ CHAR.archer={name:'Yumi_Archer',role:'Bow Strike + Longbow',flatHp:0,stamina:14.
 // 0.12.9 Druid (Claude's starting numbers): a staff-wielding nature caster. Small nature bolts at range, a staff poke up close,
 //   and four abilities: two heals (one instant, one over time) and two nature attacks (thorns, a tornado).
 /* 0.12.615 (Kyle) the FALCONER: a hooded scavenger with a crossbow and his falcon, Talon (art from Kyle's sheet, rows rescaled to one size) */
-CHAR.falconer={name:'Falconer',role:'Crossbow + Falcon',flatHp:0,stamina:11,hpPerStamina:7,armorPts:7,dodge:.05,kbRes:.3,
-  melee:{dice:[1,8],flat:1,every:.9,reach:20,kb:14,hitAt:.25},
-  ranged:{dice:[1,12],flat:2,every:1.05,range:260,clip:0,reload:0,pellets:1,anim:.6,releaseAt:.4},
+CHAR.falconer={name:'Falconer',role:'Crossbow + Falcon',flatHp:0,stamina:10,hpPerStamina:7,armorPts:6,   /* 0.12.652 (Kyle): ~12% less tough (was 11 / 7) */dodge:.05,kbRes:.3,
+  melee:{dice:[1,7],flat:1,every:1.05,reach:20,kb:14,hitAt:.25},   /* 0.12.652 (Kyle): ~12% less damage, slower (was 1d8, .9) */
+  ranged:{dice:[1,10],flat:2,every:1.25,range:260,   /* 0.12.652 (Kyle): ~12% less damage, slower (was 1d12, 1.05) */clip:0,reload:0,pellets:1,anim:.6,releaseAt:.4},
   acc:20,walkPenalty:8,crit:.1,critMul:1.9,luck:16,xp:0,run:2,turn:.22,enMax:100,enRegen:4.6,
-  abilities:[{id:'talon',name:'Talon_the_Falcon',passive:1,dice:[2,4],cd:3.2,hp:45,respawn:18,range:170,mark:.12,markT:4,bleed:4},   // his falcon: flies with him, dives a zombie every few seconds (marks it and makes it bleed); can be clawed down, comes back 18s later
-    {id:'dive',name:'Talon_Dive',en:32,cd:12,n:3,dice:[2,6],stun:.5,range:200},   // Talon dives 3 zombies in a row, harder, each one stunned
-    {id:'pbolt',name:'Piercing_Bolt',en:36,cd:11,dice:[2,6],range:260,pierce:3,kb:10},
+  abilities:[{id:'talon',name:'Talon_the_Falcon',passive:1,dice:[2,4],cd:6,   /* 0.12.652 (Kyle): a real cooldown between dives (was 3.2s); Talon can't be hurt (no HP / respawn) */range:170,mark:.12,markT:4,bleed:4},   // his falcon: flies with him, dives a zombie every few seconds (marks it and makes it bleed); can be clawed down, comes back 18s later
+    {id:'dive',name:'Talon_Dive',en:32,cd:12,n:3,dice:[2,5],stun:.5,range:200},   // Talon dives 3 zombies in a row, harder, each one stunned
+    {id:'pbolt',name:'Piercing_Bolt',en:36,cd:11,dice:[2,5],range:260,pierce:3,kb:10},
     {id:'netbolt',name:'Net_Bolt',en:28,cd:14,r:36,root:1.6,dice:[1,6],range:240},   // 0.12.630 module pick: a weighted net that pins a pack in place
-    {id:'twinbolt',name:'Twin_Bolts',en:26,cd:9,dice:[2,6],range:260},   // module pick: two bolts at two different zombies
+    {id:'twinbolt',name:'Twin_Bolts',en:26,cd:9,dice:[2,5],range:260},   // module pick: two bolts at two different zombies
     {id:'hood',name:'Hooded_Strike',passive:1,slow:.25},   // module pick: Talon's dives also slow
     {id:'keen',name:'Keen_Eye',passive:1,amp:.15}]};   // module pick: he hits marked zombies harder   // a heavy bolt down his lane that goes through everything in its path
 const GAMB_K=.27;   /* 0.12.628 balance: the Gambler's area blasts hit many zombies at once, so each hit is trimmed */
@@ -897,14 +921,14 @@ CHAR.gambler={name:'The_Gambler',role:'Lucky Coins + Slot Machine',flatHp:0,stam
     {id:'houseedge',name:'House_Edge',passive:1,ch:.3,en:6}]};   // module pick: while he's on a streak, his kills can pay back energy   // an ability-slot pick: two big dice that explode for their pips; doubles explode twice
 /* 0.12.616 (Kyle) the PAINTER: a summoner who paints allies to fight for her (free sprite sheet; her hurt and falling death are built from her idle) */
 CHAR.painter={name:'The_Painter',role:'Paintbrush + Paint Flick',flatHp:0,stamina:8,hpPerStamina:7,armorPts:4,dodge:.06,kbRes:.25,
-  melee:{dice:[1,6],flat:1,every:.9,reach:20,kb:10,hitAt:.3},
-  ranged:{dice:[1,8],flat:1,every:1.0,range:220,clip:0,reload:0,pellets:1,anim:.5,releaseAt:.3},
+  melee:{dice:[1,6],flat:1,every:1.1,reach:20,kb:10,hitAt:.3},   /* 0.12.652 (Kyle): slower (was .9) */
+  ranged:{dice:[1,8],flat:1,every:1.25,range:220,   /* 0.12.652 (Kyle): slower (was 1.0) */clip:0,reload:0,pellets:1,anim:.5,releaseAt:.3},
   acc:18,walkPenalty:6,crit:.08,critMul:1.8,luck:18,xp:0,run:2,turn:.22,enMax:100,enRegen:4.8,
   abilities:[{id:'paintally',name:'Living_Portrait',en:34,cd:16,dur:9,mirror:.15,slow:.3},
-    {id:'snappy',name:'Sketch_Snappy!',en:38,cd:30,heal:.4,hp:35,dice:[2,4],every:1.5,reach:26,slow:.4},   // 0.12.617 (Kyle): paints Snappy, a three-headed snapping plant that bites, slows and soaks hits until it wilts   // paints a rainbow copy of a teammate that fights for 9s at 50% of their swing; it drips into a sticky puddle when it's done
+    {id:'snappy',name:'Sketch_Snappy!',en:38,cd:30,heal:.4,hp:24,   /* 0.12.652 (Kyle): less tanky (was 35) */dice:[2,4],every:1.5,reach:26,slow:.4},   // 0.12.617 (Kyle): paints Snappy, a three-headed snapping plant that bites, slows and soaks hits until it wilts   // paints a rainbow copy of a teammate that fights for 9s at 50% of their swing; it drips into a sticky puddle when it's done
     {id:'splash',name:'Color_Splash',en:24,cd:8,dice:[2,6],r:55,slow:.25,slowT:2},   // a sweeping brush stroke: a wave of paint in front of her (magic) that slows
     {id:'partillery',name:'Paint_Artillery',en:40,cd:18,r:55,dice:[2,4],slow:.2,drops:4,range:230},   // 0.12.620 (Kyle) an ability-slot pick: lobs a big paint block high in the air; it splats over a wide area and its droplets become paint slimes
-    {id:'muse',name:'Muse',passive:1,ch:.15,icd:.6,dmg:[1,2],cap:6,heal:.12,buff:.15,buffT:5,life:10,spd:12},
+    {id:'muse',name:'Muse',passive:1,ch:.15,icd:.6,dmg:[1,2],cap:6,heal:.05,   /* 0.12.652 (Kyle): slimes heal Snappy! 5% (was 12%) */buff:.15,buffT:5,life:10,spd:12},
     {id:'still',name:'Still_Life',en:30,cd:16,r:50,stun:1.3,dice:[1,4],range:210},   // 0.12.630 module pick: paints a frame around a pack that freezes it
     {id:'wetcanvas',name:'Wet_Canvas',passive:1,slow:.15,slowT:2}]};   // module pick: her paint flicks leave zombies sticky   // 0.12.619 (Kyle): her hits can fling off a droplet that becomes a little paint slime; it inches to her nearest paint summon and merges in: heals it a little and pumps it up (+15% damage and attack speed for 5s)
 
@@ -1275,8 +1299,17 @@ function giveCozy(o){o.cozyT=Math.max(o.cozyT||0,COZY.dur);}
 /* 0.12.64 (Kyle): proximity zone shared by Proximity_Bomb and the enemy rust mines: half-width w0 in its own lane, w1 one lane up or down */
 var DEFUSE_D=12;   /* 0.12.156: where a defuser stands, world px left of the mine (tested for a safe sweet spot) */
 function inSmoke(g,x,gy){return (g.clouds||[]).some(S=>S.A&&S.A.rev&&Math.abs(S.x-x)<S.r&&Math.abs((S.gy)-(gy!=null?gy:g.G))<14);}   /* 0.12.199 inside the Soldier's smoke */
-const SG_SENSE=52;   /* 0.12.651 (Kyle): goes off from further out (was 42) */
-const TRAP_DMG=1.5;   /* 0.12.651 (Kyle): heroes have more HP since the stat changeover, so enemy mines, cluster bomblets and tripwire shotguns hit 50% harder */   /* 0.12.203: shotgun trap sensor reach, world px (125 screen px) */
+const SG_SENSE=46;   /* 0.12.652 (Kyle): a touch smaller sensor (138 screen px; was 52) */   /* 0.12.651 (Kyle): goes off from further out (was 42) */
+const TRAP_DMG=1;   /* 0.12.652: Kyle gave exact numbers for each trap, so no blanket multiplier */
+/* 0.12.652 (Kyle) enemy trap numbers, world px (screen px / 3):
+   (Kyle's sizes are the full width across, so the radius is half: world radius = screen width / 6)
+   RUST_MINE  250 wide blast (radius 41.7), 4d8, goes off when a hero comes within a 115-wide zone (19.2 either side) in its lane
+   CLUSTER    200 wide blast (radius 33.3), 3d6, then 6 bomblets land at random, each 125 wide (20.8) for 2d4; 95-wide trigger (15.8)
+   SHOTGUN    10 pellets, 2d4 each, every pellet that hits also bleeds 20 over 6s
+   GRENADE    a tripwire launcher: lobs one grenade back at whoever crossed it, the Engineer's grenade (75 blast, 3d6, rolls and blows)
+   Every trap pings (a pin being pulled) and goes off about 0.35-0.5s after it's tripped, so whoever tripped it can wander in closer. Once the team has SPOTTED one they step
+   carefully: it only goes off if someone walks right onto it (9 in lane / 4.5 next lane). */
+const TRAP_ZONE={rust:{w0:19.2,w1:11.5},cluster:{w0:15.8,w1:9.5}};   /* 0.12.651 (Kyle): heroes have more HP since the stat changeover, so enemy mines, cluster bomblets and tripwire shotguns hit 50% harder */   /* 0.12.203: shotgun trap sensor reach, world px (125 screen px) */
 function bombTrig(g,x,gy,Z,who){Z=Z||{w0:6.7,w1:3.3};for(const e of (who||g.enemies)){if(e.dead||e.fly||e.rush)continue;   /* 0.12.201: JP mid-Familia-dash triggers nothing */const ex=e.key?g.heroX(e):e.x,dz=Math.abs(((e.gy!=null?e.gy:g.G))-gy),dx=Math.abs(ex-x)-(e.boss?e.w*.5:0);
     if((dz<=3.5&&dx<=Z.w0)||(dz>3.5&&dz<=11.5&&dx<=Z.w1))return e;}return null;}
 function dynMv(h){let m=1-(h.hunger>0?HUNGER.spd[h.hunger]:0);if(h.key==='jp'&&!(h.highT>0)&&(h.soberT||0)>10)m-=.1;if(h.gritT>0)m+=h.gritMv||0;if(h.cozyT>0)m+=.1;if(h.hearthC)m+=.1;if(h.hdT>0)m+=.2;return m*(h.evMv||1);}
@@ -2008,7 +2041,7 @@ class Game{
   spawnEnemy(type,opt,noStage){
     const E=CFG.enemies[type];const st0=this.st;const elite=false;
     let st=st0;if(UNLOCK_ORDER.includes(type)&&!this.demo&&!(type==='werewolf'&&(this.wxK==='fullmoon'||this.wxK==='bloodmoon'))){const n=st0.n||1;const U=this.run?runUnlocks(this.run)[type]:null;const k=noStage||U==null?0:Math.max(0,n-U);const f=stageHpM(k+1)/stageHpM(n);st=Object.assign({},st0,{hpMul:st0.hpMul*f,n:k+1});}   /* 0.12.306 (Kyle): specialty zombies get no +3%/stage until unlocked, then scale from the unlock stage; Alphas never stage-scale */   /* 0.12.87 (Kyle): no elite zombies for now (was 7% +1% a stage) */
-    const hp=Math.max(1,Math.round(E.hp*st.hpMul*ENEMY_HP))*(elite?2.6:1);   /* 0.12.103: zombies trimmed with hero damage so fights take as long as before */
+    const hp=Math.max(1,Math.round((E.hp+ZOMBIE_HP_ADD)*st.hpMul*ENEMY_HP))*(elite?2.6:1);   /* 0.12.652 (Kyle): every zombie +5 max life before stage scaling */   /* 0.12.103: zombies trimmed with hero damage so fights take as long as before */
     const e={type,E,stFlat:this.demo?0:STAGE_FLAT(st0.n),x:this.W+10+this.rng()*20,y:E.fly?this.G-100+this.rng()*30:this.G,hp,max:hp,dmg:(E.dmg||(E.dmgDie/2+.5)*(1+ZDIE_ADD))*st.dmgMul*(elite?1.5:1),dmgMul:st.dmgMul*(elite?1.5:1),skin:E.skins?E.skins[Math.floor(this.rng()*E.skins.length)]:type,atkT:this.rng()*.5,
       walkT:this.rng(),anim:0,animT:0,slow:0,slowT:0,stun:0,burn:0,burnT:0,shred:0,elite,armorPts:(E.armorPts||0),fly:!!E.fly,ranged:!!E.ranged,acc:E.acc||0,hitFlash:0,phase:this.rng()*6,target:null};
     if(opt)Object.assign(e,opt);e.elite=false;if(this.evm&&!this.demo){if(this.evm.zdmg!==1){e.dmg*=this.evm.zdmg;e.dmgMul*=this.evm.zdmg;}if(this.evm.zspd!==1){e.E=Object.create(e.E);e.E.spd*=this.evm.zspd;}}   /* 0.12.325 events */   /* 0.12.142 (Kyle): no elites at all (the leftover elite:'roll' made every wave zombie secretly elite); only promoted Nemeses are different */
@@ -2078,7 +2111,7 @@ class Game{
      if(ip.includes('deathtouch')&&!e.boss&&!e.bossForm&&!e.nem&&this.rng()<.05){amt=Math.max(amt,e.hp*20);opt._dt=1;this.text(e.x,e.y-50,'DEATHTOUCH','#7dff6a');}}   /* 7% to kill any non-boss outright */
     if(opt.fire&&this.pools&&this.pools.length){for(const P of this.pools)if(!(P.fire>0)&&e.x>=P.x0&&e.x<=P.x1&&Math.abs((e.gy!=null?e.gy:this.G)-P.gy)<P.dz)this.lightPool(P);}
     {const DM=this.roles&&this.roles.demolition&&!opt.raw&&(opt.blast||opt.fire)?this.roles.demolition.t:null;if(DM)amt*=1+DM.dmg/100;const BH=o0B(src);if(BH&&BH.key==='gambler'&&BH.gStreak>0&&amt>0&&!opt.dot){const SK=((BH.base&&BH.base.char&&BH.base.char.abilities)||[]).find(x=>x.id==='streak');if(SK)amt*=1+SK.dmg*BH.gStreak;}   /* 0.12.628 Lucky_Streak */if(BH&&BH.key==='falconer'&&e.markT>0&&amt>0&&!opt.dot){const KE=((BH.base&&BH.base.char&&BH.base.char.abilities)||[]).find(x=>x.id==='keen');if(KE)amt*=1+KE.amp;}   /* 0.12.630 Keen_Eye */if(BH&&BH.key==='painter'&&src===BH&&!opt.raw&&!opt.dot&&!opt.slime&&!opt.snap&&!opt.blast&&amt>0){const MU=((BH.base&&BH.base.char&&BH.base.char.abilities)||[]).find(x=>x.id==='muse');if(MU&&this.t>=(BH.museCd||0)&&this.rng()<MU.ch&&(this.pslimes||[]).filter(p=>p.owner===BH).length<(MU.cap||6)){BH.museCd=this.t+(MU.icd||.6);   /* 0.12.619 Muse: a paint droplet flies off and becomes a little paint slime */
-       (this.pslimes=this.pslimes||[]).push({owner:BH,M:MU,x:e.x,gy:e.gy!=null?e.gy:this.G,h:14,vh:55+this.rng()*30,vx:(this.rng()-.5)*50,ph:'fly',t:0,col:Math.floor(this.rng()*5),face:1});}}if(BH&&this.roles&&this.roles.arcane&&!opt.raw&&(opt.magic||(BH.abMagic&&!opt.ranged&&Object.keys(opt).filter(x=>x!=='fr').length>0)))amt*=1+this.roles.arcane.t.dmg/100;   /* 0.12.607 Arcane */
+       {const bf=BH.face||1;(this.pslimes=this.pslimes||[]).push({owner:BH,M:MU,x:this.heroX(BH)+bf*11,gy:(BH.gy||this.G)+(this.rng()-.5)*3,h:18,vh:20+this.rng()*20,vx:bf*(8+this.rng()*14),   /* 0.12.652 (Kyle): it drips off her brush, just in front of her (was where the shot landed) */ph:'fly',t:0,col:Math.floor(this.rng()*5),face:1});}}}if(BH&&this.roles&&this.roles.arcane&&!opt.raw&&(opt.magic||(BH.abMagic&&!opt.ranged&&Object.keys(opt).filter(x=>x!=='fr').length>0)))amt*=1+this.roles.arcane.t.dmg/100;   /* 0.12.607 Arcane */
      if(BH&&BH.berK>0&&this.roles&&this.roles.berserker&&!opt.magic&&!opt.raw)amt*=1+this.roles.berserker.t.dmg/100*BH.berK;   /* 0.12.605 Berserker rage (physical only) */
      amt=mitigate(e,amt,opt.type,DM?DM.pen/100:0);} if(e.shred>0)amt*=1.2;if(e.markT>0)amt*=1+(e.markAmp||.25);   // Pinning_Shot mark
     if(src&&src.pExec&&e.hp<e.max*.3)amt*=1+src.pExec/100;   /* 0.12.396 Executioner-style talents */
@@ -2489,7 +2522,8 @@ class Game{
      Poise: heroes 0.30 + 0.012 per VIT, zombies 0.35 (Alphas 0.9, bosses 1.4). */
   stagAdd(u,amt,w,hero){if(!(amt>0)||!u||u.dead||(u.stagImm>this.t))return;const mx=u.max||1;
     const poise=(u.poiseMul||1)*(hero?(u.pet?.3:.3+.012*statEff((u.st6&&u.st6.VIT)||8)):u.boss?1.4:u.bossForm?.9:((u.E&&u.E.poise)||.35));
-    u.stag=(u.stag||0)+amt*w/(mx*poise);u.stagLast=this.t;if(u.stag<1)return;u.stag=0;u.stagImm=this.t+2;const d=u.boss?.25:.5;
+    const once=u.stagN!=null&&u.stagN===((this.st&&this.st.n)||0)?.5:1;   /* 0.12.652 (Kyle): once staggered, it builds 50% slower (for the rest of the stage) */
+    u.stag=(u.stag||0)+amt*w*once/(mx*poise*2);   /* 0.12.652 (Kyle): thresholds twice as big */u.stagLast=this.t;if(u.stag<1)return;u.stag=0;u.stagImm=this.t+2;u.stagN=(this.st&&this.st.n)||0;const d=u.boss?.25:.5;
     if(hero){u.pauseT=Math.max(u.pauseT||0,d);u.mT=0;u.rT=0;u.stagT=this.t+d;this.text(u.pet?u.x:this.heroX(u),(u.gy||this.G)-58,'STAGGERED','#ffb060');}
     else{u.stun=Math.max(u.stun||0,d);this.text(u.x,(u.y||this.G)-38,'STAGGER','#ffe060');}
     this.pfx({s:'status',st:'stun',src:u,x:u.pet||!hero?u.x:this.heroX(u),life:d,c:'#ffb060'});}
@@ -2588,7 +2622,9 @@ class Game{
     p.aimed=true;p.gy=h.gy!=null?h.gy:this.G;p.h=(h.fly?(this.G-h.y)/UNIT_SCALE:(h.key&&HERO_HB[h.key]?(MUZZLE[h.key]||[0,14])[1]/UNIT_SCALE:28))+(h.perch?(h.leapH||0)*.6/UNIT_SCALE:0);const air=tg.fly&&!tg.boss;const flyH=air?(p.gy-this.flyY(tg))/UNIT_SCALE:0;   /* 0.12.394: aim at where the flier is DRAWN */
     const tx=tg.boss?tg.x-tg.w*.5:(tg.key?this.heroX(tg):tg.x);p.dir=tx>=p.x?1:-1;const dist=Math.abs(tx-p.x);
     if(air){let fh=flyH;if(tg.vx!=null){const T=dist/Math.max(60,p.spd||160),lx=tg.vx*T*.85,ly=(tg.vy||0)*T*.6;p.dist=Math.max(14,Math.abs(tx+lx-p.x));fh=(p.gy-this.flyY(tg)-ly*UNIT_SCALE)/UNIT_SCALE;}   /* 0.12.206 (Kyle): shooters lead moving fliers a little, by how fast they're going */
-      p.aimH=rollAirAim((h.acc||0)+(h._accBonus||0),this.rng,fh);p.tgy=p.gy;}
+      if(h.key){const P=shootOdds(SHOOT_BOX.fly,(h.acc||0)+(h._accBonus||0)),hbF=HITBOX[tg.type]||{w:16,h:16},hh=hbF.h/2;let r=this.rng()*P.reduce((a,v)=>a+v,0),i=0;for(;i<P.length-1;i++){if(r<P[i])break;r-=P[i];}
+        const box=SHOOT_BOX.fly[i][0];p.aimH=box==='over'?fh+hh+2+this.rng()*8:box==='under'?fh-hh-2-this.rng()*8:fh+(this.rng()-.5)*hh*1.2;if(box==='sideA'||box==='sideB'){p.airMiss=tg;p.tgyOff=(box==='sideA'?-1:1)*(2+this.rng()*2);}}   /* 0.12.652 (Kyle) flier shoot boxes; a side miss passes just in front of / behind it */
+      else p.aimH=rollAirAim((h.acc||0)+(h._accBonus||0),this.rng,fh);p.tgy=p.gy+(p.tgyOff||0);}
     if(air){const rise=(p.aimH-(p.h0==null?p.h:p.h0))*UNIT_SCALE;if(rise>0&&(p.dist||dist)<rise*.9)p.dist=rise*.9;}   /* 0.12.394 (Kyle): shots into the air go up on a diagonal, never straight up first */
     else if(tg.boss){p.aimH=rollAimHeight((h.acc||0)+(h._accBonus||0),this.rng);p.tgy=tg.gy!=null?tg.gy:this.G;}
     else{const fogP=this.fog?Math.round(16*this.fogAt(tx)):0;   /* 0.12.523 shooting into fog */const R=h._forceBox?reticleBox(tg,h._forceBox,this.rng):reticle((h.acc||0)+(h._accBonus||0)-fogP,tg,dist,this.rng);p.aimH=R.h;p.tgy=(tg.gy!=null?tg.gy:this.G)+R.off;}
@@ -2818,7 +2854,7 @@ class Game{
       this.pfx({s:'bloom',x:SQ.x,y:SQ.gy,r:14,life:.7,c:'#4ad86a'});this.pfx({s:'motes',x:SQ.x,y:SQ.gy,life:.8,c:'#7dff9a',plus:1});this.text(SQ.x,SQ.gy-34,'TOUCH-UP!','#4ad86a');}
     if(SN&&T.snappy<=0&&en>=SN.en&&!SQ){const near=live.filter(e=>!e.fly&&Math.abs(e.x-hx)<180).sort((a,b)=>Math.abs(a.x-hx)-Math.abs(b.x-hx));
       if(near.length>=2){h.en-=SN.en;T.snappy=SN.cd*(1-(h.cdr||0));this.abilXp(h,SN);h.paintT=.7;h.face=near[0].x>hx?1:-1;const sx=hx+h.face*22;const mx=(1+.04*((h.lvl||1)-1));const SC=this.sumScale(h);
-        (this.snaps=this.snaps||[]).push({owner:h,A:SN,SC,x:sx,gy,face:h.face,hp:SN.hp*mx+SC.hp,max:SN.hp*mx+SC.hp,t:0,life:1e9,atkT:.25,anim:'idle',animT:0,tgt:null,dying:0});
+        (this.snaps=this.snaps||[]).push({owner:h,A:SN,SC,x:sx,gy,face:h.face,hp:SN.hp*mx+SC.hp*.5,max:SN.hp*mx+SC.hp*.5,   /* 0.12.652: half the VIT bonus (was full) */t:0,life:1e9,atkT:.25,anim:'idle',animT:0,tgt:null,dying:0});
         this.text(hx,gy-56,'SNAPPY!','#4ad86a');this.ev('whoosh',{});}}
     /* 0.12.620 (Kyle) Paint_Artillery: a big paint block lobbed high at the thickest crowd; splat + droplet slimes */
     const PA2=A('partillery');if(T.partillery==null)T.partillery=5;if(PA2&&T.partillery<=0&&en>=PA2.en){let best=null,bn=0;for(const e of live){if(e.fly||Math.abs(e.x-hx)>PA2.range)continue;const n=live.filter(o=>!o.fly&&Math.abs(o.x-e.x)<PA2.r*.8&&Math.abs((o.gy!=null?o.gy:this.G)-(e.gy!=null?e.gy:this.G))<16).length;if(n>bn){bn=n;best=e;}}
@@ -2831,9 +2867,9 @@ class Game{
           for(const c of ['#ff4a6a','#ffd23a','#4ad86a','#4aa8ff','#c04aff'])this.pfx({s:'streak',x:x2+d*6,y:gy-14,x1:x2+d*SP.r,y1:gy-14+(this.rng()-.5)*14,life:.35,c});this.text(x2,gy-56,'COLOR SPLASH!','#ffd23a');});}}}
   falcStep(h,dt){const C=(h.base&&h.base.char)||CHAR.falconer,A=id=>(C.abilities||[]).find(a=>a.id===id);const TA=A('talon');if(!TA)return;
     const hx=this.heroX(h),gy=h.gy||this.G;let F=h.falc;const am=(h.atk||1)/((h.base&&h.base.atk)||1);
-    if(!F){F=h.falc={x:hx-12,y:gy-34,hp:0,max:0,st:'fly',t:0,cd:1.5,flur:0,face:1,deadT:0,hit:0};F.SC=this.sumScale(h);F.max=F.hp=TA.hp*(1+.04*((h.lvl||1)-1))+F.SC.hp*.6;}
+    if(!F){F=h.falc={x:hx-12,y:gy-34,hp:0,max:0,st:'fly',t:0,cd:1.5,flur:0,face:1,deadT:0,hit:0};F.SC=this.sumScale(h);F.max=F.hp=1;}
     const T=h.fcT=h.fcT||{dive:4,pbolt:3};for(const k in T)if(T[k]>0)T[k]-=dt;if(h.boltT>0)h.boltT-=dt;if(F.hit>0)F.hit-=dt;
-    if(!h.alive&&F.st!=='dead'){F.st='dead';F.t=0;F.vy=-30;F.deadT=TA.respawn;}
+    if(!h.alive&&F.st!=='dead'){F.st='dead';F.t=0;F.vy=-30;F.deadT=1.5;}   /* 0.12.652: he only lands while the Falconer is down, and is back 1.5s after he's up */
     F.t+=dt;const live=this.enemies.filter(e=>!e.dead&&e.x<this.W+4&&e.x>-4);
     const hoverX=hx-(h.face||1)*11+Math.sin(this.t*1.7)*8,hoverY=gy-34+Math.cos(this.t*2.3)*4;
     if(F.st==='dead'){F.vy=(F.vy||0)+260*dt;F.y=Math.min(gy-2,F.y+F.vy*dt);F.deadT-=dt;
@@ -2850,8 +2886,7 @@ class Game{
         if(k>=1){const DV=F.flur>0?A('dive'):null;const SC=F.SC||{flat:0,dmg:1,spd:1,dr:1};const dmg=(this.rollDice(DV?DV.dice:TA.dice)+SC.flat)*am*SC.dmg;this.hitEnemy(tg,dmg*(F.buffT>0?1+(F.buff||0):1),h,{falcon:1,kb:4,sure:1,summon:1,sumRef:F});
           if(!tg.dead){tg.markT=Math.max(tg.markT||0,TA.markT);tg.markAmp=Math.max(tg.markAmp||0,TA.mark);{const HS2=A('hood');if(HS2&&!tg.boss){tg.slow=Math.max(tg.slow||0,HS2.slow);tg.slowT=Math.max(tg.slowT||0,TA.markT);}}if(TA.bleed)this.addBleed(tg,TA.bleed*am,3);if(DV&&DV.stun)tg.stun=Math.max(tg.stun||0,DV.stun);}
           this.fx.push({k:'spark',x:tx,y:ty,t:0,c:'#e8e0d0'});this.fx.push({k:'spark',x:tx,y:ty+3,t:0,c:'#c0202c'});
-          if(!tg.dead&&this.rng()<.3){F.hp-=(tg.dmg||3)*.6*((F.SC&&F.SC.dr)||1);F.hit=.2;   /* clawed on the way down */
-            if(F.hp<=0){F.st='dead';F.t=0;F.vy=-40;F.deadT=TA.respawn;this.text(F.x,gy-60,'TALON IS DOWN','#ff8a8a');return;}}
+          /* 0.12.652 (Kyle): Talon can't be hurt any more (nothing could catch him anyway) */
           F.st='rise';F.t=0;F.x1=F.x;F.y1=F.y;if(F.flur>0)F.flur--;else F.cd=TA.cd*(1-(h.cdr||0))/((F.SC&&F.SC.spd)||1)/(F.buffT>0?1+(F.buff||0):1);}}}
     else if(F.st==='rise'){const k=Math.min(1,F.t/(F.flur>0?.32:.5));F.x=F.x1+(hoverX-F.x1)*k;F.y=F.y1+(hoverY-F.y1)*k;if(k>=1){F.st='fly';F.t=0;if(F.flur>0)F.cd=0;}}
     if(!h.alive||h.bwork||h.mgMan)return;const en=h.en||0;
@@ -3251,7 +3286,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
       if(!this.demo&&!this.supplyDrop&&this.run&&upgT(this.run,'radio')>=2&&this.dist>=this.st.len*.5){this.supplyDrop=1;const gy=LANES[1]||this.G;for(const [k,dx] of [['food',0],['water',8],['parts',16]])this.loot.push({kind:k,x:this.W-14+dx,gy,amt:k==='parts'?2:1,t:0});this.text(this.W-40,gy-50,'📻 SUPPLY DROP','#a6ff2e',true);for(const h of this.alive())if(!h.pet&&Math.random()<.4)Comms.bubble(this,h,Comms.pick(['Radio says supplies incoming!','Care package!','Grab the drop!']));}   /* 0.12.246 Radio Shack II */
       if(this.evm&&this.evm.ambush&&!this.ambushDone&&!this.demo&&this.dist>20){this.ambushDone=1;const n=4+2*this.evm.ambush+Math.floor((this.st.n||1)/4);for(let i=0;i<n;i++)this.spawnEnemy('zombie',{x:i%3===0?-12-this.rng()*14:this.W+10+this.rng()*30});this.text(this.W*.5,this.G-90,'AMBUSH!','#ff5a3a');for(const h of this.alive())Brain.panic(this,h,'alarm');}   /* 0.12.325 event: ambush from both sides */
       if(this.trickleT==null&&scroll>0)this.trickleT=trickleEvery(this.st.n);
-      if(this.trickleT!=null){this.trickleT-=dt;if(this.trickleT<=0){this.trickleT+=7;if(this.enemies.filter(e=>!e.dead).length<24)this.spawnEnemy(this.pickType(),{x:this.W+10+this.rng()*22,elite:'roll',stray:1});}}   /* 0.12.413 (Kyle): back to 1 every 7s, and it can be any type */
+      if(this.trickleT!=null){this.trickleT-=dt;if(this.trickleT<=0){this.trickleT+=7;if(this.enemies.filter(e=>!e.dead).length<24)for(let ti=0;ti<2;ti++)this.spawnEnemy(this.pickType(),{x:this.W+10+ti*14+this.rng()*22,elite:'roll',stray:1});   /* 0.12.652 (Kyle): 2 per trickle (was 1) */}}   /* 0.12.413 (Kyle): back to 1 every 7s, and it can be any type */
       const C0=this.clusters[0];
       if(C0&&this.dist>=C0.at){if(!C0.alerted){C0.alerted=1;const rt=!this.demo&&this.run?upgT(this.run,'radio'):0,first=!this.radioFirst;this.radioFirst=1;if(rt>=2||rt>=1&&first)for(const h of this.alive())if(!h.pet){if(!(h.alertT>0))h.acc+=10;h.alertT=5;}}   /* 0.12.105 Radio Shack II: early warning */C0.t-=dt;if(C0.t<=0&&this.enemies.filter(e=>!e.dead).length<28){C0.left--;C0.t=.12+this.rng()*.35;
           {const br=C0.sA&&C0.left<=2?C0.sA[2-C0.left]:null,scr=!!br;{const ty=br||this.pickType();const x0=this.W+10+this.rng()*22+(scr?14+this.rng()*10:0);this.spawnEnemy(ty,{x:x0,elite:'roll'});if(ty==='bat')for(let q=0;q<2;q++)this.spawnEnemy('bat',{x:x0+6+this.rng()*14});}}   /* 0.12.231 (Kyle): Screamers come in at the back of a group (the last ones out, a little further behind) */if(C0.left<=0)this.clusters.shift();}}}
@@ -3549,7 +3584,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
         for(const e of this.enemies){if(e.dead||p.hit.has(e))continue;
           let ok;
           if(e.boss)ok=Math.abs(p.x-(e.x-e.w*.4))<e.w*.6&&p.h<220;
-          else if(e.fly){const hb=HITBOX[e.type]||{w:16,h:16},vy=this.flyY(e),hw=hb.w*UNIT_SCALE/2,hh=hb.h*UNIT_SCALE/2;   /* 0.12.394 (Kyle): the hitbox sits on the body you SEE (swooping or not), and the whole path a shot covered this frame counts */
+          else if(e.fly){if(p.airMiss===e)continue;const hb=HITBOX[e.type]||{w:16,h:16},vy=this.flyY(e),hw=hb.w*UNIT_SCALE/2,hh=hb.h*UNIT_SCALE/2;   /* 0.12.394 (Kyle): the hitbox sits on the body you SEE (swooping or not), and the whole path a shot covered this frame counts */
             const yAt=x=>{const k=p.xPrev==null||p.x===p.xPrev?1:(x-p.xPrev)/(p.x-p.xPrev);return p.gy-(p.hPrev==null?p.h:p.hPrev+(p.h-p.hPrev)*k)*UNIT_SCALE;};
             const xa=p.xPrev==null?p.x:Math.min(p.xPrev,p.x),xb=p.xPrev==null?p.x:Math.max(p.xPrev,p.x),cx=Math.max(xa,Math.min(xb,e.x));ok=Math.abs(cx-e.x)<=hw&&Math.abs(yAt(cx)-vy)<=hh+.5;}   // fliers: any lane
           else{const hb=HITBOX[e.type]||{w:16,h:44};const hbT=(e.type==='werewolf'&&aimPose(e)===AIM_BOXES.werewolf.tall)?{w:hb.w,h:66}:hb;const lift=e.leapA?Math.sin(Math.PI*Math.min(1,e.leapA.t/e.leapA.dur))*28:0;const sc=(e.E.scale||1)*(e.elite?1.1:1);
@@ -4774,17 +4809,18 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
     {const CP=this.camp,ow=CP&&CP.owner;if(ow&&ow.fx6&&ow.fx6.firecamp&&ow.alive){this._cfT=(this._cfT||0)-dt;if(this._cfT<=0){this._cfT=1;for(const e of this.enemies)if(!e.dead&&!e.fly&&Math.abs(e.x-CP.x)<22&&Math.abs((e.gy!=null?e.gy:this.G)-(CP.gy||this.G))<14){this.addBleed(e,(ow.atk||10)*.15*3,3);if(!(e._cfFx>this.t)){e._cfFx=this.t+3;this.pfx({s:'status',st:'burn',src:e,x:e.x,life:3,c:'#ff9a30'});}}}}}   /* 0.12.568 Big Fire */this.mines=this.mines||[];this.stepBomblets(dt,scroll);
     if(this.mineAt==null){const n=1+Math.floor(this.rng()*5);   /* 0.12.160 (Kyle): 1-5 traps a stage */this.mineAt=[];for(let i=0;i<n;i++)this.mineAt.push(this.st.len*(.12+.76*this.rng()));this.mineAt.sort((a,b)=>a-b);}
     while(this.mineAt.length&&this.dist>=this.mineAt[0]&&!this.exiting){this.mineAt.shift();let l=Math.floor(this.rng()*LANES.length);for(let k=0;k<5&&this.laneBlocked(l,this.W+20,this.W+44);k++)l=Math.floor(this.rng()*LANES.length);
-      {const r=this.rng();this.mines.push({x:this.W+30,l,gy:LANES[l],t:0,armed:true,spotted:false,chk:0,cluster:r<.3,shotgun:r>=.3&&r<.6});}}   /* 0.12.160 (Kyle): 30% cluster mines, 30% tripwire shotguns, 40% rust mines */
+      {const r=this.rng();this.mines.push({x:this.W+30,l,gy:LANES[l],t:0,armed:true,spotted:false,chk:0,cluster:r<.25,shotgun:r>=.25&&r<.7,gl:r>=.5&&r<.7});}}   /* 0.12.652 (Kyle): 25% cluster, 25% shotgun, 20% grenade launcher, 30% rust */   /* 0.12.160 (Kyle): 30% cluster mines, 30% tripwire shotguns, 40% rust mines */
     const al=this.alive().filter(h=>!h.pet||h.dog);for(const h of al)this.mineClamp(h);   /* 0.12.156: re-check after dodges and shoves so nobody gets carried onto a mine they know about */
     for(const M of this.mines){M.x-=scroll*dt;M.t+=dt;if(!M.armed)continue;
+      if(M.fuse!=null){M.fuse-=dt;if(M.fuse<=0){M.fuse=null;this.mineBoom(M);}continue;}   /* 0.12.652 (Kyle): tripped, about to go */
       if(M.owner){if(M.t<M.arm)continue;if(bombTrig(this,M.x,M.gy,{w0:14,w1:9}))this.mineBoom(M);continue;}   /* 0.12.429 (Kyle): our planted mines trip from much farther (was 6.7 in-lane / 3.3 next lane) */   /* 0.12.64: same proximity zone as the Proximity_Bomb */
       if(!M.spotted){M.chk-=dt;if(M.chk<=0){M.chk=1.25;   /* 0.12.191 (Kyle): checked every 1.25s (was 0.8s) */   /* 0.12.64 (Kyle): checked less often (0.5s -> 0.8s) and harder to spot */for(const h of al){const d=M.x-this.heroX(h);if(d<-10||d>85)continue;   /* 0.12.192 (Kyle): spotted from 85 world px out (was 75) */const sp=(hasPerk(h,'sapper')?.3:0)+trait(h,'perc');
           const far=Math.max(.15,1-Math.max(0,d-15)/85),lane=Math.abs((h.gy||this.G)-M.gy)>4?.55:1;   /* 0.12.429 (Kyle): out-of-sight things are harder to spot: chance falls off with distance, and in another lane it's about half */
           if(this.rng()<(.03+.031*sp+(Math.abs(d)<=15?.02:0))*(M.shotgun?1.6:1)*far*lane){M.spotted=true;M.avoid=this.rng()<.8;   /* 0.12.203 (Kyle): shotgun traps are easier to spot (x1.6); once seen, most of the time the team routes around its wire */   /* 0.12.194 (Kyle): +2% when it's right in front of them (15 world px; the trigger is 9) */   /* 0.12.193 (Kyle): 3% a check with no Perception, ~6% sharp-eyed, ~7% sharp-eyed with Sapper (+0.3 Perception) */   /* 0.12.189 (Kyle): harder to spot again, about 15 of 27 for a team with no perception (.11 -> .052; was .14 before 0.12.156) */M.by=h;this.fx.push({k:'ring',x:M.x,y:M.gy-3,t:0,r:8,c:'#ff4a3a'});Comms.bubble(this,h,Comms.pick(['Trap!','Mine, watch it!','Tripwire!','Careful, mine!']),true);for(const o of al)o.thinkT=Math.min(o.thinkT||1,.1);break;}}}}
-      for(const h of al){if(h.leap||h.rush)continue;if(M.shotgun){const d=M.x-this.heroX(h);if(d<-6||d>SG_SENSE||Math.abs((h.gy||this.G)-M.gy)>11.5)continue;}else if(bombTrig(this,M.x,M.gy,M.owner?{w0:9,w1:4.5}:{w0:12.5,w1:6.5},[h])!==h)continue;   /* 0.12.651 (Kyle): enemy mines go off from further out (was 9 / 4.5) */   /* 0.12.203 (Kyle): the shotgun's wire covers its lane and the lanes either side, 125px out */   /* 0.12.156 (Kyle): a wider trigger zone (was 6.7 / 3.3) */   /* 0.12.64 (Kyle): 40px wide in its lane, 20px wide one lane up/down (defusers work from 27px out, safely outside it) */
+      for(const h of al){if(h.leap||h.rush)continue;if(M.shotgun){const d=M.x-this.heroX(h);if(d<-6||d>SG_SENSE||Math.abs((h.gy||this.G)-M.gy)>11.5)continue;}else if(bombTrig(this,M.x,M.gy,M.spotted?{w0:9,w1:4.5}:TRAP_ZONE[M.cluster?'cluster':'rust'],[h])!==h)continue;   /* 0.12.651 (Kyle): enemy mines go off from further out (was 9 / 4.5) */   /* 0.12.203 (Kyle): the shotgun's wire covers its lane and the lanes either side, 125px out */   /* 0.12.156 (Kyle): a wider trigger zone (was 6.7 / 3.3) */   /* 0.12.64 (Kyle): 40px wide in its lane, 20px wide one lane up/down (defusers work from 27px out, safely outside it) */
         if(h.defuse&&h.defuse.M===M)continue;
         if(!M.spotted&&!M.dodged){M.dodged=1;}
-        if(!M.spotted||this.rng()<dt*8){this.mineBoom(M);break;}}}   /* 0.12.156: a spotted mine still goes off almost at once if you step on it (was ~2 a second) */
+        if(!M.spotted||this.rng()<dt*8){M.fuse=.35+this.rng()*.15;M.tripBy=h;this.ev('pin',{});this.text(M.x,M.gy-22,'*ting*','#ffd080');break;}   /* 0.12.652 (Kyle): a pin-pull ting, then it goes about 0.5s later */}}   /* 0.12.156: a spotted mine still goes off almost at once if you step on it (was ~2 a second) */
     this.mines=this.mines.filter(M=>M.armed&&M.x>-30);
     // defusing (Sapper)
     for(const h of al){const D=h.defuse;if(!D)continue;const M=D.M;const busy=M.armed&&this.mines.includes(M)&&h.search&&h.search.trap&&h.search.t>0;
@@ -4813,27 +4849,33 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
        A CLUSTER mine pops for 2d4+2 in a 30-50 screen px blast and throws 5-6 bomblets 50-150 screen px out either side (random lanes too);
        each arcs, lands, and goes off 0.25s later for 2d4+2 in its own 30-50 screen px blast. Our own planted mines are unchanged (4d4 x who set it). */
     const sc=M.owner?M.mult:(1+.05*(this.st.n-1))*TRAP_DMG;
+    if(M.gl&&!M.owner){this.trapNade(M,sc);return;}
     if(M.shotgun&&!M.owner){this._noDodge=1;try{this.shotgunFire(M,sc);}finally{this._noDodge=0;}return;}
-    if(M.cluster&&!M.owner){const R=15+this.rng()*10;   /* 0.12.267 (Kyle): bigger blasts, x1.5 (45-75 screen px) */this.blastAt(M.x,M.gy,R,R*.45,(this.rollDice([2,4])+2)*sc,null,0,1);
-      const n=5+(this.rng()<.5?1:0);for(let i=0;i<n;i++){const dir=this.rng()<.5?-1:1,dx=dir*(16.7+this.rng()*33.3),dl=Math.floor(this.rng()*3)-1,l=Math.max(0,Math.min(LANES.length-1,(M.l!=null?M.l:2)+dl));
+    if(M.cluster&&!M.owner){const R=33.3;this.blastAt(M.x,M.gy,R,R*.45,   /* 0.12.652 (Kyle): 200 wide */this.rollDice([3,6])*sc,null,0,1);   /* 0.12.652 (Kyle): 100 blast, 3d6 */
+      const n=6;for(let i=0;i<n;i++){const dir=this.rng()<.5?-1:1,dx=dir*(14+this.rng()*66),   /* 0.12.652 (Kyle): can fly further (up to 80 out, was 60); still random, so some land close */   /* 0.12.652 (Kyle): six bomblets, scattered at random */dl=Math.floor(this.rng()*3)-1,l=Math.max(0,Math.min(LANES.length-1,(M.l!=null?M.l:2)+dl));
         (this.bomblets=this.bomblets||[]).push({x0:M.x,gy0:M.gy,x1:M.x+dx,gy1:LANES[l],t:0,...(()=>{const H=9+this.rng()*11;return {H,T:.28+.025*H+this.rng()*.05};})(),fuse:-1,   /* 0.12.159 (Kyle): each bomblet arcs a bit higher or lower, so they land and pop at slightly different times */
-        R:15+this.rng()*10,dmg:(this.rollDice([2,4])+2)*sc,spin:this.rng()*6});}
+        R:20.8,dmg:this.rollDice([2,4])*sc,   /* 125 wide */spin:this.rng()*6});}   /* 0.12.652 (Kyle): 75 blast, 2d4 each */
       return;}
-    const R=M.owner?20:36,RD=M.owner?9:15,   /* 0.12.267 (Kyle): enemy rust mine blast x1.5: 108 screen px (was 72) */dmg=M.owner?this.rollDice([4,4])*sc:(this.rollDice([2,4])+4)*sc;this.blastAt(M.x,M.gy,R,RD,dmg,M.owner&&M.owner.alive?M.owner:null,!!M.owner,!M.owner);}
+    const R=M.owner?20:41.7,RD=M.owner?9:17.4,   /* 0.12.652 (Kyle): 250 wide */   /* 0.12.652 (Kyle): enemy rust mine 120 blast, 4d8 */   /* 0.12.267 (Kyle): enemy rust mine blast x1.5: 108 screen px (was 72) */dmg=M.owner?this.rollDice([4,4])*sc:this.rollDice([4,8])*sc;this.blastAt(M.x,M.gy,R,RD,dmg,M.owner&&M.owner.alive?M.owner:null,!!M.owner,!M.owner);}
   /* 0.12.158 (Kyle) TRIPWIRE SHOTGUN: a sawed-off hidden in a bush (a trash pile downtown) aimed back down its lane. Crossing the wire fires a pellet spread
      to the left: 3d4+3 point-blank falling to half at 60 world px (180 screen px) in its lane; one lane over within 40 world px takes half again. Hits zombies too. */
   /* 0.12.158 (Kyle): tripwire shotgun. One loud blast, 7 pellets fanned out to the left, 1d4 each (+5%/stage). Each pellet stops in the first body
      in its path. Anyone hit bleeds (3 per pellet over 4s) and is slowed 30% for 2.5s. Hurts heroes and zombies alike. */
-  shotgunFire(M,sc){const RNG=70,N=7,offs=[];for(let i=0;i<N;i++)offs.push((i/(N-1)*2-1)*20+(this.rng()-.5)*14);   /* semi-random: each pellet wobbles inside its slice of the cone */   /* large cone: about two lanes either way at full range */
+  shotgunFire(M,sc){const RNG=70,N=10,   /* 0.12.652 (Kyle): 10 pellets (was 7) */offs=[];for(let i=0;i<N;i++)offs.push((i/(N-1)*2-1)*20+(this.rng()-.5)*14);   /* semi-random: each pellet wobbles inside its slice of the cone */   /* large cone: about two lanes either way at full range */
     this.fx.push({k:'pellets',x:M.x-4,gy:M.gy,t:0,life:.35,raw:1,offs,R:RNG});this.ev('shotgun',{});this.shake=Math.max(this.shake||0,.4);
     const T=[];for(const h of this.alive())T.push({u:h,hero:1,x:this.heroX(h),gy:h.gy||this.G});
     for(const e of this.enemies){if(e.dead||e.fly)continue;T.push({u:e,x:e.x,gy:e.gy!=null?e.gy:this.G});}
     const hits=new Map();
     for(const o of offs){let best=null,bd=1e9;for(const t of T){const dx=M.x-t.x;if(dx<-4||dx>RNG)continue;const py=M.gy+o*Math.max(0,dx)/RNG;if(Math.abs(t.gy-py)>4)continue;if(dx<bd){bd=dx;best=t;}}
       if(best)hits.set(best,(hits.get(best)||0)+1);}
-    for(const [t,n] of hits){let d=0;for(let i=0;i<n;i++)d+=this.rollDice([1,4]);d*=sc;const u=t.u;
-      if(t.hero){this.hurtHero(u,d,null);if(u.alive){this.bleed(u,3*n,4);u.slow=Math.max(u.slow||0,.3);u.slowT=Math.max(u.slowT||0,2.5);}u.x-=1.5*n*(1-Math.min(.95,u.kbRes||0));}
-      else{this.hitEnemy(u,d,null,{sure:1,kb:.15*n});if(!u.dead){this.addBleed(u,3*n,4);u.slow=Math.max(u.slow||0,.3);u.slowT=Math.max(u.slowT||0,2.5);}}}}
+    for(const [t,n] of hits){let d=0;for(let i=0;i<n;i++)d+=this.rollDice([2,4]);d*=sc;const u=t.u;   /* 0.12.652 (Kyle): 2d4 a pellet, each one bleeds 20 over 6s */
+      if(t.hero){this.hurtHero(u,d,null);if(u.alive){this.bleed(u,20*n*sc,6);u.slow=Math.max(u.slow||0,.3);u.slowT=Math.max(u.slowT||0,2.5);}u.x-=1.5*n*(1-Math.min(.95,u.kbRes||0));}
+      else{this.hitEnemy(u,d,null,{sure:1,kb:.15*n});if(!u.dead){this.addBleed(u,20*n*sc,6);u.slow=Math.max(u.slow||0,.3);u.slowT=Math.max(u.slowT||0,2.5);}}}}
+  /* 0.12.652 (Kyle) GRENADE LAUNCHER trap: a tube in a bush. Crossing its wire lobs one grenade back up the lane at whoever tripped it,
+     the Engineer's grenade exactly: lands, rolls, blows the moment it rolls into a hero (or a zombie), or 0.45s after it stops. 75 blast, 3d6. */
+  trapNade(M,sc){const tg=M.tripBy&&M.tripBy.alive?M.tripBy:null;const tx=tg?this.heroX(tg)+(this.rng()-.5)*16:M.x-40-this.rng()*50,tgy=tg?(tg.gy||this.G):M.gy;
+    const dir=tx>=M.x?1:-1,x0=M.x+dir*3,z0=6,T=Math.max(.35,Math.min(.95,Math.abs(tx-x0)/150)),G=360;this.ev('gun',{});this.shake=Math.max(this.shake||0,.2);this.fx.push({k:'puff',x:x0,y:M.gy-4,t:0,life:.35,s:.7});
+    (this.glNades=this.glNades||[]).push({trap:1,high:false,x:x0,gy:M.gy,gy0:M.gy,gy1:tgy,z:z0,vx:(tx-x0)/T,vz:(0-z0+.5*G*T*T)/T,G,t:0,T,st:'fly',rot:0,bounces:0,dmg:this.rollDice([3,6])*sc,GL:{r:25,splash:1,fuse:.45,maxT:3,kb:22},src:null,dir,fuseT:0,life:0});}
   blastAt(x,gy,R,RD,dmg,owner,ours,noDodge){const _nd=this._noDodge;if(noDodge)this._noDodge=1;try{this._blastAt(x,gy,R,RD,dmg,owner,ours);}finally{this._noDodge=_nd;}}
   _blastAt(x,gy,R,RD,dmg,owner,ours){const inB=(px,pgy)=>{const dx=px-x,dz=pgy-gy;const q=(dx/R)**2+(dz/RD)**2;return q<=1?(q<=1/9?1:.6):0;};this.igniteAt(x,gy,R);
     for(const o of this.obst||[]){if(!o.max||o.gone)continue;const f=Math.max(...o.lanes.map(l=>inB(o.x,LANES[l])));if(f)this.hitOb(o,dmg*f*1.5);}   /* 0.12.348 blasts break obstacles */
@@ -5084,7 +5126,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
         if(dn&&helpers.length){const hp=helpers.sort((p,r)=>Math.abs(this.heroX(p)-dn.x)-Math.abs(this.heroX(r)-dn.x))[0];const px=this.heroX(hp),side=dn.x>px?1:-1;
           if(Math.abs(px-dn.x)>18){q.vlCd=12;const tx=px+side*8;q.vine={a:dn,t:0,cast:.3,dur:.5+Math.abs(tx-dn.x)/170,x0:dn.x,gy0:dn.gy!=null?dn.gy:this.G,tx,tgy:hp.gy||this.G};dn.dragged=1;q.face=dn.x>q.x?1:-1;q.anim='atk';q.animT=0;q.hitDone=1;
             this.text(q.x,q.gy-34,'VINE LASH!','#4ad86a');this.ev('whoosh',{});continue;}}}
-      let hurt=0,nb=0;for(const e of live)if(nb<3&&Math.abs(e.x-q.x)<15&&Math.abs((e.gy!=null?e.gy:this.G)-q.gy)<10){hurt+=(e.dmg||3)*.3*dt*((q.SC&&q.SC.dr)||1);nb++;}
+      let hurt=0,nb=0;for(const e of live)if(nb<3&&Math.abs(e.x-q.x)<15&&Math.abs((e.gy!=null?e.gy:this.G)-q.gy)<10){hurt+=(e.dmg||3)*.5*dt*((q.SC&&q.SC.dr)||1);   /* 0.12.652 (Kyle): Snappy! wears down faster (was .3) */nb++;}
       if(hurt>0){q.hp-=hurt;if(q.anim!=='atk'&&this.rng()<dt*1.5){q.anim='hurt';q.animT=0;}}
       if(q.anim==='hurt'&&q.animT>.4){q.anim='idle';q.animT=0;}
       const T=q.tgt;q.atkT-=dt;
@@ -5103,7 +5145,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
     if(this.plobs&&this.plobs.length){for(const L of this.plobs){L.t+=dt;L.x0-=scroll*dt;L.x1-=scroll*dt;if(L.t<L.T)continue;L.done=1;const o=L.owner,PA=L.A,am=(o.atk||1)/((o.base&&o.base.atk)||1);
         for(const e of this.enemies){if(e.dead||e.fly)continue;const dd=Math.hypot(e.x-L.x1,((e.gy!=null?e.gy:this.G)-L.gy1)*2);if(dd>PA.r)continue;this.hitEnemy(e,this.rollDice(PA.dice)*am*(dd<PA.r*.4?1.3:1),o,{magic:1,kb:8,blast:1,bx:L.x1});if(!e.dead){e.slow=Math.max(e.slow||0,PA.slow);e.slowT=Math.max(e.slowT||0,2);}}
         for(const c of ['#ff4a6a','#ffd23a','#4ad86a','#4aa8ff','#c04aff'])this.pfx({s:'bloom',x:L.x1+(this.rng()-.5)*30,y:L.gy1,r:16+this.rng()*10,life:.8,c});this.shake=Math.max(this.shake||0,.25);this.ev('boom',{small:1});
-        const MU=((o.base&&o.base.char&&o.base.char.abilities)||[]).find(x=>x.id==='muse')||{life:10,spd:12,heal:.12,buff:.15,buffT:5,dmg:[1,4]};
+        const MU=((o.base&&o.base.char&&o.base.char.abilities)||[]).find(x=>x.id==='muse')||{life:10,spd:12,heal:.05,buff:.15,buffT:5,dmg:[1,4]};
         for(let i=0;i<Math.round(PA.drops||4);i++)(this.pslimes=this.pslimes||[]).push({owner:o,M:MU,x:L.x1,gy:L.gy1,h:6,vh:70+this.rng()*50,vx:(this.rng()-.5)*120,ph:'fly',t:0,col:Math.floor(this.rng()*5),face:1});}
       this.plobs=this.plobs.filter(L=>!L.done);}
     if(!this.pslimes||!this.pslimes.length)return;
@@ -5124,7 +5166,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
       p.st=null;
       const tg=cand.sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];const dx=tg.x-p.x,dz=tg.gy-p.gy;p.face=dx>=0?1:-1;
       if(Math.abs(dx)<7&&Math.abs(dz)<5){p.ph='merge';p.t=0;const q=tg.q;   /* merge: heal it a little and pump it up */
-        if(tg.k==='s')q.hp=Math.min(q.max,q.hp+q.max*(M.heal||.12));else if((q.ext||0)<4){q.life+=1.5;q.ext=(q.ext||0)+1.5;}   /* a portrait can be stretched 4s at most */
+        if(tg.k==='s')q.hp=Math.min(q.max,q.hp+q.max*(M.heal||.05));else if((q.ext||0)<4){q.life+=1.5;q.ext=(q.ext||0)+1.5;}   /* a portrait can be stretched 4s at most */
         q.buffT=M.buffT||5;q.buff=M.buff||.15;q.flashT=.3;this.pfx({s:'bloom',x:q.x,y:q.gy,r:9,life:.45,c:['#ff4a6a','#ffd23a','#4ad86a','#4aa8ff','#c04aff'][p.col]});this.text(q.x,q.gy-30,'+PAINT','#ffd23a');continue;}
       {const blk=this.enemies.find(z=>!z.dead&&!z.fly&&Math.sign(z.x-p.x)===Math.sign(dx)&&Math.abs(z.x-p.x)<26&&Math.abs(z.x-p.x)<Math.abs(dx)&&Math.abs((z.gy!=null?z.gy:this.G)-p.gy)<6);
         if(blk&&this.t>=(p.thruCd||0)){p.st='charge';p.t2=0;p.dtg=blk;p.thru=1;p.thruCd=this.t+1.2;continue;}}   /* a zombie in the way: lunge through it, toward the summon */
@@ -5194,7 +5236,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
     (this.glNades=this.glNades||[]).push(N);}
   stepGlNades(dt,scroll){if(!this.glNades||!this.glNades.length)return;
     for(const N of this.glNades){N.life+=dt;N.x-=scroll*dt;N.x+=N.vx*dt;
-      const touch=()=>this.enemies.find(e=>!e.dead&&!e.fly&&Math.abs(e.x-N.x)<(e.boss?e.w*.5:5)&&Math.abs((e.gy!=null?e.gy:this.G)-N.gy)<=5&&N.z<20);
+      const touch=()=>this.enemies.find(e=>!e.dead&&!e.fly&&Math.abs(e.x-N.x)<(e.boss?e.w*.5:5)&&Math.abs((e.gy!=null?e.gy:this.G)-N.gy)<=5&&N.z<20)||(N.trap&&this.alive().find(o=>!o.perch&&!o.jet&&Math.abs(this.heroX(o)-N.x)<5&&Math.abs((o.gy||this.G)-N.gy)<=5&&N.z<20))||null;
       if(N.st==='fly'){N.t+=dt;N.gy=N.gy0+(N.gy1-N.gy0)*Math.min(1,N.t/N.T);N.vz-=N.G*dt;N.z+=N.vz*dt;N.rot+=dt*14*N.dir;
         const e=touch();if(e){this.nadeBoom(N,e);continue;}
         if(N.z<=0){N.z=0;N.gy=N.gy1;const imp=-N.vz;
@@ -5208,7 +5250,8 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
   nadeBoom(N,hitE){if(N.done)return;N.done=1;const GL=N.GL,h=N.src&&N.src.alive?N.src:null;this.fx.push({k:'boom',x:N.x,gy:N.gy,t:0,life:.9,raw:1},{k:'crack',x:N.x,gy:N.gy,t:0,life:2.5,raw:1,r:GL.r*.6});this.ev('boom',{});this.shake=Math.max(this.shake||0,.35);
     for(const e of this.enemies){if(e.dead)continue;const dx=Math.max(0,Math.abs(e.x-N.x)-(e.boss?e.w*.4:0)),dz=e.fly?0:Math.abs((e.gy!=null?e.gy:this.G)-N.gy);const d=Math.hypot(dx,dz*1.6);
       const full=e===hitE||d<3;if(!full&&d>GL.r)continue;this.hitEnemy(e,N.dmg*(full?1:GL.splash),h,{sure:1,nocrit:!full,quiet:1,blast:1,bx:N.x});
-      if(!e.dead&&!e.boss){const res=(e.E&&e.E.kbRes)||0;e.kbv=Math.max(e.kbv||0,GL.kb/100*40*8*(1-res)*(full?1:.5));e.kbDir=e.x>=N.x?1:-1;}}}
+      if(!e.dead&&!e.boss){const res=(e.E&&e.E.kbRes)||0;e.kbv=Math.max(e.kbv||0,GL.kb/100*40*8*(1-res)*(full?1:.5));e.kbDir=e.x>=N.x?1:-1;}}
+    if(N.trap){this._noDodge=1;try{for(const o of this.alive()){const d=Math.hypot(Math.max(0,Math.abs(this.heroX(o)-N.x)-2),Math.abs((o.gy||this.G)-N.gy)*1.6);if(d>GL.r)continue;this.hurtHero(o,N.dmg,null);o.x-=Math.sign(N.x-this.heroX(o)||1)*6*(1-Math.min(.95,o.kbRes||0));}}finally{this._noDodge=0;}}}
   stepRobot(dt,scroll){
     if(this.bottles&&this.bottles.length){for(const B of this.bottles){B.t+=dt;B.x0-=scroll*dt;B.x1-=scroll*dt;B.rot+=dt*11;const u=Math.min(1,B.t/B.T);B.x=B.x0+(B.x1-B.x0)*u;B.gy=B.gy0+(B.gy1-B.gy0)*u;B.hgt=14*(1-u)+62*Math.sin(Math.PI*u);
         if(u>=1&&!B.done){B.done=1;this.ev('shatter',{});this.fx.push({k:'glass',x:B.x1,gy:B.gy1,t:0,life:.9,raw:1});
@@ -5463,7 +5506,7 @@ function newSlot(player){const heroes={};for(const h of DATA.heroes)heroes[h.key
 function stageHpM(n){n=n||1;return Math.pow(1.02,n-1)*Math.pow(1.02,Math.floor(n/5));}   /* 0.12.415 (Kyle) */
 const STAGE_FLAT=n=>Math.floor((n||1)/10);
 const TOWER_CD=9;   /* 0.12.499 (Kyle) balance: Engineer top-2 nerf (0.12.496: 8s, before that 10s) */   /* 0.12.456 (Kyle): the Engineer builds towers far more often */   /* 0.12.424 (Kyle): shared between all three towers */
-const ENEMY_DMG=1.4;const ENEMY_HP=1;   /* 0.12.388 (Kyle): every enemy is 100% of its base life at stage 1 (was .54) */   /* 0.12.104: .63 -> .52 with the bigger waves, to hold ~300 */   /* every enemy's HP; heroes hit for about .76 of before on average, so time-to-kill stays about the same and the numbers land near 300 */
+const ZOMBIE_HP_ADD=5;const ENEMY_DMG=1.4;const ENEMY_HP=1;   /* 0.12.388 (Kyle): every enemy is 100% of its base life at stage 1 (was .54) */   /* 0.12.104: .63 -> .52 with the bigger waves, to hold ~300 */   /* every enemy's HP; heroes hit for about .76 of before on average, so time-to-kill stays about the same and the numbers land near 300 */
 const HERO_DMG={broodbot:.5,bub:.6,seekyle:.55,teeg:.62,cheez:.6,edward:.6,knight:.6,soldier:.62,shoshi:.95,jp:.48,chibi:.58,archer:.64,painter:.48,gambler:.5,falconer:.46,flannel:.72,alchemist:.5,druid:.50,eng:.37,lumberjack:.61,robot:.46,cultist:.36};
 const CAMP_UPG={
   water:{name:'Water Filtration System',icon:'💧',tiers:[100,175,275],txt:t=>`${[25,50,75][t-1]}% chance to give one hungry unit water by itself when you get back to camp.`},
@@ -5849,7 +5892,7 @@ const TAL_CAP={
       over:{name:'Overclock',icon:'⚙️',txt:'-20% cooldowns, and his abilities cost 20% less energy.'},
       jugg:{name:'Juggernaut',icon:'🦏',txt:'+3 armor, +40% knockback resistance, and every hit on him lands 10% softer.'}}};
 function talKind(L){return L===5||L===10?'cap':'stat';}   /* 0.12.249 (Kyle): 5 and 10 are capstone forks; every other level is a 1-of-3 stat/personality upgrade (0.12.287: signature ability cards moved into the capstones) */
-function talPicks(H){if(H&&H.tk&&TREE6[H.tk]&&H.treeV!==8)treeInit(H);   /* 0.12.565: a hero moved to the v6 tree gets every point back */
+function talPicks(H){if(H&&H.tk&&TREE6[H.tk]&&H.treeV!==8)treeInit(H);if(H&&H.tree&&H.tk&&TREE6[H.tk])for(const id in H.tree){const n=treeNode(H.tk,id);if(n&&n.pool6)delete H.tree[id];}   /* 0.12.652: points left in a node that became a module pick come back */   /* 0.12.565: a hero moved to the v6 tree gets every point back */
   if(H&&H.treeV&&H.tk&&TREES[H.tk]){const out=[];for(const [id,r] of Object.entries(H.tree||{})){const n=treeNode(H.tk,id);if(!n||!r)continue;for(const p of n.parts){if(p.tal)out.push(p.tal);if(p.ult||p.abil)out.push('ul:'+id);if(p.pas)out.push('pa:'+p.pas);}if(n.st)for(let i=0;i<r;i++)out.push('tn:'+id);}
     for(const v of (TREE6[H.tk]?ab6Picks(H):[]))if(v.startsWith('n:')){const id=v.slice(2),n=treeNode(H.tk,id);if(!n)continue;for(const p of n.parts){if(p.tal)out.push(p.tal);if(p.ult||p.abil)out.push('ul:'+id);if(p.pas)out.push('pa:'+p.pas);}if(n.st)out.push('tn:'+id);}   /* 0.12.579 ability slots */
     return out;}return (H&&H.tal)||[];}
@@ -6094,7 +6137,7 @@ const TREE_SPEC={
    TB('Luck','🍀',[TN('Hot Hand','🔥',TD('streak',{dmg:.01}),'Each Lucky Streak stack gives +1% more damage'),TN('Card Sharp','✴️',TS({mod:{crit:2}}))],[TN('Rabbit Foot','🐇',TS({mod:{luck:3}})),TN('Light Step','👣',TS({mod:{move:3}}))],TN('High Roller','🎲',TD('streak',{max:1}),'Lucky Streak stacks one higher'),[TN('Poker Face','🃏',TS({mod:{dodge:1.5}})),TN('Second Wind','💨',TS({mod:{enRegen:.2}}))],[])],
   painter:[TB('Canvas','🎨',[TN('Bold Strokes','🖌️',TA('paintally',{mirror:.1})),TN('Quick Sketch','⚡',TA('paintally',{cd:-.08}))],[TN('Long Drying','⏳',TA('paintally',{dur:.12})),TN('Thick Coat','🧱',TS({hpPct:4}))],TN('Gallery Opening','🖼️',TA('paintally',{mirror:.15}),'Painted friends hit 15% harder'),[TN('Sticky Puddles','🫧',TA('paintally',{slow:.2})),TN('Fresh Palette','🎨',TS({mod:{enRegen:.2}}))],[]),
    TB('Splash','🌈',[TN('Big Splash','🌊',TA('splash',{r:.1})),TN('Heavy Paint','💢',TF('splash',1))],[TN('Quick Wrist','⚡',TA('splash',{cd:-.08})),TN('Tacky','🧊',TA('splash',{slow:.2}))],TN('Rainbow Arc','🌈',TF('splash',1)),[TN('Loaded Brush','🖌️',TF('_ranged',1)),TN('Long Flick','🎯',TA('_ranged',{range:.08}))],[]),
-   TB('Muse','✨',[TN('Inspiration','💡',TD('muse',{ch:.05})),TN('Wet Paint','🎯',TD('muse',{buff:.05}),'Paint slimes pump summons up 5% more')],[TN('Artist Eye','✴️',TS({mod:{crit:2}})),TN('Light Step','👣',TS({mod:{move:3}}))],TN('Studio Light','☀️',TS({dmgPct:3,mod:{cdr:2}})),[TN('Smock','🥼',TS({hpPct:4})),TN('Fame','⭐',TS({mod:{luck:2}}))],[])],falconer:[TB('Talon','🦅',[TN('Sharp Talons','🦅',TF('talon',1)),TN('Quick Wings','💨',TA('talon',{cd:-.08}))],[TN('Hardy Bird','❤️',TA('talon',{hp:.15})),TN('Deep Cuts','🩸',TA('talon',{bleed:.2}))],TN('Hunting Mark','🎯',TD('talon',{mark:.05}),"Talon's mark makes zombies take 5% more damage"),[TN('Swift Return','⏱️',TA('talon',{respawn:-.15})),TN("Bird's Eye",'👁️',TS({mod:{acc:2}}))],[]),
+   TB('Muse','✨',[TN('Inspiration','💡',TD('muse',{ch:.05})),TN('Wet Paint','🎯',TD('muse',{buff:.05}),'Paint slimes pump summons up 5% more')],[TN('Artist Eye','✴️',TS({mod:{crit:2}})),TN('Light Step','👣',TS({mod:{move:3}}))],TN('Studio Light','☀️',TS({dmgPct:3,mod:{cdr:2}})),[TN('Smock','🥼',TS({hpPct:4})),TN('Fame','⭐',TS({mod:{luck:2}}))],[])],falconer:[TB('Talon','🦅',[TN('Sharp Talons','🦅',TF('talon',1)),TN('Quick Wings','💨',TA('talon',{cd:-.08}))],[TN('Long Mark','⏳',TA('talon',{markT:.15})),TN('Deep Cuts','🩸',TA('talon',{bleed:.2}))],TN('Hunting Mark','🎯',TD('talon',{mark:.05}),"Talon's mark makes zombies take 5% more damage"),[TN('Swift Wings','⏱️',TA('talon',{cd:-.06})),TN("Bird's Eye",'👁️',TS({mod:{acc:2}}))],[]),
    TB('Crossbow','🏹',[TN('Heavy Bolts','🪨',TF('_ranged',1)),TN('Quick Crank','⚡',TA('_ranged',{every:-.06}))],[TN('Piercing Tips','📍',TD('pbolt',{pierce:1})),TN('Steady Rest','🎯',TS({mod:{rangedDmg:4}}))],TN('Bolt Storm','🌩️',TA('pbolt',{cd:-.1})),[TN("Hunter's Eye",'✴️',TS({mod:{crit:2}})),TN('Broadhead','💢',TF('pbolt',1))],[]),
    TB('Wilds','🌲',[TN('Dive Training','🪶',TD('dive',{n:1})),TN('Swoop','💨',TA('dive',{cd:-.08}))],[TN('Stunning Dive','💫',TD('dive',{stun:.25})),TN('Trail Sense','🏕️',TS({mod:{dodge:1.5}}))],TN('Killer Dive','🦅',TF('dive',1)),[TN('Leather Coat','🧥',TS({hpPct:4})),TN('Light Feet','👣',TS({mod:{move:3}}))],[])],
  alchemist:[TB('Volatile','⚗️',[TN('Unstable Mix','💥',TA('flask',{pw:.06})),TN('Quick Cork','⚡',TA('flask',{cd:-.05}))],[TN('Wide Splash','🌊',TA('flask',{r:.08})),TN('Steady Arm','💪',TS({mod:{acc:2}}))],'mod:volatile',[TN('Reactive Agents','🧪',TD('flask',{pw:.12})),TN('Pocket Flasks','🎒',TA('flask',{en:-.08}))],['cap:5:al_bomb','cap:10:al_chain']),
@@ -6456,14 +6499,14 @@ Object.assign(ABIL_DESC,{netbolt:'Net_Bolt · 28 energy · 14s. A weighted net b
   coinflip:'Double_or_Nothing · 24 energy · 9s. He flips a giant coin at a pack. Heads: it slams down for a big magic blast. Tails: nothing happens, and half the energy comes back.',
   streak:'Lucky_Streak · Passive. Every win (a slot machine match, heads, doubles) adds a stack: +6% damage per stack, up to 5. A bust, tails or snake eyes loses the whole streak. His luck nudges the slot machine\'s last reel toward a match.',
   ldice:'Loaded_Dice · 28 energy · 12s. He throws two big dice into a pack. Each one explodes for its pips (magic); doubles explode twice, and snake eyes loses his streak.',
-talon:'Talon_the_Falcon · Passive. His falcon flies with him and dives a zombie within about 170px every 3.2s (2-4 damage). The zombie it hits is marked (takes 12% more damage for 4s) and bleeds. Talon has 45 HP; if he gets clawed down he flies back 18s later.',
+talon:'Talon_the_Falcon · Passive. His falcon flies with him and dives a zombie within about 170px every 6s (2-4 damage). The zombie it hits is marked (takes 12% more damage for 4s) and bleeds. Talon is too quick to be hurt.',
   dive:'Talon_Dive · 32 energy · 12s. Talon dives 3 zombies in a row (up to 200px away), each for 2-6 damage, stunning each one for 0.5s.',
   pbolt:'Piercing_Bolt · 36 energy · 11s. A heavy crossbow bolt down his lane (up to 260px): 2-6 damage to up to 3 zombies in its path, knocking them back.',
   paintally:'Living_Portrait · 34 energy · 16s. She paints a rainbow copy of a teammate that fights beside them for 9s. It hits like a weaker copy of them, slows what it hits, and its damage counts as hers. Ranged teammates\' portraits shoot.',
-  snappy:'Sketch_Snappy! · 38 energy · 30s. She paints Snappy!, a three-headed snapping plant, out of a paint swirl. It stays on the front line by the team\'s tank until it dies: 35 HP, bites anything in reach every 1.5s for 2-4 magic damage that slows it 40%. Casting it again while Snappy! is hurt touches it up for 40% of its health instead. Vine_Lash: every 12s, if a friend is down and nobody is by him, Snappy! whips a vine round him and drags him back next to the nearest hero so he can be helped up.',
+  snappy:'Sketch_Snappy! · 38 energy · 30s. She paints Snappy!, a three-headed snapping plant, out of a paint swirl. It stays on the front line by the team\'s tank until it dies: 24 HP (plus a little from her VIT), bites anything in reach every 1.5s for 2-4 magic damage that slows it 40%. Casting it again while Snappy! is hurt touches it up for 40% of its health instead. Vine_Lash: every 12s, if a friend is down and nobody is by him, Snappy! whips a vine round him and drags him back next to the nearest hero so he can be helped up.',
   splash:'Color_Splash · 24 energy · 8s. A sweeping brush stroke sends a wave of paint out in front of her: 2-6 magic damage to everything it hits, slowing them 25% for 2s.',
   partillery:'Paint_Artillery · 40 energy · 18s. She lobs a big block of paint high into the air at a pack up to 230px away. It splats over a wide area for 2-4 magic damage and a 20% slow, and 4 droplets fly off and turn into paint slimes (like Muse).',
-  muse:'Muse · Passive. Her hits have a 15% chance to fling off a paint droplet that becomes a little paint slime (6 at most, each lives 10s). Slimes inch toward her nearest paint summon, lunging through zombies on the way, and merge into it: it heals 12% and gets +15% damage and attack speed for 5s. With no summon out, slimes wiggle and dash-attack zombies for tiny damage.'});
+  muse:'Muse · Passive. Her hits have a 15% chance to drip a paint droplet off her brush, just in front of her, that becomes a little paint slime (6 at most, each lives 10s). Slimes inch toward her nearest paint summon, lunging through zombies on the way, and merge into it: it heals 5% and gets +15% damage and attack speed for 5s. With no summon out, slimes wiggle and dash-attack zombies for tiny damage.'});
 Object.assign(ABIL_DESC,{flask:'Volatile_Flask · 30 energy · 13s. She lobs a big unstable flask at the thickest pack: 1.4x her damage to everything in the splash, plus a random brew: fire (burns), acid (eats at them over 5s), frost (50% slower for 3s) or thunder (stunned 1s).',
   panacea:'Panacea_Mist · 35 energy · 23s. A cloud of healing mist: everyone within 180px of her heals 12% of their max HP and is cleared of bleeds, poison and slows. (Machines like the Warhound get nothing.)',
   brew:'Rapid_Brew · 20 energy · 34.5s. She brews on the run when 3+ zombies are close: her Volatile_Flask is ready again at once, she throws 25% faster for 8s, and every potion she has equipped is ready again and 30% stronger for 8s.',
@@ -6750,13 +6793,13 @@ function tree6Filter(k){const S=new Set(START6[k]||[]);const T=TREES[k]&&TREES[k
   const keep=[],pool=[];
   for(const n of T.nodes){const opt=[...nodeDeps(k,n)].filter(a=>all.has(a)&&!S.has(a));const ult=n.kind6==='big'||n.kind6==='mild';
     const deps=[...nodeDeps(k,n)];const generic=(n.parts||[]).some(p=>(p.eff&&p.eff.st)||(p.eff&&p.eff.ab&&p.eff.ab[0]==='_')||p.pasName||(p.tal&&p.tal.startsWith('fx:')&&!FX6_DEP[p.tal.slice(3)]));
-    if(ult){keep.push(n);continue;}if(n.kind6==='act'){pool.push(n);continue;}if(opt.length&&!generic&&!deps.some(a=>S.has(a)))continue;   /* (Kyle) only drop talents whose every effect needs an optional ability */
+    if(ult){pool.push(n);continue;}   /* 0.12.652 (Kyle): ultimates (mid-tree and the big ones at the end) are module picks now, not tree nodes */if(n.kind6==='act'){pool.push(n);continue;}if(opt.length&&!generic&&!deps.some(a=>S.has(a)))continue;   /* (Kyle) only drop talents whose every effect needs an optional ability */
     if(n.max===1&&(n.kind6==='pas'||n.kind6==='cap')&&!chained.has(n.id)&&!n.req6){pool.push(n);continue;}keep.push(n);}
   const ks=new Set(keep.map(n=>n.id)),byId={};for(const n of T.nodes)byId[n.id]=n;
   for(const n of keep)if(n.req6){let q=n.req6[0];while(q&&!ks.has(q))q=byId[q]&&byId[q].req6?byId[q].req6[0]:null;n.req6=q?[q]:null;}
   for(const n of pool){n.c6=0;n.pool6=1;}
   POOL6[k]=[...(CHAR[k].abilities||[]).filter(a=>!S.has(a.id)&&!(k==='cultist'&&a.id==='profane')).map(a=>({key:'b:'+a.id,name:a.name||a.id,icon:a.passive?'✦':'⚔',passive:!!a.passive})),
-    ...pool.map(n=>({key:'n:'+n.id,name:n.name,icon:n.icon,passive:n.kind6!=='act'}))];
+    ...pool.map(n=>({key:'n:'+n.id,name:n.name,icon:n.icon,passive:n.kind6!=='act'&&n.kind6!=='big'&&n.kind6!=='mild',ult:n.kind6==='big'||n.kind6==='mild'}))];
   T.nodes=keep.concat(pool);}
 {const T=TREES.cultist&&TREES.cultist[0];if(T)for(const n of T.nodes)for(const p of n.parts||[]){const E=p.eff;if(!E||E.ab!=='syphon')continue;for(const K of ['mul','add'])if(E[K]){if(E[K].dps!=null){E[K].pct=E[K].dps*(K==='add'?.01:1);delete E[K].dps;}if(E[K].heal!=null){E[K].selfHeal=E[K].heal*(K==='add'?.2:1);delete E[K].heal;}}}}   /* 0.12.579 Life_Tether talents */
 {const T=TREES.jp&&TREES.jp[0];if(T&&!T.nodes.some(n=>n.id==='jp_dragnet'))T.nodes.push({id:'jp_dragnet',name:'Drag_Net',icon:'🪝',max:1,kind6:'pas',c6:4,r6:9,parts:[{tal:'fx:dragnet'}]});
