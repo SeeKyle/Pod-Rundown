@@ -877,9 +877,10 @@ CHAR.painter={name:'Painter',role:'Paintbrush + Paint Flick',flatHp:0,stamina:8,
   ranged:{dice:[1,8],flat:1,every:1.0,range:220,clip:0,reload:0,pellets:1,anim:.5,releaseAt:.3},
   acc:18,walkPenalty:6,crit:.08,critMul:1.8,luck:18,xp:0,run:2,turn:.22,enMax:100,enRegen:4.8,
   abilities:[{id:'paintally',name:'Living_Portrait',en:34,cd:16,dur:9,mirror:.5,slow:.3},
-    {id:'snappy',name:'Sketch_Snappy!',en:38,cd:22,dur:14,hp:70,dice:[2,6],every:1.1,reach:26,slow:.4},   // 0.12.617 (Kyle): paints Snappy, a three-headed snapping plant that bites, slows and soaks hits until it wilts   // paints a rainbow copy of a teammate that fights for 9s at 50% of their swing; it drips into a sticky puddle when it's done
+    {id:'snappy',name:'Sketch_Snappy!',en:38,cd:22,dur:14,hp:70,dice:[2,4],every:1.1,reach:26,slow:.4},   // 0.12.617 (Kyle): paints Snappy, a three-headed snapping plant that bites, slows and soaks hits until it wilts   // paints a rainbow copy of a teammate that fights for 9s at 50% of their swing; it drips into a sticky puddle when it's done
     {id:'splash',name:'Color_Splash',en:24,cd:8,dice:[2,6],r:55,slow:.25,slowT:2},   // a sweeping brush stroke: a wave of paint in front of her (magic) that slows
-    {id:'muse',name:'Muse',passive:1,ch:.18,icd:.6,heal:.12,buff:.15,buffT:5,life:10,spd:12}]};   // 0.12.619 (Kyle): her hits can fling off a droplet that becomes a little paint slime; it inches to her nearest paint summon and merges in: heals it a little and pumps it up (+15% damage and attack speed for 5s)
+    {id:'partillery',name:'Paint_Artillery',en:40,cd:18,r:55,dice:[2,4],slow:.2,drops:4,range:230},   // 0.12.620 (Kyle) an ability-slot pick: lobs a big paint block high in the air; it splats over a wide area and its droplets become paint slimes
+    {id:'muse',name:'Muse',passive:1,ch:.15,icd:.6,dmg:[1,3],cap:6,heal:.12,buff:.15,buffT:5,life:10,spd:12}]};   // 0.12.619 (Kyle): her hits can fling off a droplet that becomes a little paint slime; it inches to her nearest paint summon and merges in: heals it a little and pumps it up (+15% damage and attack speed for 5s)
 
 
 CHAR.druid={name:'Druid',role:'Staff + Nature Bolts',flatHp:0,stamina:6,hpPerStamina:7,armorPts:2.5,dodge:.05,kbRes:.2,
@@ -2046,7 +2047,7 @@ class Game{
      if(ip.includes('growth')){if(src.growSt!==this.st.n){src.growSt=this.st.n;src.growN=0;}amt*=1+.01*(src.growN||0);}   /* +1/+1 Counters */
      if(ip.includes('deathtouch')&&!e.boss&&!e.bossForm&&!e.nem&&this.rng()<.05){amt=Math.max(amt,e.hp*20);opt._dt=1;this.text(e.x,e.y-50,'DEATHTOUCH','#7dff6a');}}   /* 7% to kill any non-boss outright */
     if(opt.fire&&this.pools&&this.pools.length){for(const P of this.pools)if(!(P.fire>0)&&e.x>=P.x0&&e.x<=P.x1&&Math.abs((e.gy!=null?e.gy:this.G)-P.gy)<P.dz)this.lightPool(P);}
-    {const DM=this.roles&&this.roles.demolition&&!opt.raw&&(opt.blast||opt.fire)?this.roles.demolition.t:null;if(DM)amt*=1+DM.dmg/100;const BH=o0B(src);if(BH&&BH.key==='painter'&&src===BH&&!opt.raw&&!opt.dot&&amt>0){const MU=((BH.base&&BH.base.char&&BH.base.char.abilities)||[]).find(x=>x.id==='muse');if(MU&&this.t>=(BH.museCd||0)&&this.rng()<MU.ch){BH.museCd=this.t+(MU.icd||.6);   /* 0.12.619 Muse: a paint droplet flies off and becomes a little paint slime */
+    {const DM=this.roles&&this.roles.demolition&&!opt.raw&&(opt.blast||opt.fire)?this.roles.demolition.t:null;if(DM)amt*=1+DM.dmg/100;const BH=o0B(src);if(BH&&BH.key==='painter'&&src===BH&&!opt.raw&&!opt.dot&&!opt.slime&&!opt.snap&&!opt.blast&&amt>0){const MU=((BH.base&&BH.base.char&&BH.base.char.abilities)||[]).find(x=>x.id==='muse');if(MU&&this.t>=(BH.museCd||0)&&this.rng()<MU.ch&&(this.pslimes||[]).filter(p=>p.owner===BH).length<(MU.cap||6)){BH.museCd=this.t+(MU.icd||.6);   /* 0.12.619 Muse: a paint droplet flies off and becomes a little paint slime */
        (this.pslimes=this.pslimes||[]).push({owner:BH,M:MU,x:e.x,gy:e.gy!=null?e.gy:this.G,h:14,vh:55+this.rng()*30,vx:(this.rng()-.5)*50,ph:'fly',t:0,col:Math.floor(this.rng()*5),face:1});}}if(BH&&this.roles&&this.roles.arcane&&!opt.raw&&(opt.magic||(BH.abMagic&&!opt.ranged&&Object.keys(opt).filter(x=>x!=='fr').length>0)))amt*=1+this.roles.arcane.t.dmg/100;   /* 0.12.607 Arcane */
      if(BH&&BH.berK>0&&this.roles&&this.roles.berserker&&!opt.magic&&!opt.raw)amt*=1+this.roles.berserker.t.dmg/100*BH.berK;   /* 0.12.605 Berserker rage (physical only) */
      amt=mitigate(e,amt,opt.type,DM?DM.pen/100:0);} if(e.shred>0)amt*=1.2;if(e.markT>0)amt*=1+(e.markAmp||.25);   // Pinning_Shot mark
@@ -2654,8 +2655,11 @@ class Game{
       if(best&&bn>=3){h.en-=WW.en;T.wireweb=cd(WW);this.abilXp(h,WW);h.face=best.x>hx?1:-1;h.animR=.4;h.animRT=.4;const wx=best.x,wg=best.gy!=null?best.gy:this.G;
         for(const e of live)if(Math.abs(e.x-wx)<WW.r&&Math.abs((e.gy!=null?e.gy:this.G)-wg)<16){e.slow=Math.max(e.slow||0,WW.slow*(e.boss||e.bossForm?.5:1));e.slowT=Math.max(e.slowT||0,WW.slowT);}
         (this.webs=this.webs||[]).push({x:wx,gy:wg,r:WW.r,t:0,life:WW.slowT});this.text(wx,wg-40,'WIRE WEB!','#c8d0d8');this.gearFire(h,'cast');}}}
+  /* 0.12.620 (Kyle) summons scale with their summoner's stats: HP from VIT (stamina), attack speed from AGI, damage from his graded ability stat (INT for casters, FOC/AGI for others), plus the Handler role */
+  sumScale(h){const S=(h&&h.st6)||{},R=this.roles&&this.roles.handler;const vit=S.VIT!=null?S.VIT:10,agi=S.AGI!=null?S.AGI:10;
+    return {hp:3*Math.max(0,vit),spd:Math.max(.8,Math.min(1.6,1+.012*(agi-10))),flat:((h&&h.fl6&&h.fl6.abil)||0)*.6,dmg:1+(R?R.t.dmg/100:0),dr:1-(R?R.t.dr/100:0),int:S.INT!=null?S.INT:10};}
   spawnSbot(h,SB){const hx=this.heroX(h),gy=h.gy||this.G;const R=this.roles&&this.roles.handler;
-    (this.sbots=this.sbots||[]).push({x:hx-8,gy,hop:1,t:0,hp:SB.hp,max:SB.hp,life:SB.life,face:1,atkT:.4,src:h,A:SB,dmgM:1+(R?R.t.dmg/100:0),drM:1-(R?R.t.dr/100:0),id:Math.random()});
+    const SC=this.sumScale(h);(this.sbots=this.sbots||[]).push({x:hx-8,gy,hop:1,t:0,hp:SB.hp+SC.hp*.5,max:SB.hp+SC.hp*.5,life:SB.life,face:1,atkT:.4,src:h,A:SB,dmgM:SC.dmg,drM:SC.dr,spdM:SC.spd,flat:SC.flat*.5,id:Math.random()});
     this.fx.push({k:'spark',x:hx-8,y:gy-18,t:0,c:'#ffc83a'});this.ev('shot',{});}
   sbotBoom(b,big){if(b.gone)return;b.gone=1;const A=big||b.A,dice=big?big.dice:b.A.boom,r=A.r;const h=b.src,src=h&&h.alive?h:null;
     for(const e of this.enemies){if(e.dead||e.fly)continue;if(Math.abs(e.x-b.x)<r&&Math.abs((e.gy!=null?e.gy:this.G)-b.gy)<16){this.hitEnemy(e,this.rollDice(dice)*b.dmgM,src,{sure:1,blast:1,bx:b.x,kb:big?10:5});if(big&&!e.dead)e.stun=Math.max(e.stun||0,e.boss||e.bossForm?.2:big.stun);}}
@@ -2671,7 +2675,7 @@ class Game{
       const tg=live.filter(e=>Math.abs(e.x-b.x)<170).sort((p,q)=>Math.abs(p.x-b.x)+Math.abs((p.gy!=null?p.gy:this.G)-b.gy)*2-Math.abs(q.x-b.x)-Math.abs((q.gy!=null?q.gy:this.G)-b.gy)*2)[0];
       const spd=60*(oc?1+oc.spd:1);
       if(tg){const d=tg.x-b.x,tgy=tg.gy!=null?tg.gy:this.G;b.face=d>=0?1:-1;if(Math.abs(d)>6)b.x+=Math.sign(d)*Math.min(Math.abs(d)-5,spd*dt);b.gy+=Math.sign(tgy-b.gy)*Math.min(Math.abs(tgy-b.gy),25*dt);b.moving=Math.abs(d)>6;
-        if(Math.abs(d)<=8&&Math.abs(tgy-b.gy)<6){b.atkT-=dt*(oc?1+oc.spd:1);if(b.atkT<=0){b.atkT=b.A.every;b.lunge=.2;this.hitEnemy(tg,this.rollDice(b.A.dice)*b.dmgM,h&&h.alive?h:null,{sure:1,quiet:1,kb:2});}}}
+        if(Math.abs(d)<=8&&Math.abs(tgy-b.gy)<6){b.atkT-=dt*(oc?1+oc.spd:1);if(b.atkT<=0){b.atkT=b.A.every/(b.spdM||1);b.lunge=.2;this.hitEnemy(tg,(this.rollDice(b.A.dice)+(b.flat||0))*b.dmgM,h&&h.alive?h:null,{sure:1,quiet:1,kb:2});}}}
       else if(h){   /* 0.12.514 (Kyle): with nothing to bite they skitter around near him: quick random darts, little pauses, twitchy turns */
         const hx=this.heroX(h);const ix=B.indexOf(b)%3;b.wT=(b.wT||0)-dt;
         if(b.wT<=0){const r=this.rng();b.wPause=r<.3;b.wT=b.wPause?.15+this.rng()*.45:.18+this.rng()*.4;if(!b.wPause){b.wx=(this.rng()-.5)*44;b.wgy=(this.rng()-.5)*12;}else if(this.rng()<.5)b.face=-(b.face||1);}
@@ -2689,20 +2693,24 @@ class Game{
   /* 0.12.615 (Kyle) the Falconer's bird, Talon: hovers over his shoulder, dives the nearest zombie every few seconds (a mark + a bleed),
      can get clawed on the way down, falls when out of HP and flies back 18s later. Talon_Dive: 3 dives in a row. Piercing_Bolt: a bolt through his whole lane. */
   /* 0.12.616 (Kyle) the Painter: Paint_a_Friend (a rainbow copy of a teammate fights for a while, then melts into a sticky puddle) and Color_Splash */
-  paintStep(h,dt){const C=(h.base&&h.base.char)||CHAR.painter,A=id=>(C.abilities||[]).find(a=>a.id===id);const T=h.ptT=h.ptT||{paintally:3,splash:2,snappy:4};for(const k in T)if(T[k]>0)T[k]-=dt;if(h.paintT>0)h.paintT-=dt;
+  paintStep(h,dt){const C=(h.base&&h.base.char)||CHAR.painter,A=id=>(C.abilities||[]).find(a=>a.id===id);const T=h.ptT=h.ptT||{paintally:3,splash:2,snappy:4,partillery:5};for(const k in T)if(T[k]>0)T[k]-=dt;if(h.paintT>0)h.paintT-=dt;
     if(!h.alive||h.bwork||h.mgMan)return;const hx=this.heroX(h),gy=h.gy||this.G,en=h.en||0,am=(h.atk||1)/((h.base&&h.base.atk)||1);
     const live=this.enemies.filter(e=>!e.dead&&e.x<this.W+4&&e.x>-4);
     const PA=A('paintally');if(PA&&T.paintally<=0&&en>=PA.en){const near=live.filter(e=>!e.fly&&Math.abs(e.x-hx)<170).sort((a,b)=>Math.abs(a.x-hx)-Math.abs(b.x-hx));
       if(near.length>=2){const mates=this.alive().filter(o=>!o.pet&&!o.dog&&o!==h&&o.base&&o.base.char&&o.base.char.melee);const mate=mates.length?mates[Math.floor(this.rng()*mates.length)]:h;
         h.en-=PA.en;T.paintally=PA.cd*(1-(h.cdr||0));this.abilXp(h,PA);h.paintT=.7;h.face=near[0].x>hx?1:-1;const cx=(hx+near[0].x)/2;
-        (this.clones=this.clones||[]).push({owner:mate,x:cx,gy:gy,face:h.face,t:0,life:PA.dur+.6,atkT:.3,tgt:null,animM:0,walkT:0,moving:false,mirror:PA.mirror,paint:1,painter:h,slow:PA.slow});
+        const SC=this.sumScale(h);(this.clones=this.clones||[]).push({owner:mate,x:cx,gy:gy,face:h.face,t:0,life:PA.dur+.6,atkT:.3,tgt:null,animM:0,walkT:0,moving:false,mirror:PA.mirror*(1+.012*(SC.int-10))*SC.dmg,paint:1,painter:h,slow:PA.slow});
         this.text(hx,gy-56,'LIVING PORTRAIT!','#ff7ad8');this.ev('whoosh',{});}}
     /* 0.12.617 (Kyle) Summon_Snappy!: she paints Snappy, a three-headed snapping plant. It walks to the pack, its heads lunge out and bite (magic, slows),
        zombies turn on it, and it wilts when its time or HP runs out */
     const SN=A('snappy');if(T.snappy==null)T.snappy=4;if(SN&&T.snappy<=0&&en>=SN.en&&!(this.snaps||[]).some(q=>q.owner===h&&!q.dying)){const near=live.filter(e=>!e.fly&&Math.abs(e.x-hx)<180).sort((a,b)=>Math.abs(a.x-hx)-Math.abs(b.x-hx));
-      if(near.length>=2){h.en-=SN.en;T.snappy=SN.cd*(1-(h.cdr||0));this.abilXp(h,SN);h.paintT=.7;h.face=near[0].x>hx?1:-1;const sx=hx+h.face*22;const mx=(1+.04*((h.lvl||1)-1));
-        (this.snaps=this.snaps||[]).push({owner:h,A:SN,x:sx,gy,face:h.face,hp:SN.hp*mx,max:SN.hp*mx,t:0,life:SN.dur+.6,atkT:.25,anim:'idle',animT:0,tgt:null,dying:0});
+      if(near.length>=2){h.en-=SN.en;T.snappy=SN.cd*(1-(h.cdr||0));this.abilXp(h,SN);h.paintT=.7;h.face=near[0].x>hx?1:-1;const sx=hx+h.face*22;const mx=(1+.04*((h.lvl||1)-1));const SC=this.sumScale(h);
+        (this.snaps=this.snaps||[]).push({owner:h,A:SN,SC,x:sx,gy,face:h.face,hp:SN.hp*mx+SC.hp,max:SN.hp*mx+SC.hp,t:0,life:SN.dur+.6,atkT:.25,anim:'idle',animT:0,tgt:null,dying:0});
         this.text(hx,gy-56,'SNAPPY!','#4ad86a');this.ev('whoosh',{});}}
+    /* 0.12.620 (Kyle) Paint_Artillery: a big paint block lobbed high at the thickest crowd; splat + droplet slimes */
+    const PA2=A('partillery');if(T.partillery==null)T.partillery=5;if(PA2&&T.partillery<=0&&en>=PA2.en){let best=null,bn=0;for(const e of live){if(e.fly||Math.abs(e.x-hx)>PA2.range)continue;const n=live.filter(o=>!o.fly&&Math.abs(o.x-e.x)<PA2.r*.8&&Math.abs((o.gy!=null?o.gy:this.G)-(e.gy!=null?e.gy:this.G))<16).length;if(n>bn){bn=n;best=e;}}
+      if(best&&bn>=3){h.en-=PA2.en;T.partillery=PA2.cd*(1-(h.cdr||0));this.abilXp(h,PA2);h.paintT=.7;h.face=best.x>hx?1:-1;const d=Math.abs(best.x-hx);
+        (this.plobs=this.plobs||[]).push({owner:h,A:PA2,x0:hx+h.face*6,gy0:gy,x1:best.x,gy1:best.gy!=null?best.gy:this.G,t:0,T:.85+d/600,arc:120});this.text(hx,gy-56,'PAINT ARTILLERY!','#ffd23a');this.ev('whoosh',{});}}
     const SP=A('splash');if(SP&&T.splash<=0&&en>=SP.en){const fr=live.filter(e=>!e.fly&&Math.abs(e.x-hx)<SP.r+10&&Math.abs((e.gy!=null?e.gy:this.G)-gy)<16);
       if(fr.length>=2){const d=fr.reduce((a,e)=>a+(e.x>hx?1:-1),0)>=0?1:-1;h.face=d;h.en-=SP.en;T.splash=SP.cd*(1-(h.cdr||0));this.abilXp(h,SP);h.animM=.45;h.swingAnim=null;
         setTimeoutSafe(this,.18,()=>{if(!h.alive)return;const x2=this.heroX(h);for(const e of this.enemies){if(e.dead||e.fly)continue;const dx=(e.x-x2)*d;if(dx<-6||dx>SP.r||Math.abs((e.gy!=null?e.gy:this.G)-gy)>16)continue;
@@ -2710,7 +2718,7 @@ class Game{
           for(const c of ['#ff4a6a','#ffd23a','#4ad86a','#4aa8ff','#c04aff'])this.pfx({s:'streak',x:x2+d*6,y:gy-14,x1:x2+d*SP.r,y1:gy-14+(this.rng()-.5)*14,life:.35,c});this.text(x2,gy-56,'COLOR SPLASH!','#ffd23a');});}}}
   falcStep(h,dt){const C=(h.base&&h.base.char)||CHAR.falconer,A=id=>(C.abilities||[]).find(a=>a.id===id);const TA=A('talon');if(!TA)return;
     const hx=this.heroX(h),gy=h.gy||this.G;let F=h.falc;const am=(h.atk||1)/((h.base&&h.base.atk)||1);
-    if(!F){F=h.falc={x:hx-12,y:gy-34,hp:0,max:0,st:'fly',t:0,cd:1.5,flur:0,face:1,deadT:0,hit:0};F.max=F.hp=TA.hp*(1+.04*((h.lvl||1)-1));}
+    if(!F){F=h.falc={x:hx-12,y:gy-34,hp:0,max:0,st:'fly',t:0,cd:1.5,flur:0,face:1,deadT:0,hit:0};F.SC=this.sumScale(h);F.max=F.hp=TA.hp*(1+.04*((h.lvl||1)-1))+F.SC.hp*.6;}
     const T=h.fcT=h.fcT||{dive:4,pbolt:3};for(const k in T)if(T[k]>0)T[k]-=dt;if(h.boltT>0)h.boltT-=dt;if(F.hit>0)F.hit-=dt;
     if(!h.alive&&F.st!=='dead'){F.st='dead';F.t=0;F.vy=-30;F.deadT=TA.respawn;}
     F.t+=dt;const live=this.enemies.filter(e=>!e.dead&&e.x<this.W+4&&e.x>-4);
@@ -2724,12 +2732,12 @@ class Game{
     else if(F.st==='dive'){const tg=F.tg,D=F.flur>0?.24:.32,k=Math.min(1,F.t/D);
       if(!tg||tg.dead){F.st='rise';F.t=0;F.x1=F.x;F.y1=F.y;}
       else{const tx=tg.x,ty=(tg.gy!=null?tg.gy:this.G)-(tg.fly?30:15);F.x=F.x0+(tx-F.x0)*k;F.y=F.y0+(ty-F.y0)*k*k;F.face=tx>F.x0?1:-1;
-        if(k>=1){const DV=F.flur>0?A('dive'):null;const dmg=this.rollDice(DV?DV.dice:TA.dice)*am;this.hitEnemy(tg,dmg,h,{falcon:1,kb:4,sure:1});
+        if(k>=1){const DV=F.flur>0?A('dive'):null;const SC=F.SC||{flat:0,dmg:1,spd:1,dr:1};const dmg=(this.rollDice(DV?DV.dice:TA.dice)+SC.flat)*am*SC.dmg;this.hitEnemy(tg,dmg,h,{falcon:1,kb:4,sure:1});
           if(!tg.dead){tg.markT=Math.max(tg.markT||0,TA.markT);tg.markAmp=Math.max(tg.markAmp||0,TA.mark);if(TA.bleed)this.addBleed(tg,TA.bleed*am,3);if(DV&&DV.stun)tg.stun=Math.max(tg.stun||0,DV.stun);}
           this.fx.push({k:'spark',x:tx,y:ty,t:0,c:'#e8e0d0'});this.fx.push({k:'spark',x:tx,y:ty+3,t:0,c:'#c0202c'});
-          if(!tg.dead&&this.rng()<.3){F.hp-=(tg.dmg||3)*.6;F.hit=.2;   /* clawed on the way down */
+          if(!tg.dead&&this.rng()<.3){F.hp-=(tg.dmg||3)*.6*((F.SC&&F.SC.dr)||1);F.hit=.2;   /* clawed on the way down */
             if(F.hp<=0){F.st='dead';F.t=0;F.vy=-40;F.deadT=TA.respawn;this.text(F.x,gy-60,'TALON IS DOWN','#ff8a8a');return;}}
-          F.st='rise';F.t=0;F.x1=F.x;F.y1=F.y;if(F.flur>0)F.flur--;else F.cd=TA.cd*(1-(h.cdr||0));}}}
+          F.st='rise';F.t=0;F.x1=F.x;F.y1=F.y;if(F.flur>0)F.flur--;else F.cd=TA.cd*(1-(h.cdr||0))/((F.SC&&F.SC.spd)||1);}}}
     else if(F.st==='rise'){const k=Math.min(1,F.t/(F.flur>0?.2:.35));F.x=F.x1+(hoverX-F.x1)*k;F.y=F.y1+(hoverY-F.y1)*k;if(k>=1){F.st='fly';F.t=0;if(F.flur>0)F.cd=0;}}
     if(!h.alive||h.bwork||h.mgMan)return;const en=h.en||0;
     const DV=A('dive');if(DV&&T.dive<=0&&F.st!=='dead'&&en>=DV.en&&live.filter(e=>Math.abs(e.x-hx)<DV.range).length>=2){h.en-=DV.en;T.dive=DV.cd*(1-(h.cdr||0));this.abilXp(h,DV);F.flur=Math.round(DV.n);F.cd=0;this.text(hx,gy-56,'TALON, DIVE!','#c8d0e0');}
@@ -3872,7 +3880,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
       if(TN&&h.tnT<=0&&afford(TN)&&(this.tentacles||[]).filter(T2=>T2.src===h&&!T2.done).length<(TN.cap||3)){   /* 0.12.413 (Kyle): 3 tentacles out at once (Spawning Pit talent +1/+2) */const near=live.filter(e=>!e.fly&&Math.abs(e.x-hx)<=TN.range);let best=null,bn=0;for(const e of near){const n=near.filter(o=>Math.abs(o.x-e.x)<30).length+(e.boss?2:0);if(n>bn){bn=n;best=e;}}
         if(best&&(bn>=2||best.boss||best.max>=this.bb.maxE*.8)&&this.payLife(h,TN.hpCost,TN)){h.tnT=TN.cd*(1-(h.cdr||0)*.5);h.summonT=TN.cast;h.summonT0=TN.cast;
           const pack=near.filter(o=>Math.abs(o.x-best.x)<30),tx=Math.max(8,Math.min(this.W-8,pack.reduce((a,o)=>a+o.x,0)/pack.length)),gy=best.gy!=null?best.gy:(h.gy||this.G);const mul=(h.atk/h.base.atk)*h.rangedDmg*(h.cryDmg||1);
-          setTimeoutSafe(this,TN.cast*.7,()=>{if(!h.alive)return;(this.tentacles=this.tentacles||[]).push({x:tx,gy,t:0,life:TN.life,A:TN,src:h,mul,atkT:.6,anim:'emerge',aT:0,face:1,hp:TN.hp,max:TN.hp,swatT:0});this.ev('thorns',{});this.shake=Math.max(this.shake||0,.25);});
+          setTimeoutSafe(this,TN.cast*.7,()=>{if(!h.alive)return;const SC=this.sumScale(h);(this.tentacles=this.tentacles||[]).push({x:tx,gy,t:0,life:TN.life,A:TN,src:h,mul:mul*SC.dmg,atkT:.6,anim:'emerge',aT:0,face:1,hp:TN.hp+SC.hp*.6,max:TN.hp+SC.hp*.6,swatT:0,spdM:SC.spd,flatS:SC.flat*.6});this.ev('thorns',{});this.shake=Math.max(this.shake||0,.25);});
           Comms.say(this,h,'tentacle',{});return;}}
       // IF an enemy is in syphon range AND (I'm hurt OR nothing is on me) THEN drain it (free)
       if(SY&&h.syT<=0&&!h.syph&&(h.en||0)>=(SY.en||0)){const T=live.filter(e=>Math.abs(e.x-hx)<=SY.range&&e.x>-4).sort((p,q)=>(hp<.6?Math.abs(p.x-hx)-Math.abs(q.x-hx):q.hp-p.hp))[0];const onMe=live.some(e=>!e.fly&&Math.abs(e.x-hx)<16);
@@ -4549,12 +4557,12 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
       if(T.hp<=0&&T.anim!=='death'){T.anim='death';T.aT=0;}
       if(T.anim==='death'){if(T.aT>=.8)T.done=1;continue;}
       if(T.anim==='attack'&&T.aT>=.6){T.anim='idle';T.aT=0;}
-      const big=T.src&&T.src.cthT>0?1.25:1;T.big=big;T.atkT-=dt*big;   /* 0.12.70 Call_of_Cthulhu: 25% bigger, longer reach, 25% faster */
+      const big=T.src&&T.src.cthT>0?1.25:1;T.big=big;T.atkT-=dt*big*(T.spdM||1);   /* 0.12.70 Call_of_Cthulhu: 25% bigger, longer reach, 25% faster */
       if(T.anim==='idle'&&T.atkT<=0){const tg=this.enemies.filter(e=>!e.dead&&!e.fly&&Math.abs(e.x-T.x)<=A.reach*big+(e.boss?e.w*.5:0)&&(e.boss||Math.abs((e.gy!=null?e.gy:this.G)-T.gy)<=A.depth)).sort((p,q)=>Math.abs(p.x-T.x)-Math.abs(q.x-T.x))[0];
         if(tg){T.atkT=A.every;T.anim='attack';T.aT=0;T.face=tg.x>=T.x?1:-1;const dir=T.face;
           setTimeoutSafe(this,.32,()=>{if(T.done)return;this.ev('hit',{});this.shake=Math.max(this.shake||0,.15);
             for(const e of this.enemies){if(e.dead||e.fly)continue;const dx=(e.x-T.x)*dir;if(dx>=-4&&dx<=A.reach*(T.big||1)+(e.boss?e.w*.5:0)&&(e.boss||Math.abs((e.gy!=null?e.gy:this.G)-T.gy)<=A.depth)){
-              const d=this.hitEnemy(e,(this.rollDice(A.dice)+(A.flat||0)+(T.src.flatRanged||0)*.5)*T.mul,T.src&&T.src.alive?T.src:null,{fromTent:1});if(d)T.hp=Math.min(T.max,T.hp+d*A.steal);/* 0.12.38 (Kyle): heals 20% of the damage it deals */if(d&&!e.dead&&!e.boss){const res=(e.E&&e.E.kbRes)||0;e.kbv=Math.max(e.kbv||0,A.kb/100*40*8*(1-res));e.kbDir=dir;}}}
+              const d=this.hitEnemy(e,(this.rollDice(A.dice)+(A.flat||0)+(T.src.flatRanged||0)*.5+(T.flatS||0))*T.mul,T.src&&T.src.alive?T.src:null,{fromTent:1});if(d)T.hp=Math.min(T.max,T.hp+d*A.steal);/* 0.12.38 (Kyle): heals 20% of the damage it deals */if(d&&!e.dead&&!e.boss){const res=(e.E&&e.E.kbRes)||0;e.kbv=Math.max(e.kbv||0,A.kb/100*40*8*(1-res));e.kbDir=dir;}}}
             this.fx.push({k:'quake',x:T.x+dir*A.reach*.8,gy:T.gy,t:0,life:.4,raw:1});});}}}
     this.tentacles=this.tentacles.filter(T=>!T.done);}
   // 0.12.22 Revive (Kyle): a living hero standing on a downed ally for 5s (4s with a Herald up) helps them back to their feet with 25% HP and 0 energy.
@@ -4936,26 +4944,41 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
       if(!q.tgt||q.tgt.dead)q.tgt=live.sort((a,b)=>Math.abs(a.x-q.x)-Math.abs(b.x-q.x))[0]||null;
       for(const e of live)if(Math.abs(e.x-q.x)<40&&Math.abs((e.gy!=null?e.gy:this.G)-q.gy)<14&&!e.boss){e.distractT=Math.max(e.distractT||0,.6);e.distractX=q.x;}   /* zombies turn on it */
       if(q.t<.6)continue;   /* still coming up through the paint portal */
-      let hurt=0,nb=0;for(const e of live)if(nb<3&&Math.abs(e.x-q.x)<15&&Math.abs((e.gy!=null?e.gy:this.G)-q.gy)<10){hurt+=(e.dmg||3)*.3*dt;nb++;}
+      let hurt=0,nb=0;for(const e of live)if(nb<3&&Math.abs(e.x-q.x)<15&&Math.abs((e.gy!=null?e.gy:this.G)-q.gy)<10){hurt+=(e.dmg||3)*.3*dt*((q.SC&&q.SC.dr)||1);nb++;}
       if(hurt>0){q.hp-=hurt;if(q.anim!=='atk'&&this.rng()<dt*1.5){q.anim='hurt';q.animT=0;}}
       if(q.anim==='hurt'&&q.animT>.4){q.anim='idle';q.animT=0;}
       const T=q.tgt;q.atkT-=dt;
-      if(q.anim==='atk'){if(!q.hitDone&&q.animT>=.3){q.hitDone=1;if(T&&!T.dead&&Math.abs(T.x-q.x)<=SN.reach+4){const am=(h.atk||1)/((h.base&&h.base.atk)||1)*(q.buffT>0?1+(q.buff||0):1);this.hitEnemy(T,this.rollDice(SN.dice)*am,h,{magic:1,kb:4,snap:1});if(!T.dead){T.slow=Math.max(T.slow||0,SN.slow);T.slowT=Math.max(T.slowT||0,1.2);}this.fx.push({k:'spark',x:T.x,y:(T.gy!=null?T.gy:this.G)-12,t:0,c:'#c04aff'});}}
+      if(q.anim==='atk'){if(!q.hitDone&&q.animT>=.3){q.hitDone=1;if(T&&!T.dead&&Math.abs(T.x-q.x)<=SN.reach+4){const SC=q.SC||{flat:0,dmg:1};const am=(h.atk||1)/((h.base&&h.base.atk)||1)*(q.buffT>0?1+(q.buff||0):1)*SC.dmg;this.hitEnemy(T,(this.rollDice(SN.dice)+SC.flat)*am,h,{magic:1,kb:4,snap:1});if(!T.dead){T.slow=Math.max(T.slow||0,SN.slow);T.slowT=Math.max(T.slowT||0,1.2);}this.fx.push({k:'spark',x:T.x,y:(T.gy!=null?T.gy:this.G)-12,t:0,c:'#c04aff'});}}
         if(q.animT>=.6){q.anim='idle';q.animT=0;}continue;}
       if(!T){q.anim='idle';continue;}
       const tgy=T.gy!=null?T.gy:this.G,dx=T.x-q.x;q.face=dx>=0?1:-1;
       if(Math.abs(dx)>SN.reach||Math.abs(tgy-q.gy)>3){const sp=18*dt;if(Math.abs(dx)>SN.reach)q.x+=Math.sign(dx)*Math.min(Math.abs(dx)-SN.reach+1,sp);q.gy+=Math.sign(tgy-q.gy)*Math.min(Math.abs(tgy-q.gy),sp*.6);if(q.anim!=='hurt'&&q.anim!=='walk'){q.anim='walk';q.animT=0;}}
-      else if(q.atkT<=0){q.atkT=SN.every/(q.buffT>0?1+(q.buff||0):1);q.anim='atk';q.animT=0;q.hitDone=0;q.atkRow=this.rng()<.5?'attack1':'attack2';}
+      else if(q.atkT<=0){q.atkT=SN.every/(q.buffT>0?1+(q.buff||0):1)/((q.SC&&q.SC.spd)||1);q.anim='atk';q.animT=0;q.hitDone=0;q.atkRow=this.rng()<.5?'attack1':'attack2';}
       else if(q.anim==='walk'){q.anim='idle';q.animT=0;}}
     this.snaps=this.snaps.filter(q=>!q.done);}
   /* 0.12.619 (Kyle) Muse paint slimes: fly off, land, inch toward the nearest paint summon (Snappy or a Living_Portrait), merge in: heal + a 5s pump */
-  slimeStep(dt,scroll){if(!this.pslimes||!this.pslimes.length)return;
+  slimeStep(dt,scroll){
+    if(this.plobs&&this.plobs.length){for(const L of this.plobs){L.t+=dt;L.x0-=scroll*dt;L.x1-=scroll*dt;if(L.t<L.T)continue;L.done=1;const o=L.owner,PA=L.A,am=(o.atk||1)/((o.base&&o.base.atk)||1);
+        for(const e of this.enemies){if(e.dead||e.fly)continue;const dd=Math.hypot(e.x-L.x1,((e.gy!=null?e.gy:this.G)-L.gy1)*2);if(dd>PA.r)continue;this.hitEnemy(e,this.rollDice(PA.dice)*am*(dd<PA.r*.4?1.3:1),o,{magic:1,kb:8,blast:1,bx:L.x1});if(!e.dead){e.slow=Math.max(e.slow||0,PA.slow);e.slowT=Math.max(e.slowT||0,2);}}
+        for(const c of ['#ff4a6a','#ffd23a','#4ad86a','#4aa8ff','#c04aff'])this.pfx({s:'bloom',x:L.x1+(this.rng()-.5)*30,y:L.gy1,r:16+this.rng()*10,life:.8,c});this.shake=Math.max(this.shake||0,.25);this.ev('boom',{small:1});
+        const MU=((o.base&&o.base.char&&o.base.char.abilities)||[]).find(x=>x.id==='muse')||{life:10,spd:12,heal:.12,buff:.15,buffT:5,dmg:[1,4]};
+        for(let i=0;i<Math.round(PA.drops||4);i++)(this.pslimes=this.pslimes||[]).push({owner:o,M:MU,x:L.x1,gy:L.gy1,h:6,vh:70+this.rng()*50,vx:(this.rng()-.5)*120,ph:'fly',t:0,col:Math.floor(this.rng()*5),face:1});}
+      this.plobs=this.plobs.filter(L=>!L.done);}
+    if(!this.pslimes||!this.pslimes.length)return;
     for(const p of this.pslimes){p.t+=dt;p.x-=scroll*dt;const M=p.M,o=p.owner;
       if(p.ph==='fly'){p.vh-=220*dt;p.h+=p.vh*dt;p.x+=p.vx*dt;if(p.h<=0){p.h=0;p.ph='crawl';p.t=0;}continue;}
       if(p.ph==='merge'){if(p.t>.3)p.done=1;continue;}
       if(p.t>(M.life||10)){p.done=1;continue;}
       const cand=[...(this.snaps||[]).filter(q=>q.owner===o&&!q.dying&&q.t>=.6).map(q=>({k:'s',q,x:q.x,gy:q.gy})),...(this.clones||[]).filter(c=>c.paint&&c.painter===o&&!c.done&&c.t>=.6).map(c=>({k:'c',q:c,x:c.x,gy:c.gy}))];
-      if(!cand.length){p.moving=0;continue;}
+      if(!cand.length){   /* 0.12.620 (Kyle) no summon out: like Stardew's slimes, it bounces toward the nearest zombie, squashes and wiggles, then lunges */
+        if(p.st==='dash'){const k=Math.min(1,p.t2/.22);p.x=p.dx0+(p.dx1-p.dx0)*k;p.t2+=dt;if(k>=1){const e=p.dtg;if(e&&!e.dead&&Math.abs(e.x-p.x)<10){const am=(o.atk||1)/((o.base&&o.base.atk)||1);const SC=this.sumScale(o);this.hitEnemy(e,(this.rollDice(M.dmg||[1,4])+SC.flat*.3)*am*SC.dmg,o,{magic:1,kb:5,slime:1});this.pfx({s:'flash',x:e.x,y:(e.gy!=null?e.gy:this.G)-8,life:.2,c:['#ff4a6a','#ffd23a','#4ad86a','#4aa8ff','#c04aff'][p.col]});}p.st='rest';p.t2=0;}continue;}
+        if(p.st==='charge'){p.t2+=dt;p.moving=0;if(p.t2>=.5){const e=p.dtg;if(!e||e.dead){p.st='rest';p.t2=0;continue;}p.st='dash';p.t2=0;p.dx0=p.x;p.dx1=e.x-Math.sign(e.x-p.x)*4;p.face=e.x>=p.x?1:-1;}continue;}
+        if(p.st==='rest'){p.t2+=dt;p.moving=0;if(p.t2<1.1)continue;p.st=null;}
+        const e=this.enemies.filter(z=>!z.dead&&!z.fly&&Math.abs(z.x-p.x)<130).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];
+        if(!e){p.moving=0;continue;}const ex=e.x-p.x,ez=(e.gy!=null?e.gy:this.G)-p.gy;p.face=ex>=0?1:-1;
+        if(Math.abs(ex)<34&&Math.abs(ez)<5){p.st='charge';p.t2=0;p.dtg=e;continue;}
+        const hop=Math.max(0,Math.sin(p.t*7));const sp=(M.spd||12)*1.3*hop*dt;p.moving=1;p.x+=Math.sign(ex)*Math.min(Math.abs(ex),sp);p.gy+=Math.sign(ez)*Math.min(Math.abs(ez),sp*.7);continue;}
+      p.st=null;
       const tg=cand.sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];const dx=tg.x-p.x,dz=tg.gy-p.gy;p.face=dx>=0?1:-1;
       if(Math.abs(dx)<7&&Math.abs(dz)<5){p.ph='merge';p.t=0;const q=tg.q;   /* merge: heal it a little and pump it up */
         if(tg.k==='s')q.hp=Math.min(q.max,q.hp+q.max*(M.heal||.12));else q.life+=1.5;
@@ -6824,12 +6847,12 @@ function ccImgRetry(){const im=this,n=(im._rt||0)+1;if(n>4||!im.src)return;im._r
   setTimeout(()=>{try{im.src=base+(base.includes('?')?'&':'?')+'rt='+n;}catch(e){}},[800,2500,6000,12000][n-1]);}
 const Image=function(w,h){const im=w!=null?new window.Image(w,h):new window.Image();im.addEventListener('error',ccImgRetry);return im;};
 {const P=CanvasRenderingContext2D.prototype;if(!P._ccSafe){P._ccSafe=1;const D=P.drawImage;P.drawImage=function(im){if(im&&im instanceof window.HTMLImageElement&&!(im.complete&&im.naturalWidth))return;return D.apply(this,arguments);};}}
-const IMG=new Image();IMG.src='crawl.png?v=1796300181';const BGI=new Image();BGI.src='crawl_bg.png?v=1796300181';
-const SP=ATLAS.sprites,BGA=ATLAS.bg,RES=ATLAS.res||1;const UNITS=ATLAS.units||{};const UIMG=new Image();UIMG.src='crawl_units.png?v=1796300181';const RAIN={f:{fw:5,fh:18,n:1,ax:2,ay:17,x:0,y:0,img:'rain'},s:{fw:5,fh:11,n:1,ax:2,ay:10,x:8,y:7,img:'rain'}};
+const IMG=new Image();IMG.src='crawl.png?v=1796303521';const BGI=new Image();BGI.src='crawl_bg.png?v=1796303521';
+const SP=ATLAS.sprites,BGA=ATLAS.bg,RES=ATLAS.res||1;const UNITS=ATLAS.units||{};const UIMG=new Image();UIMG.src='crawl_units.png?v=1796303521';const RAIN={f:{fw:5,fh:18,n:1,ax:2,ay:17,x:0,y:0,img:'rain'},s:{fw:5,fh:11,n:1,ax:2,ay:10,x:8,y:7,img:'rain'}};
 const CAMPF={fw:34,fh:40,ax:17,ay:37,y:0,img:'camp'};
-const XIMG={cityob:new Image(),cars:new Image(),cultist:new Image(),tentacle:new Image(),robot:new Image(),obst:new Image(),lumberjack:new Image(),camp:new Image(),druid:new Image(),tornado:new Image(),vine:new Image(),thorn:new Image(),rain:new Image(),flannel:new Image(),alchemist:new Image(),boom:new Image(),pal:new Image(),chibi:new Image(),wave:new Image(),archer:new Image(),falconer:new Image(),falcon:new Image(),painter:new Image(),snappy:new Image(),pslime:new Image()};XIMG.archer.src='crawl_archer.png?v=1796300181';XIMG.falconer.src='crawl_falconer.png?v=1796300181';XIMG.falcon.src='crawl_falcon.png?v=1796300181';XIMG.painter.src='crawl_painter.png?v=1796300181';XIMG.snappy.src='crawl_snappy.png?v=1796300181';XIMG.pslime.src='crawl_pslime.png?v=1796300181';XIMG.wave.src='crawl_wave.png?v=1796300181';XIMG.chibi.src='crawl_chibi.png?v=1796300181';XIMG.flannel.src='crawl_flannel.png?v=1796300181';XIMG.alchemist.src='crawl_alch.png?v=1796300181';XIMG.jp=new Image();XIMG.jp.src='crawl_jp.png?v=1796300181';XIMG.eng=new Image();XIMG.eng.src='crawl_eng.png?v=1796300181';XIMG.shoshi=new Image();XIMG.shoshi.src='crawl_shoshi.png?v=1796300181';XIMG.teeg=new Image();XIMG.teeg.src='crawl_teeg.png?v=1796300181';XIMG.seekyle=new Image();XIMG.seekyle.src='crawl_seekyle.png?v=1796300181';XIMG.kids=new Image();XIMG.kids.src='crawl_kids.png?v=1796300181';XIMG.gear=new Image();XIMG.gear.src='crawl_gear.png?v=1796300181';XIMG.portals=new Image();XIMG.portals.src='crawl_portals.png?v=1796300181';XIMG.skel=new Image();XIMG.skel.src='crawl_skel.png?v=1796300181';XIMG.knight=new Image();XIMG.knight.src='crawl_knight.png?v=1796300181';XIMG.strike=new Image();XIMG.strike.src='crawl_strike.png?v=1796300181';XIMG.soldier=new Image();XIMG.soldier.src='crawl_soldier.png?v=1796300181';XIMG.bghood=new Image();XIMG.bghood.src='crawl_bg_hood.png?v=1796300181';XIMG.milcars=new Image();XIMG.milcars.src='crawl_milcars.png?v=1796300181';XIMG.bgqz=new Image();XIMG.bgqz.src='crawl_bg_qz.png?v=1796300181';XIMG.qz=new Image();XIMG.qz.src='crawl_qz.png?v=1796300181';XIMG.bloater=new Image();XIMG.hazmat=new Image();XIMG.hazmat.src='crawl_hazmat.png?v=1796300181';XIMG.bloater.src='crawl_bloater.png?v=1796300181';XIMG.screamer=new Image();XIMG.screamer.src='crawl_screamer.png?v=1796300181';XIMG.tengu=new Image();XIMG.tengu.src='crawl_tengu.png?v=1796300181';XIMG.flame=new Image();XIMG.flame.src='crawl_flame.png?v=1796300181';XIMG.rain.src='crawl_rain.png?v=1796300181';XIMG.druid.src='crawl_druid.png?v=1796300181';XIMG.camp.src='crawl_campfire.png?v=1796300181';XIMG.lumberjack.src='crawl_lumberjack.png?v=1796300181';XIMG.tornado.src='crawl_fx_tornado.png?v=1796300181';XIMG.broodbot=new Image();XIMG.broodbot.src='crawl_broodbot.png?v=1796300181';XIMG.bub=new Image();XIMG.bub.src='crawl_bub.png?v=1796300181';XIMG.vine.src='crawl_fx_vine.png?v=1796300181';XIMG.thorn.src='crawl_fx_thorn.png?v=1796300181';
+const XIMG={cityob:new Image(),cars:new Image(),cultist:new Image(),tentacle:new Image(),robot:new Image(),obst:new Image(),lumberjack:new Image(),camp:new Image(),druid:new Image(),tornado:new Image(),vine:new Image(),thorn:new Image(),rain:new Image(),flannel:new Image(),alchemist:new Image(),boom:new Image(),pal:new Image(),chibi:new Image(),wave:new Image(),archer:new Image(),falconer:new Image(),falcon:new Image(),painter:new Image(),snappy:new Image(),pslime:new Image()};XIMG.archer.src='crawl_archer.png?v=1796303521';XIMG.falconer.src='crawl_falconer.png?v=1796303521';XIMG.falcon.src='crawl_falcon.png?v=1796303521';XIMG.painter.src='crawl_painter.png?v=1796303521';XIMG.snappy.src='crawl_snappy.png?v=1796303521';XIMG.pslime.src='crawl_pslime.png?v=1796303521';XIMG.wave.src='crawl_wave.png?v=1796303521';XIMG.chibi.src='crawl_chibi.png?v=1796303521';XIMG.flannel.src='crawl_flannel.png?v=1796303521';XIMG.alchemist.src='crawl_alch.png?v=1796303521';XIMG.jp=new Image();XIMG.jp.src='crawl_jp.png?v=1796303521';XIMG.eng=new Image();XIMG.eng.src='crawl_eng.png?v=1796303521';XIMG.shoshi=new Image();XIMG.shoshi.src='crawl_shoshi.png?v=1796303521';XIMG.teeg=new Image();XIMG.teeg.src='crawl_teeg.png?v=1796303521';XIMG.seekyle=new Image();XIMG.seekyle.src='crawl_seekyle.png?v=1796303521';XIMG.kids=new Image();XIMG.kids.src='crawl_kids.png?v=1796303521';XIMG.gear=new Image();XIMG.gear.src='crawl_gear.png?v=1796303521';XIMG.portals=new Image();XIMG.portals.src='crawl_portals.png?v=1796303521';XIMG.skel=new Image();XIMG.skel.src='crawl_skel.png?v=1796303521';XIMG.knight=new Image();XIMG.knight.src='crawl_knight.png?v=1796303521';XIMG.strike=new Image();XIMG.strike.src='crawl_strike.png?v=1796303521';XIMG.soldier=new Image();XIMG.soldier.src='crawl_soldier.png?v=1796303521';XIMG.bghood=new Image();XIMG.bghood.src='crawl_bg_hood.png?v=1796303521';XIMG.milcars=new Image();XIMG.milcars.src='crawl_milcars.png?v=1796303521';XIMG.bgqz=new Image();XIMG.bgqz.src='crawl_bg_qz.png?v=1796303521';XIMG.qz=new Image();XIMG.qz.src='crawl_qz.png?v=1796303521';XIMG.bloater=new Image();XIMG.hazmat=new Image();XIMG.hazmat.src='crawl_hazmat.png?v=1796303521';XIMG.bloater.src='crawl_bloater.png?v=1796303521';XIMG.screamer=new Image();XIMG.screamer.src='crawl_screamer.png?v=1796303521';XIMG.tengu=new Image();XIMG.tengu.src='crawl_tengu.png?v=1796303521';XIMG.flame=new Image();XIMG.flame.src='crawl_flame.png?v=1796303521';XIMG.rain.src='crawl_rain.png?v=1796303521';XIMG.druid.src='crawl_druid.png?v=1796303521';XIMG.camp.src='crawl_campfire.png?v=1796303521';XIMG.lumberjack.src='crawl_lumberjack.png?v=1796303521';XIMG.tornado.src='crawl_fx_tornado.png?v=1796303521';XIMG.broodbot=new Image();XIMG.broodbot.src='crawl_broodbot.png?v=1796303521';XIMG.bub=new Image();XIMG.bub.src='crawl_bub.png?v=1796303521';XIMG.vine.src='crawl_fx_vine.png?v=1796303521';XIMG.thorn.src='crawl_fx_thorn.png?v=1796303521';
 const TORN={fw:96,fh:96,n:16,ax:48,ay:90,x:0,y:0,img:'tornado',art:1},VINE={fw:260,fh:116,n:7,ax:130,ay:110,x:0,y:0,img:'vine',art:1};
-const THORNS=[[0,35,53],[37,67,79],[106,36,82],[144,87,74]].map(([x,w,h])=>({fw:w,fh:h,n:1,ax:w/2,ay:81,x,y:82-h,img:'thorn',art:1}));XIMG.pal.src='crawl_pal.png?v=1796300181';XIMG.axe=new Image();XIMG.axe.src='crawl_axe.png?v=1796300181';XIMG.fxp=new Image();XIMG.fxp.src='crawl_fxpack.png?v=1796300181';XIMG.nest=new Image();XIMG.nest.src='crawl_mgnest.png?v=1796300181';XIMG.dog=new Image();XIMG.dog.src='crawl_dog.png?v=1796300181';XIMG.bat=new Image();XIMG.bat.src='crawl_bat.png?v=1796300181';XIMG.edward=new Image();XIMG.edward.src='crawl_edward.png?v=1796300181';XIMG.cheez=new Image();XIMG.cheez.src='crawl_cheez.png?v=1796300181';XIMG.chumboom=new Image();XIMG.chumboom.src='crawl_chumboom.png?v=1796300181';XIMG.cheezhorse=new Image();XIMG.cheezhorse.src='crawl_cheezhorse.png?v=1796300181';XIMG.obst.src='crawl_obst.png?v=1796300181';XIMG.cityob.src='crawl_cityob.png?v=1796300181';XIMG.cars.src='crawl_cars.png?v=1796300181';XIMG.robot.src='crawl_robot.png?v=1796300181';XIMG.cultist.src='crawl_cultist.png?v=1796300181';XIMG.tentacle.src='crawl_tentacle.png?v=1796300181';XIMG.boom.src='crawl_boom.png?v=1796300181';XIMG.firearrow=new Image();XIMG.firearrow.src='crawl_firearrow.png?v=1796300181';
+const THORNS=[[0,35,53],[37,67,79],[106,36,82],[144,87,74]].map(([x,w,h])=>({fw:w,fh:h,n:1,ax:w/2,ay:81,x,y:82-h,img:'thorn',art:1}));XIMG.pal.src='crawl_pal.png?v=1796303521';XIMG.axe=new Image();XIMG.axe.src='crawl_axe.png?v=1796303521';XIMG.fxp=new Image();XIMG.fxp.src='crawl_fxpack.png?v=1796303521';XIMG.nest=new Image();XIMG.nest.src='crawl_mgnest.png?v=1796303521';XIMG.dog=new Image();XIMG.dog.src='crawl_dog.png?v=1796303521';XIMG.bat=new Image();XIMG.bat.src='crawl_bat.png?v=1796303521';XIMG.edward=new Image();XIMG.edward.src='crawl_edward.png?v=1796303521';XIMG.cheez=new Image();XIMG.cheez.src='crawl_cheez.png?v=1796303521';XIMG.chumboom=new Image();XIMG.chumboom.src='crawl_chumboom.png?v=1796303521';XIMG.cheezhorse=new Image();XIMG.cheezhorse.src='crawl_cheezhorse.png?v=1796303521';XIMG.obst.src='crawl_obst.png?v=1796303521';XIMG.cityob.src='crawl_cityob.png?v=1796303521';XIMG.cars.src='crawl_cars.png?v=1796303521';XIMG.robot.src='crawl_robot.png?v=1796303521';XIMG.cultist.src='crawl_cultist.png?v=1796303521';XIMG.tentacle.src='crawl_tentacle.png?v=1796303521';XIMG.boom.src='crawl_boom.png?v=1796303521';XIMG.firearrow=new Image();XIMG.firearrow.src='crawl_firearrow.png?v=1796303521';
 const WAVE={fw:110,fh:68,n:1,ax:48,ay:63,x:0,y:0,img:'wave'};   // Wave Dash energy wave (3 flickering frames)
 const BOOM={fw:128,fh:131,n:15,ax:64,ay:128,x:0,y:0,img:'boom',art:1};   // explosion frames from Kyle's sheet (15 frames, half size)
 const ART_SCALE=21/152;   // full-detail character art drawn at the in-game size Kyle liked (his 152px-tall art = 21 world px)
@@ -6864,7 +6887,7 @@ function musicStop(){try{if(BGM)BGM.pause();}catch(e){}}
 /* 0.12.310 recorded clips (Tee_Grizzle): decoded once, played through the same AudioContext as the synth sounds */
 const SAMP={teeg1:{src:'crawl_teeg1',off:.34},teeg2:{src:'crawl_teeg2',off:0},teeg3:{src:'crawl_teeg3',off:0},jp1:{src:'crawl_jp1',off:0},kidhowl:{src:'crawl_kidhowl',off:0},leiftag:{src:'crawl_leiftag',off:0}};   /* 0.12.394: the boys' howl, Leif's "tag!" */   /* 0.12.380: Tee's Pistol_Play line, JP's No_Scope line */
 function sampLoad(k){const S=SAMP[k];if(!S||S.buf||S.loading||!AC)return;S.loading=1;const ext=(new Audio()).canPlayType('audio/ogg; codecs="vorbis"')?'.ogg':'.mp3';
-  fetch(S.src+ext+'?v=1796300181').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b,d=>{S.buf=d;},()=>{})).catch(()=>{});}
+  fetch(S.src+ext+'?v=1796303521').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b,d=>{S.buf=d;},()=>{})).catch(()=>{});}
 function sampPlay(k,off,vol,soft){const S=SAMP[k];if(!S)return;if(!S.buf){sampLoad(k);return;}const src=AC.createBufferSource(),g=AC.createGain();src.buffer=S.buf;g.gain.value=vol==null?.55:vol;
   if(soft){const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=soft;lp.Q.value=.5;src.playbackRate.value=.94+Math.random()*.1;src.connect(lp);lp.connect(g);}else src.connect(g);g.connect(AC.destination);src.start(0,off==null?S.off:off);}   /* 0.12.329 (Kyle: a bit less annoying): Tee's clips play softer, muffled (low-pass) and with a little pitch wobble */
 function sfx(k,o){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;
@@ -8061,7 +8084,13 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);
     if(k>.7)for(let i=0;i<5;i++){const a=i*1.26+g.t*2,r=(k-.7)*40;ctx.globalAlpha=Math.max(0,1-(k-.7)/.3);ctx.fillStyle=H[i];ctx.fillRect(Math.round(cx+Math.cos(a)*r),Math.round(cy+Math.sin(a)*r*.7),2,2);}
     ctx.restore();}
   /* 0.12.619 (Kyle) Muse paint slimes: a droplet arcs off, lands as a tiny slime and inches toward her summon */
+  /* 0.12.620 Paint_Artillery: a big tumbling block of paint on a high arc, with its landing spot marked */
+  for(const L of g.plobs||[]){const k=L.t/L.T,x=L.x0+(L.x1-L.x0)*k,gy=L.gy0+(L.gy1-L.gy0)*k,y=gy-4*L.arc*k*(1-k)*HS-6;
+    ctx.save();ctx.globalAlpha=.25+.35*k;ctx.strokeStyle='#ffd23a';ctx.setLineDash([2,2]);ctx.beginPath();ctx.ellipse(L.x1,L.gy1,L.A.r*.5,L.A.r*.15,0,0,7);ctx.stroke();ctx.restore();
+    ctx.save();ctx.translate(x,y);ctx.rotate(g.t*7);const H=PAINT_H;for(let i=0;i<4;i++){ctx.fillStyle=H[(i+Math.floor(g.t*6))%5];ctx.fillRect(i%2?0:-4,i<2?-4:0,4,4);}ctx.strokeStyle='#120a14';ctx.lineWidth=1;ctx.strokeRect(-4,-4,8,8);ctx.restore();
+    ctx.save();ctx.globalAlpha=.2;ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(x,gy,3+2*k,1,0,0,7);ctx.fill();ctx.restore();}
   if(UNITS.pslime)for(const p of g.pslimes||[]){const A=UNITS.pslime['c'+p.col];if(!A)continue;let fr=p.ph==='fly'?2:p.moving?Math.floor(p.t*12)%A.n:0;let al=1;
+    if(p.st==='charge')fr=(Math.floor(p.t2*(10+p.t2*30))%2)?5:6;else if(p.st==='dash')fr=4;else if(p.st==='rest')fr=0;   /* squash and wiggle faster, then lunge */
     if(p.ph==='merge'){fr=6;al=Math.max(0,1-p.t/.3);}else if(p.ph==='crawl'&&p.t>(p.M.life||10)-1)al=Math.max(0,(p.M.life||10)-p.t);
     const y=p.gy-p.h*HS;if(p.ph!=='fly'){ctx.save();ctx.globalAlpha=.2*al;ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(Math.round(p.x),p.gy,3,.9,0,0,7);ctx.fill();ctx.restore();}
     ctx.save();shrinkAt(ctx,p.x,y,HS);drawUnit(ctx,A,fr,p.x,y,ART_SCALE/A.pre/HS,al<1?al:null,0,0,((p.face||1)>0)!==!!A.faceR);ctx.restore();}
@@ -8419,7 +8448,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.619</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.620</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -8697,7 +8726,7 @@ function showKennelBook(run){let ov=document.getElementById('cc-kbook');if(ov)ov
   ovHost().appendChild(ov);ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-kbx]'))ov.remove();};
   ov.querySelectorAll('[data-kpick]').forEach(b=>b.onclick=()=>{const [i,c,n]=b.dataset.kpick.split('|');const D=dogPrefs(run)[+i];D[c]=D[c]===n?null:n;try{persist();}catch(e){}const sc=ov.querySelector('.kb-box').scrollTop;showKennelBook(run);const nb=document.querySelector('#cc-kbook .kb-box');if(nb)nb.scrollTop=sc;});
   ov.querySelectorAll('[data-dogskin]').forEach(cv=>{const A=(UNITS[cv.dataset.dogskin]||{}).idle;if(!A)return;const draw=()=>{const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,124,68);x.drawImage(XIMG.dog,A.x,A.y,A.fw,A.fh,0,0,124,68);};if(XIMG.dog.complete)draw();else XIMG.dog.addEventListener('load',draw,{once:true});});}
-const DENBG=new Image();DENBG.src='crawl_denbg.png?v=1796300181';const DENFG=new Image();DENFG.src='crawl_denfg.png?v=1796300181';   /* 0.12.546 (Kyle): the Hideout den */
+const DENBG=new Image();DENBG.src='crawl_denbg.png?v=1796303521';const DENFG=new Image();DENFG.src='crawl_denfg.png?v=1796303521';   /* 0.12.546 (Kyle): the Hideout den */
 function denScene(host,run,picks,givers,onPick){const keys=picks.map(p=>p[0]);const W=171,H=96,top=CFG.H-H;host.style.position='relative';const c=document.createElement('canvas');c.className='cc-fire';c.style.display='block';c.width=W*RES;c.height=H*RES;host.appendChild(c);
   const x=c.getContext('2d');let g;try{const r2=newRun(keys.slice(),null);r2.stage=run.stage;r2.prestige=run.prestige||0;g=new Game({run:r2,slot:null,demo:true,W});}catch(e){c.remove();return;}
   g.enemies=[];g.obst=[];g.mines=[];g.bomblets=[];g.crates=[];g.loot=[];g.proj=[];g.fx=[];g.texts=[];g.pets=[];g.bgImg=DENBG;
@@ -8945,7 +8974,7 @@ function showTree(k){const s=SLOT(),L=s&&s.heroes[k];if(!L)return;L.tk=k;treeIni
 /* 0.12.338 (Kyle) GEAR screen: 3 slots per hero (Weapon / Armor / Trinket), a stash, free swaps. Tap anything to see it in full
    (no hover needed). Spare parts raise an item a quality tier (Rusted -> plain -> Fine -> Masterwork); scrapping gives parts back. */
 function gearIcon(it,sz){const D=gearDef(it);if(!D)return '';sz=sz||32;const k=sz/32;const R=GEAR_RAR[D.r];
-  return `<span style="display:inline-block;width:${sz}px;height:${sz}px;background:url(crawl_gear.png?v=1796300181) ${-(D.id%16)*sz}px ${-Math.floor(D.id/16)*sz}px/${512*k}px auto;image-rendering:pixelated;filter:drop-shadow(0 0 3px ${R.c}aa)${it.q===0?' sepia(.7) saturate(.6)':''}"></span>`;}
+  return `<span style="display:inline-block;width:${sz}px;height:${sz}px;background:url(crawl_gear.png?v=1796303521) ${-(D.id%16)*sz}px ${-Math.floor(D.id/16)*sz}px/${512*k}px auto;image-rendering:pixelated;filter:drop-shadow(0 0 3px ${R.c}aa)${it.q===0?' sepia(.7) saturate(.6)':''}"></span>`;}
 function showGear(k0){const s=SLOT();if(!s)return;const run=s.run;const team=(run&&run.team)||[k0];let k=k0;let sel=null,filt='all';gearSlot(s);
   let ov=document.getElementById('cc-gear');if(ov)ov.remove();ov=document.createElement('div');ov.id='cc-gear';
   ov.style.cssText='position:fixed;inset:0;z-index:9000;background:radial-gradient(ellipse at 50% 20%,rgba(40,30,70,.6),rgba(4,2,8,.96));overflow:hidden';   /* 0.12.501 (Kyle): full screen and scrollable, close in the top-right (works on the flipped screen too) */
