@@ -1557,7 +1557,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.609</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.610</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -1953,7 +1953,7 @@ function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.
     #cc-tree .gd .tt.got{border-color:#e8b850;background:radial-gradient(circle at 50% 38%,#6a4a1c,#1c1206 75%);box-shadow:0 0 0 2px #120c08,inset 0 0 10px #000,0 0 12px #ffc04088}
     #cc-tree .gd .tt.full{border-color:#ffd870;box-shadow:0 0 0 2px #120c08,inset 0 0 10px #ffd23f44,0 0 16px #ffd23faa}
     #cc-tree .gd .trk{right:50%;bottom:-11px;transform:translateX(50%);border-color:#5a4630;background:#0c0806;color:#b89c78}
-    #cc-tree .gdbarrow{position:relative;display:flex;align-items:center;padding:84px 0 34px;margin-top:4px}#cc-tree .gdbarrow>.cc-btn{position:absolute;top:78px;min-width:24px;padding:3px 5px}#cc-tree .gdbarrow>[data-bm]{left:-30px}#cc-tree .gdbarrow>[data-bp]{right:-30px}
+    #cc-tree .gdbarrow{position:relative;display:flex;align-items:center;padding:84px 0 34px;margin-top:4px}#cc-tree .gdpm{position:absolute;top:64px;display:flex;flex-direction:column;gap:3px}#cc-tree .gdpm .cc-btn{min-width:24px;padding:2px 5px;line-height:1.1}#cc-tree .gdpm.l{left:-31px}#cc-tree .gdpm.r{right:-31px}   /* 0.12.610 (Kyle): + over − on both ends of the bar */
     #cc-tree .gd .t6bar{height:14px;border-radius:3px;background:linear-gradient(180deg,#0a0604,#1e140e);border:2px solid #6b5438;box-shadow:inset 0 2px 4px #000,0 0 0 1px #1a120c}
     #cc-tree .gd .t6fill{border-radius:2px;background:linear-gradient(180deg,#ffe08a,#c88a2a 55%,#8a5a18);box-shadow:0 0 10px #ffc04088}
     #cc-tree .gd .t6tick{background:#c8a060;width:2px}
@@ -2004,7 +2004,7 @@ function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.
           <div class="gdstats">${STATS6.map((n,i)=>{const b=SS.base[i],t=SS.tot[n];return `<span title="${esc(STAT6_TIP[n])} · base ${b}, +${Math.round((t-b)*10)/10} from mastery and modules">${n}<b style="color:${t>b?'#a6ff2e':'#e8dff5'}">${Math.round(t*10)/10}</b></span>`;}).join('')}</div></div>
         <div class="t6sc" style="flex:1;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;position:relative"><div style="min-width:${sm?760:820}px;position:relative;padding:10px 30px 0">
           <div class="gdgrid" style="position:relative"><svg class="t6lines" style="position:absolute;left:0;top:0;pointer-events:none;z-index:2"></svg><div class="t6cols" style="position:relative;height:${R*rowH}px">${cols.join('')}</div></div>
-          <div class="gdbarrow"><button class="cc-btn" data-bm ${m>0?'':'disabled'}>−</button><div class="t6bar"><div class="t6fill" style="width:${m/TREE6_BAR*100}%"></div>${ticks}${abTicks}${quirkTick}${tickLbl}</div><button class="cc-btn go" data-bp ${fr&&m<TREE6_BAR?'':'disabled'}>+</button></div>
+          <div class="gdbarrow">${['l'].map(sd=>`<div class="gdpm ${sd}"><button class="cc-btn go" data-bp ${fr&&m<TREE6_BAR?'':'disabled'}>+</button><button class="cc-btn" data-bm ${m>0?'':'disabled'}>−</button></div>`).join('')}<div class="t6bar"><div class="t6fill" style="width:${m/TREE6_BAR*100}%"></div>${ticks}${abTicks}${quirkTick}${tickLbl}</div><div class="gdpm r"><button class="cc-btn go" data-bp ${fr&&m<TREE6_BAR?'':'disabled'}>+</button><button class="cc-btn" data-bm ${m>0?'':'disabled'}>−</button></div></div>
         </div></div></div>
       <div style="flex:1"></div>
       <div class="gdinfo">${info}</div></div>`;
@@ -2026,8 +2026,8 @@ function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.
       const can=!!L.quirk||talFree(L)>=QUIRK6_COST;
       pk.innerHTML=`<div style="font-weight:800;color:#e8dff5;text-align:center">✦ Quirk: pick a survival passive (${QUIRK6_COST} talent point)</div>${can?'':'<div style="text-align:center;color:#ff8a8a;font-size:12px">No free talent point</div>'}`+quirkPool(L).map(p=>`<button class="cc-btn${L.quirk===p?' go':''}" data-qk="${p}" ${can?'':'disabled'} style="text-align:left;font-size:12px;line-height:1.35"><b>✦ ${esc(INSP_PASSIVE[p][0])}</b><br><span style="opacity:.8;font-weight:400">${esc(INSP_PASSIVE[p][1]).slice(0,260)}</span></button>`).join('')+(L.quirk?`<button class="cc-btn" data-qk="">Clear (refund the point)</button>`:'')+`<button class="cc-btn" data-qx>Close</button>`;
       pk.querySelectorAll('[data-qk]').forEach(b=>b.onclick=()=>{L.quirk=b.dataset.qk||null;pk.remove();persist();draw();});const qx=pk.querySelector('[data-qx]');if(qx)qx.onclick=()=>pk.remove();ov.appendChild(pk);};}
-    const bp=ov.querySelector('[data-bp]');if(bp)bp.onclick=()=>{if(tree6Bar(k,L,1)){sfx('level');persist();}draw();};
-    const bm=ov.querySelector('[data-bm]');if(bm)bm.onclick=()=>{if(tree6Bar(k,L,-1))persist();draw();};
+    ov.querySelectorAll('[data-bp]').forEach(bp=>bp.onclick=()=>{if(tree6Bar(k,L,1)){sfx('level');persist();}draw();});
+    ov.querySelectorAll('[data-bm]').forEach(bm=>bm.onclick=()=>{if(tree6Bar(k,L,-1))persist();draw();});
     const ad=ov.querySelector('[data-add]');if(ad)ad.onclick=()=>{if(treeAdd(k,L,sel)){sfx('level');persist();}draw();};
     const rm=ov.querySelector('[data-rm]');if(rm)rm.onclick=()=>{if(treeRemove(k,L,sel))persist();draw();};
     ov.querySelector('[data-treset]').onclick=()=>{treeReset(L);persist();draw();};
