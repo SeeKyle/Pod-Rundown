@@ -6832,13 +6832,30 @@ for(const k of Object.keys(TREE6))tree6Filter(k);
 function treeFold6(k){const T=TREES[k]&&TREES[k][0];if(!T)return;const plain=n=>!n.pool6&&!n.link6&&n.c6>0&&n.max>1&&(n.kind6==='tal'||n.kind6==='pas')&&n.parts.length&&n.parts.every(p=>(p.eff&&!p.pasName)||p.txt);
   const abOf=n=>new Set(n.parts.map(p=>p.eff&&p.eff.ab).filter(Boolean));const gone=new Map();
   for(let c=1;c<=8;c++){for(let guard=0;guard<12;guard++){const col=T.nodes.filter(n=>n.c6===c&&!n.pool6&&!n.link6&&!gone.has(n.id));if(col.length<=3)break;const P=col.filter(plain);if(P.length<2)break;
-      let best=null,bs=-1;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const A=P[i],B=P[j];if((A.req6||[]).includes(B.id)||(B.req6||[]).includes(A.id))continue;const sa=abOf(A),sb=abOf(B);let sc=[...sa].some(x=>sb.has(x))?10:0;sc+=(A.st&&B.st?3:0)-(A.max+B.max)*.2;if(sc>bs){bs=sc;best=[A,B];}}
+      let best=null,bs=-1;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const A=P[i],B=P[j];if((A.req6||[]).includes(B.id)||(B.req6||[]).includes(A.id))continue;const sa=abOf(A),sb=abOf(B);let sc=[...sa].some(x=>sb.has(x))?10:0;sc+=(A.st&&B.st?3:0)-(A.max+B.max)*.2-Math.max(0,A.parts.length+B.parts.length-3)*8;if(sc>bs){bs=sc;best=[A,B];}}
       if(!best)break;const [A,B]=best;const nm=Math.max(5,Math.min(7,Math.round((A.max+B.max)*.6)));
       const sc=(n,p)=>Object.assign({},p,{k:(p.k||1)*n.max/nm});A.parts=[...A.parts.map(p=>sc(A,p)),...B.parts.map(p=>sc(B,p))];A.req6=[...new Set([...(A.req6||[]),...(B.req6||[])])].filter(q=>q!==A.id&&q!==B.id);if(!A.req6.length)A.req6=null;A.max=nm;
       const st={hpPct:0,dmgPct:0,heal:0,rev:0,mod:{}};let any=0;for(const p of A.parts)if(p.eff&&p.eff.st){any=1;const S=p.eff.st,m=p.k||1;for(const f of ['hpPct','dmgPct','heal','rev'])if(S[f])st[f]+=S[f]*m;for(const [x,v] of Object.entries(S.mod||{}))st.mod[x]=(st.mod[x]||0)+v*m;}A.st=any?st:null;
       gone.set(B.id,A.id);}}
   if(!gone.size)return;T.nodes=T.nodes.filter(n=>!gone.has(n.id));for(const n of T.nodes)if(n.req6){n.req6=[...new Set(n.req6.map(q=>gone.get(q)||q))].filter(q=>q!==n.id);if(!n.req6.length)n.req6=null;}}
 for(const k of Object.keys(TREE6))treeFold6(k);
+/* 0.12.659 (Kyle: Car Seat Install did far less than Bedtime Stories) TIER BALANCE. Every talent's full-rank worth is scored on one scale
+   (1 point ~ 1% damage or 1% off a cooldown; radius and range count half, durations 0.6, max HP 0.8, crit/dodge 2.5 a point, armor 4,
+   +1 die face as a share of the die, and so on). Then each talent in a tier is scaled toward that tier's middle (never below 0.6x or above
+   1.7x), so no talent in a tier is a dud next to its neighbours. */
+const BAL_W={cd:1,en:.8,every:1.2,reload:.8,dmg:1,pw:1,mul:1,heal:1,shield:1,dps:1,amp:1,pct:1,dr:1.2,ls:1.2,buff:.8,r:.5,range:.5,dist:.5,len:.5,max:.5,dur:.6,buffT:.5,slowT:.5,markT:.6,life:.6,slow:.8,root:.8,stun:.9,ch:.8,mark:.8,acc:.6};
+const BAL_ST={acc:1.5,crit:2.5,dodge:2.5,armor:4,luck:.6,kbRes:.3,enMax:.3,enRegen:20,move:1,meleeSpd:1.5,rangedSpd:1.5,rangedDmg:1,meleeDmg:1,cdr:1.5,lifesteal:2,critMul:.5,xp:.2,kb:.3};
+function balPart(k,p){const e=p.eff,m=p.k||1;if(!e)return p.txt?12*m:0;let v=0;
+  if(e.mul)for(const [f,x] of Object.entries(e.mul))v+=Math.abs(x)*100*(BAL_W[f]||.6);
+  if(e.add)for(const [f,x] of Object.entries(e.add)){const a=Math.abs(x);if(e.rel&&e.rel[f])v+=a/e.rel[f]*100*(BAL_W[f]||.6);else if(['n','count','shots','clip','pierce','passes','hits','cap'].includes(f))v+=a*15;else if(['dur','stun','root','shieldT','window','markT','high'].includes(f))v+=a*20;else if(a<1)v+=a*100*(BAL_W[f]||.6);else v+=a*4;}
+  if(e.face){const A=e.ab==='_melee'?(CHAR[k]||{}).melee:e.ab==='_ranged'?(CHAR[k]||{}).ranged:((CHAR[k]||{}).abilities||[]).find(a=>a.id===e.ab);const d=A&&Array.isArray(A.dice)?A.dice[1]:6;v+=e.face/d*100*.8;}
+  if(e.st){const S=e.st;v+=(S.hpPct||0)*.8+(S.dmgPct||0)*1.2+(S.heal||0)*.8+(S.rev||0)*.4;for(const [x,y] of Object.entries(S.mod||{}))v+=Math.abs(y)*(BAL_ST[x]||.5);}
+  return v*m;}
+function treeBal6(k){const T=TREES[k]&&TREES[k][0];if(!T)return;for(let c=1;c<=8;c++){const col=T.nodes.filter(n=>n.c6===c&&!n.pool6&&!n.link6&&n.max>1&&n.parts.length&&n.parts.every(p=>p.eff||p.txt)&&!n.parts.some(p=>p.tal||p.abil||p.ult||p.pas));if(col.length<2)continue;
+    const val=n=>n.parts.reduce((a,p)=>a+balPart(k,p),0)*n.max;const vs=col.map(val).filter(v=>v>0).sort((a,b)=>a-b);if(!vs.length)continue;const mid=vs[Math.floor(vs.length/2)];
+    for(const n of col){const v=val(n);if(!(v>0))continue;const f=Math.max(.6,Math.min(1.7,mid/v));if(Math.abs(f-1)<.08)continue;n.parts=n.parts.map(p=>Object.assign({},p,{k:(p.k||1)*f}));
+      const st={hpPct:0,dmgPct:0,heal:0,rev:0,mod:{}};let any=0;for(const p of n.parts)if(p.eff&&p.eff.st){any=1;const S=p.eff.st,m=p.k||1;for(const q of ['hpPct','dmgPct','heal','rev'])if(S[q])st[q]+=S[q]*m;for(const [x,y] of Object.entries(S.mod||{}))st.mod[x]=(st.mod[x]||0)+y*m;}if(any)n.st=st;}}}
+for(const k of Object.keys(TREE6))treeBal6(k);
 /* 0.12.657 (Kyle) MODULE LINKS. Every ability slot (module) on the mastery bar grows its own little chain of talents once something is picked
    in it, all about what was picked. How many links and how many points each depends on the pick, so it stays fair:
      an active ability with dice: Power (dice +1 face, 4 pts) -> Tempo (cooldown -6%, 3 pts) -> Thrift (energy -8%, 3 pts)
