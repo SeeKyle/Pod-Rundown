@@ -5040,7 +5040,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
       this.portals=this.portals||[];this.portals.push({kind:'hoodgrass',art:'grass',x,par:L.sp,state:'unk',t:0,spT:1.5,pan:0,by:null});this.ptWant--;}}
   spawnFronts(){if(this.st.biome&&this.st.biome.id==='hood')return this.spawnHood();if(!cityLike(this))return;let BG0;try{BG0=BGA;}catch(e){return;}const bk=this.st.biome.id;if(!BG0||!BG0[bk])return;   /* 0.12.351: no crash when the backdrop art isn't loaded (headless runs) */const L=BGA[bk].layers.find(l=>l.shops);if(!L)return;
     const s=L.w/L.r[2],T=L.tile,d=this.dist*L.sp;this.frontSeen=this.frontSeen||{};
-    for(const [ax,kind,bw] of L.shops.concat(CITY_OPEN_BLDGS.map(([a,w])=>[a,null,w]))){const base=ax*s-d,k=Math.ceil((this.W+2-base)/T),x=base+k*T;if(x>this.W+30)continue;const id=k+':'+ax;if(this.frontSeen[id])continue;this.frontSeen[id]=1;
+    for(const [ax,kind,bw] of L.shops.concat((L.openB||CITY_OPEN_BLDGS).map(([a,w])=>[a,null,w]))){const base=ax*s-d,k=Math.ceil((this.W+2-base)/T),x=base+k*T;if(x>this.W+30)continue;const id=k+':'+ax;if(this.frontSeen[id])continue;this.frontSeen[id]=1;
       if(!(kind&&this.rng()<.3)){this.cityOpening(x,(bw||40)*s,L.sp);continue;}   /* 0.12.369: one attachment per building: no lootable shop here, so maybe an Ominous door/window */
       {const BW=(bw||40)*s;const F={k:'city_front',x,lanes:[0],blk:0,par:L.sp,shop:kind,bw:BW};this.obst.push(F);
         if(this.rng()<.5)F.roof={hp:1,y:L.y+L.front*s-7,crate:this.rng()<.7,occ:null};   /* 0.12.122 (Kyle): some have a flat roof with a ladder up the side and maybe a crate up top */   /* 0.12.121 (Kyle): two pillars stand out front: the only part you can't walk through */

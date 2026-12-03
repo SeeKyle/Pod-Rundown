@@ -12,8 +12,22 @@ sky=crop(city['layers'][0]['r']); far=crop(city['layers'][1]['r']); mid=crop(cit
 FONT=ImageFont.load_default()
 def txt(d,xy,s,fill):d.text(xy,s,font=FONT,fill=fill)
 
+def warm(img,k=1.0):
+    img=img.copy();p=img.load()
+    for y in range(img.size[1]):
+        for x in range(img.size[0]):
+            c=p[x,y]
+            if c[3]:g=(c[0]+c[1]+c[2])/3;p[x,y]=(int(min(255,c[0]*(1-k)+(g*1.08+12)*k)),int(min(255,c[1]*(1-k)+(g*.98+6)*k)),int(min(255,c[2]*(1-k)+(g*.86)*k)),c[3])
+    return img
+sky=warm(sky,.85);road=warm(road,.6)
 # ---- far skyline: an orange fire glow along the bottom, smoke columns
-far=far.copy();ov=Image.new('RGBA',far.size);od=ImageDraw.Draw(ov)
+far=far.copy()
+_px=far.load()
+for _y in range(far.size[1]):
+    for _x in range(far.size[0]):
+        c=_px[_x,_y]
+        if c[3]:g=(c[0]+c[1]+c[2])/3;_px[_x,_y]=(int(g*1.08+12),int(g*.98+6),int(g*.86),c[3])
+ov=Image.new('RGBA',far.size);od=ImageDraw.Draw(ov)
 for y in range(far.size[1]):
     k=max(0,(y-150)/150);od.line([(0,y),(far.size[0],y)],fill=(255,110,40,int(70*k*k)))
 far=Image.alpha_composite(far,ov)
@@ -25,12 +39,9 @@ for cx in (90,300,470):
     sd.ellipse([cx-6,262,cx+6,272],fill=(255,140,40,120))
 far=Image.alpha_composite(far,sm)
 
-# ---- mid buildings: a little darker, burning windows, big vertical banners
-mid=ImageEnhance.Brightness(mid).enhance(.82).convert('RGBA');md=ImageDraw.Draw(mid)
-for i in range(14):
-    x=R.randrange(10,1070);y=R.randrange(40,200)
-    md.rectangle([x,y,x+5,y+6],fill=(255,120,30,255));md.rectangle([x+1,y+1,x+4,y+3],fill=(255,210,90,255))
-    md.rectangle([x-1,y-1,x+6,y+7],outline=(255,150,60,90))
+# ---- mid buildings: 0.12.595 (Kyle) their own buildings, warmer, not the downtown ones
+import sys;sys.path.insert(0,D+'art');import make_qz_bldg
+mid,QSHOPS,QOPEN=make_qz_bldg.make(mid);md=ImageDraw.Draw(mid)
 def vbanner(img,x,y,h,col,word):
     d=ImageDraw.Draw(img);d.rectangle([x,y,x+13,y+h],fill=col);d.rectangle([x,y,x+13,y+2],fill=(30,30,30,255))
     for i,ch in enumerate(word):txt(d,(x+4,y+5+i*10),ch,(20,20,20,255))
@@ -117,8 +128,9 @@ for n,p in parts:sheet.alpha_composite(p,(0,y));pos[n]=[0,y,p.size[0],p.size[1]]
 sheet.save(D+'crawl_bg_qz.png',optimize=True)
 L=[dict(l) for l in city['layers']]
 for l,n in zip(L,['sky','far','mid','road']):l['r']=pos[n];l['img']='bgqz'
+L[2]['shops']=QSHOPS;L[2]['openB']=QOPEN;L[2].pop('lamps',None)
 fenceL=dict(r=pos['fence'],y=round(L[3]['y']+6-FH*.75,2),sp=1.0,w=FW*.75,h=FH*.75,tile=FW*.75,img='bgqz')
-A['bg']['qz']=dict(fill='#0f1a24',top='#05080c',artTop=city.get('artTop',67),layers=L+[fenceL],fg=dict(r=pos['fg'],w=GW/3,h=GH/3,sp=1.3,period=GW/3+150,img='bgqz'))
+A['bg']['qz']=dict(fill='#1e1614',top='#0a0606',artTop=city.get('artTop',67),layers=L+[fenceL],fg=dict(r=pos['fg'],w=GW/3,h=GH/3,sp=1.3,period=GW/3+150,img='bgqz'))
 
 # ---- street decals (drawn by code on the road): corpses, guns, casings, trash, debris, barrels
 dec=Image.new('RGBA',(400,40));dd=ImageDraw.Draw(dec);rect={}
