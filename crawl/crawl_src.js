@@ -876,7 +876,7 @@ CHAR.painter={name:'Painter',role:'Paintbrush + Paint Flick',flatHp:0,stamina:8,
   melee:{dice:[1,6],flat:1,every:.9,reach:20,kb:10,hitAt:.3},
   ranged:{dice:[1,8],flat:1,every:1.0,range:220,clip:0,reload:0,pellets:1,anim:.5,releaseAt:.3},
   acc:18,walkPenalty:6,crit:.08,critMul:1.8,luck:18,xp:0,run:2,turn:.22,enMax:100,enRegen:4.8,
-  abilities:[{id:'paintally',name:'Living_Portrait',en:34,cd:16,dur:9,mirror:.5,slow:.3},
+  abilities:[{id:'paintally',name:'Living_Portrait',en:34,cd:16,dur:9,mirror:.15,slow:.3},
     {id:'snappy',name:'Sketch_Snappy!',en:38,cd:22,dur:14,hp:70,dice:[2,4],every:1.1,reach:26,slow:.4},   // 0.12.617 (Kyle): paints Snappy, a three-headed snapping plant that bites, slows and soaks hits until it wilts   // paints a rainbow copy of a teammate that fights for 9s at 50% of their swing; it drips into a sticky puddle when it's done
     {id:'splash',name:'Color_Splash',en:24,cd:8,dice:[2,6],r:55,slow:.25,slowT:2},   // a sweeping brush stroke: a wave of paint in front of her (magic) that slows
     {id:'partillery',name:'Paint_Artillery',en:40,cd:18,r:55,dice:[2,4],slow:.2,drops:4,range:230},   // 0.12.620 (Kyle) an ability-slot pick: lobs a big paint block high in the air; it splats over a wide area and its droplets become paint slimes
@@ -2699,7 +2699,7 @@ class Game{
     const PA=A('paintally');if(PA&&T.paintally<=0&&en>=PA.en){const near=live.filter(e=>!e.fly&&Math.abs(e.x-hx)<170).sort((a,b)=>Math.abs(a.x-hx)-Math.abs(b.x-hx));
       if(near.length>=2){const mates=this.alive().filter(o=>!o.pet&&!o.dog&&o!==h&&o.base&&o.base.char&&o.base.char.melee);const mate=mates.length?mates[Math.floor(this.rng()*mates.length)]:h;
         h.en-=PA.en;T.paintally=PA.cd*(1-(h.cdr||0));this.abilXp(h,PA);h.paintT=.7;h.face=near[0].x>hx?1:-1;const cx=(hx+near[0].x)/2;
-        const SC=this.sumScale(h);(this.clones=this.clones||[]).push({owner:mate,x:cx,gy:gy,face:h.face,t:0,life:PA.dur+.6,atkT:.3,tgt:null,animM:0,walkT:0,moving:false,mirror:PA.mirror*(1+.012*(SC.int-10))*SC.dmg,paint:1,painter:h,slow:PA.slow});
+        const SC=this.sumScale(h);(this.clones=this.clones||[]).push({owner:mate,x:cx,gy:gy,face:h.face,t:0,life:PA.dur+.6,atkT:.3,tgt:null,animM:0,walkT:0,moving:false,mirror:PA.mirror*(1+.006*(SC.int-10))*SC.dmg,paint:1,painter:h,slow:PA.slow});
         this.text(hx,gy-56,'LIVING PORTRAIT!','#ff7ad8');this.ev('whoosh',{});}}
     /* 0.12.617 (Kyle) Summon_Snappy!: she paints Snappy, a three-headed snapping plant. It walks to the pack, its heads lunge out and bite (magic, slows),
        zombies turn on it, and it wilts when its time or HP runs out */
@@ -4982,7 +4982,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
       p.st=null;
       const tg=cand.sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];const dx=tg.x-p.x,dz=tg.gy-p.gy;p.face=dx>=0?1:-1;
       if(Math.abs(dx)<7&&Math.abs(dz)<5){p.ph='merge';p.t=0;const q=tg.q;   /* merge: heal it a little and pump it up */
-        if(tg.k==='s')q.hp=Math.min(q.max,q.hp+q.max*(M.heal||.12));else q.life+=1.5;
+        if(tg.k==='s')q.hp=Math.min(q.max,q.hp+q.max*(M.heal||.12));else if((q.ext||0)<4){q.life+=1.5;q.ext=(q.ext||0)+1.5;}   /* a portrait can be stretched 4s at most */
         q.buffT=M.buffT||5;q.buff=M.buff||.15;q.flashT=.3;this.pfx({s:'bloom',x:q.x,y:q.gy,r:9,life:.45,c:['#ff4a6a','#ffd23a','#4ad86a','#4aa8ff','#c04aff'][p.col]});this.text(q.x,q.gy-30,'+PAINT','#ffd23a');continue;}
       {const blk=this.enemies.find(z=>!z.dead&&!z.fly&&Math.sign(z.x-p.x)===Math.sign(dx)&&Math.abs(z.x-p.x)<26&&Math.abs(z.x-p.x)<Math.abs(dx)&&Math.abs((z.gy!=null?z.gy:this.G)-p.gy)<6);
         if(blk&&this.t>=(p.thruCd||0)){p.st='charge';p.t2=0;p.dtg=blk;p.thru=1;p.thruCd=this.t+1.2;continue;}}   /* a zombie in the way: lunge through it, toward the summon */
@@ -5002,7 +5002,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
         if(dist>want||Math.abs(tgy0-c.gy)>2){const sp=(MOVE.chibi||20)*1.5*dt;if(dist>want)c.x+=Math.sign(T.x-c.x)*Math.min(dist-want,sp);c.gy+=Math.sign(tgy0-c.gy)*Math.min(Math.abs(tgy0-c.gy),sp*.6);c.moving=true;c.walkT+=dt;}else c.moving=false;
         c.atkT-=dt;if(c.atkT<=0&&dist<C0.ranged.range*.85){c.atkT=(C0.ranged.every||1)/((h.rangedSpd||1)*(h.aspd||1)*cb);c.animR=.45;
           const roll=(this.rollDice(C0.ranged.dice)+(C0.ranged.flat||0)+(h.flatRanged||0))*(h.atk/h.base.atk)*(h.rangedDmg||1)*(c.mirror||.4)*cb;
-          const p=this.shoot(h,T,ST.proj||'bullet',roll,{nocrit:1});if(p&&!p.dead){p.x=c.x+(c.face<0?-10:10);p.y=c.gy-(MUZZLE[h.key]||[10,30])[1];}
+          const p=this.shoot(h,T,ST.proj||'bullet',roll,{nocrit:1});if(p&&!p.dead){p.x=c.x+(c.face<0?-10:10);p.y=c.gy-(MUZZLE[h.key]||[10,30])[1];if(c.paint&&c.painter&&c.painter.alive)p.src=c.painter;}   /* 0.12.622 (Kyle): a Living_Portrait's damage is the Painter's */
           if(!T.dead&&!T.boss){T.distractT=Math.max(T.distractT||0,.9);T.distractX=c.x;}}
         continue;}}
       const tgy=T.gy!=null?T.gy:this.G;const dx=T.x-c.x-(T.x>c.x?9:-9),dz=tgy-c.gy;c.face=T.x>=c.x?1:-1;
@@ -5010,7 +5010,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
       c.atkT-=dt;const C=h.base.char;
       if(Math.abs(T.x-c.x)<=12&&Math.abs(tgy-c.gy)<=4&&c.atkT<=0){c.atkT=(C.melee.every||1.2)/((h.meleeSpd||1)*(h.aspd||1)*cb);c.animM=.35;
         const roll=(this.rollDice(C.melee.dice)+(C.melee.flat||0)+(h.flatMelee||0))*(h.atk/h.base.atk)*(h.meleeDmg||1)*(h.cryDmg||1);
-        this.hitEnemy(T,roll*(c.mirror||.4)*cb,h,{nocrit:1});this.fx.push({k:'slash',x:T.x-2,y:(tgy)-20,t:0});
+        this.hitEnemy(T,roll*(c.mirror||.4)*cb,c.paint&&c.painter&&c.painter.alive?c.painter:h,{nocrit:1});this.fx.push({k:'slash',x:T.x-2,y:(tgy)-20,t:0});
         if(!T.dead&&!T.boss){T.distractT=Math.max(T.distractT||0,.9);T.distractX=c.x;}}}   /* the zombie turns on the clone */
     this.clones=this.clones.filter(c=>!c.done);for(const h of this.heroes)if(h.cloneT>0&&!(this.clones||[]).some(c=>c.owner===h))h.cloneT=0;}
   stepRevive(dt){const downs=this.heroes.filter(h=>!h.alive&&h.downed);   /* 0.12.204: dogs aren't helped up any more */if(!downs.length)return;
@@ -5307,7 +5307,7 @@ function stageHpM(n){n=n||1;return Math.pow(1.02,n-1)*Math.pow(1.02,Math.floor(n
 const STAGE_FLAT=n=>Math.floor((n||1)/10);
 const TOWER_CD=9;   /* 0.12.499 (Kyle) balance: Engineer top-2 nerf (0.12.496: 8s, before that 10s) */   /* 0.12.456 (Kyle): the Engineer builds towers far more often */   /* 0.12.424 (Kyle): shared between all three towers */
 const ENEMY_DMG=1.4;const ENEMY_HP=1;   /* 0.12.388 (Kyle): every enemy is 100% of its base life at stage 1 (was .54) */   /* 0.12.104: .63 -> .52 with the bigger waves, to hold ~300 */   /* every enemy's HP; heroes hit for about .76 of before on average, so time-to-kill stays about the same and the numbers land near 300 */
-const HERO_DMG={broodbot:.5,bub:.6,seekyle:.55,teeg:.62,cheez:.6,edward:.6,knight:.6,soldier:.62,shoshi:.95,jp:.48,chibi:.58,archer:.64,painter:.55,falconer:.46,flannel:.72,alchemist:.5,druid:.50,eng:.37,lumberjack:.61,robot:.46,cultist:.36};
+const HERO_DMG={broodbot:.5,bub:.6,seekyle:.55,teeg:.62,cheez:.6,edward:.6,knight:.6,soldier:.62,shoshi:.95,jp:.48,chibi:.58,archer:.64,painter:.48,falconer:.46,flannel:.72,alchemist:.5,druid:.50,eng:.37,lumberjack:.61,robot:.46,cultist:.36};
 const CAMP_UPG={
   water:{name:'Water Filtration System',icon:'💧',tiers:[100,175,275],txt:t=>`${[25,50,75][t-1]}% chance to give one hungry unit water by itself when you get back to camp.`},
   triage:{name:'Triage Station',icon:'🩺',tiers:[125,200,300],txt:t=>`Build a Medkit (${TRIAGE.med[t-1]} spare parts), a Defibrillator (${TRIAGE.defib[t-1]}) or, with the Warhound on the team, a Battery for him (${TRIAGE.bat[t-1]}) for a unit to carry into the next stage. ${t>=3?'Up to 2 builds':'1 build'} per camp.`},
