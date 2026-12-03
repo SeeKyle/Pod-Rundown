@@ -578,8 +578,8 @@ for(const k in CHAR){const C=CHAR[k],add=A_=>(A_.every||1)>=2&&!(k==='teeg'&&A_=
 //   Each player gives a bigger bundle themed on how they play across all their decks. Two heroes in the same party can't share one.
 //   passives = INSP_PASSIVE ids, perks = PERKS ids, mod = stats, sl = personality slider nudges. Easy to retune here.
 const INSP={   /* from the Pod Rundown numbers: what each player's decks are best and worst at, compared with the whole pod */
- Kyle:{o:'Kyle',name:'The Mad Engine',why:'14 decks of big cheats, wheels, horror houses and gadgets: the pod\'s most mana and most cards drawn, a quick clock and plenty of control, but his decks fold the fastest when hit. His haunted houses spook whatever touches him, a dark omen lets the first blow pass through, he puts a bounty on the biggest thing out there, nothing moves him, and every miss is luck banked for the big one',
-   passives:['haunt','omen','bounty','mountain'],perks:['inevitable'],st:{INT:2,FOC:2},mod:{enMax:20},procs:[{t:'cast',e:'chain',ch:12}]},
+ Kyle:{o:'Kyle',name:'The Mad Engine',why:'14 decks of big cheats, wheels, horror houses and gadgets: the pod\'s most mana and most cards drawn, a quick clock and plenty of control, but his decks fold the fastest when hit. His haunted houses spook whatever touches him, a dark omen lets the first blow pass through, he puts a bounty on the biggest thing out there, and every miss is luck banked for the big one',
+   passives:['haunt','omen','bounty'],perks:['inevitable'],st:{INT:2,FOC:2},mod:{enMax:20},procs:[{t:'cast',e:'chain',ch:12}]},
  Cheez:{o:'Cheez',name:'Dragon\'s Hoard',why:'Dragons, thieves, bats and Korvold: the pod\'s best reach by far and lots of threats, but few cards drawn and little control. He takes it from the air, eats what he kills, pulls into his turtle shell when it goes bad, and his double luck finds the big hoard',
    passives:['devour','shell'],perks:['superlucky'],st:{AGI:3,LCK:2},mod:{rangedDmg:10},procs:[{t:'crit',e:'fireBreath',ch:15}]},
  Leon:{o:'Leon',name:'Autobots, Roll Out',why:'Robots, elves, spiders and Zinnia\'s family: the most threats in the pod, steady and good at tying things down, but a slow clock and not much staying power. Webs things in place, guards whoever in the family is hurt worst, and knows the traps',
@@ -6345,7 +6345,7 @@ function treeSpent(H){return Object.values(H.tree||{}).reduce((a,b)=>a+b,0)+(H.m
 const QUIRK6_AT=22,QUIRK6_COST=1;
 function quirkOf(H){return H&&H.treeV&&H.quirk&&(H.mast||0)>=QUIRK6_AT&&QUIRK6_POOL.includes(H.quirk)?H.quirk:null;}
 /* 0.12.589 (Kyle): the quirk picks are the survival / supply ones; the fighting ones belong to the Player Inspirations */
-const QUIRK6_POOL=['scavenger','herbalist','forager','raincatch','pickpocket','resourceful','haggler','bankroll'];
+const QUIRK6_POOL=['scavenger','herbalist','forager','raincatch','pickpocket','resourceful','haggler','bankroll','mountain'];   /* max 3 named passives per player, so Kyle's 4th (The Mountain) lives here */
 function quirkPool(H){const own=((inspE(H&&H.insp)||{}).passives)||[];return QUIRK6_POOL.filter(p=>!own.includes(p));}
 function slotHasIP(H,p){return !!H&&((((inspE(H.insp)||{}).passives)||[]).includes(p)||quirkOf(H)===p);}
 function treeBranchPts(k,H,bi){const T=TREES[k];if(!T)return 0;return T[bi].nodes.reduce((a,n)=>a+((H.tree||{})[n.id]||0),0);}
