@@ -6089,12 +6089,12 @@ function treeSer(v,f,R){const m=(R&&R.k)||1;if(!R||!(R.max>1))return f(v*m);cons
 /* 0.12.423: some fields mean different things per ability, so they get their own words */
 const TF_LABEL_AB={wolfout:{tagDmg:'Leif tag damage',tagArmor:'Leif tag armor shred',tagDice:'Leif tag dice',heal:'Leon healing',tagSlow:'tag slow',tagT:'tag slow time'},streak:{max:'max stacks',dmg:'bonus damage per stack',nudge:'reel luck'},talon:{mark:'marked zombies take more damage',markT:'mark time'},coinflip:{mul:'damage'},undying:{ch:'body chance',eat:'eating time',hp:'get-up HP',heal:'meal heal',rot:'body time'},sugarskull:{r:'blast radius',mark:'mark',markT:'mark time',fear:'spook time'},robbery:{steal:'armor taken per stack',keep:'share he keeps',max:'max stacks',targets:'targets at once',dur:'debuff time'},trash:{len:'reach',max:'zombies caught',flat:'damage',bleed:'bleed',drag:'drag'},repair:{bld:'turret and nest fire rate',mech:'noise-maker reach',towerHit:'seconds',towerMax:'attack speed near his builds'},together:{per:'bonus per ally in the circle'},chutz:{per:'bonus per hit soaked'},nano:{per:'healing per second'},momentum:{per:'speed per hit'}};
 function treeDesc(k,e,R){const C=CHAR[k]||{};const TF_LABEL=Object.assign({},TF_LABEL0,TF_LABEL_AB[e.ab]||{});const nm=e.ab==='_melee'?'Melee hits':e.ab==='_ranged'?'Basic shots':((C.abilities||[]).find(a=>a.id===e.ab)||{}).name||e.ab;
-  const P=x=>String(Math.round(x*1000)/10),N=x=>String(Math.round(x*100)/100),S=(v,f)=>treeSer(v,f,R);   /* 0.12.423: half percents show as 0.5 */const out=[];
+  const P=x=>String(Math.round(x*10000)/100),N=x=>String(Math.round(x*100)/100),S=(v,f)=>treeSer(v,f,R);   /* 0.12.423: half percents show as 0.5 */const out=[];
   const CNT=['cap','n','count','shots','clip','pierce','passes','flat','burst'],SEC=['dur','stun','root','shieldT','window','mark','markT','high','shipT','cdCut'].filter(f=>!(e.ab==='talon'&&f==='mark'));   /* 0.12.645: Talon's mark is how much more damage, not a time */
   if(e.mul)for(const [f,v] of Object.entries(e.mul))out.push(`${nm} ${TF_LABEL[f]||f} ${v<0?'−':'+'}${S(Math.abs(v),P)}%`);
   if(e.add)for(const [f,v] of Object.entries(e.add)){const a=Math.abs(v),sg=v<0?'−':'+';
     if(e.rel&&e.rel[f])out.push(`${nm} ${TF_LABEL[f]||f} ${sg}${S(a/e.rel[f],P)}%`);   /* 0.12.612: shown as how much bigger it makes that number (Mend heal +20%), not the raw add (+2%) */
-    else if(a<1&&!CNT.includes(f)&&!SEC.includes(f))out.push(`${nm} ${TF_LABEL[f]||f} ${sg}${S(a,P)}%`);
+    else if(a<1&&!CNT.includes(f)&&!SEC.includes(f)&&!(e.rawF&&e.rawF[f]))out.push(`${nm} ${TF_LABEL[f]||f} ${sg}${S(a,P)}%`);
     else out.push(`${nm} ${TF_LABEL[f]||f} ${sg}${S(a,N)}${SEC.includes(f)?'s':''}`);}
   if(e.face)out.push(`${nm}: dice +${S(e.face,N)} face`);
   if(e.st){const T=e.st;if(T.hpPct)out.push(`+${S(T.hpPct,N)}% max HP`);if(T.dmgPct)out.push(`+${S(T.dmgPct,N)}% damage`);if(T.heal)out.push(`+${S(T.heal,N)}% healing done`);if(T.rev)out.push(`revives ${S(T.rev,N)}% faster`);
@@ -6858,6 +6858,19 @@ function treeBal6(k){const T=TREES[k]&&TREES[k][0];if(!T)return;for(let c=1;c<=8
     for(const n of col){const v=val(n);if(!(v>0))continue;const f=Math.max(.6,Math.min(1.7,mid/v));if(Math.abs(f-1)<.08)continue;n.parts=n.parts.map(p=>Object.assign({},p,{k:(p.k||1)*f}));
       const st={hpPct:0,dmgPct:0,heal:0,rev:0,mod:{}};let any=0;for(const p of n.parts)if(p.eff&&p.eff.st){any=1;const S=p.eff.st,m=p.k||1;for(const q of ['hpPct','dmgPct','heal','rev'])if(S[q])st[q]+=S[q]*m;for(const [x,y] of Object.entries(S.mod||{}))st.mod[x]=(st.mod[x]||0)+y*m;}if(any)n.st=st;}}}
 for(const k of Object.keys(TREE6))treeBal6(k);
+/* 0.12.675 (Kyle: no 1.08%-style numbers): after folding and balancing, every talent's per-rank number is snapped to a clean step:
+   quarters (x.25 / x.5 / x.75) for anything 0.2 or more (so every rank lands on a quarter), steps of 0.05 below that. Percent numbers are snapped as percents. */
+function qSnap(x){if(!x)return x;const a=Math.abs(x),sg=x<0?-1:1;const r=a>=.2?Math.max(.25,Math.round(a*4)/4):Math.max(.05,Math.round(a*20)/20);return sg*r;}
+const qPct=v=>qSnap(v*100)/100;
+function bakeEff(e,m){if(!e)return e;const o=Object.assign({},e);
+  if(e.mul){o.mul={};for(const [f,v] of Object.entries(e.mul))o.mul[f]=qPct(v*m);}
+  if(e.add){o.add={};for(const [f,v] of Object.entries(e.add)){const x=v*m;if(e.rel&&e.rel[f])o.add[f]=qPct(x/e.rel[f])*e.rel[f];else if(Math.abs(v)<1&&!['cap','n','count','shots','clip','pierce','passes','flat','burst','dur','stun','root','shieldT','window','mark','markT','high','shipT','cdCut'].includes(f))o.add[f]=qPct(x);else{o.add[f]=qSnap(x);o.rawF=Object.assign({},o.rawF,{[f]:1});}}}
+  if(e.face)o.face=qSnap(e.face*m);
+  if(e.st){const S=e.st,T={};for(const q of ['hpPct','dmgPct','heal','rev'])if(S[q])T[q]=qSnap(S[q]*m);if(S.mod){T.mod={};for(const [x,v] of Object.entries(S.mod))T.mod[x]=qSnap(v*m);}o.st=Object.assign({},S,T);}
+  return o;}
+for(const k of Object.keys(TREE6)){const T=TREES[k]&&TREES[k][0];if(!T)continue;for(const n of T.nodes){if(n.pool6||n.link6||!n.parts)continue;let ch=0;
+  n.parts=n.parts.map(p=>{if(!p.eff||p.tal||p.abil||p.ult||p.pas)return p;ch=1;const m=p.k||1;return Object.assign({},p,{eff:bakeEff(p.eff,m),k:1,txtK:p.txt?m:undefined});});
+  if(ch&&n.parts.some(p=>p.eff&&p.eff.st)){const st={hpPct:0,dmgPct:0,heal:0,rev:0,mod:{}};for(const p of n.parts)if(p.eff&&p.eff.st){const S=p.eff.st;for(const q of ['hpPct','dmgPct','heal','rev'])if(S[q])st[q]+=S[q];for(const [x,y] of Object.entries(S.mod||{}))st.mod[x]=(st.mod[x]||0)+y;}n.st=st;}}}
 /* 0.12.657 (Kyle) MODULE LINKS. Every ability slot (module) on the mastery bar grows its own little chain of talents once something is picked
    in it, all about what was picked. How many links and how many points each depends on the pick, so it stays fair:
      an active ability with dice: Power (dice +1 face, 4 pts) -> Tempo (cooldown -6%, 3 pts) -> Thrift (energy -8%, 3 pts)
@@ -6874,7 +6887,7 @@ function linkPlan(k,pick){if(!pick)return [];const nm=s=>String(s).replace(/_/g,
   if(node&&node.parts.some(q=>q.nudge)){const sh=node.parts.find(q=>q.nudge).nudge,h2={};for(const [t,d] of Object.entries(sh))h2[t]=d/3;return [{nm:'Deeper '+nm(node.name),ic:'🎚️',max:3,nudge:h2}];}
   const uo=node&&(node.parts.find(q=>q.abil||q.ult)||{}),uO=uo&&((uo.abil||uo.ult||{}).o||{}),pw=uO&&!uO.custom&&['aoe','line','heal','shieldTeam','shield','zone','sp','spTeam','mvTeam','mv','dr','ls'].some(f=>uO[f]);
   if(node&&node.parts.some(q=>q.abil)){const N=nm(node.name);return pw?[{nm:'Quick '+N,ic:'⏱️',max:4,ult:{cd:-.06}},{nm:'Bigger '+N,ic:'💥',max:3,ult:{pow:1}}]:[{nm:'Quick '+N,ic:'⏱️',max:5,ult:{cd:-.06}}];}   /* a new active from the tree */
-  if(node&&node.st&&!A){const S=node.st,st={hpPct:(S.hpPct||0)*.2,dmgPct:(S.dmgPct||0)*.2,heal:(S.heal||0)*.2,mod:{}};for(const [x,v] of Object.entries(S.mod||{}))st.mod[x]=v*.2;return [{nm:'Mastered '+nm(node.name),ic:'⭐',max:5,eff:{st}}];}   /* a stat passive: +20% of what it gives, per point */
+  if(node&&node.st&&!A){const S=node.st,st={hpPct:qSnap((S.hpPct||0)*.2),dmgPct:qSnap((S.dmgPct||0)*.2),heal:qSnap((S.heal||0)*.2),mod:{}};for(const [x,v] of Object.entries(S.mod||{}))st.mod[x]=qSnap(v*.2);return [{nm:'Mastered '+nm(node.name),ic:'⭐',max:5,eff:{st}}];}   /* a stat passive: +20% of what it gives, per point */
   if(node&&(node.kind6==='big'||node.kind6==='mild')){const big=node.kind6==='big'||!pw;const P=[{nm:'Quicker '+nm(node.name),ic:'⏱️',max:big?5:3,ult:{cd:-.06}}];if(!big)P.push({nm:'Bigger '+nm(node.name),ic:'💥',max:3,ult:{pow:1}});return P;}
   if(A){const Ab=nm(A.name||A.id),P=[];
     if(!A.passive){if(Array.isArray(A.dice))P.push({nm:'Honed '+Ab,ic:'🎲',max:4,eff:{ab:A.id,face:1}});else{const f=LINK_MAG.find(x=>typeof A[x]==='number'&&A[x]>0);if(f)P.push({nm:'Potent '+Ab,ic:'💪',max:4,eff:{ab:A.id,mul:{[f]:.12}}});}
@@ -6904,12 +6917,12 @@ function tree6Why(k,H,tr,mast){const T=TREES[k][0];let sp=mast;for(const [id,r] 
     for(const q of n.req6||[]){const Q=treeNode(k,q);if(!(tr[q]||0))return `needs a point in ${Q.name} first`;}}   /* 0.12.567 (Kyle): like Grim Dawn / Titan Quest, one point in the step before opens the next */
   return '';}
 function treeScaleTxt(t,R){t=t.replace(/^CAPSTONE:\s*/,'');if(!R||(!(R.max>1)&&(R.k||1)===1))return t;let done=0;
-  return t.replace(/(\d+(?:\.\d+)?)/,m=>{done=1;return treeSer(+m,x=>String(Math.round(x*100)/100),R);}).replace(/ per rank/,'');}
+  return t.replace(/(\d+(?:\.\d+)?)/,m=>{done=1;const m1=R&&R.k&&R.k!==1?qSnap(+m*R.k)/R.k:+m;return treeSer(m1,x=>String(Math.round(qSnap(x)*100)/100),R);}).replace(/ per rank/,'');}
 function treePartTxt(k,p,R){if(p.abil){const A=p.abil;return `NEW ACTIVE ${A.name} (${A.en?A.en+' energy, ':''}${A.cd}s): ${A.o.custom?CUST_TXT[A.o.custom]:ultTxt(A.o)}`;}
   if(p.pas==='herbspec')return 'PASSIVE Herb_Specialist: '+CUST_TXT.herbspec;if(p.pas==='powerlvl')return 'PASSIVE Power_Leveler: JP earns 25% more XP, and every ally lower level than him earns 50% more';
   if(p.pasName&&p.eff)return 'PASSIVE '+p.pasName+': '+treeDesc(k,p.eff,1);
   if(p.ult){const U=p.ult,nm=a=>((CHAR[k].abilities||[]).find(z=>z.id===a)||{}).name||a;const ucd=U.o.cd||50;if(U.o.custom)return `ULTIMATE ${U.name} (no energy cost, ${ucd}s): ${CUST_TXT[U.o.custom]}`;return `ULTIMATE ${U.name} (no energy cost, ${ucd}s): ${U.o.refresh&&U.abs.length?'instantly brings back '+U.abs.map(nm).join(' and ')+', refills his energy, and ':''}${ultTxt(U.o)}`;}if(p.tal){const c=treeTalCard(k,p.tal);return c?String(c.txt).replace(/^CAPSTONE:\s*/,''):'';}
-  const RR=Object.assign({},R||{max:1},{k:p.k||1});return p.txt?treeScaleTxt(p.txt,RR):treeDesc(k,p.eff,RR);}
+  const RR=Object.assign({},R||{max:1},{k:p.txt?(p.txtK||p.k||1):(p.k||1)});return p.txt?treeScaleTxt(p.txt,RR):treeDesc(k,p.eff,RR);}
 /* 0.12.656 (Kyle: fix every tooltip): the generic talent/ultimate/capstone lines say "he"; the women on the team get "she" */
 function heShe(k,t){if(!['painter','alchemist','druid','archer'].includes(k)||typeof t!=='string')return t;return t.replace(/\b(he|He|his|His|him|himself|Himself)\b/g,w=>({he:'she',He:'She',his:'her',His:'Her',him:'her',himself:'herself',Himself:'Herself'})[w]);}
 function treeTxt(k,n,cur){if(n&&n.link6){const L=linkOf(k,LINK_H,n);if(!L)return 'A module link: pick something in this ability slot and its links appear here.';if(L.nudge)return 'Nudges the same slider '+Object.entries(L.nudge).map(([t,d])=>(TRAIT_WORDS[t]?TRAIT_WORDS[t][d>0?1:0]:t)+' '+treeSer(Math.abs(d),x=>String(Math.round(x*10)/10),{max:L.max,cur})).join(', ')+' further.';const R={max:L.max,cur};return heShe(k,L.ult?(L.ult.cd?`${L.nm.replace(/^Quick(er)? /,'')} cooldown −`+treeSer(6,x=>String(x),R)+'%':`${L.nm.replace(/^Bigger /,'')}: +`+treeSer(1,x=>String(x),R)+' die face on its damage, +'+treeSer(12,x=>String(x),R)+'% on its heals, shields and buffs'):treeDesc(k,L.eff,R).replace(/^ +| +$/g,''));}return heShe(k,treeTxt0(k,n,cur));}
