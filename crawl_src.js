@@ -5508,10 +5508,10 @@ function newSlot(player){const heroes={};for(const h of DATA.heroes)heroes[h.key
 //   Triage crafting, and level-up stat points. Gold, spare parts, supplies and upgrades all belong to the run (gold and parts reset in newRun).
 // ======================================================================================================================
 /* 0.12.103 (Kyle: average hero damage in stage 1 about 300, healer and utility heroes lower). Scales ALL of a hero's damage: basic attacks, abilities and anything he summons or builds. */
-function stageHpM(n){n=n||1;return Math.pow(1.02,n-1)*Math.pow(1.02,Math.floor(n/5));}   /* 0.12.415 (Kyle) */
+function stageHpM(n){n=n||1;return Math.pow(1.03,n-1)*Math.pow(1.03,Math.floor(n/5));}   /* 0.12.674 (Kyle): +3% a stage and +3% more every 5th (was 2% / 2%) */   /* 0.12.415 (Kyle) */
 const STAGE_FLAT=n=>Math.floor((n||1)/10);
 const TOWER_CD=9;   /* 0.12.499 (Kyle) balance: Engineer top-2 nerf (0.12.496: 8s, before that 10s) */   /* 0.12.456 (Kyle): the Engineer builds towers far more often */   /* 0.12.424 (Kyle): shared between all three towers */
-const ZOMBIE_HP_ADD=5;const ENEMY_DMG=1.4;const ENEMY_HP=1;   /* 0.12.388 (Kyle): every enemy is 100% of its base life at stage 1 (was .54) */   /* 0.12.104: .63 -> .52 with the bigger waves, to hold ~300 */   /* every enemy's HP; heroes hit for about .76 of before on average, so time-to-kill stays about the same and the numbers land near 300 */
+const ZOMBIE_HP_ADD=5;const ENEMY_DMG=1.4;const ENEMY_HP=.75;   /* 0.12.674 (Kyle: early stages too brutal): every enemy starts at 75% life, but grows faster per stage; even at stage ~25, tougher after */   /* 0.12.388 (Kyle): every enemy is 100% of its base life at stage 1 (was .54) */   /* 0.12.104: .63 -> .52 with the bigger waves, to hold ~300 */   /* every enemy's HP; heroes hit for about .76 of before on average, so time-to-kill stays about the same and the numbers land near 300 */
 const HERO_DMG={broodbot:.5,bub:.6,seekyle:.55,teeg:.62,cheez:.6,edward:.6,knight:.6,soldier:.62,shoshi:.95,jp:.48,chibi:.58,archer:.64,painter:.48,gambler:.5,falconer:.46,flannel:.72,alchemist:.5,druid:.50,eng:.37,lumberjack:.61,robot:.46,cultist:.36};
 const CAMP_UPG={
   water:{name:'Water Filtration System',icon:'💧',tiers:[100,175,275],txt:t=>`${[25,50,75][t-1]}% chance to give one hungry unit water by itself when you get back to camp.`},
