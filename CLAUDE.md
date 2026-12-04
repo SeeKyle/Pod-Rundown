@@ -14,3 +14,8 @@ Kyle (SeeKyle) is not a coder. Claude does all the coding. Don't portray Kyle as
 ## Build
 - crawl_src.js + crawl_ui.js -> `python3 build_crawl.py` -> crawl.js (check with `node --check crawl.js`).
 - Publish: copy crawl.js (plus any art/audio) to the site repo, bump `crawl.js?v=<timestamp>` in index.html, add notes to notes.html (in both the site repo and the podscore template copy), then commit and push.
+
+## Where things live
+- main branch = the live site (index.html, crawl.js, notes.html, art/audio). GitHub Pages serves it.
+- crawl-dev branch = the source: crawl_src.js, crawl_ui.js, build_crawl.py (+ battler_data.json, crawl_atlas.json, parts/events.js), art scripts, and podscore/ (the Pod Rundown site template and notes).
+- To build: `python3 build_crawl.py` in the crawl-dev checkout makes crawl.js. Copy that to main, bump `crawl.js?v=` in index.html, add notes, and push main.

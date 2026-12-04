@@ -1,0 +1,12 @@
+"""Assemble crawl.js from crawl_src.js + crawl_ui.js + data/atlas JSON."""
+import json, os
+D = os.path.dirname(os.path.abspath(__file__))   # works from wherever the source is checked out
+src = open(D+'/crawl_src.js').read()
+ui = open(D+'/crawl_ui.js').read() if os.path.exists(D+'/crawl_ui.js') else ''
+d = json.load(open(D+'/battler_data.json')); a = json.load(open(D+'/crawl_atlas.json'))
+src = src.replace('__CRAWLDATA__', json.dumps(d, ensure_ascii=False, separators=(',', ':'))).replace('__CRAWLATLAS__', json.dumps(a, separators=(',', ':')))
+import time
+src = src.replace('/*__EVENTS__*/', open(D+'/parts/events.js').read())   # 0.12.325 events
+src = src.replace('/*__CRAWLUI__*/', ui).replace('__VER__', str(int(time.time())))
+open(D+'/crawl.js', 'w').write(src)
+print('crawl.js', len(src))
