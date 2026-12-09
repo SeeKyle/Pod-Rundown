@@ -23,7 +23,7 @@ Kyle (SeeKyle) is not a coder. Claude does all the coding. Don't portray Kyle as
 ## Talent trees (Warhound template, TREE7) - Kyle's ruling
 - 7-9 full-point bonuses per tree, with fewer on 3-point talents than on 5-point ones.
 - 3-4 plain-stat talents is fine, especially ones that give two small stats.
-- Most talents work on one skill, but some may split into two smaller effects that touch more than one skill (like Warhound's missile talents hitting both Primary_Directive and Missile_Barrage).
+- Most talents work on one skill, but some may split into two smaller effects that touch more than one skill (like Warhound's missile talents hitting both Primary_Directive and Missile_Barrage). Only when it makes sense and adds good flavor, never just because.
 - No repeated bonuses in a chain or in a tier column (run rowcheck.js and chaincheck.js).
 - At least 1-3 talents per tree add a new effect or something fun, even almost changing how a skill works.
 - Skill upgrades are written for each skill module choice. A few can be generic, but each skill choice needs its own different aspects, not copy-paste of the same tweaks.
