@@ -1236,7 +1236,7 @@ __SIMENGINE__
   }
   function renderSim(){
     const box=document.getElementById('sim');if(!box)return;const R=decks();if(!R)return;if(box.dataset.built)return;box.dataset.built='1';clear(box);
-    const sorted=R.filter(r=>r.owner!=='Eddie'&&r.owner!=='Kenzie'&&r.deck!=='Primary Directive 2.0').sort((a,b)=>a.deck.localeCompare(b.deck));   // 0.12.80: Eddie's decks aren't simmed yet
+    const sorted=R.filter(r=>r.owner!=='Eddie'&&r.owner!=='Kenzie'&&r.deck!=='Primary Directive 2.0'&&r.deck!=='Yidris Chaos').sort((a,b)=>a.deck.localeCompare(b.deck));   // 0.12.80: Eddie's decks aren't simmed yet
     const tv=el('div','tv');const cab=el('div','tv-cab');tv.appendChild(cab);
     const screenWrap=el('div','tv-screen');const screen=el('div','crt');const out=el('div','crt-in');screen.appendChild(out);
     const stat=el('div','crt-static');stat.appendChild(el('div','crt-static-t','NO SIGNAL · DUPLICATE DECK'));screen.appendChild(stat);screenWrap.appendChild(screen);cab.appendChild(screenWrap);
