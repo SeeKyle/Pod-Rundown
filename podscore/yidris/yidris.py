@@ -54,7 +54,6 @@ DECK = [
  "Somberwald Sage",
  "Arcane Bombardment",
  "Fellwar Stone",
- "Bushwhack",
  "Tendershoot Dryad",
  "Pendant of Prosperity",
  "Jace's Archivist",
@@ -66,7 +65,7 @@ DECK = [
  "Riku of Two Reflections",
  "Unnatural Growth",
  "Avengers Disassembled",
- "Audacity",
+ "Cosmic Crucible",
  "Gond Gate",
  "Basilisk Gate",
  "Baldur's Gate",
@@ -94,6 +93,6 @@ DECK = [
  "Hidden Cataract",
  "Opulent Palace",
  "Frontier Bivouac",
- "Savage Lands"
+ "Savage Lands", "Path of Ancestry"
 ]
 TAGS = {n: _ALL[n] for n in DECK}
