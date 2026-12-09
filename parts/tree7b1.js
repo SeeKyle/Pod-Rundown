@@ -97,7 +97,7 @@ Object.assign(TREE7,{
       ['ks13',4,'Hype_Man','📣',3,'ks10',{ab:'together',add:{per:.03}},'Come Together gives +{3}% more per head.'],
       ['ks14',4,'Dad_Strength','💪',5,'',{ab:'heartdad',add:{dmg:.06}},'Heart_Warrior_Dad gives +{6}% more damage.',[{ab:'heartdad',add:{under:.1}},'It kicks in when an ally drops under 45% (was 35%).']],
       ['ks15',4,'Vibe_Coding','💻',1,'',{unlock:'vibecode'},'Unlocks Vibe_Coding (he prompts Claude mid-fight).'],
-      ['ks16',5,'Leon_Hugs','🫂',5,'',{ab:'wolfout',add:{heal:.0025}},'Leon heals +{0.25}% more a second.'],
+      ['ks16',5,'Howl_Along','🎶',5,'',{ab:'beatbox',add:{wolfBeat:.06},also:{ab:'wolfout',add:{heal:.0025}}},'The boys howl along: while Wolf Out!!! is going, Drop_the_Beat hits +{6}% harder, and Leon heals +{0.25}% more a second.'],
       ['ks17',5,'Dad_Bod','🧔',5,'',{ab:'heartdad',add:{selfHeal:.03}},'When Heart_Warrior_Dad kicks in he heals {3}% of his own life.'],
       ['ks18',5,'Hotfix','🩹',5,'ks15',{ab:'vibecode',add:{bug:-.02}},'Vibe_Coding breaks {2}% less often.']],
     skills:[{at:10,opts:['ks_battle','ks_snack','ks_boys']},{at:25,opts:['ks_night','ks_cmdr','ks_rally']}],ult:{at:30,opts:['ks_dice','ks_dad']},

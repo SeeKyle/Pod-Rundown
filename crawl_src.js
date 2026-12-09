@@ -280,7 +280,7 @@ Object.assign(TREE7,{
       ['ks13',4,'Hype_Man','📣',3,'ks10',{ab:'together',add:{per:.03}},'Come Together gives +{3}% more per head.'],
       ['ks14',4,'Dad_Strength','💪',5,'',{ab:'heartdad',add:{dmg:.06}},'Heart_Warrior_Dad gives +{6}% more damage.',[{ab:'heartdad',add:{under:.1}},'It kicks in when an ally drops under 45% (was 35%).']],
       ['ks15',4,'Vibe_Coding','💻',1,'',{unlock:'vibecode'},'Unlocks Vibe_Coding (he prompts Claude mid-fight).'],
-      ['ks16',5,'Leon_Hugs','🫂',5,'',{ab:'wolfout',add:{heal:.0025}},'Leon heals +{0.25}% more a second.'],
+      ['ks16',5,'Howl_Along','🎶',5,'',{ab:'beatbox',add:{wolfBeat:.06},also:{ab:'wolfout',add:{heal:.0025}}},'The boys howl along: while Wolf Out!!! is going, Drop_the_Beat hits +{6}% harder, and Leon heals +{0.25}% more a second.'],
       ['ks17',5,'Dad_Bod','🧔',5,'',{ab:'heartdad',add:{selfHeal:.03}},'When Heart_Warrior_Dad kicks in he heals {3}% of his own life.'],
       ['ks18',5,'Hotfix','🩹',5,'ks15',{ab:'vibecode',add:{bug:-.02}},'Vibe_Coding breaks {2}% less often.']],
     skills:[{at:10,opts:['ks_battle','ks_snack','ks_boys']},{at:25,opts:['ks_night','ks_cmdr','ks_rally']}],ult:{at:30,opts:['ks_dice','ks_dad']},
@@ -3673,7 +3673,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
       if(pk.length>=2){const cx=pk.reduce((a,e)=>a+e.x,0)/pk.length;const step=Math.min(Math.abs(cx-hx0)-10,32*dt);if(step>0){h.x+=Math.sign(cx-hx0)*step;h.face=Math.sign(cx-hx0)||h.face;}}}}
     if(B.t<B.next)return;B.next+=A.every;B.n++;
     const hx=this.heroX(h),gy=h.gy||this.G,drop=B.n%A.drop===0;const SND=['BOOTS','n','CATS','n','PSSH','KA','BMM','TSS'];
-    for(const e of this.liveE())if(!e.fly&&Math.abs(e.x-hx)<A.r){this.hitEnemy(e,this.rollDice(drop?A.dropDice:A.dice),h,{blast:drop?1:0,beat:1});if(drop&&A.dropStun&&!e.dead&&!e.boss&&this.rng()<.5)e.stun=Math.max(e.stun||0,A.dropStun);if(!e.dead&&drop&&!e.boss){e.kbv=Math.max(e.kbv||0,A.kb*2.2);e.kbDir=Math.sign(e.x-hx)||1;this.stagAdd(e,e.max*.25,1.5,false);}}
+    for(const e of this.liveE())if(!e.fly&&Math.abs(e.x-hx)<A.r){this.hitEnemy(e,this.rollDice(drop?A.dropDice:A.dice)*(1+(A.wolfBeat&&this.kids&&this.kids.some(K=>K.owner===h&&K.st!=='out')?A.wolfBeat:0)),h,{blast:drop?1:0,beat:1});if(drop&&A.dropStun&&!e.dead&&!e.boss&&this.rng()<.5)e.stun=Math.max(e.stun||0,A.dropStun);if(!e.dead&&drop&&!e.boss){e.kbv=Math.max(e.kbv||0,A.kb*2.2);e.kbDir=Math.sign(e.x-hx)||1;this.stagAdd(e,e.max*.25,1.5,false);}}
     for(const o of this.alive())if(!o.pet&&Math.abs(this.heroX(o)-hx)<A.ar){tbuff(o,{sp:A.spd},A.every);if(drop&&A.dropHeal)this.healHero(o,o.max*A.dropHeal,true,h);}   /* 0.12.703 Encore full points: bass drops heal */
     this.pfx({s:drop?'nova':'wave',x:hx,y:gy,r:drop?A.r:A.r*.6,life:drop?.5:.35,c:drop?'#c58cff':'#8a5ad8'});
     const sn=SND[(B.n-1)%SND.length];this.text(hx+(B.n%2?8:-8),gy-46-(B.n%3)*3,drop?'BASS DROP':sn==='n'?'♪':sn,drop?'#ff7ad8':'#c58cff');if(drop)this.ev('boom',{});}
@@ -6672,7 +6672,7 @@ function talTake(k,H,id){const O=talOffer(k,H);if(!O||!O.ids.includes(id))return
 function talChar(k,H){const C=CHAR[k];const mods=talPicks(H).filter(x=>x.startsWith('mod:')).map(x=>(TAL_MOD[k]||{})[x.slice(4)]).filter(Boolean);
   for(const id of talPicks(H))if(id.startsWith('cap:')){const [,L,b]=id.split(':');const Cp=HCAP[k]&&HCAP[k][L]&&HCAP[k][L][b];if(Cp&&Cp.patch)mods.push(...Cp.patch);}   /* 0.12.249 hero capstones patch abilities too */
   const tAb=[];if(H&&H.treeV&&TREES[k])for(const [id,r] of Object.entries(H.tree||{})){const n=treeNode(k,id);if(n&&r&&n.link6){const L=linkOf(k,H,n);if(L&&L.eff&&L.eff.ab)tAb.push([L.eff,Math.min(r,L.max)]);continue;}if(n&&r)for(const p of n.parts)if(p.eff&&p.eff.ab)tAb.push([p.eff,r*(p.k||1)]);}
-  if(H&&TREE7[k]&&k!=='robot')for(const t of TREE7[k].talents){const r=(H.tree||{})[t[0]]||0;const f=t[6];if(r&&f&&f.ab)tAb.push([{ab:f.ab,add:f.add,mul:f.mul,face:f.face},r]);const b=t[8]&&t[8][0];if(b&&b.ab&&r>=t[4])tAb.push([{ab:b.ab,add:b.add,mul:b.mul,face:b.face},1]);}
+  if(H&&TREE7[k]&&k!=='robot')for(const t of TREE7[k].talents){const r=(H.tree||{})[t[0]]||0;const f=t[6];if(r&&f&&f.ab)tAb.push([{ab:f.ab,add:f.add,mul:f.mul,face:f.face},r]);if(r&&f&&f.also)tAb.push([{ab:f.also.ab,add:f.also.add,mul:f.also.mul,face:f.also.face},r]);const b=t[8]&&t[8][0];if(b&&b.ab&&r>=t[4])tAb.push([{ab:b.ab,add:b.add,mul:b.mul,face:b.face},1]);}
   if(H&&TREE7[k]&&k!=='robot')for(const L of Object.values(TREE7[k].ups))for(const u of L){const r=(H.tree||{})[u[0]]||0;const f=u[4];if(r&&f&&f.ab)tAb.push([{ab:f.ab,add:f.add,mul:f.mul,face:f.face},r]);}   /* upgrades on the hero's own ability picks */   /* 0.12.694 tree-7 ability numbers */
   lkMigrate(H);if(!C||(!mods.length&&!H.ld&&!tAb.length))return C;
   const C2=Object.assign({},C,{abilities:(C.abilities||[]).map(a=>JSON.parse(JSON.stringify(a)))});if(C.melee)C2.melee=JSON.parse(JSON.stringify(C.melee));if(C.ranged)C2.ranged=JSON.parse(JSON.stringify(C.ranged));
