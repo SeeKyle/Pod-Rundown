@@ -47,7 +47,7 @@ DECK = [
  "Prime Speaker Zegana",
  "Chaos Warp",
  "Maelstrom Pulse",
- "Pick Your Poison",
+ "Chainsaw",
  "Paradise Druid",
  "Llanowar Loamspeaker",
  "Sage of the Maze",
