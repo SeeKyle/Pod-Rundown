@@ -31,9 +31,4 @@ T['yidris'] = dict(
  dream=_w(("Connect", "Turn 4 Yidris with Lightning Greaves: he swings, connects, and your hand cascades into two or three free spells."),
           ("Four times", "Apex Devastator off a Yidris hit: five cascades in one spell."),
           ("Gate crash", "Gond Gate on turn 3, Maze's End fetching a Gate every turn, and Basilisk Gate turning Yidris into a 15/14.")),
- weak_why={'Animal Magnetism': "The score only counts mana saved, and an opponent picks. It's a core chaos cheat Kyle keeps on purpose.",
-           'Thunderous Debut': "The score only counts mana saved. Two creatures off the top twenty is the deck's plan, so it stays.",
-           'Tooth and Nail': "The score only counts mana saved. Entwined it puts two big creatures into play, so it stays.",
-           'Selective Adaptation': "The score only counts mana saved. It's a chaos cheat that puts a keyword creature into play, so it stays.",
-           'See the Unwritten': "The score only counts mana saved. Two creatures into play with Yidris out, so it stays."},
 )
