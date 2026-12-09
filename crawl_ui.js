@@ -483,6 +483,7 @@ function plate(ctx,u,x,y,w,hero,col){if(PLATE_OFF)return;x=Math.round(x-w/2);y=M
   ctx.fillStyle=col||(pct>.5?'#4fd46a':pct>.25?'#ffb020':'#e8303a');ctx.fillRect(x,y,Math.round(w*pct),2);
   if(u.max>=20){ctx.fillStyle='rgba(18,10,20,.55)';const n=Math.floor(u.max/10);for(let i=1;i<n;i++){const tx=x+Math.round(w*i*10/u.max);if(tx<x+w)ctx.fillRect(tx,y,1,1);}}
   if(hero){const e=u.enMax?Math.max(0,(u.en||0)/u.enMax):1;ctx.fillStyle='#2a2410';ctx.fillRect(x,y+3,w,1);ctx.fillStyle='#ffd23f';ctx.fillRect(x,y+3,Math.round(w*e),1);
+    if(u.rageOn){const f=u.rgT>0?1:Math.min(1,(u.rgBar||0)/100);ctx.fillStyle='#120a14';ctx.fillRect(x-1,y+4,w+2,2);ctx.fillStyle='#2a0a10';ctx.fillRect(x,y+4,w,1);ctx.fillStyle=u.rgT>0?(Math.sin(Date.now()/80)>0?'#ff3a4a':'#c0101e'):'#e8183a';ctx.fillRect(x,y+4,Math.round(w*f),1);}   /* 0.12.684 (Kyle): Berserker Rage bar */
     if(u.fuelMax){const f=u.fuelR>0?1-u.fuelR/(u.fuelRT||7):Math.max(0,(u.fuel||0)/u.fuelMax);ctx.fillStyle='#120a14';ctx.fillRect(x-1,y+4,w+2,2);ctx.fillStyle='#1e2228';ctx.fillRect(x,y+4,w,1);ctx.fillStyle=u.fuelR>0?'#5a6470':'#8a9cb0';ctx.fillRect(x,y+4,Math.round(w*f),1);}}   /* 0.12.680 (Kyle): the Warhound's fuel, a blue-grey oil bar under his energy */
   let px=x;for(const [k,c,sh] of PIPS)if(u[k]>0){pip(ctx,px+1,y-6,c,sh);px+=5;}}
 /* 0.12.497 (Kyle: everyone went invisible but you could hear the fight): every unit list is built and drawn on its own, so one broken
@@ -914,10 +915,10 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!
         const ox=rum.o?rum.o.x+((OBST[rum.o.k]||{}).w||0)*.0:h.x+10;const dir=(rum.o&&rum.o.x<h.x-2)?-1:1;const ph=(g.t*2.3+(h.key.length*.37))%1;
         const dip=ph<.55?Math.sin(ph/.55*Math.PI):0;const jig=Math.sin(g.t*23)*.02*dip;const fx=h.x+lx;
         ctx.save();ctx.translate(fx,G);ctx.rotate(dir*(.1+.2*dip)+jig);ctx.scale(1+.03*dip,1-.13*dip);ctx.translate(-fx,-G);
-        GLOW=(ROLE_OF[h.key]||[]).includes('undead')?1:0;drawUnit(ctx,A,f,fx,G,(A.pre?ART_SCALE/A.pre/HS:A.art?ART_SCALE/HS:(A.sc||1))*rgGrow(h),null,h.hitFlash,0,(dir>0)!==!!A.faceR);GLOW=0;ctx.restore();
+        GLOW=UNDEAD_KEYS.has(h.key)?1:0;drawUnit(ctx,A,f,fx,G,(A.pre?ART_SCALE/A.pre/HS:A.art?ART_SCALE/HS:(A.sc||1))*rgGrow(h),null,h.hitFlash,0,(dir>0)!==!!A.faceR);GLOW=0;ctx.restore();
         const seed=Math.floor(g.t*2.3+(h.key.length*.37));for(let i=0;i<4;i++){const q=((ph*1.6)+i*.17)%1;if(q>.8)continue;const r=Math.sin(seed*12.9+i*78.2)*43758.5%1;const rr=Math.abs(r);
           const bx=fx+dir*(9+q*10*(.6+rr)),by=G-4-Math.sin(q*Math.PI)*(8+6*rr);ctx.fillStyle=rum.disarm?(i%2?'#9ad0ff':'#e8e8e8'):(i%2?'#8a7a64':'#b8b8b8');ctx.globalAlpha=1-q;ctx.fillRect(Math.round(bx),Math.round(by),1.5,1.5);}ctx.globalAlpha=1;}
-      else{GLOW=(ROLE_OF[h.key]||[]).includes('undead')?1:0;drawUnit(ctx,A,f,h.x+lx,G+bob-(h.leapH||0)*1.2-(A.fall&&riseRot?2*Math.abs(riseRot)/1.45:0),(A.pre?ART_SCALE/A.pre/HS:A.art?ART_SCALE/HS:(A.sc||1))*rgGrow(h),h.stealthT>0?.4+.08*Math.sin(g.t*5):null,h.hitFlash,riseRot,((h.face||1)>0)!==!!A.faceR);GLOW=0;}}   /* 0.12.128: Shoshi's sheet faces right, the others face left */   /* 0.12.67: stealthed = see-through, a faint shimmer */
+      else{GLOW=UNDEAD_KEYS.has(h.key)?1:0;drawUnit(ctx,A,f,h.x+lx,G+bob-(h.leapH||0)*1.2-(A.fall&&riseRot?2*Math.abs(riseRot)/1.45:0),(A.pre?ART_SCALE/A.pre/HS:A.art?ART_SCALE/HS:(A.sc||1))*rgGrow(h),h.stealthT>0?.4+.08*Math.sin(g.t*5):null,h.hitFlash,riseRot,((h.face||1)>0)!==!!A.faceR);GLOW=0;}}   /* 0.12.128: Shoshi's sheet faces right, the others face left */   /* 0.12.67: stealthed = see-through, a faint shimmer */
     else{shadow(ctx,h.x+lx,G,9);spr(ctx,'h_'+h.key,fr,h.x+lx-32,G-60,h.face<0,null,h.hitFlash);}
     ctx.restore();
     if(h.gritT>0){const p=.5+.5*Math.sin(g.t*9),fa=Math.min(1,h.gritT/.5);ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(230,175,90,${(.35+.3*p)*fa})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(Math.round(h.x+lx),G-24,13+p,26+p,0,0,7);ctx.stroke();
@@ -1681,7 +1682,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.683</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.684</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
