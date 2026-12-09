@@ -3,20 +3,19 @@ Commander: Yidris, Maelstrom Wielder · 4 colors · Cascade Chaos · Gates land 
 Each card: name, info (MV, type, EDHREC salt, rarity, inclusion), scoring tags with raw points, then the full card text.
 
 ======================================================================
-THE DECK: 65 SPELLS (5 swapped in 2026-12-09, listed first)
+THE DECK: 64 SPELLS (4 swapped in 2026-12-09, listed first)
 ======================================================================
-Yidris, Maelstrom Wielder
-SWAPPED IN 2026-12-09 (0.12.722), replacing Dack's Duplicate, Llanowar Loamspeaker, Somberwald Sage, Fellwar Stone and Paradise Druid (those five are now in the pool section):
+SWAPPED IN 2026-12-09 (0.12.723), Kyle's pile-3 picks that made the 100: Sol Ring, Rhystic Study, Tempt with Discovery, Uro.
+Cut for them: Dack's Duplicate, Rhino, Barreling Brute, Jace's Archivist, Tendershoot Dryad (now in the pool).
+Kyle's picks that didn't make it: Druid of Purification, Elminster's Simulacrum, Wild Evocation.
 
-Eldritch Evolution
-  MV 3 · Sorcery · salt 0.632 · r · EDHREC 3.95%
-  Tags: sac a creature: fetch one 2 MV bigger into play
-    Tutor (Narrow) (MV:3)  (0.56)
-    Cheat (Avg MV:4) (MV:3) (70% odds)  (0.88)
+Sol Ring
+  MV 1 · Artifact · salt 1.594 · u · EDHREC 83.28%
+  Tags: 1 mana for 2
+    Ramp (2) (MV:1)  (2.00)
   Text:
-    Sorcery
-    As an additional cost to cast this spell, sacrifice a creature.
-    Search your library for a creature card with mana value X or less, where X is 2 plus the sacrificed creature's mana value. Put that card onto the battlefield, then shuffle. Exile Eldritch Evolution.
+    Artifact
+    {T}: Add {C}{C}.
 
 Rhystic Study
   MV 3 · Enchantment · salt 2.817 · r · EDHREC 21.97%
@@ -36,26 +35,21 @@ Tempt with Discovery
     Sorcery
     Tempting offer — Search your library for a land card and put it onto the battlefield. Each opponent may search their library for a land card and put it onto the battlefield. For each opponent who searches a library this way, search your library for a land card and put it onto the battlefield. Then each player who searched a library this way shuffles.
 
-Neera, Wild Mage
-  MV 6 · Legendary Creature — Human Elf Shaman · salt 0.125 · r · EDHREC 0.46%
-  Tags: 2/7; once a turn swap your spell for a free random one off the top
-    Cheat Engine (Avg MV:4) (MV:6) (50% odds)  (0.25)
-    Body (2/7) attacker  (0.11)
-    Body (2/7) blocker  (0.12)
+Uro, Titan of Nature's Wrath
+  MV 3 · Legendary Creature — Elder Giant · salt 0.702 · m · EDHREC 4.35%
+  Tags: draw, gain 3, drop a land; escapes as a 6/6
+    Draw (1) (MV:3) Hand  (0.38)
+    Ramp (1) (MV:3)  (0.75)
+    Second Life: escape  (0.15)
+    Second Life: Threat: Tall (6) (MV:4)  (0.52)
   Text:
-    Legendary Creature — Human Elf Shaman
-    Whenever you cast a spell, you may put it on the bottom of its owner's library. If you do, reveal cards from the top of your library until you reveal a nonland card. You may cast that card without paying its mana cost. Then put all revealed cards not cast this way on the bottom of your library in a random order. This ability triggers only once each turn.
-    2/7
+    Legendary Creature — Elder Giant
+    When Uro enters, sacrifice it unless it escaped.
+    Whenever Uro enters or attacks, you gain 3 life and draw a card, then you may put a land card from your hand onto the battlefield.
+    Escape—{G}{G}{U}{U}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)
+    6/6
 
-Wild Evocation
-  MV 6 · Enchantment · salt 0.2 · r · EDHREC 0.23%
-  Tags: every upkeep each player casts a random card from hand free
-    Cheat Engine (Avg MV:4) (MV:6) (60% odds)  (0.30)
-    Politics () (MV:6)  (0.00)
-  Text:
-    Enchantment
-    At the beginning of each player's upkeep, that player reveals a card at random from their hand. If it's a land card, the player puts it onto the battlefield. Otherwise, the player casts it without paying its mana cost if able.
-
+Yidris, Maelstrom Wielder
   MV 4 · Legendary Creature — Ogre Wizard · salt 1 · m · EDHREC 0.54%
   Tags: 5/4 trampler; after he connects, every spell from your hand that turn cascades
     Threat: Tall (5) Pressure (MV:4)  (0.97)
