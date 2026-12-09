@@ -393,17 +393,35 @@ Object.assign(TREE7,{
       ed_final:[['u_edx1','Long_Fight','🌟',5,{sk:'ed_final',add:{T:1}},'Final_Form lasts +{1}s.',[{sk:'ed_final',add:{'st.cr':10}},'Limitless: +10% crit too.']],['u_edx2','True_Power','💪',5,{sk:'ed_final',add:{'st.dm':.04}},'Final_Form +{4}% more damage.'],['u_edx3','Limit_Break','⚡',3,{sk:'ed_final',add:{'st.sp':.1}},'Final_Form +{10}% more attack speed.'],['u_edx4','Fast_Transform','♻️',3,{sk:'ed_final',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
       ed_storm:[['u_edn1','Long_Storm','🌪️',5,{sk:'ed_storm',add:{T:.5}},'Nail_Storm lasts +{0.5}s.',[{sk:'ed_storm',add:{every:-.05}},'Coil nailer: a nail every 0.2s.']],['u_edn2','Framing_Nails','📌',5,{sk:'ed_storm',add:{hits:.06}},'Nail_Storm hits {6}% harder.'],['u_edn3','Big_Storm','🌊',3,{sk:'ed_storm',add:{r:6}},'Nail_Storm +{6}px wider.'],['u_edn4','Quick_Load','♻️',3,{sk:'ed_storm',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
     nudge:NUDGE7(['Toolbox_First','🧰','more of a Slasher: he gets stuck in with the toolbox'],['Nail_Gunner','📌','more of a Shooter: he hangs back with the nail gun'],['Main_Character','🐂','more Reckless: he charges in'],['Team_Player','🧱','more Careful: he sticks with the team']),perk:20},
-  cheez:{start:['iai','sake','host'],
+  cheez:{start:['iai','sake','host'],   /* 0.12.715 rebuilt the Warhound way: every talent works his own kit */
     talents:[
-      ['cz1',0,'Beam_Edge','⚔️',5,'',{m:{meleeDmg:6}},'Katana hits +{6}% damage.'],['cz2',0,'Quick_Draw','⚡',5,'',{ab:'iai',mul:{cd:-.05}},'Iaijutsu cooldown {5}% shorter.'],['cz3',0,'Focus','🧘',3,'',{m:{crit:1}},'+{1}% crit.'],
-      ['cz4',1,'Perfect_Attendance','📅',1,'',{unlock:'attend'},'Unlocks Perfect_Attendance (he refuses to go down so easily).'],['cz5',1,'Long_Cut','📏',5,'',{ab:'iai',add:{range:10}},'Iaijutsu reaches +{10}px.'],['cz6',1,'Good_Sake','🍶',3,'',{ab:'sake',add:{dur:1}},'Sake_Break lasts +{1}s.'],
-      ['cz7',2,'Never_Late','⏰',3,'cz4',{ab:'attend',add:{hold:.5}},'Perfect_Attendance holds +{0.5}s longer.'],['cz8',2,'Iai_Master','🌸',5,'',{ab:'iai',face:1},'Iaijutsu dice +{1} sides.'],['cz9',2,'Dice_Boys','🎲',5,'',{ab:'host',add:{dmg:.02}},'Dice-Boys_Banner +{2}% more damage.'],
-      ['cz10',3,'Error_Code_Fix','💻',1,'',{unlock:'errfix'},'Unlocks Error_Code_Fix (a team heal that stuns).'],['cz11',3,'Light_Feet','🪶',5,'',{m:{dodge:2}},'+{2}% dodge.'],['cz12',3,'Casino_Tech','🎰',5,'',{m:{luck:2}},'+{2} luck.'],
-      ['cz13',4,'Patch_Notes','📝',3,'cz10',{ab:'errfix',add:{heal:.03}},'Error_Code_Fix heals +{3}% more.'],['cz14',4,'Ronin','🗡️',5,'',{m:{critMul:8}},'Crits hit +{8}% harder.'],['cz15',4,'Big_Banner','🚩',5,'cz9',{ab:'host',add:{dur:1}},'Dice-Boys_Banner lasts +{1}s.'],
-      ['cz16',5,'Meditation','🍵',5,'',{m:{enRegen:.2}},'+{0.2} energy a second.'],['cz17',5,'Iron_Will','🛡️',5,'',{m:{armor:1}},'+{1} armor.'],['cz18',5,'Hotfix','🔧',5,'cz13',{ab:'errfix',mul:{cd:-.06}},'Error_Code_Fix cooldown {6}% shorter.']],
+      ['cz1',0,'Beam_Edge','⚔️',5,'',{m:{meleeDmg:6}},'Beam katana hits +{6}% damage.',[{ab:'iai',face:2},'The beam runs hot: Iaijutsu dice +2 sides.']],
+      ['cz2',0,'Quick_Draw','⚡',5,'',{ab:'iai',mul:{cd:-.05}},'Iaijutsu comes back {5}% sooner.',[{ab:'iai',add:{spd:60}},'Faster draw: the wave flies 30% faster.']],
+      ['cz3',0,'Focus','🧘',3,'',{m:{crit:1,acc:1}},'+{1}% crit and +{1} accuracy.'],
+      ['cz4',1,'Error_Code_Fix','💻',1,'',{unlock:'errfix'},'Unlocks Error_Code_Fix (REBOOT a hurt friend, or OVERRIDE a big zombie).'],
+      ['cz5',1,'Long_Cut','📏',5,'',{ab:'iai',add:{range:10}},'Iaijutsu waves travel +{10}px.'],
+      ['cz6',1,'Good_Sake','🍶',3,'',{ab:'sake',add:{dur:1}},'Sake_Break lasts +{1}s.'],
+      ['cz7',2,'Patch_Notes','📝',3,'cz4',{ab:'errfix',add:{heal:.03}},'Error_Code_Fix heals +{3}% more.',[{ab:'errfix',add:{arm:3}},'Hard reset: the OVERRIDE armor cut lasts 3s longer.']],
+      ['cz8',2,'Drunken_Master','🥴',5,'',{ab:'sake',add:{dodge:.02}},'Sake_Break gives +{2}% more dodge.',[{ab:'sake',add:{hic:-.1}},'Holds his liquor: hardly any hiccups.']],
+      ['cz9',2,'Dice_Boys','🎲',5,'',{ab:'host',add:{dmg:.02}},'Dice-Boys_Banner gives +{2}% more damage.',[{ab:'host',add:{crit:.05}},'Hot table: the banner gives +5% more crit.']],
+      ['cz10',3,'Hotfix','🔧',5,'cz7',{ab:'errfix',mul:{cd:-.06}},'Error_Code_Fix comes back {6}% sooner.'],
+      ['cz11',3,'Light_Feet','🪶',5,'',{m:{dodge:1,move:2}},'+{1}% dodge and +{2}% move speed.'],
+      ['cz12',3,'Big_Banner','🚩',5,'cz9',{ab:'host',add:{dur:1}},'Dice-Boys_Banner stands +{1}s.',[{ab:'host',add:{r:30}},'Bigger party: the banner reaches 30px further.']],
+      ['cz13',4,'Perfect_Attendance','📅',1,'',{unlock:'attend'},'Unlocks Perfect_Attendance: every clean stage (nobody went down) gives the team +3% damage next stage, up to +9% (without it: +2%, up to 6%).'],
+      ['cz14',4,'Ronin','🗡️',5,'',{m:{critMul:8}},'Crits hit +{8}% harder.'],
+      ['cz15',4,'Bottomless_Cup','🍶',5,'',{ab:'sake',add:{share:1}},'A shared swig lasts +{1}s.',[{ab:'sake',add:{vul:-.15}},'No hangover: Sake_Break no longer makes him take more damage.']],
+      ['cz16',5,'Never_Late','⏰',5,'cz13',{ab:'attend',add:{max:.01}},'Perfect_Attendance can stack +{1}% higher.',[{ab:'attend',add:{per:.01}},'Early bird: each clean stage gives +1% more.']],
+      ['cz17',5,'Iron_Will','🛡️',5,'',{m:{armor:1,enRegen:.1}},'+{1} armor and +{0.1} energy a second.'],
+      ['cz18',5,'Comp_Drinks','🍹',5,'',{ab:'host',add:{regen:.1}},'Dice-Boys_Banner gives +{0.1} more energy a second.']],
     skills:[{at:10,opts:['cz_step','cz_jackpot','cz_parry']},{at:25,opts:['cz_slots','cz_duel','cz_bento']}],ult:{at:30,opts:['cz_cuts','cz_house']},
-    ups:upsStd({cz_step:['Long_Step','Sharp_Edge'],cz_jackpot:['Hot_Table','Big_Payout'],cz_parry:['Patient_Blade','Iron_Guard'],cz_slots:['Big_Reels','Loaded_Slots'],cz_duel:['Long_Duel','Death_Mark'],cz_bento:['Big_Bento','Extra_Rice'],
-      cz_cuts:['Endless_Petals','Keen_Blades','Wide_Arc','Swift_Draw'],cz_house:['Long_Night','House_Edge','High_Roller','Comp_Room']}),
+    ups:{cz_step:[['u_czs1','Long_Step','⚡',5,{sk:'cz_step',add:{len:12}},'Flash_Step reaches +{12}px.',[{sk:'cz_step',add:{w:6}},'Afterimage: it covers 6px more of the lane.']],['u_czs2','Sharp_Edge','🗡️',3,{sk:'cz_step',add:{hits:.15}},'Flash_Step hits {15}% harder.']],
+      cz_jackpot:[['u_czj1','Hot_Table','🎰',5,{sk:'cz_jackpot',add:{T:1}},'Jackpot lasts +{1}s.',[{sk:'cz_jackpot',add:{'st.dm':.08}},'Payout: the team gets +8% damage too.']],['u_czj2','Big_Payout','💰',3,{sk:'cz_jackpot',add:{'st.cr':2}},'Jackpot +{2}% more crit.']],
+      cz_parry:[['u_czp1','Patient_Blade','🗡️',5,{sk:'cz_parry',add:{T:.5}},'Parry_Stance lasts +{0.5}s.',[{sk:'cz_parry',add:{'st.cr':10}},'Counter-cut: +10% crit while he holds it.']],['u_czp2','Iron_Guard','🛡️',3,{sk:'cz_parry',add:{dr:.05}},'Parry_Stance blocks {5}% more.']],
+      cz_slots:[['u_czl1','Big_Reels','🎲',5,{sk:'cz_slots',add:{r:4}},'Slot_Machine +{4}px wider.',[{sk:'cz_slots',add:{stun:.5}},'Tilt!: it stuns 0.5s.']],['u_czl2','Loaded_Slots','🎰',3,{sk:'cz_slots',add:{hits:.15}},'Slot_Machine hits {15}% harder.']],
+      cz_duel:[['u_czd1','Long_Duel','⚔️',5,{sk:'cz_duel',add:{T:1}},'Honor_Duel lasts +{1}s.',[{sk:'cz_duel',add:{range:60}},'He calls them out from 60px further.']],['u_czd2','Death_Mark','💀',3,{sk:'cz_duel',add:{amp:.05}},'Honor_Duel +{5}% more damage taken.']],
+      cz_bento:[['u_czb1','Big_Bento','🍱',5,{sk:'cz_bento',add:{heal:.03}},'Bento_Box heals +{3}% more.',[{sk:'cz_bento',add:{'st.sp':.1}},'Sugar rush: the team gets +10% attack speed too.']],['u_czb2','Extra_Rice','🍚',3,{sk:'cz_bento',add:{T:1}},'Bento_Box lasts +{1}s.']],
+      cz_cuts:[['u_czc1','Endless_Petals','🌸',5,{sk:'cz_cuts',add:{T:.5}},'Thousand_Cuts lasts +{0.5}s.',[{sk:'cz_cuts',add:{every:-.05}},'Faster blades: a cut every 0.15s.']],['u_czc2','Keen_Blades','🗡️',5,{sk:'cz_cuts',add:{hits:.06}},'Cuts hit {6}% harder.'],['u_czc3','Wide_Arc','🌊',3,{sk:'cz_cuts',add:{r:6}},'Thousand_Cuts +{6}px wider.'],['u_czc4','Swift_Draw','♻️',3,{sk:'cz_cuts',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
+      cz_house:[['u_czh1','Long_Night','🃏',5,{sk:'cz_house',add:{T:1}},'House_Always_Wins lasts +{1}s.',[{sk:'cz_house',add:{amp:.1}},'Rigged tables: zombies take 10% more on top.']],['u_czh2','House_Edge','🎲',5,{sk:'cz_house',add:{amp:.03}},'Zombies take +{3}% more.'],['u_czh3','High_Roller','💎',3,{sk:'cz_house',add:{'team.cr':2}},'The team gets +{2}% more crit.'],['u_czh4','Comp_Room','♻️',3,{sk:'cz_house',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
     nudge:NUDGE7(['Blade_First','⚔️','more of a Slasher: he closes in with the katana'],['Measured','🧘','more distance: he picks his moments'],['Reckless','🐂','more Reckless: he dives the pack'],['Patient','🧱','more Careful: he waits for an opening']),perk:20},
   druid:{start:['mend','thorns','resurge'],
     talents:[
@@ -718,7 +736,7 @@ const FB7={
   /* Brood_Bot: his bonuses live in his tree now (0.12.712) */
   /* JP: his bonuses live in his tree now (0.12.713) */
   /* Edward: his bonuses live in his tree now (0.12.714) */
-  /* Cheez */ cz1:[{m:{critMul:15}},'Crits +15% harder.'],cz2:[{ab:'iai',add:{range:20}},'Iaijutsu reaches 20px further.'],cz8:[{ab:'iai',mul:{cd:-.15}},'Iaijutsu cooldown 15% shorter.'],cz9:[{ab:'host',add:{crit:.03}},'Dice-Boys_Banner +3% crit.'],cz14:[{m:{crit:5}},'+5% crit.'],cz15:[{ab:'host',mul:{r:.25}},'Dice-Boys_Banner 25% wider.'],cz18:[{ab:'errfix',add:{stun:1}},'Error_Code_Fix stuns 1s longer.'],
+  /* Cheez: his bonuses live in his tree now (0.12.715) */
   /* Druid */ dr1:[{m:{armor:2}},'+2 armor.'],dr2:[{ab:'thorns',face:2},'Thorn Wave dice +2 sides.'],dr5:[{ab:'mend',mul:{cd:-.2}},'Mend cooldown 20% shorter.'],dr9:[{ab:'resurge',add:{dur:1}},'Verdant_Resurgence lasts 1s longer.'],dr14:[{ab:'bloom',add:{tick:-.25}},'Bloom ticks 0.25s faster.'],dr17:[{m:{enRegen:.5}},'+0.5 energy a second.'],dr18:[{ab:'cyclone',mul:{pullR:.25}},'Cyclone pulls from 25% further.'],
   /* Tide_Warrior */ tw1:[{m:{critMul:15}},'Crits +15% harder.'],tw2:[{ab:'dash',add:{kb:15}},'Wave Dash knocks back further.'],tw5:[{ab:'clone',add:{decoy:.1}},'Shadow_Clone pulls 10% more aggro.'],tw9:[{ab:'clone',mul:{cd:-.15}},'Shadow_Clone cooldown 15% shorter.'],tw12:[{ab:'momentum',add:{window:2}},'Momentum lasts 2s longer.'],tw18:[{ab:'shout',add:{spd:.1}},'War Cry +10% more attack speed.'],tw15:[{ab:'poultice',add:{dur:2}},'Poultice lasts 2s longer.'],
   /* Crimson_Knight */ kn1:[{m:{critMul:15}},'Crits +15% harder.'],kn2:[{m:{kbRes:15}},'+15% knockback resistance.'],kn5:[{ab:'bash',mul:{cd:-.15}},'Shield_Bash cooldown 15% shorter.'],kn8:[{ab:'charge',face:2},'Crimson_Charge dice +2 sides.'],kn9:[{ab:'oath',add:{regen:.2}},'Blood_Oath regen +0.2 more.'],kn14:[{ab:'wall',add:{r:15}},'Shield_Wall covers 15px more.'],kn15:[{m:{armor:2}},'+2 armor.'],
@@ -1102,7 +1120,7 @@ const CHAR={
     melee:{dice:[1,8],flat:1,every:1.12,reach:21,kb:16,hitAt:.15},   /* 0.12.238 (Kyle): longer beam blade, reach 21 (was 18) */
     acc:14,walkPenalty:4,crit:.1,critMul:1.9,luck:15,xp:0,run:2,turn:.2,enMax:100,enRegen:5,
     abilities:[
-      {id:'attend',name:'Perfect_Attendance',passive:1,hold:2},
+      {id:'attend',name:'Perfect_Attendance',passive:1,hold:2,per:.03,max:.09},
       {id:'iai',name:'Iaijutsu',en:45,cd:12,range:140,dice:[2,8],hold:.25,spd:200},   /* 0.12.236: a wave, 600px/s for ~420px, one blink to it */
       {id:'sake',name:'Sake_Break',en:50,cd:13.5,dur:10,share:6,vul:.15,   /* 0.12.240 (Kyle): 10s on himself, 10s cd; a share lasts 6s (10s to a friend in the banner) */spd:.25,dodge:.15,acc:10,hic:.15},
       {id:'errfix',name:'Error_Code_Fix',en:50,cd:26.5,heal:.2,r:150,stun:2,arm:6},
@@ -4078,7 +4096,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       this.lootWait=(this.lootWait||0)+dt;if(!left.length||this.lootWait>15){this.exiting=true;this.exitT=0;}}
     if(this.demo&&stageDone){this.dist=0;}
     if(this.boss&&this.boss.dead&&!this.over&&!this.demo&&!this.exiting){this.exiting=true;this.exitT=0;}
-    if(this.exiting&&!this.over){const al2=this.alive();if(!this.loot.length&&al2.every(h=>h.x>this.W+24)||this.exitT>12){this.over='clear';this.ev('clear');if(this.heroes.some(o=>o.key==='cheez')){const R0=this.run;const clean=!Object.values(this.stats||{}).some(v=>v.downs>0);R0.attendB=clean?Math.min(.06,(R0.attendB||0)+.02):0;}   /* 0.12.235 Perfect_Attendance: a clean stage = +2% team damage next stage, max +6% */return;}}
+    if(this.exiting&&!this.over){const al2=this.alive();if(!this.loot.length&&al2.every(h=>h.x>this.W+24)||this.exitT>12){this.over='clear';this.ev('clear');if(this.heroes.some(o=>o.key==='cheez')){const R0=this.run;const clean=!Object.values(this.stats||{}).some(v=>v.downs>0);const _cz=this.heroes.find(o=>o.key==='cheez');const _AT=_cz&&(_cz.base.char.abilities||[]).find(a=>a.id==='attend');R0.attendB=clean?Math.min(_AT?(_AT.max||.09):.06,(R0.attendB||0)+(_AT?(_AT.per||.03):.02)):0;}   /* 0.12.715: unlocked Perfect_Attendance gives more, and its talents raise it */   /* 0.12.235 Perfect_Attendance: a clean stage = +2% team damage next stage, max +6% */return;}}
     // heroes
     this.stepObstacles(dt,scroll);this.stepMines(dt,scroll);this.stepRobot(dt,scroll);this.stepDark(dt,scroll);
     if(this.glides&&this.glides.length){for(const G of this.glides){G.u.x=Math.max(8,G.u.x+G.dir*G.v*dt);G.v=Math.max(0,G.v-G.v*8*dt-4*dt);}this.glides=this.glides.filter(G=>G.v>0&&!G.u.alive);}   /* 0.12.201 a downed friend shoved by Familia slides */
@@ -6250,7 +6268,7 @@ const Save={
   pinHash(p,pin){return String(strHash('crypt:'+p+':'+pin+':pod'));},
 };
 const SAVE_EPOCH=2;   // 0.12.1: runs reset when the roster was cut to two heroes   // bump only for a change so big that runs in progress can't be carried over (hero levels still stay)
-const T7_REV={seekyle:703,lumberjack:707,eng:708,teeg:711,broodbot:712,jp:713,edward:714};   /* 0.12.707: bump a hero here when his tree is rebuilt */
+const T7_REV={seekyle:703,lumberjack:707,eng:708,teeg:711,broodbot:712,jp:713,edward:714,cheez:715};   /* 0.12.707: bump a hero here when his tree is rebuilt */
 function migrateSlot(slot,player){
   for(const [k,rv] of Object.entries(T7_REV)){const H=slot.heroes&&slot.heroes[k];if(!H)continue;if(k==='seekyle'&&H.ks703&&!H.t7rev)H.t7rev=703;if(H.t7rev!==rv){H.t7rev=rv;if(H.treeV===9){H.treeV=0;treeInit(H);}}}   /* rebuilt trees give their talent points back once */
   if(!slot.reset689){slot.reset689=1;slot.supReset459=1;slot.upgHalf471=1;   /* 0.12.690 (Kyle): one-time reset for the blueprint camp. Hero levels, talents, gear and Lucky Dice stay. */
