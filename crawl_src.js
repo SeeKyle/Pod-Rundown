@@ -481,6 +481,90 @@ Object.assign(TREE7,{
       lj_forest:['Old_Forest','Thorny','Wide_Woods','Fast_Growth'],lj_paul:['Tall_Tale','Giant_Axe','Babe_the_Ox','Quick_Grow']}),
     nudge:NUDGE7(['Axe_Man','🪓','more of a Slasher: he gets stuck in with the axe'],['Archer','🏹','more of a Shooter: he hangs back with the bow'],['Wild','🐂','more Reckless: he charges in'],['Woodsman','🧱','more Careful: he picks his moments']),perk:20}});
 
+/* 0.12.697 (Kyle) talent trees batch 4: Yumi_Archer, Falconer, The_Gambler, The_Painter. Their old module-pick abilities stay as skill choices. */
+Object.assign(SK7,{
+  ar_volley:{name:'Volley',icon:'🏹',en:45,cd:16,kind:'zone',r:50,T:3,every:.3,dice:[1,6],range:280,n:3,c:'#8ae03a',txt:'Volley · 45 energy · 16s. Arrows rain on the thickest pack: 1d6 every 0.3s within 50px for 3s.'},
+  ar_step:{name:'Back_Step',icon:'💨',en:35,cd:18,kind:'buff',st:{mv:.3},dr:.2,T:4,range:60,n:2,c:'#7fd0ff',txt:'Back_Step · 35 energy · 18s. She slips away: +30% move speed and 20% less damage for 4s.'},
+  ar_mark:{name:'Hunters_Mark',icon:'🎯',en:35,cd:18,kind:'mark',T:8,amp:.3,range:300,c:'#ffd23f',txt:'Hunters_Mark · 35 energy · 18s. The toughest zombie in range takes 30% more damage for 8s.'},
+  ar_heart:{name:'Heart_Seeker',icon:'💘',en:50,cd:22,kind:'line',len:300,w:8,dice:[4,8],n:2,c:'#ff4a6a',txt:'Heart_Seeker · 50 energy · 22s. One arrow through her whole lane: 4d8 to every zombie in the next 300px.'},
+  ar_spirit:{name:'Spirit_Arrows',icon:'✨',en:45,cd:24,kind:'buff',st:{sp:.3,cr:8},T:8,n:3,c:'#c58cff',txt:'Spirit_Arrows · 45 energy · 24s. +30% attack speed and +8% crit for 8s.'},
+  ar_storm:{name:'Arrow_Storm',icon:'🌧️',en:50,cd:24,kind:'zone',r:60,T:5,every:.3,dice:[1,6],range:280,n:3,c:'#8ae03a',txt:'Arrow_Storm · 50 energy · 24s. 1d6 every 0.3s within 60px of the thickest pack for 5s.'},
+  ar_thousand:{name:'Thousand_Arrows',icon:'🌌',ult:1,cd:75,kind:'zone',r:100,T:5,every:.2,dice:[1,6],range:320,n:3,c:'#8ae03a',txt:'Thousand_Arrows · ult · 75s. The sky goes dark with arrows: 1d6 every 0.2s within 100px for 5s.'},
+  ar_dragon:{name:'Dragon_Arrow',icon:'🐉',ult:1,cd:70,kind:'line',len:340,w:24,dice:[8,6],n:3,c:'#ff6a3a',txt:'Dragon_Arrow · ult · 70s. A dragon-shaped arrow tears down her lane: 8d6 to every zombie in the next 340px.'},
+  fa_call:{name:'Falcon_Call',icon:'🦅',en:45,cd:22,kind:'summon',T:12,every:.7,dice:[2,4],range:220,count:1,n:2,c:'#c8a060',txt:'Falcon_Call · 45 energy · 22s. A second falcon joins Talon for 12s, diving for 2d4 every 0.7s.'},
+  fa_hunt:{name:'Hunting_Party',icon:'🎯',en:40,cd:20,kind:'mark',T:8,amp:.3,range:260,c:'#ffd23f',txt:'Hunting_Party · 40 energy · 20s. The toughest zombie in range takes 30% more damage for 8s.'},
+  fa_flock:{name:'Flock',icon:'🐦',en:50,cd:26,kind:'summon',T:8,every:.6,dice:[1,4],range:200,count:4,n:3,c:'#c8a060',txt:'Flock · 50 energy · 26s. Four hawks harry the pack for 8s, 1d4 every 0.6s each.'},
+  fa_trap:{name:'Bear_Trap',icon:'🪤',en:40,cd:18,kind:'zone',r:30,T:4,every:1,dice:[2,6],stun:1,range:200,n:2,c:'#c8c8c8',txt:'Bear_Trap · 40 energy · 18s. Traps snap on a pack: 2d6 and a 1s stun every second for 4s.'},
+  fa_sky:{name:'Sky_Hunters',icon:'🦅',ult:1,cd:75,kind:'summon',T:10,every:.5,dice:[2,4],range:240,count:6,n:3,c:'#c8a060',txt:'Sky_Hunters · ult · 75s. Six birds of prey hunt for 10s, 2d4 every 0.5s each.'},
+  fa_thunder:{name:'Thunderbird',icon:'⚡',ult:1,cd:70,kind:'zone',r:80,T:5,every:.4,dice:[2,6],stun:.2,range:260,n:3,c:'#7fd0ff',txt:'Thunderbird · ult · 70s. A storm bird circles the thickest pack: 2d6 every 0.4s within 80px for 5s.'},
+  gb_chips:{name:'Poker_Chips',icon:'🪙',en:45,cd:16,kind:'line',len:150,w:12,dice:[2,6],n:2,c:'#ffd23f',txt:'Poker_Chips · 45 energy · 16s. A spray of razor chips down his lane: 2d6 to every zombie in the next 150px.'},
+  gb_allin:{name:'All_In',icon:'🃏',en:45,cd:26,kind:'buff',st:{dm:.4,cr:10},T:8,n:3,c:'#ff4ad2',txt:'All_In · 45 energy · 26s. He pushes all his chips in: +40% damage and +10% crit for 8s.'},
+  gb_jack:{name:'Blackjack',icon:'🂡',en:50,cd:20,kind:'blast',r:40,dice:[3,7],range:200,n:2,c:'#c64aff',txt:'Blackjack · 50 energy · 20s. 21 or bust: 3d7 to everything within 40px of the thickest pack.'},
+  gb_777:{name:'Triple_Seven',icon:'🎰',ult:1,cd:75,kind:'zone',r:80,T:5,every:.35,dice:[2,7],range:240,n:3,c:'#ffd23f',txt:'Triple_Seven · ult · 75s. The jackpot hits the thickest pack: 2d7 every 0.35s within 80px for 5s.'},
+  gb_vegas:{name:'Viva_Las_Vegas',icon:'🌃',ult:1,cd:70,kind:'buff',team:1,r:9999,st:{dm:.2,cr:10},T:12,n:3,c:'#ff4ad2',txt:'Viva_Las_Vegas · ult · 70s. The whole team gets +20% damage and +10% crit for 12s.'},
+  pa_doodle:{name:'Doodle_Bots',icon:'✏️',en:45,cd:24,kind:'summon',T:12,every:.6,dice:[1,4],range:180,count:2,n:2,c:'#ff8ad2',txt:'Doodle_Bots · 45 energy · 24s. She sketches two little helpers that fight for 12s, 1d4 every 0.6s each.'},
+  pa_mural:{name:'Mural',icon:'🖼️',en:45,cd:26,kind:'buff',team:1,r:9999,st:{dm:.15,ar:3},T:10,n:3,c:'#c58cff',txt:'Mural · 45 energy · 26s. An inspiring mural: the team gets +15% damage and +3 armor for 10s.'},
+  pa_abstract:{name:'Abstract_Art',icon:'🎨',en:45,cd:20,kind:'zone',r:55,T:5,every:.5,dice:[1,6],slow:.3,range:220,n:2,c:'#ff4ad2',txt:'Abstract_Art · 45 energy · 20s. A splash of chaos: 1d6 every 0.5s and slowed 30% within 55px for 5s.'},
+  pa_master:{name:'Masterpiece',icon:'🖌️',ult:1,cd:75,kind:'summon',T:15,every:.6,dice:[3,6],range:160,count:1,n:3,big:1,c:'#c58cff',txt:'Masterpiece · ult · 75s. She paints a living masterpiece that fights for 15s, 3d6 every 0.6s.'},
+  pa_gallery:{name:'Gallery_Night',icon:'🏛️',ult:1,cd:70,kind:'buff',team:1,r:9999,hot:.4,st:{dm:.2},T:10,low:.6,n:3,c:'#7dff9a',txt:'Gallery_Night · ult · 70s. The team heals 40% of max life over 10s and gets +20% damage.'}});
+Object.assign(ROBOT_SKILL,SK7);
+/* upgrades for skill picks that are the hero's own (older) abilities: they change that ability's numbers */
+const UPA=(sk,id,name,icon,max,fx,d)=>[id,name,icon,max,Object.assign({ab:sk},fx),d];
+Object.assign(TREE7,{
+  archer:{start:['rapid','pin','wind'],
+    talents:[
+      ['ar1',0,'Yew_Bow','🏹',5,'',{m:{rangedDmg:6}},'Arrows +{6}% damage.'],['ar2',0,'Light_Step','🪶',5,'',{m:{dodge:2}},'+{2}% dodge.'],['ar3',0,'Steady_Aim','🎯',3,'',{m:{acc:2}},'+{2} accuracy.'],
+      ['ar4',1,'Arrow_Rain','🌧️',1,'',{unlock:'rain'},'Unlocks Arrow_Rain.'],['ar5',1,'Deep_Pin','📌',5,'',{ab:'pin',add:{root:.2}},'Pinning_Shot roots +{0.2}s longer.'],['ar6',1,'Quick_Nock','⚡',3,'',{ab:'rapid',mul:{cd:-.06}},'One Nocked cooldown {6}% shorter.'],
+      ['ar7',2,'Downpour','💧',3,'ar4',{ab:'rain',add:{count:2}},'Arrow_Rain drops +{2} more arrows.'],['ar8',2,'Read_the_Wind','🍃',5,'',{ab:'wind',add:{acc:2}},'Wind_Reading +{2} more accuracy.'],['ar9',2,'Marked','🎯',5,'',{ab:'pin',add:{amp:.03}},'Pinned zombies take +{3}% more.'],
+      ['ar10',3,'Blow_Gun','🎋',1,'',{unlock:'blowgun'},'Unlocks Blow_Gun.'],['ar11',3,'Bow_Strike','🥋',5,'',{m:{meleeDmg:6}},'Bow strikes +{6}% damage.'],['ar12',3,'Eagle_Eye','👁️',5,'',{m:{crit:1}},'+{1}% crit.'],
+      ['ar13',4,'Poison_Darts','☠️',3,'ar10',{ab:'blowgun',mul:{cd:-.08}},'Blow_Gun cooldown {8}% shorter.'],['ar14',4,'Far_Sight','🔭',5,'ar8',{ab:'wind',add:{critMul:.05}},'Wind_Reading crits +{5}% harder.'],['ar15',4,'Swift_Feet','👟',5,'',{m:{move:4}},'+{4}% move speed.'],
+      ['ar16',5,'Calm_Breath','🌬️',5,'',{m:{enRegen:.2}},'+{0.2} energy a second.'],['ar17',5,'Quick_Draw','🏹',5,'',{m:{rangedSpd:5}},'Shoots {5}% faster.'],['ar18',5,'Monsoon','⛈️',5,'ar7',{ab:'rain',mul:{cd:-.06}},'Arrow_Rain cooldown {6}% shorter.']],
+    skills:[{at:10,opts:['ar_volley','ar_step','ar_mark']},{at:25,opts:['ar_heart','ar_spirit','ar_storm']}],ult:{at:30,opts:['ar_thousand','ar_dragon']},
+    ups:upsStd({ar_volley:['Long_Volley','Bodkin_Points'],ar_step:['Long_Step','Evasion'],ar_mark:['Long_Hunt','Deep_Mark'],ar_heart:['Long_Shot','Broadhead'],ar_spirit:['Long_Spirit','Ghost_Feathers'],ar_storm:['Long_Storm','Wide_Storm'],
+      ar_thousand:['Endless_Sky','Steel_Tips','Wide_Sky','Quick_Quiver'],ar_dragon:['Long_Dragon','Dragon_Fire','Big_Dragon','Dragon_Breath']}),
+    nudge:NUDGE7(['Close_Quarters','🥋','more of a Slasher: she fights close with bow strikes'],['Long_Range','🏹','more of a Shooter: she keeps her distance'],['Hunter','🐂','more Reckless: she pushes forward'],['Patient','🧱','more Careful: she waits for clean shots']),perk:20},
+  falconer:{start:['talon','dive','pbolt'],
+    talents:[
+      ['fa1',0,'Heavy_Bolts','🏹',5,'',{m:{rangedDmg:6}},'Bolts +{6}% damage.'],['fa2',0,'Sharp_Talons','🦅',5,'',{ab:'talon',add:{mark:.02}},'Talon marks for +{2}% more.'],['fa3',0,'Gauntlet','🧤',3,'',{m:{armor:1}},'+{1} armor.'],
+      ['fa4',1,'Hooded_Strike','🪶',1,'',{unlock:'hood'},'Unlocks Hooded_Strike (Talon\'s dives slow).'],['fa5',1,'Deep_Dive','⬇️',5,'',{ab:'dive',mul:{cd:-.05}},'Talon_Dive cooldown {5}% shorter.'],['fa6',1,'Long_Bolt','➡️',3,'',{ab:'pbolt',add:{pierce:1}},'Piercing_Bolt pierces +{1} more.'],
+      ['fa7',2,'Hobbled','🦵',3,'fa4',{ab:'hood',add:{slow:.05}},'Hooded_Strike slows {5}% more.'],['fa8',2,'Triple_Dive','🦅',5,'',{ab:'dive',add:{stun:.1}},'Talon_Dive stuns +{0.1}s longer.'],['fa9',2,'Bolt_Stock','🎒',5,'',{ab:'pbolt',mul:{cd:-.05}},'Piercing_Bolt cooldown {5}% shorter.'],
+      ['fa10',3,'Keen_Eye','👁️',1,'',{unlock:'keen'},'Unlocks Keen_Eye (he hits marked zombies harder).'],['fa11',3,'Falcon_Bond','🤝',5,'',{ab:'talon',mul:{cd:-.05}},'Talon attacks {5}% more often.'],['fa12',3,'Ranger_Cloak','🧥',5,'',{m:{dodge:2}},'+{2}% dodge.'],
+      ['fa13',4,'Predator','🎯',3,'fa10',{ab:'keen',add:{amp:.03}},'Keen_Eye +{3}% more.'],['fa14',4,'Big_Talon','🦅',5,'',{ab:'talon',add:{range:10}},'Talon ranges +{10}px further.'],['fa15',4,'Crank_Fast','⚙️',5,'',{m:{rangedSpd:5}},'Crossbow fires {5}% faster.'],
+      ['fa16',5,'Trail_Mix','🥜',5,'',{m:{enRegen:.2}},'+{0.2} energy a second.'],['fa17',5,'Woodcraft','🌲',5,'',{m:{acc:2}},'+{2} accuracy.'],['fa18',5,'Apex','👑',5,'fa13',{m:{crit:1}},'+{1}% crit.']],
+    skills:[{at:10,opts:['netbolt','twinbolt','fa_call']},{at:25,opts:['fa_hunt','fa_flock','fa_trap']}],ult:{at:30,opts:['fa_sky','fa_thunder']},
+    ups:Object.assign(upsStd({fa_call:['Long_Hunt','Sharp_Beak'],fa_hunt:['Long_Party','Big_Game'],fa_flock:['Long_Flight','Big_Flock'],fa_trap:['Long_Trap','Steel_Jaws'],fa_sky:['Long_Hunt','Fierce','Big_Flock','Quick_Call'],fa_thunder:['Long_Storm','Thunderclap','Wide_Wings','Quick_Storm']}),
+      {netbolt:[UPA('netbolt','u_fan1','Heavy_Net','🕸️',5,{add:{root:.2}},'Net_Bolt roots +{0.2}s longer.'),UPA('netbolt','u_fan2','Wide_Net','🕸️',3,{mul:{r:.1}},'Net_Bolt net {10}% wider.')],
+       twinbolt:[UPA('twinbolt','u_fat1','Twin_Steel','🏹',5,{face:1},'Twin_Bolts dice +{1} sides.'),UPA('twinbolt','u_fat2','Fast_Twins','⚡',3,{mul:{cd:-.08}},'Twin_Bolts cooldown {8}% shorter.')]}),
+    nudge:NUDGE7(['In_Close','🧤','more of a Slasher: he fights up close'],['Overwatch','🏹','more of a Shooter: he hangs back and lets Talon work'],['Hunt','🐂','more Reckless: he pushes in'],['Stalk','🧱','more Careful: he picks his shots']),perk:20},
+  gambler:{start:['slots','coinflip','streak'],
+    talents:[
+      ['gb1',0,'Loaded_Coins','🪙',5,'',{m:{rangedDmg:6}},'Coins +{6}% damage.'],['gb2',0,'Lucky','🍀',5,'',{m:{luck:2}},'+{2} luck.'],['gb3',0,'Poker_Face','😐',3,'',{m:{crit:1}},'+{1}% crit.'],
+      ['gb4',1,'House_Edge','🏠',1,'',{unlock:'houseedge'},'Unlocks House_Edge (kills on a streak can pay back energy).'],['gb5',1,'Big_Bandit','🎰',5,'',{ab:'slots',mul:{r:.06}},'One-Armed_Bandit hits {6}% wider.'],['gb6',1,'Two_Headed_Coin','🪙',3,'',{ab:'coinflip',mul:{cd:-.06}},'Double_or_Nothing cooldown {6}% shorter.'],
+      ['gb7',2,'High_Roller','💎',3,'gb4',{ab:'houseedge',add:{ch:.05}},'House_Edge pays out {5}% more often.'],['gb8',2,'Hot_Streak','🔥',5,'',{ab:'streak',add:{dmg:.01}},'Lucky_Streak +{1}% per win.'],['gb9',2,'Fast_Reels','⚡',5,'',{ab:'slots',mul:{cd:-.05}},'One-Armed_Bandit cooldown {5}% shorter.'],
+      ['gb10',3,'Long_Streak','📈',3,'gb8',{ab:'streak',add:{max:1}},'Lucky_Streak stacks +{1} higher.'],['gb11',3,'Card_Sharp','🃏',5,'',{m:{critMul:8}},'Crits hit +{8}% harder.'],['gb12',3,'Silk_Suit','👔',5,'',{m:{dodge:2}},'+{2}% dodge.'],
+      ['gb13',4,'Big_Bet','💰',5,'',{ab:'coinflip',add:{mul:.1}},'Double_or_Nothing pays +{0.1}x more on heads.'],['gb14',4,'Slick','💨',5,'',{m:{move:4}},'+{4}% move speed.'],['gb15',4,'Comped','🍸',5,'',{m:{enRegen:.2}},'+{0.2} energy a second.'],
+      ['gb16',5,'Bodyguard','🕶️',5,'',{m:{armor:1}},'+{1} armor.'],['gb17',5,'Marked_Deck','🎴',5,'',{m:{acc:2}},'+{2} accuracy.'],['gb18',5,'Whale','🐋',5,'gb10',{m:{rangedDmg:4}},'Coins +{4}% more damage.']],
+    skills:[{at:10,opts:['ldice','cards','gb_chips']},{at:25,opts:['wheel','gb_allin','gb_jack']}],ult:{at:30,opts:['gb_777','gb_vegas']},
+    ups:Object.assign(upsStd({gb_chips:['Long_Toss','Razor_Chips'],gb_allin:['Long_Night','Big_Stack'],gb_jack:['Double_Down','Split_Aces'],gb_777:['Long_Payout','Jackpot','Big_Win','Quick_Spin'],gb_vegas:['Long_Weekend','High_Stakes','VIP','Comp_Suite']}),
+      {ldice:[UPA('ldice','u_gbd1','Heavier_Dice','🎲',5,{add:{pip:.1}},'Loaded_Dice hits +{0.1} more per pip.'),UPA('ldice','u_gbd2','Quick_Roll','⚡',3,{mul:{cd:-.08}},'Loaded_Dice cooldown {8}% shorter.')],
+       cards:[UPA('cards','u_gbc1','Full_House','🃏',5,{add:{n:1}},'Fifty-Two_Pickup throws +{1} more card.'),UPA('cards','u_gbc2','Fast_Shuffle','⚡',3,{mul:{cd:-.08}},'Fifty-Two_Pickup cooldown {8}% shorter.')],
+       wheel:[UPA('wheel','u_gbw1','Long_Spin','🎡',5,{add:{dur:1}},'Wheel_of_Fortune lasts +{1}s.'),UPA('wheel','u_gbw2','Lucky_Wheel','🍀',3,{mul:{cd:-.08}},'Wheel_of_Fortune cooldown {8}% shorter.')]}),
+    nudge:NUDGE7(['Up_Close','🃏','more of a Slasher: he gets in close'],['Table_Side','🎰','more of a Shooter: he hangs back and throws'],['High_Stakes','🐂','more Reckless: he bets big'],['Card_Counter','🧱','more Careful: he plays the odds']),perk:20},
+  painter:{start:['paintally','snappy','muse'],
+    talents:[
+      ['pa1',0,'Bold_Strokes','🖌️',5,'',{m:{rangedDmg:6}},'Paint flicks +{6}% damage.'],['pa2',0,'Long_Portrait','🖼️',5,'',{ab:'paintally',add:{dur:1}},'Living_Portrait lasts +{1}s.'],['pa3',0,'Artist_Eye','👁️',3,'',{m:{crit:1}},'+{1}% crit.'],
+      ['pa4',1,'Wet_Canvas','💧',1,'',{unlock:'wetcanvas'},'Unlocks Wet_Canvas (her flicks leave zombies sticky).'],['pa5',1,'Big_Snappy','🐊',5,'',{ab:'snappy',add:{hp:4}},'Snappy +{4} life.'],['pa6',1,'Inspired','✨',3,'',{ab:'muse',add:{ch:.02}},'Muse inspires {2}% more often.'],
+      ['pa7',2,'Sticky_Paint','🍯',3,'pa4',{ab:'wetcanvas',add:{slow:.05}},'Wet_Canvas slows {5}% more.'],['pa8',2,'Quick_Sketch','✏️',5,'',{ab:'snappy',mul:{cd:-.05}},'Sketch_Snappy cooldown {5}% shorter.'],['pa9',2,'Mirror_Paint','🪞',5,'',{ab:'paintally',add:{mirror:.03}},'Living_Portrait copies {3}% more damage.'],
+      ['pa10',3,'Mixed_Media','🎨',3,'',{ab:'muse',add:{buff:.03}},'Muse buffs +{3}% more.'],['pa11',3,'Smock','👕',5,'',{m:{armor:1}},'+{1} armor.'],['pa12',3,'Brush_Work','🖌️',5,'',{m:{meleeDmg:6}},'Brush hits +{6}% damage.'],
+      ['pa13',4,'Gallery','🏛️',3,'pa10',{ab:'muse',add:{cap:1}},'Muse holds +{1} more.'],['pa14',4,'Snappy_Bite','🦷',5,'pa8',{ab:'snappy',add:{slow:.04}},'Snappy slows {4}% more.'],['pa15',4,'Fresh_Coat','🧴',5,'',{m:{dodge:2}},'+{2}% dodge.'],
+      ['pa16',5,'Creative_Flow','🌊',5,'',{m:{enRegen:.2}},'+{0.2} energy a second.'],['pa17',5,'Quick_Flick','⚡',5,'',{m:{rangedSpd:5}},'Flicks {5}% faster.'],['pa18',5,'Opus','📜',5,'pa13',{ab:'paintally',mul:{cd:-.06}},'Living_Portrait cooldown {6}% shorter.']],
+    skills:[{at:10,opts:['splash','still','pa_doodle']},{at:25,opts:['partillery','pa_mural','pa_abstract']}],ult:{at:30,opts:['pa_master','pa_gallery']},
+    ups:Object.assign(upsStd({pa_doodle:['Long_Doodle','Sharp_Pencil'],pa_mural:['Long_Wall','Bold_Colors'],pa_abstract:['Long_Piece','Thick_Paint'],pa_master:['Timeless','Bold_Work','Second_Piece','Quick_Study'],pa_gallery:['Long_Show','Warm_Light','Big_Crowd','Quick_Hang']}),
+      {splash:[UPA('splash','u_pas1','Big_Splash','💦',5,{mul:{r:.06}},'Color_Splash {6}% wider.'),UPA('splash','u_pas2','Thick_Coat','🎨',3,{add:{slow:.05}},'Color_Splash slows {5}% more.')],
+       still:[UPA('still','u_pat1','Long_Pose','🖼️',5,{add:{stun:.2}},'Still_Life freezes +{0.2}s longer.'),UPA('still','u_pat2','Quick_Frame','⚡',3,{mul:{cd:-.08}},'Still_Life cooldown {8}% shorter.')],
+       partillery:[UPA('partillery','u_pap1','More_Drops','💧',5,{add:{drops:1}},'Paint_Artillery drops +{1} more blob.'),UPA('partillery','u_pap2','Fast_Lob','⚡',3,{mul:{cd:-.08}},'Paint_Artillery cooldown {8}% shorter.')]}),
+    nudge:NUDGE7(['Brush_First','🖌️','more of a Slasher: she gets in close with the brush'],['Easel','🎨','more of a Shooter: she hangs back and flicks paint'],['Messy','🐂','more Reckless: she dives in'],['Neat','🧱','more Careful: she keeps her distance']),perk:20}});
+
 const ROLE_OF={seekyle:['medic','support'],teeg:['ranger','exalted'],archer:['ranger','survivor'],painter:['arcane','handler'],gambler:['arcane','demolition'],falconer:['ranger','handler'],edward:['builder','familia'],knight:['defender','berserker'],robot:['defender','demolition'],cheez:['exalted','familia'],soldier:['defender','survivor'],chibi:['bruiser','exalted'],jp:['support','familia'],druid:['medic','arcane'],flannel:['survivor','handler'],alchemist:['medic','demolition'],cultist:['arcane','support'],eng:['builder','tech'],shoshi:['tech','builder'],lumberjack:['bruiser','berserker'],bub:['bruiser','berserker'],broodbot:['tech','handler']};   /* 0.12.684 (Kyle): 2 tags a hero, every role on 3+ heroes; Undead is Bub's own trait now */
 /* 0.12.684 (Kyle) ROLES rework: each role gives a small bonus to the WHOLE team and a bigger one only to the heroes who have it. Both grow with how many share it (1/2/3). */
 const ROLES={defender:{name:'Defender',icon:'🛡️',c:'#4a8aff',tiers:[{armor:1,dr:10},{armor:2,dr:15},{armor:3,dr:20}],txt:t=>`Team: +${t.armor} armor. Defenders: ${t.dr}% less damage, and zombies near them would rather hit them`},
@@ -6440,7 +6524,8 @@ function talTake(k,H,id){const O=talOffer(k,H);if(!O||!O.ids.includes(id))return
 function talChar(k,H){const C=CHAR[k];const mods=talPicks(H).filter(x=>x.startsWith('mod:')).map(x=>(TAL_MOD[k]||{})[x.slice(4)]).filter(Boolean);
   for(const id of talPicks(H))if(id.startsWith('cap:')){const [,L,b]=id.split(':');const Cp=HCAP[k]&&HCAP[k][L]&&HCAP[k][L][b];if(Cp&&Cp.patch)mods.push(...Cp.patch);}   /* 0.12.249 hero capstones patch abilities too */
   const tAb=[];if(H&&H.treeV&&TREES[k])for(const [id,r] of Object.entries(H.tree||{})){const n=treeNode(k,id);if(n&&r&&n.link6){const L=linkOf(k,H,n);if(L&&L.eff&&L.eff.ab)tAb.push([L.eff,Math.min(r,L.max)]);continue;}if(n&&r)for(const p of n.parts)if(p.eff&&p.eff.ab)tAb.push([p.eff,r*(p.k||1)]);}
-  if(H&&TREE7[k]&&k!=='robot')for(const t of TREE7[k].talents){const r=(H.tree||{})[t[0]]||0;const f=t[6];if(r&&f&&f.ab)tAb.push([{ab:f.ab,add:f.add,mul:f.mul,face:f.face},r]);}   /* 0.12.694 tree-7 ability numbers */
+  if(H&&TREE7[k]&&k!=='robot')for(const t of TREE7[k].talents){const r=(H.tree||{})[t[0]]||0;const f=t[6];if(r&&f&&f.ab)tAb.push([{ab:f.ab,add:f.add,mul:f.mul,face:f.face},r]);}
+  if(H&&TREE7[k]&&k!=='robot')for(const L of Object.values(TREE7[k].ups))for(const u of L){const r=(H.tree||{})[u[0]]||0;const f=u[4];if(r&&f&&f.ab)tAb.push([{ab:f.ab,add:f.add,mul:f.mul,face:f.face},r]);}   /* upgrades on the hero's own ability picks */   /* 0.12.694 tree-7 ability numbers */
   lkMigrate(H);if(!C||(!mods.length&&!H.ld&&!tAb.length))return C;
   const C2=Object.assign({},C,{abilities:(C.abilities||[]).map(a=>JSON.parse(JSON.stringify(a)))});if(C.melee)C2.melee=JSON.parse(JSON.stringify(C.melee));if(C.ranged)C2.ranged=JSON.parse(JSON.stringify(C.ranged));
   for(const M of mods){const A=M.ab==='_melee'?C2.melee:M.ab==='_ranged'?C2.ranged:C2.abilities.find(a=>a.id===M.ab);if(!A)continue;const T=M.path?A[M.path]:A;if(T)Object.assign(T,JSON.parse(JSON.stringify(M.set)));}
