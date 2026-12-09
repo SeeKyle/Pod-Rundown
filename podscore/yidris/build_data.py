@@ -141,7 +141,7 @@ def build(texts):
             _keep = {'Forgotten Ancient', 'Steel Overseer', 'Pinnacle Emissary', 'Insight Engine', 'Guidelight Synergist', 'Digsite Engineer', 'Dauntless Scrapbot',
                      'Gilded Lotus', 'Thran Dynamo', 'Reaver Titan', 'Combustible Gearhulk', 'Marketback Walker', 'Dispatch', 'Memnarch, the Warden',
                      # Kyle's Yidris untouchables: the cheat-from-the-top cards, cascade/discover, the fish
-                     'See the Unwritten', 'Animal Magnetism', 'Selective Adaptation', 'Thunderous Debut', 'Web of Life and Destiny', 'Tooth and Nail',
+                     'See the Unwritten', 'Animal Magnetism', 'Stolen Goods', 'Thunderous Debut', 'Web of Life and Destiny', 'Tooth and Nail',
                      "Sunbird's Invocation", 'Into the Time Vortex', 'Maelstrom Wanderer', 'Apex Devastator', 'Bloodbraid Challenger', 'Bloodbraid Elf',
                      "Etali's Favor", 'Franklin Richards, Ascendant', 'Rashmi, Eternities Crafter', 'Triple Triad', 'Geological Appraiser', 'Aboleth Spawn',
                      'Villainous Wealth', 'Arcane Bombardment', 'The Ruinous Powers', "Mind's Dilation", 'Jon Irenicus, Shattered One', 'Kotis, the Fangkeeper', 'Court of Bounty'}   # Kyle's must-keeps

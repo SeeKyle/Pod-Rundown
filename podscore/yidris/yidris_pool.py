@@ -11,7 +11,7 @@ TAGS = {
  # ---------------- CHEAT IN FROM THE TOP (Kyle: untouchable) ----------------
  'See the Unwritten': T('top 8: a creature into play (two with a 4-power creature out)', cheat(8, 6, 6, choose=1)),
  'Animal Magnetism': T('top 5: an opponent picks a creature, it goes into play', cheat(5, 5, 5, odds=0.7)),
- 'Selective Adaptation': T('top 7: one keyword card into play, other keyword cards to hand', cheat(7, 6, 6, choose=1), draw(2, 6)),
+ 'Selective Adaptation': T('top 7: one keyword card into play, others to hand (only ~9 real keyword cards here: about 1 hit a cast)', cheat(7, 6, 6, choose=1, odds=0.6), draw(0.5, 6)),
  'Thunderous Debut': T('top 20: two creatures (into play if bargained, else to hand)', cheat(9, 8, 8, choose=1, odds=0.6), tutor('hand', 'n', 8, count=2)),
  'Tooth and Nail': T('find two creatures, and/or put two from hand into play (entwine 9)', tutor('hand', 'n', 7, count=2), cheat(9, 7, 7, choose=1, odds=0.6)),
  'Web of Life and Destiny': T('convoke; every combat put a creature from the top five into play', cheat(4, 0, 3, eng=1)),

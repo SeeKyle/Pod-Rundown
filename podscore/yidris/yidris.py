@@ -5,7 +5,7 @@ DECK = [
  "Yidris, Maelstrom Wielder",
  "See the Unwritten",
  "Animal Magnetism",
- "Selective Adaptation",
+ "Stolen Goods",
  "Thunderous Debut",
  "Web of Life and Destiny",
  "Tooth and Nail",
