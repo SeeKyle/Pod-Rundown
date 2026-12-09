@@ -256,6 +256,68 @@ Object.assign(TREE7,{
       tg_last:[['u_tgl1','Grit','😤',5,{sk:'tg_last',add:{T:.5}},'Last_Stand lasts +{0.5}s.',[{sk:'tg_last',add:{'st.cr':10}},'Nothing to lose: +10% crit too.']],['u_tgl2','Rage','💢',5,{sk:'tg_last',add:{'st.dm':.04}},'Last_Stand +{4}% more damage.'],['u_tgl3','Trigger_Finger','🔫',3,{sk:'tg_last',add:{'st.sp':.1}},'Last_Stand +{10}% more attack speed.'],['u_tgl4','Never_Die','☠️',3,{sk:'tg_last',add:{cdm:-.05}},'Last_Stand cooldown {5}% shorter.']]},
     nudge:[{at:10,opts:[['Up_Close','🪓',{range:3},'more of a Slasher: he gets in close with the hatchet'],['Hang_Back','🔫',{range:-3},'more of a Shooter: he hangs back with the Drako']]},
            {at:25,opts:[['Reckless','🐂',{aggr:3},'more Reckless: he pushes in and keeps shooting'],['Careful','🧱',{aggr:-3},'more Careful: he waits for good moments']]}],perk:20},
+  eng:{start:['build','attach','plating'],   /* 0.12.708 (Kyle) rebuilt the Warhound way */
+    talents:[
+      ['en1',0,'Quick_Hands','✋',5,'',{m:{build:5}},'He builds {5}% faster.'],
+      ['en2',0,'Wrench_Wrist','🔧',5,'',{m:{meleeDmg:4,kbRes:4}},'Wrench hits +{4}% damage and +{4}% knockback resistance.'],
+      ['en3',0,'Fat_Nades','💣',3,'',{m:{rangedDmg:5}},'Grenades +{5}% damage.'],
+      ['en4',1,'Satchel_Charge','🎒',1,'',{unlock:'satchel'},'Unlocks Satchel_Charge (the biggest blast in the game, set off when it\'s worth it).'],
+      ['en5',1,'Turret_Mounts','🔩',3,'',{ab:'attach',add:{charges:1}},'Attach_Turret holds +{1} more charge.'],
+      ['en6',1,'Riveted','🛡️',5,'',{ab:'plating',add:{hits:1}},'Field_Plating lasts +{1} more hit.',[{ab:'plating',add:{react:1}},'REACTIVE PLATES: when a plate breaks it bursts, shoving nearby zombies back and stunning them 0.5s.']],
+      ['en7',2,'Cluster_Charge','💥',3,'en4',{ab:'satchel',mul:{r:.1}},'Satchel_Charge blast {10}% bigger.',[{ab:'satchel',add:{cluster:3}},'CLUSTER: the satchel throws 3 bomblets that pop 0.5s later for 1d6 each.']],
+      ['en8',2,'Overclock','⚙️',1,'',{unlock:'repair'},'Unlocks Overclock (cranks everything he\'s built).'],
+      ['en9',2,'Hard_Hat','⛑️',5,'',{m:{armor:1,dodge:1}},'+{1} armor and +{1}% dodge.'],
+      ['en10',3,'Quick_Fuse','⏱️',5,'en7',{ab:'satchel',mul:{cd:-.06}},'Satchel_Charge comes back {6}% sooner.',[{ab:'satchel',add:{kb:40}},'The satchel\'s shove throws zombies much further.']],
+      ['en11',3,'Overtime','🕐',5,'en8',{ab:'repair',add:{towerHit:.5}},'Overclock lasts +{0.5}s.',[{ab:'repair',add:{spark:1}},'SPARKS: when Overclock kicks in, zombies within 40px of his buildings get zapped for 2d6 and stunned 0.5s.']],
+      ['en12',3,'Junkyard_Guns','🚗',5,'',{ab:'attach',path:'car',add:{burst:1}},'Car turrets fire +{1} more round a burst.',[{ab:'attach',path:'car',add:{reload:-1.5}},'Car turrets reload 1.5s faster.']],
+      ['en13',4,'Life_Tether','🔗',1,'',{unlock:'syphon'},'Unlocks Life_Tether (a beam of life to a zombie or a friend).'],
+      ['en14',4,'Foreman','👷',5,'',{ab:'build',path:'tower',add:{hitAdd:1}},'Watchtowers take +{1} more hit.',[{ab:'build',path:'tower',add:{regen:.01}},'MEDICAL towers heal 2% a second (was 1%).']],
+      ['en15',4,'Grenade_Belt','🎒',5,'',{ab:'_ranged',mul:{reload:-.05}},'Grenade launcher reloads {5}% faster.'],
+      ['en16',5,'Power_Tools','🔋',5,'',{m:{enRegen:.15,crit:1}},'+{0.15} energy a second and +{1}% crit.'],
+      ['en17',5,'Long_Tether','📏',5,'en13',{ab:'syphon',add:{pct:.005}},'Life_Tether drains and heals +{0.5}% more a tick.'],
+      ['en18',5,'Master_Builder','🏗️',5,'en14',{ab:'build',path:'tower',add:{r:6}},'Tower auras reach +{6}px further.',[{ab:'build',path:'tower',add:{acc:6}},'SPOTTER towers give 6 more accuracy.']]],
+    skills:[{at:10,opts:['en_sentry','en_coil','en_barr']},{at:25,opts:['en_mech','en_drones','en_mines']}],ult:{at:30,opts:['en_fort','en_orbit']},
+    ups:{en_sentry:[['u_ens1','Belt_Feed','🔗',5,{sk:'en_sentry',add:{T:1}},'Sentry_Gun runs +{1}s longer.',[{sk:'en_sentry',add:{count:1}},'He drops two sentries.']],['u_ens2','Hot_Barrel','🔥',3,{sk:'en_sentry',add:{every:-.05}},'The sentry fires {0.05}s faster.']],
+      en_coil:[['u_enc1','Copper_Wind','🌀',5,{sk:'en_coil',add:{r:5}},'Tesla_Coil reaches +{5}px.',[{sk:'en_coil',add:{slow:.3}},'The zaps also slow zombies 30%.']],['u_enc2','High_Voltage','⚡',3,{sk:'en_coil',add:{stun:.1}},'Each zap stuns +{0.1}s longer.']],
+      en_barr:[['u_enb1','Sandbags','🧱',5,{sk:'en_barr',add:{T:1}},'Barricade_Kit lasts +{1}s.',[{sk:'en_barr',add:{heal:.1}},'Patched up: everyone behind it also heals 10%.']],['u_enb2','Steel_Plate','🛡️',3,{sk:'en_barr',add:{'st.ar':2}},'Barricade_Kit gives +{2} more armor.']],
+      en_mech:[['u_enm1','Hydraulics','🦾',5,{sk:'en_mech',add:{T:1}},'Mech_Suit lasts +{1}s.',[{sk:'en_mech',add:{undying:1}},'Ejection seat: he can\'t drop below 1 life while suited up.']],['u_enm2','Piston_Fists','👊',3,{sk:'en_mech',add:{'st.dm':.1}},'Mech_Suit gives +{10}% more damage.']],
+      en_drones:[['u_end1','Big_Batteries','🔋',5,{sk:'en_drones',add:{T:1}},'Drones fly +{1}s longer.',[{sk:'en_drones',add:{count:1}},'A 4th drone joins.']],['u_end2','Laser_Sights','🎯',3,{sk:'en_drones',add:{range:30}},'Drones reach +{30}px further.']],
+      en_mines:[['u_enl1','Long_Belt','📏',5,{sk:'en_mines',add:{len:10}},'Mines reach +{10}px further.',[{sk:'en_mines',add:{stun:.8}},'Concussion mines stun zombies 0.8s.']],['u_enl2','Shaped_Charge','💥',3,{sk:'en_mines',add:{hits:.2}},'Mines hit {20}% harder.']],
+      en_fort:[['u_enf1','Deep_Trenches','⛏️',5,{sk:'en_fort',add:{T:1}},'Fortress lasts +{1}s.',[{sk:'en_fort',add:{heal:.2}},'Fortress also heals the team 20% when it goes up.']],['u_enf2','Iron_Walls','🧱',5,{sk:'en_fort',add:{'st.ar':1}},'Fortress gives +{1} more armor.'],['u_enf3','Kill_Zone','🎯',3,{sk:'en_fort',add:{'st.dm':.05}},'Fortress gives +{5}% more damage.'],['u_enf4','Prefab','📦',3,{sk:'en_fort',add:{cdm:-.05}},'Fortress cooldown {5}% shorter.']],
+      en_orbit:[['u_eno1','Long_Pass','🛰️',5,{sk:'en_orbit',add:{T:.5}},'Orbital_Laser burns +{0.5}s longer.',[{sk:'en_orbit',add:{slow:.4}},'The beam melts the ground: zombies in it are slowed 40%.']],['u_eno2','Wide_Beam','🔆',5,{sk:'en_orbit',add:{r:6}},'Orbital_Laser +{6}px wider.'],['u_eno3','Overcharge','⚡',3,{sk:'en_orbit',add:{hits:.15}},'Orbital_Laser hits {15}% harder.'],['u_eno4','Fast_Orbit','♻️',3,{sk:'en_orbit',add:{cdm:-.05}},'Orbital_Laser cooldown {5}% shorter.']]},
+    nudge:[{at:10,opts:[['Hands_On','🔧',{range:3},'more of a Slasher: he wades in with the wrench'],['Lob_It','💣',{range:-3},'more of a Shooter: he hangs back and lobs grenades']]},
+           {at:25,opts:[['Rush_Job','🐂',{aggr:3},'more Reckless: he pushes up to build closer'],['By_the_Book','🧱',{aggr:-3},'more Careful: he stays safe behind his builds']]}],perk:20},
+  seekyle:{start:['wolfout','beatbox','heartdad'],   /* 0.12.703 (Kyle) rebuilt the Warhound way: almost every talent works on his own kit, with new tricks */
+    talents:[
+      ['ks1',0,'Little_Legs','🏃',5,'',{ab:'wolfout',add:{spd:6}},'His boys run +{10}% faster.',[{ab:'wolfout',add:{tagPlus:1}},'Leif\'s tag rolls one more die (3d4 becomes 4d4).']],
+      ['ks2',0,'Beatbox_Lungs','🎤',5,'',{ab:'beatbox',add:{dur:.5}},'Drop_the_Beat lasts +{0.5}s.',[{ab:'beatbox',add:{drop:-1}},'Every 3rd beat is a BASS DROP (was every 4th).']],
+      ['ks3',0,'Line_Cook','🍳',3,'',{m:{heal:6}},'His heals +{6}%.'],
+      ['ks4',1,'Pack_Leader','🐺',5,'',{ab:'wolfout',add:{dur:1}},'Wolf Out!!! lasts +{1}s.'],
+      ['ks5',1,'Bass_Boost','🔊',5,'',{ab:'beatbox',mul:{r:.06}},'Drop_the_Beat\'s pulse reaches {6}% further.',[{ab:'beatbox',add:{dropStun:.5}},'Every BASS DROP has a 50% chance to stun each zombie it hits for 0.5s.']],
+      ['ks6',1,'Family_Meal','🍲',1,'',{unlock:'orderup'},'Unlocks Family_Meal (a stove that feeds whoever is hurt most).'],
+      ['ks7',2,'Alpha_Howl','🌕',3,'ks4',{ab:'wolfout',add:{tagArmor:.03}},'Leif\'s tags knock off +{3}% more armor.',[{ab:'wolfout',add:{howlFear:1.5}},'When the boys howl, zombies within 120px of Dad run in fear for 1.5s.']],
+      ['ks8',2,'Encore','🎶',5,'ks5',{ab:'beatbox',add:{spd:.02}},'Friends on the beat swing +{2}% faster.',[{ab:'beatbox',add:{dropHeal:.03}},'Every BASS DROP also heals friends in range 3% of their life.']],
+      ['ks9',2,'Big_Portions','🥘',3,'ks6',{ab:'orderup',add:{dur:1}},'Family_Meal cooks +{1}s longer.',[{ab:'orderup',add:{spicy:.15}},'Extra spicy: every plate also gives +15% attack and move speed for 4s.']],
+      ['ks10',3,'Everyone_Come_Together','🤝',1,'',{unlock:'together'},'Unlocks Everyone, Come Together (the meetup circle).'],
+      ['ks11',3,'Dad_Jokes','😂',5,'',{ab:'heartdad',mul:{cd:-.06}},'Heart_Warrior_Dad comes back {6}% sooner.',[{ab:'heartdad',add:{roar:1}},'DAD ROAR: when it kicks in, zombies within 80px get knocked back and stunned 1s.']],
+      ['ks12',3,'Thick_Skin','🧥',5,'',{m:{armor:1}},'+{1} armor.'],
+      ['ks13',4,'Hype_Man','📣',3,'ks10',{ab:'together',add:{per:.03}},'Come Together gives +{3}% more per head.'],
+      ['ks14',4,'Dad_Strength','💪',5,'',{ab:'heartdad',add:{dmg:.06}},'Heart_Warrior_Dad gives +{6}% more damage.',[{ab:'heartdad',add:{under:.1}},'It kicks in when an ally drops under 45% (was 35%).']],
+      ['ks15',4,'Vibe_Coding','💻',1,'',{unlock:'vibecode'},'Unlocks Vibe_Coding (he prompts Claude mid-fight).'],
+      ['ks16',5,'Howl_Along','🎶',5,'',{ab:'beatbox',add:{wolfBeat:.06},also:{ab:'wolfout',add:{heal:.0025}}},'During Wolf Out!!!, Drop_the_Beat hits +{6}% harder and Leon heals +{0.25}% more.'],
+      ['ks17',5,'Dad_Bod','🧔',5,'',{ab:'heartdad',add:{selfHeal:.03}},'Heart_Warrior_Dad also heals him {3}% of his life.'],
+      ['ks18',5,'Hotfix','🩹',5,'ks15',{ab:'vibecode',add:{bug:-.02}},'Vibe_Coding breaks {2}% less often.']],
+    skills:[{at:10,opts:['ks_battle','ks_snack','ks_boys']},{at:25,opts:['ks_night','ks_cmdr','ks_rally']}],ult:{at:30,opts:['ks_dice','ks_dad']},
+    ups:{ks_battle:[[ 'u_ksb1','Freestyle','🎤',5,{sk:'ks_battle',add:{T:.5}},'Beatbox_Battle lasts +{0.5}s.',[{sk:'ks_battle',add:{dr:.1}},'He takes another 10% less damage while battling.']],['u_ksb2','Crowd_Goes_Wild','🙌',3,{sk:'ks_battle',add:{'st.sp':.05}},'+{5}% attack speed while battling.']],
+      ks_snack:[['u_kss1','Extra_Cheese','🧀',5,{sk:'ks_snack',add:{heal:.02}},'Midnight_Snack heals +{2}% more.',[{sk:'ks_snack',add:{'st.sp':.1}},'Sugar rush: +10% attack speed too.']],['u_kss2','Leftovers','🥡',3,{sk:'ks_snack',add:{hot:.02}},'Leftovers heal another {2}% over the 10s.']],
+      ks_boys:[['u_ksy1','Sugar_Rush','🍭',5,{sk:'ks_boys',add:{T:1}},'Leon_&_Leif keep throwing +{1}s longer.',[{sk:'ks_boys',add:{stun:.3}},'The sticky balls glue zombies in place for a moment.']],['u_ksy2','Good_Arm','⚾',3,{sk:'ks_boys',add:{slow:.1}},'The balls slow {10}% more.']],
+      ks_night:[['u_ksn1','Late_Night','🌙',5,{sk:'ks_night',add:{T:1}},'Game_Night lasts +{1}s.',[{sk:'ks_night',add:{'st.dm':.1}},'Winner\'s high: the team also gets +10% damage.']],['u_ksn2','Hot_Hand','🎲',3,{sk:'ks_night',add:{'st.cr':2}},'Game_Night gives +{2}% more crit.']],
+      ks_cmdr:[['u_ksc1','21_Damage','⚔️',5,{sk:'ks_cmdr',add:{amp:.03}},'Commander_Damage makes it take +{3}% more.',[{sk:'ks_cmdr',add:{'team.dm':.1}},'While it\'s marked, the whole team gets +10% damage.']],['u_ksc2','Long_Game','⏳',3,{sk:'ks_cmdr',add:{T:2}},'The mark lasts +{2}s.']],
+      ks_rally:[['u_ksr1','Get_Up','💪',5,{sk:'ks_rally',add:{pct:.04}},'They come back with +{4}% more life.',[{sk:'ks_rally',add:{cdm:-.15}},'Rally_Cry cooldown 15% shorter.']],['u_ksr2','Pep_Talk','🗣️',3,{sk:'ks_rally',add:{teamHeal:.03}},'Everyone else heals {3}% of their life too.']],
+      ks_dice:[['u_ksd1','Long_Night','🌙',5,{sk:'ks_dice',add:{T:1}},'The pod stays +{1}s.',[{sk:'ks_dice',add:{every:-.1}},'They attack 0.1s faster.']],['u_ksd2','Bring_a_Friend','👥',5,{sk:'ks_dice',add:{count:.2}},'At 5/5 one more friend shows up.'],['u_ksd3','Combo','🎲',3,{sk:'ks_dice',add:{hits:.1}},'The pod hits {10}% harder.'],['u_ksd4','Group_Chat','💬',3,{sk:'ks_dice',add:{cdm:-.05}},'Dice_Boys_Assemble cooldown {5}% shorter.']],
+      ks_dad:[['u_ksa1','Dad_Hug','🤗',5,{sk:'ks_dad',add:{hot:.04}},'Dad_Mode heals +{4}% more.',[{sk:'ks_dad',add:{'st.dm':.15}},'Proud dad: the team also gets +15% damage.']],['u_ksa2','Dad_Naps','😴',5,{sk:'ks_dad',add:{T:1}},'Dad_Mode lasts +{1}s.'],['u_ksa3','Dad_Voice','📢',3,{sk:'ks_dad',add:{dr:.05}},'Dad_Mode blocks {5}% more.'],['u_ksa4','Early_Riser','⏰',3,{sk:'ks_dad',add:{cdm:-.05}},'Dad_Mode cooldown {5}% shorter.']]},
+    nudge:[{at:10,opts:[['Hatchet_First','🪓',{range:3},'more of a Slasher: he gets stuck in with the hatchet'],['Pistol_First','🔫',{range:-3},'more of a Shooter: he hangs back with the pistol']]},
+           {at:25,opts:[['All_In','🐂',{aggr:3},'more Reckless: he leads the charge'],['Dad_Caution','🧱',{aggr:-3},'more Careful: he keeps an eye on everyone']]}],perk:20},
   broodbot:{start:['spiderbot','detonate','scrapper'],   /* 0.12.712 rebuilt the Warhound way: every talent works his own kit */
     talents:[
       ['bb1',0,'Bigger_Brood','🕷️',3,'',{ab:'spiderbot',mul:{hp:.1}},'Spider bots +{10}% life.'],
@@ -6322,7 +6384,7 @@ const Save={
   pinHash(p,pin){return String(strHash('crypt:'+p+':'+pin+':pod'));},
 };
 const SAVE_EPOCH=2;   // 0.12.1: runs reset when the roster was cut to two heroes   // bump only for a change so big that runs in progress can't be carried over (hero levels still stay)
-const T7_REV={seekyle:703,lumberjack:707,eng:708,teeg:711,broodbot:712,jp:713,edward:714,cheez:715,druid:716,chibi:717,knight:718};   /* 0.12.707: bump a hero here when his tree is rebuilt */
+const T7_REV={seekyle:719,lumberjack:707,eng:719,teeg:711,broodbot:712,jp:713,edward:714,cheez:715,druid:716,chibi:717,knight:718};   /* 0.12.707: bump a hero here when his tree is rebuilt */
 function migrateSlot(slot,player){
   for(const [k,rv] of Object.entries(T7_REV)){const H=slot.heroes&&slot.heroes[k];if(!H)continue;if(k==='seekyle'&&H.ks703&&!H.t7rev)H.t7rev=703;if(H.t7rev!==rv){H.t7rev=rv;if(H.treeV===9){H.treeV=0;treeInit(H);}}}   /* rebuilt trees give their talent points back once */
   if(!slot.reset689){slot.reset689=1;slot.supReset459=1;slot.upgHalf471=1;   /* 0.12.690 (Kyle): one-time reset for the blueprint camp. Hero levels, talents, gear and Lucky Dice stay. */
