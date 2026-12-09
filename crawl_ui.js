@@ -482,7 +482,8 @@ function plate(ctx,u,x,y,w,hero,col){if(PLATE_OFF)return;x=Math.round(x-w/2);y=M
   ctx.fillStyle='#120a14';ctx.fillRect(x-1,y-1,w+2,hero?6:4);ctx.fillStyle='#3a1a24';ctx.fillRect(x,y,w,2);
   ctx.fillStyle=col||(pct>.5?'#4fd46a':pct>.25?'#ffb020':'#e8303a');ctx.fillRect(x,y,Math.round(w*pct),2);
   if(u.max>=20){ctx.fillStyle='rgba(18,10,20,.55)';const n=Math.floor(u.max/10);for(let i=1;i<n;i++){const tx=x+Math.round(w*i*10/u.max);if(tx<x+w)ctx.fillRect(tx,y,1,1);}}
-  if(hero){const e=u.enMax?Math.max(0,(u.en||0)/u.enMax):1;ctx.fillStyle='#2a2410';ctx.fillRect(x,y+3,w,1);ctx.fillStyle='#ffd23f';ctx.fillRect(x,y+3,Math.round(w*e),1);}
+  if(hero){const e=u.enMax?Math.max(0,(u.en||0)/u.enMax):1;ctx.fillStyle='#2a2410';ctx.fillRect(x,y+3,w,1);ctx.fillStyle='#ffd23f';ctx.fillRect(x,y+3,Math.round(w*e),1);
+    if(u.fuelMax){const f=u.fuelR>0?1-u.fuelR/(u.fuelRT||7):Math.max(0,(u.fuel||0)/u.fuelMax);ctx.fillStyle='#120a14';ctx.fillRect(x-1,y+4,w+2,2);ctx.fillStyle='#1e2228';ctx.fillRect(x,y+4,w,1);ctx.fillStyle=u.fuelR>0?'#5a6470':'#8a9cb0';ctx.fillRect(x,y+4,Math.round(w*f),1);}}   /* 0.12.680 (Kyle): the Warhound's fuel, a blue-grey oil bar under his energy */
   let px=x;for(const [k,c,sh] of PIPS)if(u[k]>0){pip(ctx,px+1,y-6,c,sh);px+=5;}}
 /* 0.12.497 (Kyle: everyone went invisible but you could hear the fight): every unit list is built and drawn on its own, so one broken
    piece can't wipe out the whole draw. The last error is kept in localStorage 'cc-drawerr' so it can be tracked down. */
@@ -659,16 +660,25 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!
       if(h.lz){const C2=h.base.char.ranged.lazer,L=h.lz,ex=hx+d*8.2,ey=gy-25.5-lift,tx=L.tx,ty=L.gy-1.5,S=h.surgeT>0;
         if(L.t<C2.charge){const k=L.t/C2.charge;glow(ctx,ex,ey,1.2+2.5*k,'#ff2a1a',.35+.4*k);ctx.strokeStyle=`rgba(255,60,40,${.35+.5*k})`;ctx.lineWidth=.6;ctx.beginPath();ctx.ellipse(tx,ty+1,6*(1-k)+2,2*(1-k)+1,0,0,7);ctx.stroke();
           ctx.setLineDash([1.5,2]);ctx.strokeStyle=`rgba(255,80,60,${.25*k})`;ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(tx,ty);ctx.stroke();ctx.setLineDash([]);}
-        else{const fl=.75+.25*Math.sin(g.t*40);for(const [w,c] of [[S?4.4:3.4,`rgba(255,20,10,${.28*fl})`],[S?2.2:1.7,`rgba(255,70,40,${.7*fl})`],[.7,'rgba(255,235,225,.95)']]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(tx,ty);ctx.stroke();}
+        else{const fl=.75+.25*Math.sin(g.t*40);const deep=L.deep?(LANES[1]-LANES[0])*1.1:0;   /* 0.12.680 (Kyle): Arc_Surge turns the lazer into a thick, dark blood-red beam with black-red crackle; Long_Range_Lens full points burns two lanes deep */
+          if(S){ctx.globalCompositeOperation='source-over';ctx.strokeStyle=`rgba(40,0,6,${.55*fl})`;ctx.lineWidth=8;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(tx,ty);ctx.stroke();ctx.globalCompositeOperation='lighter';}
+          for(const [w,c] of (S?[[6.2,`rgba(150,0,12,${.5*fl})`],[3.4,`rgba(230,10,30,${.85*fl})`],[1.3,'rgba(255,120,120,.95)'],[.5,'rgba(255,240,240,1)']]:[[3.4,`rgba(255,20,10,${.28*fl})`],[1.7,`rgba(255,70,40,${.7*fl})`],[.7,'rgba(255,235,225,.95)']])){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(tx,ty);ctx.stroke();if(deep){ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(tx,ty+deep);ctx.stroke();}}
+          if(S){glow(ctx,ex,ey,6,'#c0001a',.55);glow(ctx,tx,ty,12,'#8a0010',.35);for(let i=0;i<2;i++){ctx.strokeStyle=i?'rgba(255,40,60,.9)':'rgba(90,0,10,.9)';ctx.lineWidth=.7;const m=Math.random();zig(ex+(tx-ex)*m,ey+(ty-ey)*m,ex+(tx-ex)*(m+.2)+(Math.random()-.5)*5,ey+(ty-ey)*(m+.2)+(Math.random()-.5)*6,4,2.4);}}
           glow(ctx,ex,ey,3,'#ff3020',.6);glow(ctx,tx,ty,(S?8.3:6.7)*.9,'#ff4010',.22);glow(ctx,tx,ty,2.2,'#fff0d0',.85);
-          if(S&&Math.random()<.8){ctx.strokeStyle='rgba(150,220,255,.9)';ctx.lineWidth=.5;const m=Math.random();zig(ex+(tx-ex)*m,ey+(ty-ey)*m,ex+(tx-ex)*(m+.15),ey+(ty-ey)*(m+.15)+(Math.random()-.5)*4,3,1.5);}
+          if(false){ctx.strokeStyle='rgba(150,220,255,.9)';ctx.lineWidth=.5;const m=Math.random();zig(ex+(tx-ex)*m,ey+(ty-ey)*m,ex+(tx-ex)*(m+.15),ey+(ty-ey)*(m+.15)+(Math.random()-.5)*4,3,1.5);}
           ctx.restore();ctx.save();fireBit(tx-d*1.5,L.gy+1,.3,4+Math.floor(g.t*12)%4,.9);fireBit(tx-d*4.5,L.gy+1,.2,4+Math.floor(g.t*12+2)%4,.7);ctx.globalCompositeOperation='lighter';}}
       if(h.jet){const bx=hx-d*9,by=gy-9-lift;for(const o of[-1.3,1.3])blueFire(bx+o,by,.3+Math.random()*.06,4+Math.floor(g.t*14+(o>0?2:0))%4,.95,1);
         glow(ctx,bx,by+5,4.5,'#3a8cff',.35);ctx.strokeStyle=`rgba(120,200,255,${.5+.2*Math.sin(g.t*20)})`;ctx.lineWidth=.9;ctx.beginPath();ctx.ellipse(hx,gy-16-lift,14,19,0,0,7);ctx.stroke();glow(ctx,hx,gy-16-lift,16,'#4aa8ff',.1);}
       if(h.nano)glow(ctx,hx,gy-15,15,'#5af0d0',.08+.05*Math.sin(g.t*8));
-      if(h.surgeT>0&&!h.lz&&Math.random()<.5){ctx.strokeStyle='rgba(150,220,255,.85)';ctx.lineWidth=.5;zig(hx+d*8,gy-26-lift,hx+d*(8+Math.random()*4),gy-21-lift,3,1.2);}
+      if(h.surgeT>0&&!h.lz){glow(ctx,hx+d*8.2,gy-25.5-lift,2.5+Math.random(),'#d0001a',.7);if(Math.random()<.6){ctx.strokeStyle='rgba(255,40,50,.85)';ctx.lineWidth=.6;zig(hx+d*8,gy-26-lift,hx+d*(8+Math.random()*5),gy-20-lift,3,1.4);}}   /* 0.12.680: a red glare on his lens while Arc_Surge is up */
+      if(h.odT!=null){glow(ctx,hx,gy-16-lift,14,'#ff6a1a',.12+.06*Math.sin(g.t*20));}
+      for(const R of h.rods||[]){ctx.fillStyle='#5a6a7a';ctx.fillRect(R.x-.5,R.gy-14,1,14);glow(ctx,R.x,R.gy-14,3+Math.random(),'#7ad8ff',.8);}
       ctx.restore();}
+    for(const h of g.heroes)if(h.key==='robot'&&h.drone7&&(h.alive||h.downed)){const d=(h.face||1)>0?1:-1,bx=g.heroX(h)-d*6,by=(h.gy||g.G)-20-(h.alive?(h.leapH||0)*1.2*HS:0)+Math.sin(g.t*3+1)*1.2;   /* 0.12.680 (Kyle) Battle_Drone: bobs over him (or his downed body) */
+      ctx.save();ctx.fillStyle='#3a4038';ctx.fillRect(bx-3,by-1,6,2);ctx.fillStyle='#6f8a63';ctx.fillRect(bx-2,by-1,4,1);ctx.fillStyle='#1d2420';ctx.fillRect(bx+d*2,by+1,2,1);ctx.strokeStyle='rgba(200,210,200,.6)';ctx.lineWidth=.4;const sp=Math.sin(g.t*40)*2.5;for(const o of [-3,3]){ctx.beginPath();ctx.moveTo(bx+o-sp,by-1.6);ctx.lineTo(bx+o+sp,by-1.6);ctx.stroke();}ctx.globalCompositeOperation='lighter';glow(ctx,bx-d*2.5,by,1,'#7dff9a',.8);ctx.restore();}
     for(const f of g.fx){const k=f.t/f.life;
+      if(f.k==='tesla'){ctx.save();ctx.globalCompositeOperation='lighter';for(const [w,c] of [[2.2,'rgba(60,160,255,.55)'],[.8,'rgba(220,245,255,1)']]){ctx.strokeStyle=c;ctx.lineWidth=w;zig(f.x0,f.y0,f.x1,f.y1,Math.max(3,Math.round(Math.abs(f.x1-f.x0)/8)),2.4);}glow(ctx,f.x1,f.y1,3,'#7ad8ff',.6);ctx.restore();continue;}
+      if(f.k==='gwave'){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=1-k;const R=8+6*k;for(const [w,c] of [[3,'rgba(40,220,90,.55)'],[1.1,'rgba(200,255,210,.95)']]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.arc(f.x-f.dir*4,f.gy-9,R,f.dir>0?-1.2:Math.PI+1.2,f.dir>0?1.2:Math.PI-1.2,f.dir<0);ctx.stroke();}ctx.restore();continue;}
       if(f.k==='arc'){const d=f.dir,cx=f.x+d*6,cy=f.gy-10,R=f.big?13:10;ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=1-k;ctx.lineCap='round';
         for(const [w,c] of [[3.2,'rgba(30,140,255,.6)'],[1.3,'rgba(200,245,255,.95)']]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();const a0=d>0?-1.25:Math.PI+1.25,a1=d>0?1.1:Math.PI-1.1,s=a0+(a1-a0)*Math.min(1,k*2.2);ctx.arc(cx-d*4,cy,R,Math.min(a0,s),Math.max(a0,s));ctx.stroke();}
         ctx.strokeStyle='rgba(170,230,255,.9)';ctx.lineWidth=.6;zig(cx,cy-8,cx+d*6,cy+6,4,1.6);ctx.restore();continue;}
@@ -677,8 +687,8 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!
       if(f.k==='puff'){const r=(1.2+2.6*k)*f.s;puffAt(f.x-1.5*k,f.y-3*k,r,.55*(1-k),k<.15?'#ffb860':'#aab4bd');continue;}}
     for(const M of g.missiles||[]){const u=Math.min(1,M.t/M.T),du=.02;const nx=M.x0+(M.tx-M.x0)*Math.min(1,u+du),nh=(1-Math.min(1,u+du))*23+46*Math.sin(Math.PI*Math.min(1,u+du));
       const y=M.gyNow-M.hgt,ang=Math.atan2(-(nh-M.hgt),nx-M.x);ctx.save();ctx.translate(M.x,y);ctx.rotate(ang);
-      ctx.fillStyle='#2f3a33';ctx.fillRect(-3.5,-1,6,2);ctx.fillStyle='#6f8a63';ctx.fillRect(-3,-1,4.5,1);ctx.fillStyle='#c84a2a';ctx.fillRect(2.5,-1,1.5,2);ctx.fillStyle='#1d2420';ctx.fillRect(-4.5,-1.8,1.5,3.6);   // body, stripe, red nose, fins
-      ctx.globalCompositeOperation='lighter';glow(ctx,-5,0,2.2,'#ff9a30',.7);glow(ctx,-4.6,0,1,'#fff0b0',1);ctx.restore();}
+      ctx.fillStyle=M.emp?'#2a3a5a':'#2f3a33';ctx.fillRect(-3.5,-1,6,2);ctx.fillStyle=M.emp?'#5aa8ff':'#6f8a63';ctx.fillRect(-3,-1,4.5,1);ctx.fillStyle=M.emp?'#bfe8ff':'#c84a2a';ctx.fillRect(2.5,-1,1.5,2);ctx.fillStyle='#1d2420';ctx.fillRect(-4.5,-1.8,1.5,3.6);   // body, stripe, red nose, fins
+      ctx.globalCompositeOperation='lighter';if(M.emp){glow(ctx,0,0,5,'#3a8cff',.45);ctx.strokeStyle='rgba(150,220,255,.9)';ctx.lineWidth=.5;zig(-3,-3,3,3,3,1.5);}glow(ctx,-5,0,2.2,M.emp?'#49c8ff':'#ff9a30',.7);glow(ctx,-4.6,0,1,'#fff0b0',1);ctx.restore();}
     for(const N of g.nades||[]){const y=N.gyNow-N.hgt;ctx.save();ctx.translate(N.x,y);ctx.rotate(N.t*14);ctx.fillStyle='#3d4a40';ctx.fillRect(-1.5,-1.5,3,3);ctx.fillStyle='#9aa69a';ctx.fillRect(-1.5,-1.5,1,1);ctx.restore();
       if(Math.random()<.5)puffAt(N.x,y,.9,.5);}
     for(const S of g.clouds||[]){if(S.A&&S.A.sprite&&ATLAS.smoke){const M=ATLAS.smoke,k=S.t/S.life,sc=S.r*2.1/120,sd=S.seed||0;   /* 0.12.199 (Kyle): the pack's smoke: puffs up, then the full-cloud middle frames are reused as slow, drifting, mirrored variations so it hangs there, then it thins out */
@@ -1671,7 +1681,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.679</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.680</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -1807,7 +1817,7 @@ function statBars(k,lvl){const R=heroRatings(k),b=heroBase(k,lvl,3),P=atkProfile
 const STAT6_TIP={SPI:'Spirit: health regen (+0.05 HP a second a point, on top of a base 0.5), energy regen, and above 6: a 2% a point chance to resist a bleed or poison completely (up to 40%), +1.5% healing received, and +1.5% faster pick-ups a point, both ways: when he\'s the one getting back up and when he\'s the one helping a friend up (two high-Spirit heroes add together, plus a little extra)',VIT:'Vitality: +7 max HP, +1.6% knockback resist and more stagger resist a point, and counts half toward physical damage, and above 6 makes bleeds and poison 2.5% a point shorter and weaker (up to 50%)',STR:'Strength: the main physical damage stat (adds to every swing, shot and physical ability by its grade), and knockback dealt',DEX:'Dexterity: melee hit chance (+1% a point over 6 for swings, physical abilities and pets), attack speed, dodge, crit chance, move speed',
   FOC:'Focus: accuracy (where shots land: more heads and bodies) and magic hit chance (+1% a point over 6), shorter cooldowns, and counts half toward magic damage',INT:'Intelligence: the main magic damage stat (fire, frost, lightning, poison, holy, void, nature), magic crit, max energy',LCK:'Luck: Lucky Dice, more and better gear, extra gold and supplies, better search finds and herbs, safer trails and doors, fewer alarms, spotting traps and defusing them'};
 /* 0.12.570 card helpers for v6 heroes */
-function tree6Unlocks(k,L){const out=[];{const q=quirkOf(L);if(q)out.push(['✦',INSP_PASSIVE[q][0]+' (quirk)',INSP_PASSIVE[q][1]]);}for(const v of ab6Picks(L))if(v.startsWith('n:')){const n=treeNode(k,v.slice(2));if(n)out.push([n.kind6==='act'?'⚔':'✦',n.name,treeTxt(k,n,1)]);}for(const [id,r] of Object.entries(L.tree||{})){if(!r)continue;const n=treeNode(k,id);if(!n)continue;const P=n.parts||[];
+function tree6Unlocks(k,L){if(TREE7[k]){const out=[];const q=quirkOf(L);if(q)out.push(['✦',INSP_PASSIVE[q][0]+' (perk)',INSP_PASSIVE[q][1]]);const kit=t7Kit(k,L);for(const id of kit){if(TREE7[k].start.includes(id))continue;const S=ROBOT_SKILL[id]||{name:id==='directive'?'Primary_Directive':id,icon:'🚀'};out.push([S.ult?'👑':S.passive?'✦':'⚔',S.name,String(ABIL_DESC[id]||'')]);}return out;}const out=[];{const q=quirkOf(L);if(q)out.push(['✦',INSP_PASSIVE[q][0]+' (quirk)',INSP_PASSIVE[q][1]]);}for(const v of ab6Picks(L))if(v.startsWith('n:')){const n=treeNode(k,v.slice(2));if(n)out.push([n.kind6==='act'?'⚔':'✦',n.name,treeTxt(k,n,1)]);}for(const [id,r] of Object.entries(L.tree||{})){if(!r)continue;const n=treeNode(k,id);if(!n)continue;const P=n.parts||[];
     if(P.some(p=>p.ult))out.push([n.kind6==='big'?'👑':'⭐',n.name,treeTxt(k,n,r)]);else if(P.some(p=>p.abil))out.push(['⚔',n.name,treeTxt(k,n,r)]);else if(n.kind6==='add'||n.kind6==='pas'||n.kind6==='cap')out.push(['✦',n.name,treeTxt(k,n,r)]);}
   return out;}
 function stat6Chips(k,L){const SS=heroStats(k,L,null),B=SS.base,G=HERO_GRADES[k]||{};const d=i=>statEff(SS.tot[STATS6[i]])-statEff(B[i]);const r1=x=>Math.round(x*10)/10,pc=x=>r1(x*100)+'%';
@@ -2039,8 +2049,7 @@ function treeHL(t){return esc(t).replace(/⟦([^⟧]*)⟧/g,'<b class="tq-on">$1
 /* 0.12.395 (Kyle) TALENTS v3: laid out like the old WoW talent calculator. Three trees side by side, each on its own painted backdrop,
    7 tiers x 4 columns of square talent buttons with a rank badge (0/5). Gold arrows show which talent unlocks which. */
 /* 0.12.565 (Kyle) the v6 sideways tree: mastery bar with module slots on top, 8 columns that scroll sideways, chains drawn as lines */
-function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.background='linear-gradient(180deg,#160b20,#07040b)';
-  if(!document.getElementById('cc-tree6-css')){const st=document.createElement('style');st.id='cc-tree6-css';st.textContent=`
+function tree6Css(){if(!document.getElementById('cc-tree6-css')){const st=document.createElement('style');st.id='cc-tree6-css';st.textContent=`
     #cc-tree .t6cols{position:relative;margin:0 34px 0 34px}
     #cc-tree .t6col{display:flex;flex-direction:column;gap:12px;align-items:center;min-width:64px;padding:6px 4px 10px;border-radius:10px;border:1px solid #2e2240;background:#0c0812aa;position:relative;z-index:1}
     #cc-tree .t6col.lock{opacity:.45}#cc-tree .t6gap{width:var(--ts,46px);height:var(--ts,46px)}
@@ -2066,8 +2075,8 @@ function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.
     #cc-tree .gdstats span{display:flex;justify-content:space-between;gap:4px;padding:4px 5px;border:1px solid #5a4630;border-radius:3px;background:#1a110c;font:700 11px monospace;color:#c8b090}
     #cc-tree .gd .t6cols{margin:0}
     #cc-tree .gdnode{position:absolute;transform:translate(-50%,-50%);z-index:3}
-    #cc-tree .gdguide{position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,#6b543855 15%,#6b543855 85%,transparent);transform:translateX(-50%)}
-    #cc-tree .gdguide.lock{width:60px;background:linear-gradient(180deg,transparent,#00000066 10%,#00000066 90%,transparent)}
+    #cc-tree .gdguide{position:absolute;top:0;bottom:0;width:60px;border-radius:8px;background:linear-gradient(180deg,transparent,#00000044 10%,#00000044 90%,transparent);transform:translateX(-50%)}   /* 0.12.680 (Kyle): every tier gets the same dark column, open or locked */
+    #cc-tree .gdguide.lock{background:linear-gradient(180deg,transparent,#00000077 10%,#00000077 90%,transparent)}
     #cc-tree .gd .tt{border-radius:50%;border:2px solid #6b5438;background:radial-gradient(circle at 50% 38%,#3a2c26,#120c0c 75%);box-shadow:0 0 0 2px #120c08,inset 0 0 0 2px #2a2018,inset 0 0 12px #000,0 4px 8px #000c}
     #cc-tree .gd .tt.k-big,#cc-tree .gd .tt.k-mild,#cc-tree .gd .tt.k-cap,#cc-tree .gd .tt.k-act{border-radius:5px;border-width:3px;border-color:#8a6c48;background:linear-gradient(160deg,#4a3424,#140c08)}
     #cc-tree .gd .tt.k-big{width:calc(var(--ts,46px)*1.18);height:calc(var(--ts,46px)*1.18)}
@@ -2104,7 +2113,9 @@ function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.
     #cc-tree .gd .t6mod.open{border-color:#a6ff2e;color:#a6ff2e}#cc-tree .gd .t6mod.set{border-color:#e8b850;color:#ffd870}
     #cc-tree .gdinfo{flex:none;position:sticky;bottom:0;z-index:6;border-top:2px solid #6b5438;background:linear-gradient(180deg,#1c130d,#0c0806);padding:8px 12px;min-height:56px;box-shadow:0 -6px 16px #000a}
     @media (max-width:700px){#cc-tree .gdleft{width:84px}#cc-tree .gdport{height:96px}#cc-tree .gdstats{grid-template-columns:1fr}}
-    @media (max-height:520px){#cc-tree .gdhead{padding:4px 8px}#cc-tree .gdplate{padding:3px 8px;font-size:12px}#cc-tree .gdframe{margin:6px;padding:6px}#cc-tree .gdleft{width:80px;gap:4px}#cc-tree .gdport{height:74px}#cc-tree .gdstats{grid-template-columns:1fr;gap:2px}#cc-tree .gdstats span{padding:2px 4px;font-size:10px}#cc-tree .gdinfo{max-height:70px;overflow-y:auto;padding:4px 10px;min-height:0}#cc-tree .gdinfo .cc-sub{font-size:10.5px!important;padding:2px!important}}`;document.head.appendChild(st);}
+    @media (max-height:520px){#cc-tree .gdhead{padding:4px 8px}#cc-tree .gdplate{padding:3px 8px;font-size:12px}#cc-tree .gdframe{margin:6px;padding:6px}#cc-tree .gdleft{width:80px;gap:4px}#cc-tree .gdport{height:74px}#cc-tree .gdstats{grid-template-columns:1fr;gap:2px}#cc-tree .gdstats span{padding:2px 4px;font-size:10px}#cc-tree .gdinfo{max-height:70px;overflow-y:auto;padding:4px 10px;min-height:0}#cc-tree .gdinfo .cc-sub{font-size:10.5px!important;padding:2px!important}}`;document.head.appendChild(st);}}
+function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.background='linear-gradient(180deg,#160b20,#07040b)';
+  tree6Css();
   const onRs=()=>draw();window.addEventListener('resize',onRs);
   const close=()=>{ov.remove();window.removeEventListener('resize',onRs);showCamp();};
   const draw=()=>{LINK_H=L;const tr=L.tree||{},fr=talFree(L),tot=treePts(L),m=L.mast||0,open=tree6Open(L);const nm=(CHAR[k]||{}).name||k;const OW=ov.clientWidth||window.innerWidth;const sm=OW<700;
@@ -2190,6 +2201,91 @@ function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.
       b.y=a.y;const d=`M${a.r+1},${a.y} L${b.l-1},${b.y}`;h+=`<path d="${d}" stroke="#0a0604" stroke-width="6" fill="none"/><path d="${d}" stroke="${c}" stroke-width="3" fill="none"/><path d="${d}" stroke="${on?'#fff2c0':'#a08460'}" stroke-width="1" fill="none" opacity="${on?.8:.35}"/>${on?`<path d="${d}" stroke="#ffd23f" stroke-width="7" fill="none" opacity=".18"/>`:''}`;}
     svg.innerHTML=h;};
   ov.onclick=e=>{if(e.target===ov)close();};ovHost().appendChild(ov);draw();}
+/* 0.12.680 (Kyle) the tree-7 screen: 6 talent tiers (3 each) every 5 points, module sockets under them, the ultimate stack at 30 */
+function showTree7(k,L,ov){tree6Css();const D=TREE7[k];let sel=null;ov.style.background='linear-gradient(180deg,#160b20,#07040b)';
+  if(!document.getElementById('cc-tree7-css')){const st=document.createElement('style');st.id='cc-tree7-css';st.textContent=`
+    #cc-tree .t7col{position:absolute;top:0;transform:translateX(-50%);width:66px;border-radius:8px;background:linear-gradient(180deg,#00000055,#00000077 85%,transparent);border:1px solid #2a1e14}
+    #cc-tree .t7col.lock{background:linear-gradient(180deg,#00000099,#000000aa 85%,transparent)}
+    #cc-tree .t7n{position:absolute;transform:translate(-50%,-50%);z-index:3}
+    #cc-tree .t7n .tt{position:relative}
+    #cc-tree .gd .tt.up{border-radius:5px;border-color:#a0623a;background:linear-gradient(160deg,#3a2216,#120a06)}
+    #cc-tree .gd .tt.up.empty{opacity:.35}
+    #cc-tree .gd .tt.ult{border-radius:6px;border-width:3px;border-color:#ff9a2a;width:calc(var(--ts,46px)*1.15);height:calc(var(--ts,46px)*1.15);font-size:20px}
+    #cc-tree .gd .tt.skl{border-radius:6px;border-width:3px;border-color:#5a8ad8}
+    #cc-tree .gd .tt.nud{border-radius:6px;border-color:#7ad8ff}
+    #cc-tree .gd .tt.prk{border-radius:6px;border-color:#d89ad8}
+    #cc-tree .gd .tt.sta{border-radius:6px;border-color:#a6d82e}
+    #cc-tree .gd .tt.mod.lockm{filter:grayscale(.9) brightness(.5)}
+    #cc-tree .gd .tt.mod.set{box-shadow:0 0 0 2px #120c08,inset 0 0 10px #000,0 0 12px #ffc04088}
+    #cc-tree .t7stem{position:absolute;width:2px;background:#6b5438;transform:translateX(-50%);z-index:1}
+    #cc-tree .t7lab{position:absolute;transform:translateX(-50%);font:700 9px Georgia,serif;color:#b89c78;white-space:nowrap;z-index:4;pointer-events:none;text-shadow:0 1px 0 #000}`;document.head.appendChild(st);}
+  const onRs=()=>draw();window.addEventListener('resize',onRs);
+  const close=()=>{ov.remove();window.removeEventListener('resize',onRs);showCamp();};
+  const SKN=id=>ROBOT_SKILL[id]||{name:id,icon:'?'};
+  const pickUp=(title,opts,cur,onPick,col)=>{const old=ov.querySelector('.t6pick');if(old)old.remove();const pk=document.createElement('div');pk.className='t6pick';
+    pk.style.cssText=`position:fixed;z-index:9100;left:50%;top:12%;transform:translateX(-50%);background:#1a0f24;border:2px solid ${col||'#7ad8ff'};border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:5px;box-shadow:0 0 30px #000;width:min(460px,92vw);max-height:76vh;overflow-y:auto`;
+    pk.innerHTML=`<div style="font-weight:800;color:#e8dff5;text-align:center">${title}</div>`+opts.map(o=>`<button class="cc-btn${cur===o.v?' go':''}" data-pk="${o.v}" style="text-align:left;font-size:12px;line-height:1.35"><b>${o.icon} ${esc(String(o.name).replace(/_/g,' '))}</b><br><span style="opacity:.8;font-weight:400">${o.desc}</span></button>`).join('')+`<div class="cc-sub" style="font-size:11px;text-align:center">Swapping or clearing refunds the points in its upgrades.</div><button class="cc-btn" data-pk="__clear">Clear</button><button class="cc-btn" data-pk="__x">Close</button>`;
+    pk.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const v=b.dataset.pk;pk.remove();if(v==='__x')return;onPick(v==='__clear'?null:v);persist();draw();});ov.appendChild(pk);};
+  const draw=()=>{const tr=L.tree||{},fr=talFree(L),m=L.mast||0;const nm=(CHAR[k]||{}).name||k;const OW=ov.clientWidth||window.innerWidth;const sm=OW<700;const SS=heroStats(k,L,null);
+    const rowH=sm?56:64;ov.style.setProperty('--ts',(sm?40:46)+'px');const X=p=>(p/T7_BAR*100).toFixed(2)+'%';const Y=r=>r*rowH+rowH/2;const NR=7;
+    const tile=(id,cls,icon,rk,max,can,extra)=>`<div class="tt ${cls} ${rk?'got':''} ${max&&rk>=max?'full':''} ${can&&fr?'can':''} ${(!rk&&!can)?'off':''} ${sel===id?'sel':''}" data-n="${id}" ${extra||''}>${icon}${max?`<span class="trk">${rk}/${max}</span>`:''}</div>`;
+    let h='';
+    T7_TIERS.forEach((p,ti)=>{h+=`<div class="t7col${m<p?' lock':''}" style="left:${X(p)};height:${3*rowH}px"></div>`;});
+    for(const t of D.talents){const [id,ti,name,icon,max]=t;const rk=tr[id]||0,can=rk<max&&treeCan(k,L,id);const row=D.talents.filter(q=>q[1]===ti).indexOf(t);h+=`<div class="t7n" style="left:${X(T7_TIERS[ti])};top:${Y(row)}px">${tile(id,'',icon,rk,max,can)}</div>`;}
+    const mod=(at,row,cls,icon,lbl,attr,set)=>{const on=m>=at;return `<div class="t7n" style="left:${X(at)};top:${Y(row)}px"><div class="tt mod ${cls} ${set?'set':''} ${on?'':'lockm'}" ${attr} title="${esc(lbl)}">${on||set?icon:'🔒'}</div></div><div class="t7lab" style="left:${X(at)};top:${Y(row)+rowH*.42}px">${esc(lbl)}</div>`;};
+    const ups=(sk,at,rows)=>{const U=sk&&D.ups[sk];rows.forEach((row,i)=>{const u=U&&U[i];if(u){const rk=tr[u[0]]||0,can=rk<u[3]&&treeCan(k,L,u[0]);h+=`<div class="t7n" style="left:${X(at)};top:${Y(row)}px">${tile(u[0],'up',u[2],rk,u[3],can)}</div>`;}else h+=`<div class="t7n" style="left:${X(at)};top:${Y(row)}px"><div class="tt up empty"></div></div>`;});};
+    for(const S of D.skills){const v=(L.ab6||{})[S.at];h+=`<div class="t7stem" style="left:${X(S.at)};top:${Y(3)}px;height:${rowH*2}px"></div>`;ups(v,S.at,[3,4]);h+=mod(S.at,5,'skl',v?SKN(v).icon:'⚔',v?SKN(v).name.replace(/_/g,' '):'new skill',`data-sk="${S.at}"`,!!v);}
+    for(const N of D.nudge){const v=(L.nud7||{})[N.at];h+=mod(N.at,6,'nud',v!=null?N.opts[v][1]:'🎚',v!=null?N.opts[v][0].replace(/_/g,' '):'behavior',`data-nud="${N.at}"`,v!=null);}
+    {const v=L.perk7&&INSP_PASSIVE[L.perk7];h+=mod(D.perk,5,'prk','✦',v?v[0]:'perk','data-perk="1"',!!v);}
+    for(const at of T7_STAT){if(D.nudge.some(N=>N.at===at))continue;const v=(L.mod6||{})[at];h+=mod(at,6,'sta',v||'＋',v?'+'+T7_STATV+' '+v:'+'+T7_STATV+' stat',`data-st="${at}"`,!!v);}
+    {const u=(L.ab6||{})[D.ult.at];h+=`<div class="t7stem" style="left:${X(D.ult.at)};top:${Y(0)}px;height:${rowH*4}px"></div>`;ups(u,D.ult.at,[0,1,3,4]);h+=`<div class="t7n" style="left:${X(D.ult.at)};top:${Y(2)}px"><div class="tt mod ult ${u?'set':''} ${m>=D.ult.at?'':'lockm'}" data-ult="1" title="Ultimate">${u?SKN(u).icon:m>=D.ult.at?'ULT':'🔒'}</div></div><div class="t7lab" style="left:${X(D.ult.at)};top:${Y(2)+rowH*.5}px">${u?esc(SKN(u).name.replace(/_/g,' ')):'ultimate'}</div>`;}
+    /* chains: a line between linked talents */
+    let lines='';for(const t of D.talents){if(!t[5])continue;const a=D.talents.find(q=>q[0]===t[5]);const ra=D.talents.filter(q=>q[1]===a[1]).indexOf(a),rb=D.talents.filter(q=>q[1]===t[1]).indexOf(t);const on=(tr[a[0]]||0)>0;
+      lines+=`<line x1="${T7_TIERS[a[1]]/T7_BAR*100}%" y1="${Y(ra)}" x2="${T7_TIERS[t[1]]/T7_BAR*100}%" y2="${Y(rb)}" stroke="${on?'#e8b850':'#6b5438'}" stroke-width="3"/>`;}
+    const N=sel&&t7Node(k,sel);let info=`<div class="cc-sub" style="font-size:11.5px;text-align:center;padding:4px">Tap a talent or socket to read it.</div>`;
+    if(N){const rk=tr[N.id]||0,why=rk>=N.max?'':treeCanWhy(k,L,N.id),cr=treeCanRemove(k,L,N.id);const req=N.req&&t7Node(k,N.req);
+      info=`<div style="display:flex;gap:10px;align-items:flex-start"><div style="font-size:30px;line-height:1">${N.icon}</div><div style="flex:1;min-width:0">
+        <div style="font-weight:800;color:#e8dff5">${esc(N.name.replace(/_/g,' '))} <span style="font:700 11px monospace;color:#9d8fb0">Rank ${rk}/${N.max}</span> <span class="cc-sub" style="font-size:10.5px">${N.up?SKN(N.up).name.replace(/_/g,' ')+' upgrade':'Tier '+(N.tier+1)}</span></div>
+        <div style="font-size:12.5px;line-height:1.4;margin-top:2px">${treeHL(t7Txt(k,N.id,rk||1))}</div>
+        ${req?`<div style="font-size:11px;color:#c9b8e0;margin-top:3px">➜ Needs: ${req.icon} ${esc(req.name.replace(/_/g,' '))} ${(tr[req.id]||0)?'✓':'(1 point)'}</div>`:''}
+        ${why?`<div style="font-size:11px;color:#ff9ab8;margin-top:3px">⚠ ${esc(why)}</div>`:''}</div>
+        <div style="display:flex;flex-direction:column;gap:4px"><button class="cc-btn go" data-add ${rk<N.max&&!why?'':'disabled'} style="min-width:46px;font-size:16px">+</button><button class="cc-btn" data-rm ${cr?'':'disabled'} style="min-width:46px;font-size:16px">−</button></div></div>`;}
+    const sx=(ov.querySelector('.t6sc')||{}).scrollLeft||0;
+    const lbl=[0,5,10,15,20,25,30].map(q=>`<span class="gdnum${m>=q?' on':''}" style="left:${X(q)}">${q}</span>`).join('')+[5,10,15,20,25,30].map(q=>`<div class="t6tick" style="left:${X(q)}"></div>`).join('');
+    ov.innerHTML=`<div class="tsc gd" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;color:#e8dff5;display:flex;flex-direction:column">
+      <div class="gdhead">
+        <div class="gdplate" style="flex:1;min-width:0;text-align:left"><b style="font-size:${sm?14:17}px">${esc(nm)}</b> <span class="gdsub">Mastery ${m}/${T7_BAR} · LV ${L.lvl||1}</span></div>
+        <div class="gdplate gdpts">Points Available: <b>${fr}</b></div>
+        <button class="cc-btn gdbtn" data-treset ${treeSpent(L)?'':'disabled'}>Undo Points</button>
+        <button class="cc-btn go gdx" data-tclose title="Close">✕</button></div>
+      <div class="gdframe">
+        <div class="gdleft"><div class="gdport"></div>
+          <div class="gdstats">${STATS6.map((n,i)=>{const b=SS.base[i],t=SS.tot[n];return `<span title="${esc(STAT6_TIP[n])}">${n}<b style="color:${t>b?'#a6ff2e':'#e8dff5'}">${Math.round(t*10)/10}</b></span>`;}).join('')}</div></div>
+        <div class="t6sc" style="flex:1;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;position:relative"><div style="min-width:${sm?760:820}px;position:relative;padding:10px 56px 0">
+          <div style="position:relative;height:${NR*rowH}px"><svg style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2">${lines}</svg>${h}</div>
+          <div class="gdbarrow" style="padding:14px 0 70px"><div class="gdpm l" style="top:-2px"><button class="cc-btn go" data-bp ${fr&&m<T7_BAR?'':'disabled'}>+</button><button class="cc-btn" data-bm ${m>0?'':'disabled'}>−</button></div>
+            <div class="t6bar"><div class="t6fill" style="width:${m/T7_BAR*100}%"></div>${lbl}</div>
+            <div class="gdpm r" style="top:-2px"><button class="cc-btn go" data-bp ${fr&&m<T7_BAR?'':'disabled'}>+</button><button class="cc-btn" data-bm ${m>0?'':'disabled'}>−</button></div></div>
+        </div></div></div>
+      <div style="flex:1"></div><div class="gdinfo">${info}</div></div>`;
+    {const pc=ov.querySelector('.gdport');if(pc){try{const B=pc.getBoundingClientRect();pc.appendChild(idlePortrait(k,Math.max(40,Math.round(B.width-8)),Math.max(40,Math.round(B.height-6))));}catch(e){}}}
+    {const sv0=ov.querySelector('.tsc'),fr0=ov.querySelector('.gdframe'),inf=ov.querySelector('.gdinfo'),hd=ov.querySelector('.gdhead');if(sv0&&fr0){fr0.style.zoom='';const room=sv0.clientHeight-(hd?hd.offsetHeight:0)-(inf?inf.offsetHeight:0)-6,h0=fr0.offsetHeight;if(h0>room&&room>100)fr0.style.zoom=String(Math.max(.5,room/h0));}}
+    const scE=ov.querySelector('.t6sc');if(scE)scE.scrollLeft=sx;
+    ov.querySelectorAll('[data-n]').forEach(e=>{e.onclick=()=>{const id=e.dataset.n;if(sel===id){if(treeAdd(k,L,id)){sfx('level');persist();}}sel=id;draw();};e.oncontextmenu=ev=>{ev.preventDefault();sel=e.dataset.n;if(treeRemove(k,L,sel))persist();draw();};});
+    const clearUps=sk=>{if(!sk||!D.ups[sk])return;for(const u of D.ups[sk])delete (L.tree||{})[u[0]];};
+    ov.querySelectorAll('[data-sk]').forEach(e=>e.onclick=()=>{const at=+e.dataset.sk;if(m<at)return;const S=D.skills.find(q=>q.at===at);
+      pickUp(`New skill (at ${at}): pick one of ${S.opts.length}`,S.opts.map(v=>({v,icon:SKN(v).icon,name:SKN(v).name,desc:treeHL(String(ABIL_DESC[v]||''))})),(L.ab6||{})[at],v=>{L.ab6=L.ab6||{};clearUps(L.ab6[at]);if(v)L.ab6[at]=v;else delete L.ab6[at];});});
+    {const e=ov.querySelector('[data-ult]');if(e)e.onclick=()=>{if(m<D.ult.at)return;pickUp('Ultimate: pick one',D.ult.opts.map(v=>({v,icon:SKN(v).icon,name:SKN(v).name,desc:treeHL(String(ABIL_DESC[v]||''))})),(L.ab6||{})[D.ult.at],v=>{L.ab6=L.ab6||{};clearUps(L.ab6[D.ult.at]);if(v)L.ab6[D.ult.at]=v;else delete L.ab6[D.ult.at];},'#ff9a2a');};}
+    ov.querySelectorAll('[data-nud]').forEach(e=>e.onclick=()=>{const at=+e.dataset.nud;if(m<at)return;const N=D.nudge.find(q=>q.at===at);pickUp('Behavior: pick one',N.opts.map((o,i)=>({v:String(i),icon:o[1],name:o[0],desc:esc(o[3])})),String((L.nud7||{})[at]),v=>{L.nud7=L.nud7||{};if(v!=null)L.nud7[at]=+v;else delete L.nud7[at];},'#7ad8ff');});
+    {const e=ov.querySelector('[data-perk]');if(e)e.onclick=()=>{if(m<D.perk)return;pickUp('Perk: pick one',quirkPool(L).map(p=>({v:p,icon:'✦',name:INSP_PASSIVE[p][0],desc:esc(INSP_PASSIVE[p][1]).slice(0,240)})),L.perk7,v=>{L.perk7=v||null;},'#d89ad8');};}
+    ov.querySelectorAll('[data-st]').forEach(e=>e.onclick=()=>{const at=+e.dataset.st;if(m<at)return;pickUp(`+${T7_STATV} stat (at ${at})`,STATS6.map(n=>({v:n,icon:'＋',name:n,desc:esc(STAT6_TIP[n]||'')})),(L.mod6||{})[at],v=>{L.mod6=L.mod6||{};if(v)L.mod6[at]=v;else delete L.mod6[at];},'#a6d82e');});
+    ov.querySelectorAll('[data-bp]').forEach(bp=>bp.onclick=()=>{if(tree6Bar(k,L,1)){sfx('level');persist();}draw();});
+    ov.querySelectorAll('[data-bm]').forEach(bm=>bm.onclick=()=>{if(tree6Bar(k,L,-1))persist();draw();});
+    const ad=ov.querySelector('[data-add]');if(ad)ad.onclick=()=>{if(treeAdd(k,L,sel)){sfx('level');persist();}draw();};
+    const rm=ov.querySelector('[data-rm]');if(rm)rm.onclick=()=>{if(treeRemove(k,L,sel))persist();draw();};
+    ov.querySelector('[data-treset]').onclick=()=>{treeReset(L);persist();draw();};
+    ov.querySelector('[data-tclose]').onclick=close;};
+  ov.onclick=e=>{if(e.target===ov)close();};ovHost().appendChild(ov);draw();}
 function showTree(k){const s=SLOT(),L=s&&s.heroes[k];if(!L)return;L.tk=k;treeInit(L);const T=treeOf(k);if(!T)return;let ov=document.getElementById('cc-tree');if(ov)ov.remove();
   ov=document.createElement('div');ov.id='cc-tree';ov.style.cssText='position:fixed;inset:0;z-index:9000;background:radial-gradient(ellipse at 50% 20%,rgba(60,20,90,.55),rgba(4,2,8,.96));overflow:hidden';   /* 0.12.501 (Kyle): full screen, all three trees at once, scrolls, close in the top-right corner (works on the flipped screen too) */
   if(!document.getElementById('cc-tree-css3')){const st=document.createElement('style');st.id='cc-tree-css3';st.textContent=`
@@ -2212,7 +2308,7 @@ function showTree(k){const s=SLOT(),L=s&&s.heroes[k];if(!L)return;L.tk=k;treeIni
     #cc-tree .tt.got .trk{color:#ffd23f;border-color:#ffd23f88}
     #cc-tree .ttab{flex:1;padding:6px;border-radius:8px;border:1px solid #3a2e48;background:#120a18;color:#e8dff5;font-weight:700;cursor:pointer}
     #cc-tree .ttab.on{border-color:#a6ff2e;color:#a6ff2e;box-shadow:0 0 10px #a6ff2e55}`;document.head.appendChild(st);}
-  showTree6(k,L,ov);}   /* 0.12.578: every hero uses the v6 tree; the old three-tree screen is gone */
+  if(TREE7[k])return showTree7(k,L,ov);showTree6(k,L,ov);}   /* 0.12.578: every hero uses the v6 tree; the old three-tree screen is gone */
 /* 0.12.338 (Kyle) GEAR screen: 3 slots per hero (Weapon / Armor / Trinket), a stash, free swaps. Tap anything to see it in full
    (no hover needed). Spare parts raise an item a quality tier (Rusted -> plain -> Fine -> Masterwork); scrapping gives parts back. */
 function gearIcon(it,sz){const D=gearDef(it);if(!D)return '';sz=sz||32;const k=sz/32;const R=GEAR_RAR[D.r];
@@ -2325,7 +2421,7 @@ function showEventResult(s,run,E,C,log,rolls,A,B,major){
       ${!rows.length&&!hero.length&&!nx.length&&!nx2.length&&!pm.length?'<p class="cc-sub">Nothing changed.</p>':''}
       <div style="text-align:center;margin-top:12px"><button class="cc-btn go" data-evok style="padding:8px 26px;font-size:15px">Continue to camp ▶</button></div></div>`);
   P.querySelector('[data-evok]').onclick=()=>showCamp();}
-function showCamp(){
+function showCamp(){try{const uf=document.querySelector('#cc .cc-uf'),R=SLOT()&&SLOT().run,team=(R&&R.team)||[];if(uf&&[...uf.querySelectorAll('[data-h]')].some(f=>!team.includes(f.dataset.h)))uf.innerHTML='';}catch(e){}   /* 0.12.680 (Kyle): a new run no longer shows the last team's life bars */
   {const s0=SLOT(),r0=s0&&s0.run;if(r0&&r0.eventPending)return showEvent();}   /* 0.12.325 an event comes first */
   const s=SLOT();const run=s.run;migrate(s,CC.player);run.pending=0;run.bag=[];   /* 0.12.354: the old deck-card skills/items/backpack system is gone */const st=CFG.stage(run.stage,run.prestige);
   setRunModes(run);{const lg=campArrive(s,run);if(lg.length)run.campLog=lg;else if(run.campAt!==run.stage)run.campLog=[];}const hungry=new Set(run.needFeed||[]);
