@@ -52,7 +52,7 @@ DECK = [
  "Llanowar Loamspeaker",
  "Sage of the Maze",
  "Somberwald Sage",
- "Spider Manifestation",
+ "Arcane Bombardment",
  "Fellwar Stone",
  "Bushwhack",
  "Tendershoot Dryad",

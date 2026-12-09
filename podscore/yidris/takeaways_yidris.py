@@ -4,7 +4,7 @@ def _w(*pairs): return [dict(name=n, text=t) for n, t in pairs]
 T = {}
 T['yidris'] = dict(
  tagline="Yidris connects and every spell from your hand cascades, in a four-color chaos pile that cheats creatures off the top, casts its opponents' cards and can even win off ten different Gates.",
- feel="A four-color chaos deck built around Yidris landing a hit. Greaves, Boots, Cryptic Coat, Falcon's Wing Harness, Rancor, The Black Gate and Rogue's Passage get him through, and Basilisk Gate and Xenagos make the hit hurt. After that it's chaos: Apex Devastator cascades four times, Maelstrom Wanderer twice, See the Unwritten, Tooth and Nail and Web of Life and Destiny cheat creatures in, and Villainous Wealth, Mind's Dilation, The Ruinous Powers, Kotis and Triple Triad cast other people's cards. Aboleth Spawn steals every enter trigger on the table.",
+ feel="A four-color chaos deck built around Yidris landing a hit. Greaves, Boots, Cryptic Coat, Falcon's Wing Harness, Rancor, The Black Gate and Rogue's Passage get him through, and Basilisk Gate and Xenagos make the hit hurt. After that it's chaos: Apex Devastator cascades four times, Maelstrom Wanderer twice, See the Unwritten, Tooth and Nail and Web of Life and Destiny cheat creatures in, and Villainous Wealth, Mind's Dilation, The Ruinous Powers, Kotis and Triple Triad cast other people's cards. Aboleth Spawn steals every enter trigger on the table, and Arcane Bombardment recasts every instant and sorcery it has eaten, every turn.",
  phases=["Ramp and fix: Paradise Druid, Llanowar Loamspeaker, Sage of the Maze, Somberwald Sage, Fellwar Stone and a pile of Gates.",
          "Suit up Yidris: Greaves or Boots, then Cryptic Coat, Falcon's Wing Harness or Rancor so he connects; Mask of the Schemer connives off the hit.",
          "Cascade turn: everything from your hand cascades. Apex Devastator, Maelstrom Wanderer and Into the Time Vortex chain into more free spells."],
@@ -18,7 +18,7 @@ T['yidris'] = dict(
        "Play Gond Gate early: every Gate after it enters untapped.",
        "Animal Magnetism lets an opponent pick: they'll pick the worst creature, so cast it with a deck full of big ones on top.",
        "Basilisk Gate is a sorcery-speed pump: use it before combat on Yidris."],
- land="35 lands, 17 of them Gates or Gate helpers (Gond Gate, Plaza of Harmony, Maze's End), plus five mana dorks and Fellwar Stone. 49% reach five lands by turn six, because a lot of them enter tapped. Gond Gate makes every Gate enter untapped.",
+ land="35 lands, 17 of them Gates or Gate helpers (Gond Gate, Plaza of Harmony, Maze's End), plus four mana dorks and Fellwar Stone. 49% reach five lands by turn six, because a lot of them enter tapped. Gond Gate makes every Gate enter untapped.",
  removal_text="Chaos Warp, Maelstrom Pulse, Pick Your Poison, Avengers Disassembled, Massacre Wurm, Chaotic Transformation, Colossal Skyturtle's bounce and Bushwhack's fight. A little light: two small wipes and a handful of spot answers.",
  hh=_hh(("Yidris, Maelstrom Wielder", "One combat hit and every spell from your hand cascades for the rest of the turn."),
         ("Apex Devastator", "A 10/10 that cascades four times."),
@@ -27,7 +27,7 @@ T['yidris'] = dict(
         ("Aboleth Spawn", "Copies every enter trigger your opponents' creatures make."),
         ("Web of Life and Destiny", "A free creature off the top every combat."),
         ("Kotis, the Fangkeeper", "Every hit casts their cards for free."),
-        ("Maze's End", "Fetches Gates, and ten different ones wins.")),
+        ("Arcane Bombardment", "Every turn it recasts every instant and sorcery it has collected, for free.")),
  dream=_w(("Connect", "Turn 4 Yidris with Lightning Greaves: he swings, connects, and your hand cascades into two or three free spells."),
           ("Four times", "Apex Devastator off a Yidris hit: five cascades in one spell."),
           ("Gate crash", "Gond Gate on turn 3, Maze's End fetching a Gate every turn, and Basilisk Gate turning Yidris into a 15/14.")),

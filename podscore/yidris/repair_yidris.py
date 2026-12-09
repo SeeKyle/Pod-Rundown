@@ -13,7 +13,7 @@ REPAIR_YD = {
   dict(card='Bushwhack', read=3, why='A basic land or a fight: fine, but the deck has plenty of ramp.', swaps=S(
     (SB, 'Snakeskin Veil', 'one mana to save Yidris from removal'), (SB, 'Flamerush Rider', 'copies Yidris or a big boy every attack'),
     (MD, 'Inferno Titan', 'a threat that kills small creatures'), (AC, 'Craterhoof Behemoth', 'a finisher: Finish is low'))),
-  dict(card='Spider Manifestation', read=3, why='A two-color dork in a deck with five dorks already.', swaps=S(
+  dict(card='Belt of Giant Strength', read=3, why='Equip 10 minus power: about 5 mana to make Yidris a 10/10, slow for what it does.', swaps=S(
     (SB, 'Dragonlord Atarka', 'an 8/8 flier that kills creatures when it lands'), (SB, 'Bloodbraid Marauder', 'a cheap cascade off the graveyard'),
     (MD, 'Apex Altisaur', 'a 10/10 that fights everything'), (AC, 'Ancient Copper Dragon', 'every hit rolls a d20 for Treasure'))),
   dict(card='Audacity', read=3, why='A small trample aura when the deck already has Rancor.', swaps=S(
