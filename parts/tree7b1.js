@@ -44,7 +44,7 @@ const UPS7=(o)=>o;
 Object.assign(TREE7,{
   teeg:{start:['thechop','noeffort','robbery'],
     talents:[
-      ['tg1',0,'Drako_Drum','🥁',5,'',{ab:'_ranged',add:{clip:2}},'Rifle clip +{2} rounds.'],['tg2',0,'Hatchet_Hand','🪓',5,'',{m:{meleeDmg:6}},'Melee hits +{6}% damage.'],['tg3',0,'Cold_Blooded','🧊',3,'',{m:{crit:1}},'+{1}% crit chance.'],
+      ['tg1',0,'Drako_Drum','🥁',5,'',{ab:'_ranged',add:{clip:2}},'Rifle clip +{2} rounds.'],['tg2',0,'Hatchet_Hand','🪓',5,'',{m:{meleeDmg:4,crit:1}},'Hatchet hits +{4}% damage and +{1}% crit.'],['tg3',0,'Cold_Blooded','🧊',3,'',{m:{crit:1}},'+{1}% crit chance.'],
       ['tg4',1,'Strapped','🔫',1,'',{unlock:'strapped'},'Unlocks Strapped (his crew gets +damage and attack speed).'],['tg5',1,'Slick_Reload','🔄',5,'',{ab:'_ranged',mul:{reload:-.06}},'Reloads {6}% faster.'],['tg6',1,'Pickpocket','🤏',3,'',{ab:'robbery',add:{max:1}},'Robbery holds +{1} more stack.'],
       ['tg7',2,'Strapped_Up','💪',3,'tg4',{ab:'strapped',add:{dmg:.05}},'Strapped gives +{5}% more damage.'],['tg8',2,'Trick_Shot','🎱',3,'',{ab:'noeffort',add:{passes:1}},'No_Effort sweeps +{1} more pass.'],['tg9',2,'Heavy_Pockets','💰',5,'',{ab:'robbery',mul:{steal:.1}},'Robbery steals {10}% more per stack.'],
       ['tg10',3,'Pistol_Play','🔫',1,'tg7',{unlock:'pistolplay'},'Unlocks Pistol_Play (slides back, empties a pistol).'],['tg11',3,'Double_Tap','🎯',5,'',{ab:'noeffort',add:{critDmg:.05}},'No_Effort crits hit +{5}% harder.'],['tg12',3,'Street_Smarts','👟',5,'',{m:{dodge:2}},'+{2}% dodge.'],
@@ -63,7 +63,7 @@ Object.assign(TREE7,{
            {at:25,opts:[['Reckless','🐂',{aggr:3},'more Reckless: he pushes in and keeps shooting'],['Careful','🧱',{aggr:-3},'more Careful: he waits for good moments']]}],perk:20},
   eng:{start:['build','attach','plating'],
     talents:[
-      ['en1',0,'Bigger_Toolbox','🧰',5,'',{m:{build:5}},'Builds {5}% faster.'],['en2',0,'Wrench_Wrist','🔧',5,'',{m:{meleeDmg:6}},'Melee hits +{6}% damage.'],['en3',0,'Fat_Nades','💣',3,'',{m:{rangedDmg:5}},'Grenades +{5}% damage.'],
+      ['en1',0,'Bigger_Toolbox','🧰',5,'',{m:{build:5}},'Builds {5}% faster.'],['en2',0,'Wrench_Wrist','🔧',5,'',{m:{meleeDmg:4,build:3}},'Wrench hits +{4}% damage and he builds {3}% faster.'],['en3',0,'Fat_Nades','💣',3,'',{m:{rangedDmg:5}},'Grenades +{5}% damage.'],
       ['en4',1,'Satchel_Charge','🎒',1,'',{unlock:'satchel'},'Unlocks Satchel_Charge (a big thrown bomb).'],['en5',1,'Turret_Mounts','🔩',3,'',{ab:'attach',add:{charges:1}},'Attach_Turret holds +{1} more charge.'],['en6',1,'Riveted','🛡️',5,'',{ab:'plating',add:{hits:1}},'Field_Plating blocks +{1} more hit.'],
       ['en7',2,'Cluster_Charge','💥',3,'en4',{ab:'satchel',mul:{r:.1}},'Satchel_Charge blast {10}% bigger.'],['en8',2,'Overclock','⚙️',1,'',{unlock:'repair'},'Unlocks Overclock (boosts a building or machine).'],['en9',2,'Hard_Hat','⛑️',5,'',{m:{armor:1}},'+{1} armor.'],
       ['en10',3,'Quick_Fuse','⏱️',5,'en7',{ab:'satchel',mul:{cd:-.06}},'Satchel_Charge cooldown {6}% shorter.'],['en11',3,'Overtime','🕐',5,'en8',{ab:'repair',mul:{cd:-.06}},'Overclock cooldown {6}% shorter.'],['en12',3,'Long_Shot','🎯',5,'',{m:{acc:2}},'+{2} accuracy.'],
@@ -82,7 +82,7 @@ Object.assign(TREE7,{
            {at:25,opts:[['Rush_Job','🐂',{aggr:3},'more Reckless: he pushes up to build closer'],['By_the_Book','🧱',{aggr:-3},'more Careful: he stays safe behind his builds']]}],perk:20},
   seekyle:{start:['wolfout','beatbox','heartdad'],
     talents:[
-      ['ks1',0,'Hatchet_Dad','🪓',5,'',{m:{meleeDmg:6}},'Melee hits +{6}% damage.'],['ks2',0,'Quick_Draw','🔫',5,'',{m:{rangedSpd:5}},'Pistol fires {5}% faster.'],['ks3',0,'Line_Cook','🍳',3,'',{m:{heal:6}},'His heals +{6}%.'],
+      ['ks1',0,'Hatchet_Dad','🪓',5,'',{m:{meleeDmg:4,heal:3}},'Hatchet hits +{4}% damage and his heals +{3}%.'],['ks2',0,'Quick_Draw','🔫',5,'',{m:{rangedSpd:5}},'Pistol fires {5}% faster.'],['ks3',0,'Line_Cook','🍳',3,'',{m:{heal:6}},'His heals +{6}%.'],
       ['ks4',1,'Pack_Leader','🐺',5,'',{ab:'wolfout',add:{dur:1}},'Wolf Out!!! lasts +{1}s.'],['ks5',1,'Bass_Boost','🔊',5,'',{ab:'beatbox',mul:{r:.06}},'Drop_the_Beat reaches {6}% further.'],['ks6',1,'Family_Meal','🍲',1,'',{unlock:'orderup'},'Unlocks Family_Meal (heals the team over time).'],
       ['ks7',2,'Alpha_Howl','🌕',3,'ks4',{ab:'wolfout',add:{spd:10}},'Wolf Out!!! +{10}% speed.'],['ks8',2,'Encore','🎶',5,'ks5',{ab:'beatbox',add:{dur:.5}},'Drop_the_Beat lasts +{0.5}s.'],['ks9',2,'Big_Portions','🥘',3,'ks6',{ab:'orderup',add:{dur:1}},'Family_Meal lasts +{1}s.'],
       ['ks10',3,'Everyone_Come_Together','🤝',1,'',{unlock:'together'},'Unlocks Everyone, Come Together.'],['ks11',3,'Mise_en_Place','🔪',5,'',{m:{cdr:3}},'Cooldowns {3}% faster.'],['ks12',3,'Thick_Skin','🧥',5,'',{m:{armor:1}},'+{1} armor.'],
@@ -101,7 +101,7 @@ Object.assign(TREE7,{
            {at:25,opts:[['All_In','🐂',{aggr:3},'more Reckless: he leads the charge'],['Dad_Caution','🧱',{aggr:-3},'more Careful: he keeps an eye on everyone']]}],perk:20},
   broodbot:{start:['spiderbot','detonate','scrapper'],
     talents:[
-      ['bb1',0,'Bigger_Brood','🕷️',3,'',{ab:'spiderbot',mul:{hp:.1}},'Spider bots +{10}% life.'],['bb2',0,'Claw_Grip','🦀',5,'',{m:{meleeDmg:6}},'Claw hits +{6}% damage.'],['bb3',0,'Hot_Rivets','🔩',5,'',{m:{rangedDmg:5}},'Rivets +{5}% damage.'],
+      ['bb1',0,'Bigger_Brood','🕷️',3,'',{ab:'spiderbot',mul:{hp:.1}},'Spider bots +{10}% life.'],['bb2',0,'Claw_Grip','🦀',5,'',{m:{meleeDmg:4,kbRes:4}},'Claw hits +{4}% damage and +{4}% knockback resistance.'],['bb3',0,'Hot_Rivets','🔩',5,'',{m:{rangedDmg:5}},'Rivets +{5}% damage.'],
       ['bb4',1,'Volatile_Core','💥',3,'',{ab:'spiderbot',mul:{r:.1}},'Spider bot blasts {10}% bigger.'],['bb5',1,'Wire_Web','🕸️',1,'',{unlock:'wireweb'},'Unlocks Wire_Web (a slowing net).'],['bb6',1,'Recycler','♻️',5,'',{ab:'scrapper',add:{rep:.005}},'Scrap_Recycler repairs +{0.5}% more.'],
       ['bb7',2,'Chain_Reaction','⛓️',3,'',{ab:'detonate',mul:{r:.1}},'Chain_Detonation blast {10}% bigger.'],['bb8',2,'Sticky_Web','🧵',5,'bb5',{ab:'wireweb',add:{slow:.04}},'Wire_Web slows {4}% more.'],['bb9',2,'Spare_Legs','🦿',5,'',{ab:'spiderbot',add:{life:2}},'Spider bots last +{2}s.'],
       ['bb10',3,'Big_Boom','💣',5,'bb7',{ab:'detonate',mul:{cd:-.05}},'Chain_Detonation cooldown {5}% shorter.'],['bb11',3,'Overclock','⚡',1,'',{unlock:'botclock'},'Unlocks Overclock (his bots go fast).'],['bb12',3,'Riveted_Hull','🛡️',5,'',{m:{armor:1}},'+{1} armor.'],

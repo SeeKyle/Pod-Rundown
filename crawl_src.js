@@ -227,7 +227,7 @@ const UPS7=(o)=>o;
 Object.assign(TREE7,{
   teeg:{start:['thechop','noeffort','robbery'],
     talents:[
-      ['tg1',0,'Drako_Drum','🥁',5,'',{ab:'_ranged',add:{clip:2}},'Rifle clip +{2} rounds.'],['tg2',0,'Hatchet_Hand','🪓',5,'',{m:{meleeDmg:6}},'Melee hits +{6}% damage.'],['tg3',0,'Cold_Blooded','🧊',3,'',{m:{crit:1}},'+{1}% crit chance.'],
+      ['tg1',0,'Drako_Drum','🥁',5,'',{ab:'_ranged',add:{clip:2}},'Rifle clip +{2} rounds.'],['tg2',0,'Hatchet_Hand','🪓',5,'',{m:{meleeDmg:4,crit:1}},'Hatchet hits +{4}% damage and +{1}% crit.'],['tg3',0,'Cold_Blooded','🧊',3,'',{m:{crit:1}},'+{1}% crit chance.'],
       ['tg4',1,'Strapped','🔫',1,'',{unlock:'strapped'},'Unlocks Strapped (his crew gets +damage and attack speed).'],['tg5',1,'Slick_Reload','🔄',5,'',{ab:'_ranged',mul:{reload:-.06}},'Reloads {6}% faster.'],['tg6',1,'Pickpocket','🤏',3,'',{ab:'robbery',add:{max:1}},'Robbery holds +{1} more stack.'],
       ['tg7',2,'Strapped_Up','💪',3,'tg4',{ab:'strapped',add:{dmg:.05}},'Strapped gives +{5}% more damage.'],['tg8',2,'Trick_Shot','🎱',3,'',{ab:'noeffort',add:{passes:1}},'No_Effort sweeps +{1} more pass.'],['tg9',2,'Heavy_Pockets','💰',5,'',{ab:'robbery',mul:{steal:.1}},'Robbery steals {10}% more per stack.'],
       ['tg10',3,'Pistol_Play','🔫',1,'tg7',{unlock:'pistolplay'},'Unlocks Pistol_Play (slides back, empties a pistol).'],['tg11',3,'Double_Tap','🎯',5,'',{ab:'noeffort',add:{critDmg:.05}},'No_Effort crits hit +{5}% harder.'],['tg12',3,'Street_Smarts','👟',5,'',{m:{dodge:2}},'+{2}% dodge.'],
@@ -246,7 +246,7 @@ Object.assign(TREE7,{
            {at:25,opts:[['Reckless','🐂',{aggr:3},'more Reckless: he pushes in and keeps shooting'],['Careful','🧱',{aggr:-3},'more Careful: he waits for good moments']]}],perk:20},
   eng:{start:['build','attach','plating'],
     talents:[
-      ['en1',0,'Bigger_Toolbox','🧰',5,'',{m:{build:5}},'Builds {5}% faster.'],['en2',0,'Wrench_Wrist','🔧',5,'',{m:{meleeDmg:6}},'Melee hits +{6}% damage.'],['en3',0,'Fat_Nades','💣',3,'',{m:{rangedDmg:5}},'Grenades +{5}% damage.'],
+      ['en1',0,'Bigger_Toolbox','🧰',5,'',{m:{build:5}},'Builds {5}% faster.'],['en2',0,'Wrench_Wrist','🔧',5,'',{m:{meleeDmg:4,build:3}},'Wrench hits +{4}% damage and he builds {3}% faster.'],['en3',0,'Fat_Nades','💣',3,'',{m:{rangedDmg:5}},'Grenades +{5}% damage.'],
       ['en4',1,'Satchel_Charge','🎒',1,'',{unlock:'satchel'},'Unlocks Satchel_Charge (a big thrown bomb).'],['en5',1,'Turret_Mounts','🔩',3,'',{ab:'attach',add:{charges:1}},'Attach_Turret holds +{1} more charge.'],['en6',1,'Riveted','🛡️',5,'',{ab:'plating',add:{hits:1}},'Field_Plating blocks +{1} more hit.'],
       ['en7',2,'Cluster_Charge','💥',3,'en4',{ab:'satchel',mul:{r:.1}},'Satchel_Charge blast {10}% bigger.'],['en8',2,'Overclock','⚙️',1,'',{unlock:'repair'},'Unlocks Overclock (boosts a building or machine).'],['en9',2,'Hard_Hat','⛑️',5,'',{m:{armor:1}},'+{1} armor.'],
       ['en10',3,'Quick_Fuse','⏱️',5,'en7',{ab:'satchel',mul:{cd:-.06}},'Satchel_Charge cooldown {6}% shorter.'],['en11',3,'Overtime','🕐',5,'en8',{ab:'repair',mul:{cd:-.06}},'Overclock cooldown {6}% shorter.'],['en12',3,'Long_Shot','🎯',5,'',{m:{acc:2}},'+{2} accuracy.'],
@@ -265,7 +265,7 @@ Object.assign(TREE7,{
            {at:25,opts:[['Rush_Job','🐂',{aggr:3},'more Reckless: he pushes up to build closer'],['By_the_Book','🧱',{aggr:-3},'more Careful: he stays safe behind his builds']]}],perk:20},
   seekyle:{start:['wolfout','beatbox','heartdad'],
     talents:[
-      ['ks1',0,'Hatchet_Dad','🪓',5,'',{m:{meleeDmg:6}},'Melee hits +{6}% damage.'],['ks2',0,'Quick_Draw','🔫',5,'',{m:{rangedSpd:5}},'Pistol fires {5}% faster.'],['ks3',0,'Line_Cook','🍳',3,'',{m:{heal:6}},'His heals +{6}%.'],
+      ['ks1',0,'Hatchet_Dad','🪓',5,'',{m:{meleeDmg:4,heal:3}},'Hatchet hits +{4}% damage and his heals +{3}%.'],['ks2',0,'Quick_Draw','🔫',5,'',{m:{rangedSpd:5}},'Pistol fires {5}% faster.'],['ks3',0,'Line_Cook','🍳',3,'',{m:{heal:6}},'His heals +{6}%.'],
       ['ks4',1,'Pack_Leader','🐺',5,'',{ab:'wolfout',add:{dur:1}},'Wolf Out!!! lasts +{1}s.'],['ks5',1,'Bass_Boost','🔊',5,'',{ab:'beatbox',mul:{r:.06}},'Drop_the_Beat reaches {6}% further.'],['ks6',1,'Family_Meal','🍲',1,'',{unlock:'orderup'},'Unlocks Family_Meal (heals the team over time).'],
       ['ks7',2,'Alpha_Howl','🌕',3,'ks4',{ab:'wolfout',add:{spd:10}},'Wolf Out!!! +{10}% speed.'],['ks8',2,'Encore','🎶',5,'ks5',{ab:'beatbox',add:{dur:.5}},'Drop_the_Beat lasts +{0.5}s.'],['ks9',2,'Big_Portions','🥘',3,'ks6',{ab:'orderup',add:{dur:1}},'Family_Meal lasts +{1}s.'],
       ['ks10',3,'Everyone_Come_Together','🤝',1,'',{unlock:'together'},'Unlocks Everyone, Come Together.'],['ks11',3,'Mise_en_Place','🔪',5,'',{m:{cdr:3}},'Cooldowns {3}% faster.'],['ks12',3,'Thick_Skin','🧥',5,'',{m:{armor:1}},'+{1} armor.'],
@@ -284,7 +284,7 @@ Object.assign(TREE7,{
            {at:25,opts:[['All_In','🐂',{aggr:3},'more Reckless: he leads the charge'],['Dad_Caution','🧱',{aggr:-3},'more Careful: he keeps an eye on everyone']]}],perk:20},
   broodbot:{start:['spiderbot','detonate','scrapper'],
     talents:[
-      ['bb1',0,'Bigger_Brood','🕷️',3,'',{ab:'spiderbot',mul:{hp:.1}},'Spider bots +{10}% life.'],['bb2',0,'Claw_Grip','🦀',5,'',{m:{meleeDmg:6}},'Claw hits +{6}% damage.'],['bb3',0,'Hot_Rivets','🔩',5,'',{m:{rangedDmg:5}},'Rivets +{5}% damage.'],
+      ['bb1',0,'Bigger_Brood','🕷️',3,'',{ab:'spiderbot',mul:{hp:.1}},'Spider bots +{10}% life.'],['bb2',0,'Claw_Grip','🦀',5,'',{m:{meleeDmg:4,kbRes:4}},'Claw hits +{4}% damage and +{4}% knockback resistance.'],['bb3',0,'Hot_Rivets','🔩',5,'',{m:{rangedDmg:5}},'Rivets +{5}% damage.'],
       ['bb4',1,'Volatile_Core','💥',3,'',{ab:'spiderbot',mul:{r:.1}},'Spider bot blasts {10}% bigger.'],['bb5',1,'Wire_Web','🕸️',1,'',{unlock:'wireweb'},'Unlocks Wire_Web (a slowing net).'],['bb6',1,'Recycler','♻️',5,'',{ab:'scrapper',add:{rep:.005}},'Scrap_Recycler repairs +{0.5}% more.'],
       ['bb7',2,'Chain_Reaction','⛓️',3,'',{ab:'detonate',mul:{r:.1}},'Chain_Detonation blast {10}% bigger.'],['bb8',2,'Sticky_Web','🧵',5,'bb5',{ab:'wireweb',add:{slow:.04}},'Wire_Web slows {4}% more.'],['bb9',2,'Spare_Legs','🦿',5,'',{ab:'spiderbot',add:{life:2}},'Spider bots last +{2}s.'],
       ['bb10',3,'Big_Boom','💣',5,'bb7',{ab:'detonate',mul:{cd:-.05}},'Chain_Detonation cooldown {5}% shorter.'],['bb11',3,'Overclock','⚡',1,'',{unlock:'botclock'},'Unlocks Overclock (his bots go fast).'],['bb12',3,'Riveted_Hull','🛡️',5,'',{m:{armor:1}},'+{1} armor.'],
@@ -354,14 +354,14 @@ Object.assign(TREE7,{
       ['jp7',2,'Good_Kush','🌿',3,'jp4',{ab:'toke',add:{heal:.02}},'Toke_Break heals +{2}% more.'],['jp8',2,'Through_and_Through','➡️',5,'',{ab:'noscope',add:{pierce:1}},'No_Scope pierces +{1} more.'],['jp9',2,'Heavy_Catch','🐟',5,'',{ab:'trash',add:{max:1}},'Trawl_Line drags +{1} more zombie.'],
       ['jp10',3,'Protect_the_Familia','🤝',1,'',{unlock:'familia'},'Unlocks Protect_the_Familia (he charges in to shield a hurt ally).'],['jp11',3,'Mellow','😌',5,'',{ab:'baked',add:{dr:.02}},'Wake_n_Bake +{2}% less damage taken.'],['jp12',3,'Quick_Bolt','⚡',5,'',{m:{rangedSpd:5}},'Kar98 fires {5}% faster.'],
       ['jp13',4,'Big_Shield','🛡️',3,'jp10',{ab:'familia',add:{shield:.05}},'Protect_the_Familia shield +{5}% stronger.'],['jp14',4,'Guild_Leader','👑',5,'',{m:{cdr:3}},'Cooldowns {3}% faster.'],['jp15',4,'Slippery','💨',5,'jp11',{ab:'baked',add:{dodge:.02}},'Wake_n_Bake +{2}% dodge.'],
-      ['jp16',5,'Raid_Prep','🧪',5,'',{m:{enRegen:.2}},'+{0.2} energy a second.'],['jp17',5,'Bash','🪨',5,'',{m:{meleeDmg:6}},'Sword hits +{6}% damage.'],['jp18',5,'Familia_First','❤️',5,'jp13',{ab:'familia',mul:{cd:-.06}},'Protect_the_Familia cooldown {6}% shorter.']],
+      ['jp16',5,'Raid_Prep','🧪',5,'',{m:{enRegen:.2}},'+{0.2} energy a second.'],['jp17',5,'Bash','🪨',5,'',{m:{meleeDmg:4,dodge:1}},'Sword hits +{4}% damage and +{1}% dodge.'],['jp18',5,'Familia_First','❤️',5,'jp13',{ab:'familia',mul:{cd:-.06}},'Protect_the_Familia cooldown {6}% shorter.']],
     skills:[{at:10,opts:['jp_drag','jp_hotbox','jp_flash']},{at:25,opts:['jp_wall','jp_spot','jp_volley']}],ult:{at:30,opts:['jp_arty','jp_raid']},
     ups:upsStd({jp_drag:['Strong_Line','Quick_Reel'],jp_hotbox:['Long_Sesh','Dense_Smoke'],jp_flash:['Bright_Flash','Loud_Bang'],jp_wall:['Hold_the_Line','Tower_Shield'],jp_spot:['Range_Card','Called_Shot'],jp_volley:['Long_Barrel','AP_Rounds'],
       jp_arty:['Long_Barrage','Big_Shells','Wide_Spread','Quick_Call'],jp_raid:['Long_Raid','Full_Raid','Big_Pulls','Fast_Summon']}),
     nudge:NUDGE7(['Shield_Up','🛡️','more of a Slasher: he holds the line with sword and board'],['Scope_In','🔭','more of a Shooter: he hangs back with the Kar98'],['Raid_Lead','🐂','more Reckless: he pulls the next pack'],['Chill','🧱','more Careful: he takes it slow']),perk:20},
   edward:{start:['toolbox','nails','loyal'],
     talents:[
-      ['ed1',0,'Heavy_Toolbox','🧰',5,'',{ab:'toolbox',add:{stun:.1}},'Toolbox_Toss stuns +{0.1}s longer.'],['ed2',0,'Nail_Feed','📌',5,'',{ab:'_ranged',add:{clip:2}},'Nail gun +{2} nails a clip.'],['ed3',0,'Hard_Worker','💪',3,'',{m:{meleeDmg:6}},'Melee hits +{6}% damage.'],
+      ['ed1',0,'Heavy_Toolbox','🧰',5,'',{ab:'toolbox',add:{stun:.1}},'Toolbox_Toss stuns +{0.1}s longer.'],['ed2',0,'Nail_Feed','📌',5,'',{ab:'_ranged',add:{clip:2}},'Nail gun +{2} nails a clip.'],['ed3',0,'Hard_Worker','💪',3,'',{m:{meleeDmg:4,build:3}},'Melee hits +{4}% damage and he builds {3}% faster.'],
       ['ed4',1,'Chutzpah','😤',1,'',{unlock:'chutz'},'Unlocks Chutzpah (taunt and tank).'],['ed5',1,'Rusty_Nails','🩸',5,'',{ab:'nails',add:{slow:.03}},'Nail_Strip slows {3}% more.'],['ed6',1,'Loyal','🐕',3,'',{ab:'loyal',add:{share:.05}},'Loyal_to_a_Fault takes {5}% more of the hit.'],
       ['ed7',2,'Thick_Skull','🪨',3,'ed4',{ab:'chutz',add:{dr:.04}},'Chutzpah +{4}% less damage.'],['ed8',2,'Long_Strip','📏',5,'',{ab:'nails',add:{range:10}},'Nail_Strip reaches +{10}px.'],['ed9',2,'Good_Arm','💪',5,'',{ab:'toolbox',mul:{cd:-.05}},'Toolbox_Toss cooldown {5}% shorter.'],
       ['ed10',3,'Power_of_Friendship','🤝',1,'',{unlock:'friend'},'Unlocks Power_of_Friendship (team damage and speed).'],['ed11',3,'Anime_Fan','📺',5,'',{m:{crit:1}},'+{1}% crit.'],['ed12',3,'Work_Boots','👢',5,'',{m:{armor:1}},'+{1} armor.'],
@@ -388,7 +388,7 @@ Object.assign(TREE7,{
       ['dr1',0,'Green_Thumb','🌿',5,'',{m:{heal:6}},'His heals +{6}%.'],['dr2',0,'Sharp_Thorns','🌵',5,'',{ab:'thorns',add:{dist:10}},'Thorn Wave reaches +{10}px.'],['dr3',0,'Bark_Hide','🪵',3,'',{m:{armor:1}},'+{1} armor.'],
       ['dr4',1,'Rejuvenating_Bloom','🌸',1,'',{unlock:'bloom'},'Unlocks Rejuvenating Bloom (heal over time).'],['dr5',1,'Quick_Mend','✨',5,'',{ab:'mend',add:{heal:.01}},'Mend heals +{1}% more.'],['dr6',1,'Nature_Bolt','🍃',3,'',{m:{rangedDmg:6}},'Nature bolts +{6}% damage.'],
       ['dr7',2,'Long_Bloom','🌺',3,'dr4',{ab:'bloom',add:{dur:1}},'Bloom lasts +{1}s.'],['dr8',2,'Briar_Patch','🥀',5,'',{ab:'thorns',mul:{cd:-.05}},'Thorn Wave cooldown {5}% shorter.'],['dr9',2,'Deep_Roots','🌳',5,'',{ab:'resurge',add:{heal:.03}},'Verdant_Resurgence heals +{3}% more.'],
-      ['dr10',3,'Cyclone','🌪️',1,'',{unlock:'cyclone'},'Unlocks Cyclone (a whirlwind that pulls a pack in).'],['dr11',3,'Wild_Claws','🐾',5,'',{m:{meleeDmg:6}},'Claw hits +{6}% damage.'],['dr12',3,'Moonwell','🌙',5,'',{m:{enRegen:.2}},'+{0.2} energy a second.'],
+      ['dr10',3,'Cyclone','🌪️',1,'',{unlock:'cyclone'},'Unlocks Cyclone (a whirlwind that pulls a pack in).'],['dr11',3,'Wild_Claws','🐾',5,'',{m:{meleeDmg:4,heal:3}},'Claw hits +{4}% damage and his heals +{3}%.'],['dr12',3,'Moonwell','🌙',5,'',{m:{enRegen:.2}},'+{0.2} energy a second.'],
       ['dr13',4,'Eye_of_the_Storm','🌀',3,'dr10',{ab:'cyclone',add:{dur:1}},'Cyclone lasts +{1}s.'],['dr14',4,'Overgrowth','🌱',5,'dr7',{ab:'bloom',add:{pct:.005}},'Bloom heals +{0.5}% more a tick.'],['dr15',4,'Old_Growth','🌲',5,'dr9',{ab:'resurge',mul:{icd:-.06}},'Verdant_Resurgence comes back {6}% sooner.'],
       ['dr16',5,'Fey_Speed','🦌',5,'',{m:{move:4}},'+{4}% move speed.'],['dr17',5,'Lifebinder','💚',5,'',{m:{heal:4}},'His heals +{4}% more.'],['dr18',5,'Gale_Force','💨',5,'dr13',{ab:'cyclone',mul:{cd:-.06}},'Cyclone cooldown {6}% shorter.']],
     skills:[{at:10,opts:['dr_roots','dr_grove','dr_bark']},{at:25,opts:['dr_swarm','dr_wolf','dr_wild']}],ult:{at:30,opts:['dr_tranq','dr_wrath']},
@@ -458,7 +458,7 @@ Object.assign(TREE7,{
     nudge:NUDGE7(['Vanguard','🛡️','more of a Slasher: he holds the very front'],['Guardian','🧱','he stays back by the squishies'],['Berserk','🐂','more Reckless: he charges every pack'],['Steady','🧱','more Careful: he waits for good charges']),perk:20},
   soldier:{start:['frag','suppress','hardened'],
     talents:[
-      ['so1',0,'Big_Mag','📦',5,'',{ab:'_ranged',add:{clip:4}},'Machine gun +{4} rounds a belt.'],['so2',0,'Rifle_Butt','🪖',5,'',{m:{meleeDmg:6}},'Melee hits +{6}% damage.'],['so3',0,'Trigger_Discipline','🎯',3,'',{m:{acc:2}},'+{2} accuracy.'],
+      ['so1',0,'Big_Mag','📦',5,'',{ab:'_ranged',add:{clip:4}},'Machine gun +{4} rounds a belt.'],['so2',0,'Rifle_Butt','🪖',5,'',{m:{meleeDmg:4,kbRes:4}},'Rifle butt hits +{4}% damage and +{4}% knockback resistance.'],['so3',0,'Trigger_Discipline','🎯',3,'',{m:{acc:2}},'+{2} accuracy.'],
       ['so4',1,'Smoke_Grenade','🌫️',1,'',{unlock:'smokegren'},'Unlocks Smoke_Grenade.'],['so5',1,'Cooked_Frag','💣',5,'',{ab:'frag',mul:{r:.06}},'Frag_Grenade blast {6}% bigger.'],['so6',1,'Suppressing','🔫',3,'',{ab:'suppress',add:{n:2}},'Covering_Fire fires +{2} more rounds.'],
       ['so7',2,'Thick_Smoke','💨',3,'so4',{ab:'smokegren',add:{dur:.5}},'Smoke_Grenade lasts +{0.5}s.'],['so8',2,'Fast_Throw','⚾',5,'',{ab:'frag',mul:{cd:-.05}},'Frag_Grenade cooldown {5}% shorter.'],['so9',2,'Veteran','🎖️',5,'',{ab:'hardened',add:{dr:.02}},'Battle_Hardened +{2}% less damage.'],
       ['so10',3,'Ammo_Drop','📦',1,'',{unlock:'ammodrop'},'Unlocks Ammo_Drop (faster reloads and damage for the team).'],['so11',3,'Flak_Vest','🦺',5,'',{m:{armor:1}},'+{1} armor.'],['so12',3,'Pin_Down','📌',5,'',{ab:'suppress',add:{slow:.03}},'Covering_Fire slows {3}% more.'],
@@ -516,7 +516,7 @@ Object.assign(TREE7,{
       ['ar1',0,'Yew_Bow','🏹',5,'',{m:{rangedDmg:6}},'Arrows +{6}% damage.'],['ar2',0,'Light_Step','🪶',5,'',{m:{dodge:2}},'+{2}% dodge.'],['ar3',0,'Steady_Aim','🎯',3,'',{m:{acc:2}},'+{2} accuracy.'],
       ['ar4',1,'Arrow_Rain','🌧️',1,'',{unlock:'rain'},'Unlocks Arrow_Rain.'],['ar5',1,'Deep_Pin','📌',5,'',{ab:'pin',add:{root:.2}},'Pinning_Shot roots +{0.2}s longer.'],['ar6',1,'Quick_Nock','⚡',3,'',{ab:'rapid',mul:{cd:-.06}},'One Nocked cooldown {6}% shorter.'],
       ['ar7',2,'Downpour','💧',3,'ar4',{ab:'rain',add:{count:2}},'Arrow_Rain drops +{2} more arrows.'],['ar8',2,'Read_the_Wind','🍃',5,'',{ab:'wind',add:{acc:2}},'Wind_Reading +{2} more accuracy.'],['ar9',2,'Marked','🎯',5,'',{ab:'pin',add:{amp:.03}},'Pinned zombies take +{3}% more.'],
-      ['ar10',3,'Blow_Gun','🎋',1,'',{unlock:'blowgun'},'Unlocks Blow_Gun.'],['ar11',3,'Bow_Strike','🥋',5,'',{m:{meleeDmg:6}},'Bow strikes +{6}% damage.'],['ar12',3,'Eagle_Eye','👁️',5,'',{m:{crit:1}},'+{1}% crit.'],
+      ['ar10',3,'Blow_Gun','🎋',1,'',{unlock:'blowgun'},'Unlocks Blow_Gun.'],['ar11',3,'Bow_Strike','🥋',5,'',{m:{meleeDmg:4,dodge:1}},'Bow strikes +{4}% damage and +{1}% dodge.'],['ar12',3,'Eagle_Eye','👁️',5,'',{m:{crit:1}},'+{1}% crit.'],
       ['ar13',4,'Poison_Darts','☠️',3,'ar10',{ab:'blowgun',mul:{cd:-.08}},'Blow_Gun cooldown {8}% shorter.'],['ar14',4,'Far_Sight','🔭',5,'ar8',{ab:'wind',add:{critMul:.05}},'Wind_Reading crits +{5}% harder.'],['ar15',4,'Swift_Feet','👟',5,'',{m:{move:4}},'+{4}% move speed.'],
       ['ar16',5,'Calm_Breath','🌬️',5,'',{m:{enRegen:.2}},'+{0.2} energy a second.'],['ar17',5,'Quick_Draw','🏹',5,'',{m:{rangedSpd:5}},'Shoots {5}% faster.'],['ar18',5,'Monsoon','⛈️',5,'ar7',{ab:'rain',mul:{cd:-.06}},'Arrow_Rain cooldown {6}% shorter.']],
     skills:[{at:10,opts:['ar_volley','ar_step','ar_mark']},{at:25,opts:['ar_heart','ar_spirit','ar_storm']}],ult:{at:30,opts:['ar_thousand','ar_dragon']},
@@ -555,7 +555,7 @@ Object.assign(TREE7,{
       ['pa1',0,'Bold_Strokes','🖌️',5,'',{m:{rangedDmg:6}},'Paint flicks +{6}% damage.'],['pa2',0,'Long_Portrait','🖼️',5,'',{ab:'paintally',add:{dur:1}},'Living_Portrait lasts +{1}s.'],['pa3',0,'Artist_Eye','👁️',3,'',{m:{crit:1}},'+{1}% crit.'],
       ['pa4',1,'Wet_Canvas','💧',1,'',{unlock:'wetcanvas'},'Unlocks Wet_Canvas (her flicks leave zombies sticky).'],['pa5',1,'Big_Snappy','🐊',5,'',{ab:'snappy',add:{hp:4}},'Snappy +{4} life.'],['pa6',1,'Inspired','✨',3,'',{ab:'muse',add:{ch:.02}},'Muse inspires {2}% more often.'],
       ['pa7',2,'Sticky_Paint','🍯',3,'pa4',{ab:'wetcanvas',add:{slow:.05}},'Wet_Canvas slows {5}% more.'],['pa8',2,'Quick_Sketch','✏️',5,'',{ab:'snappy',mul:{cd:-.05}},'Sketch_Snappy cooldown {5}% shorter.'],['pa9',2,'Mirror_Paint','🪞',5,'',{ab:'paintally',add:{mirror:.03}},'Living_Portrait copies {3}% more damage.'],
-      ['pa10',3,'Mixed_Media','🎨',3,'',{ab:'muse',add:{buff:.03}},'Muse buffs +{3}% more.'],['pa11',3,'Smock','👕',5,'',{m:{armor:1}},'+{1} armor.'],['pa12',3,'Brush_Work','🖌️',5,'',{m:{meleeDmg:6}},'Brush hits +{6}% damage.'],
+      ['pa10',3,'Mixed_Media','🎨',3,'',{ab:'muse',add:{buff:.03}},'Muse buffs +{3}% more.'],['pa11',3,'Smock','👕',5,'',{m:{armor:1}},'+{1} armor.'],['pa12',3,'Brush_Work','🖌️',5,'',{m:{meleeDmg:4,crit:1}},'Brush hits +{4}% damage and +{1}% crit.'],
       ['pa13',4,'Gallery','🏛️',3,'pa10',{ab:'muse',add:{cap:1}},'Muse holds +{1} more.'],['pa14',4,'Snappy_Bite','🦷',5,'pa8',{ab:'snappy',add:{slow:.04}},'Snappy slows {4}% more.'],['pa15',4,'Fresh_Coat','🧴',5,'',{m:{dodge:2}},'+{2}% dodge.'],
       ['pa16',5,'Creative_Flow','🌊',5,'',{m:{enRegen:.2}},'+{0.2} energy a second.'],['pa17',5,'Quick_Flick','⚡',5,'',{m:{rangedSpd:5}},'Flicks {5}% faster.'],['pa18',5,'Opus','📜',5,'pa13',{ab:'paintally',mul:{cd:-.06}},'Living_Portrait cooldown {6}% shorter.']],
     skills:[{at:10,opts:['splash','still','pa_doodle']},{at:25,opts:['partillery','pa_mural','pa_abstract']}],ult:{at:30,opts:['pa_master','pa_gallery']},
@@ -611,7 +611,7 @@ Object.assign(ROBOT_SKILL,SK7);
 Object.assign(TREE7,{
   flannel:{start:['aimed','trip','elite'],
     talents:[
-      ['fl1',0,'Big_Iron','🔫',5,'',{m:{rangedDmg:6}},'Rifle +{6}% damage.'],['fl2',0,'Crowbar','🪛',5,'',{m:{meleeDmg:6}},'Crowbar hits +{6}% damage.'],['fl3',0,'Flannel_Layers','🧥',3,'',{m:{armor:1}},'+{1} armor.'],
+      ['fl1',0,'Big_Iron','🔫',5,'',{m:{rangedDmg:6}},'Rifle +{6}% damage.'],['fl2',0,'Crowbar','🪛',5,'',{m:{meleeDmg:4,move:2}},'Crowbar hits +{4}% damage and +{2}% move speed.'],['fl3',0,'Flannel_Layers','🧥',3,'',{m:{armor:1}},'+{1} armor.'],
       ['fl4',1,'Set_Camp','⛺',1,'',{unlock:'camp'},'Unlocks Set_Camp.'],['fl5',1,'Steady_Shot','🎯',5,'',{ab:'aimed',add:{critAdd:.02}},'Aimed Shot +{2}% crit.'],['fl6',1,'Live_Wire','💣',3,'',{ab:'trip',mul:{cd:-.06}},'Proximity_Bomb cooldown {6}% shorter.'],
       ['fl7',2,'Cozy_Camp','🔥',3,'fl4',{ab:'camp',add:{life:1}},'Set_Camp lasts +{1}s.'],['fl8',2,'Quick_Aim','⚡',5,'',{ab:'aimed',mul:{cd:-.05}},'Aimed Shot cooldown {5}% shorter.'],['fl9',2,'Elite','🎖️',5,'',{ab:'elite',add:{dodge:.01}},'Elite_Survivors +{1}% dodge.'],
       ['fl10',3,'True_Grit','😤',1,'',{unlock:'grit'},'Unlocks True_Grit.'],['fl11',3,'Hunter','🦌',5,'',{m:{crit:1}},'+{1}% crit.'],['fl12',3,'Woodsman','🌲',5,'',{m:{dodge:2}},'+{2}% dodge.'],
@@ -623,7 +623,7 @@ Object.assign(TREE7,{
     nudge:NUDGE7(['Crowbar','🪛','more of a Slasher: he gets in close'],['Rifleman','🔫','more of a Shooter: he hangs back with the rifle'],['Bold','🐂','more Reckless: he pushes in'],['Survivor','🧱','more Careful: he plays it safe']),perk:20},
   alchemist:{start:['flask','panacea','catalyst'],
     talents:[
-      ['al1',0,'Strong_Brew','🧪',5,'',{ab:'flask',add:{pw:.06}},'Volatile_Flask +{0.06}x stronger.'],['al2',0,'Bonk','🍾',5,'',{m:{meleeDmg:6}},'Flask bonks +{6}% damage.'],['al3',0,'Embalmed','⚰️',3,'',{m:{armor:1}},'+{1} armor.'],
+      ['al1',0,'Strong_Brew','🧪',5,'',{ab:'flask',add:{pw:.06}},'Volatile_Flask +{0.06}x stronger.'],['al2',0,'Bonk','🍾',5,'',{m:{meleeDmg:4,heal:3}},'Flask bonks +{4}% damage and his heals +{3}%.'],['al3',0,'Embalmed','⚰️',3,'',{m:{armor:1}},'+{1} armor.'],
       ['al4',1,'Rapid_Brew','⚗️',1,'',{unlock:'brew'},'Unlocks Rapid_Brew.'],['al5',1,'Wide_Mist','🌫️',5,'',{ab:'panacea',mul:{r:.06}},'Panacea_Mist {6}% wider.'],['al6',1,'Big_Flask','💥',3,'',{ab:'flask',mul:{r:.08}},'Volatile_Flask {8}% wider.'],
       ['al7',2,'Strong_Batch','🍶',3,'al4',{ab:'brew',add:{boost:.05}},'Rapid_Brew +{5}% stronger.'],['al8',2,'Healing_Mist','💚',5,'',{ab:'panacea',add:{heal:.01}},'Panacea_Mist heals +{1}% more.'],['al9',2,'Catalyst','🔬',5,'',{ab:'catalyst',add:{pcd:.02}},'Catalyst +{2}% more.'],
       ['al10',3,'Transmute','🪙',1,'',{unlock:'transmute'},'Unlocks Transmute (turns a weak zombie to gold).'],['al11',3,'Potent','☠️',5,'',{m:{rangedDmg:5}},'Flasks +{5}% damage.'],['al12',3,'Dead_Calm','😶',5,'',{m:{heal:5}},'His heals +{5}%.'],
@@ -635,7 +635,7 @@ Object.assign(TREE7,{
     nudge:NUDGE7(['Bonker','🍾','more of a Slasher: he bonks up close'],['Lobber','🧪','more of a Shooter: he hangs back and throws'],['Mad','🐂','more Reckless: he pushes in'],['Careful_Chemist','🧱','more Careful: he keeps his distance']),perk:20},
   cultist:{start:['syphon','tentacle','blade'],
     talents:[
-      ['cu1',0,'Void_Bolts','🔮',5,'',{m:{rangedDmg:6}},'Void bolts +{6}% damage.'],['cu2',0,'Ritual_Dagger','🗡️',5,'',{m:{meleeDmg:6}},'Dagger hits +{6}% damage.'],['cu3',0,'Dark_Robes','🥋',3,'',{m:{armor:1}},'+{1} armor.'],
+      ['cu1',0,'Void_Bolts','🔮',5,'',{m:{rangedDmg:6}},'Void bolts +{6}% damage.'],['cu2',0,'Ritual_Dagger','🗡️',5,'',{m:{meleeDmg:4,lifesteal:1}},'Dagger hits +{4}% damage and +{1}% lifesteal.'],['cu3',0,'Dark_Robes','🥋',3,'',{m:{armor:1}},'+{1} armor.'],
       ['cu4',1,'Profane_Restoration','🩸',1,'',{unlock:'profane'},'Unlocks Profane_Restoration.'],['cu5',1,'Deep_Tether','🔗',5,'',{ab:'syphon',add:{pct:.005}},'Life_Tether drains +{0.5}% more.'],['cu6',1,'More_Tentacles','🦑',3,'',{ab:'tentacle',add:{cap:1}},'+{1} tentacle at once.'],
       ['cu7',2,'Unholy','✝️',3,'cu4',{ab:'profane',add:{dur:.5}},'Profane_Restoration lasts +{0.5}s.'],['cu8',2,'Thick_Tentacles','🐙',5,'',{ab:'tentacle',add:{hp:3}},'Tentacles +{3} life.'],['cu9',2,'Sharp_Ritual','🔪',5,'',{ab:'blade',add:{ch:.02}},'Ritual_Blade procs {2}% more often.'],
       ['cu10',3,'Call_of_Cthulhu','🐙',1,'',{unlock:'cthulhu'},'Unlocks Call_of_Cthulhu.'],['cu11',3,'Long_Tether','📏',5,'',{ab:'syphon',add:{range:10}},'Life_Tether reaches +{10}px.'],['cu12',3,'Madness','🌀',5,'',{m:{crit:1}},'+{1}% crit.'],
@@ -647,7 +647,7 @@ Object.assign(TREE7,{
     nudge:NUDGE7(['Blade_Rite','🗡️','more of a Slasher: he gets close with the dagger'],['Distant_Rite','🔮','more of a Shooter: he hangs back with void bolts'],['Zealot','🐂','more Reckless: he pushes in'],['Patient_Cult','🧱','more Careful: he waits it out']),perk:20},
   shoshi:{start:['trial','reboot','online'],
     talents:[
-      ['sh1',0,'Auto_Pistol','🔫',5,'',{m:{rangedDmg:6}},'Pistol +{6}% damage.'],['sh2',0,'Pistol_Whip','👊',5,'',{m:{meleeDmg:6}},'Pistol whips +{6}% damage.'],['sh3',0,'Laptop_Bag','💼',3,'',{m:{armor:1}},'+{1} armor.'],
+      ['sh1',0,'Auto_Pistol','🔫',5,'',{m:{rangedDmg:6}},'Pistol +{6}% damage.'],['sh2',0,'Pistol_Whip','👊',5,'',{m:{meleeDmg:4,rangedDmg:2}},'Pistol whips +{4}% damage and pistol shots +{2}%.'],['sh3',0,'Laptop_Bag','💼',3,'',{m:{armor:1}},'+{1} armor.'],
       ['sh4',1,'Ctrl_Z','⏪',1,'',{unlock:'undo'},'Unlocks Ctrl_Z.'],['sh5',1,'Ticket_Queue','🎫',5,'',{ab:'trial',add:{energy:1}},'Tech_Support gives +{1} more energy.'],['sh6',1,'Clean_Boot','🔄',3,'',{ab:'reboot',add:{heal:.01}},'Turn_It_Off_And_On heals +{1}% more.'],
       ['sh7',2,'Undo_History','📜',3,'sh4',{ab:'undo',add:{win:.5}},'Ctrl_Z reaches back +{0.5}s further.'],['sh8',2,'Fast_Reboot','⚡',5,'',{ab:'reboot',mul:{cd:-.05}},'Turn_It_Off_And_On cooldown {5}% shorter.'],['sh9',2,'Wifi','📶',5,'',{ab:'online',add:{auraAcc:1}},'Always_Online +{1} accuracy aura.'],
       ['sh10',3,'Dad_Mode','🧔',1,'',{unlock:'dad'},'Unlocks Dad_Mode.'],['sh11',3,'Life360','📍',5,'',{m:{move:4}},'+{4}% move speed.'],['sh12',3,'Debugger','🐞',5,'',{m:{crit:1}},'+{1}% crit.'],
@@ -659,7 +659,7 @@ Object.assign(TREE7,{
     nudge:NUDGE7(['Pistol_Whip','👊','more of a Slasher: he gets close'],['Remote','💻','more of a Shooter: he hangs back'],['Hotfix','🐂','more Reckless: he pushes in'],['Careful','🧱','more Careful: he hangs back with the team']),perk:20},
   bub:{start:['fanhammer','gravebite','undying'],
     talents:[
-      ['bu1',0,'Rusty_Pistol','🔫',5,'',{m:{rangedDmg:6}},'Pistol +{6}% damage.'],['bu2',0,'Arm_Swing','💪',5,'',{m:{meleeDmg:6}},'Arm swings +{6}% damage.'],['bu3',0,'Grave_Dirt','🪦',3,'',{m:{armor:1}},'+{1} armor.'],
+      ['bu1',0,'Rusty_Pistol','🔫',5,'',{m:{rangedDmg:6}},'Pistol +{6}% damage.'],['bu2',0,'Arm_Swing','💪',5,'',{m:{meleeDmg:4,lifesteal:1}},'Arm swings +{4}% damage and +{1}% lifesteal.'],['bu3',0,'Grave_Dirt','🪦',3,'',{m:{armor:1}},'+{1} armor.'],
       ['bu4',1,'Ode_To_Joy','🎶',1,'',{unlock:'ofrenda'},'Unlocks Ode_To_Joy.'],['bu5',1,'Fast_Hammer','🔨',5,'',{ab:'fanhammer',add:{shots:1}},'Fan_The_Hammer +{1} more shot.'],['bu6',1,'Big_Bite','🦷',3,'',{ab:'gravebite',add:{ls:.05}},'Grave_Bite heals {5}% more.'],
       ['bu7',2,'Joyful','😄',3,'bu4',{ab:'ofrenda',add:{dur:1}},'Ode_To_Joy lasts +{1}s.'],['bu8',2,'Hungry','🍖',5,'',{ab:'undying',add:{heal:.01}},'Undying_Appetite heals +{1}% more.'],['bu9',2,'Quick_Draw','⚡',5,'',{ab:'fanhammer',mul:{cd:-.05}},'Fan_The_Hammer cooldown {5}% shorter.'],
       ['bu10',3,'Bucket_Of_Scraps','🪣',1,'',{unlock:'sugarskull'},'Unlocks Bucket_Of_Scraps.'],['bu11',3,'Hard_to_Kill','💀',5,'',{m:{kbRes:6}},'+{6}% knockback resistance.'],['bu12',3,'Dead_Eye','👁️',5,'',{m:{crit:1}},'+{1}% crit.'],

@@ -60,7 +60,7 @@ Object.assign(TREE7,{
     nudge:NUDGE7(['Vanguard','🛡️','more of a Slasher: he holds the very front'],['Guardian','🧱','he stays back by the squishies'],['Berserk','🐂','more Reckless: he charges every pack'],['Steady','🧱','more Careful: he waits for good charges']),perk:20},
   soldier:{start:['frag','suppress','hardened'],
     talents:[
-      ['so1',0,'Big_Mag','📦',5,'',{ab:'_ranged',add:{clip:4}},'Machine gun +{4} rounds a belt.'],['so2',0,'Rifle_Butt','🪖',5,'',{m:{meleeDmg:6}},'Melee hits +{6}% damage.'],['so3',0,'Trigger_Discipline','🎯',3,'',{m:{acc:2}},'+{2} accuracy.'],
+      ['so1',0,'Big_Mag','📦',5,'',{ab:'_ranged',add:{clip:4}},'Machine gun +{4} rounds a belt.'],['so2',0,'Rifle_Butt','🪖',5,'',{m:{meleeDmg:4,kbRes:4}},'Rifle butt hits +{4}% damage and +{4}% knockback resistance.'],['so3',0,'Trigger_Discipline','🎯',3,'',{m:{acc:2}},'+{2} accuracy.'],
       ['so4',1,'Smoke_Grenade','🌫️',1,'',{unlock:'smokegren'},'Unlocks Smoke_Grenade.'],['so5',1,'Cooked_Frag','💣',5,'',{ab:'frag',mul:{r:.06}},'Frag_Grenade blast {6}% bigger.'],['so6',1,'Suppressing','🔫',3,'',{ab:'suppress',add:{n:2}},'Covering_Fire fires +{2} more rounds.'],
       ['so7',2,'Thick_Smoke','💨',3,'so4',{ab:'smokegren',add:{dur:.5}},'Smoke_Grenade lasts +{0.5}s.'],['so8',2,'Fast_Throw','⚾',5,'',{ab:'frag',mul:{cd:-.05}},'Frag_Grenade cooldown {5}% shorter.'],['so9',2,'Veteran','🎖️',5,'',{ab:'hardened',add:{dr:.02}},'Battle_Hardened +{2}% less damage.'],
       ['so10',3,'Ammo_Drop','📦',1,'',{unlock:'ammodrop'},'Unlocks Ammo_Drop (faster reloads and damage for the team).'],['so11',3,'Flak_Vest','🦺',5,'',{m:{armor:1}},'+{1} armor.'],['so12',3,'Pin_Down','📌',5,'',{ab:'suppress',add:{slow:.03}},'Covering_Fire slows {3}% more.'],

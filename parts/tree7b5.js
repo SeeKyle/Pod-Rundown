@@ -44,7 +44,7 @@ Object.assign(ROBOT_SKILL,SK7);
 Object.assign(TREE7,{
   flannel:{start:['aimed','trip','elite'],
     talents:[
-      ['fl1',0,'Big_Iron','🔫',5,'',{m:{rangedDmg:6}},'Rifle +{6}% damage.'],['fl2',0,'Crowbar','🪛',5,'',{m:{meleeDmg:6}},'Crowbar hits +{6}% damage.'],['fl3',0,'Flannel_Layers','🧥',3,'',{m:{armor:1}},'+{1} armor.'],
+      ['fl1',0,'Big_Iron','🔫',5,'',{m:{rangedDmg:6}},'Rifle +{6}% damage.'],['fl2',0,'Crowbar','🪛',5,'',{m:{meleeDmg:4,move:2}},'Crowbar hits +{4}% damage and +{2}% move speed.'],['fl3',0,'Flannel_Layers','🧥',3,'',{m:{armor:1}},'+{1} armor.'],
       ['fl4',1,'Set_Camp','⛺',1,'',{unlock:'camp'},'Unlocks Set_Camp.'],['fl5',1,'Steady_Shot','🎯',5,'',{ab:'aimed',add:{critAdd:.02}},'Aimed Shot +{2}% crit.'],['fl6',1,'Live_Wire','💣',3,'',{ab:'trip',mul:{cd:-.06}},'Proximity_Bomb cooldown {6}% shorter.'],
       ['fl7',2,'Cozy_Camp','🔥',3,'fl4',{ab:'camp',add:{life:1}},'Set_Camp lasts +{1}s.'],['fl8',2,'Quick_Aim','⚡',5,'',{ab:'aimed',mul:{cd:-.05}},'Aimed Shot cooldown {5}% shorter.'],['fl9',2,'Elite','🎖️',5,'',{ab:'elite',add:{dodge:.01}},'Elite_Survivors +{1}% dodge.'],
       ['fl10',3,'True_Grit','😤',1,'',{unlock:'grit'},'Unlocks True_Grit.'],['fl11',3,'Hunter','🦌',5,'',{m:{crit:1}},'+{1}% crit.'],['fl12',3,'Woodsman','🌲',5,'',{m:{dodge:2}},'+{2}% dodge.'],
@@ -56,7 +56,7 @@ Object.assign(TREE7,{
     nudge:NUDGE7(['Crowbar','🪛','more of a Slasher: he gets in close'],['Rifleman','🔫','more of a Shooter: he hangs back with the rifle'],['Bold','🐂','more Reckless: he pushes in'],['Survivor','🧱','more Careful: he plays it safe']),perk:20},
   alchemist:{start:['flask','panacea','catalyst'],
     talents:[
-      ['al1',0,'Strong_Brew','🧪',5,'',{ab:'flask',add:{pw:.06}},'Volatile_Flask +{0.06}x stronger.'],['al2',0,'Bonk','🍾',5,'',{m:{meleeDmg:6}},'Flask bonks +{6}% damage.'],['al3',0,'Embalmed','⚰️',3,'',{m:{armor:1}},'+{1} armor.'],
+      ['al1',0,'Strong_Brew','🧪',5,'',{ab:'flask',add:{pw:.06}},'Volatile_Flask +{0.06}x stronger.'],['al2',0,'Bonk','🍾',5,'',{m:{meleeDmg:4,heal:3}},'Flask bonks +{4}% damage and his heals +{3}%.'],['al3',0,'Embalmed','⚰️',3,'',{m:{armor:1}},'+{1} armor.'],
       ['al4',1,'Rapid_Brew','⚗️',1,'',{unlock:'brew'},'Unlocks Rapid_Brew.'],['al5',1,'Wide_Mist','🌫️',5,'',{ab:'panacea',mul:{r:.06}},'Panacea_Mist {6}% wider.'],['al6',1,'Big_Flask','💥',3,'',{ab:'flask',mul:{r:.08}},'Volatile_Flask {8}% wider.'],
       ['al7',2,'Strong_Batch','🍶',3,'al4',{ab:'brew',add:{boost:.05}},'Rapid_Brew +{5}% stronger.'],['al8',2,'Healing_Mist','💚',5,'',{ab:'panacea',add:{heal:.01}},'Panacea_Mist heals +{1}% more.'],['al9',2,'Catalyst','🔬',5,'',{ab:'catalyst',add:{pcd:.02}},'Catalyst +{2}% more.'],
       ['al10',3,'Transmute','🪙',1,'',{unlock:'transmute'},'Unlocks Transmute (turns a weak zombie to gold).'],['al11',3,'Potent','☠️',5,'',{m:{rangedDmg:5}},'Flasks +{5}% damage.'],['al12',3,'Dead_Calm','😶',5,'',{m:{heal:5}},'His heals +{5}%.'],
@@ -68,7 +68,7 @@ Object.assign(TREE7,{
     nudge:NUDGE7(['Bonker','🍾','more of a Slasher: he bonks up close'],['Lobber','🧪','more of a Shooter: he hangs back and throws'],['Mad','🐂','more Reckless: he pushes in'],['Careful_Chemist','🧱','more Careful: he keeps his distance']),perk:20},
   cultist:{start:['syphon','tentacle','blade'],
     talents:[
-      ['cu1',0,'Void_Bolts','🔮',5,'',{m:{rangedDmg:6}},'Void bolts +{6}% damage.'],['cu2',0,'Ritual_Dagger','🗡️',5,'',{m:{meleeDmg:6}},'Dagger hits +{6}% damage.'],['cu3',0,'Dark_Robes','🥋',3,'',{m:{armor:1}},'+{1} armor.'],
+      ['cu1',0,'Void_Bolts','🔮',5,'',{m:{rangedDmg:6}},'Void bolts +{6}% damage.'],['cu2',0,'Ritual_Dagger','🗡️',5,'',{m:{meleeDmg:4,lifesteal:1}},'Dagger hits +{4}% damage and +{1}% lifesteal.'],['cu3',0,'Dark_Robes','🥋',3,'',{m:{armor:1}},'+{1} armor.'],
       ['cu4',1,'Profane_Restoration','🩸',1,'',{unlock:'profane'},'Unlocks Profane_Restoration.'],['cu5',1,'Deep_Tether','🔗',5,'',{ab:'syphon',add:{pct:.005}},'Life_Tether drains +{0.5}% more.'],['cu6',1,'More_Tentacles','🦑',3,'',{ab:'tentacle',add:{cap:1}},'+{1} tentacle at once.'],
       ['cu7',2,'Unholy','✝️',3,'cu4',{ab:'profane',add:{dur:.5}},'Profane_Restoration lasts +{0.5}s.'],['cu8',2,'Thick_Tentacles','🐙',5,'',{ab:'tentacle',add:{hp:3}},'Tentacles +{3} life.'],['cu9',2,'Sharp_Ritual','🔪',5,'',{ab:'blade',add:{ch:.02}},'Ritual_Blade procs {2}% more often.'],
       ['cu10',3,'Call_of_Cthulhu','🐙',1,'',{unlock:'cthulhu'},'Unlocks Call_of_Cthulhu.'],['cu11',3,'Long_Tether','📏',5,'',{ab:'syphon',add:{range:10}},'Life_Tether reaches +{10}px.'],['cu12',3,'Madness','🌀',5,'',{m:{crit:1}},'+{1}% crit.'],
@@ -80,7 +80,7 @@ Object.assign(TREE7,{
     nudge:NUDGE7(['Blade_Rite','🗡️','more of a Slasher: he gets close with the dagger'],['Distant_Rite','🔮','more of a Shooter: he hangs back with void bolts'],['Zealot','🐂','more Reckless: he pushes in'],['Patient_Cult','🧱','more Careful: he waits it out']),perk:20},
   shoshi:{start:['trial','reboot','online'],
     talents:[
-      ['sh1',0,'Auto_Pistol','🔫',5,'',{m:{rangedDmg:6}},'Pistol +{6}% damage.'],['sh2',0,'Pistol_Whip','👊',5,'',{m:{meleeDmg:6}},'Pistol whips +{6}% damage.'],['sh3',0,'Laptop_Bag','💼',3,'',{m:{armor:1}},'+{1} armor.'],
+      ['sh1',0,'Auto_Pistol','🔫',5,'',{m:{rangedDmg:6}},'Pistol +{6}% damage.'],['sh2',0,'Pistol_Whip','👊',5,'',{m:{meleeDmg:4,rangedDmg:2}},'Pistol whips +{4}% damage and pistol shots +{2}%.'],['sh3',0,'Laptop_Bag','💼',3,'',{m:{armor:1}},'+{1} armor.'],
       ['sh4',1,'Ctrl_Z','⏪',1,'',{unlock:'undo'},'Unlocks Ctrl_Z.'],['sh5',1,'Ticket_Queue','🎫',5,'',{ab:'trial',add:{energy:1}},'Tech_Support gives +{1} more energy.'],['sh6',1,'Clean_Boot','🔄',3,'',{ab:'reboot',add:{heal:.01}},'Turn_It_Off_And_On heals +{1}% more.'],
       ['sh7',2,'Undo_History','📜',3,'sh4',{ab:'undo',add:{win:.5}},'Ctrl_Z reaches back +{0.5}s further.'],['sh8',2,'Fast_Reboot','⚡',5,'',{ab:'reboot',mul:{cd:-.05}},'Turn_It_Off_And_On cooldown {5}% shorter.'],['sh9',2,'Wifi','📶',5,'',{ab:'online',add:{auraAcc:1}},'Always_Online +{1} accuracy aura.'],
       ['sh10',3,'Dad_Mode','🧔',1,'',{unlock:'dad'},'Unlocks Dad_Mode.'],['sh11',3,'Life360','📍',5,'',{m:{move:4}},'+{4}% move speed.'],['sh12',3,'Debugger','🐞',5,'',{m:{crit:1}},'+{1}% crit.'],
@@ -92,7 +92,7 @@ Object.assign(TREE7,{
     nudge:NUDGE7(['Pistol_Whip','👊','more of a Slasher: he gets close'],['Remote','💻','more of a Shooter: he hangs back'],['Hotfix','🐂','more Reckless: he pushes in'],['Careful','🧱','more Careful: he hangs back with the team']),perk:20},
   bub:{start:['fanhammer','gravebite','undying'],
     talents:[
-      ['bu1',0,'Rusty_Pistol','🔫',5,'',{m:{rangedDmg:6}},'Pistol +{6}% damage.'],['bu2',0,'Arm_Swing','💪',5,'',{m:{meleeDmg:6}},'Arm swings +{6}% damage.'],['bu3',0,'Grave_Dirt','🪦',3,'',{m:{armor:1}},'+{1} armor.'],
+      ['bu1',0,'Rusty_Pistol','🔫',5,'',{m:{rangedDmg:6}},'Pistol +{6}% damage.'],['bu2',0,'Arm_Swing','💪',5,'',{m:{meleeDmg:4,lifesteal:1}},'Arm swings +{4}% damage and +{1}% lifesteal.'],['bu3',0,'Grave_Dirt','🪦',3,'',{m:{armor:1}},'+{1} armor.'],
       ['bu4',1,'Ode_To_Joy','🎶',1,'',{unlock:'ofrenda'},'Unlocks Ode_To_Joy.'],['bu5',1,'Fast_Hammer','🔨',5,'',{ab:'fanhammer',add:{shots:1}},'Fan_The_Hammer +{1} more shot.'],['bu6',1,'Big_Bite','🦷',3,'',{ab:'gravebite',add:{ls:.05}},'Grave_Bite heals {5}% more.'],
       ['bu7',2,'Joyful','😄',3,'bu4',{ab:'ofrenda',add:{dur:1}},'Ode_To_Joy lasts +{1}s.'],['bu8',2,'Hungry','🍖',5,'',{ab:'undying',add:{heal:.01}},'Undying_Appetite heals +{1}% more.'],['bu9',2,'Quick_Draw','⚡',5,'',{ab:'fanhammer',mul:{cd:-.05}},'Fan_The_Hammer cooldown {5}% shorter.'],
       ['bu10',3,'Bucket_Of_Scraps','🪣',1,'',{unlock:'sugarskull'},'Unlocks Bucket_Of_Scraps.'],['bu11',3,'Hard_to_Kill','💀',5,'',{m:{kbRes:6}},'+{6}% knockback resistance.'],['bu12',3,'Dead_Eye','👁️',5,'',{m:{crit:1}},'+{1}% crit.'],
