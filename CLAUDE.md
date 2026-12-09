@@ -20,8 +20,10 @@ Kyle (SeeKyle) is not a coder. Claude does all the coding. Don't portray Kyle as
 - crawl-dev branch = the source: crawl_src.js, crawl_ui.js, build_crawl.py (+ battler_data.json, crawl_atlas.json, parts/events.js), art scripts, and podscore/ (the Pod Rundown site template and notes).
 - To build: `python3 build_crawl.py` in the crawl-dev checkout makes crawl.js. Copy that to main, bump `crawl.js?v=` in index.html, add notes, and push main.
 
-## Talent trees (Warhound template, TREE7)
-- Build every hero's tree the Warhound way: nearly every talent works on the hero's own kit, at most 1-2 plain-stat talents, 3-4 talents that add a brand-new mechanic.
-- Full-point bonuses on only 7-9 of the 18 talents, and they should change how something works (not just more of the same stat).
-- No two talents in the same row give the same bonus, and a connected talent never repeats the one before it (run rowcheck.js and chaincheck.js).
-- Skill upgrades are written for each skill, not templated.
+## Talent trees (Warhound template, TREE7) - Kyle's ruling
+- 7-9 full-point bonuses per tree, with fewer on 3-point talents than on 5-point ones.
+- 3-4 plain-stat talents is fine, especially ones that give two small stats.
+- Most talents work on one skill, but some may split into two smaller effects that touch more than one skill (like Warhound's missile talents hitting both Primary_Directive and Missile_Barrage).
+- No repeated bonuses in a chain or in a tier column (run rowcheck.js and chaincheck.js).
+- At least 1-3 talents per tree add a new effect or something fun, even almost changing how a skill works.
+- Skill upgrades are written for each skill module choice. A few can be generic, but each skill choice needs its own different aspects, not copy-paste of the same tweaks.
