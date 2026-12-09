@@ -520,17 +520,35 @@ Object.assign(TREE7,{
       tw_tsunami:[['u_twt1','Long_Wave','🌊',5,{sk:'tw_tsunami',add:{T:.5}},'Tsunami lasts +{0.5}s.',[{sk:'tw_tsunami',add:{every:-.05}},'Relentless: it hits every 0.25s.']],['u_twt2','Crushing_Wave','💥',5,{sk:'tw_tsunami',add:{hits:.06}},'Tsunami hits {6}% harder.'],['u_twt3','Wide_Wave','🌊',3,{sk:'tw_tsunami',add:{r:6}},'Tsunami +{6}px wider.'],['u_twt4','Next_Wave','♻️',3,{sk:'tw_tsunami',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
       tw_kraken:[['u_twk1','Deep_Sleeper','🦑',5,{sk:'tw_kraken',add:{T:1}},'Kraken stays +{1}s.',[{sk:'tw_kraken',add:{every:-.15}},'Hungry: it slams every 0.65s.']],['u_twk2','Big_Tentacles','🐙',5,{sk:'tw_kraken',add:{hits:.06}},'Kraken hits {6}% harder.'],['u_twk3','Two_Krakens','🦑',3,{sk:'tw_kraken',add:{count:.34}},'At 3/3 a second kraken rises.'],['u_twk4','Quick_Rise','♻️',3,{sk:'tw_kraken',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
     nudge:NUDGE7(['Blade_Dancer','🗡️','more of a Slasher: he dives in with the sword'],['Wave_Rider','🌊','more distance: he picks his dashes'],['Tidal','🐂','more Reckless: he crashes into packs'],['Ebb','🧱','more Careful: he waits for the tide']),perk:20},
-  knight:{start:['charge','bash','oath'],
+  knight:{start:['charge','bash','oath'],   /* 0.12.718 rebuilt the Warhound way: every talent works his own kit */
     talents:[
-      ['kn1',0,'Crimson_Steel','🗡️',5,'',{m:{meleeDmg:6}},'Sword hits +{6}% damage.'],['kn2',0,'Tower_Shield','🛡️',5,'',{m:{armor:1}},'+{1} armor.'],['kn3',0,'Hard_Charge','🐎',3,'',{ab:'charge',add:{dist:10}},'Crimson_Charge goes +{10}px further.'],
-      ['kn4',1,'Shield_Wall','🧱',1,'',{unlock:'wall'},'Unlocks Shield_Wall (he blocks for allies behind him).'],['kn5',1,'Heavy_Bash','🔨',5,'',{ab:'bash',add:{stun:.1}},'Shield_Bash stuns +{0.1}s longer.'],['kn6',1,'Blood_Pact','🩸',3,'',{ab:'oath',add:{heal:.01}},'Blood_Oath heals +{1}% more.'],
-      ['kn7',2,'Stand_Firm','🪨',3,'kn4',{ab:'wall',add:{dur:.5}},'Shield_Wall lasts +{0.5}s.'],['kn8',2,'Trample','🐴',5,'',{ab:'charge',mul:{cd:-.05}},'Crimson_Charge cooldown {5}% shorter.'],['kn9',2,'Oathkeeper','⚔️',5,'',{ab:'oath',add:{dmg:.02}},'Blood_Oath +{2}% more damage.'],
-      ['kn10',3,'Leap_Strike','🦘',1,'',{unlock:'kleap'},'Unlocks Leap_Strike (jumps into a pack).'],['kn11',3,'Plate_Mail','🛡️',5,'',{m:{kbRes:6}},'+{6}% knockback resistance.'],['kn12',3,'Riposte','↩️',5,'',{m:{crit:1}},'+{1}% crit.'],
-      ['kn13',4,'High_Jump','⬆️',3,'kn10',{ab:'kleap',add:{stun:.2}},'Leap_Strike stuns +{0.2}s longer.'],['kn14',4,'Bulwark','🏰',5,'kn7',{ab:'wall',add:{dr:.03}},'Shield_Wall blocks {3}% more.'],['kn15',4,'Bloodlust','🧛',5,'',{m:{lifesteal:1}},'+{1}% lifesteal.'],
-      ['kn16',5,'Second_Wind','🌬️',5,'',{m:{enRegen:.2}},'+{0.2} energy a second.'],['kn17',5,'Crimson_Will','❤️',5,'',{m:{armor:1}},'+{1} armor again.'],['kn18',5,'Crater','💥',5,'kn13',{ab:'kleap',mul:{cd:-.06}},'Leap_Strike cooldown {6}% shorter.']],
+      ['kn1',0,'Crimson_Steel','🗡️',5,'',{m:{meleeDmg:6}},'Sword hits +{6}% damage.',[{ab:'bash',face:2},'Sword and board: Shield_Bash dice +2 sides.']],
+      ['kn2',0,'Tower_Shield','🛡️',5,'',{m:{armor:1,kbRes:2}},'+{1} armor and +{2}% knockback resistance.'],
+      ['kn3',0,'Hard_Charge','🐎',3,'',{ab:'charge',add:{dist:10}},'Crimson_Charge runs +{10}px further.'],
+      ['kn4',1,'Shield_Wall','🧱',1,'',{unlock:'wall'},'Unlocks Shield_Wall (he plants the shield and holds them off the friends behind him).'],
+      ['kn5',1,'Heavy_Bash','🔨',5,'',{ab:'bash',add:{stun:.1}},'Shield_Bash stuns +{0.1}s longer.',[{ab:'bash',add:{reach:8}},'Long arm: Shield_Bash reaches 8px further.']],
+      ['kn6',1,'Blood_Pact','🩸',3,'',{ab:'oath',add:{heal:.01}},'Blood_Oath kills heal +{1}% more.'],
+      ['kn7',2,'Stand_Firm','🪨',3,'kn4',{ab:'wall',add:{dur:.5}},'Shield_Wall holds +{0.5}s longer.',[{ab:'wall',add:{dr:.1}},'It blocks 10% more.']],
+      ['kn8',2,'Trample','🐴',5,'',{ab:'charge',mul:{cd:-.05}},'Crimson_Charge comes back {5}% sooner.',[{ab:'charge',add:{chargeStun:.5}},'Run them down: everything the charge hits is stunned 0.5s.']],
+      ['kn9',2,'Oathkeeper','⚔️',5,'',{ab:'oath',add:{dmg:.02}},'Blood_Oath gives +{2}% more damage.',[{ab:'oath',add:{under:.1}},'The oath kicks in sooner: under 60% (was 50%).']],
+      ['kn10',3,'Bulwark','🏰',5,'kn7',{ab:'wall',add:{r:6}},'Shield_Wall draws zombies from +{6}px further.',[{ab:'wall',add:{spikes:.3}},'Spiked shield: zombies that hit him behind the wall take 30% of it back.']],
+      ['kn11',3,'Leap_Strike','🦘',1,'',{unlock:'kleap'},'Unlocks Leap_Strike (he jumps into a pack and slams down).'],
+      ['kn12',3,'Riposte','↩️',5,'',{m:{crit:1,critMul:3}},'+{1}% crit and crits hit +{3}% harder.'],
+      ['kn13',4,'Iron_Charge','🐂',5,'',{ab:'charge',add:{kb:8}},'Crimson_Charge throws zombies +{8} further.'],
+      ['kn14',4,'High_Jump','⬆️',3,'kn11',{ab:'kleap',add:{stun:.2}},'Leap_Strike stuns +{0.2}s longer.',[{ab:'kleap',add:{splashR:8}},'Bigger crater: the landing splash hits 8px wider.']],
+      ['kn15',4,'Bloodlust','🧛',5,'',{m:{lifesteal:1}},'+{1}% lifesteal.',[{ab:'oath',add:{regen:.1}},'Blood calls: +0.1 more HP a second for every zombie near him.']],
+      ['kn16',5,'Second_Wind','🌬️',5,'',{m:{enRegen:.15,move:2}},'+{0.15} energy a second and +{2}% move speed.'],
+      ['kn17',5,'Crater','💥',5,'kn14',{ab:'kleap',mul:{cd:-.06}},'Leap_Strike comes back {6}% sooner.',[{ab:'kleap',face:2},'Leap_Strike dice +2 sides.']],
+      ['kn18',5,'Shield_Drill','🛡️',5,'',{ab:'bash',mul:{cd:-.06}},'Shield_Bash comes back {6}% sooner.']],
     skills:[{at:10,opts:['kn_chal','kn_cleave','kn_banner']},{at:25,opts:['kn_bulwark','kn_exec','kn_quake']}],ult:{at:30,opts:['kn_crusade','kn_avatar']},
-    ups:upsStd({kn_chal:['Stubborn','Iron_Will'],kn_cleave:['Wide_Swing','Heavy_Blade'],kn_banner:['Long_March','Rally'],kn_bulwark:['Hold_Fast','Shield_Brothers'],kn_exec:['Patience','Headsman'],kn_quake:['Aftershock','Seismic'],
-      kn_crusade:['Long_Crusade','Holy_Fire','Zeal','Call_to_Arms'],kn_avatar:['Blood_Tide','Red_Rage','Thick_Blood','Rebirth']}),
+    ups:{kn_chal:[['u_knc1','Stubborn','🛡️',5,{sk:'kn_chal',add:{T:.5}},'Challenge lasts +{0.5}s.',[{sk:'kn_chal',add:{'st.ar':3}},'Iron pride: +3 more armor.']],['u_knc2','Iron_Will','🪨',3,{sk:'kn_chal',add:{dr:.05}},'Challenge blocks {5}% more.']],
+      kn_cleave:[['u_knl1','Wide_Swing','⚔️',5,{sk:'kn_cleave',add:{r:4}},'Cleave +{4}px wider.',[{sk:'kn_cleave',add:{stun:.4}},'Rattled: everything it hits is stunned 0.4s.']],['u_knl2','Heavy_Blade','🗡️',3,{sk:'kn_cleave',add:{hits:.15}},'Cleave hits {15}% harder.']],
+      kn_banner:[['u_knb1','Long_March','🚩',5,{sk:'kn_banner',add:{T:1}},'Crimson_Banner flies +{1}s.',[{sk:'kn_banner',add:{'st.sp':.1}},'Charge!: the team gets +10% attack speed too.']],['u_knb2','Rally','📯',3,{sk:'kn_banner',add:{'st.dm':.03}},'Crimson_Banner +{3}% more damage.']],
+      kn_bulwark:[['u_knw1','Hold_Fast','🏰',5,{sk:'kn_bulwark',add:{T:.5}},'Bulwark lasts +{0.5}s.',[{sk:'kn_bulwark',add:{r:40}},'Shield brothers: it covers friends 40px further out.']],['u_knw2','Shield_Brothers','🛡️',3,{sk:'kn_bulwark',add:{dr:.05}},'Bulwark blocks {5}% more.']],
+      kn_exec:[['u_kne1','Patience','⏳',5,{sk:'kn_exec',add:{T:1}},'Execute lasts +{1}s.',[{sk:'kn_exec',add:{range:40}},'Long blade: he marks from 40px further.']],['u_kne2','Headsman','🩸',3,{sk:'kn_exec',add:{amp:.05}},'Execute +{5}% more damage taken.']],
+      kn_quake:[['u_knq1','Aftershock','💥',5,{sk:'kn_quake',add:{r:4}},'Shield_Quake +{4}px wider.',[{sk:'kn_quake',add:{stun:.4}},'Seismic: it stuns 0.4s longer.']],['u_knq2','Seismic','🌋',3,{sk:'kn_quake',add:{hits:.15}},'Shield_Quake hits {15}% harder.']],
+      kn_crusade:[['u_knx1','Long_Crusade','✝️',5,{sk:'kn_crusade',add:{T:1}},'Crusade lasts +{1}s.',[{sk:'kn_crusade',add:{hot:.1}},'Holy light: it heals the team another 10%.']],['u_knx2','Holy_Fire','🔥',5,{sk:'kn_crusade',add:{'st.dm':.04}},'Crusade +{4}% more damage.'],['u_knx3','Zeal','⚡',3,{sk:'kn_crusade',add:{'st.sp':.05}},'Crusade +{5}% more attack speed.'],['u_knx4','Call_to_Arms','♻️',3,{sk:'kn_crusade',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
+      kn_avatar:[['u_kna1','Blood_Tide','🩸',5,{sk:'kn_avatar',add:{T:1}},'Blood_Avatar lasts +{1}s.',[{sk:'kn_avatar',add:{'st.ls':5}},'Drink deep: +5% more lifesteal.']],['u_kna2','Red_Rage','💢',5,{sk:'kn_avatar',add:{'st.dm':.04}},'Blood_Avatar +{4}% more damage.'],['u_kna3','Thick_Blood','🛡️',3,{sk:'kn_avatar',add:{dr:.05}},'Blood_Avatar blocks {5}% more.'],['u_kna4','Rebirth','♻️',3,{sk:'kn_avatar',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
     nudge:NUDGE7(['Vanguard','🛡️','more of a Slasher: he holds the very front'],['Guardian','🧱','he stays back by the squishies'],['Berserk','🐂','more Reckless: he charges every pack'],['Steady','🧱','more Careful: he waits for good charges']),perk:20},
   soldier:{start:['frag','suppress','hardened'],
     talents:[
@@ -775,7 +793,7 @@ const FB7={
   /* Cheez: his bonuses live in his tree now (0.12.715) */
   /* Druid: her bonuses live in her tree now (0.12.716) */
   /* Tide_Warrior: his bonuses live in his tree now (0.12.717) */
-  /* Crimson_Knight */ kn1:[{m:{critMul:15}},'Crits +15% harder.'],kn2:[{m:{kbRes:15}},'+15% knockback resistance.'],kn5:[{ab:'bash',mul:{cd:-.15}},'Shield_Bash cooldown 15% shorter.'],kn8:[{ab:'charge',face:2},'Crimson_Charge dice +2 sides.'],kn9:[{ab:'oath',add:{regen:.2}},'Blood_Oath regen +0.2 more.'],kn14:[{ab:'wall',add:{r:15}},'Shield_Wall covers 15px more.'],kn15:[{m:{armor:2}},'+2 armor.'],
+  /* Knight: his bonuses live in his tree now (0.12.718) */
   /* Soldier */ so1:[{ab:'_ranged',mul:{reload:-.15}},'Reloads 15% faster.'],so5:[{ab:'frag',add:{stun:.5}},'Frag_Grenade stuns 0.5s longer.'],so8:[{ab:'frag',face:2},'Frag_Grenade dice +2 sides.'],so9:[{ab:'hardened',add:{under:.1}},'Battle_Hardened kicks in at 60% life (was 50%).'],so12:[{ab:'suppress',add:{slowT:1}},'Covering_Fire slows 1s longer.'],so14:[{m:{rangedSpd:10}},'+10% fire rate.'],so18:[{ab:'ammodrop',add:{dur:2}},'Ammo_Drop lasts 2s longer.'],
   /* Lumber_Jack: his bonuses live in his tree now */
   /* Yumi_Archer */ ar1:[{m:{critMul:15}},'Crits +15% harder.'],ar5:[{ab:'pin',mul:{cd:-.15}},'Pinning_Shot cooldown 15% shorter.'],ar8:[{ab:'wind',add:{far:-20}},'Wind_Reading kicks in 20px closer.'],ar9:[{ab:'pin',add:{mark:2}},'Pin marks last 2s longer.'],ar12:[{m:{acc:5}},'+5 accuracy.'],ar17:[{ab:'rapid',add:{shots:1}},'One Nocked fires 1 more arrow.'],ar18:[{ab:'rain',face:2},'Arrow_Rain dice +2 sides.'],
@@ -3155,7 +3173,7 @@ class Game{
     if(h.focus&&this.enemies.some(e=>!e.dead&&Math.abs(e.x-this.heroX(h))<22)){amt*=1.15;if(!(h.jitT>this.t)){h.jitT=this.t+2;h.wanderX=(h.wanderX||0)-6;}}   /* Focus Pills: jittery when something's on him; he backs off */   /* 0.12.257 (Kyle): Still IV: 15% less damage taken */   /* Liquid Courage: can't feel a thing (until he goes down or the stage ends) */
     if(h.capF&&h.capF.length)amt=capHook('hurt',this,h,from,amt);
     if(h.sakeB&&h.sakeB.vul)amt*=1+h.sakeB.vul;   /* 0.12.242 Drunken_Style: sloppy guard, takes more damage */
-    if(h.wallT>0)amt*=1-(h.wallDR||.6);   /* 0.12.180 Shield_Wall */
+    if(h.wallT>0){if(h.wallSpk>0&&from&&from.E&&!from.dead)this.hitEnemy(from,amt*h.wallSpk,h,{sure:1,quiet:1});amt*=1-(h.wallDR||.6);}   /* 0.12.718 Bulwark full bonus: spiked shield */   /* 0.12.180 Shield_Wall */
     if(h.key==='soldier'){const HB=(h.base.char.abilities||[]).find(a=>a.id==='hardened');if(HB&&h.hp<h.max*HB.under)amt*=1-HB.dr;}   /* 0.12.175 Battle_Hardened */
     if(this.heroes.some(o=>o.key==='shoshi'&&o.alive)){const L=h.dmgLog=h.dmgLog||[];L.push([this.t,amt]);while(L.length&&this.t-L[0][0]>4)L.shift();}   /* for Shoshi's Ctrl_Z */
     if(h.dadT>0)amt*=1-(h.dadDR||.4);   /* Shoshi's Dad_Mode */
@@ -4623,12 +4641,12 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       const hx=this.heroX(h),gy=h.gy||this.G;const lane=e=>e.gy!=null?e.gy:this.G;
       if(h.wallT>0){h.wallT-=dt;h.kbv=0;h.pauseT=Math.max(h.pauseT||0,.05);h.moving=false;{const fw=h.face||1,front=this.enemies.filter(e=>!e.dead&&!e.boss&&!e.fly&&(e.x-hx)*fw>0&&(e.x-hx)*fw<22&&Math.abs((e.gy!=null?e.gy:this.G)-(h.gy||this.G))<8);if(front.length){h.x+=fw*5*dt;h.wallDrag=.2;for(const e of front){const res=(e.E&&e.E.kbRes)||0;if(res<1)e.x+=fw*7*dt*(1-res);}}else if(h.wallDrag>0)h.wallDrag-=dt;}   /* 0.12.214 (Kyle): Shield_Wall drags forward, shoving the zombies on it back */for(const e of this.enemies)if(!e.dead&&!e.boss&&Math.abs(e.x-hx)<SW.r&&!(e.tauntT>0)){e.tauntT=.6;e.tauntBy=h;e.target=h;}if(h.wallT<=0){h.wallT=0;h.kbRes=h.kbRes0;}else return;}
       if(h.charge){const K=h.charge;const st=K.dir*CC.spd*dt;h.x+=st;K.gone+=Math.abs(st);h.pauseT=Math.max(h.pauseT||0,.05);h.moving=false;const nx=this.heroX(h);
-        for(const e of this.enemies){if(e.dead||e.fly||K.hit.has(e))continue;if(Math.abs(e.x-nx)<10&&Math.abs(lane(e)-K.gy)<7){K.hit.add(e);this.hitEnemy(e,this.rollDice(CC.dice)*(h.atk/h.base.atk)*(h.cryDmg||1),h,{sure:1});if(!e.dead&&!e.boss){e.kbv=CC.kb*(1-(e.E.kbRes||0));e.kbDir=K.dir;}}}
+        for(const e of this.enemies){if(e.dead||e.fly||K.hit.has(e))continue;if(Math.abs(e.x-nx)<10&&Math.abs(lane(e)-K.gy)<7){K.hit.add(e);this.hitEnemy(e,this.rollDice(CC.dice)*(h.atk/h.base.atk)*(h.cryDmg||1),h,{sure:1});if(!e.dead&&!e.boss){e.kbv=CC.kb*(1-(e.E.kbRes||0));e.kbDir=K.dir;if(CC.chargeStun)e.stun=Math.max(e.stun||0,CC.chargeStun);}}}
         if(K.gone>=K.dist||nx<6||nx>this.W-6){h.charge=null;h.animM=0;}return;}
       if(h.kleap){const L=h.kleap;L.t+=dt;h.pauseT=Math.max(h.pauseT||0,.05);h.moving=false;const u=Math.min(1,L.t/LS.T);h.x=L.x0+(L.x1-L.x0)*u;h.leapH=Math.sin(Math.PI*u)*34;
         if(u>=1){h.kleap=null;h.leapH=0;const tg=L.tg;this.fx.push({k:'ring',x:this.heroX(h)+L.dir*8,y:gy-2,t:0,r:16,c:'#ff5a5a'});this.ev('boom',{});this.shake=Math.max(this.shake||0,.3);
           if(tg&&!tg.dead){this.hitEnemy(tg,(this.rollDice(LS.dice)+(LS.flat||0))*(h.atk/h.base.atk)*(h.cryDmg||1),h,{sure:1});if(!tg.dead){tg.stun=Math.max(tg.stun||0,tg.boss?LS.stun*.4:LS.stun);this.text(tg.x,lane(tg)-26,'STUN','#ffe07a');}}
-          for(const e of this.enemies){if(e.dead||e===tg||e.fly)continue;if(Math.abs(e.x-(this.heroX(h)+L.dir*8))<16&&Math.abs(lane(e)-gy)<10)this.hitEnemy(e,this.rollDice(LS.splash)*(h.atk/h.base.atk),h,{sure:1});}}
+          for(const e of this.enemies){if(e.dead||e===tg||e.fly)continue;if(Math.abs(e.x-(this.heroX(h)+L.dir*8))<16+(LS.splashR||0)&&Math.abs(lane(e)-gy)<10)this.hitEnemy(e,this.rollDice(LS.splash)*(h.atk/h.base.atk),h,{sure:1});}}
         return;}
       const live=this.enemies.filter(e=>!e.dead&&!e.fly&&e.x>2&&e.x<this.W+2);const al=this.alive().filter(o=>o!==h&&!o.pet);
       const onMe=live.filter(e=>Math.abs(e.x-hx)<20&&Math.abs(lane(e)-gy)<10).length;
@@ -4648,7 +4666,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
           if(tg&&spendEnergy(h,SB.en,SB)){h.sbT=SB.cd*(1-(h.cdr||0));faceToward(h,tg.x,1);h.bash={t:0,T:.4};h.animM=.36;h.swingAnim='attack2';this.hitEnemy(tg,this.rollDice(SB.dice)*(h.atk/h.base.atk),h,{sure:1,kb:15});
             if(!tg.dead){tg.stun=Math.max(tg.stun||0,tg.boss?.5:SB.stun);if(tg.scrT>0)tg.scrT=0;this.text(tg.x,lane(tg)-26,why==='interrupt'?'INTERRUPTED':'STUN','#ffe07a');}this.ev('hit',{});h.abWhy='BASH: '+why;h.abWhyT=this.t+3;return;}}}
       if(SW&&h.swT<=0&&(h.en||0)>=SW.en){const save=al.some(o=>o.hp/o.max<allyHp&&Math.abs(this.heroX(o)-hx)<40&&live.filter(e=>Math.abs(e.x-this.heroX(o))<18).length>=2);
-        if((onMe>=(h.cap&&h.cap.kn_bastion?(T('aggr')>.6?1:2):3)||save)&&spendEnergy(h,SW.en,SW)){   /* 0.12.249 Crimson_Bastion: the wall hits back, so he plants it sooner (sooner still with Blind Aggression) */h.abWhy='SHIELD WALL: '+(save?'protecting an ally':'swarmed');h.abWhyT=this.t+3;h.swT=SW.cd*(1-(h.cdr||0));h.wallT=SW.dur;h.wallDR=SW.dr;h.kbRes0=h.kbRes;h.kbRes=1;this.fx.push({k:'ring',x:hx,y:gy-12,t:0,r:SW.r,c:'#ff8080'});this.ev('shout',{});Comms.bubble(this,h,Comms.pick(['To me!','Hold the line!','Behind my shield!','Come on, then!']),true);
+        if((onMe>=(h.cap&&h.cap.kn_bastion?(T('aggr')>.6?1:2):3)||save)&&spendEnergy(h,SW.en,SW)){   /* 0.12.249 Crimson_Bastion: the wall hits back, so he plants it sooner (sooner still with Blind Aggression) */h.abWhy='SHIELD WALL: '+(save?'protecting an ally':'swarmed');h.abWhyT=this.t+3;h.swT=SW.cd*(1-(h.cdr||0));h.wallT=SW.dur;h.wallDR=SW.dr;h.wallSpk=SW.spikes||0;h.kbRes0=h.kbRes;h.kbRes=1;this.fx.push({k:'ring',x:hx,y:gy-12,t:0,r:SW.r,c:'#ff8080'});this.ev('shout',{});Comms.bubble(this,h,Comms.pick(['To me!','Hold the line!','Behind my shield!','Come on, then!']),true);
           for(const e of live)if(!e.boss&&Math.abs(e.x-hx)<SW.r){e.tauntT=SW.dur;e.tauntBy=h;e.target=h;}return;}}
       // Leap_Strike
       if(LS&&h.lsT<=0&&(h.en||0)>=LS.en&&!shaky){let tg=null;for(const o of al){if(o.hp/o.max>=leapHp)continue;const ox=this.heroX(o);const m=live.filter(e=>Math.abs(e.x-ox)<16).sort((a,b)=>Math.abs(a.x-ox)-Math.abs(b.x-ox))[0];if(m&&Math.abs(m.x-hx)>=LS.min&&Math.abs(m.x-hx)<=LS.max){tg=m;break;}}
@@ -6304,7 +6322,7 @@ const Save={
   pinHash(p,pin){return String(strHash('crypt:'+p+':'+pin+':pod'));},
 };
 const SAVE_EPOCH=2;   // 0.12.1: runs reset when the roster was cut to two heroes   // bump only for a change so big that runs in progress can't be carried over (hero levels still stay)
-const T7_REV={seekyle:703,lumberjack:707,eng:708,teeg:711,broodbot:712,jp:713,edward:714,cheez:715,druid:716,chibi:717};   /* 0.12.707: bump a hero here when his tree is rebuilt */
+const T7_REV={seekyle:703,lumberjack:707,eng:708,teeg:711,broodbot:712,jp:713,edward:714,cheez:715,druid:716,chibi:717,knight:718};   /* 0.12.707: bump a hero here when his tree is rebuilt */
 function migrateSlot(slot,player){
   for(const [k,rv] of Object.entries(T7_REV)){const H=slot.heroes&&slot.heroes[k];if(!H)continue;if(k==='seekyle'&&H.ks703&&!H.t7rev)H.t7rev=703;if(H.t7rev!==rv){H.t7rev=rv;if(H.treeV===9){H.treeV=0;treeInit(H);}}}   /* rebuilt trees give their talent points back once */
   if(!slot.reset689){slot.reset689=1;slot.supReset459=1;slot.upgHalf471=1;   /* 0.12.690 (Kyle): one-time reset for the blueprint camp. Hero levels, talents, gear and Lucky Dice stay. */
