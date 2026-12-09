@@ -3243,7 +3243,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
       setTimeoutSafe(this,.15+i*.15,()=>{this.pools.push({x0:x-w,x1:x+w,gy,dz:4.5,t:6,fire:6,seed:Math.random()*99,safe:1,src:h,nap:r,per:1});this.fx.push({k:'puff',x,y:gy-4,t:0,life:.5,s:1.4,raw:1});});d+=2*w+4+this.rng()*12;}
     this.text(hx,gy-50,'NAPALM','#ff8a2a');}
   r7Flame(h,mt,dt,C){const FL=C.melee.flame,F=FL.fuel,r=h.t7r||(()=>0);const max=F.max+10*r('w6');if(h.fuel==null)h.fuel=max;if(h.fuelR>0)return false;
-    h.fuelIdle=0;const dir=mt.x>=h.x?1:-1;h.face=dir;if(this.t-(h.flLast||-9)>1){h.flN=(h.flN||0)+1;if(h.flN%3===0&&r('w11'))this.r7Napalm(h);}h.flLast=this.t;h.flaming=.2;   /* a new stream = he'd stopped for 1s+ */h.fuel-=Math.max(5,F.drain-2*r('w16'))*dt;
+    h.fuelIdle=0;const dir=mt.x>=h.x?1:-1;h.face=dir;if(this.t-(h.flLast||-9)>1){h.flN=(h.flN||0)+1;h.flRun=0;if(h.flN%3===0&&r('w11')){this.r7Napalm(h);h.flRun=0;}}else{h.flRun=(h.flRun||0)+dt;if(h.flRun>=3&&r('w11')){h.flRun=0;this.r7Napalm(h);}}h.flLast=this.t;   /* 0.12.683 (Kyle): every 3rd time he opens up, or every 3s of nonstop fire */h.flaming=.2;   /* a new stream = he'd stopped for 1s+ */h.fuel-=Math.max(5,F.drain-2*r('w16'))*dt;
     const spd=1+((h.meleeSpd||1)-1)/2+(h.odB||0)/2;const tick=F.tick/(spd*(1+.1*r('w8')));h.flT=(h.flT||0)+dt;
     if((h.flFx||0)<=0){h.flFx=.12;this.fx.push({k:'flame',x:h.x+dir*12,gy:h.gy!=null?h.gy:this.G,dir,len:FL.len,w0:FL.w0,w1:FL.w1,t:0,life:.3,raw:1,src:h});if(this.rng()<.3)this.ev('whoosh',{});}h.flFx-=dt;
     while(h.flT>=tick){h.flT-=tick;const gy=h.gy!=null?h.gy:this.G,x0=h.x+dir*12,RL=FL.len*1.2,mul=(h.atk/h.base.atk)*h.rangedDmg*(h.cryDmg||1);
@@ -7136,7 +7136,7 @@ function t7Txt(k,id,cur){const D=TREE7[k];const n=t7Node(k,id);if(!n)return '';c
   w8:()=>`Fuel_Potency: the flamethrower ticks ${s(10,'%')} faster (base every 0.6s).`,
   w9:()=>`Arc_Surge lasts +${s(1,'s')} longer.`+F('While Arc_Surge is on, 20% of melee damage done to him arcs back into the attacker.'),
   w10:()=>`Every missile has a ${s(10,'%')} chance to leave Burning Earth: the blast spot burns for 3s, and anything standing in it keeps a burn going (3% of its max life a second, lasting 5s).`,
-  w11:()=>`Napalm: every third time he opens up with the flamethrower, it spews oil out ahead of him in a couple of long puddles (20-250 px out). The flames light them, burning anything standing in them for 1d3 +${s(1)} a second. His allies are safe in it (unless Hardcore is on).`,
+  w11:()=>`Napalm: every third time he opens up with the flamethrower (or every 3s he keeps it going), it spews oil out ahead of him in a couple of long puddles (20-250 px out). The flames light them, burning anything standing in them for 1d3 +${s(1)} a second. His allies are safe in it (unless Hardcore is on).`,
   w12:()=>`Defensive_Protocol: while Nano-Tech_Repair_Bots run he takes ${tot(20,3,'%')} less damage (base 20%).`,
   w13:()=>`Bombardier: Missile_Barrage's cooldown is ${s(5,'%')} shorter.`+F('+1 die on every missile\'s damage.'),
   w14:()=>`Targeted_Laser sweeps +${s(20)} px further.`+F('The laser beam is two lanes deep, so it burns the lane behind its target too.'),
