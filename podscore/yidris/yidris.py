@@ -86,7 +86,7 @@ DECK = [
  "Rogue's Passage",
  "Exotic Orchard",
  "Twilight Mire",
- "Tainted Wood",
+ "Temple of Malady",
  "Choked Estuary",
  "Hidden Volcano",
  "Hidden Nursery",
