@@ -2975,7 +2975,7 @@ class Game{
         if(K){const P=this.run.pity=this.run.pity||{},q=P[K.key]=P[K.key]||{food:0,water:0};const boost=((this.mods&&this.mods.supply)||1)*PK.s*(1+(K.luck||0)/170)*(1+[0,.25,.5][upgT(this.run,'forage')||0]);const kp=insP(K);   /* 0.12.104 Forager / Rain Catcher / Lucky Looter */
           for(const kind of ['food','water']){const ch=Math.min(1,(.0085+.00105*q[kind])*boost*m*   /* 0.12.394 (Kyle): a little lower again (was 1% + 0.125% a miss) */   /* 0.12.344 (Kyle): halved again: 1% + 0.125% a miss (was 2% + 0.25%) */   /* 0.12.140 (Kyle: too much food and water): 1.2% + 0.15% a miss (was 2% + 0.3%) */((hasIP(K,'forager')&&kind==='food')||(hasIP(K,'raincatch')&&kind==='water')?2.5:hasPerk(K,'looter')?1.8:1));if(this.rng()<ch){q[kind]=0;this.loot.push({kind,x:e.x+(this.rng()*10-5),gy:e.gy,amt:1,t:0});}else q[kind]++;}}
         else if(m>1&&this.rng()<.0125*m)this.loot.push({kind:this.rng()<.5?'water':'food',x:e.x+(this.rng()*10-5),gy:e.gy,amt:1,t:0});
-        if(this.rng()<.04*m*((this.mods&&this.mods.parts)||1)*PK.p)this.loot.push({kind:'parts',x:e.x+(this.rng()*10-5),gy:e.gy,amt:1+(this.rng()<.5?1:0),t:0});}
+        if(this.rng()<.04*m*((this.mods&&this.mods.parts)||1)*PK.p*(1+TOOLSHED[(!this.demo&&this.run&&upgT(this.run,'yard'))||0]))this.loot.push({kind:'parts',x:e.x+(this.rng()*10-5),gy:e.gy,amt:1+(this.rng()<.5?1:0),t:0});}
       if(!this.demo&&(e.boss||e.elite)&&this.rng()<(e.boss?.25:.04))this.gainMed(e.x,(e.gy||this.G)-40);   /* 0.12.296 med supplies off elites and bosses */
       if(!this.demo&&this.rng()<(e.boss?.08:e.elite?.02:.0015))this.loot.push({kind:'lucky',x:e.x+(this.rng()*10-5),gy:e.gy,amt:1,t:0});   /* 0.12.281 Lucky Die: very rare */
 }
@@ -5956,7 +5956,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(car&&sp!=='scavenger'&&this.rng()<Math.min(.4,.14+.004*luck+.1*tech+.05*perc)){got=1;if(this.rng()<.6)this.gainParts(h,o);else this.gainSupply(h,o);}
       else if(!car&&sp!=='herbalist'&&(h.herbs||0)<1&&this.rng()<Math.min(.38,.12+.005*luck+.12*perc)){h.herbs=1;pop();got=1;Comms.bubble(this,h,pick(['Huh, an herb.','Is this one edible?','Found something green.']));}}
     if(!got){this.failAct(h);this.fx.push({k:'poof',x:o.x,y:(LANES[o.lanes[0]])-10,t:0});Comms.bubble(this,h,pick(['Nothing.','Empty.','Just dirt.','Picked clean.']));}}
-  gainParts(h,o){if(this.rng()<2/3)return;   /* 0.12.456 (Kyle): half as often again */
+  gainParts(h,o){if(this.rng()>=(1/3)*(1+TOOLSHED[(this.run&&!this.demo&&upgT(this.run,'yard'))||0]))return;   /* 0.12.721 Tool Shed: more parts from breaking stuff down */   /* 0.12.456 (Kyle): half as often again */
     if(this.rng()<.35){this.stageMeds=(this.stageMeds||0)+1;this.text(o?o.x:h.x,(o?LANES[o.lanes[0]]:this.G)-30,'+1 MEDICINE','#ff9ad0');return;}   /* 0.12.467: sometimes it's a 💊 Medicine instead */   /* 0.12.394 (Kyle): spare parts come up a third less often everywhere */
 const n=1+(this.rng()<.5?1:0);this.stageParts=(this.stageParts||0)+n;this.text(o?o.x:h.x,(o?LANES[o.lanes[0]]:this.G)-30,'+'+n+' PARTS','#c8d0d8');if(h)Comms.bubble(this,h,Comms.pick(['Spare parts!','Useful bits.','Gears and wire!']));}
   gainSupply(h,o){if(this.rng()<.15)return;   /* 0.12.394 (Kyle): food/water from searching a little less often */
@@ -6431,6 +6431,7 @@ const ZOMBIE_HP_ADD=5;const ENEMY_DMG=1.4;const ENEMY_HP=.75;   /* 0.12.674 (Kyl
 function tuneAt(T,lv){const q=Math.max(0,Math.min(1,(lv-5)/30))*(T.length-1),i=Math.min(T.length-2,Math.floor(q));return T[i]+(T[i+1]-T[i])*(q-i);}   /* values at hero level 5 .. 35, evenly spaced */
 const HERO_TUNE={painter:[.42,.46,.55],gambler:[.88,.76,.7],falconer:[.9,.95,1],teeg:[1,1,.66]};   /* 0.12.679 (Kyle): the 5 newest heroes brought down into the same range as the 5 first heroes (sim, early/mid/late) */
 const HERO_DMG={broodbot:.5,bub:.54,seekyle:.55,teeg:.62,cheez:.6,edward:.6,knight:.6,soldier:.62,shoshi:.95,jp:.48,chibi:.58,archer:.64,painter:.41,gambler:.43,falconer:.4,flannel:.72,alchemist:.5,druid:.50,eng:.37,lumberjack:.61,robot:.46,cultist:.36};
+const TOOLSHED=[0,.25,.5,.75];   /* 0.12.721 (Kyle): Tool Shed parts-find bonus per tier */
 const CAMP_UPG={
   water:{name:'Water Station',icon:'🚰',tiers:[100,175,250],txt:t=>['1 water each time you get back.','1 water each time you get back, and a 50% chance one thirsty unit gets a free drink.','Both of those, and clean water: each water lowers Thirst by 2 tiers instead of 1.'][t-1]}   /* 0.12.688 (Kyle): Rain Barrels + Water Filtration + Water Purifier in one */,
   triage:{name:'Triage Station',icon:'🩺',tiers:[125,200,300],txt:t=>`Build a Medkit (${TRIAGE.med[t-1]} spare parts), a Defibrillator (${TRIAGE.defib[t-1]}) or, with the Warhound on the team, a Battery for him (${TRIAGE.bat[t-1]}) for a unit to carry into the next stage. ${t>=3?'Up to 2 builds':'1 build'} per camp.`},
@@ -6446,7 +6447,7 @@ const CAMP_UPG={
   jukebox:{name:'Old Jukebox',icon:'🎵',tiers:[60,125],txt:t=>['Music round the fire: +2 Steady (less panic), and heroes need to lose 60% of their life in 3s to be staggered (was 50%).','+3 Steady, staggers need 70% and only stun 2s, and staggered heroes take 25% less damage.'][t-1]},
   shrine:{name:'Lucky Shrine',icon:'🍀',tiers:[100,200],txt:t=>`+${[10,20][t-1]} Luck for everyone (better odds searching, defusing and on rare finds).`},
   board:{name:'Bounty Board',icon:'📌',tiers:[100,175,275],txt:t=>`Gold piles are worth ${[25,50,75][t-1]}% more.`},
-  yard:{name:'Scrap Yard',icon:'⚙️',tiers:[100,175],txt:t=>`+${[2,4][t-1]} spare parts each time you get back.`},   /* 0.12.720 (Kyle): better (was 1) */
+  yard:{name:'Tool Shed',icon:'🧰',tiers:[100,175,275],txt:t=>['Pry bars, saws and bolt cutters for breaking stuff down: spare parts turn up 25% more often (searching and off zombies).','Spare parts turn up 50% more often, and +1 spare part each time you get back.','Spare parts turn up 75% more often, and +2 spare parts each time you get back.'][t-1]},   /* 0.12.721 (Kyle): Scrap Yard became the Tool Shed */
   lamp:{name:"Scavenger's Lamp",icon:'🔦',tiers:[100,175],txt:t=>`Searching takes ${[35,55][t-1]}% less time.`},
   kennel:{name:'Guard Dog Kennel',icon:'🐕',tiers:[100,160,240,360,520,720],   /* 0.12.582 (Kyle): cheaper */txt:t=>['A guard dog (random breed, each with its own temperament) joins every stage. Dog stats: 60 life · heals 5% of its life every 5s · 10% dodge · 100% bite. Anyone can stop to pet it (1.75s, no zombies near): heals it 10% right away and 15% more over 5s. If it goes down, the kennel sends a new one 30s later (26 / 22 / 18 / 15 / 12s at higher tiers). Eats 2 food and 2 water every camp (less as the Kennel grows: 1.5 at tier III, 1 at tier V).',
   'Dog stats: 75 life · 12.5% dodge · 105% bite · a new dog in 26s, a little quicker.',
@@ -7003,7 +7004,7 @@ function campArrive(s,run){if(run.campAt===run.stage)return [];run.campAt=run.st
   if(upgT(run,'kennel')){const kc=[2,2,1.5,1.5,1,1][upgT(run,'kennel')-1]||1;const f0=run.food||0,w0=run.water||0;run.food=Math.max(0,Math.round((f0-kc)*2)/2);run.water=Math.max(0,Math.round((w0-kc)*2)/2);   /* 0.12.456 (Kyle): 2 food + 2 water a camp, down to 1 + 1 */log.push(`🐕 Feeding the doggos: -${f0-run.food} food, -${w0-run.water} water`);}   /* 0.12.204 (Kyle): the kennel eats 0.5 food and 0.5 water every camp */
   if(run.evPerm&&run.evPerm.partsCamp){s.parts+=Math.ceil(run.evPerm.partsCamp/2);log.push(`🚚 Convoy fuel: +${run.evPerm.partsCamp} spare parts`);}   /* 0.12.325 event */
   if(upgT(run,'medcab')>=2){s.meds=(s.meds||0)+1;log.push('💊 Medicine Cabinet: +1 medicine');}   /* 0.12.467 */
-  const y=[0,2,4][upgT(run,'yard')||0];if(y){s.parts+=y;log.push(`⚙️ Scrap Yard: +${y} spare part${y>1?'s':''}`);}   /* 0.12.456 halved */
+  const y=[0,0,1,2][upgT(run,'yard')||0];if(y){s.parts+=y;log.push(`🧰 Tool Shed: +${y} spare part${y>1?'s':''}`);}   /* 0.12.456 halved */
   const w=upgT(run,'water');if(w>=2&&hungry.length&&Math.random()<.5){const th=hungry.filter(k=>run.heroes[k].thirst>0);const k=th[Math.floor(Math.random()*th.length)];if(k){run.heroes[k].thirst=Math.max(0,run.heroes[k].thirst-1);log.push(`💧 Water Station gave ${heroDef(k).name} a drink`);}}
   const cb=upgT(run,'cots');if(cb){for(const k of run.team){const hv=run.heroes[k];if(!hv.dead){hv.hpf=Math.min(1,(hv.hpf==null?1:hv.hpf)+[.25,.5,1][cb-1]);if(cb>=2&&hv.inj&&!MECH_KEYS.has(k)){for(const x of hv.inj)if(!x.fresh)x.st--;hv.inj=hv.inj.filter(x=>x.st>0);}}}log.push(cb>=3?'🛏️ Med Cots: everyone back to full HP, injuries heal faster':`🛏️ Med Cots: everyone +${[25,50][cb-1]}% HP${cb>=2?', injuries heal faster':''}`);}
   bpOf(run);for(const x of campDay(s,run))log.push(x);   /* 0.12.689 missions + Trade Fair run on Days */
