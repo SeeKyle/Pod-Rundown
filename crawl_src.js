@@ -273,7 +273,7 @@ Object.assign(TREE7,{
       ['ks6',1,'Family_Meal','🍲',1,'',{unlock:'orderup'},'Unlocks Family_Meal (a camp stove that serves hot plates to whoever is hurt most).'],
       ['ks7',2,'Alpha_Howl','🌕',3,'ks4',{ab:'wolfout',add:{tagArmor:.03}},'Leif\'s tags knock off +{3}% more armor.',[{ab:'wolfout',add:{howlFear:1.5}},'When the boys howl, zombies within 120px of Dad run in fear for 1.5s.']],
       ['ks8',2,'Encore','🎶',5,'ks5',{ab:'beatbox',add:{spd:.02}},'Friends on the beat swing +{2}% faster.',[{ab:'beatbox',add:{dropHeal:.03}},'Every BASS DROP also heals friends in range 3% of their life.']],
-      ['ks9',2,'Big_Portions','🥘',3,'ks6',{ab:'orderup',add:{dur:1}},'Family_Meal cooks +{1}s longer.',[{ab:'orderup',add:{en2:4}},'Each plate gives 4 more energy.']],
+      ['ks9',2,'Big_Portions','🥘',3,'ks6',{ab:'orderup',add:{dur:1}},'Family_Meal cooks +{1}s longer.',[{ab:'orderup',add:{spicy:.15}},'Extra spicy: every plate also gives +15% attack and move speed for 4s.']],
       ['ks10',3,'Everyone_Come_Together','🤝',1,'',{unlock:'together'},'Unlocks Everyone, Come Together (the meetup circle).'],
       ['ks11',3,'Dad_Jokes','😂',5,'',{ab:'heartdad',mul:{cd:-.06}},'Heart_Warrior_Dad comes back {6}% sooner.',[{ab:'heartdad',add:{roar:1}},'DAD ROAR: when it kicks in, zombies within 80px get knocked back and stunned 1s.']],
       ['ks12',3,'Thick_Skin','🧥',5,'',{m:{armor:1}},'+{1} armor.',[{ab:'heartdad',add:{armor:4}},'Heart_Warrior_Dad gives 4 more armor.']],
@@ -3689,7 +3689,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
       const ins=heroes.filter(o=>o.alive&&inZ(o)).slice(0,A.max);for(const o of this.heroes)if(o.alive&&!ins.includes(o))o.meetMv=A.mvOut||.25;   /* 0.12.337 (Kyle): everyone NOT in the circle moves 25% faster */
       const b=A.per*ins.length;for(const o of ins){o.zoneB=b;const F=new Set(Object.values(CD_KEY));for(const f of F)if(o[f]>0)o[f]-=dt*b;}Z.n=ins.length;}}
     if(this.stoves&&this.stoves.length){for(const S of this.stoves){S.t+=dt;S.x-=scroll*dt;S.n+=dt;if(S.n>=S.A.every){S.n=0;const o=this.alive().filter(q=>!q.pet&&fleshy(q)&&Math.abs(this.heroX(q)-S.x)<S.A.r).sort((p,q)=>p.hp/p.max-q.hp/q.max)[0];
-        if(o){this.healHero(o,o.max*S.A.heal,true,S.owner);o.en=Math.min(o.enMax||100,(o.en||0)+S.A.en2);this.fx.push({k:'plate',x0:S.x,y0:S.gy-8,x1:this.heroX(o),y1:(o.gy||this.G)-16,t:0,life:.45,raw:1});}}}
+        if(o){this.healHero(o,o.max*S.A.heal,true,S.owner);if(S.A.spicy){tbuff(o,{sp:S.A.spicy,mv:S.A.spicy},4);this.text(this.heroX(o),(o.gy||this.G)-40,'SPICY!','#ff5a2a');}o.en=Math.min(o.enMax||100,(o.en||0)+S.A.en2);this.fx.push({k:'plate',x0:S.x,y0:S.gy-8,x1:this.heroX(o),y1:(o.gy||this.G)-16,t:0,life:.45,raw:1});}}}
       this.stoves=this.stoves.filter(S=>S.t<S.A.dur&&S.x>-20);}
     if(this.kids&&this.kids.length){for(const K of this.kids){const A=K.A;K.t+=dt;K.at+=dt;K.x-=scroll*dt;const spd=A.spd;
         if(K.st==='in'){K.x+=spd*dt;K.anim='run';if(K.x>=30+(K.who==='leon'?0:14)){K.st='howl';K.ht=0;}}

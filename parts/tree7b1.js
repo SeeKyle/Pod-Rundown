@@ -90,7 +90,7 @@ Object.assign(TREE7,{
       ['ks6',1,'Family_Meal','🍲',1,'',{unlock:'orderup'},'Unlocks Family_Meal (a camp stove that serves hot plates to whoever is hurt most).'],
       ['ks7',2,'Alpha_Howl','🌕',3,'ks4',{ab:'wolfout',add:{tagArmor:.03}},'Leif\'s tags knock off +{3}% more armor.',[{ab:'wolfout',add:{howlFear:1.5}},'When the boys howl, zombies within 120px of Dad run in fear for 1.5s.']],
       ['ks8',2,'Encore','🎶',5,'ks5',{ab:'beatbox',add:{spd:.02}},'Friends on the beat swing +{2}% faster.',[{ab:'beatbox',add:{dropHeal:.03}},'Every BASS DROP also heals friends in range 3% of their life.']],
-      ['ks9',2,'Big_Portions','🥘',3,'ks6',{ab:'orderup',add:{dur:1}},'Family_Meal cooks +{1}s longer.',[{ab:'orderup',add:{en2:4}},'Each plate gives 4 more energy.']],
+      ['ks9',2,'Big_Portions','🥘',3,'ks6',{ab:'orderup',add:{dur:1}},'Family_Meal cooks +{1}s longer.',[{ab:'orderup',add:{spicy:.15}},'Extra spicy: every plate also gives +15% attack and move speed for 4s.']],
       ['ks10',3,'Everyone_Come_Together','🤝',1,'',{unlock:'together'},'Unlocks Everyone, Come Together (the meetup circle).'],
       ['ks11',3,'Dad_Jokes','😂',5,'',{ab:'heartdad',mul:{cd:-.06}},'Heart_Warrior_Dad comes back {6}% sooner.',[{ab:'heartdad',add:{roar:1}},'DAD ROAR: when it kicks in, zombies within 80px get knocked back and stunned 1s.']],
       ['ks12',3,'Thick_Skin','🧥',5,'',{m:{armor:1}},'+{1} armor.',[{ab:'heartdad',add:{armor:4}},'Heart_Warrior_Dad gives 4 more armor.']],
