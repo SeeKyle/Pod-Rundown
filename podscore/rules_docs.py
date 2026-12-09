@@ -106,6 +106,12 @@ TAGGING NOTES
   - Cost reducers: ramp(amount, mv, boost=True). A reducer for one card type = scale it.
   - Lands: land(extra colors, deck colors C, entry 'U'/'T'/chance untapped). Snow-Covered basics are basics.
   - Cheat on a COMMANDER moves to Consistency (see 04). odds=0.5 when an opponent picks.
+  - 0.12.716 Cheat boost (read off the card text): a card pulled from the LIBRARY (cascade, discover, reveal/look at the top, hideaway)
+    also adds Cards +0.4 (a free card); a CREATURE it drops into play adds Threats +0.12 x its average MV (max 1.25; half for cascade/discover
+    that can hit any spell). Both x its odds; an engine counts 1.5x; second-life/rebound copies x0.6. Cheats from hand only get the body.
+  - 0.12.726 Rebuild (Kyle): a cheat that puts CREATURE cards from the library (off the top, or searched) straight into play also helps
+    you come back after a board wipe: Survival +0.25 x its odds, 1.5x if it can grab two or more creatures, 1.5x again for an engine.
+    Cascade/discover and cheats from hand don't count.
 
 DECK-LEVEL CHECKS (Mana)
   - Land count: 36+ lands, or 33+ with 12+ ramp cards: +0.5. Under 33 lands: -0.5.

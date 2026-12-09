@@ -6,7 +6,7 @@ from math import comb
 from plan_tags import tags as plan_tags, RULES as PLAN_RULES, CT as CT_, PLAN_STAT, groups as syn_groups
 PT = json.load(open('/home/claude/podscore2/pt.json'))
 
-DECKS = ['grim', 'thing', 'mathas', 'marina', 'mech', 'kotis', 'joel', 'turtle', 'kykar', 'weather', 'blood', 'dragons', 'korvold', 'felothar', 'thranduil', 'vile', 'depala', 'mothman', 'casino', 'scare', 'modular', 'family', 'spider', 'zurgo', 'eddie_vivi', 'eddie_bruce', 'eddie_cloud', 'eddie_kasla', 'eddie_splinter', 'eddie_miles', 'eddie_narset', 'robots2', 'kenzie_trostani', 'kenzie_thalia', 'kenzie_bumble']
+DECKS = ['grim', 'thing', 'mathas', 'marina', 'mech', 'kotis', 'joel', 'turtle', 'kykar', 'weather', 'blood', 'dragons', 'korvold', 'felothar', 'thranduil', 'vile', 'depala', 'mothman', 'casino', 'scare', 'modular', 'family', 'spider', 'zurgo', 'eddie_vivi', 'eddie_bruce', 'eddie_cloud', 'eddie_kasla', 'eddie_splinter', 'eddie_miles', 'eddie_narset', 'robots2', 'kenzie_trostani', 'kenzie_thalia', 'kenzie_bumble', 'yidris']
 BASICS = {'Plains', 'Island', 'Swamp', 'Mountain', 'Forest', 'Snow-Covered Plains', 'Snow-Covered Island', 'Snow-Covered Swamp', 'Snow-Covered Mountain', 'Snow-Covered Forest'}
 STAT_NAME = {'mana': 'Mana', 'cards': 'Cards', 'consistency': 'Consistency', 'threats': 'Threats',
              'finish': 'Finish', 'reach': 'Reach', 'interaction': 'Interaction', 'survival': 'Survival',
@@ -103,6 +103,40 @@ def score_deck(key, info):
         c['secret'] = c['name'] in M.get('secret', [])
         bounce = any('bounce land' in e['label'] for e in c['entries'])
         c['is_land'] = c['type'] == 'Land' or bounce
+    # 0.12.716 (Kyle) CHEAT BOOST: a cheat used to count only the mana it saves. Now, read off the card's text, it also counts what it
+    # really gets you, like Gilgamesh's free Equipment: a card pulled from the LIBRARY (cascade, discover, "reveal/look at the top",
+    # hideaway) is a free card (Cards), and a CREATURE it drops into play is a body on the board (Threats, from the average MV it hits).
+    # Cards from hand (Sneak Attack, Kodama) only get the body. Both scale with its odds; an engine (every turn) counts 1.5x.
+    import re as _re
+    _LIB = _re.compile(r"cascade|discover|top (?:\w+ )?cards? of (?:your|their|that player's|target opponent's) library|reveal the top|look at the top|hideaway|exile cards from the top|from among (?:them|those cards|the revealed cards)", _re.I)
+    _CRE = _re.compile(r"creature card|creature cards|put (?:a|up to \w+|two) creature|cascade|discover", _re.I)
+    _CRE2 = _re.compile(r"creature card|creature cards|put (?:a|up to \w+|two) creature", _re.I)
+    _TOPLIB = _re.compile(r"top (?:\w+ )?cards? of (?:your|their|that player's|target opponent's) library|reveal the top|look at the top|reveal cards from the top|exile cards from the top|search your library", _re.I)
+    _TWO = _re.compile(r"two creature|up to two creature|two of them|each of up to two|put two|those two|choose two|entwine|X creature cards|creature cards of the chosen type|Council's dilemma", _re.I)
+    for c in cards:
+        if c['is_land'] and not any(e.get('kind') == 'cheat' for e in c['entries']):
+            continue
+        tx = CT_.get(c['name'], '')
+        add = []
+        for e in c['entries']:
+            if e.get('kind') != 'cheat' or e.get('boosted'):
+                continue
+            e['boosted'] = 1
+            o = e.get('odds', 1.0); eg = 1.5 if e.get('eng') else 1.0; avg = e.get('avg', 3)
+            if 'Second Life' in e['label'] or 'Rebound' in e['label']:
+                o *= 0.6
+            if _LIB.search(tx):
+                add.append(dict(stat='cards', pts=round(0.4 * o * eg, 3), label=f"Cheat boost: a free card off the library{' every turn' if e.get('eng') else ''}", kind='cheatcard'))
+            if _CRE.search(tx):
+                part = 0.5 if _re.search(r'cascade|discover', tx, _re.I) and not _re.search(r'creature card', tx, _re.I) else 1.0
+                add.append(dict(stat='threats', pts=round(min(1.25, 0.12 * avg) * o * eg * part, 3), label=f"Cheat boost: a creature into play (avg MV {avg:g})", kind='cheatbody'))
+            # 0.12.726 (Kyle) REBUILD: a cheat that puts creature cards from the LIBRARY (off the top, or searched) straight into play
+            # also helps you come back after a board wipe: +0.25 Survival x its odds, 1.5x if it can grab two or more creatures,
+            # 1.5x again for an engine. Cascade/discover and cheats from hand don't count.
+            if _CRE2.search(tx) and _re.search(r'onto the battlefield', tx, _re.I) and _TOPLIB.search(tx) and not any(x.get('kind') == 'cheatrebuild' for x in add):
+                two = 1.5 if _TWO.search(tx) else 1.0
+                add.append(dict(stat='survival', pts=round(0.25 * o * eg * two, 3), label=f"Cheat boost: rebuilds after a wipe ({'two or more creatures' if two > 1 else 'a creature'} off the library)", kind='cheatrebuild'))
+        c['entries'] += add
     # 0.10.9 Commander engines: a cheat on the commander (or secret commander) is the deck's planned strategy,
     # always on hand, so it counts as Consistency, not Mana. A repeating one (eng) also makes every card it can
     # put into play (Plan Tag C) count extra in Hit-Rate: +0.5 x its odds.
