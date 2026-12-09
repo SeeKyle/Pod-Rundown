@@ -80,7 +80,7 @@ Object.assign(TREE7,{
     nudge:NUDGE7(['Blade_Rite','🗡️','more of a Slasher: he gets close with the dagger'],['Distant_Rite','🔮','more of a Shooter: he hangs back with void bolts'],['Zealot','🐂','more Reckless: he pushes in'],['Patient_Cult','🧱','more Careful: he waits it out']),perk:20},
   shoshi:{start:['trial','reboot','online'],
     talents:[
-      ['sh1',0,'Auto_Pistol','🔫',5,'',{m:{rangedDmg:6}},'Pistol +{6}% damage.'],['sh2',0,'Pistol_Whip','👊',5,'',{m:{meleeDmg:4,rangedDmg:2}},'Pistol whips +{4}% damage and pistol shots +{2}%.'],['sh3',0,'Laptop_Bag','💼',3,'',{m:{armor:1}},'+{1} armor.'],
+      ['sh1',0,'Auto_Pistol','🔫',5,'',{m:{rangedDmg:6}},'Pistol +{6}% damage.'],['sh2',0,'Pistol_Whip','👊',5,'',{m:{meleeDmg:4,dodge:1}},'Pistol whips +{4}% damage and +{1}% dodge.'],['sh3',0,'Laptop_Bag','💼',3,'',{m:{armor:1}},'+{1} armor.'],
       ['sh4',1,'Ctrl_Z','⏪',1,'',{unlock:'undo'},'Unlocks Ctrl_Z.'],['sh5',1,'Ticket_Queue','🎫',5,'',{ab:'trial',add:{energy:1}},'Tech_Support gives +{1} more energy.'],['sh6',1,'Clean_Boot','🔄',3,'',{ab:'reboot',add:{heal:.01}},'Turn_It_Off_And_On heals +{1}% more.'],
       ['sh7',2,'Undo_History','📜',3,'sh4',{ab:'undo',add:{win:.5}},'Ctrl_Z reaches back +{0.5}s further.'],['sh8',2,'Fast_Reboot','⚡',5,'',{ab:'reboot',mul:{cd:-.05}},'Turn_It_Off_And_On cooldown {5}% shorter.'],['sh9',2,'Wifi','📶',5,'',{ab:'online',add:{auraAcc:1}},'Always_Online +{1} accuracy aura.'],
       ['sh10',3,'Dad_Mode','🧔',1,'',{unlock:'dad'},'Unlocks Dad_Mode.'],['sh11',3,'Life360','📍',5,'',{m:{move:4}},'+{4}% move speed.'],['sh12',3,'Debugger','🐞',5,'',{m:{crit:1}},'+{1}% crit.'],

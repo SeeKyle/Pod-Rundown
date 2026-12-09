@@ -1,0 +1,3 @@
+const ROBOT_SKILL={},TREE7={};eval(['parts/tree7b1.js','parts/tree7b2.js','parts/tree7b3.js','parts/tree7b4.js','parts/tree7b5.js'].map(f=>require('fs').readFileSync('/home/claude/pod2/'+f,'utf8')).join('\n'));
+const tags=t=>{const f=t[6]||{};const o=[];if(f.m)for(const k of Object.keys(f.m))o.push('m:'+(k==='rangedDmg'||k==='meleeDmg'?k:k));if(f.ab)o.push('ab:'+f.ab);if(f.unlock)o.push('ab:'+f.unlock);return o;};
+for(const [k,D] of Object.entries(TREE7))for(let r=0;r<6;r++){const T=D.talents.filter(t=>t[1]===r);const seen={};for(const t of T)for(const g of tags(t)){if(seen[g])console.log(k,'row'+r,g,seen[g],t[0]);seen[g]=t[0];}}
