@@ -1,7 +1,7 @@
 from formulas import *
 C = 4
 # DRAFT (2026-12-09): Kyle's 100-card Yidris chaos pool, all tagged so we can cut it down to ~65 nonlands + lands.
-META = dict(file='Yidris_Chaos', deck='Yidris Chaos', icon='🌀', owner='Kyle', colors=C,
+META = dict(file='Yidris_Chaos', deck='Let Chaos Reign', icon='🌀', owner='Kyle', colors=C,
             cmdr=['Yidris, Maelstrom Wielder'], secret=[], archetype='Cascade Chaos', board=8, creatures=30)
 TAGS = {
  # ---------------- COMMANDER ----------------
