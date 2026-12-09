@@ -6222,6 +6222,7 @@ const Save={
 };
 const SAVE_EPOCH=2;   // 0.12.1: runs reset when the roster was cut to two heroes   // bump only for a change so big that runs in progress can't be carried over (hero levels still stay)
 function migrateSlot(slot,player){
+  {const H=slot.heroes&&slot.heroes.seekyle;if(H&&!H.ks703){H.ks703=1;if(H.treeV===9){H.treeV=0;treeInit(H);}}}   /* 0.12.703: K-Swiss's tree was rebuilt, so his talent points come back */
   if(!slot.reset689){slot.reset689=1;slot.supReset459=1;slot.upgHalf471=1;   /* 0.12.690 (Kyle): one-time reset for the blueprint camp. Hero levels, talents, gear and Lucky Dice stay. */
     const R=slot.run;if(R&&R.team){const team=R.team.concat(...(R.away||[]).map(a=>a.tm||[])).filter((k,i,A)=>A.indexOf(k)===i&&heroDef(k)).slice(0,3);if(team.length){const N=newRun(team,slot);
       for(const f of ['hardcore','dnd','uncensored','gore'])if(R[f]!=null)N[f]=R[f];N.upg={water:1,kitchen:1,triage:1};N.bp={water:1,kitchen:1,triage:1};N.food=25;N.water=25;slot.run=N;slot.team=team.slice();}else slot.run=null;}
