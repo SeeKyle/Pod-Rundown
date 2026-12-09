@@ -1,4 +1,4 @@
-# Yidris Chaos (Kyle) 0.12.723: Sol Ring, Rhystic Study, Tempt with Discovery and Uro in; Dack's Duplicate, Rhino, Jace's Archivist and Tendershoot Dryad out. 0.12.710: the final 100 (65 spells incl. Yidris + 35 lands, Gates route).
+# Yidris Chaos (Kyle) 0.12.724: Sol Ring, Rhystic Study, Tempt with Discovery, Uro and Druid of Purification in; Dack's Duplicate, Rhino, Tempt with Mayhem, Tendershoot Dryad and Yasova Dragonclaw out. 0.12.710: the final 100 (65 spells incl. Yidris + 35 lands, Gates route).
 # Tags for every card Kyle owns for this deck (both piles + lands) live in yidris_pool.py / yidris_s2.py.
 from yidris_pool import TAGS as _ALL, META, C
 DECK = [
@@ -20,6 +20,7 @@ DECK = [
  "Franklin Richards, Ascendant",
  "Garna, the Bloodflame",
  "Geological Appraiser",
+ "Jace's Archivist",
  "Jon Irenicus, Shattered One",
  "Kotis, the Fangkeeper",
  "Llanowar Loamspeaker",
@@ -35,7 +36,6 @@ DECK = [
  "Spark Double",
  "Two-Headed Hunter // Twice the Rage",
  "Xenagos, God of Revels",
- "Yasova Dragonclaw",
  "Arcane Bombardment",
  "Cosmic Crucible",
  "Court of Bounty",
@@ -50,7 +50,6 @@ DECK = [
  "Unnatural Growth",
  "Web of Life and Destiny",
  "Chaos Warp",
- "Tempt with Mayhem",
  "Animal Magnetism",
  "Avengers Disassembled",
  "Chaotic Transformation",
@@ -93,6 +92,7 @@ DECK = [
  "Temple of Malady",
  "Sol Ring",
  "Rhystic Study",
+ "Druid of Purification",
  "Tempt with Discovery",
  "Uro, Titan of Nature's Wrath",
 ]

@@ -142,7 +142,7 @@ TAGS = {
 from yidris_s2 import TAGS2
 TAGS.update(TAGS2)
 
-# 0.12.723 (Kyle) pile 3 picks (Kyle chose 7; the 4 that made the cut are Sol Ring, Rhystic Study, Tempt with Discovery, Uro)
+# 0.12.723 (Kyle) pile 3 picks (Kyle chose 7; 0.12.724: Sol Ring, Rhystic Study, Tempt with Discovery, Uro and Druid of Purification made the cut)
 TAGS.update({
  'Eldritch Evolution': T('sac a creature: fetch one 2 MV bigger into play', tutor('bf', 'n', 3), cheat(4, 0, 3, odds=0.7)),
  'Rhystic Study': T('draw unless they pay 1', draw(1.5, 3, eng=1), politics(3, tax=1, eng=1)),
@@ -151,4 +151,5 @@ TAGS.update({
  'Wild Evocation': T('every upkeep each player casts a random card from hand free', cheat(4, 0, 6, eng=1, odds=0.6), politics(6, sym=1)),
  'Sol Ring': T('1 mana for 2', ramp(2, 1, imm=1, nc=1)),
  "Uro, Titan of Nature's Wrath": T('draw, gain 3, drop a land; escapes as a 6/6', draw(1, 3), ramp(1, 3, land=1), second_life('escape', tall(6, 4))),
+ 'Druid of Purification': T("each player picks an artifact or enchantment you don't control: all destroyed (up to four, never yours)", answer(4, 'destroy', extra=2, kinds='ae'), politics(4, vote=1)),
 })

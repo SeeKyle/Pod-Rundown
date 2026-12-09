@@ -3,11 +3,11 @@ Commander: Yidris, Maelstrom Wielder · 4 colors · Cascade Chaos · Gates land 
 Each card: name, info (MV, type, EDHREC salt, rarity, inclusion), scoring tags with raw points, then the full card text.
 
 ======================================================================
-THE DECK: 64 SPELLS (4 swapped in 2026-12-09, listed first)
+THE DECK: 64 SPELLS (5 swapped in 2026-12-09, listed first)
 ======================================================================
-SWAPPED IN 2026-12-09 (0.12.723), Kyle's pile-3 picks that made the 100: Sol Ring, Rhystic Study, Tempt with Discovery, Uro.
-Cut for them: Dack's Duplicate, Rhino, Barreling Brute, Jace's Archivist, Tendershoot Dryad (now in the pool).
-Kyle's picks that didn't make it: Druid of Purification, Elminster's Simulacrum, Wild Evocation.
+SWAPPED IN 2026-12-09 (0.12.724), Kyle's pile-3 picks that made the 100: Sol Ring, Rhystic Study, Tempt with Discovery, Uro, Druid of Purification.
+Cut for them: Dack's Duplicate, Rhino, Barreling Brute, Tempt with Mayhem, Tendershoot Dryad, Yasova Dragonclaw (now in the pool).
+Kyle's picks that didn't make it: Elminster's Simulacrum, Wild Evocation.
 
 Sol Ring
   MV 1 · Artifact · salt 1.594 · u · EDHREC 83.28%
@@ -48,6 +48,16 @@ Uro, Titan of Nature's Wrath
     Whenever Uro enters or attacks, you gain 3 life and draw a card, then you may put a land card from your hand onto the battlefield.
     Escape—{G}{G}{U}{U}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)
     6/6
+
+Druid of Purification
+  MV 4 · Creature — Human Druid · salt 0.431 · r · EDHREC 1.4%
+  Tags: each player picks an artifact or enchantment you don't control: all destroyed (up to four, never yours)
+    Answer (Removal) (MV:4)  (0.49)
+    Politics (Deals) (MV:4)  (0.30)
+  Text:
+    Creature — Human Druid
+    When this creature enters, starting with you, each player may choose an artifact or enchantment you don't control. Destroy each permanent chosen this way.
+    2/3
 
 Yidris, Maelstrom Wielder
   MV 4 · Legendary Creature — Ogre Wizard · salt 1 · m · EDHREC 0.54%
