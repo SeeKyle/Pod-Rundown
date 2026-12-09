@@ -19,3 +19,9 @@ Kyle (SeeKyle) is not a coder. Claude does all the coding. Don't portray Kyle as
 - main branch = the live site (index.html, crawl.js, notes.html, art/audio). GitHub Pages serves it.
 - crawl-dev branch = the source: crawl_src.js, crawl_ui.js, build_crawl.py (+ battler_data.json, crawl_atlas.json, parts/events.js), art scripts, and podscore/ (the Pod Rundown site template and notes).
 - To build: `python3 build_crawl.py` in the crawl-dev checkout makes crawl.js. Copy that to main, bump `crawl.js?v=` in index.html, add notes, and push main.
+
+## Talent trees (Warhound template, TREE7)
+- Build every hero's tree the Warhound way: nearly every talent works on the hero's own kit, at most 1-2 plain-stat talents, 3-4 talents that add a brand-new mechanic.
+- Full-point bonuses on only 7-9 of the 18 talents, and they should change how something works (not just more of the same stat).
+- No two talents in the same row give the same bonus, and a connected talent never repeats the one before it (run rowcheck.js and chaincheck.js).
+- Skill upgrades are written for each skill, not templated.
