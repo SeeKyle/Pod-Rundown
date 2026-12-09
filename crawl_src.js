@@ -5660,6 +5660,10 @@ const Save={
 };
 const SAVE_EPOCH=2;   // 0.12.1: runs reset when the roster was cut to two heroes   // bump only for a change so big that runs in progress can't be carried over (hero levels still stay)
 function migrateSlot(slot,player){
+  if(!slot.reset689){slot.reset689=1;slot.supReset459=1;slot.upgHalf471=1;   /* 0.12.690 (Kyle): one-time reset for the blueprint camp. Hero levels, talents, gear and Lucky Dice stay. */
+    const R=slot.run;if(R&&R.team){const team=R.team.concat(...(R.away||[]).map(a=>a.tm||[])).filter((k,i,A)=>A.indexOf(k)===i&&heroDef(k)).slice(0,3);if(team.length){const N=newRun(team,slot);
+      for(const f of ['hardcore','dnd','uncensored','gore'])if(R[f]!=null)N[f]=R[f];N.upg={water:1,kitchen:1,triage:1};N.bp={water:1,kitchen:1,triage:1};N.food=25;N.water=25;slot.run=N;slot.team=team.slice();}else slot.run=null;}
+    slot.gold=25;slot.parts=25;slot.meds=5;slot.resetNote689=1;}
   if(!slot.supReset459){slot.supReset459=1;slot.parts=5;if(slot.run){slot.run.food=5;slot.run.water=5;}}   /* 0.12.459 (Kyle): every save's spare parts, food and water set to 5 once; collect from there */
   if(!slot.upgHalf471){slot.upgHalf471=1;const U=slot.run&&slot.run.upg;if(U){let back=0;for(const [id,t] of Object.entries(U)){const C=CAMP_UPG[id];if(!C||!t)continue;const keep=Math.max(1,Math.floor(t/2));
       for(let i=keep;i<t;i++){const p=(FIXED_PRICE[id]&&FIXED_PRICE[id][i]!=null)?FIXED_PRICE[id][i]:(C.tiers[i]||0);back+=p*.2;}U[id]=keep;}
