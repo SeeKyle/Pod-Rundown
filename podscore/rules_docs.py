@@ -109,11 +109,10 @@ TAGGING NOTES
   - 0.12.716 Cheat boost (read off the card text): a card pulled from the LIBRARY (cascade, discover, reveal/look at the top, hideaway)
     also adds Cards +0.4 (a free card); a CREATURE it drops into play adds Threats +0.12 x its average MV (max 1.25; half for cascade/discover
     that can hit any spell). Both x its odds; an engine counts 1.5x; second-life/rebound copies x0.6. Cheats from hand only get the body.
-  - 0.12.726 Rebuild (Kyle): a cheat that puts CREATURE cards from the library (off the top, or searched) straight into play also helps
-    you come back after a board wipe: Survival +0.25 x its odds, 1.5x if it can grab two or more creatures, 1.5x again for an engine.
+  - 0.12.728 Rebuild (Kyle): a cheat that puts CREATURE cards from the library straight into play helps you come back after a
+    board wipe. Survival: +0.25 for one creature into play, +0.5 for two; plus +0.15 per card seen off the top (+0.075 for each
+    card past the 10th), or a flat +0.5 when it searches. All x its odds ('top X' uses the average MV it hits).
     Cascade/discover and cheats from hand don't count.
-  - 0.12.727 Dig (Kyle): on top of that, a cheat that looks at a SET number of cards off the top (not a search) adds Survival
-    0.05 x creatures it can pick x cards seen, x its odds ('top X' uses the average MV it hits). Searches keep only the flat rebuild boost.
 
 DECK-LEVEL CHECKS (Mana)
   - Land count: 36+ lands, or 33+ with 12+ ramp cards: +0.5. Under 33 lands: -0.5.
