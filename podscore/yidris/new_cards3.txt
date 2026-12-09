@@ -1,0 +1,72 @@
+## Pile 3 (Dec 9) + Eddie gift pile: official text (Scryfall). name | MV | cost | type | P/T
+Manaform Hellkite | 4 | {2}{R}{R} | Creature — Dragon | 4/4
+Flying. Whenever you cast a noncreature spell, create an X/X red Dragon Illusion creature token with flying and haste, where X is the amount of mana spent to cast that spell. Exile that token at the beginning of the next end step.
+Tidal Barracuda | 4 | {3}{U} | Creature — Fish | 3/4
+Any player may cast spells as though they had flash. Your opponents can't cast spells during your turn.
+Hive Mind | 6 | {5}{U} | Enchantment
+Whenever a player casts an instant or sorcery spell, each other player copies that spell. Each of those players may choose new targets for their copy.
+Wild Evocation | 6 | {5}{R} | Enchantment
+At the beginning of each player's upkeep, that player reveals a card at random from their hand. If it's a land card, the player puts it onto the battlefield. Otherwise, the player casts it without paying its mana cost if able.
+Kozilek's Unsealing | 3 | {2}{U} | Enchantment
+Devoid. Whenever you cast a creature spell with mana value 4, 5, or 6, create two 0/1 colorless Eldrazi Spawn creature tokens with "Sacrifice this token: Add {C}." Whenever you cast a creature spell with mana value 7 or greater, draw three cards.
+Cosmic Epiphany | 6 | {4}{U}{U} | Sorcery
+Draw cards equal to the number of instant and sorcery cards in your graveyard.
+Dissipation Field | 4 | {2}{U}{U} | Enchantment
+Whenever a permanent deals damage to you, return it to its owner's hand.
+Agent of Treachery | 7 | {5}{U}{U} | Creature — Human Rogue | 2/3
+When this creature enters, gain control of target permanent. At the beginning of your end step, if you control three or more permanents you don't own, draw three cards.
+The Emperor of Palamecia // The Lord Master of Hell | 2 | {U}{R} | Legendary Creature — Human Noble Wizard | 2/2
+{T}: Add {U} or {R}. Spend this mana only to cast a noncreature spell. Whenever you cast a noncreature spell, if at least four mana was spent to cast it, put a +1/+1 counter on The Emperor of Palamecia. Then if it has three or more +1/+1 counters on it, transform it.
+// Starfall — Whenever The Lord Master of Hell attacks, it deals X damage to each opponent, where X is the number of noncreature, nonland cards in your graveyard.
+Inundate | 6 | {3}{U}{U}{U} | Sorcery
+Return all nonblue creatures to their owners' hands.
+Mnemonic Deluge | 9 | {6}{U}{U}{U} | Sorcery
+Exile target instant or sorcery card from a graveyard. Copy that card three times. You may cast the copies without paying their mana costs. Exile Mnemonic Deluge.
+Curse of Echoes | 5 | {4}{U} | Enchantment — Aura Curse
+Enchant player. Whenever enchanted player casts an instant or sorcery spell, each other player may copy that spell and may choose new targets for the copy they control.
+Neera, Wild Mage | 6 | {4}{U}{R} | Legendary Creature — Human Elf Shaman | 2/7
+Whenever you cast a spell, you may put it on the bottom of its owner's library. If you do, reveal cards from the top of your library until you reveal a nonland card. You may cast that card without paying its mana cost. Then put all revealed cards not cast this way on the bottom of your library in a random order. This ability triggers only once each turn.
+Memory Deluge | 4 | {2}{U}{U} | Instant
+Look at the top X cards of your library, where X is the amount of mana spent to cast this spell. Put two of them into your hand and the rest on the bottom of your library in a random order. Flashback {5}{U}{U}.
+Slick Imitator | 2 | {1}{U} | Creature — Ooze | 1/3
+Start your engines! Max speed — {1}, Sacrifice this creature: Copy target spell you control. You may choose new targets for the copy.
+Sol Talisman | 0 | — | Artifact
+Suspend 3—{1}. {T}: Add {C}{C}.
+Phyrexian Metamorph | 4 | {3}{U/P} | Artifact Creature — Phyrexian Shapeshifter | 0/0
+You may have this creature enter as a copy of any artifact or creature on the battlefield, except it's an artifact in addition to its other types.
+Eldritch Evolution | 3 | {1}{G}{G} | Sorcery
+As an additional cost to cast this spell, sacrifice a creature. Search your library for a creature card with mana value X or less, where X is 2 plus the sacrificed creature's mana value. Put that card onto the battlefield, then shuffle. Exile Eldritch Evolution.
+Archetype of Imagination | 6 | {4}{U}{U} | Enchantment Creature — Human Wizard | 3/2
+Creatures you control have flying. Creatures your opponents control lose flying and can't have or gain flying.
+Elminster's Simulacrum | 6 | {4}{U}{U} | Instant
+For each opponent, you create a token that's a copy of up to one target creature that player controls.
+Druid of Purification | 4 | {3}{G} | Creature — Human Druid | 2/3
+When this creature enters, starting with you, each player may choose an artifact or enchantment you don't control. Destroy each permanent chosen this way.
+Weird Harvest | X+2 | {X}{G}{G} | Sorcery
+Each player may search their library for up to X creature cards, reveal those cards, put them into their hand, then shuffle.
+Uro, Titan of Nature's Wrath | 3 | {1}{G}{U} | Legendary Creature — Elder Giant | 6/6
+When Uro enters, sacrifice it unless it escaped. Whenever Uro enters or attacks, you gain 3 life and draw a card, then you may put a land card from your hand onto the battlefield. Escape—{G}{G}{U}{U}, Exile five other cards from your graveyard.
+Naga Fleshcrafter | 4 | {3}{U} | Creature — Snake Shapeshifter | 0/0
+You may have this creature enter as a copy of any creature on the battlefield. Renew — {2}{U}, Exile this card from your graveyard: Put a +1/+1 counter on target nonlegendary creature you control. Each other creature you control becomes a copy of that creature until end of turn. Activate only as a sorcery.
+Augmenter Pugilist // Echoing Equation | 3 | {1}{G}{G} // {3}{U}{U} | Creature — Troll Druid // Sorcery | 3/3
+Trample. As long as you control eight or more lands, this creature gets +5/+5. // Choose target creature you control. Each other creature you control becomes a copy of it until end of turn, except those creatures aren't legendary.
+The Everflowing Well // The Myriad Pools | 3 | {2}{U} | Legendary Artifact
+When The Everflowing Well enters, mill two cards, then draw two cards. Descend 8 — at your upkeep, if 8+ permanent cards in your graveyard, transform. // {T}: Add {U}. Whenever you cast a permanent spell using mana produced by The Myriad Pools, up to one other target permanent you control becomes a copy of that spell until end of turn.
+Budoka Gardener // Dokai, Weaver of Life | 2 | {1}{G} | Creature — Human Monk | 2/1
+{T}: You may put a land card from your hand onto the battlefield. If you control ten or more lands, flip this creature. // {4}{G}{G}, {T}: Create an X/X green Elemental creature token, where X is the number of lands you control.
+Elusive Otter // Grove's Bounty | 1 | {U} // {X}{G} | Creature — Otter // Sorcery — Adventure | 1/1
+Prowess. Creatures with power less than this creature's power can't block it. // Distribute X +1/+1 counters among any number of target creatures you control.
+Kazuul's Fury // Kazuul's Cliffs | 3 | {2}{R} | Instant // Land
+As an additional cost, sacrifice a creature. Kazuul's Fury deals damage equal to the sacrificed creature's power to any target. // Land, enters tapped, {T}: Add {R}.
+Tatyova, Steward of Tides | 3 | {G}{G}{U} | Legendary Creature — Merfolk Druid | 3/3
+Land creatures you control have flying. Whenever a land you control enters, if you control seven or more lands, up to one target land you control becomes a 3/3 Elemental creature with haste. It's still a land.
+Awakening of Vitu-Ghazi | 5 | {3}{G}{G} | Instant
+Put nine +1/+1 counters on target land you control. It becomes a legendary 0/0 Elemental creature with haste named Vitu-Ghazi. It's still a land.
+Treasure Hunt | 2 | {1}{U} | Sorcery
+Reveal cards from the top of your library until you reveal a nonland card, then put all cards revealed this way into your hand.
+Tannuk, Memorial Ensign | 3 | {1}{R}{G} | Legendary Creature — Kavu Pilot | 2/4
+Landfall — Whenever a land you control enters, Tannuk deals 1 damage to each opponent. If this is the second time this ability has resolved this turn, draw a card.
+Jyoti, Moag Ancient | 4 | {2}{G}{U} | Legendary Creature — Elemental | 2/4
+When Jyoti enters, create a 1/1 green Forest Dryad land creature token for each time you've cast your commander from the command zone this game. At the beginning of each combat, land creatures you control get +X/+X until end of turn, where X is Jyoti's power.
+Emil, Vastlands Roamer | 3 | {2}{G} | Legendary Creature — Elf Druid | 3/3
+Creatures you control with +1/+1 counters on them have trample. {4}{G}, {T}: Create a 0/0 green and blue Fractal creature token. Put X +1/+1 counters on it, where X is the number of differently named lands you control.
