@@ -490,17 +490,35 @@ Object.assign(SK7,{
   lj_paul:{name:'Paul_Bunyan',icon:'🪓',ult:1,cd:70,kind:'buff',st:{dm:.5,sp:.2,ar:8},T:12,n:3,c:'#e8183a',txt:'Paul_Bunyan · ult · 70s. He grows huge for 12s: +50% damage, +20% attack speed, +8 armor.'}});
 Object.assign(ROBOT_SKILL,SK7);
 Object.assign(TREE7,{
-  chibi:{start:['dash','clone','momentum'],
+  chibi:{start:['dash','clone','momentum'],   /* 0.12.717 rebuilt the Warhound way: every talent works his own kit */
     talents:[
-      ['tw1',0,'Tide_Blade','🗡️',5,'',{m:{meleeDmg:6}},'Sword hits +{6}% damage.'],['tw2',0,'Long_Dash','🌊',5,'',{ab:'dash',add:{dist:10}},'Wave Dash goes +{10}px further.'],['tw3',0,'Sea_Legs','🦵',3,'',{m:{dodge:2}},'+{2}% dodge.'],
-      ['tw4',1,'Poultice','🩹',1,'',{unlock:'poultice'},'Unlocks Poultice (heals a hurt ally over time).'],['tw5',1,'Deep_Shadow','👥',5,'',{ab:'clone',add:{dur:.5}},'Shadow_Clone lasts +{0.5}s.'],['tw6',1,'Building_Wave','📈',3,'',{ab:'momentum',add:{max:1}},'Momentum stacks +{1} higher.'],
-      ['tw7',2,'War_Cry','📣',1,'tw4',{unlock:'shout'},'Unlocks War Cry (team damage and attack speed).'],['tw8',2,'Undertow','🌀',5,'',{ab:'dash',mul:{cd:-.05}},'Wave Dash cooldown {5}% shorter.'],['tw9',2,'Mirror_Image','🪞',5,'',{ab:'clone',add:{mirror:.04}},'Shadow_Clone copies {4}% more damage.'],
-      ['tw10',3,'Battle_Shout','🗣️',3,'tw7',{ab:'shout',add:{dmg:.03}},'War Cry +{3}% more damage.'],['tw11',3,'Salt_Skin','🧂',5,'',{m:{armor:1}},'+{1} armor.'],['tw12',3,'Riding_High','🏄',5,'',{ab:'momentum',add:{per:.01}},'Momentum +{1}% per stack.'],
-      ['tw13',4,'Rallying_Cry','📯',3,'tw10',{ab:'shout',add:{dur:1}},'War Cry lasts +{1}s.'],['tw14',4,'High_Tide','🌊',5,'',{m:{crit:1}},'+{1}% crit.'],['tw15',4,'Strong_Poultice','🌿',5,'tw4',{ab:'poultice',add:{pct:.005}},'Poultice heals +{0.5}% more a tick.'],
-      ['tw16',5,'Ocean_Breath','🫧',5,'',{m:{enRegen:.2}},'+{0.2} energy a second.'],['tw17',5,'Riptide_Reflex','💨',5,'',{m:{move:4}},'+{4}% move speed.'],['tw18',5,'Warlord','👑',5,'tw13',{ab:'shout',mul:{cd:-.06}},'War Cry cooldown {6}% shorter.']],
+      ['tw1',0,'Tide_Blade','🗡️',5,'',{m:{meleeDmg:6}},'Sword hits +{6}% damage.',[{ab:'dash',add:{dmgMul:.5}},'The wave carries the blade: Wave Dash hits 50% harder.']],
+      ['tw2',0,'Long_Dash','🌊',5,'',{ab:'dash',add:{dist:10}},'Wave Dash rides +{10}px further.',[{ab:'dash',add:{depth:6}},'A wider wave: Wave Dash reaches 6px further into the lanes beside him.']],
+      ['tw3',0,'Sea_Legs','🦵',3,'',{m:{dodge:1,move:2}},'+{1}% dodge and +{2}% move speed.'],
+      ['tw4',1,'Poultice','🩹',1,'',{unlock:'poultice'},'Unlocks Poultice (he wraps a hurt friend in a healing seaweed poultice).'],
+      ['tw5',1,'Deep_Shadow','👥',5,'',{ab:'clone',add:{dur:.5}},'Shadow_Clone lasts +{0.5}s.',[{ab:'clone',add:{decoy:.15}},'Better bait: hits meant for him go to the clone 15% more often.']],
+      ['tw6',1,'Building_Wave','📈',3,'',{ab:'momentum',add:{max:1}},'Momentum stacks +{1} higher.'],
+      ['tw7',2,'Strong_Poultice','🌿',3,'tw4',{ab:'poultice',add:{pct:.005}},'Poultice heals +{0.5}% more a tick.',[{ab:'poultice',add:{under:.15}},'He wraps friends sooner: under 75% (was 60%).']],
+      ['tw8',2,'Undertow','🌀',5,'',{ab:'dash',mul:{cd:-.05}},'Wave Dash comes back {5}% sooner.'],
+      ['tw9',2,'Mirror_Image','🪞',5,'',{ab:'clone',add:{mirror:.04}},'Shadow_Clone hits {4}% harder (of his damage).',[{ab:'clone',add:{burst:1}},'Breaking wave: when the clone fades it bursts, 2d6 to every zombie next to it.']],
+      ['tw10',3,'War_Cry','📣',1,'',{unlock:'shout'},'Unlocks War Cry (damage and attack speed for everyone near him).'],
+      ['tw11',3,'Salt_Skin','🧂',5,'',{m:{armor:1,kbRes:2}},'+{1} armor and +{2}% knockback resistance.'],
+      ['tw12',3,'Riding_High','🏄',5,'',{ab:'momentum',add:{per:.01}},'Momentum gives +{1}% more attack speed per stack.',[{ab:'momentum',add:{window:2}},'The wave keeps rolling: stacks hold 2s longer between hits.']],
+      ['tw13',4,'Battle_Shout','🗣️',3,'tw10',{ab:'shout',add:{dmg:.03}},'War Cry gives +{3}% more damage.'],
+      ['tw14',4,'High_Tide','🌊',5,'',{m:{crit:1,critMul:3}},'+{1}% crit and crits hit +{3}% harder.'],
+      ['tw15',4,'Rip_Current','🌀',5,'',{ab:'dash',add:{kb:8}},'Wave Dash knocks zombies +{8} further.',[{ab:'dash',add:{momGain:1}},'Riding the wave: every zombie the dash hits adds a Momentum stack.']],
+      ['tw16',5,'Rallying_Cry','📯',5,'tw13',{ab:'shout',add:{dur:1}},'War Cry lasts +{1}s.',[{ab:'shout',add:{range:60}},'Louder: War Cry reaches friends 60px further.']],
+      ['tw17',5,'Ocean_Breath','🫧',5,'',{m:{enRegen:.15,luck:2}},'+{0.15} energy a second and +{2} luck.'],
+      ['tw18',5,'Tidecaller','🐚',5,'',{ab:'clone',mul:{cd:-.06}},'Shadow_Clone comes back {6}% sooner.']],
     skills:[{at:10,opts:['tw_riptide','tw_spray','tw_guard']},{at:25,opts:['tw_mael','tw_crash','tw_flow']}],ult:{at:30,opts:['tw_tsunami','tw_kraken']},
-    ups:upsStd({tw_riptide:['Strong_Current','Drag_Under'],tw_spray:['Long_Spray','Salt_Sting'],tw_guard:['Deep_Water','Coral_Armor'],tw_mael:['Wide_Pool','Crushing_Depth'],tw_crash:['Big_Swell','Heavy_Water'],tw_flow:['Long_Flow','Rushing_Water'],
-      tw_tsunami:['Long_Wave','Crushing_Wave','Wide_Wave','Next_Wave'],tw_kraken:['Deep_Sleeper','Big_Tentacles','Two_Krakens','Quick_Rise']}),
+    ups:{tw_riptide:[['u_twr1','Strong_Current','🌊',5,{sk:'tw_riptide',add:{T:.5}},'Riptide holds +{0.5}s.',[{sk:'tw_riptide',add:{r:12}},'A wider pull: it grabs zombies 12px further out.']],['u_twr2','Drag_Under','⚓',3,{sk:'tw_riptide',add:{slow:.1}},'Riptide slows {10}% more.']],
+      tw_spray:[['u_tws1','Long_Spray','💦',5,{sk:'tw_spray',add:{len:12}},'Sea_Spray reaches +{12}px.',[{sk:'tw_spray',add:{w:6}},'A wider slash: it covers 6px more of the lane.']],['u_tws2','Salt_Sting','🧂',3,{sk:'tw_spray',add:{hits:.15}},'Sea_Spray hits {15}% harder.']],
+      tw_guard:[['u_twg1','Deep_Water','🐚',5,{sk:'tw_guard',add:{T:.5}},'Tidal_Guard lasts +{0.5}s.',[{sk:'tw_guard',add:{'st.ar':3}},'Coral plates: +3 more armor.']],['u_twg2','Coral_Armor','🛡️',3,{sk:'tw_guard',add:{dr:.05}},'Tidal_Guard blocks {5}% more.']],
+      tw_mael:[['u_twm1','Wide_Pool','🌀',5,{sk:'tw_mael',add:{r:4}},'Maelstrom +{4}px wider.',[{sk:'tw_mael',add:{stun:.4}},'Spun around: it stuns 0.4s longer.']],['u_twm2','Crushing_Depth','💥',3,{sk:'tw_mael',add:{hits:.15}},'Maelstrom hits {15}% harder.']],
+      tw_crash:[['u_twc1','Big_Swell','🌊',5,{sk:'tw_crash',add:{len:12}},'Crashing_Wave rolls +{12}px further.',[{sk:'tw_crash',add:{kb:30}},'A wall of water: it knocks them back much further.']],['u_twc2','Heavy_Water','💧',3,{sk:'tw_crash',add:{hits:.15}},'Crashing_Wave hits {15}% harder.']],
+      tw_flow:[['u_twf1','Long_Flow','💧',5,{sk:'tw_flow',add:{T:1}},'Flow_State lasts +{1}s.',[{sk:'tw_flow',add:{'st.cr':8}},'In the zone: +8% crit too.']],['u_twf2','Rushing_Water','🏃',3,{sk:'tw_flow',add:{'st.sp':.05}},'Flow_State +{5}% more attack speed.']],
+      tw_tsunami:[['u_twt1','Long_Wave','🌊',5,{sk:'tw_tsunami',add:{T:.5}},'Tsunami lasts +{0.5}s.',[{sk:'tw_tsunami',add:{every:-.05}},'Relentless: it hits every 0.25s.']],['u_twt2','Crushing_Wave','💥',5,{sk:'tw_tsunami',add:{hits:.06}},'Tsunami hits {6}% harder.'],['u_twt3','Wide_Wave','🌊',3,{sk:'tw_tsunami',add:{r:6}},'Tsunami +{6}px wider.'],['u_twt4','Next_Wave','♻️',3,{sk:'tw_tsunami',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
+      tw_kraken:[['u_twk1','Deep_Sleeper','🦑',5,{sk:'tw_kraken',add:{T:1}},'Kraken stays +{1}s.',[{sk:'tw_kraken',add:{every:-.15}},'Hungry: it slams every 0.65s.']],['u_twk2','Big_Tentacles','🐙',5,{sk:'tw_kraken',add:{hits:.06}},'Kraken hits {6}% harder.'],['u_twk3','Two_Krakens','🦑',3,{sk:'tw_kraken',add:{count:.34}},'At 3/3 a second kraken rises.'],['u_twk4','Quick_Rise','♻️',3,{sk:'tw_kraken',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
     nudge:NUDGE7(['Blade_Dancer','🗡️','more of a Slasher: he dives in with the sword'],['Wave_Rider','🌊','more distance: he picks his dashes'],['Tidal','🐂','more Reckless: he crashes into packs'],['Ebb','🧱','more Careful: he waits for the tide']),perk:20},
   knight:{start:['charge','bash','oath'],
     talents:[
@@ -756,7 +774,7 @@ const FB7={
   /* Edward: his bonuses live in his tree now (0.12.714) */
   /* Cheez: his bonuses live in his tree now (0.12.715) */
   /* Druid: her bonuses live in her tree now (0.12.716) */
-  /* Tide_Warrior */ tw1:[{m:{critMul:15}},'Crits +15% harder.'],tw2:[{ab:'dash',add:{kb:15}},'Wave Dash knocks back further.'],tw5:[{ab:'clone',add:{decoy:.1}},'Shadow_Clone pulls 10% more aggro.'],tw9:[{ab:'clone',mul:{cd:-.15}},'Shadow_Clone cooldown 15% shorter.'],tw12:[{ab:'momentum',add:{window:2}},'Momentum lasts 2s longer.'],tw18:[{ab:'shout',add:{spd:.1}},'War Cry +10% more attack speed.'],tw15:[{ab:'poultice',add:{dur:2}},'Poultice lasts 2s longer.'],
+  /* Tide_Warrior: his bonuses live in his tree now (0.12.717) */
   /* Crimson_Knight */ kn1:[{m:{critMul:15}},'Crits +15% harder.'],kn2:[{m:{kbRes:15}},'+15% knockback resistance.'],kn5:[{ab:'bash',mul:{cd:-.15}},'Shield_Bash cooldown 15% shorter.'],kn8:[{ab:'charge',face:2},'Crimson_Charge dice +2 sides.'],kn9:[{ab:'oath',add:{regen:.2}},'Blood_Oath regen +0.2 more.'],kn14:[{ab:'wall',add:{r:15}},'Shield_Wall covers 15px more.'],kn15:[{m:{armor:2}},'+2 armor.'],
   /* Soldier */ so1:[{ab:'_ranged',mul:{reload:-.15}},'Reloads 15% faster.'],so5:[{ab:'frag',add:{stun:.5}},'Frag_Grenade stuns 0.5s longer.'],so8:[{ab:'frag',face:2},'Frag_Grenade dice +2 sides.'],so9:[{ab:'hardened',add:{under:.1}},'Battle_Hardened kicks in at 60% life (was 50%).'],so12:[{ab:'suppress',add:{slowT:1}},'Covering_Fire slows 1s longer.'],so14:[{m:{rangedSpd:10}},'+10% fire rate.'],so18:[{ab:'ammodrop',add:{dur:2}},'Ammo_Drop lasts 2s longer.'],
   /* Lumber_Jack: his bonuses live in his tree now */
@@ -4488,7 +4506,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
   //   Melee when something is in reach (crowbar), otherwise shoot. Each shot uses a round; with an empty clip he reloads.
   //   Shooting on the move costs accuracy (flat walkPenalty, never below 1) and plays the walking-fire animation.
   gunner(h,dt,f,findT){const AB_x=(C,id)=>(C.abilities||[]).find(a=>a.id===id);const C=h.base.char;const st=h.style;
-    if(h.shoutT>0)h.shoutT-=dt;const cry=h.shoutT>0?h.shoutB:null;if(h.mom&&this.t-(h.momT||0)>2)h.mom=0;if(h.cloneT>0)h.cloneT-=dt;
+    if(h.shoutT>0)h.shoutT-=dt;const cry=h.shoutT>0?h.shoutB:null;if(h.mom&&this.t-(h.momT||0)>(h.momWin||5))h.mom=0;if(h.cloneT>0)h.cloneT-=dt;
     CUR_ACTOR=h;const spdB=(cry?1+cry.spd:1)*(h.rageT>0?1.2:1)*(1+(h.mom||0)*(h.momPer||0));h.cryDmg=(cry?1+cry.dmg:1)*(h.pactT>0?1+(h.pactDmg||.2):1);if(h.pactT>0)h.pactT-=dt;
     if(h.laughT>0)h.laughT-=dt;
     this.gactStep(h,dt);
@@ -4861,7 +4879,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       D.trail.push(nx);if(D.trail.length>7)D.trail.shift();
       this.ffArea(h,(px+nx)/2+12,h.gy,(nx-px)/2+14,D.A.depth,D.dmg,D);
       for(const e of this.enemies){if(e.dead||e.fly||D.hit.has(e))continue;const dz=Math.abs((e.gy!=null?e.gy:this.G)-h.gy);
-        if(dz<=D.A.depth&&e.x>=px+6&&e.x<=nx+25){/* hit zone = the wave's front crescent, sweeping along with him */D.hit.add(e);const dd=this.hitEnemy(e,D.dmg,h,{});
+        if(dz<=D.A.depth&&e.x>=px+6&&e.x<=nx+25){/* hit zone = the wave's front crescent, sweeping along with him */D.hit.add(e);const dd=this.hitEnemy(e,D.dmg,h,{});if(dd&&D.A.momGain){const MO=(h.base.char.abilities||[]).find(a=>a.id==='momentum');if(MO){h.mom=Math.min(MO.max,(h.mom||0)+D.A.momGain);h.momT=this.t;h.momPer=MO.per;h.momWin=MO.window;}}   /* 0.12.717 Rip_Current full bonus */
           if(dd&&!e.dead){e.kbv=Math.max(e.kbv||0,D.A.kb/100*40*8*(1-((e.E&&e.E.kbRes)||0)));e.kbDir=1;}this.fx.push({k:'slash',x:e.x-6,y:e.y-24,t:0});}}
       if(k>=1)h.dash=null;return;}
     /* 0.12.581: Shadow_Clone and Poultice are checked before the melee swing (they used to sit after it, so she never got to them in a fight) */
@@ -4900,7 +4918,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         {const RH=(C.abilities||[]).find(a=>a.id==='blade'&&a.cut);if(RH&&dealt&&mt.dead&&h.tnT>0){h.tnT=Math.max(0,h.tnT-RH.cut);this.text(h.x,this.G-58,'-'+RH.cut+'s','#b070ff');}}   /* 0.12.97 Ritual_Harvest */
         {const PBd=(C.abilities||[]).find(a=>a.id==='blade');if(PBd&&!mt.dead){if(mt.poison>0)mt.poisonT=POISON.dur;if(dealt&&this.rng()<PBd.ch*(h.lethalT>0?2:1))this.addPoison(mt,PBd.n*(h.lethalT>0?2:1));}}   /* 0.12.70 Poisoned_Blade */if(fell){if(!mt.dead){if(!mt.boss)mt.stun=Math.max(mt.stun||0,RY.stun);}this.text(mt.x,mt.y-34,'TIMBER!','#ffc860');this.shake=Math.max(this.shake||0,.12);const d=mt.x>=h.x?1:-1;if(RY.fall&&dealt>0)for(const o of this.enemies){if(o===mt||o.dead||o.fly)continue;const dx=(o.x-mt.x)*d;if(dx>0&&dx<=40&&Math.abs((o.gy!=null?o.gy:this.G)-(mt.gy!=null?mt.gy:this.G))<10)this.hitEnemy(o,dealt*RY.fall,h,{kb:.5});}   /* 0.12.707 Lumber_Lungs full points: the zombie topples */   /* 0.12.561 a felling blow: big swing arc */
           this.pfx({s:'slash2',x:mt.x,y:(mt.gy!=null?mt.gy:this.G)-12,dir:mt.x>=h.x?1:-1,life:.3,c:'#ffc860'});this.pfx({s:'wave',x:mt.x,y:mt.gy!=null?mt.gy:this.G,r:16,dir:mt.x>=h.x?1:-1,life:.4,c:'#c8a070'});}
-        {const MO=(C.abilities||[]).find(a=>a.id==='momentum');if(MO){h.mom=this.t-(h.momT||0)<=MO.window?Math.min(MO.max,(h.mom||0)+1):1;h.momT=this.t;h.momPer=MO.per;}}   // Momentum
+        {const MO=(C.abilities||[]).find(a=>a.id==='momentum');if(MO){h.mom=this.t-(h.momT||0)<=MO.window?Math.min(MO.max,(h.mom||0)+1):1;h.momT=this.t;h.momPer=MO.per;h.momWin=MO.window;}}   // Momentum
         h._mt=mt;   /* 0.12.107: the Shadow_Clone no longer mirrors his hits from behind him; it peels off and swings on its own (stepClones) */   // knockback, Kyle's scale: 0-100, 100 = about a 40px shove
         if(dealt&&!mt.dead&&(K>0||fell)){const res=mt.boss?.9:((mt.E&&mt.E.kbRes)||0);mt.kbv=Math.max(mt.kbv||0,(fell?Math.max(K/100,RY.kb):K/100)*40*8*(1-res));mt.kbDir=mt.x>=h.x?1:-1;}   
         if(h.surgeT>0&&!mt.dead)this.arcChain(h,mt);
@@ -5987,7 +6005,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
       p.x+=Math.sign(dx)*Math.min(Math.abs(dx),sp);p.gy+=Math.sign(dz)*Math.min(Math.abs(dz),sp*.7);}
     this.pslimes=this.pslimes.filter(p=>!p.done);}
   stepClones(dt,scroll){if(!this.clones||!this.clones.length)return;
-    for(const c of this.clones){const h=c.owner;c.t+=dt;c.x-=scroll*dt;if(c.animM>0)c.animM-=dt;if(c.buffT>0)c.buffT-=dt;if(c.flashT>0)c.flashT-=dt;const cb=c.buffT>0?1+(c.buff||0):1;if(c.paint&&c.t<.6)continue;   /* 0.12.617: still rising out of the paint portal */if(!h.alive||c.t>=c.life){c.done=1;this.fx.push({k:'poof',x:c.x,y:c.gy-20,t:0});if(c.paint){for(const e of this.enemies)if(!e.dead&&!e.fly&&Math.abs(e.x-c.x)<30&&Math.abs((e.gy!=null?e.gy:this.G)-c.gy)<14){e.slow=Math.max(e.slow||0,c.slow||.3);e.slowT=Math.max(e.slowT||0,2.5);}this.pfx({s:'bloom',x:c.x,y:c.gy,r:16,life:.8,c:'#c04aff'});}continue;}   /* 0.12.616: a painted friend melts into a sticky puddle */
+    for(const c of this.clones){const h=c.owner;c.t+=dt;c.x-=scroll*dt;if(c.animM>0)c.animM-=dt;if(c.buffT>0)c.buffT-=dt;if(c.flashT>0)c.flashT-=dt;const cb=c.buffT>0?1+(c.buff||0):1;if(c.paint&&c.t<.6)continue;   /* 0.12.617: still rising out of the paint portal */if(!h.alive||c.t>=c.life){c.done=1;this.fx.push({k:'poof',x:c.x,y:c.gy-20,t:0});{const _CL=!c.paint&&h&&h.alive&&(h.base.char.abilities||[]).find(a=>a.id==='clone');if(_CL&&_CL.burst){this.fx.push({k:'ring',x:c.x,y:c.gy-12,t:0,r:20,c:'#4ab8ff'});this.ev('whoosh',{});for(const e of this.enemies)if(!e.dead&&!e.fly&&Math.abs(e.x-c.x)<20&&Math.abs((e.gy!=null?e.gy:this.G)-c.gy)<10)this.hitEnemy(e,this.rollDice([2,6])*(h.atk/h.base.atk)*(h.meleeDmg||1),h,{sure:1,kb:.5});}}   /* 0.12.717 Mirror_Image full bonus */if(c.paint){for(const e of this.enemies)if(!e.dead&&!e.fly&&Math.abs(e.x-c.x)<30&&Math.abs((e.gy!=null?e.gy:this.G)-c.gy)<14){e.slow=Math.max(e.slow||0,c.slow||.3);e.slowT=Math.max(e.slowT||0,2.5);}this.pfx({s:'bloom',x:c.x,y:c.gy,r:16,life:.8,c:'#c04aff'});}continue;}   /* 0.12.616: a painted friend melts into a sticky puddle */
       const live=this.enemies.filter(e=>!e.dead&&!e.fly&&e.x<this.W+4);const mine=h._mt&&!h._mt.dead?h._mt:null;
       if(!c.tgt||c.tgt.dead){const bother=live.filter(e=>e!==mine&&this.alive().some(o=>o!==h&&!o.pet&&Math.abs(this.heroX(o)-e.x)<26));
         const pool=(bother.length?bother:live.filter(e=>e!==mine)).length?(bother.length?bother:live.filter(e=>e!==mine)):live;
@@ -6286,7 +6304,7 @@ const Save={
   pinHash(p,pin){return String(strHash('crypt:'+p+':'+pin+':pod'));},
 };
 const SAVE_EPOCH=2;   // 0.12.1: runs reset when the roster was cut to two heroes   // bump only for a change so big that runs in progress can't be carried over (hero levels still stay)
-const T7_REV={seekyle:703,lumberjack:707,eng:708,teeg:711,broodbot:712,jp:713,edward:714,cheez:715,druid:716};   /* 0.12.707: bump a hero here when his tree is rebuilt */
+const T7_REV={seekyle:703,lumberjack:707,eng:708,teeg:711,broodbot:712,jp:713,edward:714,cheez:715,druid:716,chibi:717};   /* 0.12.707: bump a hero here when his tree is rebuilt */
 function migrateSlot(slot,player){
   for(const [k,rv] of Object.entries(T7_REV)){const H=slot.heroes&&slot.heroes[k];if(!H)continue;if(k==='seekyle'&&H.ks703&&!H.t7rev)H.t7rev=703;if(H.t7rev!==rv){H.t7rev=rv;if(H.treeV===9){H.treeV=0;treeInit(H);}}}   /* rebuilt trees give their talent points back once */
   if(!slot.reset689){slot.reset689=1;slot.supReset459=1;slot.upgHalf471=1;   /* 0.12.690 (Kyle): one-time reset for the blueprint camp. Hero levels, talents, gear and Lucky Dice stay. */
