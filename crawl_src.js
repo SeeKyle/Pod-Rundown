@@ -333,17 +333,35 @@ function upsStd(map){const o={};for(const [sk,nm] of Object.entries(map)){const 
   return o;}
 const NUDGE7=(a,b,c,d)=>[{at:10,opts:[[a[0],a[1],{range:3},a[2]],[b[0],b[1],{range:-3},b[2]]]},{at:25,opts:[[c[0],c[1],{aggr:3},c[2]],[d[0],d[1],{aggr:-3},d[2]]]}];
 Object.assign(TREE7,{
-  jp:{start:['noscope','trash','baked'],
+  jp:{start:['noscope','trash','baked'],   /* 0.12.713 rebuilt the Warhound way: every talent works his own kit */
     talents:[
-      ['jp1',0,'Bolt_Action','🔫',5,'',{m:{rangedDmg:6}},'Kar98 shots +{6}% damage.'],['jp2',0,'Sword_&_Board','🛡️',5,'',{m:{armor:1}},'+{1} armor.'],['jp3',0,'Steady_Breath','🌬️',3,'',{m:{acc:2}},'+{2} accuracy.'],
-      ['jp4',1,'Toke_Break','🍃',1,'',{unlock:'toke'},'Unlocks Toke_Break (a quick heal and energy break).'],['jp5',1,'Deep_Scope','🔭',5,'',{ab:'noscope',add:{crit:.03}},'No_Scope +{3}% crit.'],['jp6',1,'Long_Line','🎣',3,'',{ab:'trash',add:{len:20}},'Trawl_Line reaches +{20}px.'],
-      ['jp7',2,'Good_Kush','🌿',3,'jp4',{ab:'toke',add:{heal:.02}},'Toke_Break heals +{2}% more.'],['jp8',2,'Through_and_Through','➡️',5,'',{ab:'noscope',add:{pierce:1}},'No_Scope pierces +{1} more.'],['jp9',2,'Heavy_Catch','🐟',5,'',{ab:'trash',add:{max:1}},'Trawl_Line drags +{1} more zombie.'],
-      ['jp10',3,'Protect_the_Familia','🤝',1,'',{unlock:'familia'},'Unlocks Protect_the_Familia (he charges in to shield a hurt ally).'],['jp11',3,'Mellow','😌',5,'',{ab:'baked',add:{dr:.02}},'Wake_n_Bake +{2}% less damage taken.'],['jp12',3,'Quick_Bolt','⚡',5,'',{m:{rangedSpd:5}},'Kar98 fires {5}% faster.'],
-      ['jp13',4,'Big_Shield','🛡️',3,'jp10',{ab:'familia',add:{shield:.05}},'Protect_the_Familia shield +{5}% stronger.'],['jp14',4,'Guild_Leader','👑',5,'',{m:{cdr:3}},'Cooldowns {3}% faster.'],['jp15',4,'Slippery','💨',5,'jp11',{ab:'baked',add:{dodge:.02}},'Wake_n_Bake +{2}% dodge.'],
-      ['jp16',5,'Raid_Prep','🧪',5,'',{m:{enRegen:.2}},'+{0.2} energy a second.'],['jp17',5,'Bash','🪨',5,'',{m:{meleeDmg:4,dodge:1}},'Sword hits +{4}% damage and +{1}% dodge.'],['jp18',5,'Familia_First','❤️',5,'jp13',{ab:'familia',mul:{cd:-.06}},'Protect_the_Familia cooldown {6}% shorter.']],
+      ['jp1',0,'Bolt_Action','🔫',5,'',{m:{rangedDmg:6}},'Kar98 shots +{6}% damage.',[{ab:'noscope',add:{crit:.1}},'Same rifle: No_Scope +10% crit too.']],
+      ['jp2',0,'Sword_&_Board','🛡️',5,'',{ab:'baked',add:{block:.01}},'The homemade board blocks +{1}% more hits.',[{ab:'baked',add:{blockStun:.5}},'Shield check: every block stuns the zombie that swung for 0.5s.']],
+      ['jp3',0,'Steady_Breath','🌬️',3,'',{m:{acc:1,crit:1}},'+{1} accuracy and +{1}% crit.'],
+      ['jp4',1,'Toke_Break','🍃',1,'',{unlock:'toke'},'Unlocks Toke_Break (a quick smoke: patched up and HIGH for 30s).'],
+      ['jp5',1,'Deep_Scope','🔭',3,'',{ab:'noscope',add:{pierce:1}},'No_Scope punches through +{1} more zombie.',[{ab:'noscope',add:{range:40}},'Long glass: No_Scope reaches 40px further.']],
+      ['jp6',1,'Long_Line','🎣',3,'',{ab:'trash',add:{len:10}},'Trawl_Line reaches +{10}px.'],
+      ['jp7',2,'Good_Kush','🌿',3,'jp4',{ab:'toke',add:{heal:.02}},'Toke_Break heals +{2}% more.',[{ab:'toke',add:{high:10}},'Top shelf: the high lasts 10s longer.']],
+      ['jp8',2,'Quick_Bolt','⚡',5,'',{m:{rangedSpd:5}},'Kar98 fires {5}% faster.',[{ab:'_ranged',mul:{reload:-.15}},'Works the bolt 15% faster.']],
+      ['jp9',2,'Heavy_Catch','🐟',5,'',{ab:'trash',add:{dmgMul:.05}},'Trawl_Line hits {5}% harder.',[{ab:'trash',add:{stun:.5}},'Every zombie in the net is stunned 0.5s when he hauls it in.']],
+      ['jp10',3,'Protect_the_Familia','🤝',1,'',{unlock:'familia'},'Unlocks Protect_the_Familia (he charges in to shield a hurt friend and bashes the zombie on them).'],
+      ['jp11',3,'Mellow','😌',5,'',{ab:'baked',add:{dr:.02}},'While high he takes {2}% less damage.',[{ab:'baked',add:{en:.5}},'High energy: +0.5 more energy a second while high.']],
+      ['jp12',3,'Raid_Boots','🥾',5,'',{m:{move:2,dodge:1}},'+{2}% move speed and +{1}% dodge.'],
+      ['jp13',4,'Big_Shield','🛡️',3,'jp10',{ab:'familia',add:{shield:.05}},'Protect_the_Familia shield +{5}% stronger.'],
+      ['jp14',4,'Slippery','💨',5,'jp11',{ab:'baked',add:{dodge:.02}},'While high: +{2}% dodge.'],
+      ['jp15',4,'Gamer_Reflex','🎮',5,'',{ab:'noscope',mul:{cd:-.06}},'No_Scope comes back {6}% sooner.',[{ab:'noscope',add:{killEn:15}},'Clip it!: every zombie a No_Scope kills gives back 15 energy.']],
+      ['jp16',5,'Familia_First','❤️',5,'jp13',{ab:'familia',mul:{cd:-.06}},'Protect_the_Familia comes back {6}% sooner.',[{ab:'familia',add:{bashStun:.5}},'The shield bash stuns 0.5s longer.']],
+      ['jp17',5,'Guild_Leader','👑',5,'',{m:{cdr:3,enRegen:.1}},'Cooldowns {3}% faster and +{0.1} energy a second.'],
+      ['jp18',5,'Shield_Slam','🪨',5,'',{m:{meleeDmg:3,kb:2}},'Sword hits +{3}% damage and shove +{2} harder.']],
     skills:[{at:10,opts:['jp_drag','jp_hotbox','jp_flash']},{at:25,opts:['jp_wall','jp_spot','jp_volley']}],ult:{at:30,opts:['jp_arty','jp_raid']},
-    ups:upsStd({jp_drag:['Strong_Line','Quick_Reel'],jp_hotbox:['Long_Sesh','Dense_Smoke'],jp_flash:['Bright_Flash','Loud_Bang'],jp_wall:['Hold_the_Line','Tower_Shield'],jp_spot:['Range_Card','Called_Shot'],jp_volley:['Long_Barrel','AP_Rounds'],
-      jp_arty:['Long_Barrage','Big_Shells','Wide_Spread','Quick_Call'],jp_raid:['Long_Raid','Full_Raid','Big_Pulls','Fast_Summon']}),
+    ups:{jp_drag:[['u_jpd1','Strong_Line','🪝',5,{sk:'jp_drag',add:{pct:.04}},'They come back with +{4}% more life.',[{sk:'jp_drag',add:{cdm:-.15}},'Quick cast: Drag_Net cooldown 15% shorter.']],['u_jpd2','Quick_Reel','🎣',3,{sk:'jp_drag',add:{cdm:-.05}},'Drag_Net cooldown {5}% shorter.']],
+      jp_hotbox:[['u_jph1','Long_Sesh','🌫️',5,{sk:'jp_hotbox',add:{T:.5}},'Hotbox lasts +{0.5}s.',[{sk:'jp_hotbox',add:{r:12}},'Everybody\'s invited: the cloud is 12px wider.']],['u_jph2','Dense_Smoke','💨',3,{sk:'jp_hotbox',add:{slow:.1}},'Hotbox slows {10}% more.']],
+      jp_flash:[['u_jpf1','Bright_Flash','💥',5,{sk:'jp_flash',add:{r:4}},'Flashbang +{4}px wider.',[{sk:'jp_flash',add:{stun:.5}},'Loud enough to hear in Discord: it stuns 0.5s longer.']],['u_jpf2','Loud_Bang','🔊',3,{sk:'jp_flash',add:{hits:.15}},'Flashbang hits {15}% harder.']],
+      jp_wall:[['u_jpw1','Hold_the_Line','🛡️',5,{sk:'jp_wall',add:{T:1}},'Shield_Wall lasts +{1}s.',[{sk:'jp_wall',add:{'st.ar':3}},'Tank and spank: +3 more armor for everyone behind it.']],['u_jpw2','Tower_Shield','🗼',3,{sk:'jp_wall',add:{dr:.05}},'Shield_Wall blocks {5}% more.']],
+      jp_spot:[['u_jps1','Range_Card','🔭',5,{sk:'jp_spot',add:{amp:.03}},'Spotted zombies take +{3}% more damage.',[{sk:'jp_spot',add:{T:4}},'Pinged on the map: the spot lasts 4s longer.']],['u_jps2','Called_Shot','🎯',3,{sk:'jp_spot',add:{range:40}},'Spotter reaches +{40}px.']],
+      jp_volley:[['u_jpv1','Long_Barrel','📏',5,{sk:'jp_volley',add:{len:12}},'Kar_Volley reaches +{12}px.',[{sk:'jp_volley',add:{w:6}},'A fatter round: it covers 6px more of the lane.']],['u_jpv2','AP_Rounds','💥',3,{sk:'jp_volley',add:{hits:.15}},'Kar_Volley hits {15}% harder.']],
+      jp_arty:[['u_jpa1','Long_Barrage','💣',5,{sk:'jp_arty',add:{T:.5}},'Artillery_Strike lasts +{0.5}s.',[{sk:'jp_arty',add:{stun:.3}},'Shell shock: every shell stuns 0.3s longer.']],['u_jpa2','Big_Shells','🧨',5,{sk:'jp_arty',add:{hits:.06}},'Shells hit {6}% harder.'],['u_jpa3','Wide_Spread','🌊',3,{sk:'jp_arty',add:{r:6}},'Artillery_Strike +{6}px wider.'],['u_jpa4','Quick_Call','📞',3,{sk:'jp_arty',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
+      jp_raid:[['u_jpr1','Long_Raid','⚔️',5,{sk:'jp_raid',add:{T:1}},'Vibe_Raiders stay +{1}s.',[{sk:'jp_raid',add:{every:-.1}},'Raid buffs: they swing every 0.5s.']],['u_jpr2','Full_Raid','👥',5,{sk:'jp_raid',add:{count:.2}},'At 5/5 one more raider logs on.'],['u_jpr3','Big_Pulls','💪',3,{sk:'jp_raid',add:{hits:.1}},'Raiders hit {10}% harder.'],['u_jpr4','Fast_Summon','♻️',3,{sk:'jp_raid',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
     nudge:NUDGE7(['Shield_Up','🛡️','more of a Slasher: he holds the line with sword and board'],['Scope_In','🔭','more of a Shooter: he hangs back with the Kar98'],['Raid_Lead','🐂','more Reckless: he pulls the next pack'],['Chill','🧱','more Careful: he takes it slow']),perk:20},
   edward:{start:['toolbox','nails','loyal'],
     talents:[
@@ -680,7 +698,7 @@ const FB7={
   /* Engineer: his bonuses live in his tree now */
   /* K-Swiss: his bonuses live in his tree now */
   /* Brood_Bot: his bonuses live in his tree now (0.12.712) */
-  /* JP */ jp1:[{ab:'noscope',add:{crit:.1}},'No_Scope +10% crit.'],jp5:[{ab:'noscope',add:{critDmg:.25}},'No_Scope crits +25% harder.'],jp8:[{ab:'noscope',mul:{cd:-.15}},'No_Scope cooldown 15% shorter.'],jp9:[{ab:'trash',add:{slow:.15}},'Trawl_Line slows 15% more.'],jp11:[{m:{kbRes:15}},'So chill he barely moves: +15% knockback resistance.'],jp14:[{m:{enRegen:.5}},'+0.5 energy a second.'],jp18:[{ab:'familia',add:{shieldT:2}},'Protect_the_Familia shield lasts 2s longer.'],
+  /* JP: his bonuses live in his tree now (0.12.713) */
   /* Edward */ ed1:[{ab:'toolbox',face:2},'Toolbox_Toss dice +2 sides.'],ed2:[{ab:'_ranged',mul:{reload:-.15}},'Nail gun reloads 15% faster.'],ed5:[{ab:'nails',add:{field:2}},'Nail_Strip stays 2s longer.'],ed9:[{ab:'toolbox',add:{stun:.5}},'Toolbox_Toss stuns 0.5s longer.'],ed11:[{m:{critMul:15}},'Crits +15% harder.'],ed15:[{ab:'chutz',add:{per:.05}},'Chutzpah +5% per stack.'],ed18:[{ab:'friend',add:{spd:.1}},'Power_of_Friendship +10% speed.'],
   /* Cheez */ cz1:[{m:{critMul:15}},'Crits +15% harder.'],cz2:[{ab:'iai',add:{range:20}},'Iaijutsu reaches 20px further.'],cz8:[{ab:'iai',mul:{cd:-.15}},'Iaijutsu cooldown 15% shorter.'],cz9:[{ab:'host',add:{crit:.03}},'Dice-Boys_Banner +3% crit.'],cz14:[{m:{crit:5}},'+5% crit.'],cz15:[{ab:'host',mul:{r:.25}},'Dice-Boys_Banner 25% wider.'],cz18:[{ab:'errfix',add:{stun:1}},'Error_Code_Fix stuns 1s longer.'],
   /* Druid */ dr1:[{m:{armor:2}},'+2 armor.'],dr2:[{ab:'thorns',face:2},'Thorn Wave dice +2 sides.'],dr5:[{ab:'mend',mul:{cd:-.2}},'Mend cooldown 20% shorter.'],dr9:[{ab:'resurge',add:{dur:1}},'Verdant_Resurgence lasts 1s longer.'],dr14:[{ab:'bloom',add:{tick:-.25}},'Bloom ticks 0.25s faster.'],dr17:[{m:{enRegen:.5}},'+0.5 energy a second.'],dr18:[{ab:'cyclone',mul:{pullR:.25}},'Cyclone pulls from 25% further.'],
@@ -3041,7 +3059,7 @@ class Game{
       if(LY&&h.hp/h.max<LY.under&&Math.abs(this.heroX(ED)-this.heroX(h))<LY.r){const part=amt*LY.share;amt-=part;this._loyal=1;this.hurtHero(ED,part,from);this._loyal=0;if(ED.cap&&ED.cap.ed_bond)this.healHero(h,h.max*.04,true,ED);ED.en=Math.min(ED.enMax||100,(ED.en||0)+(LY.en||0));if(this.rng()<.08)Comms.bubble(this,ED,Comms.pick(['I got you!','Lean on me!','Not on my watch!','That one\'s on me!']),true);}}}   /* 0.12.207 Edward: Loyal_to_a_Fault */
     if(h.chutzT>0){amt*=1-(h.czDR||.3);h.chzStk=Math.min(5,(h.chzStk||0)+1);}   /* 0.12.220 Chutzpah: soaks 30% and every hit stores +10% for his next shot */
     if(from&&from.E&&!h.pet)from.dmgDone=(from.dmgDone||0)+amt;   /* for Edward's Paper_Trail */
-    {const bc=h.base&&h.base.char&&h.base.char.blockCh;if(bc&&from&&!(h.smoking)&&this.rng()<bc){this.text(h.x,this.G-52,'BLOCK','#e8c890');this.ev('hit',{});h.blockT=.25;return false;}}   /* 0.12.79: shields block */
+    {const _BK=h.key==='jp'?(h.base.char.abilities||[]).find(a=>a.id==='baked'):null;const bc=h.base&&h.base.char&&h.base.char.blockCh?h.base.char.blockCh+(_BK&&_BK.block||0):0;if(bc&&from&&!(h.smoking)&&this.rng()<bc){this.text(h.x,this.G-52,'BLOCK','#e8c890');this.ev('hit',{});h.blockT=.25;if(_BK&&_BK.blockStun&&from.E&&!from.dead&&!from.boss&&!from.bossForm)from.stun=Math.max(from.stun||0,_BK.blockStun);return false;}}   /* 0.12.713 Sword_&_Board talent + full bonus */   /* 0.12.79: shields block */
     if(from&&from.smokeT>0&&this.rng()<(from.smokeMiss||.5)){this.text(h.x,this.G-52,'miss','#c8d0d8');return false;}   // Smoke_Screen: blinded attackers miss half the time
     if(!this._bgRedirect&&from){const bg=this.alive().find(o=>o!==h&&hasIP(o,'bodyguard')&&Math.abs(this.heroX(o)-this.heroX(h))<14&&Math.abs((o.gy||this.G)-(h.gy||this.G))<6);
       if(bg){this._bgRedirect=1;this.hurtHero(bg,amt*.3,from);this._bgRedirect=0;amt*=.7;}}   // Bodyguard takes 30% of the hit
@@ -3059,7 +3077,7 @@ class Game{
     if(h.perch&&h.perch.hp>0&&(h.perch.k!=='tower'||(h.perchSt!=='walk'&&!(from&&from.fly))))return false;   /* 0.12.75: up on the lookout, ground zombies can't reach them. 0.12.326: fliers can, and someone still walking to the ladder can be hit */
     if(h.kitHits>0){h.kitHits--;if(h.kitHits<=0){h.armorPts-=h.kitAdd||0;h.kbRes-=h.kitKb||0;h.kitAdd=0;h.kitKb=0;this.text(h.x,this.G-60,'plating gone','#b8c0cc');{const EG=this.heroes.find(q=>q.key==='eng');const PL=EG&&EG.base&&(EG.base.char.abilities||[]).find(x=>x.id==='plating');if(PL&&PL.react){const px=this.heroX(h);for(const e of this.liveE())if(!e.fly&&Math.abs(e.x-px)<40){if(!e.boss)e.stun=Math.max(e.stun||0,.5);e.kbv=Math.max(e.kbv||0,45);e.kbDir=Math.sign(e.x-px)||1;}this.pfx({s:'wave',x:px,y:h.gy||this.G,r:40,life:.4,c:'#b8c0cc'});this.text(px,(h.gy||this.G)-70,'REACTIVE PLATE!','#b8c0cc');}}}}   /* Field_Plating */
     if(h.key==='robot'){if(h.jet)amt=Math.min(amt,(h.jet.A&&h.jet.A.cap)||5);if(!h.t7r&&from&&h.nbT>0&&!h.nano&&this.rng()<.1){h.nbT/=2;this.text(h.x,this.G-60,'CD½','#7fe0ff');}if(h.nano){const NB2=(h.base.char.abilities||[]).find(a=>a.id==='nano');amt*=1-((NB2&&NB2.dr)||.2)-(h.t7r?.03*h.t7r('w12'):0);}if(h.t7r&&h.t7r('w9')>=5&&h.surgeT>0&&from&&from.E&&!from.dead&&Math.abs(from.x-this.heroX(h))<24&&amt>0){this.hitEnemy(from,amt*.2,h,{sure:1,raw:1,quiet:1});this.fx.push({k:'tesla',x0:this.heroX(h),y0:(h.gy||this.G)-14,x1:from.x,y1:(from.gy!=null?from.gy:this.G)-10,t:0,life:.2,raw:1});}}   /* 0.12.67 Tactical_Retreat shield; Nano-Tech's built-in CD halving */
-    if(h.key==='jp'){if(h.highT>0)amt*=.8;if(h.trashT>0)amt*=.7;if(h.rush)return false;}   /* JP: high 10% less, Trash_Talk 30% less, immune while rushing to family */   // True_Grit (0.12.63: this was hidden inside the comment above, so Grit never actually reduced damage)
+    if(h.key==='jp'){if(h.highT>0){const _BK=(h.base.char.abilities||[]).find(a=>a.id==='baked');amt*=1-Math.min(.6,(_BK&&_BK.dr)||.2);}   /* 0.12.713: the Mellow talent works now (it was a flat 20%) */if(h.trashT>0)amt*=.7;if(h.rush)return false;}   /* JP: high 10% less, Trash_Talk 30% less, immune while rushing to family */   // True_Grit (0.12.63: this was hidden inside the comment above, so Grit never actually reduced damage)
     if(h.talDR)amt*=1-h.talDR;   /* Juggernaut talent */
     if(h.courage)amt*=this.run&&upgT(this.run,'still')>=4?.75:.8;
     if(h.focus&&this.enemies.some(e=>!e.dead&&Math.abs(e.x-this.heroX(h))<22)){amt*=1.15;if(!(h.jitT>this.t)){h.jitT=this.t+2;h.wanderX=(h.wanderX||0)-6;}}   /* Focus Pills: jittery when something's on him; he backs off */   /* 0.12.257 (Kyle): Still IV: 15% less damage taken */   /* Liquid Courage: can't feel a thing (until he goes down or the stage ends) */
@@ -4967,7 +4985,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         const finish=line.length===1&&!line[0].boss&&h.rT<1&&!(h.aimHold>0)&&line[0].hp<=avg*1.1&&line[0].hp>3;
         if((line.length>=2||finish||(line[0]&&(line[0].boss||(line[0].E&&line[0].E.big))))&&spendEnergy(h,BS.en,BS)){h.bsT=BS.cd*(1-(h.cdr||0));h.animR=.3;h.face=1;this.ev('jpns',{});this.ev('gun',{rifle:1,soft:1});   /* 0.12.380 (Kyle): JP's voice clip right as he No Scopes; 0.12.381: with a muffled rifle crack under it */
           
-          for(const e of line){let dmg=(this.rollDice(BS.dice)+(h.flatRanged||0))*(h.atk/h.base.atk)*(h.rangedDmg||1);if(Math.random()<(h.crit||0)+BS.crit){dmg*=h.critMul||2;this.text(e.x,e.y-30,'NO SCOPE!','#ffd23f');}this.hitEnemy(e,dmg,h,{kb:.4});}
+          for(const e of line){let dmg=(this.rollDice(BS.dice)+(h.flatRanged||0))*(h.atk/h.base.atk)*(h.rangedDmg||1);if(Math.random()<(h.crit||0)+BS.crit){dmg*=h.critMul||2;this.text(e.x,e.y-30,'NO SCOPE!','#ffd23f');}this.hitEnemy(e,dmg,h,{kb:.4});if(e.dead&&BS.killEn>0){h.en=Math.min(h.enMax||100,(h.en||0)+BS.killEn);this.text(h.x,(h.gy||this.G)-46,'+'+BS.killEn+' EN','#7ad0ff');}}   /* 0.12.713 Gamer_Reflex full bonus */
           {const L=line[line.length-1],gy=h.gy!=null?h.gy:this.G,ty=L.gy!=null?L.gy:this.G;this.fx.push({k:'nstrace',x1:h.x+(h.face<0?-7:7),x2:L.x,y:gy-9-(h.leapH||0)*1.2*UNIT_SCALE,y2:ty-9,t:0,c:'#ffd23f'});   /* 0.12.327: from up a tower it's a diagonal shot down */}   /* 0.12.155 (Kyle): a hip-fire: from JP's hip to the last zombie's middle */this.ev('shot',{});
           if(Math.random()<.6)Comms.bubble(this,h,Comms.pick(['360 no scope, baby!','Get REKT.','Did you see that?! Clip it!','Collateral! Collateral!']),true);return;}}
       // Trawl_Line (0.12.454)
@@ -6214,7 +6232,7 @@ const Save={
   pinHash(p,pin){return String(strHash('crypt:'+p+':'+pin+':pod'));},
 };
 const SAVE_EPOCH=2;   // 0.12.1: runs reset when the roster was cut to two heroes   // bump only for a change so big that runs in progress can't be carried over (hero levels still stay)
-const T7_REV={seekyle:703,lumberjack:707,eng:708,teeg:711,broodbot:712};   /* 0.12.707: bump a hero here when his tree is rebuilt */
+const T7_REV={seekyle:703,lumberjack:707,eng:708,teeg:711,broodbot:712,jp:713};   /* 0.12.707: bump a hero here when his tree is rebuilt */
 function migrateSlot(slot,player){
   for(const [k,rv] of Object.entries(T7_REV)){const H=slot.heroes&&slot.heroes[k];if(!H)continue;if(k==='seekyle'&&H.ks703&&!H.t7rev)H.t7rev=703;if(H.t7rev!==rv){H.t7rev=rv;if(H.treeV===9){H.treeV=0;treeInit(H);}}}   /* rebuilt trees give their talent points back once */
   if(!slot.reset689){slot.reset689=1;slot.supReset459=1;slot.upgHalf471=1;   /* 0.12.690 (Kyle): one-time reset for the blueprint camp. Hero levels, talents, gear and Lucky Dice stay. */
