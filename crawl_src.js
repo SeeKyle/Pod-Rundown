@@ -197,6 +197,22 @@ const ROLES={defender:{name:'Defender',icon:'🛡️',c:'#4a8aff',tiers:[{armor:
   survivor:{name:'Survivor',icon:'🏕️',c:'#ddc88e',tiers:[{dodge:2,pt:15},{dodge:4,pt:30},{dodge:6,pt:45}],txt:t=>`Team: +${t.dodge}% dodge. Survivors: clear trails, doors and windows ${t.pt}% faster, and +15% move speed for 3s when hit (4s cooldown)`},
   exalted:{name:'Exalted',icon:'👑',c:'#ffd83a',tiers:[{proc:1,mul:1.5},{proc:2,mul:2},{proc:3,mul:2.5}],txt:t=>`Team: +${t.proc}% item proc chance. Exalted: with no ally within 350px, their weapon and armor stats and proc strength x${t.mul}`},
   demolition:{name:'Demolition',icon:'💥',c:'#ffa21a',tiers:[{pen:15,r:15},{pen:30,r:30},{pen:45,r:45}],txt:t=>`Team: explosions ignore ${t.pen}% of zombie armor. Demolition: their blasts are ${t.r}% bigger`}};
+/* 0.12.687 (Kyle): short role text, written his way: +1/2/3 values in one line */
+const ROLE_SUM={defender:'Team: +{armor} armor · Defenders: {dr}% less damage taken, nearby zombies target them',
+  bruiser:'Team: +{atk} melee damage · Bruisers: {ls}% melee lifesteal, every 4th melee hit staggers',
+  berserker:'Team: +{hp}% max life · Berserkers: Rage bar (fills from damage dealt) → +{spd}% attack & cooldown speed for 5s and heal {heal}% max life',
+  ranger:'Team: +{acc} accuracy · Rangers: +{range}% range, +{racc} accuracy',
+  support:'Team: +{en} energy/s · Supports: {cdr}% faster cooldowns, buffs given & received last {buff}% longer',
+  builder:'Team: +{bld}% build speed · Tinkers: {rep}x repair speed, Tune_Up ({en} energy, 20s, 200px): +{boost}% attack/reload speed & range for 7s',
+  medic:'Team: +{heal}% healing received · Medics: +{mh}% heals, {rev}% faster revives',
+  tech:'Team: {alarm}% faster alarm shutoff · Techs: remote alarm shutoff from {rng}px, {sp}% faster',
+  arcane:'Team: +{dmg}% magic damage · Arcanes: +{cr}% magic crit chance, +{cm}% magic crit damage',
+  handler:'Team: pets & summons +{pet}% damage & attack speed · Handlers: pets +{crit}% crit, summons last {dur}% longer',
+  familia:'Team: ally goes down → +{dmg}% damage, attack & move speed for 5s · Familia: hits heal the team (500px) for {heal}% of damage',
+  survivor:'Team: +{dodge}% dodge · Survivors: {pt}% faster trails/doors/windows, +15% move speed for 3s when hit (4s cd)',
+  exalted:'Team: +{proc}% item proc chance · Exalted (no ally within 350px): weapon & armor stats and procs x{mul}',
+  demolition:'Team: explosions ignore {pen}% armor · Demolition: +{r}% blast radius'};
+function roleSum(r,n){const R=ROLES[r],T=ROLE_SUM[r];if(!R||!T)return R?R.txt(R.tiers[(n||1)-1]):'';return T.replace(/\{(\w+)\}/g,(m,f)=>n?String(R.tiers[n-1][f]):R.tiers.map(t=>t[f]).join('/'));}
 const EX_R=350/3;   /* 0.12.509 (Kyle): lone wolf = no ally within 350px */
 function demoScale(C,m){const C2=Object.assign({},C,{abilities:(C.abilities||[]).map(a=>{const b=JSON.parse(JSON.stringify(a));if(typeof b.r==='number'&&(b.dice||b.boom||b.blast||b.pw||b.splash))b.r*=m;for(const k of ['carpet','retreat','barrier'])if(b[k]&&typeof b[k].r==='number')b[k].r*=m;return b;})});if(C.ranged&&C.ranged.gl){C2.ranged=JSON.parse(JSON.stringify(C.ranged));C2.ranged.gl.r*=m;}return C2;}
 function rolesOf(k){const b=ROLE_OF[k]||[];if(k==='robot'){try{const S0=typeof SLOT==='function'?SLOT():null,H=S0&&S0.heroes&&S0.heroes.robot;if(H&&TREE7.robot&&t7Kit('robot',H).has('medbay')&&!b.includes('medic'))return b.concat(['medic']);}catch(e){}}return b;}   /* 0.12.680 (Kyle): Medical_Bay_Upgrade adds a Medic tag */
