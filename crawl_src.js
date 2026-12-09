@@ -3246,6 +3246,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
   payLife(h,c,A){if(towerBlocks(h,A))return false;if(h.hp-h.max*c<h.max*.25)return false;h.hp-=h.max*c;if(A)this.abilXp(h,A);this.text(h.x+4,this.G-52,'-'+Math.round(h.max*c),'#c0102a');this.fx.push({k:'ring',x:h.x,y:(h.gy||this.G)-8,r:10,t:0,c:'#c0102a'});unstealth(h);return true;}
   /* 0.12.67 Warhound: one Missile_Barrage-strength missile at T (used by the barrage and by Tactical_Retreat) */
   /* ===== 0.12.680 (Kyle) Warhound rebuild: fuel flamethrower, new talents and module skills ===== */
+  basicEn(h,every,spd,k){if(!h||!h.enMax&&!h.en&&h.en!==0)return;const iv=(every||1)/Math.max(.2,spd||1),p=.04+.04*Math.max(0,Math.min(1,(iv-.6)/1));h.en=Math.min(h.enMax||100,(h.en||0)+(h.enMax||100)*p*(k||1));}   /* 0.12.685 (Kyle): every basic attack gives 4-8% energy (slow hitters 8%, fast ones 4%) */
   rageGo(o){const t=this.roles&&this.roles.berserker&&this.roles.berserker.t;if(!t)return;o.rgBar=0;o.rgT=5;tbuff(o,{sp:t.spd/100},5);o.rgCdr=t.spd/100;o.cdr=(o.cdr||0)+o.rgCdr;o.rgHeal=o.max*t.heal/100/5;
     this.text(this.heroX(o),(o.gy||this.G)-58,'RAGE!','#e8183a',1);this.fx.push({k:'ring',x:this.heroX(o),y:(o.gy||this.G)-12,r:16,t:0,c:'#e8183a'});}
   tuneUp(h,check){const t=this.roles&&this.roles.builder&&this.roles.builder.t;if(!t)return false;const hx=this.heroX(h),R=200/3;const foes=this.enemies.filter(e=>!e.dead&&e.x<this.W).length;
@@ -3263,7 +3264,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
     h.fuelIdle=0;const dir=mt.x>=h.x?1:-1;h.face=dir;if(this.t-(h.flLast||-9)>1){h.flN=(h.flN||0)+1;h.flRun=0;if(h.flN%3===0&&r('w11')){this.r7Napalm(h);h.flRun=0;}}else{h.flRun=(h.flRun||0)+dt;if(h.flRun>=3&&r('w11')){h.flRun=0;this.r7Napalm(h);}}h.flLast=this.t;   /* 0.12.683 (Kyle): every 3rd time he opens up, or every 3s of nonstop fire */h.flaming=.2;   /* a new stream = he'd stopped for 1s+ */h.fuel-=Math.max(5,F.drain-2*r('w16'))*dt;
     const spd=1+((h.meleeSpd||1)-1)/2+(h.odB||0)/2;const tick=F.tick/(spd*(1+.1*r('w8')));h.flT=(h.flT||0)+dt;
     if((h.flFx||0)<=0){h.flFx=.12;this.fx.push({k:'flame',x:h.x+dir*12,gy:h.gy!=null?h.gy:this.G,dir,len:FL.len,w0:FL.w0,w1:FL.w1,t:0,life:.3,raw:1,src:h});if(this.rng()<.3)this.ev('whoosh',{});}h.flFx-=dt;
-    while(h.flT>=tick){h.flT-=tick;const gy=h.gy!=null?h.gy:this.G,x0=h.x+dir*12,RL=FL.len*1.2,mul=(h.atk/h.base.atk)*h.rangedDmg*(h.cryDmg||1);
+    while(h.flT>=tick){h.flT-=tick;this.basicEn(h,tick,1,.5);const gy=h.gy!=null?h.gy:this.G,x0=h.x+dir*12,RL=FL.len*1.2,mul=(h.atk/h.base.atk)*h.rangedDmg*(h.cryDmg||1);
       const inCone=(x,y)=>{const d=(x-x0)*dir;if(d<-2||d>RL)return false;return Math.abs(y-gy)<=FL.w0+(FL.w1-FL.w0)*Math.max(0,d)/RL;};
       if((this.pools&&this.pools.length)||(this.barrels&&this.barrels.length))this.igniteAt(h.x+dir*FL.len/2,gy,FL.len/2+6,FL.w1*.8);
       for(const e of this.enemies){if(e.dead||e.fly)continue;const ey=e.gy!=null?e.gy:this.G;if(!(inCone(e.x,ey)||(e.boss&&Math.abs(e.x-x0)<FL.len+e.w&&Math.sign(e.x-x0)===dir)))continue;this.hitEnemy(e,this.rollDice(F.dice)*mul,h,{sure:1,fire:1,quiet:1});}
@@ -3329,7 +3330,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
   /* Targeted Lazer: 0.5s charge (the tip tracks the target), then a 2s beam whose tip creeps forward; damage every 0.5s around the tip */
   robotLazer(h,dt,LZ){const L=h.lz;L.t+=dt;h.pauseT=Math.max(h.pauseT||0,.05);h.moving=false;h.face=L.dir;const S=h.surgeT>0;L.tx-=(this.scroll||0)*dt;
     if(L.t<LZ.charge){if(L.tg&&!L.tg.dead){L.tx=L.tg.x-L.dir*LZ.lead;L.gy=L.tg.gy!=null?L.tg.gy:this.G;}return;}
-    if(!L.fired){L.fired=1;this.ev('lazer',{d:LZ.fire});}   /* 0.12.129 (Kyle): a proper bzzzz for the lazer */
+    if(!L.fired){L.fired=1;this.ev('lazer',{d:LZ.fire});this.basicEn(h,3,1);}   /* 0.12.129 (Kyle): a proper bzzzz for the lazer */
     const q7=h.t7r||(()=>0);L.tx+=L.dir*((S?LZ.travelS:LZ.travel)+20/3*q7('w14'))/LZ.fire*dt;   /* 0.12.77: a smooth fast sweep */if(this.pools&&this.pools.length)this.igniteAt(L.tx,L.gy,6);   /* 0.12.216 the lazer lights oil */
     L.dt+=dt;if(L.dt>=LZ.tick||L.first==null){L.first=1;if(L.dt>=LZ.tick)L.dt-=LZ.tick;else L.dt=0;const r=(S?LZ.rS:LZ.r)+5/3*q7('w3'),dice=S?LZ.diceS:LZ.dice,mul=(h.atk/h.base.atk)*h.rangedDmg*(h.cryDmg||1)*(h.aerialT>0?1+.1*q7('u_aer2'):1),dzM=q7('w14')>=3?Math.max(4,r*.75)+(LANES[1]-LANES[0])*1.1:Math.max(4,r*.75);L.puff=1;L.r7=r;L.deep=q7('w14')>=3;
       for(const e of this.enemies){if(e.dead)continue;const dx=Math.abs(e.x-L.tx)-(e.boss?e.w*.5:0),dz=e.fly?0:Math.abs((e.gy!=null?e.gy:this.G)-L.gy);if(dx>r||dz>dzM)continue;
@@ -4223,7 +4224,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
         h.dash={t:0,T:DA.dur,x0:h.x,x1:Math.min(this.W-12,h.x+DA.dist),hit:new Set(),dmg:dmg*(DA.dmgMul||1),A:DA,trail:[]};this.ev('dash',{});return;}}
     const tgt=mt||(C.ranged?(this.isMeleeHero(h)?(findT('melee'),findT('ranged')):findT('ranged')):(findT('melee'),null));const rd=faceToward(h,tgt?tgt.x:h.x+10,dt);if(!rd||!tgt)return;
     if(mt&&C.melee.flame&&C.melee.flame.fuel){if(this.r7Flame(h,mt,dt,C))return;}else if(mt&&C.melee.flame){if(h.mT>=C.melee.every){h.mT=0;h.animM=.45;h.swingAnim=null;h.animT=0;unstealth(h);this.flameSpray(h,mt,C.melee.flame);}return;}   /* 0.12.67 Warhound: the flamethrower is his close-range attack */
-    if(mt){if(h.mT>=C.melee.every){h.mT=0;unstealth(h);h.combo=(h.combo||0)+1;h.swingAnim=!C.combo?null:(h.moving?'runatk':(h.combo%2?'attack1':'attack2'));h.animM=h.swingAnim==='attack2'?.36:.45;h.animT=0;const roll=(this.rollDice(C.melee.dice)+(C.melee.flat||0)+(h.flatMelee||0))*(C.melee.dmgMul||1)*(h.atk/h.base.atk)*h.meleeDmg*(h.cryDmg||1);
+    if(mt){if(h.mT>=C.melee.every){h.mT=0;this.basicEn(h,C.melee.every,(h.meleeSpd||1));unstealth(h);h.combo=(h.combo||0)+1;h.swingAnim=!C.combo?null:(h.moving?'runatk':(h.combo%2?'attack1':'attack2'));h.animM=h.swingAnim==='attack2'?.36:.45;h.animT=0;const roll=(this.rollDice(C.melee.dice)+(C.melee.flat||0)+(h.flatMelee||0))*(C.melee.dmgMul||1)*(h.atk/h.base.atk)*h.meleeDmg*(h.cryDmg||1);
         if(C.melee.arc)this.fx.push({k:'arc',x:h.x,gy:h.gy||this.G,dir:mt.x>=h.x?1:-1,t:0,life:.3,raw:1,big:h.surgeT>0});
         if(h.key==='chibi')this.fx.push({k:'tideslash',src:h,dir:mt.x>=h.x?1:-1,t:0,life:.42,raw:1,alt:h.combo%2});   /* 0.12.457 (Kyle): a big water slash, not a little poke */
         if(h.mountOn){h.swingAnim=null;h.animM=.5;const dir=mt.x>=h.x?1:-1;setTimeoutSafe(this,.28,()=>{if(!h.alive||!h.mountOn)return;(this.waves=this.waves||[]).push({x:h.x+dir*14,x0:h.x,gy:h.gy||this.G,dir,spd:230,left:60,src:h,hit:new Set([mt]),first:0,t:0,dice:[1,4],mount:1});});}   /* 0.12.452 (Kyle) the mounted chop throws a small green wave that nicks what's behind the target */
@@ -4571,7 +4572,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
       h.unload=big||onHurt||h.freeUntil>this.t;h.shAcc=h.unload?(C.ranged.sprayAcc||0):(C.ranged.tapAcc||0);if(!h.unload&&(h.burstN||0)>=C.ranged.burst){if(h.rT<C.ranged.burstGap)return;h.burstN=0;}}
     if(C.ranged&&h.ammo>0&&h.rT>=C.ranged.every*(rap?RA.every:1)){if(C.ranged.burst)h.burstN=(h.burstN||0)+1;
       if(h.moving&&trait(h,'exec')>.5&&!(h.plan&&h.plan.intent==='retreat')&&(h.plantT=(h.plantT||0)+dt)<.2+1.2*(trait(h,'exec')-.5)*2)return;   // optimal shooters plant their feet first (but not when running away)
-      h.plantT=0;h.rT=0;h.ammo-=1;unstealth(h);const AIM=C.ranged.aimT||0;
+      h.plantT=0;h.rT=0;h.ammo-=1;this.basicEn(h,C.ranged.every,(h.rangedSpd||1));unstealth(h);const AIM=C.ranged.aimT||0;
       if(AIM){h.aimHold=AIM;h.pauseT=Math.max(h.pauseT||0,AIM);h.moving=false;faceToward(h,tgt.x,1);   /* 0.12.163 aim wind-up: he plants, shoulders it, then fires */
         setTimeoutSafe(this,AIM,()=>{if(!h.alive)return;h.aimHold=0;h.animR=C.ranged.anim||.5;h.animRT=h.animR;h.firedMoving=false;this.ev('gun',{rifle:h.key==='jp',nail:h.key==='edward',revolver:h.key==='bub'});});}
       else{h.animR=rap?RA.anim:(C.ranged.anim||.5);h.animRT=h.animR;h.firedMoving=h.moving;if(!C.ranged.releaseAt)this.ev(h.key==='teeg'?'teegshot':'gun',{});}
