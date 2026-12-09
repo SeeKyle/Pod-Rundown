@@ -1,4 +1,4 @@
-# Yidris Chaos (Kyle) 0.12.724: Sol Ring, Rhystic Study, Tempt with Discovery, Uro and Druid of Purification in; Dack's Duplicate, Rhino, Tempt with Mayhem, Tendershoot Dryad and Yasova Dragonclaw out. 0.12.710: the final 100 (65 spells incl. Yidris + 35 lands, Gates route).
+# Yidris Chaos (Kyle) 0.12.724: Sol Ring, Rhystic Study, Tempt with Discovery, Uro and Druid of Purification in; Dack's Duplicate, Rhino, Tempt with Mayhem, Tendershoot Dryad and Yasova Dragonclaw out. Then Pick Your Poison and Audacity for Kaboom! and Two-Headed Hunter. 0.12.710: the final 100 (65 spells incl. Yidris + 35 lands, Gates route).
 # Tags for every card Kyle owns for this deck (both piles + lands) live in yidris_pool.py / yidris_s2.py.
 from yidris_pool import TAGS as _ALL, META, C
 DECK = [
@@ -34,7 +34,7 @@ DECK = [
  "Sage of the Maze",
  "Somberwald Sage",
  "Spark Double",
- "Two-Headed Hunter // Twice the Rage",
+ "Audacity",
  "Xenagos, God of Revels",
  "Arcane Bombardment",
  "Cosmic Crucible",
@@ -54,7 +54,7 @@ DECK = [
  "Avengers Disassembled",
  "Chaotic Transformation",
  "Into the Time Vortex",
- "Kaboom!",
+ "Pick Your Poison",
  "Maelstrom Pulse",
  "See the Unwritten",
  "Stolen Goods",

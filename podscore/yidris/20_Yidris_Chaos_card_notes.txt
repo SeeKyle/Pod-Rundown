@@ -8,6 +8,7 @@ THE DECK: 64 SPELLS (5 swapped in 2026-12-09, listed first)
 SWAPPED IN 2026-12-09 (0.12.724), Kyle's pile-3 picks that made the 100: Sol Ring, Rhystic Study, Tempt with Discovery, Uro, Druid of Purification.
 Cut for them: Dack's Duplicate, Rhino, Barreling Brute, Tempt with Mayhem, Tendershoot Dryad, Yasova Dragonclaw (now in the pool).
 Kyle's picks that didn't make it: Elminster's Simulacrum, Wild Evocation.
+Also 2026-12-09 (0.12.725): Pick Your Poison and Audacity (both from Kyle's piles) replace Kaboom! and Two-Headed Hunter, which Kyle found weak in play.
 
 Sol Ring
   MV 1 · Artifact · salt 1.594 · u · EDHREC 83.28%
