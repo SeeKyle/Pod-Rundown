@@ -423,18 +423,36 @@ Object.assign(TREE7,{
       cz_cuts:[['u_czc1','Endless_Petals','🌸',5,{sk:'cz_cuts',add:{T:.5}},'Thousand_Cuts lasts +{0.5}s.',[{sk:'cz_cuts',add:{every:-.05}},'Faster blades: a cut every 0.15s.']],['u_czc2','Keen_Blades','🗡️',5,{sk:'cz_cuts',add:{hits:.06}},'Cuts hit {6}% harder.'],['u_czc3','Wide_Arc','🌊',3,{sk:'cz_cuts',add:{r:6}},'Thousand_Cuts +{6}px wider.'],['u_czc4','Swift_Draw','♻️',3,{sk:'cz_cuts',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
       cz_house:[['u_czh1','Long_Night','🃏',5,{sk:'cz_house',add:{T:1}},'House_Always_Wins lasts +{1}s.',[{sk:'cz_house',add:{amp:.1}},'Rigged tables: zombies take 10% more on top.']],['u_czh2','House_Edge','🎲',5,{sk:'cz_house',add:{amp:.03}},'Zombies take +{3}% more.'],['u_czh3','High_Roller','💎',3,{sk:'cz_house',add:{'team.cr':2}},'The team gets +{2}% more crit.'],['u_czh4','Comp_Room','♻️',3,{sk:'cz_house',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
     nudge:NUDGE7(['Blade_First','⚔️','more of a Slasher: he closes in with the katana'],['Measured','🧘','more distance: he picks his moments'],['Reckless','🐂','more Reckless: he dives the pack'],['Patient','🧱','more Careful: he waits for an opening']),perk:20},
-  druid:{start:['mend','thorns','resurge'],
+  druid:{start:['mend','thorns','resurge'],   /* 0.12.716 rebuilt the Warhound way: every talent works her own kit */
     talents:[
-      ['dr1',0,'Green_Thumb','🌿',5,'',{m:{heal:6}},'His heals +{6}%.'],['dr2',0,'Sharp_Thorns','🌵',5,'',{ab:'thorns',add:{dist:10}},'Thorn Wave reaches +{10}px.'],['dr3',0,'Bark_Hide','🪵',3,'',{m:{armor:1}},'+{1} armor.'],
-      ['dr4',1,'Rejuvenating_Bloom','🌸',1,'',{unlock:'bloom'},'Unlocks Rejuvenating Bloom (heal over time).'],['dr5',1,'Quick_Mend','✨',5,'',{ab:'mend',add:{heal:.01}},'Mend heals +{1}% more.'],['dr6',1,'Nature_Bolt','🍃',3,'',{m:{rangedDmg:6}},'Nature bolts +{6}% damage.'],
-      ['dr7',2,'Long_Bloom','🌺',3,'dr4',{ab:'bloom',add:{dur:1}},'Bloom lasts +{1}s.'],['dr8',2,'Briar_Patch','🥀',5,'',{ab:'thorns',mul:{cd:-.05}},'Thorn Wave cooldown {5}% shorter.'],['dr9',2,'Deep_Roots','🌳',5,'',{ab:'resurge',add:{heal:.03}},'Verdant_Resurgence heals +{3}% more.'],
-      ['dr10',3,'Cyclone','🌪️',1,'',{unlock:'cyclone'},'Unlocks Cyclone (a whirlwind that pulls a pack in).'],['dr11',3,'Wild_Claws','🐾',5,'',{m:{meleeDmg:4,heal:3}},'Claw hits +{4}% damage and his heals +{3}%.'],['dr12',3,'Moonwell','🌙',5,'',{m:{enRegen:.2}},'+{0.2} energy a second.'],
-      ['dr13',4,'Eye_of_the_Storm','🌀',3,'dr10',{ab:'cyclone',add:{dur:1}},'Cyclone lasts +{1}s.'],['dr14',4,'Overgrowth','🌱',5,'dr7',{ab:'bloom',add:{pct:.005}},'Bloom heals +{0.5}% more a tick.'],['dr15',4,'Old_Growth','🌲',5,'dr9',{ab:'resurge',mul:{icd:-.06}},'Verdant_Resurgence comes back {6}% sooner.'],
-      ['dr16',5,'Fey_Speed','🦌',5,'',{m:{move:4}},'+{4}% move speed.'],['dr17',5,'Lifebinder','💚',5,'',{m:{heal:4}},'His heals +{4}% more.'],['dr18',5,'Gale_Force','💨',5,'dr13',{ab:'cyclone',mul:{cd:-.06}},'Cyclone cooldown {6}% shorter.']],
+      ['dr1',0,'Green_Thumb','🌿',5,'',{m:{heal:6}},'Her heals +{6}%.',[{ab:'mend',add:{under:.1}},'Quick to help: Mend picks up anyone under 95% (was 85%).']],
+      ['dr2',0,'Sharp_Thorns','🌵',5,'',{ab:'thorns',add:{dist:10}},'Thorn Wave reaches +{10}px.',[{ab:'thorns',face:2},'Thorn Wave dice +2 sides.']],
+      ['dr3',0,'Bark_Hide','🪵',3,'',{m:{armor:1,kbRes:2}},'+{1} armor and +{2}% knockback resistance.'],
+      ['dr4',1,'Rejuvenating_Bloom','🌸',1,'',{unlock:'bloom'},'Unlocks Rejuvenating Bloom (a vine heart that heals a hurt friend over time).'],
+      ['dr5',1,'Quick_Mend','✨',5,'',{ab:'mend',add:{heal:.01}},'Mend heals +{1}% more.',[{ab:'mend',mul:{cd:-.2}},'Mend comes back 20% sooner.']],
+      ['dr6',1,'Wide_Roots','🌾',3,'',{ab:'thorns',add:{depth:2}},'Thorn Wave bursts +{2}px wider across the lane.'],
+      ['dr7',2,'Long_Bloom','🌺',3,'dr4',{ab:'bloom',add:{dur:1}},'Bloom lasts +{1}s.',[{ab:'bloom',add:{twin:1}},'Twin bloom: every Bloom also wraps the next most-hurt friend.']],
+      ['dr8',2,'Briar_Patch','🥀',5,'',{ab:'thorns',mul:{cd:-.05}},'Thorn Wave comes back {5}% sooner.',[{ab:'thorns',add:{poisonCh:.5}},'Every thorn poisons.']],
+      ['dr9',2,'Deep_Roots','🌳',5,'',{ab:'resurge',add:{heal:.03}},'Verdant_Resurgence heals +{3}% more.',[{ab:'resurge',add:{dur:1}},'The vines hold 1s longer.']],
+      ['dr10',3,'Overgrowth','🌱',5,'dr7',{ab:'bloom',add:{pct:.005}},'Bloom heals +{0.5}% more a tick.'],
+      ['dr11',3,'Cyclone','🌪️',1,'',{unlock:'cyclone'},'Unlocks Cyclone (a whirlwind that wanders ahead and pulls a pack in).'],
+      ['dr12',3,'Old_Growth','🌲',5,'dr9',{ab:'resurge',mul:{icd:-.06}},'Verdant_Resurgence comes back {6}% sooner.',[{ab:'resurge',add:{thorns:1}},'Thorns of the grave: when the vines catch a friend, a Thorn Wave bursts out from them.']],
+      ['dr13',4,'Wild_Claws','🐾',5,'',{m:{meleeDmg:4,heal:3}},'Claw hits +{4}% damage and her heals +{3}%.'],
+      ['dr14',4,'Eye_of_the_Storm','🌀',3,'dr11',{ab:'cyclone',add:{dur:1}},'Cyclone lasts +{1}s.',[{ab:'cyclone',add:{pull:8}},'It pulls zombies in harder.']],
+      ['dr15',4,'Moonwell','🌙',5,'',{ab:'mend',mul:{en:-.04}},'Mend costs {4}% less energy.'],
+      ['dr16',5,'Fey_Speed','🦌',5,'',{m:{move:3,dodge:1}},'+{3}% move speed and +{1}% dodge.'],
+      ['dr17',5,'Gale_Force','💨',5,'dr14',{ab:'cyclone',mul:{cd:-.06}},'Cyclone comes back {6}% sooner.',[{ab:'cyclone',face:2},'Cyclone dice +2 sides.']],
+      ['dr18',5,'Lifebinder','💚',5,'',{m:{heal:4,enRegen:.1}},'Her heals +{4}% and +{0.1} energy a second.']],
     skills:[{at:10,opts:['dr_roots','dr_grove','dr_bark']},{at:25,opts:['dr_swarm','dr_wolf','dr_wild']}],ult:{at:30,opts:['dr_tranq','dr_wrath']},
-    ups:upsStd({dr_roots:['Deep_Roots_II','Strangle_Vines'],dr_grove:['Old_Grove','Lush_Grove'],dr_bark:['Thick_Bark','Ironwood'],dr_swarm:['Endless_Swarm','Stinging_Swarm'],dr_wolf:['Pack_Spirit','Spirit_Fangs'],dr_wild:['Wild_Bloom','Spring_Rain'],
-      dr_tranq:['Long_Song','Deep_Peace','Still_Waters','Quiet_Mind'],dr_wrath:['Long_Storm','Thunder','Wide_Storm','Quick_Storm']}),
-    nudge:NUDGE7(['Wild_Shape','🐾','more of a Slasher: he fights up close with claws'],['Grove_Keeper','🌿','more of a Shooter: he hangs back with bolts and heals'],['Wild','🐂','more Reckless: he pushes in'],['Warden','🧱','more Careful: he keeps the team alive']),perk:20}});
+    ups:{dr_roots:[['u_drr1','Deep_Roots_II','🌿',5,{sk:'dr_roots',add:{T:.5}},'Entangling_Roots hold +{0.5}s.',[{sk:'dr_roots',add:{stun:.2}},'Strangle: they stun 0.2s longer.']],['u_drr2','Strangle_Vines','🥀',3,{sk:'dr_roots',add:{slow:.1}},'Entangling_Roots slow {10}% more.']],
+      dr_grove:[['u_drg1','Old_Grove','🌳',5,{sk:'dr_grove',add:{hot:.03}},'Healing_Grove heals +{3}% more.',[{sk:'dr_grove',add:{r:40}},'It shades friends 40px further out.']],['u_drg2','Lush_Grove','🌺',3,{sk:'dr_grove',add:{T:1}},'Healing_Grove lasts +{1}s.']],
+      dr_bark:[['u_drb1','Thick_Bark','🪵',5,{sk:'dr_bark',add:{T:.5}},'Barkskin lasts +{0.5}s.',[{sk:'dr_bark',add:{'st.ar':3}},'Old oak: +3 more armor.']],['u_drb2','Ironwood','🛡️',3,{sk:'dr_bark',add:{dr:.05}},'Barkskin blocks {5}% more.']],
+      dr_swarm:[['u_drs1','Endless_Swarm','🐝',5,{sk:'dr_swarm',add:{T:1}},'Insect_Swarm lasts +{1}s.',[{sk:'dr_swarm',add:{every:-.1}},'Angry hive: it stings every 0.4s.']],['u_drs2','Stinging_Swarm','🦟',3,{sk:'dr_swarm',add:{hits:.15}},'Insect_Swarm hits {15}% harder.']],
+      dr_wolf:[['u_drw1','Pack_Spirit','🐺',5,{sk:'dr_wolf',add:{T:1}},'Spirit_Wolf stays +{1}s.',[{sk:'dr_wolf',add:{every:-.15}},'Hunting pace: it bites every 0.65s.']],['u_drw2','Spirit_Fangs','🦷',3,{sk:'dr_wolf',add:{hits:.15}},'Spirit_Wolf bites {15}% harder.']],
+      dr_wild:[['u_drl1','Wild_Bloom','🌱',5,{sk:'dr_wild',add:{heal:.02}},'Wild_Growth heals +{2}% more.',[{sk:'dr_wild',add:{low:.1}},'She calls it sooner: when the team is under 70% (was 60%).']],['u_drl2','Spring_Rain','🌧️',3,{sk:'dr_wild',add:{cdm:-.05}},'Wild_Growth cooldown {5}% shorter.']],
+      dr_tranq:[['u_drt1','Long_Song','🍃',5,{sk:'dr_tranq',add:{T:1}},'Tranquility lasts +{1}s.',[{sk:'dr_tranq',add:{dr:.1}},'Deep calm: the team takes another 10% less damage.']],['u_drt2','Deep_Peace','🌿',5,{sk:'dr_tranq',add:{hot:.04}},'Tranquility heals +{4}% more.'],['u_drt3','Still_Waters','💧',3,{sk:'dr_tranq',add:{low:.05}},'She sings it sooner.'],['u_drt4','Quiet_Mind','♻️',3,{sk:'dr_tranq',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
+      dr_wrath:[['u_drx1','Long_Storm','⛈️',5,{sk:'dr_wrath',add:{T:.5}},'Natures_Wrath lasts +{0.5}s.',[{sk:'dr_wrath',add:{stun:.3}},'Thunderclap: every strike stuns 0.3s longer.']],['u_drx2','Thunder','⚡',5,{sk:'dr_wrath',add:{hits:.06}},'Natures_Wrath hits {6}% harder.'],['u_drx3','Wide_Storm','🌊',3,{sk:'dr_wrath',add:{r:6}},'Natures_Wrath +{6}px wider.'],['u_drx4','Quick_Storm','♻️',3,{sk:'dr_wrath',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
+    nudge:NUDGE7(['Wild_Shape','🐾','more of a Slasher: she fights up close with claws'],['Grove_Keeper','🌿','more of a Shooter: she hangs back with bolts and heals'],['Wild','🐂','more Reckless: she pushes in'],['Warden','🧱','more Careful: she keeps the team alive']),perk:20}});
 
 /* 0.12.696 (Kyle) talent trees batch 3: Tide_Warrior, Crimson_Knight, Soldier, Lumber_Jack */
 Object.assign(SK7,{
@@ -737,7 +755,7 @@ const FB7={
   /* JP: his bonuses live in his tree now (0.12.713) */
   /* Edward: his bonuses live in his tree now (0.12.714) */
   /* Cheez: his bonuses live in his tree now (0.12.715) */
-  /* Druid */ dr1:[{m:{armor:2}},'+2 armor.'],dr2:[{ab:'thorns',face:2},'Thorn Wave dice +2 sides.'],dr5:[{ab:'mend',mul:{cd:-.2}},'Mend cooldown 20% shorter.'],dr9:[{ab:'resurge',add:{dur:1}},'Verdant_Resurgence lasts 1s longer.'],dr14:[{ab:'bloom',add:{tick:-.25}},'Bloom ticks 0.25s faster.'],dr17:[{m:{enRegen:.5}},'+0.5 energy a second.'],dr18:[{ab:'cyclone',mul:{pullR:.25}},'Cyclone pulls from 25% further.'],
+  /* Druid: her bonuses live in her tree now (0.12.716) */
   /* Tide_Warrior */ tw1:[{m:{critMul:15}},'Crits +15% harder.'],tw2:[{ab:'dash',add:{kb:15}},'Wave Dash knocks back further.'],tw5:[{ab:'clone',add:{decoy:.1}},'Shadow_Clone pulls 10% more aggro.'],tw9:[{ab:'clone',mul:{cd:-.15}},'Shadow_Clone cooldown 15% shorter.'],tw12:[{ab:'momentum',add:{window:2}},'Momentum lasts 2s longer.'],tw18:[{ab:'shout',add:{spd:.1}},'War Cry +10% more attack speed.'],tw15:[{ab:'poultice',add:{dur:2}},'Poultice lasts 2s longer.'],
   /* Crimson_Knight */ kn1:[{m:{critMul:15}},'Crits +15% harder.'],kn2:[{m:{kbRes:15}},'+15% knockback resistance.'],kn5:[{ab:'bash',mul:{cd:-.15}},'Shield_Bash cooldown 15% shorter.'],kn8:[{ab:'charge',face:2},'Crimson_Charge dice +2 sides.'],kn9:[{ab:'oath',add:{regen:.2}},'Blood_Oath regen +0.2 more.'],kn14:[{ab:'wall',add:{r:15}},'Shield_Wall covers 15px more.'],kn15:[{m:{armor:2}},'+2 armor.'],
   /* Soldier */ so1:[{ab:'_ranged',mul:{reload:-.15}},'Reloads 15% faster.'],so5:[{ab:'frag',add:{stun:.5}},'Frag_Grenade stuns 0.5s longer.'],so8:[{ab:'frag',face:2},'Frag_Grenade dice +2 sides.'],so9:[{ab:'hardened',add:{under:.1}},'Battle_Hardened kicks in at 60% life (was 50%).'],so12:[{ab:'suppress',add:{slowT:1}},'Covering_Fire slows 1s longer.'],so14:[{m:{rangedSpd:10}},'+10% fire rate.'],so18:[{ab:'ammodrop',add:{dur:2}},'Ammo_Drop lasts 2s longer.'],
@@ -5169,7 +5187,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         this.fx.push({k:'mend',x:this.heroX(hurt),gy:hurt.gy||this.G,t:0,life:.9,raw:1});this.ev('heal',{});h.animC=.35;}
       // IF an ally is under 90% AND not already blooming AND Bloom is ready THEN wrap them in a healing vine heart
       const bt=BL&&allies.filter(o=>fleshy(o)&&!(o.hotT>0)&&o.hp/o.max<BL.under).sort((p,q)=>p.hp/p.max-q.hp/q.max)[0];
-      if(BL&&h.blT<=0&&bt&&(h.en||0)>=BL.en&&spendEnergy(h,BL.en,BL)){h.blT=BL.cd*(1-(h.cdr||0));bt.hotT=BL.dur;bt.hotTick=0;bt.hotSrc=h;bt.hotAmt=bt.max*BL.pct;bt.hotEvery=BL.tick;bt.hotFx=0;
+      if(BL&&h.blT<=0&&bt&&(h.en||0)>=BL.en&&spendEnergy(h,BL.en,BL)){h.blT=BL.cd*(1-(h.cdr||0));bt.hotT=BL.dur;bt.hotTick=0;bt.hotSrc=h;bt.hotAmt=bt.max*BL.pct;bt.hotEvery=BL.tick;bt.hotFx=0;if(BL.twin){const b2=allies.filter(o=>o!==bt&&fleshy(o)&&!(o.hotT>0)&&o.hp/o.max<BL.under).sort((p,q)=>p.hp/p.max-q.hp/q.max)[0];if(b2){b2.hotT=BL.dur;b2.hotTick=0;b2.hotSrc=h;b2.hotAmt=b2.max*BL.pct;b2.hotEvery=BL.tick;b2.hotFx=0;}}   /* 0.12.716 Long_Bloom full bonus: twin bloom */
         this.ev('heal',{});h.animC=.35;}
       // IF 2+ enemies are down my lane (or something big) AND Thorn Wave is ready THEN send thorns rolling along the ground
       if(TH&&h.thT<=0&&!mt&&(h.en||0)>=TH.en){const lane=this.enemies.filter(e=>!e.dead&&!e.fly&&e.x>h.x&&e.x-h.x<=TH.dist&&Math.abs((e.gy!=null?e.gy:this.G)-h.gy)<=TH.depth);
@@ -6006,7 +6024,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
     this.fx.push({k:'ring',x:h.x,y:this.G-10,r:16,t:0,c:'#7dff9a'});this.ev('heal',{});this.text(h.x,this.G-56,'+'+Math.round(h.hp),'#7dff9a');
     Comms.bubble(this,h,Comms.pick(['Thanks!','I\'m up!','Back in it!','Not done yet!','Owe you one!','Still kicking!']));}
   tryResurge(h){if((this.resurgeT||-99)>this.t||h.pet)return false;const D=this.alive().find(o=>o!==h&&o.base&&o.base.char&&(o.base.char.abilities||[]).some(a=>a.id==='resurge'));if(!D)return false;
-    const A=D.base.char.abilities.find(a=>a.id==='resurge');this.resurgeT=this.t+(A.icd||25)*(1-(D.cdr||0));h.hp=1;h.invulnT=A.dur;h.bleedT=0;h.bleeds=null;h.hotT=A.dur;h.hotTick=0;h.hotSrc=D;h.hotEvery=.5;h.hotAmt=h.max*A.heal/(A.dur/.5);
+    const A=D.base.char.abilities.find(a=>a.id==='resurge');this.resurgeT=this.t+(A.icd||25)*(1-(D.cdr||0));if(A.thorns){const TH=D.base.char.abilities.find(a=>a.id==='thorns');if(TH){this.ev('thorns',{});(this.thornWaves=this.thornWaves||[]).push({x0:this.heroX(h)-TH.dist/2,gy:h.gy||this.G,t:0,n:0,A:TH,src:D,mul:(D.atk/D.base.atk)*(D.rangedDmg||1),hit:new Set(),flat:(D.base.char.ranged.flat||0)+(D.flatRanged||0)});}}   /* 0.12.716 Old_Growth full bonus */h.hp=1;h.invulnT=A.dur;h.bleedT=0;h.bleeds=null;h.hotT=A.dur;h.hotTick=0;h.hotSrc=D;h.hotEvery=.5;h.hotAmt=h.max*A.heal/(A.dur/.5);
     this.fx.push({k:'mend',x:this.heroX(h),gy:h.gy||this.G,t:0,life:1.2,raw:1});this.ev('heal',{});Comms.bubble(this,D,Comms.pick(['Not today!','I\'ve got you!','Stay with me!','Roots, hold!','Not yet!']));return true;}
   robotGat(h,dt,C){const G=h.gat,A=G.A;G.t+=dt;G.acc+=dt;h.pauseT=Math.max(h.pauseT||0,.05);
     const live=this.enemies.filter(e=>!e.dead&&e.x>h.x-6&&e.x-h.x<=A.range);
@@ -6268,7 +6286,7 @@ const Save={
   pinHash(p,pin){return String(strHash('crypt:'+p+':'+pin+':pod'));},
 };
 const SAVE_EPOCH=2;   // 0.12.1: runs reset when the roster was cut to two heroes   // bump only for a change so big that runs in progress can't be carried over (hero levels still stay)
-const T7_REV={seekyle:703,lumberjack:707,eng:708,teeg:711,broodbot:712,jp:713,edward:714,cheez:715};   /* 0.12.707: bump a hero here when his tree is rebuilt */
+const T7_REV={seekyle:703,lumberjack:707,eng:708,teeg:711,broodbot:712,jp:713,edward:714,cheez:715,druid:716};   /* 0.12.707: bump a hero here when his tree is rebuilt */
 function migrateSlot(slot,player){
   for(const [k,rv] of Object.entries(T7_REV)){const H=slot.heroes&&slot.heroes[k];if(!H)continue;if(k==='seekyle'&&H.ks703&&!H.t7rev)H.t7rev=703;if(H.t7rev!==rv){H.t7rev=rv;if(H.treeV===9){H.treeV=0;treeInit(H);}}}   /* rebuilt trees give their talent points back once */
   if(!slot.reset689){slot.reset689=1;slot.supReset459=1;slot.upgHalf471=1;   /* 0.12.690 (Kyle): one-time reset for the blueprint camp. Hero levels, talents, gear and Lucky Dice stay. */
