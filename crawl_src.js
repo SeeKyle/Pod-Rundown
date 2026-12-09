@@ -3238,11 +3238,12 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
   r7MS(h,MS,air){const r=h.t7r||(()=>0);const o=Object.assign({},MS);o.r=MS.r*(1+.1*r('w1'));o.spread=MS.spread*(1-.2*r('w2'));o.dice=[MS.dice[0]+(r('w1')>=5?1:0)+(r('w13')>=5?1:0),MS.dice[1]];if(air)o.n=(MS.n||3)+r('u_aer3');return o;}
   r7Stack(h,n){if(!h.t7r||!h.t7r('w18'))return;const mx=2*h.t7r('w18');const old=h.eaN||0;h.eaN=Math.min(mx,old+(n||1));h.eaT=10;h.armorPts+=(h.eaN-old)*2;if(h.eaN>old)this.text(this.heroX(h),(h.gy||this.G)-50,'ARMOR x'+h.eaN,'#9ad0ff');}
   r7Land(M){const h=M.src;if(!h||!h.t7r)return;const r=h.t7r;if(r('w10')&&this.rng()<.1*r('w10')){this.pools=this.pools||[];const R=M.A.r;this.pools.push({x0:M.x-R,x1:M.x+R,gy:M.tgy,dz:6,t:3,fire:3,seed:Math.random()*99,safe:1,src:h,be:1});}}
-  r7Napalm(h){const r=h.t7r('w11');if(!r)return;this.pools=this.pools||[];const hx=this.heroX(h),dir=h.face||1;
-    for(let i=0;i<2;i++){const d=(20+this.rng()*230)/3,x=Math.max(8,Math.min(this.W-8,hx+dir*d)),gy=LANES[Math.floor(this.rng()*LANES.length)],w=6+this.rng()*4;
-      setTimeoutSafe(this,.5+i*.2,()=>{this.pools.push({x0:x-w,x1:x+w,gy,dz:4.5,t:6,fire:6,seed:Math.random()*99,safe:1,src:h,nap:r,per:1});this.fx.push({k:'puff',x,y:gy-4,t:0,life:.5,s:1.2,raw:1});});}}
+  r7Napalm(h){const r=h.t7r('w11');if(!r)return;this.pools=this.pools||[];const hx=this.heroX(h),dir=h.face||1,gy=h.gy!=null?h.gy:this.G;   /* 0.12.681 (Kyle): every 3rd flamethrower stream spews oil out ahead in a couple of long puddles; the flames light them */
+    let d=20/3+this.rng()*6;for(let i=0;i<2;i++){const w=8+this.rng()*6;const x=Math.max(8,Math.min(this.W-8,hx+dir*(d+w)));if(d+2*w>250/3+6)break;
+      setTimeoutSafe(this,.15+i*.15,()=>{this.pools.push({x0:x-w,x1:x+w,gy,dz:4.5,t:6,fire:6,seed:Math.random()*99,safe:1,src:h,nap:r,per:1});this.fx.push({k:'puff',x,y:gy-4,t:0,life:.5,s:1.4,raw:1});});d+=2*w+4+this.rng()*12;}
+    this.text(hx,gy-50,'NAPALM','#ff8a2a');}
   r7Flame(h,mt,dt,C){const FL=C.melee.flame,F=FL.fuel,r=h.t7r||(()=>0);const max=F.max+10*r('w6');if(h.fuel==null)h.fuel=max;if(h.fuelR>0)return false;
-    h.fuelIdle=0;const dir=mt.x>=h.x?1:-1;h.face=dir;h.flaming=.2;h.fuel-=Math.max(5,F.drain-2*r('w16'))*dt;
+    h.fuelIdle=0;const dir=mt.x>=h.x?1:-1;h.face=dir;if(this.t-(h.flLast||-9)>1){h.flN=(h.flN||0)+1;if(h.flN%3===0&&r('w11'))this.r7Napalm(h);}h.flLast=this.t;h.flaming=.2;   /* a new stream = he'd stopped for 1s+ */h.fuel-=Math.max(5,F.drain-2*r('w16'))*dt;
     const spd=1+((h.meleeSpd||1)-1)/2+(h.odB||0)/2;const tick=F.tick/(spd*(1+.1*r('w8')));h.flT=(h.flT||0)+dt;
     if((h.flFx||0)<=0){h.flFx=.12;this.fx.push({k:'flame',x:h.x+dir*12,gy:h.gy!=null?h.gy:this.G,dir,len:FL.len,w0:FL.w0,w1:FL.w1,t:0,life:.3,raw:1,src:h});if(this.rng()<.3)this.ev('whoosh',{});}h.flFx-=dt;
     while(h.flT>=tick){h.flT-=tick;const gy=h.gy!=null?h.gy:this.G,x0=h.x+dir*12,RL=FL.len*1.2,mul=(h.atk/h.base.atk)*h.rangedDmg*(h.cryDmg||1);
@@ -3846,7 +3847,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
         if((ahead.length>=need||ahead.some(e=>e.boss))&&hx+(CB.minDist||0)<=this.W-20&&spendEnergy(h,CB.en,CB)){h.abWhy='CARPET BOMB: '+ahead.length+' ahead';h.abWhyT=this.t+3;this.startJet(h,'carpet');return;}}}
       // IF 3+ enemies are bunched 40-260px out (or a boss is up) THEN missile barrage on the thickest spot
       if(MS&&h.msT<=0&&en>=MS.en&&!(h.launchT>0)&&!h.lz){let best=null,bn=0;for(const e of live){const d=e.x-hx;if(d<MS.min||d>MS.range)continue;const n=live.filter(o=>Math.abs(o.x-e.x)<MS.spread*1.6).length+(e.boss?3:0);if(n>bn){bn=n;best=e;}}
-        if(best&&bn>=(h.cap&&h.cap.rb_swarm?2:3)&&spendEnergy(h,MS.en,MS)){h.msT=MS.cd*(1-.05*r7('w13'))*(1-(h.cdr||0));if(h.t7r){this.r7Stack(h);this.r7Napalm(h);}h.launchT=.2+MS.n*MS.gap+.2;
+        if(best&&bn>=(h.cap&&h.cap.rb_swarm?2:3)&&spendEnergy(h,MS.en,MS)){h.msT=MS.cd*(1-.05*r7('w13'))*(1-(h.cdr||0));if(h.t7r)this.r7Stack(h);h.launchT=.2+MS.n*MS.gap+.2;
           for(let i=0;i<MS.n;i++)setTimeoutSafe(this,.2+i*MS.gap,()=>{if(!h.alive)return;const T=best.dead?(live.find(e=>!e.dead)||best):best;this.fireMissile(h,T,MS);});
           Comms.say(this,h,'missiles',{});return;}}
       // Targeted Lazer in progress (he plants and holds the beam); IF something gets right on top of me THEN drop the beam and use the flamethrower
@@ -7135,7 +7136,7 @@ function t7Txt(k,id,cur){const D=TREE7[k];const n=t7Node(k,id);if(!n)return '';c
   w8:()=>`Fuel_Potency: the flamethrower ticks ${s(10,'%')} faster (base every 0.6s).`,
   w9:()=>`Arc_Surge lasts +${s(1,'s')} longer.`+F('While Arc_Surge is on, 20% of melee damage done to him arcs back into the attacker.'),
   w10:()=>`Every missile has a ${s(10,'%')} chance to leave Burning Earth: the blast spot burns for 3s, and anything standing in it keeps a burn going (3% of its max life a second, lasting 5s).`,
-  w11:()=>`Napalm: every Missile_Barrage also lobs 2 oil puddles 20-250 px out. The oil catches fire and burns anything standing in it for 1d3 +${s(1)} a second. His allies are safe in it (unless Hardcore is on).`,
+  w11:()=>`Napalm: every third time he opens up with the flamethrower, it spews oil out ahead of him in a couple of long puddles (20-250 px out). The flames light them, burning anything standing in them for 1d3 +${s(1)} a second. His allies are safe in it (unless Hardcore is on).`,
   w12:()=>`Defensive_Protocol: while Nano-Tech_Repair_Bots run he takes ${tot(20,3,'%')} less damage (base 20%).`,
   w13:()=>`Bombardier: Missile_Barrage's cooldown is ${s(5,'%')} shorter.`+F('+1 die on every missile\'s damage.'),
   w14:()=>`Targeted_Laser sweeps +${s(20)} px further.`+F('The laser beam is two lanes deep, so it burns the lane behind its target too.'),
