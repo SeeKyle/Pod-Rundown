@@ -136,6 +136,15 @@ def score_deck(key, info):
             if _CRE2.search(tx) and _re.search(r'onto the battlefield', tx, _re.I) and _TOPLIB.search(tx) and not any(x.get('kind') == 'cheatrebuild' for x in add):
                 two = 1.5 if _TWO.search(tx) else 1.0
                 add.append(dict(stat='survival', pts=round(0.25 * o * eg * two, 3), label=f"Cheat boost: rebuilds after a wipe ({'two or more creatures' if two > 1 else 'a creature'} off the library)", kind='cheatrebuild'))
+                # 0.12.727 (Kyle): on top of that, a cheat that looks at a set number of cards off the TOP (not a search) gets
+                # 0.05 x creatures it can pick x cards seen (x its odds). "Top X" uses the average MV it hits as X.
+                _m = _re.search(r"(?:look at|reveal|exile) the top (\w+) cards? of your library", tx, _re.I)
+                if _m:
+                    _w = _m.group(1).lower()
+                    seen = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10, 'twelve': 12, 'fifteen': 15, 'twenty': 20}.get(_w, avg if _w == 'x' else 0)
+                    picks = 2 if two > 1 else 1
+                    if seen:
+                        add.append(dict(stat='survival', pts=round(0.05 * picks * seen * o, 3), label=f"Cheat boost: digs {seen:g} deep for {picks} creature{'s' if picks > 1 else ''}", kind='cheatdig'))
         c['entries'] += add
     # 0.10.9 Commander engines: a cheat on the commander (or secret commander) is the deck's planned strategy,
     # always on hand, so it counts as Consistency, not Mana. A repeating one (eng) also makes every card it can

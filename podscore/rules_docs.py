@@ -112,6 +112,8 @@ TAGGING NOTES
   - 0.12.726 Rebuild (Kyle): a cheat that puts CREATURE cards from the library (off the top, or searched) straight into play also helps
     you come back after a board wipe: Survival +0.25 x its odds, 1.5x if it can grab two or more creatures, 1.5x again for an engine.
     Cascade/discover and cheats from hand don't count.
+  - 0.12.727 Dig (Kyle): on top of that, a cheat that looks at a SET number of cards off the top (not a search) adds Survival
+    0.05 x creatures it can pick x cards seen, x its odds ('top X' uses the average MV it hits). Searches keep only the flat rebuild boost.
 
 DECK-LEVEL CHECKS (Mana)
   - Land count: 36+ lands, or 33+ with 12+ ramp cards: +0.5. Under 33 lands: -0.5.
