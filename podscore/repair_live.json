@@ -4799,38 +4799,32 @@
  "Bruce Banner": {
   "repair": [
    {
-    "card": "Retreat to Coralhelm",
-    "value": 2.0,
-    "our_rank": 12,
+    "card": "Treasure Nabber",
+    "value": 0.43,
+    "our_rank": 58,
     "of": 61,
-    "inclusion": 1.86,
+    "inclusion": 2.14,
     "read": "below average",
-    "blend": 0.76,
-    "why": "One of the weakest Consistency cards here. Consistency is this deck's highest stat, so it can spare it; the swaps push Finish or Reach up instead.",
+    "blend": 0.52,
+    "why": "It only does something when an opponent taps an artifact for mana (on any turn): you take that artifact until the end of your next turn, then it goes back. The rest of the time it's a 3/2 for 3. Mana is one of this deck's highest stats, so it can spare it.",
     "idea": "",
     "swaps": [
      {
       "tier": "Super budget",
       "card": "Seize the Day",
-      "why": "a finisher; on 7% of Bruce Banner decks on EDHREC (+4% synergy)",
+      "why": "untap a creature and take a second combat, and it has flashback for a third. With the Hulk out, that's another 8+ trample damage.",
       "usd": 1.26
      },
      {
-      "tier": "Super budget",
-      "card": "Garruk's Uprising",
-      "why": "evasion or drain: Reach is one of this deck's lowest stats",
-      "usd": 0.56
-     },
-     {
       "tier": "Medium",
-      "card": "Anzrag, the Quake-Mole",
-      "why": "a finisher; on 24% of Bruce Banner decks on EDHREC (+21% synergy)",
-      "usd": 5.74
+      "card": "Ohran Frostfang",
+      "why": "your attackers have deathtouch, so blocking them is a bad trade, and every creature that hits a player draws a card.",
+      "usd": 7.04
      },
      {
       "tier": "Any cost",
       "card": "Kodama of the West Tree",
-      "why": "evasion or drain: Reach is one of this deck's lowest stats",
+      "why": "creatures with counters or equipment have trample, and each one that hits a player puts a basic land into play (another landfall trigger).",
       "usd": 20.1
      }
     ],
@@ -4838,77 +4832,65 @@
     "anycost": ""
    },
    {
-    "card": "Seismic Sense",
-    "value": 2.19,
-    "our_rank": 8,
+    "card": "Walltop Sentries",
+    "value": 0.57,
+    "our_rank": 53,
     "of": 61,
-    "inclusion": 1.21,
+    "inclusion": 0.28,
     "read": "below average",
-    "blend": 0.74,
-    "why": "One of the weakest Consistency cards here. Consistency is this deck's highest stat, so it can spare it; the swaps push Finish or Reach up instead.",
+    "blend": 0.37,
+    "why": "A 2/3 reach, deathtouch blocker. Its 2 life only happens if a Lesson is in your graveyard when it dies. Staying Power is one of this deck's highest stats, so it can spare a blocker.",
     "idea": "",
     "swaps": [
      {
       "tier": "Super budget",
-      "card": "She-Hulk, Wallbreaker",
-      "why": "evasion or drain; on 21% of Bruce Banner decks on EDHREC (+20% synergy)",
-      "usd": 0.34
+      "card": "Pym Particles",
+      "why": "for one blue mana, a creature can't be blocked this turn and you draw a card. An unblocked Hulk is a big chunk of someone's life.",
+      "usd": 0.3
      },
      {
       "tier": "Super budget",
-      "card": "Patchwork Banner",
-      "why": "a finisher: Finish is one of this deck's lowest stats",
-      "usd": 2.37
+      "card": "Overwhelming Stampede",
+      "why": "your team gets trample and +X/+X, where X is your biggest creature's power. With the Hulk out, everything gets at least +8/+8.",
+      "usd": 1.64
      },
      {
       "tier": "Medium",
-      "card": "Brotherhood Regalia",
-      "why": "evasion or drain: Reach is one of this deck's lowest stats",
-      "usd": 10.64
-     },
-     {
-      "tier": "Any cost",
-      "card": "Aggravated Assault",
-      "why": "a finisher; on 11% of Bruce Banner decks on EDHREC (+7% synergy)",
-      "usd": 36.45
+      "card": "The Fire Crystal",
+      "why": "your creatures have haste, red spells cost 1 less, and for 6 mana you get a copy of one of your creatures for the turn (a second Hulk).",
+      "usd": 9.12
      }
     ],
     "budget": "",
     "anycost": ""
    },
    {
-    "card": "Rydia, Summoner of Mist",
-    "value": 2.65,
-    "our_rank": 4,
+    "card": "Spidersilk Net",
+    "value": 0.65,
+    "our_rank": 51,
     "of": 61,
-    "inclusion": 1.75,
-    "read": "below average",
-    "blend": 0.79,
-    "why": "One of the weakest Consistency cards here. Consistency is this deck's highest stat, so it can spare it; the swaps push Finish or Reach up instead.",
+    "inclusion": 0.15,
+    "read": "weak",
+    "blend": 0.36,
+    "why": "+0/+2 and reach for equip 2 only helps block fliers. It doesn't help anything hit harder. Staying Power is one of this deck's highest stats, so it can spare it.",
     "idea": "",
     "swaps": [
      {
       "tier": "Super budget",
-      "card": "Guttersnipe",
-      "why": "a finisher: Finish is one of this deck's lowest stats",
-      "usd": 0.85
+      "card": "Fireshrieker",
+      "why": "equipment that gives double strike for equip 2. On the Hulk that's two hits of 8+ trample damage.",
+      "usd": 0.36
      },
      {
       "tier": "Super budget",
-      "card": "Pym Particles",
-      "why": "evasion or drain; on 9% of Bruce Banner decks on EDHREC (+8% synergy)",
-      "usd": 0.3
-     },
-     {
-      "tier": "Medium",
-      "card": "Monument to Endurance",
-      "why": "evasion or drain: Reach is one of this deck's lowest stats",
-      "usd": 12.25
+      "card": "Rancor",
+      "why": "+2/+0 and trample, and it goes back to your hand if it hits the graveyard.",
+      "usd": 2.02
      },
      {
       "tier": "Any cost",
       "card": "Akroma's Memorial",
-      "why": "evasion or drain: Reach is one of this deck's lowest stats",
+      "why": "for 7 mana your whole team gets flying, first strike, vigilance, trample and haste (plus protection from black and red).",
       "usd": 37.08
      }
     ],
@@ -4916,46 +4898,40 @@
     "anycost": ""
    },
    {
-    "card": "Treasure Nabber",
-    "value": 0.43,
-    "our_rank": 58,
+    "card": "Cavalcade of Calamity",
+    "value": 0.12,
+    "our_rank": 60,
     "of": 61,
-    "inclusion": 2.14,
-    "read": "okay",
-    "blend": 0.51,
-    "why": "Only works if opponents tap artifacts on your turn.",
+    "inclusion": 0.25,
+    "read": "weak",
+    "blend": 0.33,
+    "why": "It only pings for attackers with 1 power or less, and this deck is built around big creatures, so it almost never goes off. It's one of the deck's few Reach cards, so each swap is a better Reach card.",
     "idea": "",
     "swaps": [
      {
       "tier": "Super budget",
-      "card": "Farseek",
-      "why": "a typed dual into play",
-      "usd": 0.43
+      "card": "Combat Celebrant",
+      "why": "exert it as it attacks to untap your other creatures and get an extra combat.",
+      "usd": 0.33
      },
      {
       "tier": "Super budget",
-      "card": "Kodama's Reach",
-      "why": "two basics",
-      "usd": 2.18
+      "card": "Garruk's Uprising",
+      "why": "all your creatures have trample, and every creature with 4 or more power that enters draws a card.",
+      "usd": 0.56
      },
      {
       "tier": "Medium",
-      "card": "Ohran Frostfang",
-      "why": "attacking creatures draw on hit",
-      "usd": 7.04
-     },
-     {
-      "tier": "Any cost",
-      "card": "Rishkar's Expertise",
-      "why": "draw equal to the Hulk's power",
-      "usd": 4.61
+      "card": "Kalonian Hydra",
+      "why": "a 4/4 trample that comes with four +1/+1 counters and doubles the counters on all your creatures every time it attacks.",
+      "usd": 6.85
      }
     ],
     "budget": "",
     "anycost": ""
    }
   ],
-  "repair_note": "Most cuts come from Consistency, this deck's highest stat (11.0): it has the most to spare. The swaps aim at its lowest stats, Finish (1.0) and Reach (3.0)."
+  "repair_note": "Most cuts come from Mana and Staying Power, two of this deck's highest stats (8 each), since its Consistency cards are some of its best. The swaps aim at its lowest stats, Finish (1) and Reach (3)."
  },
  "Miles Morales": {
   "repair": [

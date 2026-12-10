@@ -1,6 +1,6 @@
 import re
 CT = __import__('json').load(open('/home/claude/podscore2/card_text.json'))
-import json, random, math, sys
+import json, random, math, sys, os
 sys.path.insert(0, '/home/claude/podscore2')
 from score import run, STATS, STAT_NAME, BASICS
 
@@ -105,6 +105,12 @@ def build(texts):
             c['_bl'] = (c['_sp'] + c['_ip'] + c['_jp']) / 3
         rank_of = {c['name']: i + 1 for i, c in enumerate(sorted(rpool, key=lambda c: -c['total']))}
         READ = {1: 'weak', 2: 'below average', 3: 'okay', 4: 'good', 5: 'great'}
+        try:   # 0.12.737: per-card Needs Repair numbers, so hand-written picks can use the same value/rank/read/blend
+            _RI = json.load(open('/home/claude/podscore2/repair_info.json')) if os.path.exists('/home/claude/podscore2/repair_info.json') else {}
+            _RI[M['deck']] = {c['name']: dict(value=round(c['total'], 2), our_rank=rank_of[c['name']], of=len(rpool), inclusion=INC.get(c['name']),
+                                              read=READ[max(1, min(5, c['_j']))], blend=round(c['_bl'], 2)) for c in rpool}
+            json.dump(_RI, open('/home/claude/podscore2/repair_info.json', 'w'), indent=0)
+        except Exception as _e: print('repair_info', _e)
         repair = []
         _prot = r['meta'].get('protect_type')   # e.g. Bats in Blood Suckers: never listed as weak links
         _ok = lambda c: not (_prot and re.search(r'\b' + _prot + r's?\b', CT.get(c['name'], ''), re.I))
@@ -154,7 +160,7 @@ def build(texts):
                 _inT = [x for x in repair if _byn.get(x['card']) and _main(_byn[x['card']]) == _top]
                 _out = [x for x in repair if x not in _inT]
                 _need = max(0, 3 - len(_inT))
-                _cand = sorted([c for c in rpool if _main(c) == _top and c['name'] not in _keep and not _isAns(c['name']) and _ok(c) and c['name'] not in {x['card'] for x in repair}], key=lambda c: c['total'])[:_need]
+                _cand = sorted([c for c in rpool if _main(c) == _top and rank_of[c['name']] > len(rpool) // 2 and c['name'] not in _keep and not _isAns(c['name']) and _ok(c) and c['name'] not in {x['card'] for x in repair}], key=lambda c: c['total'])[:_need]
                 _swpool = [x['swaps'] for x in _out] + [x['swaps'] for x in _drop if 'swaps' in x]
                 _new = []
                 for c in _cand:
@@ -162,7 +168,7 @@ def build(texts):
                     if _GS.get(r['key'], {}).get(c['name']): sw = _GS[r['key']][c['name']]   # 0.12.365: swaps picked for this cut (lowest stats, EDHREC + Scryfall prices)
                     _new.append(dict(card=c['name'], value=round(c['total'], 2), our_rank=rank_of[c['name']], of=len(rpool), inclusion=INC.get(c['name']),
                                      read=READ[max(1, min(5, J.get(r['key'], {}).get(c['name'], [2])[0]))], blend=round(c['_bl'], 2),
-                                     why=f"One of the weakest {_SN[_top]} cards here. {_SN[_top]} is this deck's highest stat, so it can spare it; the swaps push {_SN[_low[0]]} or {_SN[_low[1]]} up instead.",
+                                     why=f"One of the weaker {_SN[_top]} cards here (#{rank_of[c['name']]} of {len(rpool)} in our score). {_SN[_top]} is this deck's highest stat, so it can spare it; the swaps push {_SN[_low[0]]} or {_SN[_low[1]]} up instead.",
                                      idea='', swaps=sw, budget='', anycost=''))
                 _rest = [x for x in _out if x['swaps'] in _swpool][:max(0, 4 - len(_inT) - len(_new))]
                 repair = (_inT + _new + _rest)[:4]
