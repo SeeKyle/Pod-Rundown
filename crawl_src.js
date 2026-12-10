@@ -757,25 +757,41 @@ Object.assign(TREE7,{
     ups:{netbolt:[UPA('netbolt','u_fan1','Heavy_Net','🕸️',5,{add:{root:.2}},'Net_Bolt holds them +{0.2}s longer.').concat([[{ab:'netbolt',face:2},'Lead weights: Net_Bolt dice +2 sides.']]),UPA('netbolt','u_fan2','Wide_Net','🥅',3,{mul:{r:.1}},'Net_Bolt\'s net is {10}% wider.')],
       twinbolt:[UPA('twinbolt','u_fat1','Twin_Steel','🏹',5,{face:1},'Twin_Bolts dice +{1} side.').concat([[{ab:'twinbolt',add:{n:1}},'Triple threat: a third bolt flies at a third zombie.']]),UPA('twinbolt','u_fat2','Fletching','🪶',3,{add:{range:20}},'Twin_Bolts reach +{20}px further.')],
       fa_call:[['u_fac1','Long_Hunt','🕐',5,{sk:'fa_call',add:{T:1}},'Falcon_Call stays +{1}s longer.',[{sk:'fa_call',add:{count:1}},'A pair: two falcons answer the call.']],['u_fac2','Sharp_Beak','🦅',3,{sk:'fa_call',add:{hits:.15}},'The called falcon hits {15}% harder.']],
-      fa_hunt:[['u_fah1','Long_Party','🕐',5,{sk:'fa_hunt',add:{T:1}},'Hunting_Party lasts +{1}s.',[{sk:'fa_hunt',add:{'team.cr':.05}},'Call the shot: while it lasts the whole team has +5% crit.']],['u_fah2','Big_Game','🦌',3,{sk:'fa_hunt',add:{amp:.05}},'Hunting_Party +{5}% more damage taken.']],
+      fa_hunt:[['u_fah1','Long_Party','🕐',5,{sk:'fa_hunt',add:{T:1}},'Hunting_Party lasts +{1}s.',[{sk:'fa_hunt',add:{'team.cr':5}},'Call the shot: while it lasts the whole team has +5% crit.']],['u_fah2','Big_Game','🦌',3,{sk:'fa_hunt',add:{amp:.05}},'Hunting_Party +{5}% more damage taken.']],
       fa_flock:[['u_faf1','Long_Flight','🕐',5,{sk:'fa_flock',add:{T:1}},'Flock stays +{1}s longer.',[{sk:'fa_flock',add:{every:-.15}},'Frenzy: the hawks strike every 0.45s.']],['u_faf2','Hawk_Claws','🐦',3,{sk:'fa_flock',add:{hits:.1}},'Flock hits {10}% harder.']],
       fa_trap:[['u_far1','Long_Trap','🕐',5,{sk:'fa_trap',add:{T:.5}},'Bear_Trap snaps for +{0.5}s longer.',[{sk:'fa_trap',add:{stun:.5}},'Steel jaws: each snap stuns 0.5s longer.']],['u_far2','Wide_Trap','🪤',3,{sk:'fa_trap',add:{r:6}},'Bear_Trap catches +{6}px wider.']],
       fa_sky:[['u_fas1','Long_Watch','🕐',5,{sk:'fa_sky',add:{T:1}},'Sky_Hunters stay +{1}s longer.',[{sk:'fa_sky',add:{count:2}},'Full sky: two more birds join the hunt.']],['u_fas2','Fierce','💢',5,{sk:'fa_sky',add:{hits:.06}},'Sky_Hunters hit {6}% harder.'],['u_fas3','Swift_Wings','💨',3,{sk:'fa_sky',add:{every:-.05}},'Sky_Hunters strike {0.05}s faster.'],['u_fas4','Quick_Call','♻️',3,{sk:'fa_sky',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
       fa_thunder:[['u_fau1','Long_Storm','🕐',5,{sk:'fa_thunder',add:{T:.5}},'Thunderbird circles +{0.5}s longer.',[{sk:'fa_thunder',add:{stun:.3}},'Thunderclap: every bolt stuns 0.3s longer.']],['u_fau2','Lightning','⚡',5,{sk:'fa_thunder',add:{hits:.06}},'Thunderbird hits {6}% harder.'],['u_fau3','Wide_Wings','🦅',3,{sk:'fa_thunder',add:{r:8}},'Thunderbird reaches +{8}px wider.'],['u_fau4','Quick_Storm','♻️',3,{sk:'fa_thunder',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
     nudge:NUDGE7(['In_Close','🧤','more of a Slasher: he fights up close'],['Overwatch','🏹','more of a Shooter: he hangs back and lets Talon work'],['Hunt','🐂','more Reckless: he pushes in'],['Stalk','🧱','more Careful: he picks his shots']),perk:20},
-  gambler:{start:['slots','coinflip','streak'],
+  gambler:{start:['slots','coinflip','streak'],   /* 0.12.750 rebuilt the Warhound way: every talent works his coins, the slot machine, the coin flip, his streak or House_Edge */
     talents:[
-      ['gb1',0,'Loaded_Coins','🪙',5,'',{m:{rangedDmg:6}},'Coins +{6}% damage.'],['gb2',0,'Lucky','🍀',5,'',{m:{luck:2}},'+{2} luck.'],['gb3',0,'Poker_Face','😐',3,'',{m:{crit:1}},'+{1}% crit.'],
-      ['gb4',1,'House_Edge','🏠',1,'',{unlock:'houseedge'},'Unlocks House_Edge (kills on a streak can pay back energy).'],['gb5',1,'Big_Bandit','🎰',5,'',{ab:'slots',mul:{r:.06}},'One-Armed_Bandit hits {6}% wider.'],['gb6',1,'Two_Headed_Coin','🪙',3,'',{ab:'coinflip',mul:{cd:-.06}},'Double_or_Nothing cooldown {6}% shorter.'],
-      ['gb7',2,'High_Roller','💎',3,'gb4',{ab:'houseedge',add:{ch:.05}},'House_Edge pays out {5}% more often.'],['gb8',2,'Hot_Streak','🔥',5,'',{ab:'streak',add:{dmg:.01}},'Lucky_Streak +{1}% per win.'],['gb9',2,'Fast_Reels','⚡',5,'',{ab:'slots',mul:{cd:-.05}},'One-Armed_Bandit cooldown {5}% shorter.'],
-      ['gb10',3,'Long_Streak','📈',3,'gb8',{ab:'streak',add:{max:1}},'Lucky_Streak stacks +{1} higher.'],['gb11',3,'Card_Sharp','🃏',5,'',{m:{critMul:8}},'Crits hit +{8}% harder.'],['gb12',3,'Silk_Suit','👔',5,'',{m:{dodge:2}},'+{2}% dodge.'],
-      ['gb13',4,'Big_Bet','💰',3,'',{ab:'coinflip',add:{mul:.25}},'Double_or_Nothing pays +{0.25}x more on heads.'],['gb14',4,'Slick','💨',5,'',{m:{move:4}},'+{4}% move speed.'],['gb15',4,'Comped','🍸',5,'',{m:{enRegen:.25}},'+{0.25} energy a second.'],
-      ['gb16',5,'Bodyguard','🕶️',5,'',{m:{armor:1}},'+{1} armor.'],['gb17',5,'Marked_Deck','🎴',5,'',{m:{acc:2}},'+{2} accuracy.'],['gb18',5,'Whale','🐋',5,'gb10',{m:{rangedDmg:4}},'Coins +{4}% more damage.']],
+      ['gb1',0,'Loaded_Coins','🪙',5,'',{m:{rangedDmg:7}},'Coins +{7}% damage.',[{ab:'_ranged',face:2},'Weighted coins: coin dice +2 sides.']],
+      ['gb2',0,'Big_Bandit','🎰',5,'',{ab:'slots',mul:{r:.06}},'One-Armed_Bandit blasts {6}% wider.',[{ab:'slots',face:2},'Big payout: One-Armed_Bandit dice +2 sides.']],
+      ['gb3',0,'Poker_Face','😐',3,'',{m:{crit:1,luck:1}},'+{1}% crit and +{1} luck.'],
+      ['gb4',1,'Two_Headed_Coin','🪙',3,'',{ab:'coinflip',mul:{cd:-.06}},'Double_or_Nothing comes back {6}% sooner.'],
+      ['gb5',1,'Fast_Reels','⚡',5,'',{ab:'slots',mul:{cd:-.05}},'One-Armed_Bandit comes back {5}% sooner.',[{ab:'slots',add:{freeSpin:1}},'Free spin: a JACKPOT makes One-Armed_Bandit ready again right away.']],
+      ['gb6',1,'House_Edge','🏠',1,'',{unlock:'houseedge'},'Unlocks House_Edge (kills on a streak can pay back energy).'],
+      ['gb7',2,'Big_Bet','💰',5,'',{ab:'coinflip',add:{mul:.15}},'Double_or_Nothing pays +{0.15}x more on heads.',[{ab:'coinflip',face:2},'Heavy coin: Double_or_Nothing dice +2 sides.']],
+      ['gb8',2,'Hot_Streak','🔥',5,'',{ab:'streak',add:{dmg:.005}},'Lucky_Streak +{0.5}% damage per stack.',[{ab:'streak',add:{max:1}},'On a roll: Lucky_Streak stacks 1 higher.']],
+      ['gb9',2,'High_Roller','💎',3,'gb6',{ab:'houseedge',add:{ch:.05}},'House_Edge pays out more often.'],
+      ['gb10',3,'Card_Sharp','🃏',5,'',{m:{critMul:8}},'Crits hit +{8}% harder.',[{m:{crit:3}},'Ace up the sleeve: +3% crit.']],
+      ['gb11',3,'Lucky_Charm','🍀',5,'',{m:{luck:2}},'+{2} luck.',[{ab:'streak',add:{nudge:.004}},'Charmed: his luck nudges the slot machine\'s last reel even harder.']],
+      ['gb12',3,'Comped','🍸',5,'gb9',{ab:'houseedge',add:{en:1}},'House_Edge pays +{1} more energy.',[{ab:'houseedge',add:{heal:.03}},'Comped: every House_Edge payout also heals him 3%.']],
+      ['gb13',4,'Hedge_Bet','🛡️',3,'',{ab:'coinflip',mul:{en:-.05}},'Double_or_Nothing costs {5}% less energy.'],
+      ['gb14',4,'Fast_Hands','💨',5,'',{m:{rangedSpd:4}},'Coins fly {4}% faster.'],
+      ['gb15',4,'Pit_Boss','🍾',5,'',{m:{enRegen:.25}},'+{0.25} energy a second.'],
+      ['gb16',5,'Bodyguard','🕶️',5,'',{m:{armor:1,kbRes:2}},'+{1} armor and +{2}% knockback resistance.'],
+      ['gb17',5,'Marked_Deck','🎴',5,'',{m:{acc:2,crit:1}},'+{2} accuracy and +{1}% crit.'],
+      ['gb18',5,'Whale','🐋',5,'',{ab:'coinflip',add:{r:4}},'Double_or_Nothing lands +{4}px wider.',[{ab:'coinflip',add:{ride:1}},'Let it ride: heads gives 2 streak stacks instead of 1.']]],
     skills:[{at:10,opts:['ldice','cards','gb_chips']},{at:25,opts:['wheel','gb_allin','gb_jack']}],ult:{at:30,opts:['gb_777','gb_vegas']},
-    ups:Object.assign(upsStd({gb_chips:['Long_Toss','Razor_Chips'],gb_allin:['Long_Night','Big_Stack'],gb_jack:['Double_Down','Split_Aces'],gb_777:['Long_Payout','Jackpot','Big_Win','Quick_Spin'],gb_vegas:['Long_Weekend','High_Stakes','VIP','Comp_Suite']}),
-      {ldice:[UPA('ldice','u_gbd1','Heavier_Dice','🎲',5,{add:{pip:.1}},'Loaded_Dice hits +{0.1} more per pip.'),UPA('ldice','u_gbd2','Quick_Roll','⚡',3,{mul:{cd:-.08}},'Loaded_Dice cooldown {8}% shorter.')],
-       cards:[UPA('cards','u_gbc1','Full_House','🃏',5,{add:{n:1}},'Fifty-Two_Pickup throws +{1} more card.'),UPA('cards','u_gbc2','Fast_Shuffle','⚡',3,{mul:{cd:-.08}},'Fifty-Two_Pickup cooldown {8}% shorter.')],
-       wheel:[UPA('wheel','u_gbw1','Long_Spin','🎡',5,{add:{dur:1}},'Wheel_of_Fortune lasts +{1}s.'),UPA('wheel','u_gbw2','Lucky_Wheel','🍀',3,{mul:{cd:-.08}},'Wheel_of_Fortune cooldown {8}% shorter.')]}),
+    ups:{ldice:[UPA('ldice','u_gbd1','Heavier_Dice','🎲',5,{add:{pip:.1}},'Loaded_Dice hits +{0.1} more per pip.').concat([[{ab:'ldice',mul:{r:.25}},'Big dice: Loaded_Dice explodes 25% wider.']]),UPA('ldice','u_gbd2','Quick_Roll','⚡',3,{mul:{cd:-.08}},'Loaded_Dice comes back {8}% sooner.')],
+      cards:[UPA('cards','u_gbc1','Full_House','🃏',5,{add:{n:1}},'Fifty-Two_Pickup throws +{1} more card.').concat([[{ab:'cards',face:2},'Razor-edged: card dice +2 sides.']]),UPA('cards','u_gbc2','Long_Throw','🎯',3,{add:{range:15}},'Fifty-Two_Pickup reaches +{15}px further.')],
+      gb_chips:[['u_gbp1','Long_Toss','➡️',5,{sk:'gb_chips',add:{len:20}},'Poker_Chips flies +{20}px further.',[{sk:'gb_chips',add:{stun:.4}},'Chipped: everything it hits is stunned 0.4s.']],['u_gbp2','Razor_Chips','🪙',3,{sk:'gb_chips',add:{hits:.15}},'Poker_Chips hits {15}% harder.']],
+      wheel:[UPA('wheel','u_gbw1','Long_Spin','🎡',5,{add:{dur:1}},'Wheel_of_Fortune\'s red lasts +{1}s.').concat([[{ab:'wheel',face:2},'Big wheel: the black blast dice +2 sides.']]),UPA('wheel','u_gbw2','Lucky_Wheel','🍀',3,{mul:{cd:-.08}},'Wheel_of_Fortune comes back {8}% sooner.')],
+      gb_allin:[['u_gba1','Long_Night','🌙',5,{sk:'gb_allin',add:{T:1}},'All_In lasts +{1}s.',[{sk:'gb_allin',add:{'st.sp':.15}},'Shove: All_In also gives +15% attack speed.']],['u_gba2','Big_Stack','💰',3,{sk:'gb_allin',add:{'st.dm':.05}},'All_In gives +{5}% more damage.']],
+      gb_jack:[['u_gbj1','Double_Down','🂡',5,{sk:'gb_jack',add:{hits:.06}},'Blackjack hits {6}% harder.',[{sk:'gb_jack',add:{stun:.6}},'Dealer busts: everything in the blast is stunned 0.6s.']],['u_gbj2','Split_Aces','✂️',3,{sk:'gb_jack',add:{r:6}},'Blackjack blasts +{6}px wider.']],
+      gb_777:[['u_gb71','Long_Payout','🕐',5,{sk:'gb_777',add:{T:.5}},'Triple_Seven pays out +{0.5}s longer.',[{sk:'gb_777',add:{stun:.2}},'Ring it up: every payout tick stuns 0.2s.']],['u_gb72','Jackpot','💰',5,{sk:'gb_777',add:{hits:.06}},'Triple_Seven hits {6}% harder.'],['u_gb73','Big_Win','🎰',3,{sk:'gb_777',add:{r:8}},'Triple_Seven reaches +{8}px wider.'],['u_gb74','Quick_Spin','♻️',3,{sk:'gb_777',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
+      gb_vegas:[['u_gbv1','Long_Weekend','🌃',5,{sk:'gb_vegas',add:{T:1}},'Viva_Las_Vegas lasts +{1}s.',[{sk:'gb_vegas',add:{heal:.15}},'Comp suite: it also heals the whole team 15%.']],['u_gbv2','High_Stakes','💎',5,{sk:'gb_vegas',add:{'st.dm':.03}},'Viva_Las_Vegas gives +{3}% more damage.'],['u_gbv3','VIP','🕶️',3,{sk:'gb_vegas',add:{'st.cr':2}},'Viva_Las_Vegas gives +{2}% more crit.'],['u_gbv4','Late_Checkout','♻️',3,{sk:'gb_vegas',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
     nudge:NUDGE7(['Up_Close','🃏','more of a Slasher: he gets in close'],['Table_Side','🎰','more of a Shooter: he hangs back and throws'],['High_Stakes','🐂','more Reckless: he bets big'],['Card_Counter','🧱','more Careful: he plays the odds']),perk:20},
   painter:{start:['paintally','snappy','muse'],
     talents:[
@@ -949,7 +965,7 @@ const FB7={
   /* Lumber_Jack: his bonuses live in his tree now */
   /* Yumi_Archer: her bonuses live in her tree now (0.12.733) */
   /* Falconer: his bonuses live in his tree now (0.12.748) */
-  /* The_Gambler */ gb1:[{m:{critMul:15}},'Crits +15% harder.'],gb2:[{m:{dodge:5}},'+5% dodge.'],gb5:[{ab:'slots',face:2},'One-Armed_Bandit dice +2 sides.'],gb8:[{m:{crit:3}},'+3% crit.'],gb9:[{ab:'slots',mul:{r:.15}},'One-Armed_Bandit 15% wider.'],gb13:[{ab:'coinflip',face:2},'Double_or_Nothing dice +2 sides.'],gb18:[{m:{crit:5}},'+5% crit.'],
+  /* The_Gambler: his bonuses live in his tree now (0.12.750) */
   /* The_Painter */ pa1:[{m:{critMul:15}},'Crits +15% harder.'],pa2:[{ab:'paintally',add:{slow:.1}},'Living_Portrait slows 10% more.'],pa5:[{ab:'snappy',add:{heal:.1}},'Snappy heals 10% more.'],pa8:[{ab:'snappy',add:{every:-.25}},'Snappy bites 0.25s faster.'],pa9:[{ab:'paintally',mul:{cd:-.15}},'Living_Portrait cooldown 15% shorter.'],pa14:[{ab:'snappy',add:{hp:10}},'Snappy +10 life.'],pa18:[{ab:'paintally',add:{dur:2}},'Living_Portrait lasts 2s longer.'],
   /* Flannel_Man: his bonuses live in his tree now (0.12.735) */
   /* Undead_Alchemist */ al1:[{ab:'flask',mul:{cd:-.15}},'Volatile_Flask cooldown 15% shorter.'],al5:[{ab:'panacea',mul:{cd:-.15}},'Panacea_Mist cooldown 15% shorter.'],al8:[{ab:'panacea',mul:{r:.15}},'Panacea_Mist 15% wider.'],al9:[{m:{enRegen:.25}},'+0.25 energy a second.'],al14:[{ab:'flask',mul:{r:.2}},'Volatile_Flask 20% wider.'],al15:[{ab:'brew',mul:{cd:-.15}},'Rapid_Brew cooldown 15% shorter.'],al18:[{ab:'transmute',add:{stun:1}},'Transmute stuns 1s longer.'],
@@ -1742,13 +1758,13 @@ CHAR.gambler={name:'The_Gambler',role:'Lucky Coins + Slot Machine',flatHp:0,stam
   melee:{dice:[1,6],flat:1,every:.9,reach:20,kb:12,hitAt:.3},
   ranged:{dice:[1,8],flat:1,every:1.0,range:225,clip:0,reload:0,pellets:1,anim:.5,releaseAt:.3},
   acc:18,walkPenalty:6,crit:.08,critMul:1.9,luck:24,xp:0,run:2,turn:.22,enMax:100,enRegen:4.8,
-  abilities:[{id:'slots',name:'One-Armed_Bandit',en:50,cd:15,r:68,dice:[2,6],range:210},   // pulls a slot machine out of his coat and tosses it at a pack; the reels decide the payout
-    {id:'coinflip',name:'Double_or_Nothing',en:45,cd:9,r:52,dice:[3,8],mul:2.2,range:230,heads:.5},   // a giant coin flip: heads slams the pack for big magic damage, tails does nothing
+  abilities:[{id:'slots',name:'One-Armed_Bandit',en:50,cd:15,r:68,dice:[2,6],range:210,freeSpin:0},   // pulls a slot machine out of his coat and tosses it at a pack; the reels decide the payout
+    {id:'coinflip',name:'Double_or_Nothing',en:45,cd:9,r:52,dice:[3,8],mul:2.2,range:230,heads:.5,ride:0},   // a giant coin flip: heads slams the pack for big magic damage, tails does nothing
     {id:'streak',name:'Lucky_Streak',passive:1,max:5,dmg:.06,nudge:.006},   // every win stacks his magic damage; a bust or tails resets it
     {id:'ldice',name:'Loaded_Dice',en:45,cd:12,r:40,range:200,pip:1.6},
     {id:'wheel',name:'Wheel_of_Fortune',en:50,cd:20,dur:6,r:70,dice:[2,6],green:.06},   // 0.12.630 module pick: spins a roulette wheel over his head: red buffs the team, black blasts around him, green does both
     {id:'cards',name:'Fifty-Two_Pickup',en:45,cd:8,n:6,dice:[1,6],range:170},   // module pick: flings a fan of magic cards at up to 6 zombies
-    {id:'houseedge',name:'House_Edge',passive:1,ch:.3,en:6}]};   // module pick: while he's on a streak, his kills can pay back energy   // an ability-slot pick: two big dice that explode for their pips; doubles explode twice
+    {id:'houseedge',name:'House_Edge',passive:1,ch:.3,en:6,heal:0}]};   // module pick: while he's on a streak, his kills can pay back energy   // an ability-slot pick: two big dice that explode for their pips; doubles explode twice
 /* 0.12.616 (Kyle) the PAINTER: a summoner who paints allies to fight for her (free sprite sheet; her hurt and falling death are built from her idle) */
 CHAR.painter={name:'The_Painter',role:'Paintbrush + Paint Flick',flatHp:0,stamina:8,hpPerStamina:7,armorPts:4,dodge:.06,kbRes:.25,
   melee:{dice:[1,6],flat:1,every:1.1,reach:20,kb:10,hitAt:.3},   /* 0.12.652 (Kyle): slower (was .9) */
@@ -3664,7 +3680,7 @@ class Game{
       this.hitEnemy(e,dmg*GAMB_K*(1-.4*q),h&&h.alive?h:null,Object.assign({magic:1,blast:1,bx:x,sure:1,kb:(o&&o.kb)||6},o||{}));this.gKill(h,e);if(o&&o.stun&&!e.dead)e.stun=Math.max(e.stun||0,o.stun);}return n;}
   gPack(h,R,r,min){const hx=this.heroX(h);let best=null,bn=0;for(const e of this.enemies){if(e.dead||e.fly||Math.abs(e.x-hx)>R||e.x<-4||e.x>this.W+4)continue;const eg=e.gy!=null?e.gy:this.G;
       const n=this.enemies.filter(o=>!o.dead&&!o.fly&&Math.abs(o.x-e.x)<r*.8&&Math.abs((o.gy!=null?o.gy:this.G)-eg)<r*.4).length;if(n>bn){bn=n;best=e;}}return bn>=(min||2)?best:null;}
-  gKill(h,e){if(!h||!e||!e.dead||e._gke||!(h.gStreak>0))return;e._gke=1;const HE=((h.base&&h.base.char&&h.base.char.abilities)||[]).find(x=>x.id==='houseedge');if(HE&&this.rng()<HE.ch){h.en=Math.min(h.enMax||100,(h.en||0)+HE.en);this.text(this.heroX(h),(h.gy||this.G)-50,'+'+HE.en+' ⚡','#7ad8ff');}}   /* 0.12.630 House_Edge */
+  gKill(h,e){if(!h||!e||!e.dead||e._gke||!(h.gStreak>0))return;e._gke=1;const HE=((h.base&&h.base.char&&h.base.char.abilities)||[]).find(x=>x.id==='houseedge');if(HE&&this.rng()<HE.ch){h.en=Math.min(h.enMax||100,(h.en||0)+HE.en);if(HE.heal)this.healHero(h,h.max*HE.heal,true,h);this.text(this.heroX(h),(h.gy||this.G)-50,'+'+HE.en+' ⚡','#7ad8ff');}}   /* 0.12.630 House_Edge */
   gWin(h,on,txt){const SK=((h.base&&h.base.char&&h.base.char.abilities)||[]).find(x=>x.id==='streak');if(!SK)return;const hx=this.heroX(h),gy=h.gy||this.G;
     if(on){h.gStreak=Math.min(Math.round(SK.max),(h.gStreak||0)+on);if(h.gStreak>1)this.text(hx,gy-66,'STREAK x'+h.gStreak,'#ffd23a');}
     else if(h.gStreak>0){h.gStreak=0;this.text(hx,gy-66,'STREAK LOST','#c8a0a0');}}
@@ -3698,7 +3714,7 @@ class Game{
     if(this.slotm)this.slotm=this.slotm.filter(S=>!S.done);
     for(const c of this.gcoins||[]){c.t+=dt;if(c.t>=c.T&&!c.done){c.done=1;const h=c.h;const A=c.A;
         if(c.heads){const d=this.rollDice(A.dice)*c.am*A.mul;const n=this.gAoe(h,c.x1,c.gy1,A.r,d,{kb:12});this.pfx({s:'wave',x:c.x1,y:c.gy1,r:A.r,life:.45,c:'#ffd23a'});this.pfx({s:'coins',x:c.x1,y:c.gy1,gy:c.gy1,life:.6,c:'#ffd23a',n:10});
-          this.text(c.x1,c.gy1-44,'HEADS!','#ffd23a');if(h&&h.alive)this.gWin(h,1);this.ev('boom',{});}
+          this.text(c.x1,c.gy1-44,'HEADS!','#ffd23a');if(h&&h.alive)this.gWin(h,A.ride?2:1);this.ev('boom',{});}
         else{this.text(c.x1,c.gy1-44,'TAILS...','#a8a8b8');this.pfx({s:'motes',x:c.x1,y:c.gy1,life:.5,c:'#a8a8b8'});if(h&&h.alive){h.en=Math.min(h.enMax||100,(h.en||0)+A.en*.5);this.gWin(h,0);}}}}
     if(this.gcoins)this.gcoins=this.gcoins.filter(c=>!c.done||c.t<c.T+.5);
     for(const d of this.gdice||[]){d.t+=dt;if(d.t>=d.T&&!d.land){d.land=1;d.boomT=.45;}
@@ -3719,7 +3735,7 @@ class Game{
     const m=tri?R[0]:pr?(R[0]===R[1]||R[0]===R[2]?R[0]:R[1]):-1;const say=(t,c)=>{S.say=t;S.sayC=c;};const live=this.enemies.filter(e=>!e.dead&&!e.fly);
     const chain=(n,dm)=>{const cs=live.filter(e=>Math.abs(e.x-x)<150).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x)).slice(0,n);for(const e of cs){this.hitEnemy(e,dm*GAMB_K,h&&h.alive?h:null,{magic:1,sure:1});if(!e.dead)e.stun=Math.max(e.stun||0,.8);this.pfx({s:'thunder',x:e.x,y:e.gy!=null?e.gy:this.G,life:.35,c:'#bfefff'});}};
     let mul=1,r=A.r,o={kb:8};
-    if(tri&&m===0){say('JACKPOT!!!','#ffd23a');this.ev('luckydrop',{});mul=3;r=A.r*1.3;o={kb:18};for(const k of this.alive())k.en=Math.min(k.enMax||100,(k.en||0)+15);this.pfx({s:'coins',x,y:gy,life:1.1,c:'#ffd23a',n:24});this.pfx({s:'nova',x,y:gy,r,life:.6,c:'#ffd23a'});if(h&&h.alive)this.gWin(h,2);}
+    if(tri&&m===0){say('JACKPOT!!!','#ffd23a');this.ev('luckydrop',{});mul=3;r=A.r*1.3;o={kb:18};for(const k of this.alive())k.en=Math.min(k.enMax||100,(k.en||0)+15);this.pfx({s:'coins',x,y:gy,life:1.1,c:'#ffd23a',n:24});this.pfx({s:'nova',x,y:gy,r,life:.6,c:'#ffd23a'});if(h&&h.alive)this.gWin(h,2);if(h&&A.freeSpin&&h.gbT){h.gbT.slots=0;this.text(this.heroX(h),(h.gy||this.G)-74,'FREE SPIN!','#ffd23a');}   /* 0.12.750 Fast_Reels full bonus */}
     else if(tri&&m===1){say('CHERRIES!','#ff5a6a');mul=1.2;for(const k of this.alive())if(!k.dog){this.healHero(k,k.max*.08,true,h);this.pfx({s:'motes',src:k,x:this.heroX(k),life:.8,c:'#7dff9a',plus:1});}if(h&&h.alive)this.gWin(h,1);}
     else if(tri&&m===2){say('DING DING DING!','#ffe07a');this.ev('bell',{});mul=1.2;chain(5,base*.8);if(h&&h.alive)this.gWin(h,1);}
     else if(tri&&m===3){say('GOLD BARS!','#ffd23a');mul=1.6;o={kb:14,stun:1};if(h&&h.alive)this.gWin(h,1);}
@@ -4166,10 +4182,10 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         this.fx.push({k:'ring',x:cx,y:cg-10,r:P.r,t:0,c:S.c||'#ff8a3a'});this.shake=Math.max(this.shake||0,.3);break;}
       case 'mark':{const L=P.all?E:[E.filter(e=>Math.abs(e.x-hx)<=(P.range||200)).sort((a,b)=>((b.boss||b.bossForm)?1e6:0)+b.hp-(((a.boss||a.bossForm)?1e6:0)+a.hp))[0]].filter(Boolean);if(check)return L.length>0&&(P.all?E.length>=4:(L[0].boss||L[0].bossForm||L[0].elite||L[0].hp>30||E.length>=3));
         for(const e of L){e.markT=Math.max(e.markT||0,P.T);e.markAmp=Math.max(e.markAmp||0,P.amp);this.pfx({s:'status',st:'mark',src:e,x:e.x,life:P.T,c:S.c||'#ffd23f'});}
-        if(P.team)for(const o of this.alive())if(!o.pet)tbuff(o,P.team,P.T);break;}
+        if(P.team)for(const o of this.alive())if(!o.pet)tbuff(o,stPct(P.team),P.T);break;}
       case 'buff':{const A=P.team?this.alive().filter(o=>!o.pet&&Math.abs(this.heroX(o)-hx)<=(P.r||9999)):[h];
         if(check)return (P.low&&A.some(o=>o.hp/o.max<P.low))||near>=(P.n||3)||E.some(e=>(e.boss||e.bossForm)&&Math.abs(e.x-hx)<220);
-        for(const o of A){if(P.st)tbuff(o,P.st,P.T);if(P.dr){o.ulDr=Math.max(o.ulDr||0,P.dr);o.iwT=Math.max(o.iwT||0,P.T);}if(P.heal)this.healHero(o,o.max*P.heal,false,h);if(P.hot)o.sk7Hot={t:0,T:P.T,heal:P.hot,src:h};if(P.undying)o.sk7Undy=this.t+P.T;
+        for(const o of A){if(P.st)tbuff(o,stPct(P.st),P.T);if(P.dr){o.ulDr=Math.max(o.ulDr||0,P.dr);o.iwT=Math.max(o.iwT||0,P.T);}if(P.heal)this.healHero(o,o.max*P.heal,false,h);if(P.hot)o.sk7Hot={t:0,T:P.T,heal:P.hot,src:h};if(P.undying)o.sk7Undy=this.t+P.T;
           this.pfx({s:'aura',st:'buff',src:o,x:this.heroX(o),life:P.T,c:S.c||'#ffd23f'});}break;}
       case 'line':{const dir=h.face||1;const hits=E.filter(e=>!e.fly&&(e.x-hx)*dir>-4&&(e.x-hx)*dir<=P.len&&Math.abs((e.gy!=null?e.gy:this.G)-gy)<(P.w||12));if(check)return hits.length>=(P.n||2);
         for(const e of hits){this.hitEnemy(e,this.rollDice(P.dice)*atk*(P.hits||1),h,{sure:1,blast:1});if(P.kb&&!e.dead)e.kbv=Math.max(e.kbv||0,P.kb);if(P.stun&&!e.dead&&!e.boss)e.stun=Math.max(e.stun||0,P.stun);}
@@ -6506,7 +6522,7 @@ const Save={
   pinHash(p,pin){return String(strHash('crypt:'+p+':'+pin+':pod'));},
 };
 const SAVE_EPOCH=2;   // 0.12.1: runs reset when the roster was cut to two heroes   // bump only for a change so big that runs in progress can't be carried over (hero levels still stay)
-const T7_REV={seekyle:719,lumberjack:707,eng:719,teeg:711,broodbot:712,jp:713,edward:714,cheez:715,druid:716,chibi:717,knight:718,soldier:732,archer:733,shoshi:734,flannel:735,falconer:748};   /* 0.12.707: bump a hero here when his tree is rebuilt */
+const T7_REV={seekyle:719,lumberjack:707,eng:719,teeg:711,broodbot:712,jp:713,edward:714,cheez:715,druid:716,chibi:717,knight:718,soldier:732,archer:733,shoshi:734,flannel:735,falconer:748,gambler:750};   /* 0.12.707: bump a hero here when his tree is rebuilt */
 /* 0.12.740 (Kyle): every Exalted hero starts with a beat-up weapon and armor that fit them. Only fills empty slots, once per save. */
 const EXALT_START={cheez:[269,302],teeg:[287,260],chibi:[264,301]};   // Cheez: Knock-Off Iron Scimitar (his beam katana's sad cousin) + Chipped Work Gloves (the casino tech). Teeg: Duct-Taped Pocket Pistol (his quick-draw) + Cracked Leather Jacket. Chibi: Rusted-Through Iron Shortsword (a little sword) + Wobbly Wooden Buckler
 function exaltStart(slot){const G=gearSlot(slot);if(!G)return;G.exSt=G.exSt||{};for(const [k,R] of Object.entries(ROLE_OF)){if(!R.includes('exalted')||G.exSt[k])continue;const ids=EXALT_START[k];if(!ids)continue;G.exSt[k]=1;const E=gearOn(slot,k);if(!E.W)E.W=newGear(ids[0],null,1);if(!E.A)E.A=newGear(ids[1],null,1);}}
@@ -6910,6 +6926,7 @@ const HCAP={
    sh_super:{name:'Super_Dad',icon:'🦸',txt:'Dad_Mode blocks 80% with a 60% shield. +4 armor. Once a stage when he goes down he gets back up by himself after 3s.',patch:[{ab:'dad',set:{dr:.8,shield:.6}}],stat:{mod:{armor:4}},also:['wind']}}},
 };
 /* temporary buffs anyone can carry (capstones hand them out): +attack speed, +move, +damage for a while */
+function stPct(B){return B&&B.cr?Object.assign({},B,{cr:B.cr/100}):B;}   /* 0.12.750 fix: skill buffs list crit in % (cr:10 = +10%); it was being added as +1000% */
 function tbuff(o,B,dur){if(dur<1e6){dur*=(o.buffMul||1)*(CUR_ACTOR&&CUR_ACTOR!==o&&CUR_ACTOR.buffMul||1);}   /* 0.12.684 Support: buffs they give or get last longer */const b={T:dur,sp:B.sp||0,mv:B.mv||0,dm:B.dm||0,ar:B.ar||0,ac:B.ac||0,cr:B.cr||0,ls:B.ls||0};(o.tb=o.tb||[]).push(b);o.meleeSpd*=1+b.sp;o.rangedSpd=(o.rangedSpd||1)*(1+b.sp);o.mvMul=(o.mvMul||1)+b.mv;o.atk*=1+b.dm;o.armorPts=(o.armorPts||0)+b.ar;o.acc=(o.acc||0)+b.ac;o.crit=(o.crit||0)+b.cr;o.lifesteal=(o.lifesteal||0)+b.ls;}
 function tbuffStep(o,dt){if(!o.tb||!o.tb.length)return;for(const b of o.tb){b.T-=dt;if(b.T<=0||!o.alive){o.meleeSpd/=1+b.sp;o.rangedSpd/=1+b.sp;o.mvMul-=b.mv;o.atk/=1+b.dm;o.armorPts-=b.ar||0;o.acc-=b.ac||0;o.crit-=b.cr||0;o.lifesteal-=b.ls||0;b.dead=1;}}o.tb=o.tb.filter(b=>!b.dead);}
 const CAPFX={
@@ -7611,13 +7628,13 @@ Object.assign(ABIL_DESC,{netbolt:'Net_Bolt · 45 energy · 14s. A weighted net b
   keen:'Keen_Eye · Passive. He hits marked zombies 15% harder.',
   still:'Still_Life · 30 energy · 16s. She paints a big frame around a pack: a flash of paint (1d4 magic damage) and everything inside freezes for 1.3s.',
   wetcanvas:'Wet_Canvas · Passive. Her paint flicks leave zombies sticky: 15% slower for 2s.',
-  wheel:'Wheel_of_Fortune · 30 energy · 20s. He spins a roulette wheel over his head. Red: the whole team hits 20% harder for 6s. Black: a magic blast all around him that slows. Green (rare): both, +20 energy for the team, and a streak win.',
-  cards:'Fifty-Two_Pickup · 22 energy · 8s. He flings a fan of magic playing cards at up to 6 zombies nearby (1d6 each).',
+  wheel:'Wheel_of_Fortune · 50 energy · 20s. He spins a roulette wheel over his head. Red: the whole team hits 20% harder for 6s. Black: a magic blast all around him that slows. Green (rare): both, +20 energy for the team, and a streak win.',
+  cards:'Fifty-Two_Pickup · 45 energy · 8s. He flings a fan of magic playing cards at up to 6 zombies nearby (1d6 each).',
   houseedge:'House_Edge · Passive. While he\'s on a Lucky Streak, each of his kills has a 30% chance to pay back 6 energy.',
-  slots:'One-Armed_Bandit · 34 energy · 15s. He pulls a little slot machine out of his coat and tosses it into a pack. The lever drops, the three reels stop one by one, and the symbols decide the magic blast: three 7s is a JACKPOT (a huge blast, and the whole team gets energy), cherries heal the team, bells call down chained lightning that stuns, gold bars stun everything in the blast, and skulls are a BUST (a normal blast, but it bites him too). Two of a kind pays a smaller version. No match is a plain blast.',
-  coinflip:'Double_or_Nothing · 24 energy · 9s. He flips a giant coin at a pack. Heads: it slams down for a big magic blast. Tails: nothing happens, and half the energy comes back.',
+  slots:'One-Armed_Bandit · 50 energy · 15s. He pulls a little slot machine out of his coat and tosses it into a pack. The lever drops, the three reels stop one by one, and the symbols decide the magic blast: three 7s is a JACKPOT (a huge blast, and the whole team gets energy), cherries heal the team, bells call down chained lightning that stuns, gold bars stun everything in the blast, and skulls are a BUST (a normal blast, but it bites him too). Two of a kind pays a smaller version. No match is a plain blast.',
+  coinflip:'Double_or_Nothing · 45 energy · 9s. He flips a giant coin at a pack. Heads: it slams down for a big magic blast. Tails: nothing happens, and half the energy comes back.',
   streak:'Lucky_Streak · Passive. Every win (a slot machine match, heads, doubles) adds a stack: +6% damage per stack, up to 5. A bust, tails or snake eyes loses the whole streak. His luck nudges the slot machine\'s last reel toward a match.',
-  ldice:'Loaded_Dice · 28 energy · 12s. He throws two big dice into a pack. Each one explodes for its pips (magic); doubles explode twice, and snake eyes loses his streak.',
+  ldice:'Loaded_Dice · 45 energy · 12s. He throws two big dice into a pack. Each one explodes for its pips (magic); doubles explode twice, and snake eyes loses his streak.',
 talon:'Talon_the_Falcon · Passive. Talon hovers right over the Falconer: while he\'s up there the Falconer gets +8 accuracy. Each basic attack has a 10% chance to send Talon out on a swoop strike: he dives his target again and again (2d4 each) for 3s, counted from the first hit. Every swoop marks the zombie (12% more damage for 4s) and makes it bleed. Another lucky shot during a strike adds 1s (up to 5s). No accuracy bonus while he\'s out. A lucky strike doesn\'t use Talon_Dive\'s cooldown. Talon is too quick to be hurt.',
   dive:'Talon_Dive · 50 energy · 12s. Sends Talon on his swoop strike right now, without waiting for a lucky shot: 3s of swoops from the first hit, each 2d5 and a 0.5s stun. Use it during a strike to add 1s (up to 5s). Its 12s cooldown starts when the strike ends.',
   pbolt:'Piercing_Bolt · 50 energy · 11s. A heavy crossbow bolt down his lane (up to 260px): 2d5 damage to up to 3 zombies in its path, knocking them back.',

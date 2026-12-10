@@ -14,7 +14,7 @@ const FB7={
   /* Lumber_Jack: his bonuses live in his tree now */
   /* Yumi_Archer: her bonuses live in her tree now (0.12.733) */
   /* Falconer: his bonuses live in his tree now (0.12.748) */
-  /* The_Gambler */ gb1:[{m:{critMul:15}},'Crits +15% harder.'],gb2:[{m:{dodge:5}},'+5% dodge.'],gb5:[{ab:'slots',face:2},'One-Armed_Bandit dice +2 sides.'],gb8:[{m:{crit:3}},'+3% crit.'],gb9:[{ab:'slots',mul:{r:.15}},'One-Armed_Bandit 15% wider.'],gb13:[{ab:'coinflip',face:2},'Double_or_Nothing dice +2 sides.'],gb18:[{m:{crit:5}},'+5% crit.'],
+  /* The_Gambler: his bonuses live in his tree now (0.12.750) */
   /* The_Painter */ pa1:[{m:{critMul:15}},'Crits +15% harder.'],pa2:[{ab:'paintally',add:{slow:.1}},'Living_Portrait slows 10% more.'],pa5:[{ab:'snappy',add:{heal:.1}},'Snappy heals 10% more.'],pa8:[{ab:'snappy',add:{every:-.25}},'Snappy bites 0.25s faster.'],pa9:[{ab:'paintally',mul:{cd:-.15}},'Living_Portrait cooldown 15% shorter.'],pa14:[{ab:'snappy',add:{hp:10}},'Snappy +10 life.'],pa18:[{ab:'paintally',add:{dur:2}},'Living_Portrait lasts 2s longer.'],
   /* Flannel_Man: his bonuses live in his tree now (0.12.735) */
   /* Undead_Alchemist */ al1:[{ab:'flask',mul:{cd:-.15}},'Volatile_Flask cooldown 15% shorter.'],al5:[{ab:'panacea',mul:{cd:-.15}},'Panacea_Mist cooldown 15% shorter.'],al8:[{ab:'panacea',mul:{r:.15}},'Panacea_Mist 15% wider.'],al9:[{m:{enRegen:.25}},'+0.25 energy a second.'],al14:[{ab:'flask',mul:{r:.2}},'Volatile_Flask 20% wider.'],al15:[{ab:'brew',mul:{cd:-.15}},'Rapid_Brew cooldown 15% shorter.'],al18:[{ab:'transmute',add:{stun:1}},'Transmute stuns 1s longer.'],
