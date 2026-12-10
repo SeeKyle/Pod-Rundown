@@ -736,9 +736,9 @@ Object.assign(TREE7,{
   falconer:{start:['talon','dive','pbolt'],
     talents:[
       ['fa1',0,'Heavy_Bolts','🏹',5,'',{m:{rangedDmg:6}},'Bolts +{6}% damage.'],['fa2',0,'Sharp_Talons','🦅',5,'',{ab:'talon',add:{mark:.02}},'Talon marks for +{2}% more.'],['fa3',0,'Gauntlet','🧤',3,'',{m:{armor:1}},'+{1} armor.'],
-      ['fa4',1,'Hooded_Strike','🪶',1,'',{unlock:'hood'},'Unlocks Hooded_Strike (Talon\'s dives slow).'],['fa5',1,'Deep_Dive','⬇️',5,'',{ab:'dive',mul:{cd:-.05}},'Talon_Dive cooldown {5}% shorter.'],['fa6',1,'Long_Bolt','➡️',3,'',{ab:'pbolt',add:{pierce:1}},'Piercing_Bolt pierces +{1} more.'],
+      ['fa4',1,'Hooded_Strike','🪶',1,'',{unlock:'hood'},'Unlocks Hooded_Strike (Talon\'s dives slow).'],['fa5',1,'Deep_Dive','⬇️',5,'',{ab:'talon',add:{ch:.02}},'+{2}% chance a basic attack sends Talon out.'],['fa6',1,'Long_Bolt','➡️',3,'',{ab:'pbolt',add:{pierce:1}},'Piercing_Bolt pierces +{1} more.'],
       ['fa7',2,'Hobbled','🦵',3,'fa4',{ab:'hood',add:{slow:.05}},'Hooded_Strike slows {5}% more.'],['fa8',2,'Triple_Dive','🦅',3,'',{ab:'dive',add:{stun:.25}},'Talon_Dive stuns +{0.25}s longer.'],['fa9',2,'Bolt_Stock','🎒',5,'',{ab:'pbolt',mul:{cd:-.05}},'Piercing_Bolt cooldown {5}% shorter.'],
-      ['fa10',3,'Keen_Eye','👁️',1,'',{unlock:'keen'},'Unlocks Keen_Eye (he hits marked zombies harder).'],['fa11',3,'Falcon_Bond','🤝',5,'',{ab:'talon',mul:{cd:-.05}},'Talon attacks {5}% more often.'],['fa12',3,'Ranger_Cloak','🧥',5,'',{m:{dodge:2}},'+{2}% dodge.'],
+      ['fa10',3,'Keen_Eye','👁️',1,'',{unlock:'keen'},'Unlocks Keen_Eye (he hits marked zombies harder).'],['fa11',3,'Falcon_Bond','🤝',5,'',{ab:'talon',mul:{cd:-.05}},'Talon_Dive cooldown {5}% shorter.'],['fa12',3,'Ranger_Cloak','🧥',5,'',{m:{dodge:2}},'+{2}% dodge.'],
       ['fa13',4,'Predator','🎯',3,'fa10',{ab:'keen',add:{amp:.03}},'Keen_Eye +{3}% more.'],['fa14',4,'Big_Talon','🦅',5,'',{ab:'talon',add:{range:10}},'Talon ranges +{10}px further.'],['fa15',4,'Crank_Fast','⚙️',5,'',{m:{rangedSpd:5}},'Crossbow fires {5}% faster.'],
       ['fa16',5,'Trail_Mix','🥜',5,'',{m:{enRegen:.25}},'+{0.25} energy a second.'],['fa17',5,'Woodcraft','🌲',5,'',{m:{acc:2}},'+{2} accuracy.'],['fa18',5,'Apex','👑',5,'fa13',{m:{crit:1}},'+{1}% crit.']],
     skills:[{at:10,opts:['netbolt','twinbolt','fa_call']},{at:25,opts:['fa_hunt','fa_flock','fa_trap']}],ult:{at:30,opts:['fa_sky','fa_thunder']},
@@ -931,7 +931,7 @@ const FB7={
   /* Soldier: his bonuses live in his tree now (0.12.732) */
   /* Lumber_Jack: his bonuses live in his tree now */
   /* Yumi_Archer: her bonuses live in her tree now (0.12.733) */
-  /* Falconer */ fa1:[{m:{critMul:15}},'Crits +15% harder.'],fa2:[{ab:'talon',face:2},'Talon dice +2 sides.'],fa5:[{ab:'dive',add:{n:1}},'Talon_Dive hits 1 more zombie.'],fa8:[{ab:'dive',face:2},'Talon_Dive dice +2 sides.'],fa9:[{ab:'pbolt',face:2},'Piercing_Bolt dice +2 sides.'],fa11:[{ab:'talon',add:{mark:.05}},'Talon marks for 5% more.'],fa18:[{m:{critMul:15}},'Crits +15% harder again.'],
+  /* Falconer */ fa1:[{m:{critMul:15}},'Crits +15% harder.'],fa2:[{ab:'talon',face:2},'Talon dice +2 sides.'],fa5:[{ab:'talon',add:{win:1}},'Long hunt: each swoop strike lasts 1s longer.'],fa8:[{ab:'dive',face:2},'Talon_Dive dice +2 sides.'],fa9:[{ab:'pbolt',face:2},'Piercing_Bolt dice +2 sides.'],fa11:[{ab:'talon',add:{mark:.05}},'Talon marks for 5% more.'],fa18:[{m:{critMul:15}},'Crits +15% harder again.'],
   /* The_Gambler */ gb1:[{m:{critMul:15}},'Crits +15% harder.'],gb2:[{m:{dodge:5}},'+5% dodge.'],gb5:[{ab:'slots',face:2},'One-Armed_Bandit dice +2 sides.'],gb8:[{m:{crit:3}},'+3% crit.'],gb9:[{ab:'slots',mul:{r:.15}},'One-Armed_Bandit 15% wider.'],gb13:[{ab:'coinflip',face:2},'Double_or_Nothing dice +2 sides.'],gb18:[{m:{crit:5}},'+5% crit.'],
   /* The_Painter */ pa1:[{m:{critMul:15}},'Crits +15% harder.'],pa2:[{ab:'paintally',add:{slow:.1}},'Living_Portrait slows 10% more.'],pa5:[{ab:'snappy',add:{heal:.1}},'Snappy heals 10% more.'],pa8:[{ab:'snappy',add:{every:-.25}},'Snappy bites 0.25s faster.'],pa9:[{ab:'paintally',mul:{cd:-.15}},'Living_Portrait cooldown 15% shorter.'],pa14:[{ab:'snappy',add:{hp:10}},'Snappy +10 life.'],pa18:[{ab:'paintally',add:{dur:2}},'Living_Portrait lasts 2s longer.'],
   /* Flannel_Man: his bonuses live in his tree now (0.12.735) */
@@ -1711,7 +1711,7 @@ CHAR.falconer={name:'Falconer',role:'Crossbow + Falcon',flatHp:0,stamina:10,hpPe
   melee:{dice:[1,7],flat:1,every:1.05,reach:20,kb:14,hitAt:.25},   /* 0.12.652 (Kyle): ~12% less damage, slower (was 1d8, .9) */
   ranged:{dice:[1,10],flat:2,every:1.25,range:260,   /* 0.12.652 (Kyle): ~12% less damage, slower (was 1d12, 1.05) */clip:0,reload:0,pellets:1,anim:.6,releaseAt:.4},
   acc:20,walkPenalty:8,crit:.1,critMul:1.9,luck:16,xp:0,run:2,turn:.22,enMax:100,enRegen:4.6,
-  abilities:[{id:'talon',name:'Talon_the_Falcon',passive:1,dice:[2,4],cd:6,   /* 0.12.652 (Kyle): a real cooldown between dives (was 3.2s); Talon can't be hurt (no HP / respawn) */range:170,mark:.12,markT:4,bleed:4},   // his falcon: flies with him, dives a zombie every few seconds (marks it and makes it bleed); can be clawed down, comes back 18s later
+  abilities:[{id:'talon',name:'Talon_the_Falcon',passive:1,dice:[2,4],cd:12,ch:.1,win:3,acc:8,   /* 0.12.736 (Kyle): he hovers overhead (+8 accuracy); a basic attack has a 10% chance to send him on a 3s swoop strike (a lucky strike skips the cooldown) (the 3s starts at the first hit), or Talon_Dive sends him right away; 12s cooldown after the strike ends */   /* 0.12.652 (Kyle): a real cooldown between dives (was 3.2s); Talon can't be hurt (no HP / respawn) */range:170,mark:.12,markT:4,bleed:4},   // his falcon: flies with him, dives a zombie every few seconds (marks it and makes it bleed); can be clawed down, comes back 18s later
     {id:'dive',name:'Talon_Dive',en:50,cd:12,n:3,dice:[2,5],stun:.5,range:200},   // Talon dives 3 zombies in a row, harder, each one stunned
     {id:'pbolt',name:'Piercing_Bolt',en:50,cd:11,dice:[2,5],range:260,pierce:3,kb:10},
     {id:'netbolt',name:'Net_Bolt',en:45,cd:14,r:36,root:1.6,dice:[1,6],range:240},   // 0.12.630 module pick: a weighted net that pins a pack in place
@@ -3734,30 +3734,38 @@ class Game{
           for(const c of ['#ff4a6a','#ffd23a','#4ad86a','#4aa8ff','#c04aff'])this.pfx({s:'streak',x:x2+d*6,y:gy-14,x1:x2+d*SP.r,y1:gy-14+(this.rng()-.5)*14,life:.35,c});this.text(x2,gy-56,'COLOR SPLASH!','#ffd23a');});}}}
   falcStep(h,dt){const C=(h.base&&h.base.char)||CHAR.falconer,A=id=>(C.abilities||[]).find(a=>a.id===id);const TA=A('talon');if(!TA)return;
     const hx=this.heroX(h),gy=h.gy||this.G;let F=h.falc;const am=(h.atk||1)/((h.base&&h.base.atk)||1);
-    if(!F){F=h.falc={x:hx-12,y:gy-34,hp:0,max:0,st:'fly',t:0,cd:1.5,flur:0,face:1,deadT:0,hit:0};F.SC=this.sumScale(h);F.max=F.hp=1;}
+    if(!F){F=h.falc={x:hx,y:gy-46,hp:0,max:0,st:'fly',t:0,cd:0,flur:0,face:1,deadT:0,hit:0,win:-1,away:0};F.SC=this.sumScale(h);F.max=F.hp=1;}
     const T=h.fcT=h.fcT||{dive:4,pbolt:3};for(const k in T)if(T[k]>0)T[k]-=dt;if(h.boltT>0)h.boltT-=dt;if(F.hit>0)F.hit-=dt;
     if(!h.alive&&F.st!=='dead'){F.st='dead';F.t=0;F.vy=-30;F.deadT=1.5;}   /* 0.12.652: he only lands while the Falconer is down, and is back 1.5s after he's up */
     F.t+=dt;const live=this.enemies.filter(e=>!e.dead&&e.x<this.W+4&&e.x>-4);
-    const hoverX=hx-(h.face||1)*11+Math.sin(this.t*1.7)*8,hoverY=gy-34+Math.cos(this.t*2.3)*4;
+    const hoverX=hx+Math.sin(this.t*1.7)*5,hoverY=gy-46+Math.cos(this.t*2.3)*3;   /* 0.12.736 (Kyle): Talon hovers right over his head */
+    if(F.win>=0){F.win+=dt;}if(F.cd>0)F.cd-=dt;   /* 0.12.736: the cooldown keeps ticking while he's out on a lucky strike */   /* the swoop strike's 3s runs from the first hit */
+    {const over=h.alive&&F.st==='fly'&&!F.away;const want=over?(TA.acc||0):0;if((h.falcAcc||0)!==want){h.acc+=want-(h.falcAcc||0);h.falcAcc=want;}}   /* +accuracy only while Talon is overhead */
     if(F.st==='dead'){F.vy=(F.vy||0)+260*dt;F.y=Math.min(gy-2,F.y+F.vy*dt);F.deadT-=dt;
-      if(F.deadT<=0&&h.alive){F.st='fly';F.hp=F.max;F.x=hx-90*(h.face||1);F.y=gy-70;F.vy=0;F.t=0;this.text(hx,gy-60,'TALON IS BACK','#c8d0e0');}}
-    else if(F.st==='fly'){const k=Math.min(1,dt*4);F.x+=(hoverX-F.x)*k;F.y+=(hoverY-F.y)*k;F.face=(h.face||1);F.cd-=dt;
-      if(h.alive&&(F.flur>0||F.cd<=0)){const R=F.flur>0?(A('dive')||TA).range:TA.range;
+      if(F.deadT<=0&&h.alive){F.st='fly';F.win=-1;F.away=0;F.swoop=0;F.go=0;F.ext=0;F.hp=F.max;F.x=hx-90*(h.face||1);F.y=gy-70;F.vy=0;F.t=0;this.text(hx,gy-60,'TALON IS BACK','#c8d0e0');}}
+    else if(F.st==='fly'){const k=Math.min(1,dt*4);F.x+=(hoverX-F.x)*k;F.y+=(hoverY-F.y)*k;F.face=(h.face||1);
+      if(h.alive&&(F.flur>0||F.go)){F.go=0;if(F.flur<=0){F.away=1;F.win=-1;F.swoop=1;F.ext=0;}const R=F.flur>0?(A('dive')||TA).range:TA.range;
         const tg=live.filter(e=>Math.abs(e.x-hx)<R).sort((a,b)=>((a.markT>0)-(b.markT>0))||Math.abs(a.x-hx)-Math.abs(b.x-hx))[0];
-        if(tg){F.st='wind';F.t=0;F.tg=tg;F.wx=F.x;F.wy=F.y;}else{F.flur=0;F.cd=.6;}}}
+        if(tg){F.st='wind';F.t=0;F.tg=tg;F.wx=F.x;F.wy=F.y;}else{F.flur=0;F.away=0;F.swoop=0;}}}
     else if(F.st==='wind'){const W=F.flur>0?.14:.22,k=Math.min(1,F.t/W);const tg=F.tg;if(tg)F.face=tg.x>F.x?1:-1;F.x=F.wx-F.face*6*k;F.y=F.wy-10*Math.sin(k*Math.PI/2);   /* 0.12.634 (Kyle): pulls up and back before the swoop */
       if(k>=1){F.st='dive';F.t=0;F.x0=F.x;F.y0=F.y;}}
     else if(F.st==='dive'){const tg=F.tg,D=F.flur>0?.42:.55,k=Math.min(1,F.t/D);
-      if(!tg||tg.dead){F.st='rise';F.t=0;F.x1=F.x;F.y1=F.y;}
+      if(!tg||tg.dead){const nx=F.swoop&&F.win<(TA.win||3)+(F.ext||0)?live.filter(e=>!e.dead&&Math.abs(e.x-hx)<TA.range).sort((a,b)=>Math.abs(a.x-F.x)-Math.abs(b.x-F.x))[0]:null;
+        if(nx&&F.flur<=0){F.tg=nx;F.st='wind';F.t=0;F.wx=F.x;F.wy=F.y;}else{F.st='rise';F.t=0;F.x1=F.x;F.y1=F.y;if(F.swoop&&F.flur<=0){F.win=-1;if(F.man)F.cd=TA.cd*(1-(h.cdr||0));}}}
       else{const tx=tg.x,ty=(tg.gy!=null?tg.gy:this.G)-(tg.fly?30:15);{const kx=1-Math.pow(1-k,1.6);F.x=F.x0+(tx-F.x0)*kx;F.y=F.y0+(ty-F.y0)*k*k;F.sw=k;}F.face=tx>F.x0?1:-1;
-        if(k>=1){const DV=F.flur>0?A('dive'):null;const SC=F.SC||{flat:0,dmg:1,spd:1,dr:1};const dmg=(this.rollDice(DV?DV.dice:TA.dice)+SC.flat)*am*SC.dmg;this.hitEnemy(tg,dmg*(F.buffT>0?1+(F.buff||0):1),h,{falcon:1,kb:4,sure:1,summon:1,sumRef:F});
+        if(k>=1){const DV=(F.flur>0||F.man)?A('dive'):null;const SC=F.SC||{flat:0,dmg:1,spd:1,dr:1};const dmg=(this.rollDice(DV?DV.dice:TA.dice)+SC.flat)*am*SC.dmg;this.hitEnemy(tg,dmg*(F.buffT>0?1+(F.buff||0):1),h,{falcon:1,kb:4,sure:1,summon:1,sumRef:F});
           if(!tg.dead){tg.markT=Math.max(tg.markT||0,TA.markT);tg.markAmp=Math.max(tg.markAmp||0,TA.mark);{const HS2=A('hood');if(HS2&&!tg.boss){tg.slow=Math.max(tg.slow||0,HS2.slow);tg.slowT=Math.max(tg.slowT||0,TA.markT);}}if(TA.bleed)this.addBleed(tg,TA.bleed*am,3);if(DV&&DV.stun)tg.stun=Math.max(tg.stun||0,DV.stun);}
           this.fx.push({k:'spark',x:tx,y:ty,t:0,c:'#e8e0d0'});this.fx.push({k:'spark',x:tx,y:ty+3,t:0,c:'#c0202c'});
           /* 0.12.652 (Kyle): Talon can't be hurt any more (nothing could catch him anyway) */
-          F.st='rise';F.t=0;F.x1=F.x;F.y1=F.y;if(F.flur>0)F.flur--;else F.cd=TA.cd*(1-(h.cdr||0))/((F.SC&&F.SC.spd)||1)/(F.buffT>0?1+(F.buff||0):1);}}}
-    else if(F.st==='rise'){const k=Math.min(1,F.t/(F.flur>0?.32:.5));F.x=F.x1+(hoverX-F.x1)*k;F.y=F.y1+(hoverY-F.y1)*k;if(k>=1){F.st='fly';F.t=0;if(F.flur>0)F.cd=0;}}
+          if(F.flur>0){F.st='rise';F.t=0;F.x1=F.x;F.y1=F.y;F.flur--;}
+          else{if(F.win<0)F.win=0;   /* 0.12.736: the 3s strike window starts at the first hit */
+            if(F.win<(TA.win||3)+(F.ext||0)){const nx=tg.dead?live.filter(e=>!e.dead&&e!==tg&&Math.abs(e.x-hx)<TA.range).sort((a,b)=>Math.abs(a.x-tx)-Math.abs(b.x-tx))[0]:tg;
+              if(nx){F.st='wind';F.t=0;F.tg=nx;F.wx=F.x;F.wy=F.y-14;}else{F.st='rise';F.t=0;F.x1=F.x;F.y1=F.y;F.win=-1;if(F.man)F.cd=TA.cd*(1-(h.cdr||0))/((F.SC&&F.SC.spd)||1)/(F.buffT>0?1+(F.buff||0):1);}}
+            else{F.st='rise';F.t=0;F.x1=F.x;F.y1=F.y;F.win=-1;if(F.man)F.cd=TA.cd*(1-(h.cdr||0))/((F.SC&&F.SC.spd)||1)/(F.buffT>0?1+(F.buff||0):1);}}}}}   /* 0.12.736: after the window, 7s cooldown before he can be sent again */
+    else if(F.st==='rise'){const k=Math.min(1,F.t/(F.flur>0?.32:.5));F.x=F.x1+(hoverX-F.x1)*k;F.y=F.y1+(hoverY-F.y1)*k;if(k>=1){F.st='fly';F.t=0;if(F.flur<=0){F.away=0;F.swoop=0;F.man=0;}}}
     if(!h.alive||h.bwork||h.mgMan)return;const en=h.en||0;
-    const DV=A('dive');if(DV&&T.dive<=0&&F.st!=='dead'&&en>=DV.en&&live.filter(e=>Math.abs(e.x-hx)<DV.range).length>=2){h.en-=DV.en;T.dive=DV.cd*(1-(h.cdr||0));this.abilXp(h,DV);F.flur=Math.round(DV.n);F.cd=0;this.text(hx,gy-56,'TALON, DIVE!','#c8d0e0');}
+    const DV=A('dive');if(DV&&F.away&&F.swoop&&F.win>=0&&F.flur<=0&&F.cd<=0&&en>=DV.en&&this.t-(F.extAt||-9)>.5&&(TA.win||3)+(F.ext||0)<Math.max(5,TA.win||3)){h.en-=DV.en;this.abilXp(h,DV);F.ext=(F.ext||0)+1;F.extAt=this.t;F.man=1;this.text(hx,gy-56,'TALON, DIVE! +1s','#c8d0e0');}   /* 0.12.736 (Kyle): sending him again mid-strike adds 1s, up to 5s */
+    else if(DV&&F.st==='fly'&&!F.away&&!F.go&&F.cd<=0&&en>=DV.en&&live.filter(e=>Math.abs(e.x-hx)<TA.range).length>=2){h.en-=DV.en;this.abilXp(h,DV);F.go=1;F.man=1;this.text(hx,gy-56,'TALON, DIVE!','#c8d0e0');}   /* 0.12.736 (Kyle): Talon_Dive sends the swoop strike right away */
     const PB=A('pbolt');if(PB&&T.pbolt<=0&&en>=PB.en){const ln=live.filter(e=>!e.fly&&Math.abs((e.gy!=null?e.gy:this.G)-gy)<12&&Math.abs(e.x-hx)<PB.range);
       if(ln.length>=2){const tg=ln.sort((a,b)=>Math.abs(a.x-hx)-Math.abs(b.x-hx))[0];h.en-=PB.en;T.pbolt=PB.cd*(1-(h.cdr||0));this.abilXp(h,PB);h.face=tg.x>hx?1:-1;h.boltT=.5;this.text(hx,gy-56,'PIERCING BOLT!','#e8c890');
         setTimeoutSafe(this,.28,()=>{if(!h.alive||tg.dead)return;this.shoot(h,tg,'yarrow',this.rollDice(PB.dice)*am+((h.flatRanged)||0),{pierce:Math.round(PB.pierce),kb:PB.kb});this.ev('gun',{});});}}
@@ -4049,7 +4057,9 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
   payLife(h,c,A){if(towerBlocks(h,A))return false;if(h.hp-h.max*c<h.max*.25)return false;h.hp-=h.max*c;if(A)this.abilXp(h,A);this.text(h.x+4,this.G-52,'-'+Math.round(h.max*c),'#c0102a');this.fx.push({k:'ring',x:h.x,y:(h.gy||this.G)-8,r:10,t:0,c:'#c0102a'});unstealth(h);return true;}
   /* 0.12.67 Warhound: one Missile_Barrage-strength missile at T (used by the barrage and by Tactical_Retreat) */
   /* ===== 0.12.680 (Kyle) Warhound rebuild: fuel flamethrower, new talents and module skills ===== */
-  basicEn(h,every,spd,k){if(!h||!h.enMax&&!h.en&&h.en!==0)return;const iv=(every||1)/Math.max(.2,spd||1),P=[[.8,3],[1,4],[1.25,6],[1.5,8],[2,12]];let p=iv<=P[0][0]?P[0][1]:iv>=P[4][0]?P[4][1]:0;if(!p)for(let i=1;i<P.length;i++)if(iv<=P[i][0]){const a=P[i-1],b=P[i];p=a[1]+(b[1]-a[1])*(iv-a[0])/(b[0]-a[0]);break;}p/=100;h.en=Math.min(h.enMax||100,(h.en||0)+(h.enMax||100)*p*(k||1));}   /* 0.12.685 (Kyle): every basic attack gives energy: 3% (faster than 0.8s), 4% at 1s, 6% at 1.25s, 8% at 1.5s, 12% at 2s+ between attacks */
+  basicEn(h,every,spd,k){if(h&&h.key==='falconer'&&h.falc&&h.falc.away&&h.falc.swoop&&h.falc.win>=0&&!(h.falc.flur>0)){const F=h.falc,TA=((h.base&&h.base.char&&h.base.char.abilities)||[]).find(a=>a.id==='talon');if(TA&&(TA.win||3)+(F.ext||0)<Math.max(5,TA.win||3)&&this.rng()<(TA.ch||0)){F.ext=(F.ext||0)+1;this.text(this.heroX(h),(h.gy||this.G)-58,'GO, TALON! +1s','#c8d0e0');}}   /* 0.12.736 (Kyle): a lucky shot mid-strike adds 1s, up to 5s */
+  else if(h&&h.key==='falconer'&&h.falc&&h.falc.st==='fly'&&!h.falc.away&&!h.falc.go){const TA=((h.base&&h.base.char&&h.base.char.abilities)||[]).find(a=>a.id==='talon');if(TA&&this.rng()<(TA.ch||0)){h.falc.go=1;this.text(this.heroX(h),(h.gy||this.G)-58,'GO, TALON!','#c8d0e0');}}   /* 0.12.736 (Kyle): basic attacks can send Talon on a swoop strike */
+    if(!h||!h.enMax&&!h.en&&h.en!==0)return;const iv=(every||1)/Math.max(.2,spd||1),P=[[.8,3],[1,4],[1.25,6],[1.5,8],[2,12]];let p=iv<=P[0][0]?P[0][1]:iv>=P[4][0]?P[4][1]:0;if(!p)for(let i=1;i<P.length;i++)if(iv<=P[i][0]){const a=P[i-1],b=P[i];p=a[1]+(b[1]-a[1])*(iv-a[0])/(b[0]-a[0]);break;}p/=100;h.en=Math.min(h.enMax||100,(h.en||0)+(h.enMax||100)*p*(k||1));}   /* 0.12.685 (Kyle): every basic attack gives energy: 3% (faster than 0.8s), 4% at 1s, 6% at 1.25s, 8% at 1.5s, 12% at 2s+ between attacks */
   rageGo(o){const t=this.roles&&this.roles.berserker&&this.roles.berserker.t;if(!t)return;o.rgBar=0;o.rgT=5;tbuff(o,{sp:t.spd/100},5);o.rgCdr=t.spd/100;o.cdr=(o.cdr||0)+o.rgCdr;o.rgHeal=o.max*t.heal/100/5;
     this.text(this.heroX(o),(o.gy||this.G)-58,'RAGE!','#e8183a',1);this.fx.push({k:'ring',x:this.heroX(o),y:(o.gy||this.G)-12,r:16,t:0,c:'#e8183a'});}
   tuneUp(h,check){const t=this.roles&&this.roles.builder&&this.roles.builder.t;if(!t)return false;const hx=this.heroX(h),R=200/3;const foes=this.enemies.filter(e=>!e.dead&&e.x<this.W).length;
@@ -7565,8 +7575,8 @@ Object.assign(ABIL_DESC,{netbolt:'Net_Bolt · 28 energy · 14s. A weighted net b
   coinflip:'Double_or_Nothing · 24 energy · 9s. He flips a giant coin at a pack. Heads: it slams down for a big magic blast. Tails: nothing happens, and half the energy comes back.',
   streak:'Lucky_Streak · Passive. Every win (a slot machine match, heads, doubles) adds a stack: +6% damage per stack, up to 5. A bust, tails or snake eyes loses the whole streak. His luck nudges the slot machine\'s last reel toward a match.',
   ldice:'Loaded_Dice · 28 energy · 12s. He throws two big dice into a pack. Each one explodes for its pips (magic); doubles explode twice, and snake eyes loses his streak.',
-talon:'Talon_the_Falcon · Passive. His falcon flies with him and dives a zombie within about 170px every 6s (2d4 damage). The zombie it hits is marked (takes 12% more damage for 4s) and bleeds. Talon is too quick to be hurt.',
-  dive:'Talon_Dive · 32 energy · 12s. Talon dives 3 zombies in a row (up to 200px away), each for 2d5 damage, stunning each one for 0.5s.',
+talon:'Talon_the_Falcon · Passive. Talon hovers right over the Falconer: while he\'s up there the Falconer gets +8 accuracy. Each basic attack has a 10% chance to send Talon out on a swoop strike: he dives his target again and again (2d4 each) for 3s, counted from the first hit. Every swoop marks the zombie (12% more damage for 4s) and makes it bleed. Another lucky shot during a strike adds 1s (up to 5s). No accuracy bonus while he\'s out. A lucky strike doesn\'t use Talon_Dive\'s cooldown. Talon is too quick to be hurt.',
+  dive:'Talon_Dive · 50 energy · 12s. Sends Talon on his swoop strike right now, without waiting for a lucky shot: 3s of swoops from the first hit, each 2d5 and a 0.5s stun. Use it during a strike to add 1s (up to 5s). Its 12s cooldown starts when the strike ends.',
   pbolt:'Piercing_Bolt · 36 energy · 11s. A heavy crossbow bolt down his lane (up to 260px): 2d5 damage to up to 3 zombies in its path, knocking them back.',
   paintally:'Living_Portrait · 34 energy · 16s. She paints a rainbow copy of a teammate that fights beside them for 9s. It hits like a weaker copy of them, slows what it hits, and its damage counts as hers. Ranged teammates\' portraits shoot.',
   snappy:'Sketch_Snappy! · 38 energy · 30s. She paints Snappy!, a three-headed snapping plant, out of a paint swirl. It stays on the front line by the team\'s tank until it dies: 24 HP (plus a little from her VIT), bites anything in reach every 1.5s for 2d4 magic damage that slows it 40%. Casting it again while Snappy! is hurt touches it up for 40% of its health instead. Vine_Lash: every 12s, if a friend is down and nobody is by him, Snappy! whips a vine round him and drags him back next to the nearest hero so he can be helped up.',
