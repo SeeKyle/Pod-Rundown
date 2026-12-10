@@ -771,7 +771,7 @@ Object.assign(TREE7,{
       ['gb4',1,'Two_Headed_Coin','🪙',3,'',{ab:'coinflip',mul:{cd:-.06}},'Double_or_Nothing comes back {6}% sooner.'],
       ['gb5',1,'Fast_Reels','⚡',5,'',{ab:'slots',mul:{cd:-.05}},'One-Armed_Bandit comes back {5}% sooner.',[{ab:'slots',add:{freeSpin:1}},'Free spin: a JACKPOT makes One-Armed_Bandit ready again right away.']],
       ['gb6',1,'House_Edge','🏠',1,'',{unlock:'houseedge'},'Unlocks House_Edge (kills on a streak can pay back energy).'],
-      ['gb7',2,'Weighted_Coin','💰',5,'',{ab:'coinflip',add:{heads:.02}},'Double_or_Nothing lands heads +{2}% more often.',   /* 0.12.769 (Kyle): was Big_Bet (+0.15x payout a point) */[{ab:'coinflip',add:{hedge:1}},'Hedged bet: tails still slams the pack for half damage.']],
+      ['gb7',2,'Big_Bet','💰',5,'',{ab:'coinflip',add:{mul:.15}},'Double_or_Nothing pays +{0.15}x more on heads.',[{ab:'coinflip',add:{heads:.1}},'Weighted coin: Double_or_Nothing lands heads 10% more often.']]   /* 0.12.770 (Kyle): the heads chance is the full-point bonus (replaces Hedged bet) */,
       ['gb8',2,'Hot_Streak','🔥',5,'',{ab:'streak',add:{dmg:.005}},'Lucky_Streak +{0.5}% damage per stack.',[{ab:'streak',add:{max:1}},'On a roll: Lucky_Streak stacks 1 higher.']],
       ['gb9',2,'High_Roller','💎',3,'gb6',{ab:'houseedge',add:{ch:.05}},'House_Edge pays out more often.'],
       ['gb10',3,'Card_Sharp','🃏',5,'',{m:{critMul:8}},'Crits hit +{8}% harder.',[{m:{crit:3}},'Ace up the sleeve: +3% crit.']],
