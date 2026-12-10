@@ -27,9 +27,9 @@ T['eddie_vivi'] = dict(
         ("Shark Typhoon", "Every noncreature spell becomes a flying Shark."),
         ("The Locust God", "Every draw makes a hasty flying Insect, and it keeps coming back."),
         ("Storm King's Thunder", "Vivi's mana turns one spell into five.")),
- dream=_w(("Black Mage", "Turn 3 Vivi, turn 4 Curiosity and two cantrips: a 3/5 that pings for 2 and draws on every hit."),
-          ("Storm", "Vivi makes 8 mana, Storm King's Thunder for X=4, then a burn spell copied five times."),
-          ("Unseen", "Pym Particles and Embercleave on a 10-power Vivi: 20 commander damage in one swing.")),
+ dream=_w(("Black Mage", "Turn 3 Vivi, turn 4 Curiosity and two cantrips: Vivi grows to 3/6, pings every opponent three times, and draws a card on every hit."),
+          ("Storm", "Vivi makes 8 mana, Storm King's Thunder for X=4, then a burn spell that hits five times (the original plus four copies)."),
+          ("Unseen", "Pym Particles and Embercleave on a 10-power Vivi: 22 unblockable commander damage in one swing.")),
  xcards=[], weak_why={})
 
 T['eddie_bruce'] = dict(
@@ -85,7 +85,7 @@ T['eddie_cloud'] = dict(
         ("Bladehold War-Whip", "Double strike, and other equips cost less."),
         ("Garruk's Uprising", "Team trample and a card for every big creature."),
         ("Barret, Avalanche Leader", "Every Equipment makes a Rebel and auto-equips one each combat.")),
- dream=_w(("Buster Sword", "Turn 2 Puresteel Paladin, turn 3 two Equipment for free, turn 5 Cloud swings with three equipped attackers: draw three."),
+ dream=_w(("Buster Sword", "Turn 2 Puresteel Paladin, turn 3 two cheap Equipment that each draw a card and equip for free, turn 5 Cloud swings with three equipped attackers: draw three."),
           ("Omnislash", "Wrecking Ball Arm and Bladehold War-Whip on Cloud, Tifa's extra combat: 28 commander damage."),
           ("Highwind", "Gilgamesh hits the top six and puts out three Equipment for free.")),
  xcards=[], weak_why={})

@@ -316,7 +316,7 @@ html.gated body{overflow:hidden}
 .g-arrow:focus-visible{outline:2px solid var(--g-on)}
 .g-title{display:flex;align-items:center;gap:var(--cds-gap-md);min-width:0}
 .g-icon{font-size:3rem;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
-.g-note{color:#aab4c3;font-size:.85rem;margin:0 0 10px}.g-meta{font-size:.78rem;opacity:.8;margin-top:6px}
+.g-note{color:#aab4c3;font-size:.85rem;margin:0 0 10px}.g-talk{border-left:3px solid #b48cff;background:rgba(150,110,255,.09);padding:8px 12px;border-radius:6px;margin:0 0 12px}.g-talk-h{font-weight:700;color:#cdb6ff;margin-bottom:4px}.g-talk p{margin:0;font-size:.9rem;line-height:1.4}.g-meta{font-size:.78rem;opacity:.8;margin-top:6px}
 .g-name{font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.1rem,3.4vw,1.8rem);line-height:1.05;overflow-wrap:anywhere}
 .g-sub{color:var(--g-mut);font-size:var(--cds-font-size-caption);text-transform:uppercase;letter-spacing:.12em}
 .g-ovr{text-align:right;line-height:1}
@@ -1742,7 +1742,8 @@ __SIMENGINE__
     const drg=el('div','g-dreams');arr(t.dream).map(obj).forEach(x=>{const d=el('div','g-dream');d.appendChild(el('div','g-dream-t',x.name));d.appendChild(el('p',null,x.text));drg.appendChild(d);});dr.appendChild(drg);
     box.appendChild(dr);
     if(arr(t.repair).length){const nr=el('section','g-sec');nr.appendChild(el('h3','g-h','🔧 Needs Repair'));
-      nr.appendChild(el('p','g-note','The four weakest links, picked from the deck\'s game plan, what it\'s short on (its lowest stats) and how much each card really does here. Each one gets four swaps in the deck\'s colors: two super budget (under about $2.50), one medium ($5-20) and one any-cost pick. Prices are approximate (cheapest printing).'));
+      nr.appendChild(el('p','g-note','The weakest links, mostly taken from the deck\'s top two stats (what it has the most of), while keeping what the deck\'s theme needs. The swaps aim at its lowest stats so the deck ends up more balanced. Each cut gets four swaps in the deck\'s colors: two super budget (under about $2.50), one medium ($5-20) and one any-cost pick. Prices are approximate (cheapest printing).'));
+      if(t.talk){const rt=el('div','g-talk');rt.appendChild(el('div','g-talk-h','🗣️ Real Talk'));rt.appendChild(el('p',null,t.talk));nr.appendChild(rt);}   /* 0.12.767 (Kyle): the deck's biggest shortcomings */
       if(t.repair_note)nr.appendChild(el('p','g-note',t.repair_note));
       const g2=el('div','g-cards');arr(t.repair).map(obj).forEach((c,i)=>{const d=el('div','g-card g-repair');d.appendChild(el('div','g-card-n',String(i+1).padStart(2,'0')));d.appendChild(el('div','g-card-t',c.card));d.appendChild(el('p',null,c.why));if(c.swaps&&c.swaps.length){const IC={'Super budget':'🪙','Medium':'💵','Any cost':'💎'};c.swaps.forEach(s=>d.appendChild(el('p','g-fix',`${IC[s.tier]||'🛠️'} ${s.tier} (${s.usd==null?'price ?':'~$'+(s.usd<10?s.usd.toFixed(2):Math.round(s.usd))}): ${s.card}, ${s.why}`)));}
         d.appendChild(el('p','g-meta',`📊 Our score: #${c.our_rank} of ${c.of} (${f2(c.value)} pts) ${Number(c.inclusion)>0?`· 👥 EDHREC: ${Number(c.inclusion).toFixed(1)}% of decks that could run it `:''}· 🧠 My read: ${c.read}`));g2.appendChild(d);});

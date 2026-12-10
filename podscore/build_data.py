@@ -150,9 +150,9 @@ def build(texts):
                      'See the Unwritten', 'Animal Magnetism', 'Stolen Goods', 'Thunderous Debut', 'Web of Life and Destiny', 'Tooth and Nail',
                      "Sunbird's Invocation", 'Into the Time Vortex', 'Maelstrom Wanderer', 'Apex Devastator', 'Bloodbraid Challenger', 'Bloodbraid Elf',
                      "Etali's Favor", 'Franklin Richards, Ascendant', 'Rashmi, Eternities Crafter', 'Triple Triad', 'Geological Appraiser', 'Aboleth Spawn',
-                     'Villainous Wealth', 'Arcane Bombardment', 'The Ruinous Powers', "Mind's Dilation", 'Jon Irenicus, Shattered One', 'Kotis, the Fangkeeper', 'Court of Bounty', 'Rhystic Study', 'Sol Ring', 'Tempt with Discovery', "Uro, Titan of Nature's Wrath", 'Druid of Purification'}   # Kyle's must-keeps
+                     'Villainous Wealth', 'Arcane Bombardment', 'The Ruinous Powers', "Mind's Dilation", 'Jon Irenicus, Shattered One', 'Kotis, the Fangkeeper', 'Court of Bounty', 'Venture Forth', 'Ardent Plea', 'Rift Sower', 'Shardless Agent', 'Bigger on the Inside', 'Cramped Vents // Access Maze', 'Rhystic Study', 'Sol Ring', 'Tempt with Discovery', "Uro, Titan of Nature's Wrath", 'Druid of Purification'}   # Kyle's must-keeps
             _byA = {c['name']: c for c in rpool}
-            _isAns = lambda n: _byA.get(n) is not None and _byA[n]['stats'].get('interaction', 0) >= 0.1   # 0.12.731 (Kyle): never suggest cutting removal
+            _isAns = lambda n: _true != 'interaction' and _byA.get(n) is not None and _byA[n]['stats'].get('interaction', 0) >= 0.1   # 0.12.767 (Kyle): keep removal unless Interaction is the deck's highest stat
             _drop = [x for x in repair if x['card'] in _keep or _isAns(x['card'])]; repair = [x for x in repair if x['card'] not in _keep and not _isAns(x['card'])]
             _main = lambda c: max(_ST, key=lambda s: c['stats'].get(s, 0)) if any(c['stats'].get(s, 0) > 0 for s in _ST) else None
             if (repair or _drop) and all('swaps' in x for x in repair + _drop):
