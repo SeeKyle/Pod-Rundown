@@ -1025,7 +1025,7 @@ function obHp(k){if(/^rock_/.test(k))return 45;if(/^(log_|trunk)/.test(k))return
 const ZDIE_ADD=1;   /* 0.12.597 (Kyle): every zombie attack rolls one more die (2d3 -> 3d3) */
 function zRoll(g,e){const E=e.E,n=(E.dmgN||1)+ZDIE_ADD;let t=E.dmgF||0;for(let i=0;i<n;i++)t+=1+Math.floor(g.rng()*E.dmgDie);return t;}   /* 0.12.413 (Kyle): zombie hits roll NdX+flat */
 const SEARCHABLE=/^rock_|^log_|^stump|^trunk|^bush|^deadtree|^city_moss/;const MILCAR=/^car_mil/;const CONTAINER=/^car_|^city_crate|^city_lootbox|^city_front|^hood_front/;const ALARMABLE=/^car_(?!mil)|^city_front/;const SEARCH_RE={herbalist:SEARCHABLE,scavenger:CONTAINER},SEARCH_T={herbalist:1.5,scavenger:2};   // 0.12.28 Herbalist searches these (foliage too)
-const GROUND_FX=new Set(['axestuck','gutboom','gutgibs','gutsplat','corpse','stuck','thorn','poof','boom','quake','mend','spark','blood','splat','scorch','ring']);
+const GROUND_FX=new Set(['axestuck','gutboom','gutgibs','gutsplat','corpse','stuck','thorn','poof','boom','quake','mend','spark','blood','splat','scorch','ring','healcloud']);
 // Units are drawn at half size (the world reads bigger); heights for aiming/hitboxes are in 'ruler units' = full-size sprite pixels
 const UNIT_SCALE=.5;
 // ---- Aiming (Kyle): a shot's height above the target's feet, in ruler units:
@@ -2662,7 +2662,7 @@ function gearOn(slot,k){const G=gearSlot(slot);if(!G)return {};const E=G.eq[k]=G
 function gearStat(slot,k,SL){const E=slot&&slot.gear&&slot.gear.eq&&slot.gear.eq[k];if(!E)return null;const o={};for(const s of SL||GEAR_ALL){const it=E[s];const D=gearDef(it);if(!D)continue;const m=gearQ(it).m;
   for(const [x,v] of Object.entries(D.st))o[x]=(o[x]||0)+v*m;}return o;}
 function gearProcs(slot,k,SL){const E=slot&&slot.gear&&slot.gear.eq&&slot.gear.eq[k];const out=[];if(!E)return out;for(const s of SL||GEAR_ALL){const it=E[s];const D=gearDef(it);if(!D)continue;const m=gearQ(it).m;
-  D.p.forEach((p,i)=>out.push({t:p.t,e:p.e,ch:Math.min(60,((it.ch||[])[i]||p.lo)*m),it}));}return out;}
+  D.p.forEach((p,i)=>out.push({t:p.t,e:p.e,ch:Math.min(60,((it.ch||[])[i]||p.lo)*m),it,sl:s}));}return out;}
 function gearEquip(slot,k,si,want){const G=gearSlot(slot);const it=G.stash[si];const D=gearDef(it);if(!D)return false;const SL=gearSlotsOf(k).map(x=>x[0]);let to=D.s;
   if(D.s==='P'&&k==='alchemist')to=want&&/^P/.test(want)?want:(['P','P2','P3'].find(x=>!gearOn(slot,k)[x])||'P');if(D.s==='W'&&k==='flannel')to=want==='W2'?'W2':'W';if(!SL.includes(to))return false;const E=gearOn(slot,k);G.stash.splice(si,1);if(E[to])G.stash.push(E[to]);E[to]=it;return true;}
 function gearUnequip(slot,k,s){const G=gearSlot(slot);const E=gearOn(slot,k);if(!E[s])return false;if(G.stash.length>=GEAR_STASH)return false;G.stash.push(E[s]);E[s]=null;return true;}
@@ -2686,6 +2686,14 @@ function forgeFuseN(slot,r,pot){const G=gearSlot(slot);return G.stash.filter(it=
 function forgeFuse(slot,run,r,pot){if(upgT(run,pot?'apoth':'forge')<2||r>4)return 'none';const G=gearSlot(slot);const ix=[];G.stash.forEach((it,i)=>{const D=gearDef(it);if(D&&D.r===r&&!D.u===!pot)ix.push([i,it.q||0]);});if(ix.length<3)return 'few';
   ix.sort((a,b)=>a[1]-b[1]);const del=ix.slice(0,3).map(x=>x[0]).sort((a,b)=>b-a);for(const i of del)G.stash.splice(i,1);const sl=['W','A','T'][Math.floor(Math.random()*3)];let pool=pot?GEAR_DB.filter(d=>d.r===r+1&&d.u):GEAR_DB.filter(d=>d.r===r+1&&d.s===sl&&!d.u);if(!pool.length)pool=GEAR_DB.filter(d=>d.r===r+1&&!d.u);
   const it=newGear(pool[Math.floor(Math.random()*pool.length)].id,Math.random,1);G.stash.push(it);return it;}
+function exOff(h){if(h.exB)h.exB.T=0;h.exB=null;if(h.exX){h.dodge-=h.exX.dg;h.kbRes-=h.exX.kb;h.enRegenB-=h.exX.en;h.exX=null;}h.exOn=0;}
+/* 0.12.740 (Kyle): on an Exalted hero's weapon or armor, each stat shows what it becomes when they're Exalted (alone), in the Exalted color */
+const EX_STATS=new Set(['armor','crit','acc','dmgPct','move','dodge','kbRes','enRegen']);
+function exMulFor(k,run){if(!(ROLE_OF[k]||[]).includes('exalted'))return 0;const team=run&&run.team&&run.team.includes(k)?run.team:[k];const R=teamRoles(team);return R.exalted?R.exalted.t.mul:1.5;}
+function gearTxtHtml(it,k,run){const T=gearTxt(it),D=gearDef(it);const mul=D&&(D.s==='W'||D.s==='A')?exMulFor(k,run):0;if(!mul)return {stats:T.stats.map(esc),procs:T.procs.map(esc),mul:0};
+  const m=gearQ(it).m,r1=x=>Math.round(x*10)/10,C=ROLES.exalted.c;
+  return {mul,stats:Object.entries(D.st).map(([x,v])=>{const L=GEAR_STAT[x]||[' '+x,0];return esc(`+${r1(v*m)}${L[0]}`)+(EX_STATS.has(x)?` <span style="color:${C}">(+${r1(v*m*mul)} when <b>Exalted</b>)</span>`:'');}),
+    procs:T.procs.map(p=>esc(p)+` <span style="color:${C}">(${mul}x as strong when <b>Exalted</b>)</span>`)};}
 function gearTxt(it){const D=gearDef(it);if(!D)return {stats:[],procs:[]};const m=gearQ(it).m;const r1=x=>Math.round(x*10)/10;if(D.u){const T0=gearTxt0(it);T0.procs.unshift(potTxt(D.u,m));return T0;}return gearTxt0(it);}
 function gearTxt0(it){const D=gearDef(it);const m=gearQ(it).m;const r1=x=>Math.round(x*10)/10;
   return {stats:Object.entries(D.st).map(([x,v])=>{const L=GEAR_STAT[x]||[' '+x,0];return `+${r1(v*m)}${L[0]}`;}),
@@ -2807,7 +2815,7 @@ class Game{
             else if(t==='fx'){let rk=1;for(const [nid,r] of Object.entries(H.tree||{})){const nn=treeNode(h.key,nid);if(nn&&r&&nn.parts.some(q=>q.tal==='fx:'+a))rk=r;}h.fx6[a]=Math.min(3,rk);}
             else if(t==='cap'){const Cp=HCAP[h.key]&&HCAP[h.key][a]&&HCAP[h.key][a][b];h.cap[(Cp&&Cp.src)||b]=1;   /* 0.12.423: a toned-down row-6 copy keeps the original's switches */if(Cp&&Cp.also)for(const x of Cp.also)h.cap[x]=1;   /* 0.12.287 hero capstones can switch on the big generic tricks too */if(Cp&&Cp.stat){if(Cp.stat.heal)h.healBonus+=Cp.stat.heal/100;if(Cp.stat.hpPct)hpP+=Cp.stat.hpPct;if(Cp.stat.dmgPct)dmP+=Cp.stat.dmgPct;for(const [x,v] of Object.entries(Cp.stat.mod||{}))m[x]=(m[x]||0)+v;}}}
           {const LM=luckyStatMod(H);if(LM){hpP+=LM.hpPct;for(const [x,v] of Object.entries(LM.mod))m[x]=(m[x]||0)+v;}}   /* 0.12.286 Lucky Die stat rungs */
-          {const GS=gearStat(this.slot,h.key,h.key==='flannel'?['W','A','T']:null);h.gs6=GS;if(GS){hpP+=GS.hpPct||0;dmP+=GS.dmgPct||0;for(const x of ['acc','crit','dodge','armor','luck','kbRes','enRegen','move','xp','cdr'])if(GS[x])m[x]=(m[x]||0)+GS[x];}h.gp=gearProcs(this.slot,h.key,h.key==='flannel'?['W','A','T']:null);{const I=inspE(h.insp);const TR=(I&&I.trait)||{};h.stagMul=TR.stagMul||1;h.poiseMul=TR.poiseMul||1;h.teamup=TR.teamup||0;if(I)for(const p of I.procs||[])h.gp.push({t:p.t,e:p.e,ch:p.ch,it:{insp:1}});}   /* 0.12.580 inspiration procs ride the item-proc system */{const E=this.slot&&this.slot.gear&&this.slot.gear.eq&&this.slot.gear.eq[h.key];h.pots=[];if(E&&h.key!=='flannel')for(const sl of ['P','P2','P3']){const it=E[sl];const D=gearDef(it);if(D&&D.u)h.pots.push({U:D.u,m:gearQ(it).m,cd:4+h.pots.length*3,n:D.n});}}}   /* 0.12.338 gear, 0.12.427 potions */
+          {const GS=gearStat(this.slot,h.key,h.key==='flannel'?['W','A','T']:null);h.gs6=GS;h.gsWA=gearStat(this.slot,h.key,['W','A'])||{};if(GS){hpP+=GS.hpPct||0;dmP+=GS.dmgPct||0;for(const x of ['acc','crit','dodge','armor','luck','kbRes','enRegen','move','xp','cdr'])if(GS[x])m[x]=(m[x]||0)+GS[x];}h.gp=gearProcs(this.slot,h.key,h.key==='flannel'?['W','A','T']:null);{const I=inspE(h.insp);const TR=(I&&I.trait)||{};h.stagMul=TR.stagMul||1;h.poiseMul=TR.poiseMul||1;h.teamup=TR.teamup||0;if(I)for(const p of I.procs||[])h.gp.push({t:p.t,e:p.e,ch:p.ch,it:{insp:1}});}   /* 0.12.580 inspiration procs ride the item-proc system */{const E=this.slot&&this.slot.gear&&this.slot.gear.eq&&this.slot.gear.eq[h.key];h.pots=[];if(E&&h.key!=='flannel')for(const sl of ['P','P2','P3']){const it=E[sl];const D=gearDef(it);if(D&&D.u)h.pots.push({U:D.u,m:gearQ(it).m,cd:4+h.pots.length*3,n:D.n});}}}   /* 0.12.338 gear, 0.12.427 potions */
           h.capF=Object.keys(h.cap).filter(x=>CAPFX[x]);
           h.pBleed=m.pBleed||0;h.pFlurry=m.pFlurry||0;h.pCritEn=m.pCritEn||0;h.pClear=m.pClear||0;h.pExec=m.pExec||0;h.pCraze=m.pCraze||0;h.pReck=m.pReck||0;   /* 0.12.396 WoW-style proc talents */
           if(h.cap.glass){dmP+=15;hpP-=10;}if(h.cap.bulwark){hpP+=20;m.armor=(m.armor||0)+2;}if(h.cap.over)m.cdr=(m.cdr||0)+20;if(h.cap.jugg){m.armor=(m.armor||0)+3;m.kbRes=(m.kbRes||0)+40;}
@@ -3395,7 +3403,7 @@ class Game{
   rhythmTick(h,RY){h.rhyN=(this.t-(h.rhyT==null?-99:h.rhyT)<=RY.window)?(h.rhyN||0)+1:1;h.rhyT=this.t;if(h.rhyN>=RY.n){h.rhyN=0;return 1;}return 0;}
   pfx(o){o.k='pfx';o.raw=1;o.t=0;o.seed=o.seed!=null?o.seed:this.rng()*1000;this.fx.push(o);return o;}
   procAnim(h){if(!h||h.dog)return;const C=h.base&&h.base.char;if(C&&C.ranged){if(!(h.animR>0)){h.animR=.4;h.animRT=.4;}}else if(!(h.animM>0))h.animM=.35;}
-  gearDo(h,P,e,amt,other){const a=(h.atk||10)*(1+((h.procPow&&(h.procPow[P.e]||0)+(h.procPow.all||0))||0))*(h.exOn&&h.exMul?h.exMul:1);   /* 0.12.684 Exalted alone: procs hit harder */   /* 0.12.560 talent hook: h.procPow={nade:.25,all:.1} makes item procs hit harder */const hx=this.heroX(h),gy=h.gy||this.G;const live=x=>x&&!x.dead&&x.hp>0;const O={sure:1,nocrit:1,_gp:1,quiet:0,magic:PROC_MAGIC.has(P.e)?1:0};
+  gearDo(h,P,e,amt,other){const a=(h.atk||10)*(1+((h.procPow&&(h.procPow[P.e]||0)+(h.procPow.all||0))||0))*(h.exOn&&h.exMul&&(P.sl==='W'||P.sl==='A'||!P.sl)?h.exMul:1);   /* 0.12.684 Exalted alone: procs hit harder (0.12.740: weapon and armor procs only) */   /* 0.12.560 talent hook: h.procPow={nade:.25,all:.1} makes item procs hit harder */const hx=this.heroX(h),gy=h.gy||this.G;const live=x=>x&&!x.dead&&x.hp>0;const O={sure:1,nocrit:1,_gp:1,quiet:0,magic:PROC_MAGIC.has(P.e)?1:0};
     const foeNear=(x,g2,r,not)=>this.enemies.filter(o=>!o.dead&&o!==not&&!o.fly===!0&&Math.abs(o.x-x)<r&&Math.abs((o.gy!=null?o.gy:this.G)-g2)<14);
     const tag=(t,c)=>this.text(hx,gy-62,t,c||'#c8f0ff');const E0=e&&e.E?e:null;const F=other&&other.E?other:(e&&e.E?e:null);
     let E=E0;if(PROC_NEEDT.has(P.e)&&!live(E)){E=this.procTarget(h,E0);if(!E)return;}   /* no zombie to aim at (every 5s, on cast, on kill...): aim at the thickest pack nearby */
@@ -3524,7 +3532,7 @@ class Game{
       if(best&&(bn>=2||T.flask<-3)){h.en-=F.en;T.flask=cd(F);this.abilXp(h,F);const el=['fire','acid','frost','stunf'][Math.floor(this.rng()*4)];h.face=best.x>hx?1:-1;h.animM=.5;h.throwPot=.45;this.text(hx,gy-56,{fire:'FIREBOMB!',acid:'ACID FLASK!',frost:'FROST FLASK!',stunf:'THUNDER FLASK!'}[el]||'FLASK!',{fire:'#ff8a30',acid:'#9aff3a',frost:'#9ad8ff',stunf:'#f0f060'}[el]||'#fff');
         (this.flasks=this.flasks||[]).push({x0:hx,gy0:gy,x1:best.x,gy1:best.gy!=null?best.gy:this.G,t:0,T:.55,e:el,pw:F.pw,r:F.r,big:1,src:h});this.gearFire(h,'cast');if(this.rng()<.3)Comms.bubble(this,h,Comms.pick(['Catch!','Stand back, this one fizzes!','Science!']));return;}}
     const P=A('panacea');if(P&&T.panacea<=0&&en>=P.en){const tm=al.filter(o=>Math.abs(this.heroX(o)-hx)<P.r&&fleshy(o));const hurt=tm.reduce((a,o)=>a+(1-o.hp/o.max),0)/Math.max(1,tm.length);
-      if(tm.length&&(hurt>.12||tm.some(o=>o.hp<o.max*.6||o.bleedT>0||o.slowT>0||o.poisonT>0))){h.en-=P.en;T.panacea=cd(P);this.abilXp(h,P);this.text(hx,gy-56,'PANACEA MIST!','#9affb0');this.fx.push({k:'ring',x:hx,y:gy-8,r:P.r,t:0,c:'#9affb0'});
+      if(tm.length&&(hurt>.12||tm.some(o=>o.hp<o.max*.6||o.bleedT>0||o.slowT>0||o.poisonT>0))){h.en-=P.en;T.panacea=cd(P);this.abilXp(h,P);this.text(hx,gy-56,'PANACEA MIST!','#9affb0');this.fx.push({k:'healcloud',x:hx,gy,r:P.r,t:0,life:1.7});this.fx.push({k:'ring',x:hx,y:gy-8,r:P.r,t:0,c:'#9affb0'});
         for(const o of tm){this.healHero(o,o.max*P.heal,false,h);o.bleedT=0;o.bleeds=null;o.slowT=0;o.slow=0;o.poisonT=0;}this.gearFire(h,'cast');return;}}
     const X=A('transmute');if(X&&T.transmute<=0&&en>=X.en){const tg=live.filter(e=>!e.fly&&!e.boss&&!e.bossForm&&!e.nem&&Math.abs(e.x-hx)<=X.range&&e.hp<=e.max*X.under).sort((a,b)=>b.max-a.max)[0];
       if(tg){h.en-=X.en;T.transmute=cd(X);this.abilXp(h,X);h.face=tg.x>hx?1:-1;h.animM=.5;const gx=tg.x,gg=tg.gy!=null?tg.gy:this.G;tg.goldT=1;this.hitEnemy(tg,tg.hp+tg.max,h,{sure:1,raw:1,quiet:1});
@@ -3813,7 +3821,11 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
   airNear(x,y,r,first){const L=this.enemies.filter(e=>!e.dead&&e.fly&&Math.hypot(e.x-x,this.flyY(e)-y)<=r);if(first&&!first.dead&&!L.includes(first))L.unshift(first);return L;}
   flaskStep(dt){const F=this.flasks;if(!F||!F.length)return;const sc=this.scroll||0;for(const f of F){f.t+=dt;f.x0-=sc*dt;f.x1-=sc*dt;if(!f.done&&f.t<f.T){const k=f.t/f.T,ax=f.x0+(f.x1-f.x0)*k,ay=f.gy0+(f.gy1-f.gy0)*k-16*(1-k)-(f.arc?f.arc*4:40)*k*(1-k),AF=this.airFoe(ax,ay);if(AF){f.x1=ax;f.air=ay;f.airE=AF;f.t=f.T;}}if(f.t<f.T||f.done)continue;f.done=1;const h=f.src,a=(h&&h.atk)||10,O={sure:1,nocrit:1,_gp:1};
       const hit=f.air!=null?this.airNear(f.x1,f.air,f.r||22,f.airE):this.enemies.filter(o=>!o.dead&&!o.fly&&Math.abs(o.x-f.x1)<(f.r||22)&&Math.abs((o.gy!=null?o.gy:this.G)-f.gy1)<14);const C={fire:'#ff8a30',acid:'#9aff3a',frost:'#9ad8ff',holy:'#fff6c0',boom:'#ffb040',stunf:'#f0f060',web:'#d8d8e8',poisonB:'#7dd87a'}[f.e]||'#fff';if(f.e==='poisonB'&&f.air==null)this.fx.push({k:'vapor',x:f.x1,gy:f.gy1,r:f.r,t:0,life:f.basic?1.1:.9,big:f.basic?1:0});
-      this.fx.push({k:'ring',x:f.x1,y:f.air!=null?f.air:f.gy1-8,r:f.r||22,t:0,c:C});if(f.e==='boom'||f.e==='fire')this.ev('boom',{});
+      this.fx.push({k:'ring',x:f.x1,y:f.air!=null?f.air:f.gy1-8,r:f.r||22,t:0,c:C});if(f.big){const by=f.air!=null?f.air:f.gy1-6,bg=f.air!=null?f.air+6:f.gy1;   /* 0.12.740: each brew bursts its own way */
+        if(f.e==='fire'){this.fx.push({k:'boom',x:f.x1,gy:bg,t:0,life:.6,raw:1,small:1});this.pfx({s:'bloom',x:f.x1,y:by,r:f.r||22,life:.6,c:'#ff7a20'});}
+        else if(f.e==='acid'){this.pfx({s:'burst',x:f.x1,y:by,gy:bg,life:.6,c:'#8aff3a',n:12});this.pfx({s:'bloom',x:f.x1,y:by,r:(f.r||22)*.8,life:.7,c:'#c8ff70'});}
+        else if(f.e==='frost'){this.pfx({s:'burst',x:f.x1,y:by,gy:bg,life:.6,c:'#e8f8ff',n:12});this.pfx({s:'bloom',x:f.x1,y:by,r:f.r||22,life:.7,c:'#9ad8ff'});}
+        else if(f.e==='stunf'){for(let i=0;i<4;i++)this.pfx({s:'flash',x:f.x1+(this.rng()-.5)*(f.r||22),y:by-this.rng()*8,life:.25+i*.06,c:'#fff070'});this.pfx({s:'bloom',x:f.x1,y:by,r:f.r||22,life:.5,c:'#f0e040'});this.ev('zap',{});}}if(f.e==='boom'||f.e==='fire')this.ev('boom',{});
       for(const e of hit){if(f.e==='poisonB'){this.hitEnemy(e,f.dmg,h&&h.alive?h:null,{ranged:1});if(!e.dead&&this.rng()<.5)this.addPoison(e,1);continue;}   /* 0.12.466: 50% to poison */   /* basic flask: the whole little splash takes the hit and a poison stack */
         if(f.pw)this.hitEnemy(e,a*f.pw,h,O);if(e.dead)continue;
         if(f.e==='fire')this.addBleed(e,a*.9,3);else if(f.e==='acid')this.addBleed(e,a*.8,5);else if(f.e==='frost'){e.slow=Math.max(e.slow||0,.5);e.slowT=Math.max(e.slowT||0,3);}
@@ -4641,10 +4653,10 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     for(const h of this.heroes)if(h.potRegen&&h.alive){const R=h.potRegen;R.T-=dt;if(fleshy(h))h.hp=Math.min(h.max,h.hp+R.per*dt);if(R.T<=0)h.potRegen=null;}
     /* 0.12.684 (Kyle) Exalted: alone (no ally within 350px) their weapon and armor stats and proc strength are multiplied; on after 0.5s alone, off 1s after someone walks up */
     if(this.roles&&this.roles.exalted&&!this.demo){for(const h of this.heroes){if(h.pet||h.dog||!h.exMul)continue;
-        if(!h.alive){if(h.exB)h.exB.T=0;h.exOn=0;h.exB=null;h.exAl=0;continue;}const hx=this.heroX(h);const alone=!this.heroes.some(o=>o!==h&&o.alive&&!o.pet&&!o.dog&&Math.abs(this.heroX(o)-hx)<EX_R);
+        if(!h.alive){exOff(h);h.exAl=0;continue;}const hx=this.heroX(h);const alone=!this.heroes.some(o=>o!==h&&o.alive&&!o.pet&&!o.dog&&Math.abs(this.heroX(o)-hx)<EX_R);
         h.exAl=alone?(h.exAl||0)+dt:0;h.exNo=alone?0:(h.exNo||0)+dt;
-        if(!h.exOn&&h.exAl>=.5){h.exOn=1;const G=h.gs6||{},k=h.exMul-1;tbuff(h,{ar:(G.armor||0)*k,cr:(G.crit||0)/100*k,ac:(G.acc||0)*k,dm:(G.dmgPct||0)/100*k,mv:(G.move||0)/100*k},1e9);h.exB=h.tb[h.tb.length-1];if(this.rng()<.3)this.text(hx,(h.gy||this.G)-58,'LONE WOLF','#ffd86a');}
-        else if(h.exOn&&h.exNo>=1){h.exOn=0;if(h.exB)h.exB.T=0;h.exB=null;}}}
+        if(!h.exOn&&h.exAl>=.5){h.exOn=1;const G=h.gsWA||{},k=h.exMul-1;tbuff(h,{ar:(G.armor||0)*k,cr:(G.crit||0)/100*k,ac:(G.acc||0)*k,dm:(G.dmgPct||0)/100*k,mv:(G.move||0)/100*k},1e9);h.exB=h.tb[h.tb.length-1];h.exX={dg:(G.dodge||0)/100*k,kb:(G.kbRes||0)/100*k,en:(G.enRegen||0)*k};h.dodge=(h.dodge||0)+h.exX.dg;h.kbRes=(h.kbRes||0)+h.exX.kb;h.enRegenB=(h.enRegenB||0)+h.exX.en;   /* 0.12.740: weapon and armor only, and dodge, knockback resist and energy regen count too */if(this.rng()<.3)this.text(hx,(h.gy||this.G)-58,'LONE WOLF','#ffd86a');}
+        else if(h.exOn&&h.exNo>=1)exOff(h);}}
     /* 0.12.684 (Kyle) Berserker Rage: the bar fills from damage dealt; full = 5s of speed, faster cooldowns and healing */
     for(const h of this.heroes){if(h.tuneT>0)h.tuneT-=dt;if(!(h.rgT>0))continue;h.rgT-=dt;if(h.alive)this.healHero(h,h.rgHeal*dt,true,h);if(h.rgT<=0||!h.alive){h.rgT=0;h.cdr-=h.rgCdr||0;h.rgCdr=0;}}
     /* 0.12.684 (Kyle) Defender: zombies near a Defender would rather hit him */
@@ -6477,7 +6489,10 @@ const Save={
 };
 const SAVE_EPOCH=2;   // 0.12.1: runs reset when the roster was cut to two heroes   // bump only for a change so big that runs in progress can't be carried over (hero levels still stay)
 const T7_REV={seekyle:719,lumberjack:707,eng:719,teeg:711,broodbot:712,jp:713,edward:714,cheez:715,druid:716,chibi:717,knight:718,soldier:732,archer:733,shoshi:734,flannel:735};   /* 0.12.707: bump a hero here when his tree is rebuilt */
-function migrateSlot(slot,player){
+/* 0.12.740 (Kyle): every Exalted hero starts with a beat-up weapon and armor that fit them. Only fills empty slots, once per save. */
+const EXALT_START={cheez:[269,302],teeg:[287,260],chibi:[264,301]};   // Cheez: Knock-Off Iron Scimitar (his beam katana's sad cousin) + Chipped Work Gloves (the casino tech). Teeg: Duct-Taped Pocket Pistol (his quick-draw) + Cracked Leather Jacket. Chibi: Rusted-Through Iron Shortsword (a little sword) + Wobbly Wooden Buckler
+function exaltStart(slot){const G=gearSlot(slot);if(!G)return;G.exSt=G.exSt||{};for(const [k,R] of Object.entries(ROLE_OF)){if(!R.includes('exalted')||G.exSt[k])continue;const ids=EXALT_START[k];if(!ids)continue;G.exSt[k]=1;const E=gearOn(slot,k);if(!E.W)E.W=newGear(ids[0],null,1);if(!E.A)E.A=newGear(ids[1],null,1);}}
+function migrateSlot(slot,player){exaltStart(slot);
   for(const [k,H] of Object.entries(slot.heroes||{})){if(!H||!H.tree||!TREE7[k])continue;for(const id of Object.keys(H.tree)){const n=t7Node(k,id);if(n&&H.tree[id]>n.max)H.tree[id]=n.max;}}   /* 0.12.720: a talent that shrank (5 to 3 points) gives the extra points back */
   for(const [k,rv] of Object.entries(T7_REV)){const H=slot.heroes&&slot.heroes[k];if(!H)continue;if(k==='seekyle'&&H.ks703&&!H.t7rev)H.t7rev=703;if(H.t7rev!==rv){H.t7rev=rv;if(H.treeV===9){H.treeV=0;treeInit(H);}}}   /* rebuilt trees give their talent points back once */
   if(!slot.reset689){slot.reset689=1;slot.supReset459=1;slot.upgHalf471=1;   /* 0.12.690 (Kyle): one-time reset for the blueprint camp. Hero levels, talents, gear and Lucky Dice stay. */
@@ -6504,7 +6519,7 @@ function migrateSlot(slot,player){
   run.bag=[];
   if(run.stage>CFG.maxStage)run.stage=CFG.maxStage;
   return slot;}
-function newSlot(player){const heroes={};for(const h of DATA.heroes)heroes[h.key]={lvl:1,xp:0,tk:h.key,treeV:2,tree:{}};return {epoch:SAVE_EPOCH,partySize:3,gold:0,heroes,best:{score:0,stage:0,prestige:0},runs:0,run:null,created:Date.now()};}
+function newSlot(player){const heroes={};for(const h of DATA.heroes)heroes[h.key]={lvl:1,xp:0,tk:h.key,treeV:2,tree:{}};const S={epoch:SAVE_EPOCH,partySize:3,gold:0,heroes,best:{score:0,stage:0,prestige:0},runs:0,run:null,created:Date.now()};exaltStart(S);return S;}
 
 // ======================================================================= exports for node sims
 
@@ -7593,8 +7608,8 @@ talon:'Talon_the_Falcon · Passive. Talon hovers right over the Falconer: while 
   splash:'Color_Splash · 24 energy · 8s. A sweeping brush stroke sends a wave of paint out in front of her: 2d6 magic damage to everything it hits, slowing them 25% for 2s.',
   partillery:'Paint_Artillery · 40 energy · 18s. She lobs a big block of paint high into the air at a pack up to 230px away. It splats over a wide area for 2d4 magic damage and a 20% slow, and 4 droplets fly off and turn into paint slimes (like Muse).',
   muse:'Muse · Passive. Her hits have a 15% chance to drip a paint droplet off her brush, just in front of her, that becomes a little paint slime (6 at most, each lives 10s). Slimes inch toward her nearest paint summon, lunging through zombies on the way, and merge into it: it heals 5% and gets +15% damage and attack speed for 5s. With no summon out, slimes wiggle and dash-attack zombies for tiny damage.'});
-Object.assign(ABIL_DESC,{flask:'Volatile_Flask · 30 energy · 13s. She lobs a big unstable flask at the thickest pack: 1.4x her damage to everything in the splash, plus a random brew: fire (burns), acid (eats at them over 5s), frost (50% slower for 3s) or thunder (stunned 1s).',
-  panacea:'Panacea_Mist · 35 energy · 23s. A cloud of healing mist: everyone within 180px of her heals 12% of their max HP and is cleared of bleeds, poison and slows. (Machines like the Warhound get nothing.)',
+Object.assign(ABIL_DESC,{flask:'Volatile_Flask · 50 energy · 13s. She lobs a big unstable flask at the thickest pack: 1.4x her damage to everything in the splash, plus a random brew: fire (burns), acid (eats at them over 5s), frost (50% slower for 3s) or thunder (stunned 1s).',
+  panacea:'Panacea_Mist · 50 energy · 23s. A cloud of healing mist: everyone close around her heals 12% of their max HP and is cleared of bleeds, poison and slows. (Machines like the Warhound get nothing.)',
   brew:'Rapid_Brew · 20 energy · 34.5s. She brews on the run when 3+ zombies are close: her Volatile_Flask is ready again at once, she throws 25% faster for 8s, and every potion she has equipped is ready again and 30% stronger for 8s.',
   transmute:'Transmute · 30 energy · 28.5s. She turns a nearly dead zombie (under 35% life, not an Alpha, Promoted or boss) within 180px into solid gold: it\'s gone, it drops a big gold pile, and the flash stuns every zombie within 40px for 1s.',
   catalyst:'Catalyst (passive) · her potions come back 20% sooner, and every potion she uses (drunk, thrown or shared) can set off her trinket\'s on-cast effects.'});
