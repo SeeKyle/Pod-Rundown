@@ -2070,13 +2070,13 @@ const STAT_BASE={seekyle:[6,7,9,8,6,9],teeg:[10,8,9,7,3,7],shoshi:[9,3,6,9,10,8]
   jp:[8,5,7,12,6,9],alchemist:[5,2,6,8,13,11],flannel:[10,6,5,12,2,8],chibi:[8,7,12,5,7,7],archer:[15,6,9,13,3,8],painter:[8,4,10,11,13,10],gambler:[8,4,9,10,14,16],falconer:[11,6,12,12,5,10],druid:[6,2,5,8,14,9],lumberjack:[9,13,6,6,2,7],
   bub:[10,9,6,7,6,6],broodbot:[9,9,4,8,6,4],robot:[11,10,4,7,5,4],eng:[10,6,5,9,9,6],cultist:[7,3,7,6,14,8]};
 /* 0.12.572 (Kyle) DICE + STAT DAMAGE: every attack rolls its plain dice, then adds a flat bonus from stats.
-   Physical bonus = (STR + VIT/2) / P, magic bonus = (INT + FOC/2) / P, where P = how many points buy +1 at that attack's grade
+   Physical bonus = STR / P, magic bonus = INT / P (0.12.773: VIT and FOC no longer count half), where P = how many points buy +1 at that attack's grade
    (S+ every 3, S 4, A 5, B 6, C 8, D 11, E 15, F 20), rounded down. Ticks (burns, bleeds, poison), item procs and raw damage get no bonus.
    KNOCKBACK RESIST: nobody has any at base; it comes from VIT only (1.6% a point, soft-capped like every stat). */
 const GRADE_PTS={'S+':3,S:4,A:5,B:6,C:8,D:11,E:15,F:20},KB_PER_VIT=.016;
 function bestGrade(G){let b='F';for(const g of Object.values(G||{}))if((GRADE_PTS[g]||99)<(GRADE_PTS[b]||99))b=g;return b;}
 function heroDmgG(k){const G=HERO_GRADES[k]||{};const mg=x=>!!(x&&x.INT&&bestGrade(x)===x.INT);return {m:bestGrade(G.melee),r:bestGrade(G.ranged),a:bestGrade(G.abil),dt:G.dt||'p',rM:mg(G.ranged)};}
-function statFlat(S,grade,magic){const P=GRADE_PTS[grade]||14;const pts=magic?statEff(S.INT)+statEff(S.FOC)/2:statEff(S.STR)+statEff(S.VIT)/2;return Math.floor(pts/P);}
+function statFlat(S,grade,magic){const P=GRADE_PTS[grade]||14;const pts=magic?statEff(S.INT):statEff(S.STR);   /* 0.12.773 (Kyle): only the main damage stat scales damage now (Focus and Vitality no longer count half) */return Math.floor(pts/P);}
 /* each hero: melee (basic swing), ranged (basic shot), abil (his abilities), and dt = the damage type of his abilities (p physical, m magic) */
 const HERO_GRADES={seekyle:{melee:{STR:'B',DEX:'C'},ranged:{DEX:'C',FOC:'C'},abil:{STR:'B',INT:'D'},dt:'p'},teeg:{melee:{STR:'C',DEX:'C'},ranged:{DEX:'B',FOC:'C'},abil:{DEX:'B',STR:'D'},dt:'p'},
   shoshi:{melee:{STR:'D'},ranged:{FOC:'C'},abil:{INT:'A'},dt:'m'},knight:{melee:{STR:'A'},ranged:{},abil:{STR:'B',VIT:'D'},dt:'p'},cheez:{melee:{DEX:'A',STR:'C'},ranged:{},abil:{DEX:'B',STR:'C'},dt:'p'},
