@@ -2961,13 +2961,13 @@ class Game{
            crit, accuracy, cooldowns, damage, etc.) were lowered to make room for the stats he starts with, so a fresh hero plays like before and
            every point he gains from there adds the full amount. Per-3 bonuses count off his total (12 -> 15 is the next +1). */
         const T=n=>Math.max(0,SS.tot[n]||0),Tb=n=>Math.max(0,B[STATS6.indexOf(n)]||0),dl=n=>T(n)-Tb(n),d3=n=>Math.floor(T(n)/3)-Math.floor(Tb(n)/3);
-        {const C0=CHAR[h.key]||{};const old=(C0.flatHp||0)+(C0.stamina||0)*(C0.hpPerStamina||7);if(LIFE_BASE[h.key]!=null&&old>0)h.max*=(LIFE_BASE[h.key]+10*T('VIT'))/old;else h.max+=10*dl('VIT');}h.spiRegen=.25*T('VIT');h.healIn=1+.03*dl('VIT');
-        h.endRes=Math.max(0,Math.min(.75,.005*dl('END')));h.kbRes=Math.min(.95,(h.kbRes||0)+h.endRes);h.armEff=1+.0015*d3('END');
-        h.kbOut=1+.005*dl('STR');h.stagOut=1+.005*dl('STR');h.pCritMulM=.03*d3('STR');
-        h.meleeSpd*=1+.0075*dl('DEX');h.rangedSpd*=1+.0075*dl('DEX');h.mvMul+=.0075*dl('DEX');h.pCrit=.005*d3('DEX');h.pCritMulR=.03*d3('DEX');h.pCritMul=0;h.dexGain=dl('DEX');
-        h.acc+=2*d3('FOC');h.enRegenB+=.05*dl('FOC')+.07*dl('SPI');h.cdr=Math.max(0,Math.min(.5,(h.cdr||0)+.005*dl('FOC')));h.focHit=.005*d3('FOC');
+        {const C0=CHAR[h.key]||{};const old=(C0.flatHp||0)+(C0.stamina||0)*(C0.hpPerStamina||7);if(LIFE_BASE[h.key]!=null&&old>0)h.max*=(LIFE_BASE[h.key]+10*T('VIT'))/old;else h.max+=10*dl('VIT');}h.spiRegen=.25*T('VIT');h.healIn=1+.0075*dl('VIT');
+        h.endRes=Math.max(0,Math.min(.75,.0015*dl('END')));h.kbRes=Math.min(.95,(h.kbRes||0)+h.endRes);h.armEff=1+.0015*d3('END');
+        h.kbOut=1+.0035*dl('STR');h.stagOut=1+.0035*dl('STR');h.pCritMulM=.03*d3('STR');
+        h.meleeSpd*=1+.005*dl('DEX');h.rangedSpd*=1+.005*dl('DEX');h.mvMul+=.005*dl('DEX');h.pCrit=.005*d3('DEX');h.pCritMulR=.03*d3('DEX');h.pCritMul=0;h.dexGain=dl('DEX');
+        h.acc+=2*d3('FOC');h.enRegenB+=.05*dl('FOC')+.07*dl('SPI');h.cdr=Math.max(0,Math.min(.5,(h.cdr||0)+.0025*dl('FOC')));h.focHit=.005*d3('FOC');
         h.enMaxB+=3*dl('INT');h.mCritMul=.03*d3('INT');h.mCrit=.005*d3('INT')+(this.roles&&this.roles.arcane&&!h.pet&&rolesOf(h.key).includes('arcane')?this.roles.arcane.t.cr/100:0);
-        h.ailRes=Math.max(0,Math.min(.4,.015*d3('SPI')));h.ailShort=0;h.healOut=1+.015*dl('SPI');h.revSpi=Math.max(0,.015*dl('SPI'));h.revSpd=1;
+        h.ailRes=Math.max(0,Math.min(.4,.015*d3('SPI')));h.ailShort=0;h.healOut=1+.01*dl('SPI');h.revSpi=Math.max(0,.01*dl('SPI'));h.revSpd=1;
         h.luck+=2.5*d(5);
         {const DG=heroDmgG(h.key);const BO={};STATS6.forEach((n,i)=>BO[n]=B[i]);h.fl6={melee:statFlat(BO,DG.m,false)+d3('STR'),ranged:(DG.rM?statFlat(BO,DG.r,true)+d3('INT'):statFlat(BO,DG.r,false)+d3('DEX')),abil:statFlat(BO,DG.a,false)+d3('STR'),magic:statFlat(BO,DG.dt==='m'?DG.a:'C',true)+d3('INT')};}h.abMagic=heroDmgG(h.key).dt==='m';}
       else if(h.pet&&!(h.kbRes>0))h.kbRes=Math.min(.95,KB_PER_VIT*statEff((h.base&&h.base.stamina)||5));   /* pets: knockback resist from their own toughness */
@@ -3730,7 +3730,7 @@ class Game{
         (this.webs=this.webs||[]).push({x:wx,gy:wg,r:WW.r,t:0,life:WW.slowT});this.text(wx,wg-40,'WIRE WEB!','#c8d0d8');this.gearFire(h,'cast');}}}
   /* 0.12.620 (Kyle) summons scale with their summoner's stats: HP from VIT (stamina), attack speed from DEX, damage from his graded ability stat (INT for casters, FOC/DEX for others), plus the Handler role */
   sumScale(h){const S=(h&&h.st6)||{},R=this.roles&&this.roles.handler;const vit=S.VIT!=null?S.VIT:10,agi=S.DEX!=null?S.DEX:10;
-    return {hp:3*Math.max(0,vit),spd:(1+.0075*((h&&h.dexGain)||0))*(1+(R?R.t.pet/100:0)),dur:1+(R&&h&&rolesOf(h.key).includes('handler')?R.t.dur/100:0),flat:((h&&h.fl6&&(h.abMagic?h.fl6.magic:h.fl6.abil))||0)*.6,dmg:1+(R?R.t.pet/100:0),dr:1,int:S.INT!=null?S.INT:10};}
+    return {hp:3*Math.max(0,vit),spd:(1+.005*((h&&h.dexGain)||0))*(1+(R?R.t.pet/100:0)),dur:1+(R&&h&&rolesOf(h.key).includes('handler')?R.t.dur/100:0),flat:((h&&h.fl6&&(h.abMagic?h.fl6.magic:h.fl6.abil))||0)*.6,dmg:1+(R?R.t.pet/100:0),dr:1,int:S.INT!=null?S.INT:10};}
   spawnSbot(h,SB){const hx=this.heroX(h),gy=h.gy||this.G;const R=this.roles&&this.roles.handler;
     const SC=this.sumScale(h);(this.sbots=this.sbots||[]).push({x:hx-8,gy,hop:1,t:0,hp:SB.hp+SC.hp*.5,max:SB.hp+SC.hp*.5,life:SB.life*SC.dur,face:1,atkT:.4,src:h,A:SB,dmgM:SC.dmg,drM:SC.dr,spdM:SC.spd,flat:SC.flat*.5,id:Math.random()});
     this.fx.push({k:'spark',x:hx-8,y:gy-18,t:0,c:'#ffc83a'});this.ev('shot',{});}
