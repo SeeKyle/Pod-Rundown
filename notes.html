@@ -1,4 +1,12 @@
       <h2>What's new</h2>
+<h3>Crypt Crawl v0.12.763: Warhound fixed, enemy life retuned, Mech Mounts</h3>
+<ul><li><b>Warhound:</b> his early damage was really low, from two bugs plus the lazer's timing.
+  <ul><li>The flamethrower's damage cone started 12px in front of him, so zombies right up against him (the ones he's actually hosing) weren't getting hit. Fixed.</li>
+  <li>His flamethrower and lazer ticks could miss like a swing (28%). Now they never miss, like burns and bleeds.</li>
+  <li>The lazer tip is smaller and sweeps the ground slower (1.5s beam, a tick every 0.25s), so it can tick twice on a zombie standing still but usually ticks once on one walking into it. 1d4+2 a tick, 3.5s between shots. Focused_Lens widens it less per point to match.</li>
+  <li>In the sims his damage is up about 30% early, about the same mid-game and stronger late. He now sits near the top of the roster early.</li></ul></li>
+<li><b>Enemies:</b> every enemy has 5 less life at base, but life grows +4.5% a stage (was 3%), still with the extra +3% every 5th stage. So early fights are a little easier and later ones tougher.</li>
+<li><b>Engineer, Mech Mounts</b> (Junkyard_Guns full-point bonus): a turret on the Warhound or Brood_Bot lasts 5s longer and stays on if the robot goes down. It just stops shooting until the robot is back up. This replaces the old "car turrets reload 1.5s faster" bonus, which had stopped working once turrets got their short reload.</li></ul>
 <h3>Crypt Crawl v0.12.762: robot turrets cover the front</h3>
 <ul><li>The turret on the Warhound or Brood_Bot still swivels to aim, but only covers the front: straight ahead, up high and down low. It never shoots behind the robot.</li></ul>
 <h3>Crypt Crawl v0.12.761: robot turrets fall off</h3>
