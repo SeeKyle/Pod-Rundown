@@ -2064,7 +2064,8 @@ CHAR.flannel_pal=(()=>{const C=CHAR.flannel,f=PAL_FRAC;return {name:'Traveling_C
 const STATS6=['VIT','STR','DEX','FOC','INT','LCK','SPI','END'];   /* 0.12.677 (Kyle): Spirit added; 0.12.776: Endurance added (INT shows as Wisdom, SPI as Faith) */
 const STAT_LBL={VIT:'VIT',STR:'STR',DEX:'DEX',FOC:'FOC',INT:'WIS',LCK:'LCK',SPI:'FTH',END:'END'},STAT_NAME6={VIT:'Vitality',STR:'Strength',DEX:'Dexterity',FOC:'Focus',INT:'Wisdom',LCK:'Luck',SPI:'Faith',END:'Endurance'};
 /* 0.12.776 (Kyle) starting Vitality re-done (rangers and casters lower; starting HP itself is unchanged) and Endurance added */
-const VIT_BASE={knight:10,lumberjack:9,robot:9,bub:8,broodbot:8,teeg:7,seekyle:7,cheez:7,chibi:7,eng:7,soldier:7,archer:6,falconer:6,jp:6,flannel:6,edward:6,shoshi:5,alchemist:4,druid:5,gambler:5,painter:5,cultist:5};
+const VIT_BASE={knight:8,lumberjack:6,robot:6,bub:6,broodbot:5,teeg:6,seekyle:5,cheez:4,chibi:5,eng:6,soldier:7,archer:9,falconer:6,jp:5,flannel:6,edward:4,shoshi:5,alchemist:2,druid:3,gambler:5,painter:5,cultist:4};   /* 0.12.777 (Kyle): max HP = starting life (5-15) + 10 per Vitality */
+const LIFE_BASE={knight:9,lumberjack:7,robot:14,bub:14,broodbot:13,teeg:10,seekyle:6,cheez:12,chibi:6,eng:6,soldier:10,archer:12,falconer:10,jp:6,flannel:10,edward:12,shoshi:10,alchemist:12,druid:12,gambler:10,painter:6,cultist:9};
 const END_BASE={knight:10,lumberjack:9,robot:9,bub:8,broodbot:8,teeg:7,seekyle:7,eng:7,soldier:7,edward:7,flannel:7,jp:7,cheez:6,chibi:6,archer:5,falconer:5,shoshi:5,alchemist:4,druid:5,gambler:4,painter:4,cultist:5};
 const SPI_BASE={druid:9,shoshi:8,seekyle:8,alchemist:8,cultist:9,painter:8,jp:7,knight:7,lumberjack:7};   // everyone else starts at 6
 for(const k of Object.keys(CHAR)){const C=CHAR[k];if(!C)continue;if(C.melee&&C.melee.flat)C.melee.flat=0;if(C.ranged&&C.ranged.flat&&!C.ranged.keepFlat)C.ranged.flat=0;}   /* 0.12.572 (Kyle): plain dice; the + comes from stats */
@@ -2238,7 +2239,7 @@ function bombTrig(g,x,gy,Z,who){Z=Z||{w0:6.7,w1:3.3};for(const e of (who||g.enem
     if((dz<=3.5&&dx<=Z.w0)||(dz>3.5&&dz<=11.5&&dx<=Z.w1))return e;}return null;}
 function dynMv(h){let m=1-(h.hunger>0?HUNGER.spd[h.hunger]:0);if(h.key==='jp'&&!(h.highT>0)&&(h.soberT||0)>10)m-=.1;if(h.gritT>0)m+=h.gritMv||0;if(h.cozyT>0)m+=.1;if(h.hearthC)m+=.1;if(h.hdT>0)m+=.2;return m*(h.evMv||1);}
 function abOrder(L){L=L||[];return [...L.filter(a=>!a.passive),...L.filter(a=>a.passive)];}
-const BASE_REGEN=.5;   /* 0.12.677 (Kyle): 0.5 HP a second (was 1) plus 0.05 a point of Spirit */   /* 0.12.508 (Kyle) HP a second for everyone but machines */
+const BASE_REGEN=.15;   /* 0.12.777 (Kyle): 0.15 HP a second for everyone, plus 0.25 a Vitality point */   /* 0.12.677 (Kyle): 0.5 HP a second (was 1) plus 0.05 a point of Spirit */   /* 0.12.508 (Kyle) HP a second for everyone but machines */
 function isMech(u){return !!(u&&MECH_KEYS.has(u.key));}const MECH_KEYS=new Set(['robot','broodbot']),UNDEAD_KEYS=new Set(['bub']);   /* 0.12.488 */
 function fleshy(u){return !(u&&(MECH_KEYS.has(u.key)||UNDEAD_KEYS.has(u.key)));}   /* 0.12.488: undead heroes (Bub) get nothing from normal healing either */
 function g_free(o,h){return !o.looted&&!(o.searchBy&&o.searchBy!==h&&o.searchBy.alive&&o.searchBy.search&&o.searchBy.search.o===o);}
@@ -2956,23 +2957,19 @@ class Game{
         if(h.courage){h.courageAcc=this.run&&upgT(this.run,'still')>=4?15:20;h.meleeDmg*=1.25;h.acc-=h.courageAcc;h.meleeSpd*=1.15;h.kbRes=Math.min(.95,(h.kbRes||0)+.25);}   /* 0.12.456 (Kyle) Liquid Courage is a drunken brawler's brew: +25% melee damage, +15% melee speed, 20% less damage taken, hard to knock over, -20 accuracy (Still IV: -15) */   /* 0.12.252 (Kyle): +20% dmg, +10% atk speed, -20% accuracy (and 10% less damage taken) */{const sv=this.run&&this.run.heroes&&this.run.heroes[h.key];const hu=(sv&&sv.hunger)||0,th=(sv&&sv.thirst)||0;h.hunger=hu;h.thirst=th;if(hu)h.acc-=HUNGER.acc[hu]*(1-(h.survCut||0));h.injOn=[];if(sv&&sv.inj&&!sv.numb)for(const x of sv.inj)if(INJURY[x.id]&&!h.injOn.includes(x.id)){injApply(h,x.id,1);h.injOn.push(x.id);}h.numb=!!(sv&&sv.numb&&sv.inj&&sv.inj.length);}   /* 0.12.296 injuries */   /* 0.12.72 hunger: shaky aim */   /* Liquid Courage */const gt=upgT(this.run,'gen');if(gt)h.enRegenB+=[0,.25,.5,.75,1][gt];const bt=upgT(this.run,'bench');if(bt){h.flatRanged=(h.flatRanged||0)+bt;h.flatMelee=(h.flatMelee||0)+bt;}const sh=upgT(this.run,'shrine');if(sh)h.luck+=[10,20][sh-1];}
       if(hasIP(h,'mountain'))h.kbRes=Math.min(.95,(h.kbRes||0)+.5);h.luck+=2*(h.inevN||0);if(hasPerk(h,'superlucky'))h.luck*=2;   /* 0.12.56: The Mountain, Inevitable, Super Lucky */
       if(!h.pet&&STAT_BASE[h.key]){const H=this.slot&&this.slot.heroes&&this.slot.heroes[h.key];const SS=heroStats(h.key,H,null);h.st6=SS.tot;const B=SS.base,d=i=>statEff(SS.tot[STATS6[i]])-statEff(B[i]);   /* 0.12.564 six stats */
-        /* 0.12.776 (Kyle) STATS v3. o(i) = points over 6, g(i) = points gained over the hero's base; per-3 effects round down.
-           VIT +10 HP per point gained, +0.5 HP/s and +3% healing received a point over 6 · END 0.5% less knockback, stagger and slow a point over 6, armor 0.15% more effective per 3
-           STR 0.5% longer staggers and stronger knockbacks a point over 6; +1 melee physical damage per 3 gained, +3% melee physical crit damage per 3 over 6
-           DEX +0.75% move and attack speed a point over 6; +0.5% physical crit and +3% ranged physical crit damage per 3 over 6, +1 ranged physical damage per 3 gained
-           FOC +0.5% hit chance per 3 over 6, +0.05 energy/s a point gained, 0.5% shorter cooldowns a point over 6
-           WIS +0.5% magic crit, +3% magic crit damage per 3 over 6, +1 magic damage per 3 gained, +3 max energy a point gained
-           FTH +0.07 energy/s a point gained, +1.5% healing given and pick-up speed (helping) a point over 6, +1.5% ailment resist per 3 over 6 */
-        const o=i=>Math.max(0,statEff(SS.tot[STATS6[i]])-6),o3=i=>Math.floor(o(i)/3);
-        h.max+=10*d(0);h.spiRegen=.5*o(0);h.healIn=1+.03*o(0);
-        h.endRes=Math.min(.75,.005*o(7));h.kbRes=Math.min(.95,(h.kbRes||0)+h.endRes);h.armEff=1+.0015*o3(7);
-        h.kbOut=1+.005*o(1);h.stagOut=1+.005*o(1);h.pCritMulM=.03*o3(1);
-        h.meleeSpd*=1+.0075*o(2);h.rangedSpd*=1+.0075*o(2);h.mvMul+=.0075*o(2);h.pCrit=.005*o3(2);h.pCritMulR=.03*o3(2);h.pCritMul=0;
-        h.acc+=2*o3(3);h.enRegenB+=.05*d(3)+.07*d(6);h.cdr=Math.min(.5,(h.cdr||0)+.005*o(3));h.focHit=.005*o3(3);
-        h.enMaxB+=3*d(4);h.mCritMul=.03*o3(4);h.mCrit=.005*o3(4)+(this.roles&&this.roles.arcane&&!h.pet&&rolesOf(h.key).includes('arcane')?this.roles.arcane.t.cr/100:0);
-        {const sp=statEff(SS.tot.SPI||6);h.ailRes=Math.min(.4,.015*Math.floor(Math.max(0,sp-6)/3));h.ailShort=0;h.healOut=1+.015*Math.max(0,sp-6);h.revSpi=.015*Math.max(0,sp-6);h.revSpd=1;}
+        /* 0.12.777 (Kyle) STATS v3: every point does exactly what the tooltip says. Each hero's own starting numbers (HP, HP a second, energy, speed,
+           crit, accuracy, cooldowns, damage, etc.) were lowered to make room for the stats he starts with, so a fresh hero plays like before and
+           every point he gains from there adds the full amount. Per-3 bonuses count off his total (12 -> 15 is the next +1). */
+        const T=n=>Math.max(0,SS.tot[n]||0),Tb=n=>Math.max(0,B[STATS6.indexOf(n)]||0),dl=n=>T(n)-Tb(n),d3=n=>Math.floor(T(n)/3)-Math.floor(Tb(n)/3);
+        {const C0=CHAR[h.key]||{};const old=(C0.flatHp||0)+(C0.stamina||0)*(C0.hpPerStamina||7);if(LIFE_BASE[h.key]!=null&&old>0)h.max*=(LIFE_BASE[h.key]+10*T('VIT'))/old;else h.max+=10*dl('VIT');}h.spiRegen=.25*T('VIT');h.healIn=1+.03*dl('VIT');
+        h.endRes=Math.max(0,Math.min(.75,.005*dl('END')));h.kbRes=Math.min(.95,(h.kbRes||0)+h.endRes);h.armEff=1+.0015*d3('END');
+        h.kbOut=1+.005*dl('STR');h.stagOut=1+.005*dl('STR');h.pCritMulM=.03*d3('STR');
+        h.meleeSpd*=1+.0075*dl('DEX');h.rangedSpd*=1+.0075*dl('DEX');h.mvMul+=.0075*dl('DEX');h.pCrit=.005*d3('DEX');h.pCritMulR=.03*d3('DEX');h.pCritMul=0;h.dexGain=dl('DEX');
+        h.acc+=2*d3('FOC');h.enRegenB+=.05*dl('FOC')+.07*dl('SPI');h.cdr=Math.max(0,Math.min(.5,(h.cdr||0)+.005*dl('FOC')));h.focHit=.005*d3('FOC');
+        h.enMaxB+=3*dl('INT');h.mCritMul=.03*d3('INT');h.mCrit=.005*d3('INT')+(this.roles&&this.roles.arcane&&!h.pet&&rolesOf(h.key).includes('arcane')?this.roles.arcane.t.cr/100:0);
+        h.ailRes=Math.max(0,Math.min(.4,.015*d3('SPI')));h.ailShort=0;h.healOut=1+.015*dl('SPI');h.revSpi=Math.max(0,.015*dl('SPI'));h.revSpd=1;
         h.luck+=2.5*d(5);
-        const DG=heroDmgG(h.key);const BO={};STATS6.forEach((n,i)=>BO[n]=B[i]);const gS=Math.floor(Math.max(0,d(1))/3),gD=Math.floor(Math.max(0,d(2))/3),gW=Math.floor(Math.max(0,d(4))/3);const fl=(g,m,r)=>statFlat(BO,g,m)+(m?gW:r?gD:gS);h.fl6={melee:fl(DG.m,false,0),ranged:fl(DG.r,DG.rM,1),abil:fl(DG.a,DG.dt==='m',0),magic:fl(DG.dt==='m'?DG.a:'C',true,0)};h.abMagic=DG.dt==='m';}
+        {const DG=heroDmgG(h.key);const BO={};STATS6.forEach((n,i)=>BO[n]=B[i]);h.fl6={melee:statFlat(BO,DG.m,false)+d3('STR'),ranged:(DG.rM?statFlat(BO,DG.r,true)+d3('INT'):statFlat(BO,DG.r,false)+d3('DEX')),abil:statFlat(BO,DG.a,false)+d3('STR'),magic:statFlat(BO,DG.dt==='m'?DG.a:'C',true)+d3('INT')};}h.abMagic=heroDmgG(h.key).dt==='m';}
       else if(h.pet&&!(h.kbRes>0))h.kbRes=Math.min(.95,KB_PER_VIT*statEff((h.base&&h.base.stamina)||5));   /* pets: knockback resist from their own toughness */
       if(h.hp!=null)h.hp=Math.min(h.max,pct*h.max);}
   }
@@ -3733,7 +3730,7 @@ class Game{
         (this.webs=this.webs||[]).push({x:wx,gy:wg,r:WW.r,t:0,life:WW.slowT});this.text(wx,wg-40,'WIRE WEB!','#c8d0d8');this.gearFire(h,'cast');}}}
   /* 0.12.620 (Kyle) summons scale with their summoner's stats: HP from VIT (stamina), attack speed from DEX, damage from his graded ability stat (INT for casters, FOC/DEX for others), plus the Handler role */
   sumScale(h){const S=(h&&h.st6)||{},R=this.roles&&this.roles.handler;const vit=S.VIT!=null?S.VIT:10,agi=S.DEX!=null?S.DEX:10;
-    return {hp:3*Math.max(0,vit),spd:Math.max(.8,Math.min(1.6,1+.012*(agi-10)))*(1+(R?R.t.pet/100:0)),dur:1+(R&&h&&rolesOf(h.key).includes('handler')?R.t.dur/100:0),flat:((h&&h.fl6&&h.fl6.abil)||0)*.6,dmg:1+(R?R.t.pet/100:0),dr:1,int:S.INT!=null?S.INT:10};}
+    return {hp:3*Math.max(0,vit),spd:(1+.0075*((h&&h.dexGain)||0))*(1+(R?R.t.pet/100:0)),dur:1+(R&&h&&rolesOf(h.key).includes('handler')?R.t.dur/100:0),flat:((h&&h.fl6&&(h.abMagic?h.fl6.magic:h.fl6.abil))||0)*.6,dmg:1+(R?R.t.pet/100:0),dr:1,int:S.INT!=null?S.INT:10};}
   spawnSbot(h,SB){const hx=this.heroX(h),gy=h.gy||this.G;const R=this.roles&&this.roles.handler;
     const SC=this.sumScale(h);(this.sbots=this.sbots||[]).push({x:hx-8,gy,hop:1,t:0,hp:SB.hp+SC.hp*.5,max:SB.hp+SC.hp*.5,life:SB.life*SC.dur,face:1,atkT:.4,src:h,A:SB,dmgM:SC.dmg,drM:SC.dr,spdM:SC.spd,flat:SC.flat*.5,id:Math.random()});
     this.fx.push({k:'spark',x:hx-8,y:gy-18,t:0,c:'#ffc83a'});this.ev('shot',{});}
