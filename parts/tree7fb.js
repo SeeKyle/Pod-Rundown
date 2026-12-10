@@ -15,7 +15,7 @@ const FB7={
   /* Yumi_Archer: her bonuses live in her tree now (0.12.733) */
   /* Falconer: his bonuses live in his tree now (0.12.748) */
   /* The_Gambler: his bonuses live in his tree now (0.12.750) */
-  /* The_Painter */ pa1:[{m:{critMul:15}},'Crits +15% harder.'],pa2:[{ab:'paintally',add:{slow:.1}},'Living_Portrait slows 10% more.'],pa5:[{ab:'snappy',add:{heal:.1}},'Snappy heals 10% more.'],pa8:[{ab:'snappy',add:{every:-.25}},'Snappy bites 0.25s faster.'],pa9:[{ab:'paintally',mul:{cd:-.15}},'Living_Portrait cooldown 15% shorter.'],pa14:[{ab:'snappy',add:{hp:10}},'Snappy +10 life.'],pa18:[{ab:'paintally',add:{dur:2}},'Living_Portrait lasts 2s longer.'],
+  /* The_Painter: her bonuses live in her tree now (0.12.753) */
   /* Flannel_Man: his bonuses live in his tree now (0.12.735) */
   /* Undead_Alchemist */ al1:[{ab:'flask',mul:{cd:-.15}},'Volatile_Flask cooldown 15% shorter.'],al5:[{ab:'panacea',mul:{cd:-.15}},'Panacea_Mist cooldown 15% shorter.'],al8:[{ab:'panacea',mul:{r:.15}},'Panacea_Mist 15% wider.'],al9:[{m:{enRegen:.25}},'+0.25 energy a second.'],al14:[{ab:'flask',mul:{r:.2}},'Volatile_Flask 20% wider.'],al15:[{ab:'brew',mul:{cd:-.15}},'Rapid_Brew cooldown 15% shorter.'],al18:[{ab:'transmute',add:{stun:1}},'Transmute stuns 1s longer.'],
   /* Void_Cultist */ cu1:[{m:{critMul:15}},'Crits +15% harder.'],cu5:[{ab:'syphon',add:{dur:1}},'Life_Tether lasts 1s longer.'],cu8:[{ab:'tentacle',face:2},'Tentacle dice +2 sides.'],cu9:[{ab:'blade',add:{n:1}},'Ritual_Blade cuts 1 more time.'],cu11:[{ab:'syphon',add:{selfHeal:.15}},'Life_Tether heals him 15% more.'],cu14:[{ab:'tentacle',add:{cap:1}},'+1 tentacle at once.'],cu18:[{ab:'cthulhu',add:{fear:1}},'Call_of_Cthulhu scares 1s longer.'],
