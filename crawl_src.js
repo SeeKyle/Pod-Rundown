@@ -3807,9 +3807,13 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
         if(!best||bn<2)return false;const tx=best.x,tg=best.gy!=null?best.gy:this.G;h.face=tx>hx?1:-1;h.animM=.5;h.throwPot=.45;
         (this.flasks=this.flasks||[]).push({x0:hx,gy0:gy,x1:tx,gy1:tg,t:0,T:.5,e:U.e,pw,src:h});this.ev('whoosh',{});}}
     return true;}
-  flaskStep(dt){const F=this.flasks;if(!F||!F.length)return;const sc=this.scroll||0;for(const f of F){f.t+=dt;f.x0-=sc*dt;f.x1-=sc*dt;if(f.t<f.T||f.done)continue;f.done=1;const h=f.src,a=(h&&h.atk)||10,O={sure:1,nocrit:1,_gp:1};
-      const hit=this.enemies.filter(o=>!o.dead&&!o.fly&&Math.abs(o.x-f.x1)<(f.r||22)&&Math.abs((o.gy!=null?o.gy:this.G)-f.gy1)<14);const C={fire:'#ff8a30',acid:'#9aff3a',frost:'#9ad8ff',holy:'#fff6c0',boom:'#ffb040',stunf:'#f0f060',web:'#d8d8e8',poisonB:'#7dd87a'}[f.e]||'#fff';if(f.e==='poisonB')this.fx.push({k:'vapor',x:f.x1,gy:f.gy1,r:f.r,t:0,life:f.basic?1.1:.9,big:f.basic?1:0});
-      this.fx.push({k:'ring',x:f.x1,y:f.gy1-8,r:f.r||22,t:0,c:C});if(f.e==='boom'||f.e==='fire')this.ev('boom',{});
+  /* 0.12.738 (Kyle): lobbed things that burst on impact can hit fliers on the way and burst in the air */
+  airFoe(x,y){let best=null,bd=1e9;for(const e of this.enemies){if(e.dead||!e.fly)continue;const hb=HITBOX[e.type]||{w:16,h:16},vy=this.flyY(e),hw=hb.w*UNIT_SCALE/2+3,hh=hb.h*UNIT_SCALE/2+3;
+    if(Math.abs(e.x-x)<=hw&&Math.abs(vy-y)<=hh){const d=Math.abs(e.x-x)+Math.abs(vy-y);if(d<bd){bd=d;best=e;}}}return best;}
+  airNear(x,y,r,first){const L=this.enemies.filter(e=>!e.dead&&e.fly&&Math.hypot(e.x-x,this.flyY(e)-y)<=r);if(first&&!first.dead&&!L.includes(first))L.unshift(first);return L;}
+  flaskStep(dt){const F=this.flasks;if(!F||!F.length)return;const sc=this.scroll||0;for(const f of F){f.t+=dt;f.x0-=sc*dt;f.x1-=sc*dt;if(!f.done&&f.t<f.T){const k=f.t/f.T,ax=f.x0+(f.x1-f.x0)*k,ay=f.gy0+(f.gy1-f.gy0)*k-16*(1-k)-(f.arc?f.arc*4:40)*k*(1-k),AF=this.airFoe(ax,ay);if(AF){f.x1=ax;f.air=ay;f.airE=AF;f.t=f.T;}}if(f.t<f.T||f.done)continue;f.done=1;const h=f.src,a=(h&&h.atk)||10,O={sure:1,nocrit:1,_gp:1};
+      const hit=f.air!=null?this.airNear(f.x1,f.air,f.r||22,f.airE):this.enemies.filter(o=>!o.dead&&!o.fly&&Math.abs(o.x-f.x1)<(f.r||22)&&Math.abs((o.gy!=null?o.gy:this.G)-f.gy1)<14);const C={fire:'#ff8a30',acid:'#9aff3a',frost:'#9ad8ff',holy:'#fff6c0',boom:'#ffb040',stunf:'#f0f060',web:'#d8d8e8',poisonB:'#7dd87a'}[f.e]||'#fff';if(f.e==='poisonB'&&f.air==null)this.fx.push({k:'vapor',x:f.x1,gy:f.gy1,r:f.r,t:0,life:f.basic?1.1:.9,big:f.basic?1:0});
+      this.fx.push({k:'ring',x:f.x1,y:f.air!=null?f.air:f.gy1-8,r:f.r||22,t:0,c:C});if(f.e==='boom'||f.e==='fire')this.ev('boom',{});
       for(const e of hit){if(f.e==='poisonB'){this.hitEnemy(e,f.dmg,h&&h.alive?h:null,{ranged:1});if(!e.dead&&this.rng()<.5)this.addPoison(e,1);continue;}   /* 0.12.466: 50% to poison */   /* basic flask: the whole little splash takes the hit and a poison stack */
         if(f.pw)this.hitEnemy(e,a*f.pw,h,O);if(e.dead)continue;
         if(f.e==='fire')this.addBleed(e,a*.9,3);else if(f.e==='acid')this.addBleed(e,a*.8,5);else if(f.e==='frost'){e.slow=Math.max(e.slow||0,.5);e.slowT=Math.max(e.slowT||0,3);}
@@ -4544,6 +4548,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       this.logs=this.logs.filter(L=>!L.done);}
     if(this.traps&&this.traps.length){for(const T of this.traps){T.t+=dt;T.x-=scroll*dt;const A=T.A;
         if(T.fly){const F=T.fly;F.t+=dt;F.x0-=scroll*dt;F.x1-=scroll*dt;const k=Math.min(1,F.t/F.T);T.x=F.x0+(F.x1-F.x0)*k;T.air=Math.sin(Math.PI*k)*F.h;T.spin=(T.spin||0)+dt*14;
+          if(T.impact&&k<1){const AF=this.airFoe(T.x,T.gy-T.air-4);if(AF){T.fly=null;T.airY=T.gy-T.air-4;this.tripBoom(T);continue;}}   /* 0.12.738 (Kyle): a hurled bomb that meets a flier bursts in the air */
           if(k>=1){T.fly=null;T.air=0;if(T.impact){this.tripBoom(T);continue;}T.t=0;this.fx.push({k:'ring',x:T.x,y:T.gy-1,t:0,r:5,c:'#b0a080'});}continue;}   /* overhand: blows on impact; underhand: lands and rolls */
         const near=()=>bombTrig(this,T.x,T.gy,A.trig);
         if(T.rollLeft>0){const Lb=A.lob,v=Lb.rollSpd*Math.max(.3,T.rollLeft/T.roll0);const s=Math.min(T.rollLeft,v*dt);T.x+=s;T.rollLeft-=s;T.spin=(T.spin||0)+s*.6;
@@ -5484,9 +5489,9 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     {const GS=gearStat(this.slot,h.key,['W2']);if(GS){if(GS.hpPct){pal.max*=1+GS.hpPct/100;pal.hp=pal.max;}if(GS.dmgPct)pal.atk*=1+GS.dmgPct/100;if(GS.acc)pal.acc+=GS.acc;if(GS.crit)pal.crit+=GS.crit/100;if(GS.dodge)pal.dodge+=GS.dodge/100;
       if(GS.armor)pal.armorPts+=GS.armor;if(GS.kbRes)pal.kbRes+=GS.kbRes/100;if(GS.move)pal.mvMul+=GS.move/100;if(GS.cdr)pal.cdr=Math.min(.5,GS.cdr/100);if(GS.luck)pal.luck+=GS.luck;}pal.gp=gearProcs(this.slot,h.key,['W2']);}   /* 0.12.469 (Kyle): the Companion Weapon slot */
     this.pets.push(pal);this.fx.push({k:'poof',x:pal.x,y:this.G-20,t:0});}
-  tripBoom(T){const A=T.A,h=T.owner;T.done=1;this.fx.push({k:'boom',x:T.x,gy:T.gy,t:0,life:1.15,raw:1});this.ev('boom',{});this.shake=Math.max(this.shake||0,.55);
+  tripBoom(T){const A=T.A,h=T.owner,AIR=T.airY!=null;T.done=1;this.fx.push({k:'boom',x:T.x,gy:AIR?T.airY+8:T.gy,t:0,life:1.15,raw:1});this.ev('boom',{});this.shake=Math.max(this.shake||0,.55);
     const base=this.rollDice(T.dice||[2,4])+(T.flat||0)+((h&&h.flatRanged)||0);const mul=(h&&h.base?(h.atk/h.base.atk)*(h.rangedDmg||1):1)*(h&&hasPerk(h,'sapper')?1.25:1);   /* 0.12.55: a Sapper's own bomb hits 25% harder */
-    for(const e of this.enemies){if(e.dead||e.fly)continue;const dx=Math.abs(e.x-T.x),dz=Math.abs((e.gy!=null?e.gy:this.G)-T.gy);
+    for(const e of this.enemies){if(e.dead||(!e.fly)===AIR)continue;const dx=AIR?Math.hypot(e.x-T.x,this.flyY(e)-T.airY):Math.abs(e.x-T.x),dz=AIR?0:Math.abs((e.gy!=null?e.gy:this.G)-T.gy);   /* 0.12.738: an air burst hits the fliers around it */
       // 0.12.64 (Kyle): blast covers its own lane wide and the lanes just above and below narrower
       const BW=T.blast||A.blast;const own=dz<=3.5,side=dz>3.5&&dz<=11.5;const lim=own?BW.w0:side?BW.w1:-1;if(dx>lim)continue;
       const fall=1-.45*Math.min(1,dx/Math.max(1,lim));const dealt=this.hitEnemy(e,base*mul*fall,h&&h.alive?h:null,{blast:1});   // AoE: full damage in the middle, half at the edge
@@ -6138,11 +6143,12 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
     this.snaps=this.snaps.filter(q=>!q.done);}
   /* 0.12.619 (Kyle) Muse paint slimes: fly off, land, inch toward the nearest paint summon (Snappy or a Living_Portrait), merge in: heal + a 5s pump */
   slimeStep(dt,scroll){
-    if(this.plobs&&this.plobs.length){for(const L of this.plobs){L.t+=dt;L.x0-=scroll*dt;L.x1-=scroll*dt;if(L.t<L.T)continue;L.done=1;const o=L.owner,PA=L.A,am=(o.atk||1)/((o.base&&o.base.atk)||1);
-        for(const e of this.enemies){if(e.dead||e.fly)continue;const dd=Math.hypot(e.x-L.x1,((e.gy!=null?e.gy:this.G)-L.gy1)*2);if(dd>PA.r)continue;this.hitEnemy(e,this.rollDice(PA.dice)*am*(dd<PA.r*.4?1.3:1),o,{magic:1,kb:8,blast:1,bx:L.x1});if(!e.dead){e.slow=Math.max(e.slow||0,PA.slow);e.slowT=Math.max(e.slowT||0,2);}}
-        for(const c of ['#ff4a6a','#ffd23a','#4ad86a','#4aa8ff','#c04aff'])this.pfx({s:'bloom',x:L.x1+(this.rng()-.5)*30,y:L.gy1,r:16+this.rng()*10,life:.8,c});this.shake=Math.max(this.shake||0,.25);this.ev('boom',{small:1});
+    if(this.plobs&&this.plobs.length){for(const L of this.plobs){L.t+=dt;L.x0-=scroll*dt;L.x1-=scroll*dt;if(!L.done&&L.t<L.T){const k=L.t/L.T,ax=L.x0+(L.x1-L.x0)*k,agy=L.gy0+(L.gy1-L.gy0)*k,ay=agy-4*L.arc*k*(1-k)*UNIT_SCALE-6,AF=this.airFoe(ax,ay);if(AF){L.x1=ax;L.gy1=agy;L.air=ay;L.airE=AF;L.t=L.T;}}if(L.t<L.T)continue;L.done=1;const o=L.owner,PA=L.A,am=(o.atk||1)/((o.base&&o.base.atk)||1);
+        if(L.air!=null)for(const e of this.airNear(L.x1,L.air,PA.r,L.airE)){this.hitEnemy(e,this.rollDice(PA.dice)*am*(e===L.airE?1.3:1),o,{magic:1,blast:1,bx:L.x1});if(!e.dead){e.slow=Math.max(e.slow||0,PA.slow);e.slowT=Math.max(e.slowT||0,2);}}
+        for(const e of L.air!=null?[]:this.enemies){if(e.dead||e.fly)continue;const dd=Math.hypot(e.x-L.x1,((e.gy!=null?e.gy:this.G)-L.gy1)*2);if(dd>PA.r)continue;this.hitEnemy(e,this.rollDice(PA.dice)*am*(dd<PA.r*.4?1.3:1),o,{magic:1,kb:8,blast:1,bx:L.x1});if(!e.dead){e.slow=Math.max(e.slow||0,PA.slow);e.slowT=Math.max(e.slowT||0,2);}}
+        for(const c of ['#ff4a6a','#ffd23a','#4ad86a','#4aa8ff','#c04aff'])this.pfx({s:'bloom',x:L.x1+(this.rng()-.5)*30,y:L.air!=null?L.air:L.gy1,r:16+this.rng()*10,life:.8,c});this.shake=Math.max(this.shake||0,.25);this.ev('boom',{small:1});
         const MU=((o.base&&o.base.char&&o.base.char.abilities)||[]).find(x=>x.id==='muse')||{life:10,spd:12,heal:.05,buff:.15,buffT:5,dmg:[1,4]};
-        for(let i=0;i<Math.round(PA.drops||4);i++)(this.pslimes=this.pslimes||[]).push({owner:o,M:MU,x:L.x1,gy:L.gy1,h:6,vh:70+this.rng()*50,vx:(this.rng()-.5)*120,ph:'fly',t:0,col:Math.floor(this.rng()*5),face:1});}
+        for(let i=0;i<Math.round(PA.drops||4);i++)(this.pslimes=this.pslimes||[]).push({owner:o,M:MU,x:L.x1,gy:L.gy1,h:L.air!=null?Math.max(6,L.gy1-L.air):6,vh:70+this.rng()*50,vx:(this.rng()-.5)*120,ph:'fly',t:0,col:Math.floor(this.rng()*5),face:1});}
       this.plobs=this.plobs.filter(L=>!L.done);}
     if(!this.pslimes||!this.pslimes.length)return;
     for(const p of this.pslimes){p.t+=dt;p.x-=scroll*dt;const M=p.M,o=p.owner;
@@ -6255,6 +6261,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
           this.ev('glass',{n:drawn});}}   /* 0.12.228 (Kyle): a glass smash, then zombie grunts if it pulled any */
       this.bottles=this.bottles.filter(B=>!B.done);}
     if(this.missiles&&this.missiles.length){for(const M of this.missiles){M.t+=dt;M.x0-=scroll*dt;M.tx-=scroll*dt;const u=Math.min(1,M.t/M.T);M.x=M.x0+(M.tx-M.x0)*u;M.gyNow=M.gy+(M.tgy-M.gy)*u;M.hgt=(1-u)*(23+(M.h0||0)*.6)+46*Math.sin(Math.PI*u);
+        if(u<1&&!M.done&&!M.onLand&&!M.noAir){const AF=this.airFoe(M.x,M.gyNow-M.hgt);if(AF){M.done=1;const ay=M.gyNow-M.hgt;this.fx.push({k:'boom',x:M.x,gy:ay+8,t:0,life:.6,raw:1,small:1});this.ev('boom',{});for(const e of this.airNear(M.x,ay,M.A.r+6,AF))this.hitEnemy(e,(this.rollDice(M.A.dice)+(M.src.flatRanged||0)*.5)*M.mul,M.src&&M.src.alive?M.src:null,{blast:1});continue;}}   /* 0.12.738: a flier in the way sets it off in the air */
         M.trail-=dt;if(M.trail<=0){M.trail=.035;this.fx.push({k:'puff',x:M.x,y:M.gyNow-M.hgt,t:0,life:.7+this.rng()*.3,s:.6+this.rng()*.5,raw:1});}
         if(u>=1&&!M.done&&M.onLand){M.done=1;M.onLand();continue;}if(u>=1&&!M.done){M.done=1;this.r7Land(M);this.fx.push({k:'boom',x:M.x,gy:M.tgy,t:0,life:.8,raw:1,small:1});this.ev('boom',{});this.shake=Math.max(this.shake||0,.25);
           for(const e of this.enemies){if(e.dead||e.fly)continue;if(Math.abs(e.x-M.x)<=M.A.r+(e.boss?e.w*.5:0)&&(e.boss||Math.abs((e.gy!=null?e.gy:this.G)-M.tgy)<=8))this.hitEnemy(e,(this.rollDice(M.A.dice)+(M.src.flatRanged||0)*.5)*M.mul,M.src&&M.src.alive?M.src:null,{blast:1});}
