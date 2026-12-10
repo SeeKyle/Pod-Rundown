@@ -1,0 +1,5604 @@
+{
+ "The Grim Throne": {
+  "repair": [
+   {
+    "card": "Culling Ritual",
+    "value": 1.18,
+    "our_rank": 56,
+    "of": 62,
+    "inclusion": 10.57,
+    "read": "below average",
+    "blend": 0.6,
+    "why": "One of the weakest Mana cards here. Mana is this deck's highest stat, so it can spare it; the swaps push Finish or Politics up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Patchwork Banner",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 2.37
+     },
+     {
+      "tier": "Super budget",
+      "card": "Selvala, Explorer Returned",
+      "why": "politics; on 12% of Kenrith decks on EDHREC (+10% synergy)",
+      "usd": 0.3
+     },
+     {
+      "tier": "Medium",
+      "card": "Akroma's Will",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 17.55
+     },
+     {
+      "tier": "Any cost",
+      "card": "Aggravated Assault",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 36.45
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Shardless Agent",
+    "value": 1.27,
+    "our_rank": 53,
+    "of": 62,
+    "inclusion": 0.86,
+    "read": "great",
+    "blend": 0.55,
+    "why": "One of the weakest Mana cards here. Mana is this deck's highest stat, so it can spare it; the swaps push Finish or Politics up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Promise of Loyalty",
+      "why": "politics; on 7% of Kenrith decks on EDHREC (+6% synergy)",
+      "usd": 0.3
+     },
+     {
+      "tier": "Super budget",
+      "card": "Syr Konrad, the Grim",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 1.37
+     },
+     {
+      "tier": "Medium",
+      "card": "Ghostly Prison",
+      "why": "politics; on 19% of Kenrith decks on EDHREC (+13% synergy)",
+      "usd": 7.12
+     },
+     {
+      "tier": "Any cost",
+      "card": "Purphoros, God of the Forge",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 29.31
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Venture Forth",
+    "value": 1.31,
+    "our_rank": 51,
+    "of": 62,
+    "inclusion": 0.27,
+    "read": "below average",
+    "blend": 0.39,
+    "why": "One of the weakest Mana cards here. Mana is this deck's highest stat, so it can spare it; the swaps push Finish or Politics up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Guttersnipe",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 0.85
+     },
+     {
+      "tier": "Super budget",
+      "card": "Queen Marchesa",
+      "why": "politics; on 10% of Kenrith decks on EDHREC (+7% synergy)",
+      "usd": 1.5
+     },
+     {
+      "tier": "Medium",
+      "card": "Faerie Mastermind",
+      "why": "politics; on 9% of Kenrith decks on EDHREC (+7% synergy)",
+      "usd": 12.61
+     },
+     {
+      "tier": "Any cost",
+      "card": "Aetherflux Reservoir",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 20.04
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Ardent Plea",
+    "value": 1.37,
+    "our_rank": 49,
+    "of": 62,
+    "inclusion": 0.19,
+    "read": "okay",
+    "blend": 0.5,
+    "why": "One of the weakest Mana cards here. Mana is this deck's highest stat, so it can spare it; the swaps push Finish or Politics up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Windborn Muse",
+      "why": "politics: a flying Ghostly Prison; on 6% of Kenrith decks on EDHREC",
+      "usd": 1.29
+     },
+     {
+      "tier": "Super budget",
+      "card": "Propaganda",
+      "why": "politics; on 20% of Kenrith decks on EDHREC",
+      "usd": 3.41
+     },
+     {
+      "tier": "Medium",
+      "card": "Tempting Contract",
+      "why": "politics: treasure deals with the table; on 7% of Kenrith decks on EDHREC",
+      "usd": 9.22
+     },
+     {
+      "tier": "Any cost",
+      "card": "Master of Ceremonies",
+      "why": "politics; on 10% of Kenrith decks on EDHREC (high synergy)",
+      "usd": 14.79
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Mana, this deck's highest stat (11.0): it has the most to spare. The swaps aim at its lowest stats, Finish (4.0) and Politics (5.0)."
+ },
+ "Truly Fantastic": {
+  "repair": [
+   {
+    "card": "Bring to Light",
+    "value": 0.96,
+    "our_rank": 58,
+    "of": 63,
+    "inclusion": 1.22,
+    "read": "okay",
+    "blend": 0.48,
+    "why": "A converge tutor that needs all five colors to find a 5-drop; often it finds a 3-4 drop.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Harmonize",
+      "why": "draw three",
+      "usd": 0.16
+     },
+     {
+      "tier": "Super budget",
+      "card": "Fact or Fiction",
+      "why": "instant card advantage",
+      "usd": 0.29
+     },
+     {
+      "tier": "Medium",
+      "card": "Terrasymbiosis",
+      "why": "card draw; on 32% of The Thing decks on EDHREC (+31% synergy)",
+      "usd": 8.7
+     },
+     {
+      "tier": "Any cost",
+      "card": "Commodore Guff",
+      "why": "card draw and ramp; on 27% of The Thing decks on EDHREC (+26% synergy)",
+      "usd": 28.68
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Defense of the Heart",
+    "value": 1.24,
+    "our_rank": 51,
+    "of": 63,
+    "inclusion": 2.62,
+    "read": "okay",
+    "blend": 0.58,
+    "why": "Only works if an opponent has three creatures, and it fetches creatures in a noncreature deck.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Rally of Wings",
+      "why": "untap fliers and +2/+2",
+      "usd": 0.29
+     },
+     {
+      "tier": "Super budget",
+      "card": "Overwhelming Stampede",
+      "why": "team pump and trample",
+      "usd": 1.64
+     },
+     {
+      "tier": "Medium",
+      "card": "Coat of Arms",
+      "why": "creatures grow per shared type",
+      "usd": 11.62
+     },
+     {
+      "tier": "Any cost",
+      "card": "Return of the Wildspeaker",
+      "why": "draw or overrun",
+      "usd": 2.61
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Spider Manifestation",
+    "value": 1.4,
+    "our_rank": 47,
+    "of": 63,
+    "inclusion": 2.89,
+    "read": "below average",
+    "blend": 0.6,
+    "why": "One of the weakest Mana cards here. Mana is this deck's highest stat, so it can spare it; the swaps push Consistency or Survival up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Loyal Tutor",
+      "why": "a tutor or card selection; on 12% of The Thing decks on EDHREC (+11% synergy)",
+      "usd": 1.26
+     },
+     {
+      "tier": "Super budget",
+      "card": "Inspiring Call",
+      "why": "protection or recursion; on 13% of The Thing decks on EDHREC (+12% synergy)",
+      "usd": 0.45
+     },
+     {
+      "tier": "Medium",
+      "card": "Jace, Unraveler of Secrets",
+      "why": "a tutor or card selection; on 11% of The Thing decks on EDHREC (+11% synergy)",
+      "usd": 6.25
+     },
+     {
+      "tier": "Any cost",
+      "card": "Finale of Devastation",
+      "why": "protection or recursion: Survival is one of this deck's lowest stats",
+      "usd": 30.02
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Search for Glory",
+    "value": 0.86,
+    "our_rank": 60,
+    "of": 63,
+    "inclusion": 0.81,
+    "read": "okay",
+    "blend": 0.26,
+    "why": "Tutors a legendary or snow card, but the deck has few legendary targets worth 3 mana.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Nature's Lore",
+      "why": "ramp; on 51% of The Thing decks on EDHREC (+19% synergy)",
+      "usd": 2.43
+     },
+     {
+      "tier": "Super budget",
+      "card": "Faeburrow Elder",
+      "why": "ramp; on 36% of The Thing decks on EDHREC (+15% synergy)",
+      "usd": 0.56
+     },
+     {
+      "tier": "Medium",
+      "card": "Birds of Paradise",
+      "why": "ramp; on 46% of The Thing decks on EDHREC (+12% synergy)",
+      "usd": 8.35
+     },
+     {
+      "tier": "Any cost",
+      "card": "Bloom Tender",
+      "why": "ramp; on 38% of The Thing decks on EDHREC (+18% synergy)",
+      "usd": 13.03
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Mana, this deck's highest stat (12.0): it has the most to spare. The swaps aim at its lowest stats, Consistency (5.0) and Survival (6.0)."
+ },
+ "Turtle Power": {
+  "repair": [
+   {
+    "card": "Donatello, the Brains",
+    "value": 0.66,
+    "our_rank": 58,
+    "of": 59,
+    "inclusion": 0.59,
+    "read": "okay",
+    "blend": 0.3,
+    "why": "A Mutagen per token batch is small next to the deck's real payoffs.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Michelangelo, Weirdness to 11",
+      "why": "makes bodies; on 63% of Michelangelo decks on EDHREC (+60% synergy)",
+      "usd": 2.17
+     },
+     {
+      "tier": "Super budget",
+      "card": "Splinter, the Mentor",
+      "why": "makes bodies; on 52% of Michelangelo decks on EDHREC (+50% synergy)",
+      "usd": 2.05
+     },
+     {
+      "tier": "Medium",
+      "card": "Shared Animosity",
+      "why": "attackers pump each other",
+      "usd": 4.6
+     },
+     {
+      "tier": "Any cost",
+      "card": "Doubling Season",
+      "why": "makes bodies; on 40% of Michelangelo decks on EDHREC (+33% synergy)",
+      "usd": 33.17
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Arcade Cabinet",
+    "value": 1.42,
+    "our_rank": 47,
+    "of": 59,
+    "inclusion": 0.43,
+    "read": "okay",
+    "blend": 0.26,
+    "why": "Counters on four creatures once, then a sacrifice to double; slow for 3 mana.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "April O'Neil, Live on the Scene",
+      "why": "card draw and makes bodies; on 51% of Michelangelo decks on EDHREC (+48% synergy)",
+      "usd": 0.26
+     },
+     {
+      "tier": "Super budget",
+      "card": "Lita, Little Orphan Amphibian",
+      "why": "makes bodies; on 50% of Michelangelo decks on EDHREC (+47% synergy)",
+      "usd": 0.27
+     },
+     {
+      "tier": "Medium",
+      "card": "Coat of Arms",
+      "why": "creatures grow per shared type",
+      "usd": 11.62
+     },
+     {
+      "tier": "Any cost",
+      "card": "The Ooze",
+      "why": "removal and makes bodies; on 50% of Michelangelo decks on EDHREC (+48% synergy)",
+      "usd": 4.14
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Roadkill Rodney",
+    "value": 1.07,
+    "our_rank": 53,
+    "of": 59,
+    "inclusion": 0.17,
+    "read": "okay",
+    "blend": 0.17,
+    "why": "A deathtouch robot that needs to hit; Cards is a low stat here.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "High Score",
+      "why": "card draw; on 77% of Michelangelo decks on EDHREC (+73% synergy)",
+      "usd": 0.84
+     },
+     {
+      "tier": "Super budget",
+      "card": "Heroes in a Half Shell",
+      "why": "card draw; on 73% of Michelangelo decks on EDHREC (+71% synergy)",
+      "usd": 1.31
+     },
+     {
+      "tier": "Medium",
+      "card": "Beast Whisperer",
+      "why": "every creature spell draws",
+      "usd": 5.41
+     },
+     {
+      "tier": "Any cost",
+      "card": "Mikey & Leo, Chaos & Order",
+      "why": "card draw; on 57% of Michelangelo decks on EDHREC (+54% synergy)",
+      "usd": 1.29
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Kibo, Uktabi Prince",
+    "value": 1.49,
+    "our_rank": 45,
+    "of": 59,
+    "inclusion": 0.33,
+    "read": "okay",
+    "blend": 0.26,
+    "why": "Gives opponents bananas too; a pure draw piece helps the deck more.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Bebop, Skull & Crossbones",
+      "why": "card draw; on 46% of Michelangelo decks on EDHREC (+44% synergy)",
+      "usd": 0.24
+     },
+     {
+      "tier": "Super budget",
+      "card": "Night's Whisper",
+      "why": "draw two for 2",
+      "usd": 0.26
+     },
+     {
+      "tier": "Medium",
+      "card": "Rishkar's Expertise",
+      "why": "draw equal to your biggest creature's power",
+      "usd": 4.93
+     },
+     {
+      "tier": "Any cost",
+      "card": "Sign in Blood",
+      "why": "draw two for 2",
+      "usd": 0.27
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Threats, this deck's highest stat (14.0): it has the most to spare. The swaps aim at its lowest stats, Finish (3.0) and Cards (4.0)."
+ },
+ "Modular Beatdown": {
+  "repair": [
+   {
+    "card": "Gate Smasher",
+    "value": 0.76,
+    "our_rank": 62,
+    "of": 65,
+    "inclusion": 0,
+    "read": "okay",
+    "blend": 0.18,
+    "why": "One of the weakest Finish cards here. Finish is this deck's highest stat, so it can spare it; the swaps push Cards or Interaction up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Mind Stone",
+      "why": "card draw; on 41% of Gilgamesh decks on EDHREC (+11% synergy)",
+      "usd": 0.32
+     },
+     {
+      "tier": "Super budget",
+      "card": "Chaos Warp",
+      "why": "removal: Interaction is one of this deck's lowest stats",
+      "usd": 0.71
+     },
+     {
+      "tier": "Medium",
+      "card": "The Aetherspark",
+      "why": "card draw; on 31% of Gilgamesh decks on EDHREC (+29% synergy)",
+      "usd": 17.99
+     },
+     {
+      "tier": "Any cost",
+      "card": "Sword of Fire and Ice",
+      "why": "removal; on 21% of Gilgamesh decks on EDHREC (+18% synergy)",
+      "usd": 46.18
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Two-Handed Axe // Sweeping Cleave",
+    "value": 0.95,
+    "our_rank": 56,
+    "of": 65,
+    "inclusion": 1.33,
+    "read": "below average",
+    "blend": 0.51,
+    "why": "One of the weakest Finish cards here. Finish is this deck's highest stat, so it can spare it; the swaps push Cards or Interaction up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Meteor Sword",
+      "why": "removal; on 27% of Gilgamesh decks on EDHREC (+26% synergy)",
+      "usd": 0.32
+     },
+     {
+      "tier": "Super budget",
+      "card": "Mask of Memory",
+      "why": "card draw; on 24% of Gilgamesh decks on EDHREC (+18% synergy)",
+      "usd": 0.36
+     },
+     {
+      "tier": "Medium",
+      "card": "Kaldra Compleat",
+      "why": "removal; on 65% of Gilgamesh decks on EDHREC (+64% synergy)",
+      "usd": 9.6
+     },
+     {
+      "tier": "Any cost",
+      "card": "Buster Sword",
+      "why": "card draw; on 54% of Gilgamesh decks on EDHREC (+50% synergy)",
+      "usd": 43.01
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Kediss, Emberclaw Familiar",
+    "value": 1.16,
+    "our_rank": 51,
+    "of": 65,
+    "inclusion": 2.4,
+    "read": "below average",
+    "blend": 0.58,
+    "why": "One of the weakest Finish cards here. Finish is this deck's highest stat, so it can spare it; the swaps push Cards or Interaction up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Big Score",
+      "why": "card draw: Cards is one of this deck's lowest stats",
+      "usd": 0.64
+     },
+     {
+      "tier": "Super budget",
+      "card": "Abrade",
+      "why": "removal: Interaction is one of this deck's lowest stats",
+      "usd": 0.35
+     },
+     {
+      "tier": "Medium",
+      "card": "Swordsman's Steel",
+      "why": "card draw; on 25% of Gilgamesh decks on EDHREC (+24% synergy)",
+      "usd": 12.75
+     },
+     {
+      "tier": "Any cost",
+      "card": "Goblin Welder",
+      "why": "removal: Interaction is one of this deck's lowest stats",
+      "usd": 23.35
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Stark Industries Executive",
+    "value": 0.9,
+    "our_rank": 58,
+    "of": 65,
+    "inclusion": 0.3,
+    "read": "okay",
+    "blend": 0.29,
+    "why": "2 mana a turn for a Treasure on a 1/2.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Coldsteel Heart",
+      "why": "a rock that fixes",
+      "usd": 1.69
+     },
+     {
+      "tier": "Super budget",
+      "card": "Brass Squire",
+      "why": "a key piece for this commander; on 50% of Gilgamesh decks on EDHREC (+46% synergy)",
+      "usd": 1.19
+     },
+     {
+      "tier": "Medium",
+      "card": "Seething Song",
+      "why": "ramp; on 49% of Gilgamesh decks on EDHREC (+17% synergy)",
+      "usd": 10.99
+     },
+     {
+      "tier": "Any cost",
+      "card": "The Fire Crystal",
+      "why": "ramp and makes bodies; on 46% of Gilgamesh decks on EDHREC (+22% synergy)",
+      "usd": 9.12
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Finish, this deck's highest stat (14.0): it has the most to spare. The swaps aim at its lowest stats, Cards (2.0) and Interaction (3.0)."
+ },
+ "Felothar": {
+  "repair": [
+   {
+    "card": "Will of the Abzan",
+    "value": 0.89,
+    "our_rank": 58,
+    "of": 63,
+    "inclusion": 1.44,
+    "read": "below average",
+    "blend": 0.49,
+    "why": "One of the weakest Survival cards here. Survival is this deck's highest stat, so it can spare it; the swaps push Finish or Consistency up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Stalwart Shield-Bearers",
+      "why": "a finisher; on 41% of Felothar the Steadfast decks on EDHREC (+37% synergy)",
+      "usd": 0.75
+     },
+     {
+      "tier": "Super budget",
+      "card": "Shield-Wall Sentinel",
+      "why": "a tutor or card selection; on 21% of Felothar the Steadfast decks on EDHREC (+19% synergy)",
+      "usd": 0.37
+     },
+     {
+      "tier": "Medium",
+      "card": "Akroma's Will",
+      "why": "a finisher; on 23% of Felothar the Steadfast decks on EDHREC (+15% synergy)",
+      "usd": 17.55
+     },
+     {
+      "tier": "Any cost",
+      "card": "Demonic Tutor",
+      "why": "a tutor or card selection: Consistency is one of this deck's lowest stats",
+      "usd": 66.41
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Spike Weaver",
+    "value": 0.95,
+    "our_rank": 55,
+    "of": 63,
+    "inclusion": 0.26,
+    "read": "okay",
+    "blend": 0.29,
+    "why": "One of the weakest Survival cards here. Survival is this deck's highest stat, so it can spare it; the swaps push Finish or Consistency up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Viscera Seer",
+      "why": "a tutor or card selection: Consistency is one of this deck's lowest stats",
+      "usd": 0.68
+     },
+     {
+      "tier": "Super budget",
+      "card": "Patchwork Banner",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 2.37
+     },
+     {
+      "tier": "Medium",
+      "card": "Chord of Calling",
+      "why": "a tutor or card selection: Consistency is one of this deck's lowest stats",
+      "usd": 7.53
+     },
+     {
+      "tier": "Any cost",
+      "card": "Chronicle of Victory",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 21.92
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Reunion of the House",
+    "value": 1.2,
+    "our_rank": 45,
+    "of": 63,
+    "inclusion": 0.72,
+    "read": "below average",
+    "blend": 0.5,
+    "why": "One of the weakest Survival cards here. Survival is this deck's highest stat, so it can spare it; the swaps push Finish or Consistency up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Syr Konrad, the Grim",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 1.37
+     },
+     {
+      "tier": "Super budget",
+      "card": "Diabolic Tutor",
+      "why": "a tutor or card selection: Consistency is one of this deck's lowest stats",
+      "usd": 2.35
+     },
+     {
+      "tier": "Medium",
+      "card": "Diabolic Intent",
+      "why": "a tutor or card selection: Consistency is one of this deck's lowest stats",
+      "usd": 16.48
+     },
+     {
+      "tier": "Any cost",
+      "card": "Worldly Tutor",
+      "why": "a tutor or card selection: Consistency is one of this deck's lowest stats",
+      "usd": 29.58
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Naga Vitalist",
+    "value": 1.0,
+    "our_rank": 51,
+    "of": 63,
+    "inclusion": 0.14,
+    "read": "okay",
+    "blend": 0.28,
+    "why": "A 1/2 dork; a sturdier ramp wall fits the deck.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Arcane Signet",
+      "why": "any commander color for 2",
+      "usd": 0.34
+     },
+     {
+      "tier": "Super budget",
+      "card": "Fellwar Stone",
+      "why": "a 2-mana rock that fixes",
+      "usd": 0.88
+     },
+     {
+      "tier": "Medium",
+      "card": "Birds of Paradise",
+      "why": "any color on turn one",
+      "usd": 8.35
+     },
+     {
+      "tier": "Any cost",
+      "card": "Orzhov Signet",
+      "why": "a 2-mana W/B rock",
+      "usd": 0.37
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Survival, this deck's highest stat (10.0): it has the most to spare. The swaps aim at its lowest stats, Finish (1.0) and Consistency (6.0)."
+ },
+ "A Vile Smashing": {
+  "repair": [
+   {
+    "card": "Mask of Griselbrand",
+    "value": 1.23,
+    "our_rank": 47,
+    "of": 63,
+    "inclusion": 0.99,
+    "read": "below average",
+    "blend": 0.52,
+    "why": "One of the weakest Cards cards here. Cards is this deck's highest stat, so it can spare it; the swaps push Survival or Threats up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Mangara, the Diplomat",
+      "why": "protection or recursion; on 11% of Ishai decks on EDHREC (+10% synergy)",
+      "usd": 0.38
+     },
+     {
+      "tier": "Super budget",
+      "card": "Kuja, Genome Sorcerer",
+      "why": "a big threat or token maker; on 10% of Ishai decks on EDHREC (+9% synergy)",
+      "usd": 1.09
+     },
+     {
+      "tier": "Medium",
+      "card": "Kambal, Consul of Allocation",
+      "why": "protection or recursion; on 20% of Ishai decks on EDHREC (+20% synergy)",
+      "usd": 9.32
+     },
+     {
+      "tier": "Any cost",
+      "card": "Bitterblossom",
+      "why": "a big threat or token maker: Threats is one of this deck's lowest stats",
+      "usd": 32.78
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Twilight Prophet",
+    "value": 1.35,
+    "our_rank": 43,
+    "of": 63,
+    "inclusion": 2.63,
+    "read": "below average",
+    "blend": 0.62,
+    "why": "One of the weakest Cards cards here. Cards is this deck's highest stat, so it can spare it; the swaps push Survival or Threats up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "The Council of Four",
+      "why": "a big threat or token maker; on 8% of Ishai decks on EDHREC (+8% synergy)",
+      "usd": 2.34
+     },
+     {
+      "tier": "Super budget",
+      "card": "Joshua, Phoenix's Dominant",
+      "why": "protection or recursion; on 10% of Ishai decks on EDHREC (+10% synergy)",
+      "usd": 1.04
+     },
+     {
+      "tier": "Medium",
+      "card": "Black Market Connections",
+      "why": "a big threat or token maker: Threats is one of this deck's lowest stats",
+      "usd": 15.34
+     },
+     {
+      "tier": "Any cost",
+      "card": "Sheoldred, the Apocalypse",
+      "why": "protection or recursion; on 16% of Ishai decks on EDHREC (+14% synergy)",
+      "usd": 100.06
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Green Goblin, Revenant",
+    "value": 1.38,
+    "our_rank": 42,
+    "of": 63,
+    "inclusion": 1.08,
+    "read": "below average",
+    "blend": 0.55,
+    "why": "One of the weakest Cards cards here. Cards is this deck's highest stat, so it can spare it; the swaps push Survival or Threats up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Sevinne's Reclamation",
+      "why": "protection or recursion: Survival is one of this deck's lowest stats",
+      "usd": 0.4
+     },
+     {
+      "tier": "Super budget",
+      "card": "Etali, Primal Storm",
+      "why": "a big threat or token maker: Threats is one of this deck's lowest stats",
+      "usd": 0.62
+     },
+     {
+      "tier": "Medium",
+      "card": "Y'shtola, Night's Blessed",
+      "why": "protection or recursion; on 16% of Ishai decks on EDHREC (+15% synergy)",
+      "usd": 5.21
+     },
+     {
+      "tier": "Any cost",
+      "card": "Ancient Copper Dragon",
+      "why": "a big threat or token maker: Threats is one of this deck's lowest stats",
+      "usd": 128.54
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Unburial Rites",
+    "value": 0.61,
+    "our_rank": 60,
+    "of": 63,
+    "inclusion": 1.61,
+    "read": "okay",
+    "blend": 0.49,
+    "why": "Reanimation is off-plan for wheels and burn.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Curiosity",
+      "why": "card draw; on 21% of Ishai decks on EDHREC (+20% synergy)",
+      "usd": 1.23
+     },
+     {
+      "tier": "Super budget",
+      "card": "Dig Through Time",
+      "why": "card draw; on 16% of Ishai decks on EDHREC (+15% synergy)",
+      "usd": 0.25
+     },
+     {
+      "tier": "Medium",
+      "card": "Talion, the Kindly Lord",
+      "why": "card draw; on 16% of Ishai decks on EDHREC (+14% synergy)",
+      "usd": 7.03
+     },
+     {
+      "tier": "Any cost",
+      "card": "Esper Sentinel",
+      "why": "card draw; on 29% of Ishai decks on EDHREC",
+      "usd": 53.56
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Cards, this deck's highest stat (11.0): it has the most to spare. The swaps aim at its lowest stats, Survival (3.0) and Threats (4.0)."
+ },
+ "Kykar, Zada & Feather": {
+  "repair": [
+   {
+    "card": "Erebor Flamesmith",
+    "value": 1.25,
+    "our_rank": 45,
+    "of": 64,
+    "inclusion": 1.29,
+    "read": "below average",
+    "blend": 0.55,
+    "why": "One of the weakest Reach cards here. Reach is this deck's highest stat, so it can spare it; the swaps push Finish or Interaction up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Warleader's Call",
+      "why": "a finisher; on 21% of Kykar decks on EDHREC (+14% synergy)",
+      "usd": 1.18
+     },
+     {
+      "tier": "Super budget",
+      "card": "Swords to Plowshares",
+      "why": "removal; on 71% of Kykar decks on EDHREC (+3% synergy)",
+      "usd": 1.13
+     },
+     {
+      "tier": "Medium",
+      "card": "Caretaker's Talent",
+      "why": "a finisher; on 8% of Kykar decks on EDHREC (+4% synergy)",
+      "usd": 12.31
+     },
+     {
+      "tier": "Any cost",
+      "card": "Cyclonic Rift",
+      "why": "removal; on 26% of Kykar decks on EDHREC (+11% synergy)",
+      "usd": 38.41
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Electrostatic Field",
+    "value": 1.4,
+    "our_rank": 37,
+    "of": 64,
+    "inclusion": 1.95,
+    "read": "below average",
+    "blend": 0.63,
+    "why": "One of the weakest Reach cards here. Reach is this deck's highest stat, so it can spare it; the swaps push Finish or Interaction up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Path to Exile",
+      "why": "removal; on 58% of Kykar decks on EDHREC (+9% synergy)",
+      "usd": 0.63
+     },
+     {
+      "tier": "Super budget",
+      "card": "Intangible Virtue",
+      "why": "a finisher; on 14% of Kykar decks on EDHREC (+11% synergy)",
+      "usd": 0.32
+     },
+     {
+      "tier": "Medium",
+      "card": "Swan Song",
+      "why": "removal; on 28% of Kykar decks on EDHREC (+8% synergy)",
+      "usd": 12.6
+     },
+     {
+      "tier": "Any cost",
+      "card": "Purphoros, God of the Forge",
+      "why": "a finisher; on 18% of Kykar decks on EDHREC (+14% synergy)",
+      "usd": 29.31
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Coruscation Mage",
+    "value": 1.55,
+    "our_rank": 30,
+    "of": 64,
+    "inclusion": 3.54,
+    "read": "below average",
+    "blend": 0.71,
+    "why": "One of the weakest Reach cards here. Reach is this deck's highest stat, so it can spare it; the swaps push Finish or Interaction up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Fiery Inscription",
+      "why": "a finisher; on 14% of Kykar decks on EDHREC (+11% synergy)",
+      "usd": 0.4
+     },
+     {
+      "tier": "Super budget",
+      "card": "Lightning Bolt",
+      "why": "removal; on 28% of Kykar decks on EDHREC (+19% synergy)",
+      "usd": 1.02
+     },
+     {
+      "tier": "Medium",
+      "card": "Agate Instigator",
+      "why": "a finisher; on 7% of Kykar decks on EDHREC (+2% synergy)",
+      "usd": 6.48
+     },
+     {
+      "tier": "Any cost",
+      "card": "Fierce Guardianship",
+      "why": "removal; on 20% of Kykar decks on EDHREC (+6% synergy)",
+      "usd": 65.54
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Ral, Storm Conduit",
+    "value": 0.3,
+    "our_rank": 64,
+    "of": 64,
+    "inclusion": 1.81,
+    "read": "okay",
+    "blend": 0.32,
+    "why": "A planeswalker that pings 1 per spell; a real finisher closes faster.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Inspired Charge",
+      "why": "team +2/+1 for the swing",
+      "usd": 0.12
+     },
+     {
+      "tier": "Super budget",
+      "card": "Rally of Wings",
+      "why": "untap fliers and +2/+2",
+      "usd": 0.29
+     },
+     {
+      "tier": "Medium",
+      "card": "Akroma's Will",
+      "why": "team flying, double strike, protection",
+      "usd": 17.09
+     },
+     {
+      "tier": "Any cost",
+      "card": "Goblin Bombardment",
+      "why": "fling creatures at a player",
+      "usd": 3.19
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Reach, this deck's highest stat (11.0): it has the most to spare. The swaps aim at its lowest stats, Finish (5.0) and Interaction (5.0)."
+ },
+ "Armed Robbery": {
+  "repair": [
+   {
+    "card": "Arcane Flight",
+    "value": 1.11,
+    "our_rank": 50,
+    "of": 63,
+    "inclusion": 0.14,
+    "read": "below average",
+    "blend": 0.2,
+    "why": "One of the weakest Reach cards here. Reach is this deck's highest stat, so it can spare it; the swaps push Survival or Cards up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Guardian Augmenter",
+      "why": "protection or recursion; on 30% of Kotis decks on EDHREC (+28% synergy)",
+      "usd": 1.05
+     },
+     {
+      "tier": "Super budget",
+      "card": "Enter the Enigma",
+      "why": "card draw; on 21% of Kotis decks on EDHREC (+19% synergy)",
+      "usd": 0.32
+     },
+     {
+      "tier": "Medium",
+      "card": "Heroic Intervention",
+      "why": "protection or recursion: Survival is one of this deck's lowest stats",
+      "usd": 7.96
+     },
+     {
+      "tier": "Any cost",
+      "card": "Buster Sword",
+      "why": "card draw; on 13% of Kotis decks on EDHREC (+12% synergy)",
+      "usd": 43.01
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Trailblazer's Boots",
+    "value": 1.15,
+    "our_rank": 48,
+    "of": 63,
+    "inclusion": 2.03,
+    "read": "below average",
+    "blend": 0.57,
+    "why": "One of the weakest Reach cards here. Reach is this deck's highest stat, so it can spare it; the swaps push Survival or Cards up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Hollowmurk Siege",
+      "why": "card draw; on 23% of Kotis decks on EDHREC (+19% synergy)",
+      "usd": 0.93
+     },
+     {
+      "tier": "Super budget",
+      "card": "Eternal Witness",
+      "why": "protection or recursion: Survival is one of this deck's lowest stats",
+      "usd": 1.93
+     },
+     {
+      "tier": "Medium",
+      "card": "Toski, Bearer of Secrets",
+      "why": "card draw; on 20% of Kotis decks on EDHREC (+15% synergy)",
+      "usd": 7.08
+     },
+     {
+      "tier": "Any cost",
+      "card": "Sword of Feast and Famine",
+      "why": "protection or recursion; on 17% of Kotis decks on EDHREC (+15% synergy)",
+      "usd": 40.18
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Favor of the Overbeing",
+    "value": 1.15,
+    "our_rank": 47,
+    "of": 63,
+    "inclusion": 0.75,
+    "read": "below average",
+    "blend": 0.49,
+    "why": "One of the weakest Reach cards here. Reach is this deck's highest stat, so it can spare it; the swaps push Survival or Cards up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Victimize",
+      "why": "protection or recursion: Survival is one of this deck's lowest stats",
+      "usd": 1.39
+     },
+     {
+      "tier": "Super budget",
+      "card": "Season of Growth",
+      "why": "card draw; on 16% of Kotis decks on EDHREC (+14% synergy)",
+      "usd": 0.25
+     },
+     {
+      "tier": "Medium",
+      "card": "Sword of Wealth and Power",
+      "why": "protection or recursion; on 9% of Kotis decks on EDHREC (+8% synergy)",
+      "usd": 19.83
+     },
+     {
+      "tier": "Any cost",
+      "card": "Rhystic Study",
+      "why": "card draw; on 19% of Kotis decks on EDHREC (+1% synergy)",
+      "usd": 68.27
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Tower Winder",
+    "value": 0.56,
+    "our_rank": 59,
+    "of": 63,
+    "inclusion": 0.74,
+    "read": "okay",
+    "blend": 0.26,
+    "why": "A 2/2 that finds Command Tower; a real ramp piece gets Kotis out faster.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Farseek",
+      "why": "ramp; on 58% of Kotis decks on EDHREC (+13% synergy)",
+      "usd": 0.54
+     },
+     {
+      "tier": "Super budget",
+      "card": "Rampant Growth",
+      "why": "ramp; on 52% of Kotis decks on EDHREC (+16% synergy)",
+      "usd": 0.33
+     },
+     {
+      "tier": "Medium",
+      "card": "Birds of Paradise",
+      "why": "ramp; on 42% of Kotis decks on EDHREC (+12% synergy)",
+      "usd": 8.35
+     },
+     {
+      "tier": "Any cost",
+      "card": "Ancient Cellarspawn",
+      "why": "ramp; on 28% of Kotis decks on EDHREC (+26% synergy)",
+      "usd": 6.71
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Reach, this deck's highest stat (11.0): it has the most to spare. The swaps aim at its lowest stats, Survival (4.0) and Cards (6.0)."
+ },
+ "Primary Directive 2.0": {
+  "repair": [
+   {
+    "card": "Planetary Annihilation",
+    "value": 0.74,
+    "our_rank": 63,
+    "of": 65,
+    "inclusion": 0.8,
+    "read": "okay",
+    "blend": 0.25,
+    "why": "Your land base is safe (the deck runs few lands), but 6 damage kills your mana dorks and Robots too.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Dispatch",
+      "why": "removal; on 53% of Optimus Prime decks on EDHREC (+38% synergy)",
+      "usd": 1.56
+     },
+     {
+      "tier": "Super budget",
+      "card": "Organic Extinction",
+      "why": "a board wipe; on 42% of Optimus Prime decks on EDHREC (+32% synergy)",
+      "usd": 0.3
+     },
+     {
+      "tier": "Medium",
+      "card": "Damning Verdict",
+      "why": "a board wipe; on 30% of Optimus Prime decks on EDHREC (+27% synergy)",
+      "usd": 10.61
+     },
+     {
+      "tier": "Any cost",
+      "card": "Alibou, Ancient Witness",
+      "why": "removal; on 41% of Optimus Prime decks on EDHREC (+33% synergy)",
+      "usd": 0.3
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Rite of Replication",
+    "value": 0.56,
+    "our_rank": 65,
+    "of": 65,
+    "inclusion": 3.32,
+    "read": "below average",
+    "blend": 0.53,
+    "why": "One of the weakest Threats cards here. Threats is this deck's highest stat, so it can spare it; the swaps push Finish or Politics up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Lux Artillery",
+      "why": "a finisher; on 36% of Optimus Prime decks on EDHREC (+29% synergy)",
+      "usd": 0.35
+     },
+     {
+      "tier": "Super budget",
+      "card": "Disrupt Decorum",
+      "why": "politics: Politics is one of this deck's lowest stats",
+      "usd": 0.62
+     },
+     {
+      "tier": "Medium",
+      "card": "Slicer, Hired Muscle",
+      "why": "a finisher; on 32% of Optimus Prime decks on EDHREC (+31% synergy)",
+      "usd": 6.93
+     },
+     {
+      "tier": "Any cost",
+      "card": "Aggravated Assault",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 36.45
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Promise of Loyalty",
+    "value": 1.32,
+    "our_rank": 55,
+    "of": 65,
+    "inclusion": 3.41,
+    "read": "okay",
+    "blend": 0.5,
+    "why": "One of the weakest Threats cards here. Threats is this deck's highest stat, so it can spare it; the swaps push Finish or Politics up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Windborn Muse",
+      "why": "politics: Politics is one of this deck's lowest stats",
+      "usd": 1.22
+     },
+     {
+      "tier": "Super budget",
+      "card": "Bronze Guardian",
+      "why": "a finisher; on 31% of Optimus Prime decks on EDHREC (+29% synergy)",
+      "usd": 1.5
+     },
+     {
+      "tier": "Medium",
+      "card": "Ghostly Prison",
+      "why": "politics: Politics is one of this deck's lowest stats",
+      "usd": 7.12
+     },
+     {
+      "tier": "Any cost",
+      "card": "Purphoros, God of the Forge",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 29.31
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Emry, Lurker of the Loch",
+    "value": 1.28,
+    "our_rank": 57,
+    "of": 65,
+    "inclusion": 4.35,
+    "read": "okay",
+    "blend": 0.58,
+    "why": "Recasts small artifacts from the graveyard; a draw engine helps the counter/copy plan more.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Thopter Spy Network",
+      "why": "card draw and makes bodies; on 39% of Optimus Prime decks on EDHREC (+35% synergy)",
+      "usd": 0.39
+     },
+     {
+      "tier": "Super budget",
+      "card": "Tezzeret's Gambit",
+      "why": "card draw; on 38% of Optimus Prime decks on EDHREC (+26% synergy)",
+      "usd": 0.27
+     },
+     {
+      "tier": "Medium",
+      "card": "Mystic Remora",
+      "why": "cards off their noncreature spells",
+      "usd": 12.71
+     },
+     {
+      "tier": "Any cost",
+      "card": "Goldbug, Humanity's Ally",
+      "why": "card draw; on 31% of Optimus Prime decks on EDHREC (+30% synergy)",
+      "usd": 1.33
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Threats, this deck's highest stat (11.0): it has the most to spare. The swaps aim at its lowest stats, Finish (3.0) and Politics (4.0)."
+ },
+ "Tame Depala": {
+  "repair": [
+   {
+    "card": "Dwarven Recruiter",
+    "value": 1.02,
+    "our_rank": 51,
+    "of": 64,
+    "inclusion": 0.28,
+    "read": "below average",
+    "blend": 0.4,
+    "why": "One of the weakest Consistency cards here. Consistency is this deck's highest stat, so it can spare it; the swaps push Cards or Mana up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Sram, Senior Edificer",
+      "why": "card draw; on 89% of Depala decks on EDHREC (+71% synergy)",
+      "usd": 2.19
+     },
+     {
+      "tier": "Super budget",
+      "card": "Glóin, Dwarf Emissary",
+      "why": "ramp; on 58% of Depala decks on EDHREC (+53% synergy)",
+      "usd": 1.94
+     },
+     {
+      "tier": "Medium",
+      "card": "Scrawling Crawler",
+      "why": "card draw: Cards is one of this deck's lowest stats",
+      "usd": 5.62
+     },
+     {
+      "tier": "Any cost",
+      "card": "Smothering Tithe",
+      "why": "ramp: Mana is one of this deck's lowest stats",
+      "usd": 61.48
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Giott, King of the Dwarves",
+    "value": 1.53,
+    "our_rank": 28,
+    "of": 64,
+    "inclusion": 0.61,
+    "read": "below average",
+    "blend": 0.57,
+    "why": "One of the weakest Consistency cards here. Consistency is this deck's highest stat, so it can spare it; the swaps push Cards or Mana up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Hoard Hauler",
+      "why": "ramp; on 57% of Depala decks on EDHREC (+56% synergy)",
+      "usd": 0.39
+     },
+     {
+      "tier": "Super budget",
+      "card": "Smuggler's Copter",
+      "why": "card draw; on 68% of Depala decks on EDHREC (+67% synergy)",
+      "usd": 1.59
+     },
+     {
+      "tier": "Medium",
+      "card": "Gimli of the Glittering Caves",
+      "why": "ramp; on 14% of Depala decks on EDHREC (+10% synergy)",
+      "usd": 11.97
+     },
+     {
+      "tier": "Any cost",
+      "card": "Esper Sentinel",
+      "why": "card draw: Cards is one of this deck's lowest stats",
+      "usd": 52.23
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Mask of Memory",
+    "value": 1.61,
+    "our_rank": 24,
+    "of": 64,
+    "inclusion": 1.52,
+    "read": "below average",
+    "blend": 0.68,
+    "why": "One of the weakest Consistency cards here. Consistency is this deck's highest stat, so it can spare it; the swaps push Cards or Mana up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Mighty Servant of Leuk-o",
+      "why": "card draw; on 55% of Depala decks on EDHREC (+54% synergy)",
+      "usd": 0.38
+     },
+     {
+      "tier": "Super budget",
+      "card": "Aerial Surveyor",
+      "why": "ramp; on 52% of Depala decks on EDHREC (+51% synergy)",
+      "usd": 1.26
+     },
+     {
+      "tier": "Medium",
+      "card": "Caretaker's Talent",
+      "why": "card draw: Cards is one of this deck's lowest stats",
+      "usd": 12.31
+     },
+     {
+      "tier": "Any cost",
+      "card": "Jeska's Will",
+      "why": "ramp: Mana is one of this deck's lowest stats",
+      "usd": 39.25
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Air Response Unit",
+    "value": 0.82,
+    "our_rank": 56,
+    "of": 64,
+    "inclusion": 0.07,
+    "read": "okay",
+    "blend": 0.24,
+    "why": "A 3/3 flying vehicle; ramp helps the deck more.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Foundry Inspector",
+      "why": "ramp; on 48% of Depala decks on EDHREC (+39% synergy)",
+      "usd": 0.39
+     },
+     {
+      "tier": "Super budget",
+      "card": "Boros Signet",
+      "why": "ramp; on 53% of Depala decks on EDHREC (+6% synergy)",
+      "usd": 0.69
+     },
+     {
+      "tier": "Medium",
+      "card": "Moonshaker Cavalry",
+      "why": "team flying and +X/+X",
+      "usd": 9.68
+     },
+     {
+      "tier": "Any cost",
+      "card": "Stoic Farmer",
+      "why": "ramp; on 36% of Depala decks on EDHREC (+36% synergy)",
+      "usd": 0.36
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Consistency, this deck's highest stat (10.0): it has the most to spare. The swaps aim at its lowest stats, Cards (3.0) and Mana (4.0)."
+ },
+ "Narset, Enlightened Master": {
+  "repair": [
+   {
+    "card": "The Royal Scions",
+    "value": 0.75,
+    "our_rank": 54,
+    "of": 63,
+    "inclusion": 0.4,
+    "read": "below average",
+    "blend": 0.4,
+    "why": "One of the weakest Consistency cards here. Consistency is this deck's highest stat, so it can spare it; the swaps push Threats or Mana up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Shark Typhoon",
+      "why": "a big threat or token maker; on 23% of Narset decks on EDHREC (+20% synergy)",
+      "usd": 0.34
+     },
+     {
+      "tier": "Super budget",
+      "card": "Izzet Signet",
+      "why": "ramp; on 54% of Narset decks on EDHREC (+25% synergy)",
+      "usd": 0.3
+     },
+     {
+      "tier": "Medium",
+      "card": "Ral, Crackling Wit",
+      "why": "a big threat or token maker; on 7% of Narset decks on EDHREC (+4% synergy)",
+      "usd": 11.31
+     },
+     {
+      "tier": "Any cost",
+      "card": "Smothering Tithe",
+      "why": "ramp; on 33% of Narset decks on EDHREC (+16% synergy)",
+      "usd": 61.48
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Jeskai Ascendancy",
+    "value": 1.88,
+    "our_rank": 9,
+    "of": 63,
+    "inclusion": 5.2,
+    "read": "below average",
+    "blend": 0.83,
+    "why": "One of the weakest Consistency cards here. Consistency is this deck's highest stat, so it can spare it; the swaps push Threats or Mana up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Azorius Signet",
+      "why": "ramp; on 53% of Narset decks on EDHREC (+25% synergy)",
+      "usd": 0.3
+     },
+     {
+      "tier": "Super budget",
+      "card": "Windcrag Siege",
+      "why": "a big threat or token maker; on 13% of Narset decks on EDHREC (+8% synergy)",
+      "usd": 0.33
+     },
+     {
+      "tier": "Medium",
+      "card": "Rite of Flame",
+      "why": "ramp; on 9% of Narset decks on EDHREC (+6% synergy)",
+      "usd": 6.02
+     },
+     {
+      "tier": "Any cost",
+      "card": "Ancient Copper Dragon",
+      "why": "a big threat or token maker: Threats is one of this deck's lowest stats",
+      "usd": 128.54
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Combat Celebrant",
+    "value": 0.62,
+    "our_rank": 57,
+    "of": 63,
+    "inclusion": 2.99,
+    "read": "okay",
+    "blend": 0.55,
+    "why": "4/1 that only gives an extra combat if it survives; fragile.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Seize the Day",
+      "why": "an extra combat with flashback",
+      "usd": 1.93
+     },
+     {
+      "tier": "Super budget",
+      "card": "Moraug, Fury of Akoum",
+      "why": "extra combat on landfall",
+      "usd": 2.11
+     },
+     {
+      "tier": "Medium",
+      "card": "Aurelia, the Warleader",
+      "why": "an extra combat on attack",
+      "usd": 4.86
+     },
+     {
+      "tier": "Any cost",
+      "card": "Hellkite Charger",
+      "why": "flying extra combats",
+      "usd": 3.44
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Clash of Titans",
+    "value": 0.41,
+    "our_rank": 59,
+    "of": 63,
+    "inclusion": 0.04,
+    "read": "okay",
+    "blend": 0.3,
+    "why": "5-mana fight; your creatures are few and small.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Lightning Helix",
+      "why": "kill and life",
+      "usd": 0.32
+     },
+     {
+      "tier": "Super budget",
+      "card": "Chaos Warp",
+      "why": "answers anything",
+      "usd": 0.63
+     },
+     {
+      "tier": "Medium",
+      "card": "Generous Gift",
+      "why": "destroy any permanent",
+      "usd": 1.94
+     },
+     {
+      "tier": "Any cost",
+      "card": "Teferi's Protection",
+      "why": "saves Narset from anything",
+      "usd": 47.1
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Interaction is this deck's highest stat (9.0), but the pod is short on removal and politics, so most cuts come from Consistency, its next highest (8.0). "
+ },
+ "Life Swappin' Bounty Poppin'": {
+  "repair": [
+   {
+    "card": "Tallyman of Nurgle",
+    "value": 1.64,
+    "our_rank": 26,
+    "of": 64,
+    "inclusion": 0.14,
+    "read": "okay",
+    "blend": 0.33,
+    "why": "A 2/3 lifelinker that draws sometimes; the deck already draws a ton (Cards 11) and needs defense.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Archangel of Tithes",
+      "why": "taxes attacks on you",
+      "usd": 2.08
+     },
+     {
+      "tier": "Super budget",
+      "card": "Athreos, Shroud-Veiled",
+      "why": "indestructible; makes their dead creatures come back to you",
+      "usd": 1.23
+     },
+     {
+      "tier": "Medium",
+      "card": "Sphere of Safety",
+      "why": "taxes every attack on you for each enchantment you have",
+      "usd": 4.02
+     },
+     {
+      "tier": "Any cost",
+      "card": "Sheoldred, the Apocalypse",
+      "why": "drains them on every draw and heals you on yours",
+      "usd": 102.0
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Read the Bones",
+    "value": 1.04,
+    "our_rank": 49,
+    "of": 64,
+    "inclusion": 5.09,
+    "read": "okay",
+    "blend": 0.63,
+    "why": "Fine draw, but Cards is already maxed and Survival/Threats are the weak spots.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Wall of Omens",
+      "why": "a blocker that replaces itself",
+      "usd": 0.32
+     },
+     {
+      "tier": "Super budget",
+      "card": "Breena, the Demagogue",
+      "why": "a deal: they draw for attacking others, you get counters",
+      "usd": 0.78
+     },
+     {
+      "tier": "Medium",
+      "card": "Flawless Maneuver",
+      "why": "free team indestructible",
+      "usd": 7.71
+     },
+     {
+      "tier": "Any cost",
+      "card": "The One Ring",
+      "why": "a turn of protection, then a growing card engine",
+      "usd": 107.55
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Night's Whisper",
+    "value": 1.23,
+    "our_rank": 43,
+    "of": 64,
+    "inclusion": 10.07,
+    "read": "okay",
+    "blend": 0.67,
+    "why": "Same as Read the Bones: the deck's draw is covered, its life total isn't.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Disrupt Decorum",
+      "why": "goads every opposing creature: they fight each other instead of you",
+      "usd": 1.0
+     },
+     {
+      "tier": "Super budget",
+      "card": "Tenuous Truce",
+      "why": "a peace deal that draws both of you cards",
+      "usd": 0.39
+     },
+     {
+      "tier": "Medium",
+      "card": "Wedding Ring",
+      "why": "cards for you whenever they draw extra",
+      "usd": 11.14
+     },
+     {
+      "tier": "Any cost",
+      "card": "Karazikar, the Eye Tyrant",
+      "why": "goads anyone who attacks: they hit each other",
+      "usd": 11.91
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Knight of Dusk's Shadow",
+    "value": 0.78,
+    "our_rank": 59,
+    "of": 64,
+    "inclusion": 0.23,
+    "read": "below average",
+    "blend": 0.1,
+    "why": "A 2/2 menace in a deck that wants to stay alive; Survival is 1, so this slot should protect you.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Orzhov Advokist",
+      "why": "opponents get counters for not attacking you (a deal that protects your life total)",
+      "usd": 0.31
+     },
+     {
+      "tier": "Super budget",
+      "card": "Windborn Muse",
+      "why": "taxes every attack on you",
+      "usd": 0.96
+     },
+     {
+      "tier": "Medium",
+      "card": "Kambal, Consul of Allocation",
+      "why": "punishes their noncreature spells and keeps your life up",
+      "usd": 10.49
+     },
+     {
+      "tier": "Any cost",
+      "card": "Teferi's Protection",
+      "why": "saves your board and life for a whole turn",
+      "usd": 48.02
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Cards, this deck's highest stat (11.0): it has the most to spare. The swaps aim at its lowest stats, Survival (1.0) and Threats (2.0)."
+ },
+ "Double Dragons": {
+  "repair": [
+   {
+    "card": "Dragon Tempest",
+    "value": 1.38,
+    "our_rank": 47,
+    "of": 64,
+    "inclusion": 3.42,
+    "read": "below average",
+    "blend": 0.62,
+    "why": "One of the weakest Reach cards here. Reach is this deck's highest stat, so it can spare it; the swaps push Survival or Cards up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Garruk's Uprising",
+      "why": "card draw; on 72% of Miirym decks on EDHREC (+44% synergy)",
+      "usd": 0.55
+     },
+     {
+      "tier": "Super budget",
+      "card": "Harmonize",
+      "why": "draw three",
+      "usd": 0.16
+     },
+     {
+      "tier": "Medium",
+      "card": "Beast Whisperer",
+      "why": "every creature spell draws",
+      "usd": 5.41
+     },
+     {
+      "tier": "Any cost",
+      "card": "Ancient Silver Dragon",
+      "why": "card draw; on 38% of Miirym decks on EDHREC (+32% synergy)",
+      "usd": 43.82
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Juvenile Mist Dragon",
+    "value": 1.71,
+    "our_rank": 34,
+    "of": 64,
+    "inclusion": 0.1,
+    "read": "okay",
+    "blend": 0.36,
+    "why": "One of the weakest Reach cards here. Reach is this deck's highest stat, so it can spare it; the swaps push Survival or Cards up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Fact or Fiction",
+      "why": "instant card advantage",
+      "usd": 0.29
+     },
+     {
+      "tier": "Super budget",
+      "card": "Mulldrifter",
+      "why": "a flier that draws two",
+      "usd": 0.38
+     },
+     {
+      "tier": "Medium",
+      "card": "Rishkar's Expertise",
+      "why": "draw equal to your biggest creature's power",
+      "usd": 4.93
+     },
+     {
+      "tier": "Any cost",
+      "card": "Thought Monitor",
+      "why": "an artifact that draws two",
+      "usd": 0.34
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Lozhan, Dragons' Legacy",
+    "value": 2.0,
+    "our_rank": 23,
+    "of": 64,
+    "inclusion": 1.49,
+    "read": "below average",
+    "blend": 0.68,
+    "why": "One of the weakest Reach cards here. Reach is this deck's highest stat, so it can spare it; the swaps push Survival or Cards up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Tireless Tracker",
+      "why": "Clues on every land drop",
+      "usd": 0.21
+     },
+     {
+      "tier": "Super budget",
+      "card": "Mask of Memory",
+      "why": "draws two every hit",
+      "usd": 0.39
+     },
+     {
+      "tier": "Medium",
+      "card": "Kindred Discovery",
+      "why": "draw on every creature of your type",
+      "usd": 6.12
+     },
+     {
+      "tier": "Any cost",
+      "card": "Rogue's Gloves",
+      "why": "a card every hit",
+      "usd": 0.47
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Master Biomancer",
+    "value": 1.1,
+    "our_rank": 57,
+    "of": 64,
+    "inclusion": 2.26,
+    "read": "okay",
+    "blend": 0.53,
+    "why": "Counters are nice, but the deck's weak spot is running out of Dragons to cast.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Commander's Sphere",
+      "why": "a rock that cashes in for a card",
+      "usd": 0.78
+     },
+     {
+      "tier": "Super budget",
+      "card": "Mind Stone",
+      "why": "a rock that cashes in for a card",
+      "usd": 0.2
+     },
+     {
+      "tier": "Medium",
+      "card": "Mystic Remora",
+      "why": "cards off their noncreature spells",
+      "usd": 12.71
+     },
+     {
+      "tier": "Any cost",
+      "card": "Curiosity",
+      "why": "a card every hit",
+      "usd": 1.23
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Reach, this deck's highest stat (11.0): it has the most to spare. The swaps aim at its lowest stats, Survival (2.0) and Cards (3.0)."
+ },
+ "The Last of Us": {
+  "repair": [
+   {
+    "card": "Arnyn, Deathbloom Botanist",
+    "value": 0.81,
+    "our_rank": 61,
+    "of": 61,
+    "inclusion": 0.88,
+    "read": "okay",
+    "blend": 0.34,
+    "why": "One of the weakest Reach cards here. Reach is this deck's highest stat, so it can spare it; the swaps push Finish or Consistency up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Syr Konrad, the Grim",
+      "why": "a finisher; on 15% of Ellie decks on EDHREC (+6% synergy)",
+      "usd": 1.37
+     },
+     {
+      "tier": "Super budget",
+      "card": "Ophiomancer",
+      "why": "a big threat or token maker; on 64% of Ellie decks on EDHREC (+60% synergy)",
+      "usd": 1.42
+     },
+     {
+      "tier": "Medium",
+      "card": "Gisa, the Hellraiser",
+      "why": "a finisher; on 28% of Ellie decks on EDHREC (+28% synergy)",
+      "usd": 7.37
+     },
+     {
+      "tier": "Any cost",
+      "card": "Bitterblossom",
+      "why": "a big threat or token maker; on 34% of Ellie decks on EDHREC (+31% synergy)",
+      "usd": 32.78
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Vindictive Vampire",
+    "value": 1.01,
+    "our_rank": 53,
+    "of": 61,
+    "inclusion": 0.68,
+    "read": "good",
+    "blend": 0.43,
+    "why": "One of the weakest Reach cards here. Reach is this deck's highest stat, so it can spare it; the swaps push Finish or Consistency up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Beledros Witherbloom",
+      "why": "a big threat or token maker; on 44% of Ellie decks on EDHREC (+41% synergy)",
+      "usd": 1.44
+     },
+     {
+      "tier": "Super budget",
+      "card": "Patchwork Banner",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 2.37
+     },
+     {
+      "tier": "Medium",
+      "card": "Black Market Connections",
+      "why": "a big threat or token maker; on 21% of Ellie decks on EDHREC (+13% synergy)",
+      "usd": 15.34
+     },
+     {
+      "tier": "Any cost",
+      "card": "Aggravated Assault",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 36.45
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Venerated Stormsinger",
+    "value": 1.01,
+    "our_rank": 54,
+    "of": 61,
+    "inclusion": 0.64,
+    "read": "good",
+    "blend": 0.43,
+    "why": "One of the weakest Reach cards here. Reach is this deck's highest stat, so it can spare it; the swaps push Finish or Consistency up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Guttersnipe",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 0.85
+     },
+     {
+      "tier": "Super budget",
+      "card": "Awakening Zone",
+      "why": "a big threat or token maker; on 34% of Ellie decks on EDHREC (+30% synergy)",
+      "usd": 0.43
+     },
+     {
+      "tier": "Medium",
+      "card": "Bitterbloom Bearer",
+      "why": "a big threat or token maker; on 18% of Ellie decks on EDHREC (+17% synergy)",
+      "usd": 13.54
+     },
+     {
+      "tier": "Any cost",
+      "card": "Sephiroth, Fabled SOLDIER",
+      "why": "a big threat or token maker; on 31% of Ellie decks on EDHREC (+29% synergy)",
+      "usd": 26.86
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Abby, Merciless Soldier",
+    "value": 1.02,
+    "our_rank": 52,
+    "of": 61,
+    "inclusion": 0.2,
+    "read": "okay",
+    "blend": 0.28,
+    "why": "Gives an opponent a 4/4 to get your Fungus Zombies; a drain payoff is safer.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Jadar, Ghoulcaller of Nephalia",
+      "why": "makes bodies; on 41% of Ellie decks on EDHREC (+40% synergy)",
+      "usd": 1.62
+     },
+     {
+      "tier": "Super budget",
+      "card": "Overwhelming Stampede",
+      "why": "team pump and trample",
+      "usd": 1.64
+     },
+     {
+      "tier": "Medium",
+      "card": "Coat of Arms",
+      "why": "creatures grow per shared type",
+      "usd": 11.62
+     },
+     {
+      "tier": "Any cost",
+      "card": "Doubling Season",
+      "why": "makes bodies; on 33% of Ellie decks on EDHREC (+27% synergy)",
+      "usd": 33.17
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Reach, this deck's highest stat (10.0): it has the most to spare. The swaps aim at its lowest stats, Finish (2.0) and Consistency (5.0)."
+ },
+ "Cloud": {
+  "repair": [
+   {
+    "card": "Unfinished Business",
+    "value": 0.85,
+    "our_rank": 53,
+    "of": 62,
+    "inclusion": 0.85,
+    "read": "below average",
+    "blend": 0.47,
+    "why": "One of the weakest Survival cards here. Survival is this deck's highest stat, so it can spare it; the swaps push Threats or Interaction up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Bruenor Battlehammer",
+      "why": "a big threat or token maker; on 26% of Cloud decks on EDHREC (+23% synergy)",
+      "usd": 1.52
+     },
+     {
+      "tier": "Super budget",
+      "card": "Austere Command",
+      "why": "removal; on 50% of Cloud decks on EDHREC (+35% synergy)",
+      "usd": 0.31
+     },
+     {
+      "tier": "Medium",
+      "card": "Kellan, the Fae-Blooded",
+      "why": "a big threat or token maker; on 27% of Cloud decks on EDHREC (+23% synergy)",
+      "usd": 5.99
+     },
+     {
+      "tier": "Any cost",
+      "card": "Sword of Fire and Ice",
+      "why": "removal; on 20% of Cloud decks on EDHREC (+18% synergy)",
+      "usd": 46.18
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Ultimate Magic: Holy",
+    "value": 0.9,
+    "our_rank": 52,
+    "of": 62,
+    "inclusion": 1.6,
+    "read": "below average",
+    "blend": 0.53,
+    "why": "One of the weakest Survival cards here. Survival is this deck's highest stat, so it can spare it; the swaps push Threats or Interaction up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Chaos Warp",
+      "why": "removal; on 49% of Cloud decks on EDHREC (+29% synergy)",
+      "usd": 0.71
+     },
+     {
+      "tier": "Super budget",
+      "card": "Avenger of Zendikar",
+      "why": "a big threat or token maker: Threats is one of this deck's lowest stats",
+      "usd": 0.6
+     },
+     {
+      "tier": "Medium",
+      "card": "Kaldra Compleat",
+      "why": "removal; on 23% of Cloud decks on EDHREC (+21% synergy)",
+      "usd": 9.6
+     },
+     {
+      "tier": "Any cost",
+      "card": "Ancient Copper Dragon",
+      "why": "a big threat or token maker: Threats is one of this deck's lowest stats",
+      "usd": 128.54
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Basilisk Collar",
+    "value": 1.09,
+    "our_rank": 45,
+    "of": 62,
+    "inclusion": 4.09,
+    "read": "below average",
+    "blend": 0.63,
+    "why": "One of the weakest Survival cards here. Survival is this deck's highest stat, so it can spare it; the swaps push Threats or Interaction up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Scute Swarm",
+      "why": "a big threat or token maker: Threats is one of this deck's lowest stats",
+      "usd": 2.17
+     },
+     {
+      "tier": "Super budget",
+      "card": "Swords to Plowshares",
+      "why": "removal: Interaction is one of this deck's lowest stats",
+      "usd": 1.13
+     },
+     {
+      "tier": "Medium",
+      "card": "Fighter Class",
+      "why": "removal; on 24% of Cloud decks on EDHREC (+22% synergy)",
+      "usd": 9.17
+     },
+     {
+      "tier": "Any cost",
+      "card": "Terror of the Peaks",
+      "why": "removal: Interaction is one of this deck's lowest stats",
+      "usd": 32.09
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Cartographer's Survey",
+    "value": 0.75,
+    "our_rank": 57,
+    "of": 62,
+    "inclusion": 0.12,
+    "read": "okay",
+    "blend": 0.33,
+    "why": "4 mana for two tapped lands; slow ramp next to the rocks.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Rampant Growth",
+      "why": "2-mana ramp",
+      "usd": 0.31
+     },
+     {
+      "tier": "Super budget",
+      "card": "Wayfarer's Bauble",
+      "why": "colorless ramp",
+      "usd": 0.32
+     },
+     {
+      "tier": "Medium",
+      "card": "Three Visits",
+      "why": "2-mana dual into play",
+      "usd": 5.05
+     },
+     {
+      "tier": "Any cost",
+      "card": "Jeweled Lotus",
+      "why": "a free turn-3 Cloud",
+      "usd": 39.84
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Survival, this deck's highest stat (9.0): it has the most to spare. The swaps aim at its lowest stats, Threats (4.0) and Interaction (4.0)."
+ },
+ "Dice Boys Casino": {
+  "repair": [
+   {
+    "card": "Lobelia Sackville-Baggins",
+    "value": 1.7,
+    "our_rank": 40,
+    "of": 63,
+    "inclusion": 0.4,
+    "read": "okay",
+    "blend": 0.48,
+    "why": "Needs opposing creatures dying to make Treasure; a steady Treasure maker helps more.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Jan Jansen, Chaos Crafter",
+      "why": "ramp and makes bodies; on 70% of Mr. House decks on EDHREC (+63% synergy)",
+      "usd": 0.47
+     },
+     {
+      "tier": "Super budget",
+      "card": "Crime Novelist",
+      "why": "ramp; on 41% of Mr. House decks on EDHREC (+37% synergy)",
+      "usd": 2.15
+     },
+     {
+      "tier": "Medium",
+      "card": "Sword of Hours",
+      "why": "a key piece for this commander; on 40% of Mr. House decks on EDHREC (+38% synergy)",
+      "usd": 4.63
+     },
+     {
+      "tier": "Any cost",
+      "card": "Fellwar Stone",
+      "why": "a 2-mana rock that fixes",
+      "usd": 0.88
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Rain of Riches",
+    "value": 1.33,
+    "our_rank": 52,
+    "of": 63,
+    "inclusion": 2.1,
+    "read": "below average",
+    "blend": 0.55,
+    "why": "One of the weakest Mana cards here. Mana is this deck's highest stat, so it can spare it; the swaps push Finish or Cards up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Reckless Fireweaver",
+      "why": "a finisher; on 57% of Mr. House decks on EDHREC (+51% synergy)",
+      "usd": 0.39
+     },
+     {
+      "tier": "Super budget",
+      "card": "Deadly Dispute",
+      "why": "card draw; on 54% of Mr. House decks on EDHREC (+31% synergy)",
+      "usd": 0.39
+     },
+     {
+      "tier": "Medium",
+      "card": "Magda, Brazen Outlaw",
+      "why": "a finisher; on 26% of Mr. House decks on EDHREC (+21% synergy)",
+      "usd": 6.58
+     },
+     {
+      "tier": "Any cost",
+      "card": "Esper Sentinel",
+      "why": "card draw: Cards is one of this deck's lowest stats",
+      "usd": 52.23
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Xorn",
+    "value": 1.33,
+    "our_rank": 53,
+    "of": 63,
+    "inclusion": 3.3,
+    "read": "below average",
+    "blend": 0.58,
+    "why": "One of the weakest Mana cards here. Mana is this deck's highest stat, so it can spare it; the swaps push Finish or Cards up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Belladonna Took",
+      "why": "card draw; on 12% of Mr. House decks on EDHREC (+8% synergy)",
+      "usd": 2.29
+     },
+     {
+      "tier": "Super budget",
+      "card": "Iron Mastiff",
+      "why": "a finisher; on 58% of Mr. House decks on EDHREC (+54% synergy)",
+      "usd": 0.27
+     },
+     {
+      "tier": "Medium",
+      "card": "Caretaker's Talent",
+      "why": "card draw; on 18% of Mr. House decks on EDHREC (+13% synergy)",
+      "usd": 12.31
+     },
+     {
+      "tier": "Any cost",
+      "card": "Aggravated Assault",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 36.45
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Inspiring Leader",
+    "value": 1.59,
+    "our_rank": 43,
+    "of": 63,
+    "inclusion": 1.2,
+    "read": "okay",
+    "blend": 0.56,
+    "why": "A background that only pumps tokens your commander gives; small here.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Mirkwood Bats",
+      "why": "a finisher and makes bodies; on 68% of Mr. House decks on EDHREC (+52% synergy)",
+      "usd": 1.42
+     },
+     {
+      "tier": "Super budget",
+      "card": "Brazen Dwarf",
+      "why": "a finisher; on 62% of Mr. House decks on EDHREC (+59% synergy)",
+      "usd": 0.23
+     },
+     {
+      "tier": "Medium",
+      "card": "Clown Car",
+      "why": "makes bodies; on 55% of Mr. House decks on EDHREC (+52% synergy)",
+      "usd": 11.34
+     },
+     {
+      "tier": "Any cost",
+      "card": "Luck Bobblehead",
+      "why": "ramp and a finisher; on 50% of Mr. House decks on EDHREC (+46% synergy)",
+      "usd": 4.58
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Mana, this deck's highest stat (15.0): it has the most to spare. The swaps aim at its lowest stats, Finish (2.0) and Cards (3.0)."
+ },
+ "Master Splinter": {
+  "repair": [
+   {
+    "card": "Executioner's Hood",
+    "value": 1.16,
+    "our_rank": 40,
+    "of": 61,
+    "inclusion": 0.04,
+    "read": "okay",
+    "blend": 0.39,
+    "why": "Intimidate equipment; Splinter already makes Ninjas unblockable.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Arcane Signet",
+      "why": "2-mana any-color rock",
+      "usd": 0.56
+     },
+     {
+      "tier": "Super budget",
+      "card": "Talisman of Dominance",
+      "why": "2-mana U/B rock",
+      "usd": 0.83
+     },
+     {
+      "tier": "Medium",
+      "card": "Fellwar Stone",
+      "why": "2-mana rock",
+      "usd": 2.64
+     },
+     {
+      "tier": "Any cost",
+      "card": "Rhystic Study",
+      "why": "draws all game",
+      "usd": 67.49
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Sanguine Bond",
+    "value": 0.74,
+    "our_rank": 49,
+    "of": 61,
+    "inclusion": 5.01,
+    "read": "below average",
+    "blend": 0.61,
+    "why": "One of the weakest Reach cards here. Reach is this deck's highest stat, so it can spare it; the swaps push Threats or Finish up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Kaito, Cunning Infiltrator",
+      "why": "a big threat or token maker; on 35% of Splinter decks on EDHREC (+34% synergy)",
+      "usd": 2
+     },
+     {
+      "tier": "Super budget",
+      "card": "Ninja Teen",
+      "why": "a finisher; on 70% of Splinter decks on EDHREC (+68% synergy)",
+      "usd": 1.5
+     },
+     {
+      "tier": "Medium",
+      "card": "Ink-Eyes, Servant of Oni",
+      "why": "a big threat or token maker; on 62% of Splinter decks on EDHREC (+60% synergy)",
+      "usd": 11.77
+     },
+     {
+      "tier": "Any cost",
+      "card": "Chronicle of Victory",
+      "why": "a finisher; on 12% of Splinter decks on EDHREC (+11% synergy)",
+      "usd": 21.92
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Ukkima, Stalking Shadow",
+    "value": 1.17,
+    "our_rank": 39,
+    "of": 61,
+    "inclusion": 0.49,
+    "read": "below average",
+    "blend": 0.49,
+    "why": "One of the weakest Reach cards here. Reach is this deck's highest stat, so it can spare it; the swaps push Threats or Finish up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Splinter, Hamato Yoshi",
+      "why": "a finisher; on 70% of Splinter decks on EDHREC (+68% synergy)",
+      "usd": 0.27
+     },
+     {
+      "tier": "Super budget",
+      "card": "Patchwork Banner",
+      "why": "a big threat or token maker; on 23% of Splinter decks on EDHREC (+18% synergy)",
+      "usd": 2.37
+     },
+     {
+      "tier": "Medium",
+      "card": "Kaito, Bane of Nightmares",
+      "why": "a finisher; on 57% of Splinter decks on EDHREC (+56% synergy)",
+      "usd": 9.06
+     },
+     {
+      "tier": "Any cost",
+      "card": "Bitterblossom",
+      "why": "a big threat or token maker: Threats is one of this deck's lowest stats",
+      "usd": 32.78
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Vanquish the Horde",
+    "value": 0.32,
+    "our_rank": 60,
+    "of": 61,
+    "inclusion": 3.86,
+    "read": "okay",
+    "blend": 0.54,
+    "why": "An 8-mana wipe in a deck of small creatures.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Fatal Push",
+      "why": "1-mana kill",
+      "usd": 0.88
+     },
+     {
+      "tier": "Super budget",
+      "card": "Anguished Unmaking",
+      "why": "instant exile anything",
+      "usd": 1.26
+     },
+     {
+      "tier": "Medium",
+      "card": "Toxic Deluge",
+      "why": "flexible wipe",
+      "usd": 2.6
+     },
+     {
+      "tier": "Any cost",
+      "card": "Teferi's Protection",
+      "why": "saves your board",
+      "usd": 47.1
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Reach, this deck's highest stat (10.0): it has the most to spare. The swaps aim at its lowest stats, Threats (4.0) and Finish (4.0)."
+ },
+ "Vivi": {
+  "repair": [
+   {
+    "card": "Brainstorm",
+    "value": 1.0,
+    "our_rank": 39,
+    "of": 62,
+    "inclusion": 18.16,
+    "read": "below average",
+    "blend": 0.69,
+    "why": "One of the weakest Consistency cards here. Consistency is this deck's highest stat, so it can spare it; the swaps push Finish or Politics up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Guttersnipe",
+      "why": "a finisher; on 41% of Vivi Ornitier decks on EDHREC (+17% synergy)",
+      "usd": 0.85
+     },
+     {
+      "tier": "Super budget",
+      "card": "Shiny Impetus",
+      "why": "politics: Politics is one of this deck's lowest stats",
+      "usd": 0.29
+     },
+     {
+      "tier": "Medium",
+      "card": "Longshot, Rebel Bowman",
+      "why": "a finisher; on 7% of Vivi Ornitier decks on EDHREC (+3% synergy)",
+      "usd": 9.03
+     },
+     {
+      "tier": "Any cost",
+      "card": "Aggravated Assault",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 36.45
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Opt",
+    "value": 1.0,
+    "our_rank": 40,
+    "of": 62,
+    "inclusion": 9.12,
+    "read": "below average",
+    "blend": 0.68,
+    "why": "One of the weakest Consistency cards here. Consistency is this deck's highest stat, so it can spare it; the swaps push Finish or Politics up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Grenzo, Havoc Raiser",
+      "why": "politics: Politics is one of this deck's lowest stats",
+      "usd": 0.65
+     },
+     {
+      "tier": "Super budget",
+      "card": "Coruscation Mage",
+      "why": "a finisher; on 33% of Vivi Ornitier decks on EDHREC (+15% synergy)",
+      "usd": 1.97
+     },
+     {
+      "tier": "Medium",
+      "card": "Faerie Mastermind",
+      "why": "politics: Politics is one of this deck's lowest stats",
+      "usd": 12.61
+     },
+     {
+      "tier": "Any cost",
+      "card": "Purphoros, God of the Forge",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 29.31
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Tamiyo's Journal",
+    "value": 1.31,
+    "our_rank": 30,
+    "of": 62,
+    "inclusion": 0.62,
+    "read": "below average",
+    "blend": 0.56,
+    "why": "One of the weakest Consistency cards here. Consistency is this deck's highest stat, so it can spare it; the swaps push Finish or Politics up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Ophidian Eye",
+      "why": "draw: a flash Curiosity for Vivi (every hit on an opponent draws); one of the best draw engines this deck can run, much faster than Tamiyo's Journal",
+      "usd": null
+     },
+     {
+      "tier": "Super budget",
+      "card": "Fiery Inscription",
+      "why": "a finisher; on 19% of Vivi Ornitier decks on EDHREC (+10% synergy)",
+      "usd": 0.4
+     },
+     {
+      "tier": "Super budget",
+      "card": "Vengeful Ancestor",
+      "why": "politics: Politics is one of this deck's lowest stats",
+      "usd": 0.64
+     },
+     {
+      "tier": "Medium",
+      "card": "Exalted Flamer of Tzeentch",
+      "why": "a finisher; on 8% of Vivi Ornitier decks on EDHREC (+1% synergy)",
+      "usd": 17.54
+     },
+     {
+      "tier": "Any cost",
+      "card": "Chronicle of Victory",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 21.92
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Lightning Talons",
+    "value": 0.41,
+    "our_rank": 60,
+    "of": 62,
+    "inclusion": 0.03,
+    "read": "okay",
+    "blend": 0.29,
+    "why": "+3/+0 first strike aura: fine, but an aura that dies with Vivi and doesn't draw.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Mirrorshell Crab",
+      "why": "ward 3 creature that also counters",
+      "usd": 0.29
+     },
+     {
+      "tier": "Super budget",
+      "card": "Rogue's Passage",
+      "why": "makes Vivi unblockable from a land slot",
+      "usd": 0.31
+     },
+     {
+      "tier": "Medium",
+      "card": "Kessig Flamebreather",
+      "why": "pings on every noncreature spell",
+      "usd": 2.32
+     },
+     {
+      "tier": "Any cost",
+      "card": "Sword of Fire and Ice",
+      "why": "protection, damage and a card each hit",
+      "usd": 46.54
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Consistency, this deck's highest stat (9.0): it has the most to spare. The swaps aim at its lowest stats, Finish (3.0) and Politics (5.0)."
+ },
+ "Thranduil": {
+  "repair": [
+   {
+    "card": "Through the Forest Gate",
+    "value": 0.75,
+    "our_rank": 61,
+    "of": 67,
+    "inclusion": 2.03,
+    "read": "okay",
+    "blend": 0.52,
+    "why": "Lands and life, but the Elves already make plenty of mana; draw helps more.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Read the Bones",
+      "why": "scry 2, draw 2",
+      "usd": 0.32
+     },
+     {
+      "tier": "Super budget",
+      "card": "Painful Truths",
+      "why": "draw up to three",
+      "usd": 0.27
+     },
+     {
+      "tier": "Medium",
+      "card": "Staff of Domination",
+      "why": "card draw; on 34% of Thranduil decks on EDHREC (+32% synergy)",
+      "usd": 11.6
+     },
+     {
+      "tier": "Any cost",
+      "card": "Harmonize",
+      "why": "draw three",
+      "usd": 0.16
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Tender Wildguide",
+    "value": 1.31,
+    "our_rank": 48,
+    "of": 67,
+    "inclusion": 0.82,
+    "read": "below average",
+    "blend": 0.51,
+    "why": "One of the weakest Mana cards here. Mana is this deck's highest stat, so it can spare it; the swaps push Reach or Finish up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Exsanguinate",
+      "why": "evasion or drain; on 15% of Thranduil decks on EDHREC (+7% synergy)",
+      "usd": 0.47
+     },
+     {
+      "tier": "Super budget",
+      "card": "Morcant's Loyalist",
+      "why": "a finisher; on 19% of Thranduil decks on EDHREC (+14% synergy)",
+      "usd": 0.31
+     },
+     {
+      "tier": "Medium",
+      "card": "Elderfang Venom",
+      "why": "evasion or drain; on 8% of Thranduil decks on EDHREC (+8% synergy)",
+      "usd": 6.01
+     },
+     {
+      "tier": "Any cost",
+      "card": "Chronicle of Victory",
+      "why": "a finisher; on 10% of Thranduil decks on EDHREC (+7% synergy)",
+      "usd": 21.92
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Cultivate",
+    "value": 1.5,
+    "our_rank": 40,
+    "of": 67,
+    "inclusion": 41.38,
+    "read": "below average",
+    "blend": 0.71,
+    "why": "One of the weakest Mana cards here. Mana is this deck's highest stat, so it can spare it; the swaps push Reach or Finish up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Patchwork Banner",
+      "why": "a finisher; on 9% of Thranduil decks on EDHREC (+6% synergy)",
+      "usd": 2.37
+     },
+     {
+      "tier": "Super budget",
+      "card": "My Precious",
+      "why": "evasion or drain; on 8% of Thranduil decks on EDHREC (+6% synergy)",
+      "usd": 1.22
+     },
+     {
+      "tier": "Medium",
+      "card": "Leaf-Crowned Visionary",
+      "why": "a finisher; on 35% of Thranduil decks on EDHREC (+32% synergy)",
+      "usd": 5.67
+     },
+     {
+      "tier": "Any cost",
+      "card": "Torment of Hailfire",
+      "why": "evasion or drain; on 7% of Thranduil decks on EDHREC (+1% synergy)",
+      "usd": 33.97
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Spark Double",
+    "value": 0.52,
+    "our_rank": 67,
+    "of": 67,
+    "inclusion": 6.35,
+    "read": "okay",
+    "blend": 0.55,
+    "why": "Spark Double's copy isn't legendary, so copying an Elf won't trigger Thranduil's draw.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Imperious Perfect",
+      "why": "makes bodies; on 53% of Thranduil decks on EDHREC (+48% synergy)",
+      "usd": 0.69
+     },
+     {
+      "tier": "Super budget",
+      "card": "Bastion of Remembrance",
+      "why": "drains on every death",
+      "usd": 0.27
+     },
+     {
+      "tier": "Medium",
+      "card": "Deathrite Shaman",
+      "why": "removal and ramp; on 37% of Thranduil decks on EDHREC (+20% synergy)",
+      "usd": 4.77
+     },
+     {
+      "tier": "Any cost",
+      "card": "Ezuri, Renegade Leader",
+      "why": "a finisher; on 54% of Thranduil decks on EDHREC (+52% synergy)",
+      "usd": 22.37
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Mana, this deck's highest stat (11.0): it has the most to spare. The swaps aim at its lowest stats, Reach (1.0) and Finish (3.0)."
+ },
+ "Family Matters": {
+  "repair": [
+   {
+    "card": "Plumecreed Mentor",
+    "value": 0.95,
+    "our_rank": 51,
+    "of": 62,
+    "inclusion": 0.3,
+    "read": "okay",
+    "blend": 0.39,
+    "why": "A counter for fliers entering is small; a draw piece helps more (Cards is 5).",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Curiosity",
+      "why": "a card every hit",
+      "usd": 1.23
+     },
+     {
+      "tier": "Super budget",
+      "card": "Rapid Augmenter",
+      "why": "a key piece for this commander; on 53% of Zinnia decks on EDHREC (+50% synergy)",
+      "usd": 0.26
+     },
+     {
+      "tier": "Medium",
+      "card": "Mystic Remora",
+      "why": "cards off every noncreature spell they cast",
+      "usd": 12.71
+     },
+     {
+      "tier": "Any cost",
+      "card": "Rhystic Study",
+      "why": "a card every time an opponent doesn't pay 1",
+      "usd": 67.41
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Kapsho Kitefins",
+    "value": 1.04,
+    "our_rank": 48,
+    "of": 62,
+    "inclusion": 0,
+    "read": "okay",
+    "blend": 0.24,
+    "why": "One of the weakest Reach cards here. Reach is this deck's highest stat, so it can spare it; the swaps push Finish or Survival up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Weftstalker Ardent",
+      "why": "a finisher; on 32% of Zinnia decks on EDHREC (+29% synergy)",
+      "usd": 2.45
+     },
+     {
+      "tier": "Super budget",
+      "card": "Storm of Souls",
+      "why": "protection or recursion; on 48% of Zinnia decks on EDHREC (+46% synergy)",
+      "usd": 0.31
+     },
+     {
+      "tier": "Medium",
+      "card": "Caretaker's Talent",
+      "why": "a finisher; on 32% of Zinnia decks on EDHREC (+28% synergy)",
+      "usd": 12.31
+     },
+     {
+      "tier": "Any cost",
+      "card": "Exalted Sunborn",
+      "why": "protection or recursion; on 38% of Zinnia decks on EDHREC (+34% synergy)",
+      "usd": 23.87
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Molten Gatekeeper",
+    "value": 1.09,
+    "our_rank": 46,
+    "of": 62,
+    "inclusion": 2.4,
+    "read": "below average",
+    "blend": 0.59,
+    "why": "One of the weakest Reach cards here. Reach is this deck's highest stat, so it can spare it; the swaps push Finish or Survival up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Rootborn Defenses",
+      "why": "protection or recursion; on 26% of Zinnia decks on EDHREC (+24% synergy)",
+      "usd": 0.22
+     },
+     {
+      "tier": "Super budget",
+      "card": "Combat Celebrant",
+      "why": "a finisher; on 33% of Zinnia decks on EDHREC (+25% synergy)",
+      "usd": 0.33
+     },
+     {
+      "tier": "Medium",
+      "card": "Dawn's Truce",
+      "why": "protection or recursion; on 18% of Zinnia decks on EDHREC (+12% synergy)",
+      "usd": 8.47
+     },
+     {
+      "tier": "Any cost",
+      "card": "Purphoros, God of the Forge",
+      "why": "a finisher; on 16% of Zinnia decks on EDHREC (+12% synergy)",
+      "usd": 29.31
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Illusory Ambusher",
+    "value": 1.0,
+    "our_rank": 50,
+    "of": 62,
+    "inclusion": 0.2,
+    "read": "okay",
+    "blend": 0.29,
+    "why": "Draws when it takes damage; situational.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Thought Monitor",
+      "why": "an artifact that draws two",
+      "usd": 0.34
+     },
+     {
+      "tier": "Super budget",
+      "card": "Commander's Sphere",
+      "why": "a rock that cashes in for a card",
+      "usd": 0.78
+     },
+     {
+      "tier": "Medium",
+      "card": "Farewell",
+      "why": "pick what gets exiled; keep your side",
+      "usd": 5.78
+     },
+     {
+      "tier": "Any cost",
+      "card": "Welcoming Vampire",
+      "why": "card draw; on 40% of Zinnia decks on EDHREC (+37% synergy)",
+      "usd": 2.78
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Interaction is this deck's highest stat (11.0), but the pod is short on removal and politics, so most cuts come from Reach, its next highest (9.0). "
+ },
+ "House on Haunted Hill": {
+  "repair": [
+   {
+    "card": "Cramped Vents // Access Maze",
+    "value": 1.05,
+    "our_rank": 53,
+    "of": 62,
+    "inclusion": 0.35,
+    "read": "good",
+    "blend": 0.39,
+    "why": "One of the weakest Mana cards here. Mana is this deck's highest stat, so it can spare it; the swaps push Finish or Reach up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Patchwork Banner",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 2.37
+     },
+     {
+      "tier": "Super budget",
+      "card": "Balemurk Leech",
+      "why": "evasion or drain; on 38% of Marina Vendrell decks on EDHREC (+38% synergy)",
+      "usd": 0.27
+     },
+     {
+      "tier": "Medium",
+      "card": "Akroma's Will",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 17.55
+     },
+     {
+      "tier": "Any cost",
+      "card": "The Meathook Massacre",
+      "why": "evasion or drain: Reach is one of this deck's lowest stats",
+      "usd": 26.48
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Crack Open",
+    "value": 1.06,
+    "our_rank": 52,
+    "of": 62,
+    "inclusion": 0.3,
+    "read": "below average",
+    "blend": 0.39,
+    "why": "One of the weakest Mana cards here. Mana is this deck's highest stat, so it can spare it; the swaps push Finish or Reach up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Silent Hallcreeper",
+      "why": "evasion or drain; on 13% of Marina Vendrell decks on EDHREC (+13% synergy)",
+      "usd": 0.74
+     },
+     {
+      "tier": "Super budget",
+      "card": "Syr Konrad, the Grim",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 1.37
+     },
+     {
+      "tier": "Medium",
+      "card": "Bolas's Citadel",
+      "why": "evasion or drain: Reach is one of this deck's lowest stats",
+      "usd": 16.35
+     },
+     {
+      "tier": "Any cost",
+      "card": "Aggravated Assault",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 36.45
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Scuttlemutt",
+    "value": 1.25,
+    "our_rank": 47,
+    "of": 62,
+    "inclusion": 0.16,
+    "read": "below average",
+    "blend": 0.38,
+    "why": "One of the weakest Mana cards here. Mana is this deck's highest stat, so it can spare it; the swaps push Finish or Reach up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Guttersnipe",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 0.85
+     },
+     {
+      "tier": "Super budget",
+      "card": "Soaring Lightbringer",
+      "why": "evasion or drain; on 16% of Marina Vendrell decks on EDHREC (+15% synergy)",
+      "usd": 1.16
+     },
+     {
+      "tier": "Medium",
+      "card": "Brotherhood Regalia",
+      "why": "evasion or drain: Reach is one of this deck's lowest stats",
+      "usd": 10.64
+     },
+     {
+      "tier": "Any cost",
+      "card": "Elspeth, Storm Slayer",
+      "why": "evasion or drain: Reach is one of this deck's lowest stats",
+      "usd": 51.45
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Polluted Cistern // Dim Oubliette",
+    "value": 0.72,
+    "our_rank": 58,
+    "of": 62,
+    "inclusion": 0.43,
+    "read": "okay",
+    "blend": 0.22,
+    "why": "Self-mill drains are slow, and the reanimate door is narrow in this deck.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Painter's Studio // Defaced Gallery",
+      "why": "card draw and a finisher; on 41% of Marina Vendrell decks on EDHREC (+40% synergy)",
+      "usd": 0.19
+     },
+     {
+      "tier": "Super budget",
+      "card": "Surgical Suite // Hospital Room",
+      "why": "recursion; on 53% of Marina Vendrell decks on EDHREC (+52% synergy)",
+      "usd": 0.24
+     },
+     {
+      "tier": "Medium",
+      "card": "Black Market Connections",
+      "why": "cards, Treasure or tokens every turn",
+      "usd": 13.08
+     },
+     {
+      "tier": "Any cost",
+      "card": "Phyrexian Arena",
+      "why": "an extra card every upkeep",
+      "usd": 3.06
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Mana, this deck's highest stat (12.0): it has the most to spare. The swaps aim at its lowest stats, Finish (2.0) and Reach (2.0)."
+ },
+ "Ominous Weather": {
+  "repair": [
+   {
+    "card": "Embodiment of Spring",
+    "value": 0.94,
+    "our_rank": 47,
+    "of": 60,
+    "inclusion": 0.18,
+    "read": "below average",
+    "blend": 0.38,
+    "why": "One of the weakest Mana cards here. Mana is this deck's highest stat, so it can spare it; the swaps push Survival or Finish up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Tatyova, Benthic Druid",
+      "why": "protection or recursion; on 18% of Isu the Abominable decks on EDHREC (+11% synergy)",
+      "usd": 0.31
+     },
+     {
+      "tier": "Super budget",
+      "card": "Patchwork Banner",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 2.37
+     },
+     {
+      "tier": "Medium",
+      "card": "Heroic Intervention",
+      "why": "protection or recursion: Survival is one of this deck's lowest stats",
+      "usd": 7.96
+     },
+     {
+      "tier": "Any cost",
+      "card": "Chronicle of Victory",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 21.92
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Thought Vessel",
+    "value": 1.3,
+    "our_rank": 42,
+    "of": 60,
+    "inclusion": 16.99,
+    "read": "below average",
+    "blend": 0.67,
+    "why": "One of the weakest Mana cards here. Mana is this deck's highest stat, so it can spare it; the swaps push Survival or Finish up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Intangible Virtue",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 0.32
+     },
+     {
+      "tier": "Super budget",
+      "card": "Conduit of Worlds",
+      "why": "protection or recursion; on 9% of Isu the Abominable decks on EDHREC (+8% synergy)",
+      "usd": 1.31
+     },
+     {
+      "tier": "Medium",
+      "card": "Akroma's Will",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 17.55
+     },
+     {
+      "tier": "Any cost",
+      "card": "Icetill Explorer",
+      "why": "protection or recursion; on 6% of Isu the Abominable decks on EDHREC (+5% synergy)",
+      "usd": 22.37
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Search for Tomorrow",
+    "value": 1.5,
+    "our_rank": 35,
+    "of": 60,
+    "inclusion": 1.85,
+    "read": "below average",
+    "blend": 0.63,
+    "why": "One of the weakest Mana cards here. Mana is this deck's highest stat, so it can spare it; the swaps push Survival or Finish up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Rancor",
+      "why": "protection or recursion; on 8% of Isu the Abominable decks on EDHREC (+4% synergy)",
+      "usd": 2.02
+     },
+     {
+      "tier": "Super budget",
+      "card": "Eternal Witness",
+      "why": "protection or recursion: Survival is one of this deck's lowest stats",
+      "usd": 1.93
+     },
+     {
+      "tier": "Medium",
+      "card": "Flawless Maneuver",
+      "why": "protection or recursion: Survival is one of this deck's lowest stats",
+      "usd": 7.54
+     },
+     {
+      "tier": "Any cost",
+      "card": "Finale of Devastation",
+      "why": "protection or recursion: Survival is one of this deck's lowest stats",
+      "usd": 30.02
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Urban Evolution",
+    "value": 1.35,
+    "our_rank": 39,
+    "of": 60,
+    "inclusion": 2.97,
+    "read": "okay",
+    "blend": 0.64,
+    "why": "The least on-theme card in the storm: draw 3 and a land, at sorcery speed.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Arcum's Astrolabe",
+      "why": "card draw and ramp; on 68% of Isu the Abominable decks on EDHREC (+68% synergy)",
+      "usd": 0.26
+     },
+     {
+      "tier": "Super budget",
+      "card": "Pilfering Hawk",
+      "why": "card draw; on 68% of Isu the Abominable decks on EDHREC (+67% synergy)",
+      "usd": 0.21
+     },
+     {
+      "tier": "Medium",
+      "card": "Stormchaser's Talent",
+      "why": "an Otter that levels up to return your spells and make more Otters",
+      "usd": 6.35
+     },
+     {
+      "tier": "Any cost",
+      "card": "Rhystic Study",
+      "why": "a card every time an opponent doesn't pay 1",
+      "usd": 67.41
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Mana, this deck's highest stat (9.0): it has the most to spare. The swaps aim at its lowest stats, Survival (2.0) and Finish (3.0)."
+ },
+ "Korvold Eats Everything": {
+  "repair": [
+   {
+    "card": "Wood Elves",
+    "value": 1.12,
+    "our_rank": 46,
+    "of": 64,
+    "inclusion": 4.33,
+    "read": "below average",
+    "blend": 0.64,
+    "why": "One of the weakest Mana cards here. Mana is this deck's highest stat, so it can spare it; the swaps push Finish or Threats up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Patchwork Banner",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 2.37
+     },
+     {
+      "tier": "Super budget",
+      "card": "Scute Swarm",
+      "why": "a big threat or token maker; on 20% of Korvold decks on EDHREC (+7% synergy)",
+      "usd": 2.17
+     },
+     {
+      "tier": "Medium",
+      "card": "Alchemist's Talent",
+      "why": "a finisher; on 8% of Korvold decks on EDHREC (+6% synergy)",
+      "usd": 13.85
+     },
+     {
+      "tier": "Any cost",
+      "card": "Old Gnawbone",
+      "why": "a big threat or token maker; on 27% of Korvold decks on EDHREC (+21% synergy)",
+      "usd": 51.61
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Deathsprout",
+    "value": 1.21,
+    "our_rank": 44,
+    "of": 64,
+    "inclusion": 2.01,
+    "read": "below average",
+    "blend": 0.6,
+    "why": "One of the weakest Mana cards here. Mana is this deck's highest stat, so it can spare it; the swaps push Finish or Threats up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "The Gitrog Monster",
+      "why": "a big threat or token maker: Threats is one of this deck's lowest stats",
+      "usd": 0.55
+     },
+     {
+      "tier": "Super budget",
+      "card": "Syr Konrad, the Grim",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 1.37
+     },
+     {
+      "tier": "Medium",
+      "card": "Black Market Connections",
+      "why": "a big threat or token maker; on 26% of Korvold decks on EDHREC (+18% synergy)",
+      "usd": 15.34
+     },
+     {
+      "tier": "Any cost",
+      "card": "Aggravated Assault",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 36.45
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Golgari Signet",
+    "value": 1.25,
+    "our_rank": 40,
+    "of": 64,
+    "inclusion": 8.78,
+    "read": "below average",
+    "blend": 0.69,
+    "why": "One of the weakest Mana cards here. Mana is this deck's highest stat, so it can spare it; the swaps push Finish or Threats up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Guttersnipe",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 0.85
+     },
+     {
+      "tier": "Super budget",
+      "card": "Etali, Primal Storm",
+      "why": "a big threat or token maker: Threats is one of this deck's lowest stats",
+      "usd": 0.62
+     },
+     {
+      "tier": "Medium",
+      "card": "Descent into Avernus",
+      "why": "a finisher; on 6% of Korvold decks on EDHREC (+1% synergy)",
+      "usd": 11.07
+     },
+     {
+      "tier": "Any cost",
+      "card": "Ancient Copper Dragon",
+      "why": "a big threat or token maker; on 16% of Korvold decks on EDHREC (+12% synergy)",
+      "usd": 128.54
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Gluttonous Troll",
+    "value": 1.24,
+    "our_rank": 41,
+    "of": 64,
+    "inclusion": 0.28,
+    "read": "okay",
+    "blend": 0.37,
+    "why": "Food is fodder, but a 3/3 that needs Food sacrificed is slow next to free outlets.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Garruk's Uprising",
+      "why": "draws on big creatures and gives trample",
+      "usd": 0.55
+     },
+     {
+      "tier": "Super budget",
+      "card": "Mask of Memory",
+      "why": "draws two every hit",
+      "usd": 0.39
+     },
+     {
+      "tier": "Medium",
+      "card": "Rishkar's Expertise",
+      "why": "draw equal to your biggest creature's power",
+      "usd": 4.93
+     },
+     {
+      "tier": "Any cost",
+      "card": "Rogue's Gloves",
+      "why": "a card every hit",
+      "usd": 0.47
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Mana, this deck's highest stat (11.0): it has the most to spare. The swaps aim at its lowest stats, Finish (2.0) and Threats (3.0)."
+ },
+ "Mechanized Mayhem": {
+  "repair": [
+   {
+    "card": "Golem Artisan",
+    "value": 0.67,
+    "our_rank": 63,
+    "of": 64,
+    "inclusion": 0.05,
+    "read": "okay",
+    "blend": 0.2,
+    "why": "Small pumps for 2 each; a real draw engine helps more.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Thopter Spy Network",
+      "why": "card draw and makes bodies; on 47% of Dr. Eggman decks on EDHREC (+43% synergy)",
+      "usd": 0.39
+     },
+     {
+      "tier": "Super budget",
+      "card": "Great Intelligence's Plan",
+      "why": "card draw; on 41% of Dr. Eggman decks on EDHREC (+38% synergy)",
+      "usd": 0.53
+     },
+     {
+      "tier": "Medium",
+      "card": "Kindred Discovery",
+      "why": "draw on every creature of your type",
+      "usd": 6.12
+     },
+     {
+      "tier": "Any cost",
+      "card": "Thoughtcast",
+      "why": "card draw; on 35% of Dr. Eggman decks on EDHREC (+32% synergy)",
+      "usd": 0.5
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Vision, Spectral Synthezoid",
+    "value": 0.73,
+    "our_rank": 61,
+    "of": 64,
+    "inclusion": 0.29,
+    "read": "below average",
+    "blend": 0.35,
+    "why": "One of the weakest Reach cards here. Reach is this deck's highest stat, so it can spare it; the swaps push Finish or Cards up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Thought Monitor",
+      "why": "card draw and ramp; on 62% of Dr. Eggman decks on EDHREC (+59% synergy)",
+      "usd": 0.34
+     },
+     {
+      "tier": "Super budget",
+      "card": "Oildeep Gearhulk",
+      "why": "card draw and protection; on 59% of Dr. Eggman decks on EDHREC (+57% synergy)",
+      "usd": 0.98
+     },
+     {
+      "tier": "Medium",
+      "card": "Skullclamp",
+      "why": "creatures die into two cards",
+      "usd": 5.15
+     },
+     {
+      "tier": "Any cost",
+      "card": "Padeem, Consul of Innovation",
+      "why": "card draw and protection; on 57% of Dr. Eggman decks on EDHREC (+53% synergy)",
+      "usd": 2.0
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Mobilizer Mech",
+    "value": 0.8,
+    "our_rank": 60,
+    "of": 64,
+    "inclusion": 0.57,
+    "read": "below average",
+    "blend": 0.4,
+    "why": "One of the weakest Reach cards here. Reach is this deck's highest stat, so it can spare it; the swaps push Finish or Cards up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Chief of the Foundry",
+      "why": "a finisher; on 33% of Dr. Eggman decks on EDHREC (+32% synergy)",
+      "usd": 0.31
+     },
+     {
+      "tier": "Super budget",
+      "card": "Solemn Simulacrum",
+      "why": "card draw; on 28% of Dr. Eggman decks on EDHREC (+17% synergy)",
+      "usd": 0.4
+     },
+     {
+      "tier": "Medium",
+      "card": "Reaver Titan",
+      "why": "a finisher; on 45% of Dr. Eggman decks on EDHREC (+43% synergy)",
+      "usd": 14.18
+     },
+     {
+      "tier": "Any cost",
+      "card": "Rhystic Study",
+      "why": "card draw: Cards is one of this deck's lowest stats",
+      "usd": 68.27
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Watchful Automaton",
+    "value": 0.64,
+    "our_rank": 64,
+    "of": 64,
+    "inclusion": 0.01,
+    "read": "below average",
+    "blend": 0.01,
+    "why": "Paying 3 for scry 1 is slow; Cards is the deck's lowest stat.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Thought Monitor",
+      "why": "card draw and ramp; on 62% of Dr. Eggman decks on EDHREC (+59% synergy)",
+      "usd": 0.34
+     },
+     {
+      "tier": "Super budget",
+      "card": "Oildeep Gearhulk",
+      "why": "card draw and protection; on 59% of Dr. Eggman decks on EDHREC (+57% synergy)",
+      "usd": 0.98
+     },
+     {
+      "tier": "Medium",
+      "card": "Skullclamp",
+      "why": "creatures die into two cards",
+      "usd": 5.15
+     },
+     {
+      "tier": "Any cost",
+      "card": "Padeem, Consul of Innovation",
+      "why": "card draw and protection; on 57% of Dr. Eggman decks on EDHREC (+53% synergy)",
+      "usd": 2.0
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Reach, this deck's highest stat (11.0): it has the most to spare. The swaps aim at its lowest stats, Finish (2.0) and Cards (3.0)."
+ },
+ "Build a Scare": {
+  "repair": [
+   {
+    "card": "Temur Battlecrier",
+    "value": 1.22,
+    "our_rank": 42,
+    "of": 62,
+    "inclusion": 7.5,
+    "read": "below average",
+    "blend": 0.67,
+    "why": "One of the weakest Mana cards here. Mana is this deck's highest stat, so it can spare it; the swaps push Survival or Finish up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Crystalline Giant",
+      "why": "protection or recursion; on 17% of Illuna decks on EDHREC (+16% synergy)",
+      "usd": 0.43
+     },
+     {
+      "tier": "Super budget",
+      "card": "Patchwork Banner",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 2.37
+     },
+     {
+      "tier": "Medium",
+      "card": "Heroic Intervention",
+      "why": "protection or recursion; on 33% of Illuna decks on EDHREC (+4% synergy)",
+      "usd": 7.96
+     },
+     {
+      "tier": "Any cost",
+      "card": "Aggravated Assault",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 36.45
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Migratory Greathorn",
+    "value": 1.44,
+    "our_rank": 34,
+    "of": 62,
+    "inclusion": 0.6,
+    "read": "below average",
+    "blend": 0.53,
+    "why": "One of the weakest Mana cards here. Mana is this deck's highest stat, so it can spare it; the swaps push Survival or Finish up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Guttersnipe",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 0.85
+     },
+     {
+      "tier": "Super budget",
+      "card": "Lazotep Plating",
+      "why": "protection or recursion; on 11% of Illuna decks on EDHREC (+11% synergy)",
+      "usd": 0.35
+     },
+     {
+      "tier": "Medium",
+      "card": "Giggling Skitterspike",
+      "why": "a finisher; on 15% of Illuna decks on EDHREC (+15% synergy)",
+      "usd": 12.64
+     },
+     {
+      "tier": "Any cost",
+      "card": "Finale of Devastation",
+      "why": "protection or recursion: Survival is one of this deck's lowest stats",
+      "usd": 30.02
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Leafkin Avenger",
+    "value": 1.5,
+    "our_rank": 30,
+    "of": 62,
+    "inclusion": 0.6,
+    "read": "below average",
+    "blend": 0.55,
+    "why": "One of the weakest Mana cards here. Mana is this deck's highest stat, so it can spare it; the swaps push Survival or Finish up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Regrowth",
+      "why": "protection or recursion; on 9% of Illuna decks on EDHREC (+5% synergy)",
+      "usd": 0.49
+     },
+     {
+      "tier": "Super budget",
+      "card": "Reckless Fireweaver",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 0.39
+     },
+     {
+      "tier": "Medium",
+      "card": "Asceticism",
+      "why": "protection or recursion; on 9% of Illuna decks on EDHREC (+7% synergy)",
+      "usd": 7.22
+     },
+     {
+      "tier": "Any cost",
+      "card": "Purphoros, God of the Forge",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 29.31
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Mana, this deck's highest stat (8.0): it has the most to spare. The swaps aim at its lowest stats, Survival (2.0) and Finish (3.0)."
+ },
+ "Cosmic Spider": {
+  "repair": [
+   {
+    "card": "Spider-Gwen, Free Spirit",
+    "value": 0.95,
+    "our_rank": 49,
+    "of": 63,
+    "inclusion": 0.4,
+    "read": "below average",
+    "blend": 0.42,
+    "why": "One of the weakest Consistency cards here. Consistency is this deck's highest stat, so it can spare it; the swaps push Finish or Cards up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Patchwork Banner",
+      "why": "a finisher; on 29% of Cosmic Spider-Man decks on EDHREC (+23% synergy)",
+      "usd": 2.37
+     },
+     {
+      "tier": "Super budget",
+      "card": "Ponder",
+      "why": "card draw; on 11% of Cosmic Spider-Man decks on EDHREC (+9% synergy)",
+      "usd": 0.63
+     },
+     {
+      "tier": "Medium",
+      "card": "Morophon, the Boundless",
+      "why": "a finisher; on 19% of Cosmic Spider-Man decks on EDHREC (+7% synergy)",
+      "usd": 7.24
+     },
+     {
+      "tier": "Any cost",
+      "card": "Esper Sentinel",
+      "why": "card draw: Cards is one of this deck's lowest stats",
+      "usd": 52.23
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Radioactive Spider",
+    "value": 1.02,
+    "our_rank": 46,
+    "of": 63,
+    "inclusion": 0.8,
+    "read": "below average",
+    "blend": 0.5,
+    "why": "One of the weakest Consistency cards here. Consistency is this deck's highest stat, so it can spare it; the swaps push Finish or Cards up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Reprieve",
+      "why": "card draw; on 7% of Cosmic Spider-Man decks on EDHREC (+6% synergy)",
+      "usd": 1.64
+     },
+     {
+      "tier": "Super budget",
+      "card": "Metallic Mimic",
+      "why": "a finisher; on 10% of Cosmic Spider-Man decks on EDHREC (+8% synergy)",
+      "usd": 1.39
+     },
+     {
+      "tier": "Medium",
+      "card": "Kindred Discovery",
+      "why": "card draw; on 24% of Cosmic Spider-Man decks on EDHREC (+14% synergy)",
+      "usd": 6.1
+     },
+     {
+      "tier": "Any cost",
+      "card": "Aggravated Assault",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 36.45
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Lathiel, the Bounteous Dawn",
+    "value": 1.14,
+    "our_rank": 40,
+    "of": 63,
+    "inclusion": 2.1,
+    "read": "okay",
+    "blend": 0.62,
+    "why": "Counters from life gained; Cards is low (4).",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Garruk's Uprising",
+      "why": "draws on big creatures and gives trample",
+      "usd": 0.55
+     },
+     {
+      "tier": "Super budget",
+      "card": "Aunt May",
+      "why": "a key piece for this commander; on 74% of Cosmic Spider-Man decks on EDHREC (+72% synergy)",
+      "usd": 0.26
+     },
+     {
+      "tier": "Medium",
+      "card": "Gwenom, Remorseless",
+      "why": "a key piece for this commander; on 66% of Cosmic Spider-Man decks on EDHREC (+64% synergy)",
+      "usd": 4.68
+     },
+     {
+      "tier": "Any cost",
+      "card": "Phyrexian Arena",
+      "why": "an extra card every upkeep",
+      "usd": 3.06
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "The Clone Saga",
+    "value": 0.62,
+    "our_rank": 58,
+    "of": 63,
+    "inclusion": 0.4,
+    "read": "okay",
+    "blend": 0.3,
+    "why": "A slow saga: surveil, copy, draw on hits.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Spider-Sense",
+      "why": "a counterspell; on 62% of Cosmic Spider-Man decks on EDHREC (+60% synergy)",
+      "usd": 1.29
+     },
+     {
+      "tier": "Super budget",
+      "card": "Spider-Man 2099",
+      "why": "a finisher; on 58% of Cosmic Spider-Man decks on EDHREC (+56% synergy)",
+      "usd": 0.39
+     },
+     {
+      "tier": "Medium",
+      "card": "Impostor Syndrome",
+      "why": "makes bodies; on 55% of Cosmic Spider-Man decks on EDHREC (+53% synergy)",
+      "usd": 6.24
+     },
+     {
+      "tier": "Any cost",
+      "card": "Rhystic Study",
+      "why": "a card every time an opponent doesn't pay",
+      "usd": 67.41
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Consistency, this deck's highest stat (8.0): it has the most to spare. The swaps aim at its lowest stats, Finish (1.0) and Cards (4.0)."
+ },
+ "Bumbleflower's Gifts": {
+  "repair": [
+   {
+    "card": "Jolly Gerbils",
+    "value": 1.78,
+    "our_rank": 18,
+    "of": 62,
+    "inclusion": 0.001,
+    "read": "below average",
+    "blend": 0.49,
+    "why": "Only draws off gifts, and Cards is already one of the top stats; Threats and Finish are short.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Avenger of Zendikar",
+      "why": "a Plant army: Threats is low",
+      "usd": 0.6
+     },
+     {
+      "tier": "Super budget",
+      "card": "Elite Scaleguard",
+      "why": "counters as it enters, and taps blockers every attack",
+      "usd": 0.24
+     },
+     {
+      "tier": "Medium",
+      "card": "Cathars' Crusade",
+      "why": "every creature grows the whole team",
+      "usd": 8.45
+     },
+     {
+      "tier": "Any cost",
+      "card": "The Great Henge",
+      "why": "mana, a counter and a card on every creature",
+      "usd": 62.98
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Coiling Oracle",
+    "value": 0.57,
+    "our_rank": 58,
+    "of": 62,
+    "inclusion": 0.05,
+    "read": "okay",
+    "blend": 0.3,
+    "why": "One card and a 1/1.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Howling Mine",
+      "why": "group hug classic: everyone draws",
+      "usd": 2.0
+     },
+     {
+      "tier": "Super budget",
+      "card": "Harmonize",
+      "why": "three cards for you",
+      "usd": 0.33
+     },
+     {
+      "tier": "Medium",
+      "card": "Kami of the Crescent Moon",
+      "why": "everyone draws an extra card",
+      "usd": 7.75
+     },
+     {
+      "tier": "Any cost",
+      "card": "Doubling Season",
+      "why": "doubles every counter you hand out",
+      "usd": 33.5
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Wizard Class",
+    "value": 0.98,
+    "our_rank": 48,
+    "of": 62,
+    "inclusion": 4.2,
+    "read": "below average",
+    "blend": 0.62,
+    "why": "One of the weakest Cards cards here. Cards is this deck's highest stat, so it can spare it; the swaps push Finish or Reach up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Duelist's Heritage",
+      "why": "a finisher; on 7% of Ms. Bumbleflower decks on EDHREC (+5% synergy)",
+      "usd": 0.3
+     },
+     {
+      "tier": "Super budget",
+      "card": "Garruk's Uprising",
+      "why": "evasion or drain: Reach is one of this deck's lowest stats",
+      "usd": 0.56
+     },
+     {
+      "tier": "Medium",
+      "card": "King T'Challa",
+      "why": "a finisher; on 11% of Ms. Bumbleflower decks on EDHREC (+8% synergy)",
+      "usd": 9.91
+     },
+     {
+      "tier": "Any cost",
+      "card": "Elspeth, Storm Slayer",
+      "why": "evasion or drain: Reach is one of this deck's lowest stats",
+      "usd": 51.45
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Snake Pit",
+    "value": 0.9,
+    "our_rank": 52,
+    "of": 62,
+    "inclusion": 0.001,
+    "read": "below average",
+    "blend": 0.31,
+    "why": "Only works when opponents cast blue or black.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Propaganda",
+      "why": "attack tax: politics",
+      "usd": 3.16
+     },
+     {
+      "tier": "Super budget",
+      "card": "Edric, Spymaster of Trest",
+      "why": "opponents draw when they hit others",
+      "usd": 3.15
+     },
+     {
+      "tier": "Medium",
+      "card": "Ghostly Prison",
+      "why": "attack tax",
+      "usd": 7.12
+     },
+     {
+      "tier": "Any cost",
+      "card": "Collective Restraint",
+      "why": "a big attack tax with domain",
+      "usd": 13.46
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Politics is this deck's highest stat (12.0), but the pod is short on removal and politics, so most cuts come from Cards, its next highest (9.0). "
+ },
+ "Blood Suckers": {
+  "repair": [
+   {
+    "card": "Campaign of Vengeance",
+    "value": 0.5,
+    "our_rank": 60,
+    "of": 61,
+    "inclusion": 0.33,
+    "read": "okay",
+    "blend": 0.27,
+    "why": "Drains per attacker, but Cards is the deck's lowest stat: draw that pulls more Bats helps more.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Moonstone Eulogist",
+      "why": "card draw and makes bodies; on 50% of Zoraline decks on EDHREC (+49% synergy)",
+      "usd": 0.33
+     },
+     {
+      "tier": "Super budget",
+      "card": "Sinister Monolith",
+      "why": "card draw and a finisher; on 35% of Zoraline decks on EDHREC (+33% synergy)",
+      "usd": 0.22
+     },
+     {
+      "tier": "Medium",
+      "card": "Black Market Connections",
+      "why": "cards, Treasure or tokens every turn",
+      "usd": 13.08
+     },
+     {
+      "tier": "Any cost",
+      "card": "Stirge",
+      "why": "card draw; on 34% of Zoraline decks on EDHREC (+33% synergy)",
+      "usd": 0.29
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Gray Merchant of Asphodel",
+    "value": 0.7,
+    "our_rank": 54,
+    "of": 61,
+    "inclusion": 8.32,
+    "read": "okay",
+    "blend": 0.6,
+    "why": "A good drain, but the deck is low on cards and mana; a Bat draw engine helps more.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Painful Truths",
+      "why": "draw up to three",
+      "usd": 0.27
+     },
+     {
+      "tier": "Super budget",
+      "card": "Mask of Memory",
+      "why": "draws two every hit",
+      "usd": 0.39
+     },
+     {
+      "tier": "Medium",
+      "card": "Toxic Deluge",
+      "why": "a cheap wipe you control",
+      "usd": 5.7
+     },
+     {
+      "tier": "Any cost",
+      "card": "Rogue's Gloves",
+      "why": "a card every hit",
+      "usd": 0.47
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Moonrise Cleric",
+    "value": 0.81,
+    "our_rank": 48,
+    "of": 61,
+    "inclusion": 0.39,
+    "read": "okay",
+    "blend": 0.34,
+    "why": "A 2/3 flier that gains 1; a Bat or Cleric that draws keeps the tribe flowing.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Mind Stone",
+      "why": "a rock that cashes in for a card",
+      "usd": 0.2
+     },
+     {
+      "tier": "Super budget",
+      "card": "Sanguine Evangelist",
+      "why": "makes bodies; on 47% of Zoraline decks on EDHREC (+45% synergy)",
+      "usd": 0.33
+     },
+     {
+      "tier": "Medium",
+      "card": "Farewell",
+      "why": "pick what gets exiled; keep your side",
+      "usd": 5.78
+     },
+     {
+      "tier": "Any cost",
+      "card": "The One Ring",
+      "why": "a turn of protection and cards",
+      "usd": 107.55
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Desecrated Tomb",
+    "value": 0.75,
+    "our_rank": 52,
+    "of": 61,
+    "inclusion": 0.35,
+    "read": "below average",
+    "blend": 0.31,
+    "why": "Only makes Bats when creatures leave your graveyard, which this deck rarely does.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Night's Whisper",
+      "why": "draw two for 2",
+      "usd": 0.26
+     },
+     {
+      "tier": "Super budget",
+      "card": "Read the Bones",
+      "why": "scry 2, draw 2",
+      "usd": 0.32
+     },
+     {
+      "tier": "Medium",
+      "card": "Batwing Brume",
+      "why": "a key piece for this commander; on 39% of Zoraline decks on EDHREC (+35% synergy)",
+      "usd": 7.73
+     },
+     {
+      "tier": "Any cost",
+      "card": "Phyrexian Arena",
+      "why": "card draw; on 42% of Zoraline decks on EDHREC (+15% synergy)",
+      "usd": 3.06
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Interaction is this deck's highest stat (10.0), but the pod is short on removal and politics, so most cuts come from Reach, its next highest (8.0). "
+ },
+ "Kasla, the Broken Halo": {
+  "repair": [
+   {
+    "card": "Improbable Alliance",
+    "value": 1.93,
+    "our_rank": 8,
+    "of": 56,
+    "inclusion": 0.41,
+    "read": "below average",
+    "blend": 0.65,
+    "why": "One of the weakest Consistency cards here. Consistency is this deck's highest stat, so it can spare it; the swaps push Finish or Cards up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "The Wandering Rescuer",
+      "why": "a finisher; on 53% of Kasla decks on EDHREC (+51% synergy)",
+      "usd": 2.17
+     },
+     {
+      "tier": "Super budget",
+      "card": "Jeskai Ascendancy",
+      "why": "card draw; on 60% of Kasla decks on EDHREC (+46% synergy)",
+      "usd": 1.95
+     },
+     {
+      "tier": "Medium",
+      "card": "Magda, Brazen Outlaw",
+      "why": "a finisher; on 14% of Kasla decks on EDHREC (+13% synergy)",
+      "usd": 6.58
+     },
+     {
+      "tier": "Any cost",
+      "card": "Esper Sentinel",
+      "why": "card draw: Cards is one of this deck's lowest stats",
+      "usd": 52.23
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Venerated Loxodon",
+    "value": 0.91,
+    "our_rank": 42,
+    "of": 56,
+    "inclusion": 0.11,
+    "read": "okay",
+    "blend": 0.38,
+    "why": "Counters on the convokers; fine but small.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Intangible Virtue",
+      "why": "tokens +1/+1 and vigilance",
+      "usd": 0.29
+     },
+     {
+      "tier": "Super budget",
+      "card": "Divine Visitation",
+      "why": "tokens become 4/4 fliers",
+      "usd": 0.46
+     },
+     {
+      "tier": "Medium",
+      "card": "Cathars' Crusade",
+      "why": "counters on every creature entering",
+      "usd": 8.12
+     },
+     {
+      "tier": "Any cost",
+      "card": "Anointed Procession",
+      "why": "doubles tokens",
+      "usd": 59.89
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Shatter the Source",
+    "value": 0.92,
+    "our_rank": 41,
+    "of": 56,
+    "inclusion": 0.11,
+    "read": "okay",
+    "blend": 0.39,
+    "why": "6 mana convoke removal; fine but narrow.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Lightning Helix",
+      "why": "kill and life",
+      "usd": 0.32
+     },
+     {
+      "tier": "Super budget",
+      "card": "Chaos Warp",
+      "why": "answers anything",
+      "usd": 0.63
+     },
+     {
+      "tier": "Medium",
+      "card": "Flawless Maneuver",
+      "why": "free team indestructible",
+      "usd": 7.74
+     },
+     {
+      "tier": "Any cost",
+      "card": "Teferi's Protection",
+      "why": "saves the board from anything",
+      "usd": 47.1
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Temporal Cleansing",
+    "value": 0.84,
+    "our_rank": 44,
+    "of": 56,
+    "inclusion": 0.16,
+    "read": "okay",
+    "blend": 0.38,
+    "why": "A convoke tuck; slow for what it does.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Skyclave Apparition",
+      "why": "exiles a cheap permanent",
+      "usd": 0.3
+     },
+     {
+      "tier": "Super budget",
+      "card": "March of the Multitudes",
+      "why": "convoke X tokens at instant speed",
+      "usd": 1.74
+     },
+     {
+      "tier": "Medium",
+      "card": "Chord of Calling",
+      "why": "convoke creature tutor",
+      "usd": 7.37
+     },
+     {
+      "tier": "Any cost",
+      "card": "Smothering Tithe",
+      "why": "Treasure whenever they draw",
+      "usd": 60.05
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Interaction is this deck's highest stat (9.0), but the pod is short on removal and politics, so most cuts come from Consistency, its next highest (8.0). "
+ },
+ "Mothman Cometh!": {
+  "repair": [
+   {
+    "card": "Parallel Lives",
+    "value": 0.99,
+    "our_rank": 58,
+    "of": 62,
+    "inclusion": 6.4,
+    "read": "below average",
+    "blend": 0.58,
+    "why": "One of the weakest Threats cards here. Threats is this deck's highest stat, so it can spare it; the swaps push Finish or Interaction up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Patchwork Banner",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 2.37
+     },
+     {
+      "tier": "Super budget",
+      "card": "Nuclear Fallout",
+      "why": "removal; on 81% of The Wise Mothman decks on EDHREC (+72% synergy)",
+      "usd": 2.14
+     },
+     {
+      "tier": "Medium",
+      "card": "Rampaging Yao Guai",
+      "why": "removal; on 38% of The Wise Mothman decks on EDHREC (+33% synergy)",
+      "usd": 6.53
+     },
+     {
+      "tier": "Any cost",
+      "card": "Cyclonic Rift",
+      "why": "removal: Interaction is one of this deck's lowest stats",
+      "usd": 38.41
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Cleaver Skaab",
+    "value": 1.11,
+    "our_rank": 54,
+    "of": 62,
+    "inclusion": 0.7,
+    "read": "below average",
+    "blend": 0.44,
+    "why": "One of the weakest Threats cards here. Threats is this deck's highest stat, so it can spare it; the swaps push Finish or Interaction up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Putrefy",
+      "why": "removal; on 51% of The Wise Mothman decks on EDHREC (+29% synergy)",
+      "usd": 0.33
+     },
+     {
+      "tier": "Super budget",
+      "card": "Fireshrieker",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 0.36
+     },
+     {
+      "tier": "Medium",
+      "card": "Swan Song",
+      "why": "removal: Interaction is one of this deck's lowest stats",
+      "usd": 12.6
+     },
+     {
+      "tier": "Any cost",
+      "card": "Chronicle of Victory",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 21.92
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Liliana, Death's Majesty",
+    "value": 1.23,
+    "our_rank": 47,
+    "of": 62,
+    "inclusion": 1.5,
+    "read": "below average",
+    "blend": 0.55,
+    "why": "One of the weakest Threats cards here. Threats is this deck's highest stat, so it can spare it; the swaps push Finish or Interaction up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Casualties of War",
+      "why": "removal; on 36% of The Wise Mothman decks on EDHREC (+28% synergy)",
+      "usd": 0.27
+     },
+     {
+      "tier": "Super budget",
+      "card": "Contagion Clasp",
+      "why": "removal; on 21% of The Wise Mothman decks on EDHREC (+18% synergy)",
+      "usd": 0.39
+     },
+     {
+      "tier": "Medium",
+      "card": "Hullbreaker Horror",
+      "why": "removal: Interaction is one of this deck's lowest stats",
+      "usd": 7.56
+     },
+     {
+      "tier": "Any cost",
+      "card": "Fierce Guardianship",
+      "why": "removal: Interaction is one of this deck's lowest stats",
+      "usd": 65.54
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Vengeful Dead",
+    "value": 0.75,
+    "our_rank": 61,
+    "of": 62,
+    "inclusion": 0.6,
+    "read": "okay",
+    "blend": 0.3,
+    "why": "Drains 1 per Zombie death, but the deck has few sac outlets to make Zombies die on purpose.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Syr Konrad, the Grim",
+      "why": "a finisher; on 51% of The Wise Mothman decks on EDHREC (+35% synergy)",
+      "usd": 1.55
+     },
+     {
+      "tier": "Super budget",
+      "card": "Bastion of Remembrance",
+      "why": "drains on every death",
+      "usd": 0.27
+     },
+     {
+      "tier": "Medium",
+      "card": "Bloodchief Ascension",
+      "why": "a finisher; on 42% of The Wise Mothman decks on EDHREC (+37% synergy)",
+      "usd": 21.54
+     },
+     {
+      "tier": "Any cost",
+      "card": "Triumph of the Hordes",
+      "why": "infect overrun",
+      "usd": 11.28
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Threats, this deck's highest stat (11.0): it has the most to spare. The swaps aim at its lowest stats, Finish (1.0) and Interaction (2.0)."
+ },
+ "Bruce Banner": {
+  "repair": [
+   {
+    "card": "Retreat to Coralhelm",
+    "value": 2.0,
+    "our_rank": 12,
+    "of": 61,
+    "inclusion": 1.86,
+    "read": "below average",
+    "blend": 0.76,
+    "why": "One of the weakest Consistency cards here. Consistency is this deck's highest stat, so it can spare it; the swaps push Finish or Reach up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Seize the Day",
+      "why": "a finisher; on 7% of Bruce Banner decks on EDHREC (+4% synergy)",
+      "usd": 1.26
+     },
+     {
+      "tier": "Super budget",
+      "card": "Garruk's Uprising",
+      "why": "evasion or drain: Reach is one of this deck's lowest stats",
+      "usd": 0.56
+     },
+     {
+      "tier": "Medium",
+      "card": "Anzrag, the Quake-Mole",
+      "why": "a finisher; on 24% of Bruce Banner decks on EDHREC (+21% synergy)",
+      "usd": 5.74
+     },
+     {
+      "tier": "Any cost",
+      "card": "Kodama of the West Tree",
+      "why": "evasion or drain: Reach is one of this deck's lowest stats",
+      "usd": 20.1
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Seismic Sense",
+    "value": 2.19,
+    "our_rank": 8,
+    "of": 61,
+    "inclusion": 1.21,
+    "read": "below average",
+    "blend": 0.74,
+    "why": "One of the weakest Consistency cards here. Consistency is this deck's highest stat, so it can spare it; the swaps push Finish or Reach up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "She-Hulk, Wallbreaker",
+      "why": "evasion or drain; on 21% of Bruce Banner decks on EDHREC (+20% synergy)",
+      "usd": 0.34
+     },
+     {
+      "tier": "Super budget",
+      "card": "Patchwork Banner",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 2.37
+     },
+     {
+      "tier": "Medium",
+      "card": "Brotherhood Regalia",
+      "why": "evasion or drain: Reach is one of this deck's lowest stats",
+      "usd": 10.64
+     },
+     {
+      "tier": "Any cost",
+      "card": "Aggravated Assault",
+      "why": "a finisher; on 11% of Bruce Banner decks on EDHREC (+7% synergy)",
+      "usd": 36.45
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Rydia, Summoner of Mist",
+    "value": 2.65,
+    "our_rank": 4,
+    "of": 61,
+    "inclusion": 1.75,
+    "read": "below average",
+    "blend": 0.79,
+    "why": "One of the weakest Consistency cards here. Consistency is this deck's highest stat, so it can spare it; the swaps push Finish or Reach up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Guttersnipe",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 0.85
+     },
+     {
+      "tier": "Super budget",
+      "card": "Pym Particles",
+      "why": "evasion or drain; on 9% of Bruce Banner decks on EDHREC (+8% synergy)",
+      "usd": 0.3
+     },
+     {
+      "tier": "Medium",
+      "card": "Monument to Endurance",
+      "why": "evasion or drain: Reach is one of this deck's lowest stats",
+      "usd": 12.25
+     },
+     {
+      "tier": "Any cost",
+      "card": "Akroma's Memorial",
+      "why": "evasion or drain: Reach is one of this deck's lowest stats",
+      "usd": 37.08
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Treasure Nabber",
+    "value": 0.43,
+    "our_rank": 58,
+    "of": 61,
+    "inclusion": 2.14,
+    "read": "okay",
+    "blend": 0.51,
+    "why": "Only works if opponents tap artifacts on your turn.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Farseek",
+      "why": "a typed dual into play",
+      "usd": 0.43
+     },
+     {
+      "tier": "Super budget",
+      "card": "Kodama's Reach",
+      "why": "two basics",
+      "usd": 2.18
+     },
+     {
+      "tier": "Medium",
+      "card": "Ohran Frostfang",
+      "why": "attacking creatures draw on hit",
+      "usd": 7.04
+     },
+     {
+      "tier": "Any cost",
+      "card": "Rishkar's Expertise",
+      "why": "draw equal to the Hulk's power",
+      "usd": 4.61
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Consistency, this deck's highest stat (11.0): it has the most to spare. The swaps aim at its lowest stats, Finish (1.0) and Reach (3.0)."
+ },
+ "Miles Morales": {
+  "repair": [
+   {
+    "card": "Together Forever",
+    "value": 1.16,
+    "our_rank": 38,
+    "of": 63,
+    "inclusion": 0.014,
+    "read": "below average",
+    "blend": 0.4,
+    "why": "Small support plus a pricey way to save one creature; Survival is already a top stat and Cards is the lowest.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Howling Mine",
+      "why": "everyone draws extra: Cards is the lowest stat",
+      "usd": 2.0
+     },
+     {
+      "tier": "Super budget",
+      "card": "Lifecrafter's Bestiary",
+      "why": "draws off every creature you cast",
+      "usd": 0.43
+     },
+     {
+      "tier": "Medium",
+      "card": "Temple Bell",
+      "why": "cards for everyone, you first",
+      "usd": 6.67
+     },
+     {
+      "tier": "Any cost",
+      "card": "Sylvan Library",
+      "why": "picks your best draws every turn",
+      "usd": 27.0
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Resourceful Defense",
+    "value": 0.75,
+    "our_rank": 54,
+    "of": 63,
+    "inclusion": 0.022,
+    "read": "below average",
+    "blend": 0.32,
+    "why": "Moves counters but does little on its own.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Avenger of Zendikar",
+      "why": "a Plant army that grows on landfall",
+      "usd": 0.6
+     },
+     {
+      "tier": "Super budget",
+      "card": "Guardian Project",
+      "why": "draws on every new creature",
+      "usd": 3.65
+     },
+     {
+      "tier": "Medium",
+      "card": "Kalonian Hydra",
+      "why": "doubles counters on attack",
+      "usd": 6.85
+     },
+     {
+      "tier": "Any cost",
+      "card": "Archangel of Thune",
+      "why": "every life gain grows the team",
+      "usd": 43.8
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Ajani, Adversary of Tyrants",
+    "value": 0.64,
+    "our_rank": 58,
+    "of": 63,
+    "inclusion": 0.004,
+    "read": "below average",
+    "blend": 0.29,
+    "why": "One of the weakest Survival cards here. Survival is this deck's highest stat, so it can spare it; the swaps push Finish or Cards up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Spider-Ham, Peter Porker",
+      "why": "a finisher; on 36% of Miles Morales decks on EDHREC (+35% synergy)",
+      "usd": 0.4
+     },
+     {
+      "tier": "Super budget",
+      "card": "Garruk's Uprising",
+      "why": "card draw; on 29% of Miles Morales decks on EDHREC (+4% synergy)",
+      "usd": 0.56
+     },
+     {
+      "tier": "Medium",
+      "card": "Shalai and Hallar",
+      "why": "a finisher; on 42% of Miles Morales decks on EDHREC (+36% synergy)",
+      "usd": 6.16
+     },
+     {
+      "tier": "Any cost",
+      "card": "Esper Sentinel",
+      "why": "card draw: Cards is one of this deck's lowest stats",
+      "usd": 52.23
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Path of Discovery",
+    "value": 0.33,
+    "our_rank": 62,
+    "of": 63,
+    "inclusion": 0.98,
+    "read": "below average",
+    "blend": 0.44,
+    "why": "Explore triggers, but few creatures with it.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Bred for the Hunt",
+      "why": "draws when countered creatures connect",
+      "usd": 0.47
+     },
+     {
+      "tier": "Super budget",
+      "card": "Hunter's Insight",
+      "why": "a big draw spell: Cards is the lowest stat",
+      "usd": 0.43
+     },
+     {
+      "tier": "Medium",
+      "card": "Cathars' Crusade",
+      "why": "counters on the team every creature",
+      "usd": 8.45
+     },
+     {
+      "tier": "Any cost",
+      "card": "Craterhoof Behemoth",
+      "why": "a finisher: Finish is low",
+      "usd": 26.11
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Survival, this deck's highest stat (9.0): it has the most to spare. The swaps aim at its lowest stats, Finish (2.0) and Cards (3.0)."
+ },
+ "Trostani's Choir": {
+  "repair": [
+   {
+    "card": "Bard's Bow",
+    "value": 0.23,
+    "our_rank": 57,
+    "of": 60,
+    "inclusion": 0.001,
+    "read": "below average",
+    "blend": 0.27,
+    "why": "Equipment that only helps one creature at a time.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Ajani's Pridemate",
+      "why": "grows on every life gain",
+      "usd": 0.28
+     },
+     {
+      "tier": "Super budget",
+      "card": "Nature's Lore",
+      "why": "untapped land ramp",
+      "usd": 1.4
+     },
+     {
+      "tier": "Medium",
+      "card": "Felidar Sovereign",
+      "why": "wins at 40 life, easy for this deck",
+      "usd": 4.55
+     },
+     {
+      "tier": "Any cost",
+      "card": "Heliod, Sun-Crowned",
+      "why": "life gain becomes counters and lifelink for anything",
+      "usd": 21.78
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Favor of the Woods",
+    "value": 0.83,
+    "our_rank": 40,
+    "of": 60,
+    "inclusion": 0.0,
+    "read": "below average",
+    "blend": 0.36,
+    "why": "One of the weakest Survival cards here. Survival is this deck's highest stat, so it can spare it; the swaps push Cards or Finish up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Explore",
+      "why": "card draw; on 25% of Trostani decks on EDHREC (+18% synergy)",
+      "usd": 0.21
+     },
+     {
+      "tier": "Super budget",
+      "card": "Intangible Virtue",
+      "why": "a finisher; on 17% of Trostani decks on EDHREC (+9% synergy)",
+      "usd": 0.32
+     },
+     {
+      "tier": "Medium",
+      "card": "Halo Fountain",
+      "why": "card draw; on 50% of Trostani decks on EDHREC (+44% synergy)",
+      "usd": 7.06
+     },
+     {
+      "tier": "Any cost",
+      "card": "Chronicle of Victory",
+      "why": "a finisher: Finish is one of this deck's lowest stats",
+      "usd": 21.92
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Prism Ring",
+    "value": 0.93,
+    "our_rank": 36,
+    "of": 60,
+    "inclusion": 0.001,
+    "read": "below average",
+    "blend": 0.39,
+    "why": "One of the weakest Survival cards here. Survival is this deck's highest stat, so it can spare it; the swaps push Cards or Finish up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Collective Blessing",
+      "why": "a finisher; on 5% of Trostani decks on EDHREC (+1% synergy)",
+      "usd": 0.37
+     },
+     {
+      "tier": "Super budget",
+      "card": "Camaraderie",
+      "why": "card draw; on 29% of Trostani decks on EDHREC (+22% synergy)",
+      "usd": 1.84
+     },
+     {
+      "tier": "Medium",
+      "card": "Caretaker's Talent",
+      "why": "a finisher; on 23% of Trostani decks on EDHREC (+15% synergy)",
+      "usd": 12.31
+     },
+     {
+      "tier": "Any cost",
+      "card": "Sylvan Library",
+      "why": "card draw; on 20% of Trostani decks on EDHREC (+9% synergy)",
+      "usd": 27
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Prodigious Growth",
+    "value": 0.31,
+    "our_rank": 52,
+    "of": 60,
+    "inclusion": 0.001,
+    "read": "below average",
+    "blend": 0.3,
+    "why": "Seven mana for a one-creature pump.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Cultivate",
+      "why": "ramp plus a land in hand",
+      "usd": 0.32
+     },
+     {
+      "tier": "Super budget",
+      "card": "Kodama's Reach",
+      "why": "a second Cultivate",
+      "usd": 1.88
+     },
+     {
+      "tier": "Medium",
+      "card": "Ghostly Prison",
+      "why": "keeps attackers off you: politics the pod is short on",
+      "usd": 7.12
+     },
+     {
+      "tier": "Any cost",
+      "card": "Avacyn, Angel of Hope",
+      "why": "makes the whole team indestructible",
+      "usd": 42.49
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Survival, this deck's highest stat (13.0): it has the most to spare. The swaps aim at its lowest stats, Cards (1.0) and Finish (2.0)."
+ },
+ "Thunder's Decree": {
+  "repair": [
+   {
+    "card": "Herald of Dromoka",
+    "value": 0.53,
+    "our_rank": 60,
+    "of": 62,
+    "inclusion": 0.2,
+    "read": "okay",
+    "blend": 0.24,
+    "why": "Vigilance for Warriors; Survival is low (3).",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Reigning Victor",
+      "why": "protection and makes bodies; on 48% of Zurgo decks on EDHREC (+47% synergy)",
+      "usd": 0.16
+     },
+     {
+      "tier": "Super budget",
+      "card": "Duty Beyond Death",
+      "why": "protection; on 40% of Zurgo decks on EDHREC (+36% synergy)",
+      "usd": 0.31
+     },
+     {
+      "tier": "Medium",
+      "card": "Boros Charm",
+      "why": "team indestructible",
+      "usd": 4.65
+     },
+     {
+      "tier": "Any cost",
+      "card": "Gornog, the Red Reaper",
+      "why": "protection; on 38% of Zurgo decks on EDHREC (+37% synergy)",
+      "usd": 1.0
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Harvester of Souls",
+    "value": 0.81,
+    "our_rank": 52,
+    "of": 62,
+    "inclusion": 1.6,
+    "read": "below average",
+    "blend": 0.53,
+    "why": "One of the weakest Threats cards here. Threats is this deck's highest stat, so it can spare it; the swaps push Finish or Survival up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Talisman of Conviction",
+      "why": "a 2-mana R/W rock",
+      "usd": 0.32
+     },
+     {
+      "tier": "Super budget",
+      "card": "Talisman of Indulgence",
+      "why": "a 2-mana B/R rock",
+      "usd": 0.65
+     },
+     {
+      "tier": "Medium",
+      "card": "Voice of Victory",
+      "why": "makes bodies; on 68% of Zurgo decks on EDHREC (+52% synergy)",
+      "usd": 19.99
+     },
+     {
+      "tier": "Any cost",
+      "card": "Commander's Sphere",
+      "why": "a rock that cashes in for a card",
+      "usd": 0.78
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Thunderwolf Cavalry",
+    "value": 0.84,
+    "our_rank": 50,
+    "of": 62,
+    "inclusion": 0.1,
+    "read": "okay",
+    "blend": 0.27,
+    "why": "One of the weakest Threats cards here. Threats is this deck's highest stat, so it can spare it; the swaps push Finish or Survival up instead.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Bone-Cairn Butcher",
+      "why": "makes bodies; on 85% of Zurgo decks on EDHREC (+75% synergy)",
+      "usd": 0.35
+     },
+     {
+      "tier": "Super budget",
+      "card": "Dalkovan Packbeasts",
+      "why": "makes bodies; on 67% of Zurgo decks on EDHREC (+62% synergy)",
+      "usd": 0.37
+     },
+     {
+      "tier": "Medium",
+      "card": "Zurgo Stormrender",
+      "why": "card draw and a finisher; on 59% of Zurgo decks on EDHREC (+51% synergy)",
+      "usd": 4.65
+     },
+     {
+      "tier": "Any cost",
+      "card": "Will of the Mardu",
+      "why": "makes bodies; on 52% of Zurgo decks on EDHREC (+43% synergy)",
+      "usd": 5.49
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Oreskos Explorer",
+    "value": 0.75,
+    "our_rank": 54,
+    "of": 62,
+    "inclusion": 0.5,
+    "read": "okay",
+    "blend": 0.41,
+    "why": "Plains to hand only per player ahead on lands.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Coldsteel Heart",
+      "why": "a rock that fixes",
+      "usd": 1.69
+     },
+     {
+      "tier": "Super budget",
+      "card": "Avenger of the Fallen",
+      "why": "makes bodies; on 64% of Zurgo decks on EDHREC (+60% synergy)",
+      "usd": 0.59
+     },
+     {
+      "tier": "Medium",
+      "card": "Toxic Deluge",
+      "why": "a cheap wipe you control",
+      "usd": 5.7
+     },
+     {
+      "tier": "Any cost",
+      "card": "Smothering Tithe",
+      "why": "Treasure every time an opponent draws",
+      "usd": 59.1
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Threats, this deck's highest stat (10.0): it has the most to spare. The swaps aim at its lowest stats, Finish (2.0) and Survival (3.0)."
+ },
+ "Gitrog & Gates": {
+  "repair": [
+   {
+    "card": "Sorcerous Spyglass",
+    "value": 0.18,
+    "our_rank": 60,
+    "of": 61,
+    "inclusion": 0.0,
+    "read": "weak",
+    "blend": 0.26,
+    "why": "Shuts off one activated ability: Interaction is already the top stat, and Cards is one of the lowest.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Harmonize",
+      "why": "three cards: Cards is low",
+      "usd": 0.33
+     },
+     {
+      "tier": "Super budget",
+      "card": "Night's Whisper",
+      "why": "two cards for two mana",
+      "usd": 0.27
+     },
+     {
+      "tier": "Medium",
+      "card": "Well of Lost Dreams",
+      "why": "turns the life gain into cards",
+      "usd": 5.61
+     },
+     {
+      "tier": "Any cost",
+      "card": "Sylvan Library",
+      "why": "picks your best draws every turn",
+      "usd": 27.0
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Candletrap",
+    "value": 0.3,
+    "our_rank": 58,
+    "of": 61,
+    "inclusion": 0.001,
+    "read": "weak",
+    "blend": 0.27,
+    "why": "A weak Pacifism in a deck already stacked with answers; Threats and Finish are short.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Avenger of Zendikar",
+      "why": "a Plant army that grows on every land drop (and you play two)",
+      "usd": 0.6
+     },
+     {
+      "tier": "Super budget",
+      "card": "Ajani's Pridemate",
+      "why": "grows on every life gain",
+      "usd": 0.28
+     },
+     {
+      "tier": "Medium",
+      "card": "Kalonian Hydra",
+      "why": "a fast-growing threat that closes games",
+      "usd": 6.85
+     },
+     {
+      "tier": "Any cost",
+      "card": "Craterhoof Behemoth",
+      "why": "a finisher: Finish is the weakest stat",
+      "usd": 26.11
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Plummet",
+    "value": 0.45,
+    "our_rank": 51,
+    "of": 61,
+    "inclusion": 0.002,
+    "read": "below average",
+    "blend": 0.31,
+    "why": "Only kills fliers, and the deck has plenty of better answers.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Hunter's Insight",
+      "why": "draws a pile off one big hit",
+      "usd": 0.43
+     },
+     {
+      "tier": "Super budget",
+      "card": "Lifecrafter's Bestiary",
+      "why": "draws off every creature you cast",
+      "usd": 0.43
+     },
+     {
+      "tier": "Medium",
+      "card": "Temple Bell",
+      "why": "cards for everyone, you first",
+      "usd": 6.67
+     },
+     {
+      "tier": "Any cost",
+      "card": "Archangel of Thune",
+      "why": "life gain grows the whole team",
+      "usd": 43.8
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   },
+   {
+    "card": "Strength of Unity",
+    "value": 0.08,
+    "our_rank": 61,
+    "of": 61,
+    "inclusion": 0.0,
+    "read": "weak",
+    "blend": 0.25,
+    "why": "A small aura pump in a removal deck.",
+    "idea": "",
+    "swaps": [
+     {
+      "tier": "Super budget",
+      "card": "Cultivate",
+      "why": "ramp: Mana is low for the 6- to 9-drops",
+      "usd": 0.32
+     },
+     {
+      "tier": "Super budget",
+      "card": "Kodama's Reach",
+      "why": "more ramp plus a land in hand",
+      "usd": 1.88
+     },
+     {
+      "tier": "Medium",
+      "card": "Three Visits",
+      "why": "cheap ramp into a dual",
+      "usd": 5.09
+     },
+     {
+      "tier": "Any cost",
+      "card": "Smothering Tithe",
+      "why": "Treasure every time an opponent draws",
+      "usd": 61.48
+     }
+    ],
+    "budget": "",
+    "anycost": ""
+   }
+  ],
+  "repair_note": "Most cuts come from Interaction, this deck's highest stat (11.0): it has the most to spare. The swaps aim at its lowest stats, Finish (1.0) and Cards (2.0)."
+ }
+}
