@@ -2239,7 +2239,7 @@ function bombTrig(g,x,gy,Z,who){Z=Z||{w0:6.7,w1:3.3};for(const e of (who||g.enem
     if((dz<=3.5&&dx<=Z.w0)||(dz>3.5&&dz<=11.5&&dx<=Z.w1))return e;}return null;}
 function dynMv(h){let m=1-(h.hunger>0?HUNGER.spd[h.hunger]:0);if(h.key==='jp'&&!(h.highT>0)&&(h.soberT||0)>10)m-=.1;if(h.gritT>0)m+=h.gritMv||0;if(h.cozyT>0)m+=.1;if(h.hearthC)m+=.1;if(h.hdT>0)m+=.2;return m*(h.evMv||1);}
 function abOrder(L){L=L||[];return [...L.filter(a=>!a.passive),...L.filter(a=>a.passive)];}
-const BASE_REGEN=.2;   /* 0.12.778 (Kyle): 0.2 HP a second for everyone, plus 0.25 a Vitality point */   /* 0.12.677 (Kyle): 0.5 HP a second (was 1) plus 0.05 a point of Spirit */   /* 0.12.508 (Kyle) HP a second for everyone but machines */
+const BASE_REGEN=0;   /* 0.12.779 (Kyle): no base HP a second, only 0.25 a Vitality point; was 0.2 HP a second for everyone, plus 0.25 a Vitality point */   /* 0.12.677 (Kyle): 0.5 HP a second (was 1) plus 0.05 a point of Spirit */   /* 0.12.508 (Kyle) HP a second for everyone but machines */
 function isMech(u){return !!(u&&MECH_KEYS.has(u.key));}const MECH_KEYS=new Set(['robot','broodbot']),UNDEAD_KEYS=new Set(['bub']);   /* 0.12.488 */
 function fleshy(u){return !(u&&(MECH_KEYS.has(u.key)||UNDEAD_KEYS.has(u.key)));}   /* 0.12.488: undead heroes (Bub) get nothing from normal healing either */
 function g_free(o,h){return !o.looted&&!(o.searchBy&&o.searchBy!==h&&o.searchBy.alive&&o.searchBy.search&&o.searchBy.search.o===o);}
