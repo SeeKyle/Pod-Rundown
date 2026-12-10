@@ -1929,7 +1929,7 @@ CHAR.robot={name:'Warhound',role:'Flamethrower + Targeted Lazer',combo:0,flatHp:
      (0.12.77) now: starts 50 px in front of the target and sweeps 150 px forward in 1s; 2d4 every 0.25s to everything within 20 px of the tip, with a little ground fire riding along.
      2s reload that only starts once the beam is done. (All in screen px; world = /3.) */
   ranged:{dice:[2,4],flat:0,every:0,range:167,clip:0,reload:0,pellets:1,anim:.45,
-    lazer:{charge:.5,fire:1.5,min:30,max:167,lead:12,travel:26,tick:.25,r:4.8,dice:[1,4],flat:2,reload:3.5,travelS:70,rS:25/3,diceS:[1,4],flatS:3}},   // 0.12.93 (Kyle: way too much DPS): 1d4 every .35s (was 2d4 every .25s), 3.25s between shots, Arc_Surge 2d4   // 0.12.77 (Kyle): starts 50px in front of the target, sweeps 150px in 1s; 2.75s between shots
+    lazer:{charge:.5,fire:1.5,min:30,max:167,lead:12,travel:26,tick:.25,r:4.8,dice:[1,4],flat:2,reload:5.5,travelS:70,rS:25/3,diceS:[1,4],flatS:3}},   /* 0.12.772 (Kyle): reload 5.5s (was 3.5s) */   // 0.12.93 (Kyle: way too much DPS): 1d4 every .35s (was 2d4 every .25s), 3.25s between shots, Arc_Surge 2d4   // 0.12.77 (Kyle): starts 50px in front of the target, sweeps 150px in 1s; 2.75s between shots
   acc:10,walkPenalty:8,crit:.08,critMul:1.8,luck:10,xp:0,run:1/* 0.12.38 (Kyle): the Warhound only walks */,turn:.3,enMax:100,enRegen:4.6,
   abilities:[
     // Arc_Surge (0.12.67, now activated): IF the lazer is up (or 3+ enemies are in lazer range) THEN 30 energy, 15s CD, 8s:
