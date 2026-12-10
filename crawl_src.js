@@ -1102,7 +1102,7 @@ function mitigate(target,amt,type,pen){
   const res=(target.resist||(target.E&&target.E.resist)||(target.B&&target.B.resist)||{})[type]||0;
   const pts=target.E&&target.armorPts!=null?target.armorPts:((target.E&&target.E.armorPts)||(target.B&&target.B.armorPts)||target.armorPts||0);   /* enemies carry their own stage-scaled armor */
   const pts2=(Math.max(0,pts-(target.robA||0))+(target.robGain||0))*(1-(pen||0));   /* 0.12.605 pen: Demolition armor punch */   /* 0.12.494 Robbery: armor taken from a target, given to Tee_Grizzle */
-  return Math.max(1,amt*(1-Math.min(.75,armor))*(1-armorReduction(pts2))*(1-res));
+  return Math.max(1,amt*(1-Math.min(.75,armor))*(1-Math.min(.9,armorReduction(pts2)*(target.armEff||1)))*(1-res));
 }
 
 // ======================================================================= ABILITIES (spells) + AUGMENTS
@@ -1690,7 +1690,7 @@ const BEHAVIOR={
 const INSP_LABEL={acc:['Accuracy',''],crit:['Crit chance','%'],critMul:['Crit damage','x'],dodge:['Dodge','%'],armor:['Armor',' pts'],stamina:['Stamina',''],luck:['Luck',''],xp:['XP gain','%'],
   kbRes:['Knockback resistance','%'],enMax:['Max energy',''],enRegen:['Energy regen','/s'],lifesteal:['Life steal','%'],move:['Move speed','%'],meleeDmg:['Melee damage','%'],rangedDmg:['Ranged damage','%'],
   meleeSpd:['Melee speed','%'],rangedSpd:['Ranged speed','%'],kb:['Melee knockback',''],cdr:['Cooldown reduction','%']};
-const INSP_HELP={cdr:'Every ability comes back that much faster (cooldown reduction tops out at 50%).',acc:'How often you land hits. Shots: at 25 accuracy standing zombies take 5% head, 15% body, 10% legs and the rest fly over (bats only 10% connect); every 2 points over 25 slides 1% of shots toward a better box (head best, then body), under 25 the other way. Everything else (melee, magic, pets, summons) misses on its own: melee, physical abilities and pets 28% (each DEX point over 6 lands 1% more), magic and blasts 35% (each FOC point over 6 lands 1% more).',
+const INSP_HELP={cdr:'Every ability comes back that much faster (cooldown reduction tops out at 50%).',acc:'How often you land hits. Shots: at 25 accuracy standing zombies take 5% head, 15% body, 10% legs and the rest fly over (bats only 10% connect); every 2 points over 25 slides 1% of shots toward a better box (head best, then body), under 25 the other way. Everything else (melee, magic, pets, summons) misses on its own: melee, physical abilities and pets 28%, magic and blasts 35%; Focus lands 0.5% more per 3 points over 6.',
   crit:'Higher chance for any hit to be a critical hit.',critMul:'Critical hits deal more damage.',dodge:'Chance for an enemy hit to miss him completely.',
   armor:'Takes less damage from every hit (each point = 2% less, up to 20 points).',stamina:'More max health (each Stamina = 5 HP).',luck:'Luck helps almost everything you find: more gear drops and better rarity, extra gold, supplies, search finds and herbs, safer trails and doors, fewer alarms, spotting traps, and defusing them (+0.4% a point over 15).',
   xp:'Levels up faster.',kbRes:'Gets shoved around less by heavy hits.',enMax:'Can store more energy for abilities.',enRegen:'Energy refills faster, so abilities come back sooner.',
@@ -1756,7 +1756,7 @@ const hasIP=(u,p)=>ipSet(u).includes(p);
 const insP=u=>{const r=ipSet(u);return r.includes('scavenger')?'scavenger':r.includes('herbalist')?'herbalist':r[0];};   /* 0.12.580: the passive that decides what he searches */
 function inspText(name){const I=inspE(name);if(!I)return '';const out=[];for(const p of I.passives||[])if(INSP_PASSIVE[p])out.push('✦ '+INSP_PASSIVE[p][0]);
   for(const p of I.perks||[])if(PERKS[p])out.push(PERKS[p][0]+' '+PERKS[p][1]);
-  for(const [k,v] of Object.entries(I.st||{}))out.push(`+${v} ${k}`);
+  for(const [k,v] of Object.entries(I.st||{}))out.push(`+${v} ${(typeof STAT_NAME6!=="undefined"&&STAT_NAME6[k])||k}`);
   for(const p of I.procs||[])out.push(`💥 ${p.ch}% ${GEAR_TRIG[p.t]||p.t}: ${(GEAR_EFF[p.e]||p.e).split(' (')[0]}`);
   if(I.trait)out.push(I.trait.i+' '+I.trait.n);
   for(const [k,v] of Object.entries(I.mod||{})){const [l,u]=INSP_LABEL[k]||[k,''];out.push(`${v>0?'+':''}${v}${u} ${l}`);}
@@ -2061,7 +2061,11 @@ CHAR.flannel_pal=(()=>{const C=CHAR.flannel,f=PAL_FRAC;return {name:'Traveling_C
    Soft caps like armor: each point up to 20 counts full, 21-40 half, 41+ a quarter.
    GRADES: see DICE + STAT DAMAGE below (0.12.572).
    PHYSICAL (weapons, bullets, arrows, blades, bombs, shrapnel, bleeds) scales off STR/DEX/FOC; MAGIC (fire, frost, lightning, poison, acid, holy, void, nature, ghosts) off INT. */
-const STATS6=['VIT','STR','DEX','FOC','INT','LCK','SPI'];   /* 0.12.677 (Kyle): Spirit added */
+const STATS6=['VIT','STR','DEX','FOC','INT','LCK','SPI','END'];   /* 0.12.677 (Kyle): Spirit added; 0.12.776: Endurance added (INT shows as Wisdom, SPI as Faith) */
+const STAT_LBL={VIT:'VIT',STR:'STR',DEX:'DEX',FOC:'FOC',INT:'WIS',LCK:'LCK',SPI:'FTH',END:'END'},STAT_NAME6={VIT:'Vitality',STR:'Strength',DEX:'Dexterity',FOC:'Focus',INT:'Wisdom',LCK:'Luck',SPI:'Faith',END:'Endurance'};
+/* 0.12.776 (Kyle) starting Vitality re-done (rangers and casters lower; starting HP itself is unchanged) and Endurance added */
+const VIT_BASE={knight:10,lumberjack:9,robot:9,bub:8,broodbot:8,teeg:7,seekyle:7,cheez:7,chibi:7,eng:7,soldier:7,archer:6,falconer:6,jp:6,flannel:6,edward:6,shoshi:5,alchemist:4,druid:5,gambler:5,painter:5,cultist:5};
+const END_BASE={knight:10,lumberjack:9,robot:9,bub:8,broodbot:8,teeg:7,seekyle:7,eng:7,soldier:7,edward:7,flannel:7,jp:7,cheez:6,chibi:6,archer:5,falconer:5,shoshi:5,alchemist:4,druid:5,gambler:4,painter:4,cultist:5};
 const SPI_BASE={druid:9,shoshi:8,seekyle:8,alchemist:8,cultist:9,painter:8,jp:7,knight:7,lumberjack:7};   // everyone else starts at 6
 for(const k of Object.keys(CHAR)){const C=CHAR[k];if(!C)continue;if(C.melee&&C.melee.flat)C.melee.flat=0;if(C.ranged&&C.ranged.flat&&!C.ranged.keepFlat)C.ranged.flat=0;}   /* 0.12.572 (Kyle): plain dice; the + comes from stats */
 /* 0.12.754 (Kyle): +1 to every basic attack at base, +2 for the slow ones (2.5s or more between attacks, counting reloads) */
@@ -2086,7 +2090,7 @@ const HERO_GRADES={seekyle:{melee:{STR:'B',DEX:'C'},ranged:{DEX:'C',FOC:'C'},abi
   bub:{melee:{STR:'B'},ranged:{FOC:'C'},abil:{STR:'C',INT:'C'},dt:'p'},broodbot:{melee:{STR:'B'},ranged:{FOC:'C'},abil:{FOC:'C',INT:'C'},dt:'p'},robot:{melee:{STR:'B'},ranged:{FOC:'B'},abil:{FOC:'B',STR:'C'},dt:'p'},
   eng:{melee:{STR:'C'},ranged:{FOC:'B'},abil:{INT:'B',FOC:'C'},dt:'p'},cultist:{melee:{STR:'D'},ranged:{INT:'C'},abil:{INT:'S'},dt:'m'}};
 function statEff(t){t=Math.max(0,t);return Math.min(t,20)+.5*Math.min(Math.max(0,t-20),20)+.25*Math.max(0,t-40);}
-function heroStats(key,H,gear){const B=(STAT_BASE[key]||[8,6,6,8,4,6]).slice(0,6).concat([SPI_BASE[key]||6]);const o={};STATS6.forEach((n,i)=>o[n]=B[i]);
+function heroStats(key,H,gear){const B=(STAT_BASE[key]||[8,6,6,8,4,6]).slice(0,6).concat([SPI_BASE[key]||6,END_BASE[key]||6]);if(VIT_BASE[key]!=null)B[0]=VIT_BASE[key];const o={};STATS6.forEach((n,i)=>o[n]=B[i]);
   const add=x=>{if(x){for(const n of STATS6)if(x[n])o[n]+=x[n];if(x.AGI)o.DEX+=x.AGI;}};   /* 0.12.676: AGI is called DEX now (old saves still count) */if(H)add(H.statAdd);if(H){const I=inspE(H.insp);if(I)add(I.st);}   /* 0.12.580 player inspiration stats */if(H&&TREE6[key])add(tree6StatAdd(key,H));add(gear);return {base:B,tot:o};}
 function heroBase(key,lvl,teamSize){
   const C=CHAR[key];if(C){const lv=1;   /* 0.12.309 (Kyle): levels never raise damage by themselves. Hero damage only grows from talents, Lucky Dice and items */
@@ -2952,14 +2956,23 @@ class Game{
         if(h.courage){h.courageAcc=this.run&&upgT(this.run,'still')>=4?15:20;h.meleeDmg*=1.25;h.acc-=h.courageAcc;h.meleeSpd*=1.15;h.kbRes=Math.min(.95,(h.kbRes||0)+.25);}   /* 0.12.456 (Kyle) Liquid Courage is a drunken brawler's brew: +25% melee damage, +15% melee speed, 20% less damage taken, hard to knock over, -20 accuracy (Still IV: -15) */   /* 0.12.252 (Kyle): +20% dmg, +10% atk speed, -20% accuracy (and 10% less damage taken) */{const sv=this.run&&this.run.heroes&&this.run.heroes[h.key];const hu=(sv&&sv.hunger)||0,th=(sv&&sv.thirst)||0;h.hunger=hu;h.thirst=th;if(hu)h.acc-=HUNGER.acc[hu]*(1-(h.survCut||0));h.injOn=[];if(sv&&sv.inj&&!sv.numb)for(const x of sv.inj)if(INJURY[x.id]&&!h.injOn.includes(x.id)){injApply(h,x.id,1);h.injOn.push(x.id);}h.numb=!!(sv&&sv.numb&&sv.inj&&sv.inj.length);}   /* 0.12.296 injuries */   /* 0.12.72 hunger: shaky aim */   /* Liquid Courage */const gt=upgT(this.run,'gen');if(gt)h.enRegenB+=[0,.25,.5,.75,1][gt];const bt=upgT(this.run,'bench');if(bt){h.flatRanged=(h.flatRanged||0)+bt;h.flatMelee=(h.flatMelee||0)+bt;}const sh=upgT(this.run,'shrine');if(sh)h.luck+=[10,20][sh-1];}
       if(hasIP(h,'mountain'))h.kbRes=Math.min(.95,(h.kbRes||0)+.5);h.luck+=2*(h.inevN||0);if(hasPerk(h,'superlucky'))h.luck*=2;   /* 0.12.56: The Mountain, Inevitable, Super Lucky */
       if(!h.pet&&STAT_BASE[h.key]){const H=this.slot&&this.slot.heroes&&this.slot.heroes[h.key];const SS=heroStats(h.key,H,null);h.st6=SS.tot;const B=SS.base,d=i=>statEff(SS.tot[STATS6[i]])-statEff(B[i]);   /* 0.12.564 six stats */
-        /* 0.12.774 (Kyle) STAT REWORK. Gains are points above the hero's base (his base still reproduces his old numbers):
-           VIT +10 HP a point, 0.5% shorter bleeds/poison a point over 6 · STR +1 physical damage per 3, 0.5% less knockback and stagger a point
-           DEX +0.5% crit and +1% crit damage per 3 (physical), +0.75% attack and move speed a point · FOC +1% hit chance per 3 over 6, +0.07 energy/s a point
-           INT +0.5% crit and +1% crit damage per 3 (magic), +1 magic damage and +3 max energy a point
-           SPI +1.5% to resist an ailment per 3 over 6, +0.07 energy/s a point, +1.5% healing (given and received) and pick-up speed a point over 6 */
-        const t3=i=>Math.floor(d(i)/3);h.max+=10*d(0);h.kbRes=Math.min(.95,(h.kbRes||0)+.005*statEff(SS.tot.STR));h.meleeSpd*=1+.0075*d(2);h.rangedSpd*=1+.0075*d(2);h.mvMul+=.0075*d(2);h.pCrit=.005*t3(2);h.pCritMul=.01*t3(2);
-        h.acc+=1.5*t3(3);h.enRegenB+=.07*d(3)+.07*d(6);{const sp=statEff(SS.tot.SPI||6);h.spiRegen=0;h.ailRes=Math.min(.4,.015*Math.floor(Math.max(0,sp-6)/3));h.ailShort=Math.min(.5,.005*Math.max(0,statEff(SS.tot.VIT||6)-6));   /* 0.12.678 (Kyle): Spirit = chance to shrug an ailment off completely; Vitality = shorter, weaker ailments */h.healIn=1+.015*Math.max(0,sp-6);h.healOut=1+.015*Math.max(0,sp-6);h.revSpi=.015*Math.max(0,sp-6);h.revSpd=1;}   /* 0.12.679 (Kyle): Spirit's pick-up bonus is halved, but now counts for BOTH sides: the one getting up and the one helping */h.enMaxB+=3*d(4);h.mCritMul=.01*t3(4);h.mCrit=.005*t3(4)+(this.roles&&this.roles.arcane&&!h.pet&&rolesOf(h.key).includes('arcane')?this.roles.arcane.t.cr/100:0);h.luck+=2.5*d(5);
-        const DG=heroDmgG(h.key);const BO={};STATS6.forEach((n,i)=>BO[n]=B[i]);const gP=Math.floor(Math.max(0,d(1))/3),gM=Math.max(0,d(4));const fl=(g,m)=>statFlat(BO,g,m)+(m?gM:gP);h.fl6={melee:fl(DG.m,false),ranged:fl(DG.r,DG.rM),abil:fl(DG.a,DG.dt==='m'),magic:fl(DG.dt==='m'?DG.a:'C',true)};h.abMagic=DG.dt==='m';}
+        /* 0.12.776 (Kyle) STATS v3. o(i) = points over 6, g(i) = points gained over the hero's base; per-3 effects round down.
+           VIT +10 HP per point gained, +0.5 HP/s and +3% healing received a point over 6 · END 0.5% less knockback, stagger and slow a point over 6, armor 0.15% more effective per 3
+           STR 0.5% longer staggers and stronger knockbacks a point over 6; +1 melee physical damage per 3 gained, +3% melee physical crit damage per 3 over 6
+           DEX +0.75% move and attack speed a point over 6; +0.5% physical crit and +3% ranged physical crit damage per 3 over 6, +1 ranged physical damage per 3 gained
+           FOC +0.5% hit chance per 3 over 6, +0.05 energy/s a point gained, 0.5% shorter cooldowns a point over 6
+           WIS +0.5% magic crit, +3% magic crit damage per 3 over 6, +1 magic damage per 3 gained, +3 max energy a point gained
+           FTH +0.07 energy/s a point gained, +1.5% healing given and pick-up speed (helping) a point over 6, +1.5% ailment resist per 3 over 6 */
+        const o=i=>Math.max(0,statEff(SS.tot[STATS6[i]])-6),o3=i=>Math.floor(o(i)/3);
+        h.max+=10*d(0);h.spiRegen=.5*o(0);h.healIn=1+.03*o(0);
+        h.endRes=Math.min(.75,.005*o(7));h.kbRes=Math.min(.95,(h.kbRes||0)+h.endRes);h.armEff=1+.0015*o3(7);
+        h.kbOut=1+.005*o(1);h.stagOut=1+.005*o(1);h.pCritMulM=.03*o3(1);
+        h.meleeSpd*=1+.0075*o(2);h.rangedSpd*=1+.0075*o(2);h.mvMul+=.0075*o(2);h.pCrit=.005*o3(2);h.pCritMulR=.03*o3(2);h.pCritMul=0;
+        h.acc+=2*o3(3);h.enRegenB+=.05*d(3)+.07*d(6);h.cdr=Math.min(.5,(h.cdr||0)+.005*o(3));h.focHit=.005*o3(3);
+        h.enMaxB+=3*d(4);h.mCritMul=.03*o3(4);h.mCrit=.005*o3(4)+(this.roles&&this.roles.arcane&&!h.pet&&rolesOf(h.key).includes('arcane')?this.roles.arcane.t.cr/100:0);
+        {const sp=statEff(SS.tot.SPI||6);h.ailRes=Math.min(.4,.015*Math.floor(Math.max(0,sp-6)/3));h.ailShort=0;h.healOut=1+.015*Math.max(0,sp-6);h.revSpi=.015*Math.max(0,sp-6);h.revSpd=1;}
+        h.luck+=2.5*d(5);
+        const DG=heroDmgG(h.key);const BO={};STATS6.forEach((n,i)=>BO[n]=B[i]);const gS=Math.floor(Math.max(0,d(1))/3),gD=Math.floor(Math.max(0,d(2))/3),gW=Math.floor(Math.max(0,d(4))/3);const fl=(g,m,r)=>statFlat(BO,g,m)+(m?gW:r?gD:gS);h.fl6={melee:fl(DG.m,false,0),ranged:fl(DG.r,DG.rM,1),abil:fl(DG.a,DG.dt==='m',0),magic:fl(DG.dt==='m'?DG.a:'C',true,0)};h.abMagic=DG.dt==='m';}
       else if(h.pet&&!(h.kbRes>0))h.kbRes=Math.min(.95,KB_PER_VIT*statEff((h.base&&h.base.stamina)||5));   /* pets: knockback resist from their own toughness */
       if(h.hp!=null)h.hp=Math.min(h.max,pct*h.max);}
   }
@@ -3059,11 +3072,11 @@ class Game{
        magic, blasts, Talon, Snappy!, dogs...) has a flat chance to miss (Kyle): melee swings, physical abilities and pets/summons 28%, magic and blasts 35%. Hit chance grows +1% a
        point over 6 of DEX (was AGI) for the melee side and FOC for the magic side (melee lands at most 97%, magic 95%). Bleeds, burns and other ticks never miss. */
     if(!opt.ranged&&!opt.dot&&!opt.tick&&!opt.raw&&!opt._gp&&!opt._fx6&&!opt.dw&&!opt.fr&&src&&!this.demo){   /* 0.12.763: a beam or stream's ticks never miss either */let o=src,nn=0;while(o&&o.owner&&!o.base&&nn++<4)o=o.owner;
-      if(o&&o.base&&o.key){const nk=Object.keys(opt).length,mg=!(src!==o)&&(opt.magic||(o.abMagic&&nk>0)||opt.blast),dx=Math.floor(Math.max(0,((o.st6&&o.st6.FOC)||6)-6)/3)*.01;   /* 0.12.774 (Kyle): Focus is the hit stat for swings and magic, +1% per 3 points over 6 */
+      if(o&&o.base&&o.key){const nk=Object.keys(opt).length,mg=!(src!==o)&&(opt.magic||(o.abMagic&&nk>0)||opt.blast),dx=(o.focHit||0);   /* 0.12.774 (Kyle): Focus is the hit stat for swings and magic, +1% per 3 points over 6 */
         const land=mg?Math.min(.95,.65+dx):Math.min(.97,.72+dx);
         if(this.rng()>land){if(!opt.quiet&&this.rng()<.5)this.text(e.x,(e.y||e.gy||this.G)-30,'miss','#9aa');this.failAct(src);return 0;}}}
     let crit=false;if(src&&((src.sureCrit&&opt.ranged)||(src.sureAny&&!opt.dot))&&!opt.nocrit){if(src.sureCrit&&opt.ranged)src.sureCrit=0;else src.sureAny=0;amt*=(opt.critMul||src.critMul||1.75);crit=true;}   /* 0.12.565 Kneecapper: a sure crit */
-    else if(src&&!opt.nocrit&&this.rng()<src.crit+((opt.magic||(src.abMagic&&!opt.ranged&&Object.keys(opt).length>0))?src.mCrit||0:src.pCrit||0)+(opt.critAdd||0)+.01*(src.inevN||0)+(src.laughT>0?.05:0)+((src.pet||src.dog)&&src.owner&&src.owner.petCrit||0)){amt*=(opt.critMul||src.critMul||1.75)+((opt.magic||(src.abMagic&&!opt.ranged&&Object.keys(opt).length>0))?src.mCritMul||0:src.pCritMul||0);crit=true;   /* 0.12.774: DEX feeds physical crits, INT magic ones */if(src.raT>0&&src.key==='archer')src.raT*=.5;   /* One Nocked passive: any crit halves its remaining cooldown */if(src.inevN){src.luck-=2*src.inevN*(hasPerk(src,'superlucky')?2:1);src.inevN=0;}
+    else if(src&&!opt.nocrit&&this.rng()<src.crit+((opt.magic||(src.abMagic&&!opt.ranged&&Object.keys(opt).length>0))?src.mCrit||0:(src.pCrit||0))+(opt.critAdd||0)+.01*(src.inevN||0)+(src.laughT>0?.05:0)+((src.pet||src.dog)&&src.owner&&src.owner.petCrit||0)){amt*=(opt.critMul||src.critMul||1.75)+((opt.magic||(src.abMagic&&!opt.ranged&&Object.keys(opt).length>0))?src.mCritMul||0:(opt.ranged?src.pCritMulR||0:src.pCritMulM||0));crit=true;   /* 0.12.774: DEX feeds physical crits, INT magic ones */if(src.raT>0&&src.key==='archer')src.raT*=.5;   /* One Nocked passive: any crit halves its remaining cooldown */if(src.inevN){src.luck-=2*src.inevN*(hasPerk(src,'superlucky')?2:1);src.inevN=0;}
       const HR=!opt.fromTent&&src.base&&src.base.char&&(src.base.char.abilities||[]).find(a=>a.id==='herald');if(HR){src.critRegenT=HR.critT;for(const T of this.tentacles||[])T.heraldT=HR.critT;}}   // Herald: his crits (not his tentacles') feed him and every tentacle he has out   // Herald: crits feed energy
     if(src&&src.base&&!this.demo){   /* 0.12.396 proc talents (Deep Wounds, Flurry, Ruthlessness, Clearcasting) */
       if(crit){if(src.pBleed>0&&!opt.dw){e.dwD=(e.dwD||0)+amt*src.pBleed/100;e.dwT=3;e.dwSrc=src;}if(src.pFlurry>0&&!(src.flurT>0)){src.flurT=3;tbuff(src,{sp:src.pFlurry/100},3);}if(src.pCritEn>0)src.en=Math.min(src.enMax||100,(src.en||0)+src.pCritEn);}
@@ -3094,7 +3107,7 @@ class Game{
     if(src&&src.key&&!this.demo){const S=this.st8(src);S.dmg+=dealt;if(crit)S.crits++;if(opt.head)S.heads++;if(amt>S.biggest)S.biggest=amt;}   /* stage stats */
     this.splatter(e,amt,1,crit);
     if(opt.kb>0){const ratio=Math.min(1,amt/Math.max(1,e.max));let kb=ratio<.08?ratio*12:ratio<.25?2+ratio*14:5+ratio*12;   // chip ~0, medium small, big decent
-      if(crit)kb*=1.6;if(e.boss)kb*=.12;kb*=opt.kb;if(e.fly)kb*=.7;if(e.nemKb)kb*=1-e.nemKb;else if(e.E&&e.E.kbRes)kb*=1-e.E.kbRes;e.kbv=Math.max(e.kbv||0,Math.min(18,kb)*7);e.kbDir=src&&src.x!=null&&!e.boss?(e.x>=src.x?1:-1):1;}
+      if(crit)kb*=1.6;if(e.boss)kb*=.12;kb*=opt.kb;{let ow=src;let nn=0;while(ow&&ow.owner&&!ow.base&&nn++<4)ow=ow.owner;if(ow&&ow.kbOut)kb*=ow.kbOut;}if(e.fly)kb*=.7;if(e.nemKb)kb*=1-e.nemKb;else if(e.E&&e.E.kbRes)kb*=1-e.E.kbRes;e.kbv=Math.max(e.kbv||0,Math.min(18,kb)*7);e.kbDir=src&&src.x!=null&&!e.boss?(e.x>=src.x?1:-1):1;}
     if(!opt.quiet||crit)this.text(e.x+(this.rng()*8-4),e.y-(e.boss?100:e.fly?16:44),Math.round(amt),crit?'#ffd23f':opt.fire?'#ffb060':'#ffffff',crit);   /* burn ticks only show a number when they crit */
     {const ls=src?(src.lifesteal||0)+(src.rageT>0&&src.key==='lumberjack'?.05:0)+(src.ulLsT>0?src.ulLs||0:0)+(src.roleLs&&src.base&&!opt.raw&&!opt.quiet&&!opt.dot&&!opt.ranged&&!opt.sure&&!opt.wave?src.roleLs:0):0;   /* 0.12.533 Bruiser lifesteal: melee hits only (same test as its +damage) */   /* 0.12.302 Timber_Rage +5% lifesteal */
     if(src&&ls>0&&src.alive&&!isMech(src)){const b0=src.hp;src.hp=Math.min(src.max,src.hp+amt*ls);if(src.key)this.st8(src).heal+=src.hp-b0;}}
@@ -3105,7 +3118,7 @@ class Game{
     
         if(opt.summon&&src&&src.gp&&src.gp.length&&!opt._gp&&src.key)this.gearFire(src,'summon',e,amt,opt.sumRef);   /* 0.12.623 (Kyle) summoner gear */
         else if(src&&src.gp&&src.gp.length&&!opt._gp&&src.key){const far=Math.abs(this.heroX(src)-e.x)>40;this.gearFire(src,'hit',e,amt);this.gearFire(src,far?'basicR':'basicM',e,amt);if(crit)this.gearFire(src,'crit',e,amt);}   /* 0.12.338 gear procs */
-    if(e.hp>0&&!e.dead){let w=1;if(crit)w*=1.5;if(opt.blast)w*=1.5;if(opt.kb>0||Object.keys(opt).length===0)w*=1.3;if(opt.magic)w*=.6;if(opt.quiet||opt.dot)w*=.3;if(src&&src.stagMul)w*=src.stagMul;this.stagAdd(e,amt,w,false);}   /* 0.12.576 stagger */
+    if(e.hp>0&&!e.dead){let w=1;if(crit)w*=1.5;if(opt.blast)w*=1.5;if(opt.kb>0||Object.keys(opt).length===0)w*=1.3;if(opt.magic)w*=.6;if(opt.quiet||opt.dot)w*=.3;if(src&&src.stagMul)w*=src.stagMul;(this._stagSrc=src,this.stagAdd(e,amt,w,false));}   /* 0.12.576 stagger */
     if(src&&src.fx6&&src.key&&!opt._fx6)this.fx6Hit(src,e,amt,crit,opt);   /* 0.12.565 v6 add-ons */
     if(e.hp<=0){if(opt.blast)e._blast={x:opt.bx!=null?opt.bx:(src?src.x:e.x-20)};this.kill(e,src);}
     return amt;
@@ -3509,11 +3522,11 @@ class Game{
     if(!u.building){u.kbv=Math.max(u.kbv||0,67);u.kbDir=from&&from.x!=null&&from.x>=this.heroX(u)?-1:1;}
     this.text(u.pet?u.x:this.heroX(u),(u.gy||this.G)-58,'STAGGERED','#ffb060');this.pfx({s:'status',st:'stun',src:u,x:u.pet?u.x:this.heroX(u),life:d,c:'#ffb060'});}
   stagAdd(u,amt,w,hero){if(!(amt>0)||!u||u.dead||(u.stagImm>this.t))return;const mx=u.max||1;
-    const poise=(u.poiseMul||1)*(hero?(u.pet?.3:.3*(1+.005*statEff((u.st6&&u.st6.STR)||6))):u.boss?1.4:u.bossForm?.9:((u.E&&u.E.poise)||.35));
+    const poise=(u.poiseMul||1)*(hero?(u.pet?.3:.3*(1+(u.endRes||0))):u.boss?1.4:u.bossForm?.9:((u.E&&u.E.poise)||.35));
     const once=u.stagN!=null&&u.stagN===((this.st&&this.st.n)||0)?.5:1;   /* 0.12.652 (Kyle): once staggered, it builds 50% slower (for the rest of the stage) */
     u.stag=(u.stag||0)+amt*w*once/(mx*poise*2);   /* 0.12.652 (Kyle): thresholds twice as big */u.stagLast=this.t;if(u.stag<1)return;u.stag=0;u.stagImm=this.t+2;u.stagN=(this.st&&this.st.n)||0;const d=u.boss?.25:.5;
-    if(hero){u.pauseT=Math.max(u.pauseT||0,d);u.mT=0;u.rT=0;u.stagT=this.t+d;this.text(u.pet?u.x:this.heroX(u),(u.gy||this.G)-58,'STAGGERED','#ffb060');}
-    else{u.stun=Math.max(u.stun||0,d);this.text(u.x,(u.y||this.G)-38,'STAGGER','#ffe060');}
+    if(hero){const d2=d*(1-(u.endRes||0));u.pauseT=Math.max(u.pauseT||0,d2);u.mT=0;u.rT=0;u.stagT=this.t+d2;this.text(u.pet?u.x:this.heroX(u),(u.gy||this.G)-58,'STAGGERED','#ffb060');}
+    else{const so=this._stagSrc&&(this._stagSrc.stagOut||(this._stagSrc.owner&&this._stagSrc.owner.stagOut))||1;u.stun=Math.max(u.stun||0,d*so);this.text(u.x,(u.y||this.G)-38,'STAGGER','#ffe060');}
     this.pfx({s:'status',st:'stun',src:u,x:u.pet||!hero?u.x:this.heroX(u),life:d,c:'#ffb060'});}
   rhythmTick(h,RY){h.rhyN=(this.t-(h.rhyT==null?-99:h.rhyT)<=RY.window)?(h.rhyN||0)+1:1;h.rhyT=this.t;if(h.rhyN>=RY.n){h.rhyN=0;return 1;}return 0;}
   pfx(o){o.k='pfx';o.raw=1;o.t=0;o.seed=o.seed!=null?o.seed:this.rng()*1000;this.fx.push(o);return o;}
@@ -4383,7 +4396,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(!this.exiting&&trait(h,'range')>.55&&!(h.plan&&(h.plan.intent==='retreat'||h.plan.reviveD||h.plan.goTo))){const foe=this.enemies.filter(e=>!e.dead&&!e.boss&&!e.fly&&e.gy!=null&&Math.abs(e.gy-(h.gy||190))<4&&e.x>h.x&&e.x-h.x<90).reduce((b,e)=>!b||e.x<b.x?e:b,null);if(foe)tx=Math.max(tx,Math.min(this.home(h)+28,foe.x-12));}   // push forward into the fight
       if(h.bgo&&!this.exiting)tx=h.bgo.x+(h.bslot||0);if(h.mgGo&&!this.exiting)tx=h.mgGo.x-8;if(h.tinkGo!=null&&h.tink&&!this.exiting)tx=h.tinkGo;if(h.eatGo!=null&&h.eatC&&!this.exiting)tx=h.eatGo;   /* 0.12.488 Bub walks to his meal */   /* 0.12.424 walking over to a foundation */
       h._tx=tx;const x0=h.x;const C=h.base.char;const rm=C?((h.plan&&/retreat|pocket|charge|kite|cover|regroup|gather|revive|herb|guard|search|disarm|portal|hunker|defuse/.test(h.plan.intent))||this.exiting?C.run:1):(h.plan?h.plan.runMul:1);h.running=C?rm>1:false;
-      const d=tx-h.x,st=mv*(h.mvMul||1)*(1+(h.meetMv||0))*(h.gMoveT>0?1.25:1)*(h.upT>0?1.2:1)*(h.slowT>0?1-(h.slow||0):1)*dynMv(h)*(h.whirl?.5:1)*(this.exiting&&!C?2.6:1.6)*rm*(rm>1?.75:.85)*dt;/* 0.12.13 (Kyle): walking 15% slower, running 25% slower */const busy=(h.building&&h.walkTo==null)||h.repairing||h.bwork||h.mgMan||(h.tink&&!h.tinkGo)||h.eating>0;   /* 0.12.162 (Kyle): the Engineer stands still while he builds, upgrades/modifies or repairs */
+      const d=tx-h.x,st=mv*(h.mvMul||1)*(1+(h.meetMv||0))*(h.gMoveT>0?1.25:1)*(h.upT>0?1.2:1)*(h.slowT>0?1-(h.slow||0)*(1-(h.endRes||0)):1)*dynMv(h)*(h.whirl?.5:1)*(this.exiting&&!C?2.6:1.6)*rm*(rm>1?.75:.85)*dt;/* 0.12.13 (Kyle): walking 15% slower, running 25% slower */const busy=(h.building&&h.walkTo==null)||h.repairing||h.bwork||h.mgMan||(h.tink&&!h.tinkGo)||h.eating>0;   /* 0.12.162 (Kyle): the Engineer stands still while he builds, upgrades/modifies or repairs */
       if((!(h.pauseT>0)||this.exiting)&&!busy)h.x+=Math.abs(d)<=st?d:Math.sign(d)*st;h.moving=Math.abs(h.x-x0)>.02;h.moveT=h.moving?(h.moveT||0)+dt:0;});
     if(!this.demo)this.inspTick(dt);   /* 0.12.321 Choir / Gift Giver */
     const f=this.front();if(!f)return;
@@ -6351,7 +6364,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
       if(!isFinite(d.gy))d.gy=LANES[d.laneI!=null&&LANES[d.laneI]?d.laneI:2];if(!isFinite(d.x))d.x=60;   /* 0.12.104 fix: the dog's body could end up with no lane height (NaN), so nobody could ever reach it */if(!d.dog){if(d.x<10)d.x=10;if(d.x>this.W-10)d.x=this.W-10;}   /* (a downed dog that scrolls off is still left behind, as before) */if(d.gy!=null){let bi=0;for(let i=1;i<LANES.length;i++)if(Math.abs(LANES[i]-d.gy)<Math.abs(LANES[bi]-d.gy))bi=i;d.laneI=bi;}   /* 0.12.104 fix: a body that was dragged (Protect_the_Familia) or knocked between lanes kept its old lane, so helpers knelt one lane off and never got anywhere */   /* 0.12.104 fix: a body that scrolled to the screen edge stays where helpers can reach it (the dog could slide off-screen and everyone kneeled at the edge forever) */
       const helpers=al.filter(o=>Math.abs(o.x-d.x)<9&&Math.abs((o.gy||this.G)-(d.gy||this.G))<4.5&&!(o.riseT>0));const need=(helpers.some(herald)?4:5)*(1-Math.min(.5,Math.max(0,...helpers.map(o=>o.revBonus||0))))*(1-[0,.3,.55][(!this.demo&&this.run&&upgT(this.run,'stretch'))||0]);d.revNeed=need;   /* 4s when the Herald is the one helping, 5s for everyone else */
       {const df=helpers.find(o=>o.defib);if(df){df.defib=0;this.fx.push({k:'ring',x:d.x,y:(d.gy||this.G)-10,t:0,r:16,c:'#9ad0ff'});this.fx.push({k:'arc',x:d.x,gy:d.gy||this.G,t:0,life:.4,dir:1,raw:1});this.ev('zap',{});Comms.bubble(this,df,Comms.pick(['Clear!','Shocking you awake!','Get up!']),true);this.st8(df).revives++;this.revive(d);continue;}}   /* 0.12.38 Defibrillator: one use, instant revive */
-      if(helpers.length){d.revT=(d.revT||0)+dt*(inSmoke(this,d.x,d.gy)?1.25:1)*(()=>{const a=d.revSpi||0,b=Math.max(0,...helpers.map(o=>o.revSpi||0));return (1+a+b+(a>0&&b>0?.25*Math.min(a,b):0))*(1+Math.max(0,...helpers.map(o=>o.medRev||0)));})();   /* 0.12.679 Spirit: the downed hero's Spirit + the best helper's Spirit, and a little extra when both have it */   /* 0.12.199: 25% faster inside the Soldier's smoke */if(!d.revCall){d.revCall=1;Comms.say(this,helpers[0],'reviving',{ally:d});}}
+      if(helpers.length){d.revT=(d.revT||0)+dt*(inSmoke(this,d.x,d.gy)?1.25:1)*(()=>{const a=0,b=Math.max(0,...helpers.map(o=>o.revSpi||0))   /* 0.12.776: Faith speeds pick-ups only when he's the one helping */;return (1+a+b+(a>0&&b>0?.25*Math.min(a,b):0))*(1+Math.max(0,...helpers.map(o=>o.medRev||0)));})();   /* 0.12.679 Spirit: the downed hero's Spirit + the best helper's Spirit, and a little extra when both have it */   /* 0.12.199: 25% faster inside the Soldier's smoke */if(!d.revCall){d.revCall=1;Comms.say(this,helpers[0],'reviving',{ally:d});}}
       else{d.revT=Math.max(0,(d.revT||0)-dt*.5);if(d.revT<=0)d.revCall=0;}
       if(d.revT>=need){if(helpers[0]){this.st8(helpers[0]).revives++;}this.revive(d,helpers.some(o=>hasPerk(o,'medicine')));}}}
   revive(h,med){if(h.dog)return;   /* back up with 2 hits */
@@ -7169,12 +7182,13 @@ function bpGain(run,id){const B=bpOf(run);B[id]=Math.min(CAMP_UPG[id].tiers.leng
    success pays out and trains them, failure brings them back hurt. */
 const MISSIONS=[
   {id:'hardware',n:'Scavenge the Hardware Store',i:'🔧',st:['STR','DEX'],rw:'parts'},{id:'pharm',n:'Raid the Pharmacy',i:'💊',st:['DEX','INT'],rw:'meds'},
-  {id:'farm',n:'Clear the Old Farm',i:'🌾',st:['VIT','STR'],rw:'food'},{id:'well',n:'Secure a Clean Well',i:'💧',st:['VIT','FOC'],rw:'water'},
+  {id:'farm',n:'Clear the Old Farm',i:'🌾',st:['END','STR'],rw:'food'},{id:'well',n:'Secure a Clean Well',i:'💧',st:['VIT','FOC'],rw:'water'},
   {id:'vault',n:'Crack the Bank Vault',i:'🏦',st:['INT','LCK'],rw:'gold'},{id:'armory',n:'Loot the Police Armory',i:'🔫',st:['STR','FOC'],rw:'gear'},
   {id:'museum',n:'Night at the Museum',i:'🏛️',st:['DEX','LCK'],rw:'gear'},{id:'arch',n:'Search the Architect\'s Office',i:'📜',st:['INT','FOC'],rw:'bp',dmin:2},
-  {id:'convoy',n:'Ambush a Raider Convoy',i:'🚚',st:['STR','VIT'],rw:'gold'},{id:'chapel',n:'Cleanse the Chapel',i:'⛪',st:['SPI','VIT'],rw:'xp'},
+  {id:'convoy',n:'Ambush a Raider Convoy',i:'🚚',st:['STR','END'],rw:'gold'},{id:'chapel',n:'Cleanse the Chapel',i:'⛪',st:['SPI','VIT'],rw:'xp'},
   {id:'lab',n:'Recover the Lab Notes',i:'🧪',st:['INT','SPI'],rw:'potion'},{id:'mall',n:'Hit the Dead Mall',i:'🛒',st:['LCK','DEX'],rw:'mixed'},
-  {id:'depot',n:'Strip the Train Depot',i:'🚂',st:['STR','FOC'],rw:'bp',dmin:2},{id:'radio',n:'Fix the Radio Tower',i:'📡',st:['INT','DEX'],rw:'mixed'}];
+  {id:'depot',n:'Strip the Train Depot',i:'🚂',st:['END','STR'],rw:'bp',dmin:2},{id:'radio',n:'Fix the Radio Tower',i:'📡',st:['INT','DEX'],rw:'mixed'},
+  {id:'march',n:'Hold the Overpass',i:'🌉',st:['END','VIT'],rw:'xp'}];   /* 0.12.776 (Kyle): Endurance missions */
 const MISS_RW={parts:'spare parts',meds:'medicine',food:'food',water:'water',gold:'gold',gear:'gear',bp:'blueprints',xp:'lots of XP',potion:'potions',mixed:'a bit of everything'};
 function missOffers(run){const out=[];const bag=MISSIONS.slice();while(out.length<3&&bag.length){const M=bag.splice(Math.floor(Math.random()*bag.length),1)[0];const d=Math.max(M.dmin||1,1+Math.floor(Math.random()*3));out.push({m:M.id,d});}return out;}
 function missDef(o){return MISSIONS.find(M=>M.id===o.m);}
