@@ -819,17 +819,35 @@ Object.assign(SK7,{
   bu_undead:{name:'Truly_Undying',icon:'⚰️',ult:1,cd:75,kind:'buff',st:{dm:.4,ls:12},T:10,undying:1,n:3,c:'#8ae03a',txt:'Truly_Undying · ult · 75s. For 10s: +40% damage, 12% lifesteal, and he can\'t drop below 1 life.'}});
 Object.assign(ROBOT_SKILL,SK7);
 Object.assign(TREE7,{
-  flannel:{start:['aimed','trip','elite'],
+  flannel:{start:['aimed','trip','elite'],   /* 0.12.735 rebuilt the Warhound way: every talent works his own kit */
     talents:[
-      ['fl1',0,'Big_Iron','🔫',5,'',{m:{rangedDmg:6}},'Rifle +{6}% damage.'],['fl2',0,'Crowbar','🪛',5,'',{m:{meleeDmg:4,move:2}},'Crowbar hits +{4}% damage and +{2}% move speed.'],['fl3',0,'Flannel_Layers','🧥',3,'',{m:{armor:1}},'+{1} armor.'],
-      ['fl4',1,'Set_Camp','⛺',1,'',{unlock:'camp'},'Unlocks Set_Camp.'],['fl5',1,'Steady_Shot','🎯',5,'',{ab:'aimed',add:{critAdd:.02}},'Aimed Shot +{2}% crit.'],['fl6',1,'Live_Wire','💣',3,'',{ab:'trip',mul:{cd:-.06}},'Proximity_Bomb cooldown {6}% shorter.'],
-      ['fl7',2,'Cozy_Camp','🔥',3,'fl4',{ab:'camp',add:{life:1}},'Set_Camp lasts +{1}s.'],['fl8',2,'Quick_Aim','⚡',5,'',{ab:'aimed',mul:{cd:-.05}},'Aimed Shot cooldown {5}% shorter.'],['fl9',2,'Elite','🎖️',5,'',{ab:'elite',add:{dodge:.01}},'Elite_Survivors +{1}% dodge.'],
-      ['fl10',3,'True_Grit','😤',1,'',{unlock:'grit'},'Unlocks True_Grit.'],['fl11',3,'Hunter','🦌',5,'',{m:{crit:1}},'+{1}% crit.'],['fl12',3,'Woodsman','🌲',5,'',{m:{dodge:2}},'+{2}% dodge.'],
-      ['fl13',4,'Thick_Hide','🦬',3,'fl10',{ab:'grit',add:{dur:1}},'True_Grit lasts +{1}s.'],['fl14',4,'Big_Camp','🏕️',5,'fl7',{ab:'camp',mul:{radius:.06}},'Set_Camp {6}% bigger.'],['fl15',4,'Marksman','🔭',5,'',{m:{acc:2}},'+{2} accuracy.'],
-      ['fl16',5,'Coffee','☕',5,'',{m:{enRegen:.25}},'+{0.25} energy a second.'],['fl17',5,'Trailblazer','🥾',5,'',{m:{move:4}},'+{4}% move speed.'],['fl18',5,'Hard_Man','💪',5,'fl13',{ab:'grit',mul:{cd:-.06}},'True_Grit cooldown {6}% shorter.']],
+      ['fl1',0,'Big_Iron','🔫',5,'',{m:{rangedDmg:8}},'Rifle +{8}% damage.',[{ab:'_ranged',face:2},'Big iron: rifle dice +2 sides.']],
+      ['fl2',0,'Crowbar','🪛',5,'',{m:{meleeDmg:4,move:2}},'Crowbar hits +{4}% harder and +{2}% move speed.'],
+      ['fl3',0,'Flannel_Layers','🧥',3,'',{m:{armor:1,kbRes:2}},'+{1} armor and +{2}% knockback resistance.'],
+      ['fl4',1,'Set_Camp','⛺',1,'',{unlock:'camp'},'Unlocks Set_Camp (a campfire that makes friends COZY).'],
+      ['fl5',1,'Steady_Shot','🎯',5,'',{ab:'aimed',add:{critAdd:.02}},'Aimed Shot +{2}% crit.',[{ab:'aimed',add:{critMul:.5}},'Dead center: Aimed Shot crits hit +0.5x harder.']],
+      ['fl6',1,'Live_Wire','💣',3,'',{ab:'trip',mul:{cd:-.06}},'Proximity_Bomb comes back {6}% sooner.',[{ab:'trip',path:'bleed',add:{chance:.5}},'Rusty nails: every zombie the bomb hits bleeds.']],
+      ['fl7',2,'Cozy_Camp','🔥',3,'fl4',{ab:'camp',add:{life:1}},'Set_Camp takes +{1} more hit before it goes out.',[{ab:'camp',add:{ward:1}},'Campfire: zombies near the fire are slowed 30%.']],
+      ['fl8',2,'Quick_Aim','⚡',5,'',{ab:'aimed',mul:{cd:-.05}},'Aimed Shot comes back {5}% sooner.',[{ab:'aimed',add:{reset:1}},'Clean kill: an Aimed Shot kill resets it fully (was half).']],
+      ['fl9',2,'Elite','🎖️',5,'',{ab:'elite',add:{dodge:.01}},'Elite_Survivors +{1}% dodge.',[{ab:'elite',add:{r:15}},'Watch your six: the bonus reaches 15px further.']],
+      ['fl10',3,'Big_Camp','🏕️',5,'fl7',{ab:'camp',mul:{radius:.06}},'Set_Camp reaches {6}% further.',[{ab:'camp',mul:{cd:-.15}},'Seasoned camper: Set_Camp comes back 15% sooner.']],
+      ['fl11',3,'True_Grit','😤',1,'',{unlock:'grit'},'Unlocks True_Grit (he digs in: half damage and up close).'],
+      ['fl12',3,'Hunter','🦌',5,'',{m:{crit:2,acc:2}},'+{2}% crit and +{2} accuracy.'],
+      ['fl13',4,'Snap_Shot','🔭',3,'',{ab:'aimed',add:{cast:-.25}},'Aimed Shot aims {0.25}s faster.'],
+      ['fl14',4,'Thick_Hide','🦬',3,'fl11',{ab:'grit',add:{dur:1}},'True_Grit lasts +{1}s.',[{ab:'grit',add:{endHeal:.1}},'Second wind: when True_Grit ends he heals 10%.']],
+      ['fl15',4,'Partner','🤝',5,'',{ab:'elite',add:{palHp:.05}},'His partner has +{5}% more life.'],
+      ['fl16',5,'Coffee','☕',5,'',{m:{enRegen:.25}},'+{0.25} energy a second.'],
+      ['fl17',5,'Hard_Man','💪',5,'fl14',{ab:'grit',mul:{cd:-.06}},'True_Grit comes back {6}% sooner.',[{ab:'grit',add:{move:.1}},'Charge: True_Grit gives +10% more move speed.']],
+      ['fl18',5,'Hollow_Points','💥',5,'',{ab:'_ranged',add:{flat:.5}},'Rifle rounds +{0.5} damage.']],
     skills:[{at:10,opts:['fl_flare','fl_snare','fl_jerky']},{at:25,opts:['fl_double','fl_dug','fl_dog']}],ult:{at:30,opts:['fl_last','fl_crew']},
-    ups:upsStd({fl_flare:['Bright','Painted'],fl_snare:['Long_Line','Tight_Wire'],fl_jerky:['Big_Bag','Spicy'],fl_double:['Long_Barrel','Hollow_Point'],fl_dug:['Deep_Trench','Sandbags'],fl_dog:['Good_Boy','Big_Bite'],
-      fl_last:['Stubborn','Angry','Fast_Hands','Never_Quit'],fl_crew:['Long_Day','Armed','Big_Crew','Quick_Call']}),
+    ups:{fl_flare:[['u_flf1','Bright','🎆',5,{sk:'fl_flare',add:{T:1}},'Signal_Flare burns +{1}s longer.',[{sk:'fl_flare',add:{range:80}},'Flare gun: he lights them up from 80px further.']],['u_flf2','Painted','🎯',3,{sk:'fl_flare',add:{amp:.05}},'Signal_Flare +{5}% more damage taken.']],
+      fl_snare:[['u_fls1','Long_Line','🪢',5,{sk:'fl_snare',add:{T:.5}},'Snare_Line holds +{0.5}s longer.',[{sk:'fl_snare',add:{stun:.3}},'Tangled: every snare tick holds them 0.3s longer.']],['u_fls2','Tight_Wire','🧵',3,{sk:'fl_snare',add:{r:6}},'Snare_Line +{6}px wider.']],
+      fl_jerky:[['u_flj1','Big_Bag','🥩',5,{sk:'fl_jerky',add:{heal:.02}},'Beef_Jerky heals +{2}% more.',[{sk:'fl_jerky',add:{'st.mv':.1}},'Spicy: the crew also gets +10% move speed.']],['u_flj2','Protein','💪',3,{sk:'fl_jerky',add:{'st.dm':.03}},'Beef_Jerky +{3}% more damage.']],
+      fl_double:[['u_fld1','Long_Barrel','🎯',5,{sk:'fl_double',add:{len:20}},'Double_Tap reaches +{20}px further.',[{sk:'fl_double',add:{stun:.5}},'Knockdown: everything it hits is stunned 0.5s.']],['u_fld2','Hollow_Point','🔩',3,{sk:'fl_double',add:{hits:.15}},'Double_Tap hits {15}% harder.']],
+      fl_dug:[['u_flu1','Deep_Trench','⛺',5,{sk:'fl_dug',add:{T:1}},'Dug_In lasts +{1}s.',[{sk:'fl_dug',add:{'st.ar':3}},'Sandbagged: +3 more armor.']],['u_flu2','Sandbags','🧱',3,{sk:'fl_dug',add:{dr:.05}},'Dug_In blocks {5}% more.']],
+      fl_dog:[['u_flg1','Good_Boy','🐕',5,{sk:'fl_dog',add:{T:1}},'Camp_Dog stays +{1}s longer.',[{sk:'fl_dog',add:{count:1}},'The whole pack: a second dog joins.']],['u_flg2','Big_Bite','🦴',3,{sk:'fl_dog',add:{hits:.15}},'Camp_Dog bites {15}% harder.']],
+      fl_last:[['u_flx1','Stubborn','🎖️',5,{sk:'fl_last',add:{T:1}},'Last_Man_Standing lasts +{1}s.',[{sk:'fl_last',add:{heal:.25}},'Not today: it also heals him 25%.']],['u_flx2','Angry','💢',5,{sk:'fl_last',add:{'st.dm':.04}},'Last_Man_Standing +{4}% more damage.'],['u_flx3','Fast_Hands','✋',3,{sk:'fl_last',add:{'st.sp':.05}},'Last_Man_Standing +{5}% more attack speed.'],['u_flx4','Never_Quit','♻️',3,{sk:'fl_last',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
+      fl_crew:[['u_flc1','Long_Day','👥',5,{sk:'fl_crew',add:{T:1}},'Survivor_Crew stays +{1}s longer.',[{sk:'fl_crew',add:{count:1}},'Big crew: a fourth survivor shows up.']],['u_flc2','Armed','🔫',5,{sk:'fl_crew',add:{hits:.06}},'Survivor_Crew hits {6}% harder.'],['u_flc3','Scouts','🔭',3,{sk:'fl_crew',add:{range:20}},'Survivor_Crew shoots from +{20}px further.'],['u_flc4','Quick_Call','♻️',3,{sk:'fl_crew',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
     nudge:NUDGE7(['Crowbar','🪛','more of a Slasher: he gets in close'],['Rifleman','🔫','more of a Shooter: he hangs back with the rifle'],['Bold','🐂','more Reckless: he pushes in'],['Survivor','🧱','more Careful: he plays it safe']),perk:20},
   alchemist:{start:['flask','panacea','catalyst'],
     talents:[
@@ -916,7 +934,7 @@ const FB7={
   /* Falconer */ fa1:[{m:{critMul:15}},'Crits +15% harder.'],fa2:[{ab:'talon',face:2},'Talon dice +2 sides.'],fa5:[{ab:'dive',add:{n:1}},'Talon_Dive hits 1 more zombie.'],fa8:[{ab:'dive',face:2},'Talon_Dive dice +2 sides.'],fa9:[{ab:'pbolt',face:2},'Piercing_Bolt dice +2 sides.'],fa11:[{ab:'talon',add:{mark:.05}},'Talon marks for 5% more.'],fa18:[{m:{critMul:15}},'Crits +15% harder again.'],
   /* The_Gambler */ gb1:[{m:{critMul:15}},'Crits +15% harder.'],gb2:[{m:{dodge:5}},'+5% dodge.'],gb5:[{ab:'slots',face:2},'One-Armed_Bandit dice +2 sides.'],gb8:[{m:{crit:3}},'+3% crit.'],gb9:[{ab:'slots',mul:{r:.15}},'One-Armed_Bandit 15% wider.'],gb13:[{ab:'coinflip',face:2},'Double_or_Nothing dice +2 sides.'],gb18:[{m:{crit:5}},'+5% crit.'],
   /* The_Painter */ pa1:[{m:{critMul:15}},'Crits +15% harder.'],pa2:[{ab:'paintally',add:{slow:.1}},'Living_Portrait slows 10% more.'],pa5:[{ab:'snappy',add:{heal:.1}},'Snappy heals 10% more.'],pa8:[{ab:'snappy',add:{every:-.25}},'Snappy bites 0.25s faster.'],pa9:[{ab:'paintally',mul:{cd:-.15}},'Living_Portrait cooldown 15% shorter.'],pa14:[{ab:'snappy',add:{hp:10}},'Snappy +10 life.'],pa18:[{ab:'paintally',add:{dur:2}},'Living_Portrait lasts 2s longer.'],
-  /* Flannel_Man */ fl1:[{m:{critMul:15}},'Crits +15% harder.'],fl5:[{ab:'aimed',add:{critMul:.5}},'Aimed Shot crits +0.5x harder.'],fl8:[{ab:'aimed',add:{pierce:1}},'Aimed Shot pierces 1 more.'],fl9:[{ab:'elite',add:{r:15}},'Elite_Survivors reaches 15px more.'],fl14:[{ab:'camp',mul:{cd:-.15}},'Set_Camp cooldown 15% shorter.'],fl18:[{ab:'grit',add:{move:.1}},'True_Grit +10% move speed.'],fl15:[{m:{crit:5}},'+5% crit.'],
+  /* Flannel_Man: his bonuses live in his tree now (0.12.735) */
   /* Undead_Alchemist */ al1:[{ab:'flask',mul:{cd:-.15}},'Volatile_Flask cooldown 15% shorter.'],al5:[{ab:'panacea',mul:{cd:-.15}},'Panacea_Mist cooldown 15% shorter.'],al8:[{ab:'panacea',mul:{r:.15}},'Panacea_Mist 15% wider.'],al9:[{m:{enRegen:.25}},'+0.25 energy a second.'],al14:[{ab:'flask',mul:{r:.2}},'Volatile_Flask 20% wider.'],al15:[{ab:'brew',mul:{cd:-.15}},'Rapid_Brew cooldown 15% shorter.'],al18:[{ab:'transmute',add:{stun:1}},'Transmute stuns 1s longer.'],
   /* Void_Cultist */ cu1:[{m:{critMul:15}},'Crits +15% harder.'],cu5:[{ab:'syphon',add:{dur:1}},'Life_Tether lasts 1s longer.'],cu8:[{ab:'tentacle',face:2},'Tentacle dice +2 sides.'],cu9:[{ab:'blade',add:{n:1}},'Ritual_Blade cuts 1 more time.'],cu11:[{ab:'syphon',add:{selfHeal:.15}},'Life_Tether heals him 15% more.'],cu14:[{ab:'tentacle',add:{cap:1}},'+1 tentacle at once.'],cu18:[{ab:'cthulhu',add:{fear:1}},'Call_of_Cthulhu scares 1s longer.'],
   /* Shoshi: his bonuses live in his tree now (0.12.734) */
@@ -4475,7 +4493,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     // ---- Campfire: grows, burns (cozy aura), breaks after 5 hits on Flannel_Man / his companion, then dies out
     if(this.camp){const F=this.camp;F.t+=dt;F.x-=scroll*dt;
       if(F.state==='start'&&F.t>=.9){F.state='burn';}
-      if(F.state==='burn'){for(const o of this.alive())if(Math.abs(this.heroX(o)-F.x)<=F.A.radius)giveCozy(o);}
+      if(F.state==='burn'){for(const o of this.alive())if(Math.abs(this.heroX(o)-F.x)<=F.A.radius)giveCozy(o);if(F.A.ward)for(const e of this.enemies)if(!e.dead&&!e.fly&&!e.boss&&Math.abs(e.x-F.x)<=F.A.radius*.5){e.slow=Math.max(e.slow||0,.3);e.slowT=Math.max(e.slowT||0,.3);}}   /* 0.12.735 Campfire full bonus */
       if(F.state==='dying'){F.dT=(F.dT||0)+dt;if(F.dT>=1.2)F.state='dead';}
       if(F.state==='dead'){F.deadT=(F.deadT||0)+dt;if(F.deadT>5)this.camp=null;}
       if(this.camp&&F.x<-30)this.camp=null;}
@@ -4559,7 +4577,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
           if(!ok)continue;
           p.hit.add(e);const big=BIGP[p.kind]||0;if(p.src&&p.src.key==='broodbot'&&!p.opt.onHit&&!p.weldDone){const _R=p.src.base&&p.src.base.char&&p.src.base.char.ranged;if(_R&&_R.weld&&(this.sbots||[]).some(b=>!b.gone&&b.src===p.src&&Math.abs(b.x-e.x)<10)){p.dmg*=1+_R.weld;p.weldDone=1;}}   /* 0.12.712 Hot_Rivets full bonus */const _dl=p.opt.onHit?p.opt.onHit(e,p.dmg,0):this.hitEnemy(e,p.dmg,p.src,{ranged:1,kb:big,critAdd:p.critAdd,critMul:p.critMul,head:!!p.headNow&&!e.fly&&!e.boss,sure:p.sure,nocrit:p.nocrit,fr:p.opt&&p.opt.fr});p.headNow=false;if(_dl>0&&p.src&&p.src.key==='edward'&&!e.dead){const _R=p.src.base&&p.src.base.char&&p.src.base.char.ranged;if(_R&&_R.pin){p.src.nailP=(p.src.nailP||0)+1;if(p.src.nailP%5===0&&!e.boss&&!e.bossForm){e.stun=Math.max(e.stun||0,1);this.text(e.x,(e.gy||this.G)-30,'PINNED','#c8ccd4');}}}   /* 0.12.714 Nail_It full bonus */if(_dl>0&&p.kind==='bullet'&&p.src&&p.src.key==='teeg'){this.robHit(p.src,e);const _R=p.src.base&&p.src.base.char&&p.src.base.char.ranged;if(e.dead&&_R&&_R.killReload&&_R.clip>0&&p.src.ammo!=null){p.src.ammo=Math.min(_R.clip,p.src.ammo+3);this.text(this.heroX(p.src),(p.src.gy||this.G)-40,'+3','#e8b04a');}}   /* 0.12.711 Slick_Reload full bonus */if(_dl>0&&p.kind==='bullet'&&p.src&&p.src.key==='soldier'&&e.dead){const _R=p.src.base&&p.src.base.char&&p.src.base.char.ranged;if(_R&&_R.killReload&&_R.clip>0&&p.src.ammo!=null){p.src.ammo=Math.min(_R.clip,p.src.ammo+2);this.text(this.heroX(p.src),(p.src.gy||this.G)-40,'+2','#e8b04a');}}   /* 0.12.732 Big_Mag full bonus */
           if(p.blaze){const RY=p.blaze;if(!p.blazeTxt){p.blazeTxt=1;this.text(e.x,(e.y||this.G)-34,'BLAZING ARROW!','#ff9a30');}if(!e.dead){this.addBleed(e,p.dmg*RY.burn,3);this.pfx({s:'status',st:'burn',src:e,x:e.x,life:3,c:'#ff9a30'});}this.pfx({s:'flash',x:e.x,y:(e.gy!=null?e.gy:this.G)-12,life:.2,c:'#ff9a30'});}   /* 0.12.561 Feller's_Rhythm blazing arrow: burns everything it passes through */
-          if(p.aimedBy&&e.dead&&p.aimedBy.abT>0){p.aimedBy.abT*=.5;p.aimedBy=null;}   /* 0.12.63 (Kyle): an Aimed Shot kill halves what's left of its cooldown */
+          if(p.aimedBy&&e.dead&&p.aimedBy.abT>0){p.aimedBy.abT*=p.aimedReset?0:.5;p.aimedBy=null;}   /* 0.12.735 Clean kill full bonus resets it */   /* 0.12.63 (Kyle): an Aimed Shot kill halves what's left of its cooldown */
           if(p.blowBy&&isUndead(e)&&p.blowBy.bgT>0){p.blowBy.bgT*=.5;p.blowBy=null;}   /* Blow_Gun into a poison-immune target: remaining cooldown halved */
           if(p.poison&&!e.dead){let n=1;for(const ch of p.poison)if(this.rng()<ch)n++;this.addPoison(e,n);}
           if(p.kind==='kunai'&&!e.dead&&this.rng()<.5)this.addPoison(e,1);   /* 0.12.63 (Kyle): kunai have a 50% chance to add/refresh a poison stack */
@@ -5059,7 +5077,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         if(!C.melee.claw&&!C.melee.arc)this.fx.push({k:'slash',x:mt.x-6,y:mt.boss?mt.y-50:mt.y-24,t:0});});}return;}
     const AB=(C.abilities||[]).find(a=>a.id==='aimed');h.sigT=Math.max(0,(h.abT==null?(h.abT=AB?AB.cd*.4:0):h.abT));if(AB&&h.abT>0)h.abT-=dt;
     // ---- Set_Camp (Flannel_Man)
-    const GR=(C.abilities||[]).find(a=>a.id==='grit');if(GR){if(h.grT==null)h.grT=(GR?GR.cd:0)*.2;if(h.grT>0)h.grT-=dt;if(h.gritT>0){h.gritT-=dt;if(h.gritT<=0&&h.fx6&&h.fx6.gritshove){const hx=this.heroX(h),gy=h.gy||this.G;this.pfx({s:'slash2',x:hx+(h.face||1)*8,y:gy-12,dir:h.face||1,life:.3,c:'#f0e0c0'});this.pfx({s:'wave',x:hx,y:gy,r:26,life:.4,c:'#e8dcc0'});this.procAnim(h);for(const e of this.enemies)if(!e.dead&&!e.fly&&Math.abs(e.x-hx)<26&&Math.abs((e.gy!=null?e.gy:this.G)-gy)<14){this.hitEnemy(e,this.rollDice([1,8]),h,{});const res=e.boss?.9:((e.E&&e.E.kbRes)||0);e.kbv=Math.max(e.kbv||0,50*8*(1-res)/10);e.kbDir=e.x>=hx?1:-1;}}}   /* 0.12.568 Iron Will */
+    const GR=(C.abilities||[]).find(a=>a.id==='grit');if(GR){if(h.grT==null)h.grT=(GR?GR.cd:0)*.2;if(h.grT>0)h.grT-=dt;if(h.gritT>0){h.gritT-=dt;if(h.gritT<=0&&GR.endHeal&&h.alive)this.healHero(h,h.max*GR.endHeal,false,h);   /* 0.12.735 Second wind full bonus */if(h.gritT<=0&&h.fx6&&h.fx6.gritshove){const hx=this.heroX(h),gy=h.gy||this.G;this.pfx({s:'slash2',x:hx+(h.face||1)*8,y:gy-12,dir:h.face||1,life:.3,c:'#f0e0c0'});this.pfx({s:'wave',x:hx,y:gy,r:26,life:.4,c:'#e8dcc0'});this.procAnim(h);for(const e of this.enemies)if(!e.dead&&!e.fly&&Math.abs(e.x-hx)<26&&Math.abs((e.gy!=null?e.gy:this.G)-gy)<14){this.hitEnemy(e,this.rollDice([1,8]),h,{});const res=e.boss?.9:((e.E&&e.E.kbRes)||0);e.kbv=Math.max(e.kbv||0,50*8*(1-res)/10);e.kbDir=e.x>=hx?1:-1;}}}   /* 0.12.568 Iron Will */
       const close=this.enemies.filter(e=>!e.dead&&!e.fly&&Math.abs(e.x-h.x)<70).length,hf=h.hp/h.max,onMe=(this.bb&&this.bb.heat.get(h))||0;
       if(h.grT<=0&&!(h.gritT>0)&&!h.camping&&(h.en||0)>=GR.en&&((hf<GR.under+.1&&(close>=1||onMe>=1))||close>=2)&&spendEnergy(h,GR.en,GR)){
         h.grT=GR.cd*(1-(h.cdr||0));h.gritT=GR.dur;h.gritDR=GR.dr;h.gritMv=GR.move||0;addMood(h,{range:10,aggr:10},GR.dur,'grit');h.thinkT=0;
@@ -5270,7 +5288,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         if(K.t>=K.T){h.cast=null;if(!spendEnergy(h,AB.en,AB))return;
           h.abT=AB.cd*(1-(h.cdr||0));h.rT=0;h.ammo-=1;h.animR=.5;h.firedMoving=false;this.ev('gun',{rifle:1});this.shake=Math.max(this.shake||0,.2);
           const dmg=(this.rollDice(C.ranged.dice)+(C.ranged.flat||0)+(h.flatRanged||0))*(h.atk/h.base.atk)*h.rangedDmg;
-          h._forceBox=AB.box;const p=this.shoot(h,K.tgt,st.proj,dmg,{pierce:AB.pierce||0});p.critAdd=AB.critAdd;p.critMul=AB.critMul;p.aimedBy=h;this.aim(p,h,K.tgt);h._forceBox=null;}
+          h._forceBox=AB.box;const p=this.shoot(h,K.tgt,st.proj,dmg,{pierce:AB.pierce||0});p.critAdd=AB.critAdd;p.critMul=AB.critMul;p.aimedBy=h;p.aimedReset=AB.reset||0;this.aim(p,h,K.tgt);h._forceBox=null;}
         return;}}
     // IF Aimed Shot is ready AND loaded AND standing still AND enough energy (Preserve-minded units keep a cushion) THEN start the cast
     if(AB&&!mt&&h.abT<=0&&h.ammo>0&&!h.moving&&h.rT>=.5&&(h.en||0)>=AB.en*(1+.4*trait(h,'energy')-.2)){h.cast={t:0,T:AB.cast||2,tgt};return;}
@@ -6438,7 +6456,7 @@ const Save={
   pinHash(p,pin){return String(strHash('crypt:'+p+':'+pin+':pod'));},
 };
 const SAVE_EPOCH=2;   // 0.12.1: runs reset when the roster was cut to two heroes   // bump only for a change so big that runs in progress can't be carried over (hero levels still stay)
-const T7_REV={seekyle:719,lumberjack:707,eng:719,teeg:711,broodbot:712,jp:713,edward:714,cheez:715,druid:716,chibi:717,knight:718,soldier:732,archer:733,shoshi:734};   /* 0.12.707: bump a hero here when his tree is rebuilt */
+const T7_REV={seekyle:719,lumberjack:707,eng:719,teeg:711,broodbot:712,jp:713,edward:714,cheez:715,druid:716,chibi:717,knight:718,soldier:732,archer:733,shoshi:734,flannel:735};   /* 0.12.707: bump a hero here when his tree is rebuilt */
 function migrateSlot(slot,player){
   for(const [k,H] of Object.entries(slot.heroes||{})){if(!H||!H.tree||!TREE7[k])continue;for(const id of Object.keys(H.tree)){const n=t7Node(k,id);if(n&&H.tree[id]>n.max)H.tree[id]=n.max;}}   /* 0.12.720: a talent that shrank (5 to 3 points) gives the extra points back */
   for(const [k,rv] of Object.entries(T7_REV)){const H=slot.heroes&&slot.heroes[k];if(!H)continue;if(k==='seekyle'&&H.ks703&&!H.t7rev)H.t7rev=703;if(H.t7rev!==rv){H.t7rev=rv;if(H.treeV===9){H.treeV=0;treeInit(H);}}}   /* rebuilt trees give their talent points back once */
