@@ -898,29 +898,65 @@ Object.assign(TREE7,{
       fl_last:[['u_flx1','Stubborn','🎖️',5,{sk:'fl_last',add:{T:1}},'Last_Man_Standing lasts +{1}s.',[{sk:'fl_last',add:{heal:.25}},'Not today: it also heals him 25%.']],['u_flx2','Angry','💢',5,{sk:'fl_last',add:{'st.dm':.04}},'Last_Man_Standing +{4}% more damage.'],['u_flx3','Fast_Hands','✋',3,{sk:'fl_last',add:{'st.sp':.05}},'Last_Man_Standing +{5}% more attack speed.'],['u_flx4','Never_Quit','♻️',3,{sk:'fl_last',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
       fl_crew:[['u_flc1','Long_Day','👥',5,{sk:'fl_crew',add:{T:1}},'Survivor_Crew stays +{1}s longer.',[{sk:'fl_crew',add:{count:1}},'Big crew: a fourth survivor shows up.']],['u_flc2','Armed','🔫',5,{sk:'fl_crew',add:{hits:.06}},'Survivor_Crew hits {6}% harder.'],['u_flc3','Scouts','🔭',3,{sk:'fl_crew',add:{range:20}},'Survivor_Crew shoots from +{20}px further.'],['u_flc4','Quick_Call','♻️',3,{sk:'fl_crew',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
     nudge:NUDGE7(['Crowbar','🪛','more of a Slasher: he gets in close'],['Rifleman','🔫','more of a Shooter: he hangs back with the rifle'],['Bold','🐂','more Reckless: he pushes in'],['Survivor','🧱','more Careful: he plays it safe']),perk:20},
-  alchemist:{start:['flask','panacea','catalyst'],
+  alchemist:{start:['flask','panacea','catalyst'],   /* 0.12.754 rebuilt the Warhound way: every talent works her flasks, Panacea_Mist, Catalyst, Rapid_Brew or Transmute */
     talents:[
-      ['al1',0,'Strong_Brew','🧪',5,'',{ab:'flask',add:{pw:.06}},'Volatile_Flask {6}% stronger.'],['al2',0,'Bonk','🍾',5,'',{m:{meleeDmg:4,heal:3}},'Flask bonks +{4}% damage and his heals +{3}%.'],['al3',0,'Embalmed','⚰️',3,'',{m:{armor:1}},'+{1} armor.'],
-      ['al4',1,'Rapid_Brew','⚗️',1,'',{unlock:'brew'},'Unlocks Rapid_Brew.'],['al5',1,'Wide_Mist','🌫️',5,'',{ab:'panacea',mul:{r:.06}},'Panacea_Mist {6}% wider.'],['al6',1,'Big_Flask','💥',3,'',{ab:'flask',mul:{r:.08}},'Volatile_Flask {8}% wider.'],
-      ['al7',2,'Strong_Batch','🍶',3,'al4',{ab:'brew',add:{boost:.05}},'Rapid_Brew +{5}% stronger.'],['al8',2,'Healing_Mist','💚',5,'',{ab:'panacea',add:{heal:.01}},'Panacea_Mist heals +{1}% more.'],['al9',2,'Catalyst','🔬',5,'',{ab:'catalyst',add:{pcd:.02}},'Catalyst +{2}% more.'],
-      ['al10',3,'Transmute','🪙',1,'',{unlock:'transmute'},'Unlocks Transmute (turns a weak zombie to gold).'],['al11',3,'Potent','☠️',5,'',{m:{rangedDmg:5}},'Flasks +{5}% damage.'],['al12',3,'Dead_Calm','😶',5,'',{m:{heal:5}},'His heals +{5}%.'],
-      ['al13',4,'Midas','👑',3,'al10',{ab:'transmute',add:{under:.03}},'Transmute works on zombies up to {3}% healthier.'],['al14',4,'Quick_Mix','⚡',5,'',{ab:'flask',mul:{cd:-.05}},'Volatile_Flask cooldown {5}% shorter.'],['al15',4,'Long_Brew','🕐',5,'al7',{ab:'brew',add:{dur:1}},'Rapid_Brew lasts +{1}s.'],
-      ['al16',5,'Formaldehyde','🧴',5,'',{m:{enRegen:.25}},'+{0.25} energy a second.'],['al17',5,'Stitched','🪡',5,'',{m:{kbRes:6}},'+{6}% knockback resistance.'],['al18',5,'Gold_Rush','💰',5,'al13',{ab:'transmute',mul:{cd:-.06}},'Transmute cooldown {6}% shorter.']],
+      ['al1',0,'Strong_Brew','🧪',5,'',{ab:'flask',add:{pw:.08}},'Volatile_Flask hits {8}% harder.',[{ab:'flask',mul:{r:.2}},'Big batch: Volatile_Flask splashes 20% wider.']],
+      ['al2',0,'Wide_Mist','🌫️',5,'',{ab:'panacea',mul:{r:.06}},'Panacea_Mist reaches {6}% wider.',[{ab:'panacea',mul:{cd:-.15}},'Quick mist: Panacea_Mist comes back 15% sooner.']],
+      ['al3',0,'Embalmed','⚰️',3,'',{m:{armor:1,kbRes:2}},'+{1} armor and +{2}% knockback resistance.'],
+      ['al4',1,'Quick_Mix','⚡',5,'',{ab:'flask',mul:{cd:-.05}},'Volatile_Flask comes back {5}% sooner.',[{ab:'_ranged',face:2},'Bigger bottles: her basic flask dice +2 sides.']],
+      ['al5',1,'Healing_Mist','💚',5,'',{ab:'panacea',add:{heal:.01}},'Panacea_Mist heals +{1}% more.',[{ab:'panacea',add:{refresh:10}},'Breath of life: everyone in the mist also gets 10 energy.']],
+      ['al6',1,'Rapid_Brew','⚗️',1,'',{unlock:'brew'},'Unlocks Rapid_Brew.'],
+      ['al7',2,'Potent','☠️',3,'',{m:{rangedDmg:5}},'Her basic flasks +{5}% damage.'],
+      ['al8',2,'Catalyst','🔬',3,'',{ab:'catalyst',add:{pcd:.02}},'Her potions come back {2}% sooner.'],
+      ['al9',2,'Strong_Batch','🍶',3,'al6',{ab:'brew',add:{boost:.05}},'Rapid_Brew\'s potion boost +{5}% stronger.'],
+      ['al10',3,'Transmute','🪙',1,'',{unlock:'transmute'},'Unlocks Transmute (turns a weak zombie to gold).'],
+      ['al11',3,'Dead_Calm','😶',5,'',{m:{heal:5}},'Her heals +{5}%.'],
+      ['al12',3,'Long_Brew','🕐',5,'al9',{ab:'brew',add:{dur:1}},'Rapid_Brew lasts +{1}s.',[{ab:'brew',mul:{cd:-.15}},'Fresh stock: Rapid_Brew comes back 15% sooner.']],
+      ['al13',4,'Midas','👑',3,'al10',{ab:'transmute',add:{under:.03}},'Transmute works on zombies up to {3}% healthier.'],
+      ['al14',4,'Formaldehyde','🧴',5,'',{m:{enRegen:.25}},'+{0.25} energy a second.'],
+      ['al15',4,'Bonk','🍾',5,'',{m:{meleeDmg:4,heal:2}},'Flask bonks +{4}% damage and her heals +{2}%.'],
+      ['al16',5,'Gold_Rush','💰',5,'al13',{ab:'transmute',mul:{cd:-.06}},'Transmute comes back {6}% sooner.',[{ab:'transmute',add:{goldHeal:.05}},'Philosopher\'s touch: a Transmute heals the whole team 5%.']],
+      ['al17',5,'Stitched','🪡',5,'',{m:{hpPct:2,kbRes:2}},'+{2}% max life and +{2}% knockback resistance.'],
+      ['al18',5,'Reagents','⚗️',5,'',{ab:'flask',add:{pw:.03}},'Volatile_Flask hits {3}% harder.',[{ab:'flask',mul:{cd:-.15}},'Stockpile: Volatile_Flask comes back 15% sooner.']]],
     skills:[{at:10,opts:['al_acid','al_smell','al_elixir']},{at:25,opts:['al_plague','al_bomb','al_homun']}],ult:{at:30,opts:['al_philo','al_toxic']},
-    ups:upsStd({al_acid:['Long_Burn','Strong_Acid'],al_smell:['Strong_Salts','Quick_Sniff'],al_elixir:['Long_Elixir','Rich_Elixir'],al_plague:['Long_Plague','Wide_Plague'],al_bomb:['Big_Bang_II','Shrapnel'],al_homun:['Long_Life','Strong_Flesh'],
-      al_philo:['Eternal','True_Stone','Pure_Gold','Quick_Stone'],al_toxic:['Long_Rain','Acid_Rain','Wide_Cloud','Quick_Cloud']}),
-    nudge:NUDGE7(['Bonker','🍾','more of a Slasher: he bonks up close'],['Lobber','🧪','more of a Shooter: he hangs back and throws'],['Mad','🐂','more Reckless: he pushes in'],['Careful_Chemist','🧱','more Careful: he keeps his distance']),perk:20},
-  cultist:{start:['syphon','tentacle','blade'],
+    ups:{al_acid:[['u_ala1','Long_Burn','🕐',5,{sk:'al_acid',add:{T:.5}},'Acid_Pool lasts +{0.5}s.',[{sk:'al_acid',add:{slow:.2}},'Caustic: the pool slows 20% more.']],['u_ala2','Strong_Acid','🧪',3,{sk:'al_acid',add:{hits:.15}},'Acid_Pool burns {15}% harder.']],
+      al_smell:[['u_als1','Strong_Salts','⚗️',5,{sk:'al_smell',add:{pct:.05}},'Smelling_Salts brings them back with +{5}% more life.',[{sk:'al_smell',add:{teamHeal:.1}},'Whiff for everyone: the rest of the team heals 10% too.']],['u_als2','Quick_Sniff','♻️',3,{sk:'al_smell',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
+      al_elixir:[['u_ale1','Long_Elixir','🕐',5,{sk:'al_elixir',add:{T:1}},'Elixir lasts +{1}s.',[{sk:'al_elixir',add:{'st.dm':.1}},'Vintage: the Elixir also gives +10% damage.']],['u_ale2','Rich_Elixir','🍷',3,{sk:'al_elixir',add:{hot:.03}},'Elixir heals {3}% more.']],
+      al_plague:[['u_alp1','Long_Plague','🕐',5,{sk:'al_plague',add:{T:.5}},'Plague_Flask lingers +{0.5}s.',[{sk:'al_plague',add:{slow:.3}},'Sickly: the plague cloud slows 30%.']],['u_alp2','Wide_Plague','☠️',3,{sk:'al_plague',add:{r:6}},'Plague_Flask +{6}px wider.']],
+      al_bomb:[['u_alb1','Big_Bang_II','💥',5,{sk:'al_bomb',add:{hits:.06}},'Big_Bang hits {6}% harder.',[{sk:'al_bomb',add:{r:15}},'Bigger bang: 15px wider.']],['u_alb2','Shrapnel','🔩',3,{sk:'al_bomb',add:{stun:.2}},'Big_Bang stuns +{0.2}s longer.']],
+      al_homun:[['u_alh1','Long_Life','🕐',5,{sk:'al_homun',add:{T:1}},'Homunculus lasts +{1}s.',[{sk:'al_homun',add:{count:1}},'Twins: a second Homunculus crawls out.']],['u_alh2','Strong_Flesh','💪',3,{sk:'al_homun',add:{hits:.15}},'Homunculus hits {15}% harder.']],
+      al_philo:[['u_alx1','Eternal','🕐',5,{sk:'al_philo',add:{T:1}},'Philosophers_Stone lasts +{1}s.',[{sk:'al_philo',add:{dr:.15}},'Hardened: the team also takes 15% less damage.']],['u_alx2','True_Stone','💎',5,{sk:'al_philo',add:{hot:.04}},'Philosophers_Stone heals {4}% more.'],['u_alx3','Pure_Gold','💰',3,{sk:'al_philo',add:{'st.dm':.03}},'Philosophers_Stone gives +{3}% more damage.'],['u_alx4','Quick_Stone','♻️',3,{sk:'al_philo',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
+      al_toxic:[['u_alt1','Long_Rain','🕐',5,{sk:'al_toxic',add:{T:.5}},'Toxic_Rain falls +{0.5}s longer.',[{sk:'al_toxic',add:{stun:.2}},'Choking: every tick stuns 0.2s.']],['u_alt2','Acid_Rain','☔',5,{sk:'al_toxic',add:{hits:.06}},'Toxic_Rain hits {6}% harder.'],['u_alt3','Wide_Cloud','☁️',3,{sk:'al_toxic',add:{r:8}},'Toxic_Rain +{8}px wider.'],['u_alt4','Quick_Cloud','♻️',3,{sk:'al_toxic',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
+    nudge:NUDGE7(['Bonker','🍾','more of a Slasher: she bonks up close'],['Lobber','🧪','more of a Shooter: she hangs back and throws'],['Mad','🐂','more Reckless: she pushes in'],['Careful_Chemist','🧱','more Careful: she keeps her distance']),perk:20},
+  cultist:{start:['syphon','tentacle','blade'],   /* 0.12.754 rebuilt the Warhound way: every talent works his void bolts, dagger, Life_Tether, tentacles, Ritual_Blade, Profane_Restoration or Call_of_Cthulhu */
     talents:[
-      ['cu1',0,'Void_Bolts','🔮',5,'',{m:{rangedDmg:6}},'Void bolts +{6}% damage.'],['cu2',0,'Ritual_Dagger','🗡️',5,'',{m:{meleeDmg:4,lifesteal:1}},'Dagger hits +{4}% damage and +{1}% lifesteal.'],['cu3',0,'Dark_Robes','🥋',3,'',{m:{armor:1}},'+{1} armor.'],
-      ['cu4',1,'Profane_Restoration','🩸',1,'',{unlock:'profane'},'Unlocks Profane_Restoration.'],['cu5',1,'Deep_Tether','🔗',5,'',{ab:'syphon',add:{pct:.005}},'Life_Tether drains +{0.5}% more.'],['cu6',1,'More_Tentacles','🦑',3,'',{ab:'tentacle',add:{cap:1}},'+{1} tentacle at once.'],
-      ['cu7',2,'Unholy','✝️',3,'cu4',{ab:'profane',add:{dur:.5}},'Profane_Restoration lasts +{0.5}s.'],['cu8',2,'Thick_Tentacles','🐙',5,'',{ab:'tentacle',add:{hp:3}},'Tentacles +{3} life.'],['cu9',2,'Sharp_Ritual','🔪',5,'',{ab:'blade',add:{ch:.02}},'Ritual_Blade procs {2}% more often.'],
-      ['cu10',3,'Call_of_Cthulhu','🐙',1,'',{unlock:'cthulhu'},'Unlocks Call_of_Cthulhu.'],['cu11',3,'Long_Tether','📏',5,'',{ab:'syphon',add:{range:10}},'Life_Tether reaches +{10}px.'],['cu12',3,'Madness','🌀',5,'',{m:{crit:1}},'+{1}% crit.'],
-      ['cu13',4,'Great_Old_One','👁️',3,'cu10',{ab:'cthulhu',add:{dur:1}},'Call_of_Cthulhu lasts +{1}s.'],['cu14',4,'Grasp','✋',5,'',{ab:'tentacle',mul:{cd:-.05}},'Spawn_Tentacle cooldown {5}% shorter.'],['cu15',4,'Blood_Price','🩸',5,'',{m:{lifesteal:1}},'+{1}% lifesteal.'],
-      ['cu16',5,'Dark_Whispers','🗣️',5,'',{m:{enRegen:.25}},'+{0.25} energy a second.'],['cu17',5,'Shadow_Step','👣',5,'',{m:{dodge:2}},'+{2}% dodge.'],['cu18',5,'Elder_Sign','⛧',5,'cu13',{ab:'cthulhu',mul:{cd:-.06}},'Call_of_Cthulhu cooldown {6}% shorter.']],
+      ['cu1',0,'Void_Bolts','🔮',5,'',{m:{rangedDmg:7}},'Void bolts +{7}% damage.',[{ab:'_ranged',face:2},'Deep void: bolt dice +2 sides.']],
+      ['cu2',0,'More_Tentacles','🦑',3,'',{ab:'tentacle',add:{cap:1}},'+{1} tentacle at once.'],
+      ['cu3',0,'Dark_Robes','🥋',3,'',{m:{armor:1,kbRes:2}},'+{1} armor and +{2}% knockback resistance.'],
+      ['cu4',1,'Deep_Tether','🔗',5,'',{ab:'syphon',add:{pct:.005}},'Life_Tether drains +{0.5}% more.',[{ab:'syphon',add:{dur:1}},'Long leash: Life_Tether lasts 1s longer.']],
+      ['cu5',1,'Thick_Tentacles','🐙',5,'',{ab:'tentacle',add:{hp:3}},'Tentacles +{3} life.',[{ab:'tentacle',face:2},'Barbed: tentacle dice +2 sides.']],
+      ['cu6',1,'Profane_Restoration','🩸',1,'',{unlock:'profane'},'Unlocks Profane_Restoration.'],
+      ['cu7',2,'Long_Tether','📏',3,'',{ab:'syphon',add:{range:10}},'Life_Tether reaches +{10}px.'],
+      ['cu8',2,'Sharp_Ritual','🔪',5,'',{ab:'blade',add:{ch:.02}},'Ritual_Blade cuts {2}% more often.',[{ab:'blade',add:{n:1}},'Twin cuts: Ritual_Blade cuts 1 more time.']],
+      ['cu9',2,'Unholy','✝️',3,'cu6',{ab:'profane',add:{dur:.5}},'Profane_Restoration lasts +{0.5}s.'],
+      ['cu10',3,'Call_of_Cthulhu','🐙',1,'',{unlock:'cthulhu'},'Unlocks Call_of_Cthulhu.'],
+      ['cu11',3,'Grasp','✋',5,'',{ab:'tentacle',mul:{cd:-.05}},'Spawn_Tentacle comes back {5}% sooner.',[{ab:'tentacle',add:{steal:.1}},'Hungry tentacles: they steal 10% more life.']],
+      ['cu12',3,'Blood_Rite','🩸',5,'cu9',{ab:'profane',add:{drain:.0025}},'Profane_Restoration drains +{0.25}% more a tick.',[{ab:'profane',add:{range:30}},'Far reach: Profane_Restoration reaches 30px further.']],
+      ['cu13',4,'Great_Old_One','👁️',3,'cu10',{ab:'cthulhu',add:{dur:1}},'Call_of_Cthulhu lasts +{1}s.'],
+      ['cu14',4,'Ritual_Dagger','🗡️',5,'',{m:{meleeDmg:4,lifesteal:1}},'Dagger hits +{4}% harder and +{1}% lifesteal.'],
+      ['cu15',4,'Dark_Whispers','🗣️',5,'',{m:{enRegen:.25}},'+{0.25} energy a second.'],
+      ['cu16',5,'Elder_Sign','⛧',5,'cu13',{ab:'cthulhu',mul:{cd:-.06}},'Call_of_Cthulhu comes back {6}% sooner.',[{ab:'cthulhu',add:{mark:.15}},'Elder sign: everything it terrifies takes 15% more damage while it\'s scared.']],
+      ['cu17',5,'Madness','🌀',5,'',{m:{crit:1,critMul:4}},'+{1}% crit and crits +{4}% harder.'],
+      ['cu18',5,'Shadow_Step','👣',5,'',{m:{dodge:2}},'+{2}% dodge.']],
     skills:[{at:10,opts:['cu_void','cu_curse','cu_ward']},{at:25,opts:['cu_rift','cu_mass','cu_spawn']}],ult:{at:30,opts:['cu_eclipse','cu_ascend']},
-    ups:upsStd({cu_void:['Long_Tear','Deep_Void'],cu_curse:['Long_Curse','Hex'],cu_ward:['Long_Ward','Dark_Shell'],cu_rift:['Wide_Rift','Snap'],cu_mass:['Long_Mass','Dark_Hymn'],cu_spawn:['Long_Spawn','Hungry'],
-      cu_eclipse:['Long_Night','Dark_Sun','Wide_Shadow','Quick_Dark'],cu_ascend:['Long_Ascent','Godhood','Elder_Power','Quick_Rite']}),
+    ups:{cu_void:[['u_cuv1','Long_Tear','🕐',5,{sk:'cu_void',add:{T:.5}},'Void_Zone lasts +{0.5}s.',[{sk:'cu_void',add:{stun:.2}},'Event horizon: every tick holds them 0.2s.']],['u_cuv2','Deep_Void','🕳️',3,{sk:'cu_void',add:{hits:.15}},'Void_Zone hits {15}% harder.']],
+      cu_curse:[['u_cuc1','Long_Curse','🕐',5,{sk:'cu_curse',add:{T:1}},'Curse lasts +{1}s.',[{sk:'cu_curse',add:{'team.ls':4}},'Blood curse: while it lasts the team has +4% lifesteal.']],['u_cuc2','Hex','🔮',3,{sk:'cu_curse',add:{amp:.05}},'Curse +{5}% more damage taken.']],
+      cu_ward:[['u_cuw1','Long_Ward','🕐',5,{sk:'cu_ward',add:{T:1}},'Dark_Ward lasts +{1}s.',[{sk:'cu_ward',add:{heal:.15}},'Dark mending: Dark_Ward also heals him 15%.']],['u_cuw2','Dark_Shell','🛡️',3,{sk:'cu_ward',add:{dr:.05}},'Dark_Ward blocks {5}% more.']],
+      cu_rift:[['u_cur1','Wide_Rift','🌀',5,{sk:'cu_rift',add:{r:6}},'Rift +{6}px wider.',[{sk:'cu_rift',add:{stun:.5}},'Snap shut: it stuns 0.5s longer.']],['u_cur2','Snap','💥',3,{sk:'cu_rift',add:{hits:.15}},'Rift hits {15}% harder.']],
+      cu_mass:[['u_cum1','Long_Mass','🕐',5,{sk:'cu_mass',add:{T:1}},'Dark_Mass lasts +{1}s.',[{sk:'cu_mass',add:{'st.sp':.1}},'Dark hymn: the team also gets +10% attack speed.']],['u_cum2','Dark_Hymn','🕯️',3,{sk:'cu_mass',add:{'st.dm':.03}},'Dark_Mass gives +{3}% more damage.']],
+      cu_spawn:[['u_cus1','Long_Spawn','🕐',5,{sk:'cu_spawn',add:{T:1}},'Void_Spawn stay +{1}s longer.',[{sk:'cu_spawn',add:{count:1}},'Brood: a third thing crawls out.']],['u_cus2','Hungry','👁️',3,{sk:'cu_spawn',add:{hits:.15}},'Void_Spawn hit {15}% harder.']],
+      cu_eclipse:[['u_cue1','Long_Night','🌑',5,{sk:'cu_eclipse',add:{T:.5}},'Eclipse lasts +{0.5}s.',[{sk:'cu_eclipse',add:{stun:.2}},'Total dark: every tick stuns 0.2s.']],['u_cue2','Dark_Sun','☀️',5,{sk:'cu_eclipse',add:{hits:.06}},'Eclipse hits {6}% harder.'],['u_cue3','Wide_Shadow','🌘',3,{sk:'cu_eclipse',add:{r:8}},'Eclipse +{8}px wider.'],['u_cue4','Quick_Dark','♻️',3,{sk:'cu_eclipse',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
+      cu_ascend:[['u_cua1','Long_Ascent','🕐',5,{sk:'cu_ascend',add:{T:1}},'Ascension lasts +{1}s.',[{sk:'cu_ascend',add:{undying:1}},'Undying god: he can\'t drop below 1 life while it lasts.']],['u_cua2','Godhood','🌌',5,{sk:'cu_ascend',add:{'st.dm':.04}},'Ascension gives +{4}% more damage.'],['u_cua3','Elder_Power','🩸',3,{sk:'cu_ascend',add:{'st.ls':2}},'Ascension gives +{2}% more lifesteal.'],['u_cua4','Quick_Rite','♻️',3,{sk:'cu_ascend',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
     nudge:NUDGE7(['Blade_Rite','🗡️','more of a Slasher: he gets close with the dagger'],['Distant_Rite','🔮','more of a Shooter: he hangs back with void bolts'],['Zealot','🐂','more Reckless: he pushes in'],['Patient_Cult','🧱','more Careful: he waits it out']),perk:20},
   shoshi:{start:['trial','reboot','online'],   /* 0.12.734 rebuilt the Warhound way: every talent works his own kit (no melee talents: he never hits up close) */
     talents:[
@@ -952,17 +988,35 @@ Object.assign(TREE7,{
       sh_root:[['u_shx1','Long_Session','🔓',5,{sk:'sh_root',add:{T:1}},'Root_Access lasts +{1}s.',[{sk:'sh_root',add:{'team.mv':.1}},'Admin rights: the team gets +10% move speed too.']],['u_shx2','Admin','👑',5,{sk:'sh_root',add:{'team.sp':.03}},'Root_Access +{3}% more team attack speed.'],['u_shx3','Sudo','💀',3,{sk:'sh_root',add:{amp:.03}},'Root_Access +{3}% more damage taken.'],['u_shx4','Quick_Login','♻️',3,{sk:'sh_root',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
       sh_cloud:[['u_shc1','Long_Sync','☁️',5,{sk:'sh_cloud',add:{T:1}},'Cloud_Backup lasts +{1}s.',[{sk:'sh_cloud',add:{undying:1}},'Backed up: nobody on the team can drop below 1 life while it runs.']],['u_shc2','Redundancy','🗄️',5,{sk:'sh_cloud',add:{hot:.04}},'Cloud_Backup heals +{4}% more.'],['u_shc3','RAID','💽',3,{sk:'sh_cloud',add:{dr:.03}},'Cloud_Backup blocks {3}% more.'],['u_shc4','Quick_Restore','♻️',3,{sk:'sh_cloud',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
     nudge:NUDGE7(['Up_Close','👊','he hangs at the front with the pistol'],['Remote','💻','more of a Shooter: he hangs back'],['Hotfix','🐂','more Reckless: he pushes in'],['Careful','🧱','more Careful: he hangs back with the team']),perk:20},
-  bub:{start:['fanhammer','gravebite','undying'],
+  bub:{start:['fanhammer','gravebite','undying'],   /* 0.12.754 rebuilt the Warhound way: every talent works his pistol, arm swings, Fan_The_Hammer, Grave_Bite, Undying_Appetite, Ode_To_Joy or Bucket_Of_Scraps */
     talents:[
-      ['bu1',0,'Rusty_Pistol','🔫',5,'',{m:{rangedDmg:6}},'Pistol +{6}% damage.'],['bu2',0,'Arm_Swing','💪',5,'',{m:{meleeDmg:4,lifesteal:1}},'Arm swings +{4}% damage and +{1}% lifesteal.'],['bu3',0,'Grave_Dirt','🪦',3,'',{m:{armor:1}},'+{1} armor.'],
-      ['bu4',1,'Ode_To_Joy','🎶',1,'',{unlock:'ofrenda'},'Unlocks Ode_To_Joy.'],['bu5',1,'Fast_Hammer','🔨',5,'',{ab:'fanhammer',add:{shots:1}},'Fan_The_Hammer +{1} more shot.'],['bu6',1,'Big_Bite','🦷',3,'',{ab:'gravebite',add:{ls:.05}},'Grave_Bite heals {5}% more.'],
-      ['bu7',2,'Joyful','😄',3,'bu4',{ab:'ofrenda',add:{dur:1}},'Ode_To_Joy lasts +{1}s.'],['bu8',2,'Hungry','🍖',5,'',{ab:'undying',add:{heal:.01}},'Undying_Appetite heals +{1}% more.'],['bu9',2,'Quick_Draw','⚡',5,'',{ab:'fanhammer',mul:{cd:-.05}},'Fan_The_Hammer cooldown {5}% shorter.'],
-      ['bu10',3,'Bucket_Of_Scraps','🪣',1,'',{unlock:'sugarskull'},'Unlocks Bucket_Of_Scraps.'],['bu11',3,'Hard_to_Kill','💀',5,'',{m:{kbRes:6}},'+{6}% knockback resistance.'],['bu12',3,'Dead_Eye','👁️',5,'',{m:{crit:1}},'+{1}% crit.'],
-      ['bu13',4,'Scary_Skull','😱',3,'bu10',{ab:'sugarskull',add:{fear:.5}},'Bucket_Of_Scraps scares +{0.5}s longer.'],['bu14',4,'Deep_Bite','🩸',5,'',{ab:'gravebite',mul:{cd:-.05}},'Grave_Bite cooldown {5}% shorter.'],['bu15',4,'Rotten_Luck','🍀',5,'',{m:{luck:2}},'+{2} luck.'],
-      ['bu16',5,'No_Sleep','🌙',5,'',{m:{enRegen:.25}},'+{0.25} energy a second.'],['bu17',5,'Shamble','🧟',5,'',{m:{move:4}},'+{4}% move speed.'],['bu18',5,'Big_Bucket','🪣',5,'bu13',{ab:'sugarskull',mul:{cd:-.06}},'Bucket_Of_Scraps cooldown {6}% shorter.']],
+      ['bu1',0,'Rusty_Pistol','🔫',5,'',{m:{rangedDmg:7}},'Pistol +{7}% damage.',[{ab:'_ranged',face:2},'Hot loads: pistol dice +2 sides.']],
+      ['bu2',0,'Big_Bite','🦷',5,'',{ab:'gravebite',add:{ls:.05}},'Grave_Bite heals {5}% more.',[{ab:'gravebite',face:2},'Gnashers: Grave_Bite dice +2 sides.']],
+      ['bu3',0,'Grave_Dirt','🪦',3,'',{m:{armor:1,kbRes:2}},'+{1} armor and +{2}% knockback resistance.'],
+      ['bu4',1,'Fast_Hammer','🔨',5,'',{ab:'fanhammer',add:{shots:1}},'Fan_The_Hammer +{1} more shot.',[{ab:'fanhammer',face:2},'Big iron: Fan_The_Hammer dice +2 sides.']],
+      ['bu5',1,'Deep_Bite','🩸',5,'',{ab:'gravebite',mul:{cd:-.05}},'Grave_Bite comes back {5}% sooner.',[{ab:'gravebite',add:{stun:1}},'Lockjaw: Grave_Bite stuns what it bites for 1s.']],
+      ['bu6',1,'Ode_To_Joy','🎶',1,'',{unlock:'ofrenda'},'Unlocks Ode_To_Joy.'],
+      ['bu7',2,'Quick_Draw','⚡',3,'',{ab:'fanhammer',mul:{cd:-.06}},'Fan_The_Hammer comes back {6}% sooner.'],
+      ['bu8',2,'Hungry','🍖',5,'',{ab:'undying',add:{heal:.01}},'Undying_Appetite heals +{1}% more.',[{ab:'undying',add:{ch:.1}},'Ravenous: Undying_Appetite kicks in 10% more often.']],
+      ['bu9',2,'Joyful','😄',3,'bu6',{ab:'ofrenda',add:{dur:1}},'Ode_To_Joy lasts +{1}s.'],
+      ['bu10',3,'Bucket_Of_Scraps','🪣',1,'',{unlock:'sugarskull'},'Unlocks Bucket_Of_Scraps.'],
+      ['bu11',3,'Arm_Swing','💪',5,'',{m:{meleeDmg:4,lifesteal:1}},'Arm swings +{4}% harder and +{1}% lifesteal.'],
+      ['bu12',3,'Fiesta','💃',5,'bu9',{ab:'ofrenda',add:{heal:.0025}},'Ode_To_Joy heals +{0.25}% more a second.',[{ab:'ofrenda',add:{encore:.1}},'Encore: everyone in the song gets +10% attack speed.']],
+      ['bu13',4,'Scary_Skull','😱',3,'bu10',{ab:'sugarskull',add:{fear:.5}},'Bucket_Of_Scraps scares +{0.5}s longer.'],
+      ['bu14',4,'Hard_to_Kill','💀',5,'',{m:{hpPct:2,kbRes:2}},'+{2}% max life and +{2}% knockback resistance.'],
+      ['bu15',4,'Long_Barrel','🎯',5,'',{ab:'fanhammer',add:{range:15}},'Fan_The_Hammer reaches +{15}px further.'],
+      ['bu16',5,'Big_Bucket','🪣',5,'bu13',{ab:'sugarskull',mul:{cd:-.06}},'Bucket_Of_Scraps comes back {6}% sooner.',[{ab:'sugarskull',add:{mark:.1}},'Ripe: Bucket_Of_Scraps marks for 10% more.']],
+      ['bu17',5,'Shamble','🧟',5,'',{m:{move:3,crit:1}},'+{3}% move speed and +{1}% crit.'],
+      ['bu18',5,'No_Sleep','🌙',5,'',{m:{enRegen:.25}},'+{0.25} energy a second.']],
     skills:[{at:10,opts:['bu_rot','bu_bones','bu_feast']},{at:25,opts:['bu_swing','bu_buddies','bu_shots']}],ult:{at:30,opts:['bu_dia','bu_undead']},
-    ups:upsStd({bu_rot:['Long_Stink','Big_Stink'],bu_bones:['Thick_Bones','Ribcage'],bu_feast:['Big_Meal','Second_Helping'],bu_swing:['Wide_Swing','Heavy_Arm'],bu_buddies:['Long_Party','Strong_Bones'],bu_shots:['Long_Shot','Hot_Lead'],
-      bu_dia:['Long_Party','Marigolds','Big_Fiesta','Quick_Fiesta'],bu_undead:['Long_Unlife','Hunger','Rot','Back_Again']}),
+    ups:{bu_rot:[['u_bur1','Long_Stink','🕐',5,{sk:'bu_rot',add:{T:.5}},'Rot_Cloud lingers +{0.5}s.',[{sk:'bu_rot',add:{slow:.2}},'Gag reflex: it slows 20% more.']],['u_bur2','Big_Stink','🤢',3,{sk:'bu_rot',add:{r:6}},'Rot_Cloud +{6}px wider.']],
+      bu_bones:[['u_bub1','Thick_Bones','🦴',5,{sk:'bu_bones',add:{T:1}},'Bone_Armor lasts +{1}s.',[{sk:'bu_bones',add:{'st.ar':3}},'Ribcage: +3 more armor.']],['u_bub2','Calcium','🥛',3,{sk:'bu_bones',add:{dr:.05}},'Bone_Armor blocks {5}% more.']],
+      bu_feast:[['u_buf1','Big_Meal','🍖',5,{sk:'bu_feast',add:{heal:.02}},'Feast heals +{2}% more.',[{sk:'bu_feast',add:{'st.dm':.1}},'Fed: the Feast also gives +10% damage.']],['u_buf2','Second_Helping','🍗',3,{sk:'bu_feast',add:{'st.ls':2}},'Feast gives +{2}% more lifesteal.']],
+      bu_swing:[['u_bus1','Wide_Swing','💪',5,{sk:'bu_swing',add:{r:4}},'Big_Swing +{4}px wider.',[{sk:'bu_swing',add:{stun:.5}},'Bell-ringer: it stuns 0.5s longer.']],['u_bus2','Heavy_Arm','🦾',3,{sk:'bu_swing',add:{hits:.15}},'Big_Swing hits {15}% harder.']],
+      bu_buddies:[['u_bud1','Long_Party','🕐',5,{sk:'bu_buddies',add:{T:1}},'Grave_Buddies stay +{1}s longer.',[{sk:'bu_buddies',add:{count:1}},'Plus one: a fourth skeleton pal shows up.']],['u_bud2','Strong_Bones','💀',3,{sk:'bu_buddies',add:{hits:.15}},'Grave_Buddies hit {15}% harder.']],
+      bu_shots:[['u_buh1','Long_Shot','➡️',5,{sk:'bu_shots',add:{len:20}},'Six_Shooter reaches +{20}px further.',[{sk:'bu_shots',add:{kb:20}},'Knockdown: everything it hits gets knocked back.']],['u_buh2','Hot_Lead','🔥',3,{sk:'bu_shots',add:{hits:.15}},'Six_Shooter hits {15}% harder.']],
+      bu_dia:[['u_bux1','Long_Fiesta','🕐',5,{sk:'bu_dia',add:{T:1}},'Dia_de_los_Muertos lasts +{1}s.',[{sk:'bu_dia',add:{count:2}},'Big family: two more spirits join the dance.']],['u_bux2','Marigolds','🌼',5,{sk:'bu_dia',add:{hits:.06}},'The spirits hit {6}% harder.'],['u_bux3','Quick_Step','💃',3,{sk:'bu_dia',add:{every:-.05}},'The spirits strike {0.05}s faster.'],['u_bux4','Quick_Fiesta','♻️',3,{sk:'bu_dia',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
+      bu_undead:[['u_buu1','Long_Unlife','🕐',5,{sk:'bu_undead',add:{T:1}},'Truly_Undying lasts +{1}s.',[{sk:'bu_undead',add:{heal:.25}},'Back again: it also heals him 25%.']],['u_buu2','Hunger','🍖',5,{sk:'bu_undead',add:{'st.dm':.04}},'Truly_Undying gives +{4}% more damage.'],['u_buu3','Rot','🤢',3,{sk:'bu_undead',add:{'st.ls':2}},'Truly_Undying gives +{2}% more lifesteal.'],['u_buu4','Grave_Again','♻️',3,{sk:'bu_undead',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
     nudge:NUDGE7(['Brawler','💪','more of a Slasher: he gets stuck in'],['Gunslinger','🔫','more of a Shooter: he hangs back with the pistol'],['Hungry','🐂','more Reckless: he dives in for a bite'],['Lurker','🧱','more Careful: he waits']),perk:20}});
 
 /* 0.12.701 (Kyle) FULL-POINT BONUSES for the tree-7 heroes, like Warhound's: max out the talent and this kicks in too. [fx, text] */
@@ -984,10 +1038,11 @@ const FB7={
   /* The_Gambler: his bonuses live in his tree now (0.12.750) */
   /* The_Painter: her bonuses live in her tree now (0.12.753) */
   /* Flannel_Man: his bonuses live in his tree now (0.12.735) */
-  /* Undead_Alchemist */ al1:[{ab:'flask',mul:{cd:-.15}},'Volatile_Flask cooldown 15% shorter.'],al5:[{ab:'panacea',mul:{cd:-.15}},'Panacea_Mist cooldown 15% shorter.'],al8:[{ab:'panacea',mul:{r:.15}},'Panacea_Mist 15% wider.'],al9:[{m:{enRegen:.25}},'+0.25 energy a second.'],al14:[{ab:'flask',mul:{r:.2}},'Volatile_Flask 20% wider.'],al15:[{ab:'brew',mul:{cd:-.15}},'Rapid_Brew cooldown 15% shorter.'],al18:[{ab:'transmute',add:{stun:1}},'Transmute stuns 1s longer.'],
-  /* Void_Cultist */ cu1:[{m:{critMul:15}},'Crits +15% harder.'],cu5:[{ab:'syphon',add:{dur:1}},'Life_Tether lasts 1s longer.'],cu8:[{ab:'tentacle',face:2},'Tentacle dice +2 sides.'],cu9:[{ab:'blade',add:{n:1}},'Ritual_Blade cuts 1 more time.'],cu11:[{ab:'syphon',add:{selfHeal:.15}},'Life_Tether heals him 15% more.'],cu14:[{ab:'tentacle',add:{cap:1}},'+1 tentacle at once.'],cu18:[{ab:'cthulhu',add:{fear:1}},'Call_of_Cthulhu scares 1s longer.'],
+  /* Undead_Alchemist: her bonuses live in the tree now (0.12.754) */
+  /* Void_Cultist: his bonuses live in the tree now (0.12.754) */
   /* Shoshi: his bonuses live in his tree now (0.12.734) */
-  /* Bub */ bu1:[{m:{critMul:15}},'Crits +15% harder.'],bu5:[{ab:'fanhammer',face:2},'Fan_The_Hammer dice +2 sides.'],bu8:[{ab:'undying',add:{ch:.1}},'Undying_Appetite procs 10% more often.'],bu9:[{ab:'fanhammer',add:{shots:2}},'Fan_The_Hammer 2 more shots.'],bu14:[{ab:'gravebite',face:2},'Grave_Bite dice +2 sides.'],bu18:[{ab:'sugarskull',add:{mark:.1}},'Bucket_Of_Scraps marks for 10% more.'],bu15:[{m:{crit:5}},'+5% crit.']};
+  /* Bub: his bonuses live in the tree now (0.12.754) */
+};
 for(const D of Object.values(TREE7))for(const t of D.talents||[])if(FB7[t[0]])t[8]=FB7[t[0]];
 /* skill upgrades: maxing the first upgrade of each skill gives a little extra that fits the skill */
 for(const [k,D] of Object.entries(TREE7)){if(k==='robot')continue;for(const [sk,L] of Object.entries(D.ups||{})){const S=SK7[sk];if(!S||!L[0])continue;const u=L[0];if(u[6])continue;
@@ -2009,6 +2064,8 @@ CHAR.flannel_pal=(()=>{const C=CHAR.flannel,f=PAL_FRAC;return {name:'Traveling_C
 const STATS6=['VIT','STR','DEX','FOC','INT','LCK','SPI'];   /* 0.12.677 (Kyle): Spirit added */
 const SPI_BASE={druid:9,shoshi:8,seekyle:8,alchemist:8,cultist:9,painter:8,jp:7,knight:7,lumberjack:7};   // everyone else starts at 6
 for(const k of Object.keys(CHAR)){const C=CHAR[k];if(!C)continue;if(C.melee&&C.melee.flat)C.melee.flat=0;if(C.ranged&&C.ranged.flat&&!C.ranged.keepFlat)C.ranged.flat=0;}   /* 0.12.572 (Kyle): plain dice; the + comes from stats */
+/* 0.12.754 (Kyle): +1 to every basic attack at base, +2 for the slow ones (2.5s or more between attacks, counting reloads) */
+const BASIC_BONUS={};for(const k of Object.keys(CHAR)){const C=CHAR[k];if(!C)continue;for(const [w,A] of [['melee',C.melee],['ranged',C.ranged]]){if(!A||!A.dice||(A.every||1)>=20)continue;const ev=A.every||1,eff=A.clip===1?Math.max(ev,A.reload||0):A.clip>1?ev+Math.max(0,(A.reload||0)-ev)/A.clip:ev;const b=eff>=2.5&&!(A.burst>1)?2:1;   /* burst guns (Tee's 3-round Drako) get +1 a bullet */A.flat=(A.flat||0)+b;BASIC_BONUS[k+'.'+w]=[b,Math.round(eff*100)/100];}}
 const STAT_BASE={seekyle:[6,7,9,8,6,9],teeg:[10,8,9,7,3,7],shoshi:[9,3,6,9,10,8],knight:[12,11,4,6,3,6],cheez:[8,8,11,8,4,7],edward:[8,7,6,8,5,8],soldier:[12,7,6,9,3,7],
   jp:[8,5,7,12,6,9],alchemist:[5,2,6,8,13,11],flannel:[10,6,5,12,2,8],chibi:[8,7,12,5,7,7],archer:[15,6,9,13,3,8],painter:[8,4,10,11,13,10],gambler:[8,4,9,10,14,16],falconer:[11,6,12,12,5,10],druid:[6,2,5,8,14,9],lumberjack:[9,13,6,6,2,7],
   bub:[10,9,6,7,6,6],broodbot:[9,9,4,8,6,4],robot:[11,10,4,7,5,4],eng:[10,6,5,9,9,6],cultist:[7,3,7,6,14,8]};
@@ -3585,11 +3642,11 @@ class Game{
         (this.flasks=this.flasks||[]).push({x0:hx,gy0:gy,x1:best.x,gy1:best.gy!=null?best.gy:this.G,t:0,T:.55,e:el,pw:F.pw,r:F.r,big:1,src:h});this.gearFire(h,'cast');if(this.rng()<.3)Comms.bubble(this,h,Comms.pick(['Catch!','Stand back, this one fizzes!','Science!']));return;}}
     const P=A('panacea');if(P&&T.panacea<=0&&en>=P.en){const tm=al.filter(o=>Math.abs(this.heroX(o)-hx)<P.r&&fleshy(o));const hurt=tm.reduce((a,o)=>a+(1-o.hp/o.max),0)/Math.max(1,tm.length);
       if(tm.length&&(hurt>.12||tm.some(o=>o.hp<o.max*.6||o.bleedT>0||o.slowT>0||o.poisonT>0))){h.en-=P.en;T.panacea=cd(P);this.abilXp(h,P);this.text(hx,gy-56,'PANACEA MIST!','#9affb0');this.fx.push({k:'healcloud',x:hx,gy,r:P.r,t:0,life:1.7});this.fx.push({k:'ring',x:hx,y:gy-8,r:P.r,t:0,c:'#9affb0'});
-        for(const o of tm){this.healHero(o,o.max*P.heal,false,h);o.bleedT=0;o.bleeds=null;o.slowT=0;o.slow=0;o.poisonT=0;}this.gearFire(h,'cast');return;}}
+        for(const o of tm){this.healHero(o,o.max*P.heal,false,h);o.bleedT=0;o.bleeds=null;o.slowT=0;o.slow=0;o.poisonT=0;if(P.refresh&&o.en!=null)o.en=Math.min(o.enMax||100,(o.en||0)+P.refresh);}   /* 0.12.754 Breath of life */this.gearFire(h,'cast');return;}}
     const X=A('transmute');if(X&&T.transmute<=0&&en>=X.en){const tg=live.filter(e=>!e.fly&&!e.boss&&!e.bossForm&&!e.nem&&Math.abs(e.x-hx)<=X.range&&e.hp<=e.max*X.under).sort((a,b)=>b.max-a.max)[0];
       if(tg){h.en-=X.en;T.transmute=cd(X);this.abilXp(h,X);h.face=tg.x>hx?1:-1;h.animM=.5;const gx=tg.x,gg=tg.gy!=null?tg.gy:this.G;tg.goldT=1;this.hitEnemy(tg,tg.hp+tg.max,h,{sure:1,raw:1,quiet:1});
         this.loot.push({kind:'gold',x:gx,gy:gg,amt:X.gold[0]+Math.floor(this.rng()*(X.gold[1]-X.gold[0]+1)),t:0,big:true,lucky:false});this.fx.push({k:'ring',x:gx,y:gg-10,r:X.r,t:0,c:'#ffd23f'},{k:'goldflash',x:gx,gy:gg,t:0,life:.8});
-        for(const e of live)if(!e.dead&&e!==tg&&Math.abs(e.x-gx)<X.r)e.stun=Math.max(e.stun||0,e.bossForm?.3:X.stun);this.text(gx,gg-46,'TRANSMUTED!','#ffd23f');this.gearFire(h,'cast');if(this.rng()<.4)Comms.bubble(this,h,Comms.pick(['Lead into gold!','Hold still... shiny!','Alchemy, baby.']));return;}}
+        for(const e of live)if(!e.dead&&e!==tg&&Math.abs(e.x-gx)<X.r)e.stun=Math.max(e.stun||0,e.bossForm?.3:X.stun);this.text(gx,gg-46,'TRANSMUTED!','#ffd23f');if(X.goldHeal)for(const o of this.alive())if(!o.dog&&fleshy(o))this.healHero(o,o.max*X.goldHeal,false,h);this.gearFire(h,'cast');if(this.rng()<.4)Comms.bubble(this,h,Comms.pick(['Lead into gold!','Hold still... shiny!','Alchemy, baby.']));return;}}
     const B=A('brew');if(B&&T.brew<=0&&en>=B.en&&((h.pots&&h.pots.some(q=>q.cd>3))||T.flask>2)&&live.filter(e=>Math.abs(e.x-hx)<160).length>=3){h.en-=B.en;T.brew=cd(B);this.abilXp(h,B);for(const q of h.pots||[])q.cd=0;T.flask=0;h.gHasteT=Math.max(h.gHasteT||0,B.dur);   /* 0.12.485 (Kyle): Rapid_Brew also readies her Volatile_Flask and speeds up her throws, so it works with no potions on */h.potBoostT=B.dur;h.potBoost=B.boost;this.text(hx,gy-56,'RAPID BREW!','#9affb0');this.gearFire(h,'cast');}}
   /* 0.12.488 (Kyle) BUB */
   bubStep(h,dt){const C=(h.base&&h.base.char)||CHAR.bub,A=id=>(C.abilities||[]).find(a=>a.id===id);const T=h.bbT=h.bbT||{fanhammer:3,gravebite:2,ofrenda:6};for(const k in T)if(T[k]>0)T[k]-=dt;
@@ -3611,7 +3668,7 @@ class Game{
     /* 0.12.504 (Kyle) Grave_Bite: grabs a zombie up to 75px away and drags it in to his mouth over 0.5s; the bite and the feed land inside that 0.5s */
     if(h.gbite){const B=h.gbite,tg=B.tg,k=Math.min(1,(this.t-B.t0)/B.T);h.pauseT=Math.max(h.pauseT||0,.05);h.moving=false;h.rT=0;
       if(tg&&!tg.dead){const dir=Math.sign(tg.x-hx)||(h.face||1);h.face=dir;const spot=hx+dir*8;tg.x=B.x0+(spot-B.x0)*k;tg.stun=Math.max(tg.stun||0,.15);
-        if(!B.bit&&k>=.7){B.bit=1;h.animM=.3;const hp0=tg.hp;this.hitEnemy(tg,this.rollDice(B.GB.dice)+((h&&h.flatMelee)||0),h,{sure:1,kb:0});const dealt=Math.max(0,hp0-Math.max(0,tg.hp));
+        if(!B.bit&&k>=.7){B.bit=1;h.animM=.3;const hp0=tg.hp;this.hitEnemy(tg,this.rollDice(B.GB.dice)+((h&&h.flatMelee)||0),h,{sure:1,kb:0});if(B.GB.stun&&!tg.dead)tg.stun=Math.max(tg.stun||0,B.GB.stun);const dealt=Math.max(0,hp0-Math.max(0,tg.hp));
           const b0=h.hp;h.hp=Math.min(h.max,h.hp+dealt*B.GB.ls);if(h.hp-b0>=1)this.text(hx+6,gy-48,'+'+Math.round(h.hp-b0),'#c58cff');
           this.fx.push({k:'spark',x:tg.x,y:(tg.gy!=null?tg.gy:this.G)-24,t:0,c:'#8a1a22'});this.fx.push({k:'spark',x:tg.x,y:(tg.gy!=null?tg.gy:this.G)-18,t:0,c:'#c0202c'});}}
       if(k>=1||!tg||tg.dead){h.gbite=null;}return;}
@@ -3634,7 +3691,7 @@ class Game{
     if(h.fanT>0)h.fanT-=dt;
     /* Ode_To_Joy (was Ofrenda, 0.12.513): his tape player blasting Beethoven heals and energizes everyone near it (not him: he's undead) */
     const OF=A('ofrenda');if(OF&&T.ofrenda<=0&&en>=OF.en){const al=this.alive().filter(o=>!o.dog&&Math.abs(this.heroX(o)-hx)<OF.r*3);const hurt=al.filter(o=>fleshy(o)&&o.hp<o.max*.75).length;
-      if(hurt>=1&&near(140,40).length>=2||hurt>=2){h.en-=OF.en;T.ofrenda=cd(OF);this.abilXp(h,OF);(this.ofr=this.ofr||[]).push({x:hx+(h.face||1)*6,gy,t:0,dur:OF.dur,r:OF.r,heal:OF.heal,en2:OF.en2,src:h});
+      if(hurt>=1&&near(140,40).length>=2||hurt>=2){h.en-=OF.en;T.ofrenda=cd(OF);this.abilXp(h,OF);(this.ofr=this.ofr||[]).push({x:hx+(h.face||1)*6,gy,t:0,dur:OF.dur,r:OF.r,heal:OF.heal,en2:OF.en2,encore:OF.encore||0,src:h});
         this.text(hx,gy-56,'ODE TO JOY!','#ffb040');this.fx.push({k:'ring',x:hx,y:gy-6,r:OF.r,t:0,c:'#ffb040'});this.gearFire(h,'cast');if(this.rng()<.4)Comms.bubble(this,h,Comms.pick(['Beethoven.','Turn it up.','Ode... to... joy.']));}}}
   /* 0.12.472/0.12.490 Loyal Companion (25s) / Road_Warrior (10s): if his Traveling_Companion goes down she comes back on her own */
   palBackStep(h,dt){const C=h.base&&h.base.char;const EL=C&&(C.abilities||[]).find(a=>a.id==='elite');if(!EL||!EL.back||!h.alive){h.palBack=null;return;}
@@ -3688,7 +3745,7 @@ class Game{
       if(b.hitT>0)b.hitT-=dt;}
     this.sbots=B.filter(b=>!b.gone);}
   ofrStep(dt){const O=this.ofr;if(!O||!O.length)return;const sc=this.scroll||0;const al=this.alive().filter(o=>!o.dog);
-    for(const A of O){A.t+=dt;A.x-=sc*dt;for(const o of al){if(Math.abs(this.heroX(o)-A.x)>A.r||Math.abs((o.gy||this.G)-A.gy)>30)continue;if(o.hp<o.max)this.healHero(o,o.max*A.heal*dt,true,A.src&&A.src.alive?A.src:null);if(o.en!=null)o.en=Math.min(o.enMax||100,(o.en||0)+A.en2*dt);}}
+    for(const A of O){A.t+=dt;A.x-=sc*dt;for(const o of al){if(Math.abs(this.heroX(o)-A.x)>A.r||Math.abs((o.gy||this.G)-A.gy)>30)continue;if(o.hp<o.max)this.healHero(o,o.max*A.heal*dt,true,A.src&&A.src.alive?A.src:null);if(o.en!=null)o.en=Math.min(o.enMax||100,(o.en||0)+A.en2*dt);if(A.encore&&(o.encUntil||0)<this.t){tbuff(o,{sp:A.encore},.5);o.encUntil=this.t+.5;}}}
     this.ofr=O.filter(A=>A.t<A.dur);}
   /* 0.12.615 (Kyle) the Falconer's bird, Talon: hovers over his shoulder, dives the nearest zombie every few seconds (a mark + a bleed),
      can get clawed on the way down, falls when out of HP and flies back 18s later. Talon_Dive: 3 dives in a row. Piercing_Bolt: a bolt through his whole lane. */
@@ -5096,7 +5153,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         setTimeoutSafe(this,CT.cast*.7,()=>{if(!h.alive)return;const d=h.face||1,cx=this.heroX(h)+d*CT.move,ts=(this.tentacles||[]).filter(T=>T.src===h&&T.anim!=='death');
           ts.forEach((T,i)=>{this.fx.push({k:'burrow',x:T.x,gy:T.gy,t:0,life:.5,raw:1});T.x=Math.max(8,Math.min(this.W-8,cx+(i-(ts.length-1)/2)*16));T.gy=LANES[Math.max(0,Math.min(LANES.length-1,(h.laneI||2)+((i%3)-1)))]||T.gy;T.anim='emerge';T.aT=0;});
           for(const o of [{x:this.heroX(h),gy:h.gy||this.G}].concat(ts.map(T=>({x:T.x,gy:T.gy})))){this.fx.push({k:'dread',x:o.x,gy:o.gy,t:0,life:.8,raw:1,r:CT.r});
-            for(const e of this.enemies){if(e.dead||e.boss)continue;if(Math.abs(e.x-o.x)<CT.r&&Math.abs((e.gy||this.G)-o.gy)<16){e.retreatT=Math.max(e.retreatT||0,CT.fear);e.fearT=CT.fear;e.slow=Math.max(e.slow||0,CT.slow);e.slowT=Math.max(e.slowT||0,CT.fear);}}}});
+            for(const e of this.enemies){if(e.dead||e.boss)continue;if(Math.abs(e.x-o.x)<CT.r&&Math.abs((e.gy||this.G)-o.gy)<16){e.retreatT=Math.max(e.retreatT||0,CT.fear);e.fearT=CT.fear;e.slow=Math.max(e.slow||0,CT.slow);e.slowT=Math.max(e.slowT||0,CT.fear);if(CT.mark){e.markT=Math.max(e.markT||0,CT.fear);e.markAmp=Math.max(e.markAmp||0,CT.mark);}}}}});
         return;}
       // IF zombies are bunched within 133 world AND I can afford it THEN Spawn_Tentacle in the middle of the biggest pack
       if(TN&&h.tnT<=0&&afford(TN)&&(this.tentacles||[]).filter(T2=>T2.src===h&&!T2.done).length<(TN.cap||3)){   /* 0.12.413 (Kyle): 3 tentacles out at once (Spawning Pit talent +1/+2) */const near=live.filter(e=>!e.fly&&Math.abs(e.x-hx)<=TN.range);let best=null,bn=0;for(const e of near){const n=near.filter(o=>Math.abs(o.x-e.x)<30).length+(e.boss?2:0);if(n>bn){bn=n;best=e;}}
@@ -6540,7 +6597,7 @@ const Save={
   pinHash(p,pin){return String(strHash('crypt:'+p+':'+pin+':pod'));},
 };
 const SAVE_EPOCH=2;   // 0.12.1: runs reset when the roster was cut to two heroes   // bump only for a change so big that runs in progress can't be carried over (hero levels still stay)
-const T7_REV={seekyle:719,lumberjack:707,eng:719,teeg:711,broodbot:712,jp:713,edward:714,cheez:715,druid:716,chibi:717,knight:718,soldier:732,archer:733,shoshi:734,flannel:735,falconer:748,gambler:750,painter:753};   /* 0.12.707: bump a hero here when his tree is rebuilt */
+const T7_REV={seekyle:719,lumberjack:707,eng:719,teeg:711,broodbot:712,jp:713,edward:714,cheez:715,druid:716,chibi:717,knight:718,soldier:732,archer:733,shoshi:734,flannel:735,falconer:748,gambler:750,painter:753,alchemist:754,cultist:754,bub:754};   /* 0.12.707: bump a hero here when his tree is rebuilt */
 /* 0.12.740 (Kyle): every Exalted hero starts with a beat-up weapon and armor that fit them. Only fills empty slots, once per save. */
 const EXALT_START={cheez:[269,302],teeg:[287,260],chibi:[264,301]};   // Cheez: Knock-Off Iron Scimitar (his beam katana's sad cousin) + Chipped Work Gloves (the casino tech). Teeg: Duct-Taped Pocket Pistol (his quick-draw) + Cracked Leather Jacket. Chibi: Rusted-Through Iron Shortsword (a little sword) + Wobbly Wooden Buckler
 function exaltStart(slot){const G=gearSlot(slot);if(!G)return;G.exSt=G.exSt||{};for(const [k,R] of Object.entries(ROLE_OF)){if(!R.includes('exalted')||G.exSt[k])continue;const ids=EXALT_START[k];if(!ids)continue;G.exSt[k]=1;const E=gearOn(slot,k);if(!E.W)E.W=newGear(ids[0],null,1);if(!E.A)E.A=newGear(ids[1],null,1);}}
@@ -7663,8 +7720,8 @@ talon:'Talon_the_Falcon · Passive. Talon hovers right over the Falconer: while 
   muse:'Muse · Passive. Her hits have a 15% chance to drip a paint droplet off her brush, just in front of her, that becomes a little paint slime (6 at most, each lives 10s). Slimes inch toward her nearest paint summon, lunging through zombies on the way, and merge into it: it heals 5% and gets +15% damage and attack speed for 5s. With no summon out, slimes wiggle and dash-attack zombies for tiny damage.'});
 Object.assign(ABIL_DESC,{flask:'Volatile_Flask · 50 energy · 13s. She lobs a big unstable flask at the thickest pack: 1.4x her damage to everything in the splash, plus a random brew: fire (burns), acid (eats at them over 5s), frost (50% slower for 3s) or thunder (stunned 1s).',
   panacea:'Panacea_Mist · 50 energy · 23s. A cloud of healing mist: everyone close around her heals 12% of their max HP and is cleared of bleeds, poison and slows. (Machines like the Warhound get nothing.)',
-  brew:'Rapid_Brew · 20 energy · 34.5s. She brews on the run when 3+ zombies are close: her Volatile_Flask is ready again at once, she throws 25% faster for 8s, and every potion she has equipped is ready again and 30% stronger for 8s.',
-  transmute:'Transmute · 30 energy · 28.5s. She turns a nearly dead zombie (under 35% life, not an Alpha, Promoted or boss) within 180px into solid gold: it\'s gone, it drops a big gold pile, and the flash stuns every zombie within 40px for 1s.',
+  brew:'Rapid_Brew · 45 energy · 34.5s. She brews on the run when 3+ zombies are close: her Volatile_Flask is ready again at once, she throws 25% faster for 8s, and every potion she has equipped is ready again and 30% stronger for 8s.',
+  transmute:'Transmute · 50 energy · 28.5s. She turns a nearly dead zombie (under 35% life, not an Alpha, Promoted or boss) within 180px into solid gold: it\'s gone, it drops a big gold pile, and the flash stuns every zombie within 40px for 1s.',
   catalyst:'Catalyst (passive) · her potions come back 20% sooner, and every potion she uses (drunk, thrown or shared) can set off her trinket\'s on-cast effects.'});
 const CUST_TXT={whistle:'he whistles and the Traveling_Companion charges the biggest zombie within 200: 2d8, it is knocked down for 2s (0.5s for bosses) and marked so everyone does 25% more to it for 6s. Needs her out.',
   tooold:'when he is under 35% HP: he grits out "too old to die" and heals 15%. For 6s nothing can take him below 1 HP and he swings 50% faster.',
