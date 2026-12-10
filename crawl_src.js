@@ -3955,11 +3955,11 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
   tinkerStep(dt,al){const B=this.blds||[];const nearF=(h,r)=>this.enemies.filter(e=>!e.dead&&!e.fly&&Math.abs(e.x-this.heroX(h))<r).length;
     for(const h of al){h.tinkW=0;if(h.pet||h.dog||h.perch||h.jet||h.bwork||h.bgo||h.mgMan||h.mgGo||h.building||h.search){if(h.tink)h.tink=null;continue;}
       const T=h.tink;
-      /* 0.12.764 (Kyle): tinkering a robot is a 1.25s weld from up close: 5% of its max life every 0.4s, picked from 200px away, sparks flying. The robot can only be worked on once every 12s. */
+      /* 0.12.764 (Kyle): tinkering a robot is a 1.25s weld from up close: 5% of its max life every 0.4s, picked from 200px away, sparks flying. The robot can only be worked on once every 15s. */
       if(T&&T.tg&&T.tg.key){const tg=T.tg,tx=this.heroX(tg),d=tx-this.heroX(h);
         if(!tg.alive||nearF(h,20)>=2||this.exiting||Math.abs(d)>260||(T.ch==null&&tg.hp>=tg.max*.97)){h.tink=null;h.tinkGo=null;continue;}
         if(T.ch==null&&Math.abs(d)>14){h.tinkGo=tx-Math.sign(d)*10;continue;}
-        if(T.ch==null){if(Math.abs(d)>25){h.tinkGo=tx-Math.sign(d)*10;continue;}T.ch=0;T.tk=0;tg.tinkCd=this.t+12;this.text(tx,(tg.gy||this.G)-42,'WELDING','#9ad8ff');}
+        if(T.ch==null){if(Math.abs(d)>25){h.tinkGo=tx-Math.sign(d)*10;continue;}T.ch=0;T.tk=0;tg.tinkCd=this.t+15;this.text(tx,(tg.gy||this.G)-42,'WELDING','#9ad8ff');}
         h.tinkGo=null;h.moving=false;h.pauseT=Math.max(h.pauseT||0,.05);h.face=d>=0?1:-1;h.tinkW=1;T.ch+=dt;T.tk+=dt;
         const wx=tx-Math.sign(d||1)*4,wy=(tg.gy||this.G)-14+Math.sin(this.t*9)*3;if(Math.random()<dt*22)this.fx.push({k:'spark',x:wx+(Math.random()-.5)*3,y:wy,t:0,c:Math.random()<.5?'#fff6c0':'#9ad8ff'});if(Math.random()<dt*10)this.pfx({s:'flash',x:wx,y:wy,life:.08,c:'#cfe8ff'});
         while(T.tk>=.4){T.tk-=.4;const rp=h.mechRep||1;this._mech=1;this.healHero(tg,tg.max*.05*rp,true,h);this._mech=0;}
