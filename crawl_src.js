@@ -1610,7 +1610,7 @@ const ABIL_DESC={
   dad:'Dad_Mode · 50 energy · 17.5s. When an ally within 270px is under 40% with 2+ zombies on them, he plants himself beside them: 40% less damage for 5s, a shield worth 20% of their max HP, and the zombies on them get shoved back.',
   build:'Build · 45 energy · he sets down a FOUNDATION and anyone close can build it up (10% a second each, more with Builders on the team). WATCHTOWERS: single towers, up to 3 at once on one shared 13s cooldown. MEDICAL (allies near it heal 1% a second), AMMO (+15% ranged attack speed near it) or SPOTTER (+6 accuracy near it); whoever climbs up gets +25% range, and ground zombies can\'t reach them. A tower takes 4 zombie hits and stands 36s. HESCO cell: blocks its lane for zombies only (allies walk past) and stands 17s. A battery NOISE MAKER on top draws nearby zombies into its lane to chew on it.',
   repair:'Overclock · 45 energy · 16.5s. He cranks everything he\'s built for 6s: his turrets and MG nests fire 50% faster, everyone standing near one of his buildings gets +25% attack speed, and the HESCO noise makers blare twice as far. (Fixing things is now every Builder\'s hidden TINKER: when it\'s quiet they patch up hurt buildings and the Warhound by hand.)',
-  attach:'Attach_Turret · 50 energy · 3 charges (one back every 11s). 2s to bolt a turret onto his tower (2 per floor, each only covers its own side, gets the floor\'s range bonus; 3 rounds of 1-3, 4s reload) or onto a wrecked car (5 rounds of 3-4 in a spray, 4s reload). All turret damage is his.',
+  attach:'Attach_Turret · 35 energy · 3 charges (one back every 11s). 2s to bolt a turret onto his tower (2 per floor, each only covers its own side, gets the floor\'s range bonus) or onto a wrecked car. Every turret fires a quick, wild 3-round burst every 1.5s, 2d3 a bullet. All turret damage is his.',
   satchel:'Satchel_Charge · 50 energy · 16.5s. Tosses a satchel of explosives that never goes off on its own; he sets it off when it\'s worth it. The biggest blast in the game: 6d4 at the centre, falling off outward, and a huge shove.',
   plating:'Field_Plating (passive) · stay next to an ally for 3s and he straps a plate kit on them: +25% armor and +15% knockback resistance until they take 3 hits. When it\'s calm he walks over to allies who don\'t have one yet (he backs off if it gets hot).',
   syphon:'Life_Tether · 40 energy · 8s. A beam of life between him and someone for 3s. On a zombie it is purple: every half second it rips out 5% of its max HP (0.6% on bosses and Alphas) and he heals half of it. On a friend under 60% (while he is above 50%) it is green: every half second it heals them 5% of their max HP, costing him half of that from his own life; it also cleans off bleeds and poison and stops if he drops under 35%. Magic.',
@@ -1984,9 +1984,9 @@ CHAR.eng={name:'Engineer',role:'Wrench + Grenade_Launcher',combo:0,flatHp:0,stam
       barrier:{cd:14.5,T:3,hp:80,depth:9,acc:8,behind:40}},
     // Repair: no cooldown, slow: fixes buildings (6 HP/s, or 1 tower hit every 1.5s, up to 2 per repair) and the Warhound (2% a second). Pauses his other cooldowns.
     {id:'repair',name:'Overclock',en:45,cd:16.5,bld:.5,mech:1,towerHit:6,towerMax:.25},   /* 0.12.429 (Kyle): repairing moved to every Builder's hidden Tinker; this is Overclock now (bld = turret/nest fire rate, towerMax = allies' attack speed, towerHit = seconds, mech = noise-maker reach) */
-    {id:'attach',name:'Attach_Turret',en:50,cd:11,charges:3,T:2,
-      car:{range:180,   /* 0.12.424 (Kyle): +25% */burst:5,gap:.15,reload:4,dmg:[3,4],hit:.42,acc:-10},
-      tow:{range:165,burst:3,gap:.25,reload:4,dmg:[1,3],hit:.5}},
+    {id:'attach',name:'Attach_Turret',en:35,cd:11,charges:3,T:2,   /* 0.12.756 (Kyle): 35 energy; every turret fires a quick, wild 3-round burst every 1.5s, 2d3 a bullet */
+      car:{range:180,   /* 0.12.424 (Kyle): +25% */burst:3,gap:.08,reload:1.34,dice:[2,3],hit:.35,wild:1},
+      tow:{range:165,burst:3,gap:.08,reload:1.34,dice:[2,3],hit:.35,wild:1}},
     // Satchel_Charge: tosses a satchel that never goes off by itself; he sets it off when it's worth it (3+ zombies on it, or something big).
     //   The biggest blast in the game: 6d4 at the centre, falling off to 30% at ~100 screen px, with a HEAVY shove.
     {id:'satchel',name:'Satchel_Charge',en:50,cd:16.5,min:30,max:100,r:33,dice:[6,4],kb:95,fly:.8},
@@ -4107,9 +4107,9 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
           const rng=A.range*(b.tower?1+(b.tower.A.range[b.fl]||0):1)*(b.tuneT>0?1+b.tuneB:1),my=this.turretY(b);
           const T=this.enemies.filter(e=>!e.dead&&(b.tower?Math.sign(e.x-b.x)===b.side||Math.abs(e.x-b.x)<3:e.x>b.x-20)&&Math.abs(e.x-b.x)<rng).sort((p,q)=>Math.abs(p.x-b.x)-Math.abs(q.x-b.x))[0];
           if(T){b.sT=A.gap;b.shots++;b.face=b.tower?b.side:T.x>=b.x?1:-1;const ty=(T.fly?T.y:(T.gy!=null?T.gy:this.G))-10;
-            const hit=this.rng()<A.hit;const tx=T.x+(hit?(Math.random()-.5)*4:(Math.random()-.5)*26),tyy=ty+(hit?(Math.random()-.5)*6:(Math.random()-.5)*20);
+            const hit=this.rng()<A.hit;const wd=A.wild?1.6:1,tx=T.x+(hit?(Math.random()-.5)*4:(Math.random()-.5)*26*wd),tyy=ty+(hit?(Math.random()-.5)*6:(Math.random()-.5)*20*wd);
             b.ang=Math.atan2(tyy-my,tx-b.x);if(b.tower){const lo=b.side>0?0:Math.PI/2,hi=b.side>0?Math.PI/2*.97:Math.PI;b.ang=Math.max(lo,Math.min(hi,b.ang<-Math.PI/2?b.ang+2*Math.PI:b.ang));}b.flT=.07;this.fx.push({k:'pellet',x0:b.x+Math.cos(b.ang)*5,y0:my+Math.sin(b.ang)*5,x1:tx,y1:tyy,t:0,life:Math.min(.22,.05+Math.hypot(tx-b.x,tyy-my)/900),raw:1,small:!b.car});this.ev('gun',{nail:1});
-            if(hit){const [lo,hi]=A.dmg;this.hitEnemy(T,lo+Math.floor(this.rng()*(hi-lo+1)),b.owner&&b.owner.alive?b.owner:null,{sure:1,nocrit:1,raw:1,quiet:1});}
+            if(hit){const dmgR=A.dice?this.rollDice(A.dice):A.dmg[0]+Math.floor(this.rng()*(A.dmg[1]-A.dmg[0]+1));this.hitEnemy(T,dmgR,b.owner&&b.owner.alive?b.owner:null,{sure:1,nocrit:1,raw:1,quiet:1});}
             b.shotN=(b.shotN||0)+1;if(b.shots>=A.burst){b.shots=0;b.rl=A.reload;}}else b.sT=.2;}}}}
     for(const b of B){if(b.hp<=0&&!b.gone){b.gone=1;this.fx.push({k:'poof',x:b.x,y:b.gy-14,t:0,big:true});if(b.car)b.car.turret=0;this.unperchAll(b);}}
     for(const b of B){if(b.k==='tower'&&!b.gone&&b.x<=-14&&b.owner){b.gone=1;this.unperchAll(b);
@@ -4240,7 +4240,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(o||ob){for(const z of [e,o])if(z&&!z.dead){this.hitEnemy(z,this.rollDice([2,4]),h,{sure:1});if(!z.dead&&!z.boss)z.stun=Math.max(z.stun||0,V.stun);}this.fx.push({k:'ring',x:e.x,y:(e.gy!=null?e.gy:this.G)-8,r:12,t:0,c:'#7dff9a'});e.slamV=null;continue;}
       if(V.left<=0)e.slamV=null;}
     /* Battle_Drone: hovers over him (or his downed body) and fires like the Engineer's turrets */
-    if(h.drone7){const D=h.drone||(h.drone={sT:1,rl:0,n:0,bob:0});D.bob+=dt;const AT=((CHAR.eng.abilities||[]).find(a=>a.id==='attach')||{}).tow||{range:165,burst:3,gap:.25,reload:4,dmg:[1,3]};
+    if(h.drone7){const D=h.drone||(h.drone={sT:1,rl:0,n:0,bob:0});D.bob+=dt;const AT={range:165,burst:3,gap:.25,reload:4,dmg:[1,3]};   /* 0.12.756: the Warhound's drone keeps its own numbers (the Engineer's turrets changed) */
       const fr=1+.1*r('u_drn2');if(D.rl>0)D.rl-=dt*fr;else{D.sT-=dt*fr;if(D.sT<=0){const dx=this.heroX(h)-(h.face||1)*6,dy=(h.gy||this.G)-55/3-(h.leapH||0);const T=this.enemies.filter(e=>!e.dead&&Math.abs(e.x-dx)<AT.range).sort((p,q)=>Math.abs(p.x-dx)-Math.abs(q.x-dx))[0];
         if(T){D.sT=AT.gap;D.n++;this.pfx({s:'proj',p:'tracer',x:dx,y:dy,x0:dx,y0:dy,x1:T.x,y1:(T.gy!=null?T.gy:this.G)-8,arc:0,life:.08,c:'#9affd0'});this.hitEnemy(T,this.rollDice(AT.dmg)*(1+.1*r('u_drn1')),h,{sure:1,quiet:1});if(r('u_drn1')>=5&&!T.dead){T.slow=Math.max(T.slow||0,.2);T.slowT=Math.max(T.slowT||0,2);}
           if(D.n>=AT.burst){D.n=0;D.rl=AT.reload;}}else D.sT=.3;}}}
