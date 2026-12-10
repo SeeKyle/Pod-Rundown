@@ -1448,7 +1448,7 @@ const CHAR={
 };
 /* 0.12.390 (Kyle): +1 damage on every hero's basic ranged and melee attack, +2 on the much slower ones (2s or more between attacks).
    Stacks with gear/talent flat bonuses. */
-for(const k in CHAR){const C=CHAR[k],add=A_=>(A_.every||1)>=2&&!(k==='teeg'&&A_===C.ranged)?2:1;   /* Tee's pistol fires 3 bullets an attack, so +1 a bullet */if(C.ranged)C.ranged.flat=(C.ranged.flat||0)+add(C.ranged);if(C.melee)C.melee.flat=(C.melee.flat||0)+add(C.melee);}
+for(const k in CHAR){const C=CHAR[k],add=A_=>(A_.every||1)>=2&&!(k==='teeg'&&A_===C.ranged)?2:1;   /* Tee's pistol fires 3 bullets an attack, so +1 a bullet */if(C.ranged&&!C.ranged.keepFlat)C.ranged.flat=(C.ranged.flat||0)+add(C.ranged);if(C.melee)C.melee.flat=(C.melee.flat||0)+add(C.melee);}
 
 // ---- 0.12.580 Player Inspirations (Kyle): one inspiration per PLAYER instead of one per deck (there were 38 decks and growing).
 //   Each player gives a bigger bundle themed on how they play across all their decks. Two heroes in the same party can't share one.
@@ -1889,7 +1889,7 @@ const JET_SMASH={r:45,dice:[2,6],kb:4};   /* 0.12.236 jetpack landing smash: 135
 // 0.12.75 Engineer (Kyle): hard hat, red shirt + overalls, a heavy wrench and a sawn-off shotgun. Builds things.
 CHAR.eng={name:'Engineer',role:'Wrench + Grenade_Launcher',combo:0,flatHp:0,stamina:9.5,hpPerStamina:7,armorPts:8,dodge:.04,kbRes:.35,
   melee:{dice:[2,8],every:1.41,reach:20,kb:34,hitAt:.3,stunCh:.25,stun:.8},   // heavy, slow wrench: hits hard, 25% to stun 0.8s
-  ranged:{dice:[3,6],flat:0,every:.86,range:165,clip:1,reload:3,pellets:1,anim:.35,gl:{r:25,splash:1,fuse:.45,maxT:3,kb:22}},   /* 0.12.161 (Kyle): one grenade, then a 4s reload. 3d4 to everything within a 75 screen px blast radius (25 world) */   /* 0.12.105 (Kyle) Grenade_Launcher (was a sawn-off): 3 grenades, ~1.15s apart, 4.5s reload. 2d6 to whatever it hits, 55% to everything within ~42 screen px. Misses land, roll and blow 0.45s after they stop */
+  ranged:{dice:[4,4],flat:3,keepFlat:1,every:.86,range:165,clip:1,reload:3.5,pellets:1,anim:.35,gl:{r:28.75,splash:1,edge:.6,fuse:.45,maxT:3,kb:22}},   /* 0.12.751 (Kyle): 4d4+3, 0.5s slower (3.5s reload) */   /* 0.12.161 (Kyle): one grenade, then a 4s reload. 3d4 to everything within a 75 screen px blast radius (25 world) */   /* 0.12.105 (Kyle) Grenade_Launcher (was a sawn-off): 3 grenades, ~1.15s apart, 4.5s reload. 2d6 to whatever it hits, 55% to everything within ~42 screen px. Misses land, roll and blow 0.45s after they stop */
   acc:14,walkPenalty:10,crit:.08,critMul:1.8,luck:14,xp:0,run:1.8,turn:.22,enMax:100,enRegen:4.6,
   abilities:[
     /* 0.12.326 (Kyle) Engineer rework.
@@ -1992,7 +1992,7 @@ CHAR.flannel_pal=(()=>{const C=CHAR.flannel,f=PAL_FRAC;return {name:'Traveling_C
    PHYSICAL (weapons, bullets, arrows, blades, bombs, shrapnel, bleeds) scales off STR/DEX/FOC; MAGIC (fire, frost, lightning, poison, acid, holy, void, nature, ghosts) off INT. */
 const STATS6=['VIT','STR','DEX','FOC','INT','LCK','SPI'];   /* 0.12.677 (Kyle): Spirit added */
 const SPI_BASE={druid:9,shoshi:8,seekyle:8,alchemist:8,cultist:9,painter:8,jp:7,knight:7,lumberjack:7};   // everyone else starts at 6
-for(const k of Object.keys(CHAR)){const C=CHAR[k];if(!C)continue;if(C.melee&&C.melee.flat)C.melee.flat=0;if(C.ranged&&C.ranged.flat)C.ranged.flat=0;}   /* 0.12.572 (Kyle): plain dice; the + comes from stats */
+for(const k of Object.keys(CHAR)){const C=CHAR[k];if(!C)continue;if(C.melee&&C.melee.flat)C.melee.flat=0;if(C.ranged&&C.ranged.flat&&!C.ranged.keepFlat)C.ranged.flat=0;}   /* 0.12.572 (Kyle): plain dice; the + comes from stats */
 const STAT_BASE={seekyle:[6,7,9,8,6,9],teeg:[10,8,9,7,3,7],shoshi:[9,3,6,9,10,8],knight:[12,11,4,6,3,6],cheez:[8,8,11,8,4,7],edward:[8,7,6,8,5,8],soldier:[12,7,6,9,3,7],
   jp:[8,5,7,12,6,9],alchemist:[5,2,6,8,13,11],flannel:[10,6,5,12,2,8],chibi:[8,7,12,5,7,7],archer:[15,6,9,13,3,8],painter:[8,4,10,11,13,10],gambler:[8,4,9,10,14,16],falconer:[11,6,12,12,5,10],druid:[6,2,5,8,14,9],lumberjack:[9,13,6,6,2,7],
   bub:[10,9,6,7,6,6],broodbot:[9,9,4,8,6,4],robot:[11,10,4,7,5,4],eng:[10,6,5,9,9,6],cultist:[7,3,7,6,14,8]};
@@ -6297,7 +6297,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
     this.glNades=this.glNades.filter(N=>!N.done);}
   nadeBoom(N,hitE){if(N.done)return;N.done=1;const GL=N.GL,h=N.src&&N.src.alive?N.src:null;this.fx.push({k:'boom',x:N.x,gy:N.gy,t:0,life:.9,raw:1},{k:'crack',x:N.x,gy:N.gy,t:0,life:2.5,raw:1,r:GL.r*.6});this.ev('boom',{});this.shake=Math.max(this.shake||0,.35);
     for(const e of this.enemies){if(e.dead)continue;const dx=Math.max(0,Math.abs(e.x-N.x)-(e.boss?e.w*.4:0)),dz=e.fly?0:Math.abs((e.gy!=null?e.gy:this.G)-N.gy);const d=Math.hypot(dx,dz*1.6);
-      const full=e===hitE||d<3;if(!full&&d>GL.r)continue;this.hitEnemy(e,N.dmg*(full?1:GL.splash),h,{sure:1,nocrit:!full,quiet:1,blast:1,bx:N.x});
+      const full=e===hitE||d<3;if(!full&&d>GL.r)continue;this.hitEnemy(e,N.dmg*(full?1:GL.splash*(GL.edge!=null?1-(1-GL.edge)*Math.min(1,d/GL.r):1)),h,{sure:1,nocrit:!full,quiet:1,blast:1,bx:N.x});
       if(!e.dead&&!e.boss){const res=(e.E&&e.E.kbRes)||0;e.kbv=Math.max(e.kbv||0,GL.kb/100*40*8*(1-res)*(full?1:.5));e.kbDir=e.x>=N.x?1:-1;}}
     if(N.trap){this._noDodge=1;try{for(const o of this.alive()){const d=Math.hypot(Math.max(0,Math.abs(this.heroX(o)-N.x)-2),Math.abs((o.gy||this.G)-N.gy)*1.6);if(d>GL.r)continue;this.hurtHero(o,N.dmg,null);o.x-=Math.sign(N.x-this.heroX(o)||1)*6*(1-Math.min(.95,o.kbRes||0));}}finally{this._noDodge=0;}}}
   stepRobot(dt,scroll){
