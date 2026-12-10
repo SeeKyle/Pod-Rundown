@@ -108,7 +108,7 @@ Object.assign(TREE7,{
       ['cu2',0,'More_Tentacles','🦑',3,'',{ab:'tentacle',add:{cap:1}},'+{1} tentacle at once.'],
       ['cu3',0,'Dark_Robes','🥋',3,'',{m:{armor:1,kbRes:2}},'+{1} armor and +{2}% knockback resistance.'],
       ['cu4',1,'Deep_Tether','🔗',5,'',{ab:'syphon',add:{pct:.005}},'Life_Tether drains +{0.5}% more.',[{ab:'syphon',add:{dur:1}},'Long leash: Life_Tether lasts 1s longer.']],
-      ['cu5',1,'Thick_Tentacles','🐙',5,'',{ab:'tentacle',add:{hp:3}},'Tentacles +{3} life.',[{ab:'tentacle',face:2},'Barbed: tentacle dice +2 sides.']],
+      ['cu5',1,'Thick_Tentacles','🐙',5,'',{ab:'tentacle',add:{hp:3}},'Tentacles +{3} life.',[{ab:'tentacle',add:{grip:1}},'Death grip: a tentacle wraps up what it hits, holding it 0.6s (once every 3s per zombie).']],
       ['cu6',1,'Profane_Restoration','🩸',1,'',{unlock:'profane'},'Unlocks Profane_Restoration.'],
       ['cu7',2,'Long_Tether','📏',3,'',{ab:'syphon',add:{range:10}},'Life_Tether reaches +{10}px.'],
       ['cu8',2,'Sharp_Ritual','🔪',5,'',{ab:'blade',add:{ch:.02}},'Ritual_Blade cuts {2}% more often.',[{ab:'blade',add:{n:1}},'Twin cuts: Ritual_Blade cuts 1 more time.']],

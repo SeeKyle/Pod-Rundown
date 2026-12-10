@@ -503,7 +503,7 @@ Object.assign(TREE7,{
       ['dr14',4,'Eye_of_the_Storm','🌀',3,'dr11',{ab:'cyclone',add:{dur:1}},'Cyclone lasts +{1}s.',[{ab:'cyclone',add:{pull:8}},'It pulls zombies in harder.']],
       ['dr15',4,'Moonwell','🌙',5,'',{ab:'mend',mul:{en:-.04}},'Mend costs {4}% less energy.'],
       ['dr16',5,'Fey_Speed','🦌',5,'',{m:{move:3,dodge:1}},'+{3}% move speed and +{1}% dodge.'],
-      ['dr17',5,'Gale_Force','💨',5,'dr14',{ab:'cyclone',mul:{cd:-.06}},'Cyclone comes back {6}% sooner.',[{ab:'cyclone',face:2},'Cyclone dice +2 sides.']],
+      ['dr17',5,'Gale_Force','💨',5,'dr14',{ab:'cyclone',mul:{cd:-.06}},'Cyclone comes back {6}% sooner.',[{ab:'cyclone',add:{fling:1}},'Debris: when the Cyclone dies out it throws everything inside outward, stunning them 0.5s.']],
       ['dr18',5,'Lifebinder','💚',3,'',{m:{heal:7,enRegen:.25}},'Her heals +{7}% and +{0.25} energy a second.']],
     skills:[{at:10,opts:['dr_roots','dr_grove','dr_bark']},{at:25,opts:['dr_swarm','dr_wolf','dr_wild']}],ult:{at:30,opts:['dr_tranq','dr_wrath']},
     ups:{dr_roots:[['u_drr1','Deep_Roots_II','🌿',5,{sk:'dr_roots',add:{T:.5}},'Entangling_Roots hold +{0.5}s.',[{sk:'dr_roots',add:{stun:.2}},'Strangle: they stun 0.2s longer.']],['u_drr2','Strangle_Vines','🥀',3,{sk:'dr_roots',add:{slow:.1}},'Entangling_Roots slow {10}% more.']],
@@ -771,7 +771,7 @@ Object.assign(TREE7,{
       ['gb4',1,'Two_Headed_Coin','🪙',3,'',{ab:'coinflip',mul:{cd:-.06}},'Double_or_Nothing comes back {6}% sooner.'],
       ['gb5',1,'Fast_Reels','⚡',5,'',{ab:'slots',mul:{cd:-.05}},'One-Armed_Bandit comes back {5}% sooner.',[{ab:'slots',add:{freeSpin:1}},'Free spin: a JACKPOT makes One-Armed_Bandit ready again right away.']],
       ['gb6',1,'House_Edge','🏠',1,'',{unlock:'houseedge'},'Unlocks House_Edge (kills on a streak can pay back energy).'],
-      ['gb7',2,'Big_Bet','💰',5,'',{ab:'coinflip',add:{mul:.15}},'Double_or_Nothing pays +{0.15}x more on heads.',[{ab:'coinflip',face:2},'Heavy coin: Double_or_Nothing dice +2 sides.']],
+      ['gb7',2,'Big_Bet','💰',5,'',{ab:'coinflip',add:{mul:.15}},'Double_or_Nothing pays +{0.15}x more on heads.',[{ab:'coinflip',add:{hedge:1}},'Hedged bet: tails still slams the pack for half damage.']],
       ['gb8',2,'Hot_Streak','🔥',5,'',{ab:'streak',add:{dmg:.005}},'Lucky_Streak +{0.5}% damage per stack.',[{ab:'streak',add:{max:1}},'On a roll: Lucky_Streak stacks 1 higher.']],
       ['gb9',2,'High_Roller','💎',3,'gb6',{ab:'houseedge',add:{ch:.05}},'House_Edge pays out more often.'],
       ['gb10',3,'Card_Sharp','🃏',5,'',{m:{critMul:8}},'Crits hit +{8}% harder.',[{m:{crit:3}},'Ace up the sleeve: +3% crit.']],
@@ -934,7 +934,7 @@ Object.assign(TREE7,{
       ['cu2',0,'More_Tentacles','🦑',3,'',{ab:'tentacle',add:{cap:1}},'+{1} tentacle at once.'],
       ['cu3',0,'Dark_Robes','🥋',3,'',{m:{armor:1,kbRes:2}},'+{1} armor and +{2}% knockback resistance.'],
       ['cu4',1,'Deep_Tether','🔗',5,'',{ab:'syphon',add:{pct:.005}},'Life_Tether drains +{0.5}% more.',[{ab:'syphon',add:{dur:1}},'Long leash: Life_Tether lasts 1s longer.']],
-      ['cu5',1,'Thick_Tentacles','🐙',5,'',{ab:'tentacle',add:{hp:3}},'Tentacles +{3} life.',[{ab:'tentacle',face:2},'Barbed: tentacle dice +2 sides.']],
+      ['cu5',1,'Thick_Tentacles','🐙',5,'',{ab:'tentacle',add:{hp:3}},'Tentacles +{3} life.',[{ab:'tentacle',add:{grip:1}},'Death grip: a tentacle wraps up what it hits, holding it 0.6s (once every 3s per zombie).']],
       ['cu6',1,'Profane_Restoration','🩸',1,'',{unlock:'profane'},'Unlocks Profane_Restoration.'],
       ['cu7',2,'Long_Tether','📏',3,'',{ab:'syphon',add:{range:10}},'Life_Tether reaches +{10}px.'],
       ['cu8',2,'Sharp_Ritual','🔪',5,'',{ab:'blade',add:{ch:.02}},'Ritual_Blade cuts {2}% more often.',[{ab:'blade',add:{n:1}},'Twin cuts: Ritual_Blade cuts 1 more time.']],
@@ -3791,7 +3791,8 @@ class Game{
     for(const c of this.gcoins||[]){c.t+=dt;if(c.t>=c.T&&!c.done){c.done=1;const h=c.h;const A=c.A;
         if(c.heads){const d=this.rollDice(A.dice)*c.am*A.mul;const n=this.gAoe(h,c.x1,c.gy1,A.r,d,{kb:12});this.pfx({s:'wave',x:c.x1,y:c.gy1,r:A.r,life:.45,c:'#ffd23a'});this.pfx({s:'coins',x:c.x1,y:c.gy1,gy:c.gy1,life:.6,c:'#ffd23a',n:10});
           this.text(c.x1,c.gy1-44,'HEADS!','#ffd23a');if(h&&h.alive)this.gWin(h,A.ride?2:1);this.ev('boom',{});}
-        else{this.text(c.x1,c.gy1-44,'TAILS...','#a8a8b8');this.pfx({s:'motes',x:c.x1,y:c.gy1,life:.5,c:'#a8a8b8'});if(h&&h.alive){h.en=Math.min(h.enMax||100,(h.en||0)+A.en*.5);this.gWin(h,0);}}}}
+        else{if(A.hedge){const d=this.rollDice(A.dice)*c.am*A.mul*.5;this.gAoe(h,c.x1,c.gy1,A.r,d,{kb:6});this.pfx({s:'wave',x:c.x1,y:c.gy1,r:A.r*.8,life:.35,c:'#c0c0c8'});}   /* 0.12.768 Big_Bet full points: tails still hits for half */
+          this.text(c.x1,c.gy1-44,'TAILS...','#a8a8b8');this.pfx({s:'motes',x:c.x1,y:c.gy1,life:.5,c:'#a8a8b8'});if(h&&h.alive){h.en=Math.min(h.enMax||100,(h.en||0)+A.en*.5);this.gWin(h,0);}}}}
     if(this.gcoins)this.gcoins=this.gcoins.filter(c=>!c.done||c.t<c.T+.5);
     for(const d of this.gdice||[]){d.t+=dt;if(d.t>=d.T&&!d.land){d.land=1;d.boomT=.45;}
       if(d.land&&!d.done){d.boomT-=dt;if(d.boomT<=0){const h=d.h,A=d.A;const n=d.pair?2:1;
@@ -4665,7 +4666,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
           if(!e.boss&&d<=A.pullR&&Math.abs(ez)<=A.depth*2){const k=1-d/A.pullR;e.x-=Math.sign(ex)*A.pull*k*dt*(1-((e.E&&e.E.kbRes)||0));if(e.gy!=null)e.gy-=Math.sign(ez)*Math.min(Math.abs(ez),6*k*dt);}   // slight pull toward the funnel
           if(ticking&&d<=A.inR+(e.boss?e.w:0)&&(e.boss||Math.abs(ez)<=A.depth))this.hitEnemy(e,(this.rollDice(A.dice)+(T.src.flatRanged||0))*T.mul,T.src&&T.src.alive?T.src:null,{nocrit:1});}
         if(ticking&&T.t<A.dur)this.ffArea(T.src,T.x,T.gy,A.inR,A.depth,(this.rollDice(A.dice)+(T.src.flatRanged||0))*T.mul);
-        if(T.t>=A.dur+.35)T.done=1;}
+        if(T.t>=A.dur+.35){T.done=1;if(A.fling){for(const e of this.enemies){if(e.dead||e.fly||e.boss)continue;const ex=e.x-T.x;if(Math.abs(ex)<=A.inR*1.6&&Math.abs((e.gy!=null?e.gy:this.G)-T.gy)<=A.depth*1.5){e.kbv=Math.max(e.kbv||0,80*(1-((e.E&&e.E.kbRes)||0)));e.kbDir=ex>=0?1:-1;e.stun=Math.max(e.stun||0,.5);}}this.fx.push({k:'ring',x:T.x,y:T.gy-2,t:0,r:A.inR*1.6,c:'#bfe8c8'});}}   /* 0.12.768 Gale_Force full points: the funnel throws everything out as it dies */}
       this.cyclones=this.cyclones.filter(T=>!T.done);}
     // ---- Arrow_Rain arrows in the air: drop, then hit whatever they land on and stick in the ground
     if(this.rain&&this.rain.length){for(const R of this.rain){R.t+=dt;R.x-=scroll*dt;if(R.t>=R.T&&!R.landed){R.landed=1;
@@ -5861,7 +5862,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         if(tg){T.atkT=A.every;T.anim='attack';T.aT=0;T.face=tg.x>=T.x?1:-1;const dir=T.face;
           setTimeoutSafe(this,.32,()=>{if(T.done)return;this.ev('hit',{});this.shake=Math.max(this.shake||0,.15);
             for(const e of this.enemies){if(e.dead||e.fly)continue;const dx=(e.x-T.x)*dir;if(dx>=-4&&dx<=A.reach*(T.big||1)+(e.boss?e.w*.5:0)&&(e.boss||Math.abs((e.gy!=null?e.gy:this.G)-T.gy)<=A.depth)){
-              const d=this.hitEnemy(e,(this.rollDice(A.dice)+(A.flat||0)+(T.src.flatRanged||0)*.5+(T.flatS||0))*T.mul*(T.buffT>0?1+(T.buff||0):1),T.src&&T.src.alive?T.src:null,{fromTent:1,summon:1,sumRef:T});if(d)T.hp=Math.min(T.max,T.hp+d*A.steal);/* 0.12.38 (Kyle): heals 20% of the damage it deals */if(d&&!e.dead&&!e.boss){const res=(e.E&&e.E.kbRes)||0;e.kbv=Math.max(e.kbv||0,A.kb/100*40*8*(1-res));e.kbDir=dir;}}}
+              const d=this.hitEnemy(e,(this.rollDice(A.dice)+(A.flat||0)+(T.src.flatRanged||0)*.5+(T.flatS||0))*T.mul*(T.buffT>0?1+(T.buff||0):1),T.src&&T.src.alive?T.src:null,{fromTent:1,summon:1,sumRef:T});if(d)T.hp=Math.min(T.max,T.hp+d*A.steal);/* 0.12.38 (Kyle): heals 20% of the damage it deals */if(d&&A.grip&&!e.dead&&!e.boss&&!(e._gripT>this.t)){e._gripT=this.t+3;e.stun=Math.max(e.stun||0,.6);this.text(e.x,(e.y||e.gy||this.G)-40,'GRIPPED','#b07aff');}   /* 0.12.768 Thick_Tentacles full points: wraps a zombie for 0.6s (once every 3s each) */if(d&&!e.dead&&!e.boss){const res=(e.E&&e.E.kbRes)||0;e.kbv=Math.max(e.kbv||0,A.kb/100*40*8*(1-res));e.kbDir=dir;}}}
             this.fx.push({k:'quake',x:T.x+dir*A.reach*.8,gy:T.gy,t:0,life:.4,raw:1});});}}}
     this.tentacles=this.tentacles.filter(T=>!T.done);}
   // 0.12.22 Revive (Kyle): a living hero standing on a downed ally for 5s (4s with a Herald up) helps them back to their feet with 25% HP and 0 energy.

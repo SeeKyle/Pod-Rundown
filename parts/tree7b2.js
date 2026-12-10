@@ -151,7 +151,7 @@ Object.assign(TREE7,{
       ['dr14',4,'Eye_of_the_Storm','🌀',3,'dr11',{ab:'cyclone',add:{dur:1}},'Cyclone lasts +{1}s.',[{ab:'cyclone',add:{pull:8}},'It pulls zombies in harder.']],
       ['dr15',4,'Moonwell','🌙',5,'',{ab:'mend',mul:{en:-.04}},'Mend costs {4}% less energy.'],
       ['dr16',5,'Fey_Speed','🦌',5,'',{m:{move:3,dodge:1}},'+{3}% move speed and +{1}% dodge.'],
-      ['dr17',5,'Gale_Force','💨',5,'dr14',{ab:'cyclone',mul:{cd:-.06}},'Cyclone comes back {6}% sooner.',[{ab:'cyclone',face:2},'Cyclone dice +2 sides.']],
+      ['dr17',5,'Gale_Force','💨',5,'dr14',{ab:'cyclone',mul:{cd:-.06}},'Cyclone comes back {6}% sooner.',[{ab:'cyclone',add:{fling:1}},'Debris: when the Cyclone dies out it throws everything inside outward, stunning them 0.5s.']],
       ['dr18',5,'Lifebinder','💚',3,'',{m:{heal:7,enRegen:.25}},'Her heals +{7}% and +{0.25} energy a second.']],
     skills:[{at:10,opts:['dr_roots','dr_grove','dr_bark']},{at:25,opts:['dr_swarm','dr_wolf','dr_wild']}],ult:{at:30,opts:['dr_tranq','dr_wrath']},
     ups:{dr_roots:[['u_drr1','Deep_Roots_II','🌿',5,{sk:'dr_roots',add:{T:.5}},'Entangling_Roots hold +{0.5}s.',[{sk:'dr_roots',add:{stun:.2}},'Strangle: they stun 0.2s longer.']],['u_drr2','Strangle_Vines','🥀',3,{sk:'dr_roots',add:{slow:.1}},'Entangling_Roots slow {10}% more.']],
