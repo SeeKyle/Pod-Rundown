@@ -43,7 +43,7 @@ Object.assign(TREE7,{
       ['ar11',3,'Blow_Gun','🎋',1,'',{unlock:'blowgun'},'Unlocks Blow_Gun (a poison dart that stacks poison).'],
       ['ar12',3,'Eagle_Eye','👁️',5,'',{m:{crit:1,acc:1}},'+{1}% crit and +{1} accuracy.'],
       ['ar13',4,'Quick_Draw','🏹',5,'',{m:{rangedSpd:4}},'Shoots {4}% faster.'],
-      ['ar14',4,'Poison_Darts','☠️',3,'ar11',{ab:'blowgun',mul:{cd:-.08}},'Blow_Gun comes back {8}% sooner.',[{ab:'blowgun',face:2},'Stronger brew: poison dice +2 sides.']],
+      ['ar14',4,'Poison_Darts','☠️',3,'ar11',{ab:'blowgun',mul:{cd:-.08}},'Blow_Gun comes back {8}% sooner.',[{ab:'blowgun',add:{plague:1}},'Plague: when a dart-poisoned enemy dies, its poison jumps to the nearest one.']],
       ['ar15',4,'Bow_Strike','🥋',5,'',{m:{meleeDmg:4,kbRes:3}},'Bow strikes +{4}% damage and +{3}% knockback resistance.'],
       ['ar16',5,'Far_Sight','🔭',5,'',{ab:'pin',mul:{cd:-.05}},'Pinning_Shot comes back {5}% sooner.',[{ab:'pin',add:{range:40}},'Long shot: she pins from 120px further.']],
       ['ar17',5,'Long_Darts','🎯',3,'ar14',{ab:'blowgun',add:{range:10}},'Blow_Gun reaches +{30}px further.'],

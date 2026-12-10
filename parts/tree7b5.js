@@ -167,7 +167,7 @@ Object.assign(TREE7,{
       ['bu1',0,'Rusty_Pistol','🔫',5,'',{m:{rangedDmg:7}},'Pistol +{7}% damage.',[{ab:'_ranged',face:2},'Hot loads: pistol dice +2 sides.']],
       ['bu2',0,'Big_Bite','🦷',5,'',{ab:'gravebite',add:{ls:.05}},'Grave_Bite heals {5}% more.',[{ab:'gravebite',face:2},'Gnashers: Grave_Bite dice +2 sides.']],
       ['bu3',0,'Grave_Dirt','🪦',3,'',{m:{armor:1,kbRes:2}},'+{1} armor and +{2}% knockback resistance.'],
-      ['bu4',1,'Fast_Hammer','🔨',5,'',{ab:'fanhammer',add:{shots:1}},'Fan_The_Hammer +{1} more shot.',[{ab:'fanhammer',face:2},'Big iron: Fan_The_Hammer dice +2 sides.']],
+      ['bu4',1,'Fast_Hammer','🔨',5,'',{ab:'fanhammer',add:{shots:1}},'Fan_The_Hammer +{1} more shot.',[{ab:'fanhammer',add:{lastCrit:1}},'Last bullet: the final shot of every Fan_The_Hammer is a sure crit.']],
       ['bu5',1,'Deep_Bite','🩸',5,'',{ab:'gravebite',mul:{cd:-.05}},'Grave_Bite comes back {5}% sooner.',[{ab:'gravebite',add:{stun:1}},'Lockjaw: Grave_Bite stuns what it bites for 1s.']],
       ['bu6',1,'Ode_To_Joy','🎶',1,'',{unlock:'ofrenda'},'Unlocks Ode_To_Joy.'],
       ['bu7',2,'Quick_Draw','⚡',3,'',{ab:'fanhammer',mul:{cd:-.06}},'Fan_The_Hammer comes back {6}% sooner.'],

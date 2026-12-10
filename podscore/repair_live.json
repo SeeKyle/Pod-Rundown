@@ -41,45 +41,6 @@
 "anycost": ""
 },
 {
-"card": "Kodama of the East Tree",
-"value": 1.76,
-"our_rank": 35,
-"of": 62,
-"inclusion": 3.09,
-"read": "good",
-"blend": 0.67,
-"why": "Drops a permanent from your hand whenever another one enters. Strong in some decks, but it's a Spirit, so it doesn't count for the Throne, and Mana is the top stat.",
-"idea": "",
-"swaps": [
-{
-"tier": "Super budget",
-"card": "Beast Within",
-"why": "instant, kills any permanent. They get a 3/3, but the deck has very few answers.",
-"usd": 0.52
-},
-{
-"tier": "Super budget",
-"card": "Selvala, Explorer Returned",
-"why": "tap: every player reveals their top card, you get G and 1 life for each nonland card shown, then every player draws a card. Everyone gets something, so the table leaves you alone.",
-"usd": 0.3
-},
-{
-"tier": "Medium",
-"card": "Tempting Contract",
-"why": "each upkeep, every opponent can take a Treasure, and then you make one for each who did. People take the deal, and you ramp anyway.",
-"usd": 9.22
-},
-{
-"tier": "Any cost",
-"card": "Collective Restraint",
-"why": "each creature that attacks you costs X, where X is how many basic land types you have. In five colors, that's usually 4 or 5 per attacker.",
-"usd": 13.46
-}
-],
-"budget": "",
-"anycost": ""
-},
-{
 "card": "Sagu Wildling // Roost Seek",
 "value": 1.64,
 "our_rank": 39,
@@ -119,7 +80,7 @@
 "anycost": ""
 }
 ],
-"repair_note": "Only three cuts. The suspend and cascade cards and the Throne's four creature types (Dinosaur, Merfolk, Pirate, Vampire) all stay. These are the Mana cards that do neither. The swaps go to Finish (4) and Politics (5), plus a little Interaction. Every swap costs 3 or more, so Ardent Plea and Shardless Agent still cascade straight into the secret commander.",
+"repair_note": "Only two cuts. The suspend and cascade cards and the Throne's four creature types (Dinosaur, Merfolk, Pirate, Vampire) all stay. These are the Mana cards that do neither (Kodama of the East Tree stays as a cheat engine). The swaps go to Finish (4) and Politics (5), plus a little Interaction. Every swap costs 3 or more, so Ardent Plea and Shardless Agent still cascade straight into the secret commander.",
 "talk": "The deck ramps into giant creatures better than anything in the pod, but it has almost no way to deal with someone else's board, and nothing makes the table want to leave it alone. When a wipe hits, it's in trouble. A few cheap answers and an attack tax or two would make it much harder to stop."
 },
 "Truly Fantastic": {

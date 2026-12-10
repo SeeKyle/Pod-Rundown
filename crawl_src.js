@@ -600,7 +600,7 @@ Object.assign(TREE7,{
       ['kn14',4,'High_Jump','⬆️',3,'kn11',{ab:'kleap',add:{stun:.25}},'Leap_Strike stuns +{0.25}s longer.',[{ab:'kleap',add:{splashR:8}},'Bigger crater: the landing splash hits 8px wider.']],
       ['kn15',4,'Bloodlust','🧛',5,'',{m:{lifesteal:1}},'+{1}% lifesteal.',[{ab:'oath',add:{regen:.1}},'Blood calls: +0.1 more HP a second for every zombie near him.']],
       ['kn16',5,'Second_Wind','🌬️',3,'',{m:{enRegen:.25,move:3}},'+{0.25} energy a second and +{3}% move speed.'],
-      ['kn17',5,'Crater','💥',5,'kn14',{ab:'kleap',mul:{cd:-.06}},'Leap_Strike comes back {6}% sooner.',[{ab:'kleap',face:2},'Leap_Strike dice +2 sides.']],
+      ['kn17',5,'Crater','💥',5,'kn14',{ab:'kleap',mul:{cd:-.06}},'Leap_Strike comes back {6}% sooner.',[{ab:'kleap',add:{quake:1}},'Quake: everything the landing hits gets knocked back.']],
       ['kn18',5,'Shield_Drill','🛡️',5,'',{ab:'bash',mul:{cd:-.06}},'Shield_Bash comes back {6}% sooner.']],
     skills:[{at:10,opts:['kn_chal','kn_cleave','kn_banner']},{at:25,opts:['kn_bulwark','kn_exec','kn_quake']}],ult:{at:30,opts:['kn_crusade','kn_avatar']},
     ups:{kn_chal:[['u_knc1','Stubborn','🛡️',5,{sk:'kn_chal',add:{T:.5}},'Challenge lasts +{0.5}s.',[{sk:'kn_chal',add:{'st.ar':3}},'Iron pride: +3 more armor.']],['u_knc2','Iron_Will','🪨',3,{sk:'kn_chal',add:{dr:.05}},'Challenge blocks {5}% more.']],
@@ -718,7 +718,7 @@ Object.assign(TREE7,{
       ['ar11',3,'Blow_Gun','🎋',1,'',{unlock:'blowgun'},'Unlocks Blow_Gun (a poison dart that stacks poison).'],
       ['ar12',3,'Eagle_Eye','👁️',5,'',{m:{crit:1,acc:1}},'+{1}% crit and +{1} accuracy.'],
       ['ar13',4,'Quick_Draw','🏹',5,'',{m:{rangedSpd:4}},'Shoots {4}% faster.'],
-      ['ar14',4,'Poison_Darts','☠️',3,'ar11',{ab:'blowgun',mul:{cd:-.08}},'Blow_Gun comes back {8}% sooner.',[{ab:'blowgun',face:2},'Stronger brew: poison dice +2 sides.']],
+      ['ar14',4,'Poison_Darts','☠️',3,'ar11',{ab:'blowgun',mul:{cd:-.08}},'Blow_Gun comes back {8}% sooner.',[{ab:'blowgun',add:{plague:1}},'Plague: when a dart-poisoned enemy dies, its poison jumps to the nearest one.']],
       ['ar15',4,'Bow_Strike','🥋',5,'',{m:{meleeDmg:4,kbRes:3}},'Bow strikes +{4}% damage and +{3}% knockback resistance.'],
       ['ar16',5,'Far_Sight','🔭',5,'',{ab:'pin',mul:{cd:-.05}},'Pinning_Shot comes back {5}% sooner.',[{ab:'pin',add:{range:40}},'Long shot: she pins from 120px further.']],
       ['ar17',5,'Long_Darts','🎯',3,'ar14',{ab:'blowgun',add:{range:10}},'Blow_Gun reaches +{30}px further.'],
@@ -993,7 +993,7 @@ Object.assign(TREE7,{
       ['bu1',0,'Rusty_Pistol','🔫',5,'',{m:{rangedDmg:7}},'Pistol +{7}% damage.',[{ab:'_ranged',face:2},'Hot loads: pistol dice +2 sides.']],
       ['bu2',0,'Big_Bite','🦷',5,'',{ab:'gravebite',add:{ls:.05}},'Grave_Bite heals {5}% more.',[{ab:'gravebite',face:2},'Gnashers: Grave_Bite dice +2 sides.']],
       ['bu3',0,'Grave_Dirt','🪦',3,'',{m:{armor:1,kbRes:2}},'+{1} armor and +{2}% knockback resistance.'],
-      ['bu4',1,'Fast_Hammer','🔨',5,'',{ab:'fanhammer',add:{shots:1}},'Fan_The_Hammer +{1} more shot.',[{ab:'fanhammer',face:2},'Big iron: Fan_The_Hammer dice +2 sides.']],
+      ['bu4',1,'Fast_Hammer','🔨',5,'',{ab:'fanhammer',add:{shots:1}},'Fan_The_Hammer +{1} more shot.',[{ab:'fanhammer',add:{lastCrit:1}},'Last bullet: the final shot of every Fan_The_Hammer is a sure crit.']],
       ['bu5',1,'Deep_Bite','🩸',5,'',{ab:'gravebite',mul:{cd:-.05}},'Grave_Bite comes back {5}% sooner.',[{ab:'gravebite',add:{stun:1}},'Lockjaw: Grave_Bite stuns what it bites for 1s.']],
       ['bu6',1,'Ode_To_Joy','🎶',1,'',{unlock:'ofrenda'},'Unlocks Ode_To_Joy.'],
       ['bu7',2,'Quick_Draw','⚡',3,'',{ab:'fanhammer',mul:{cd:-.06}},'Fan_The_Hammer comes back {6}% sooner.'],
@@ -3126,6 +3126,7 @@ class Game{
   robStep(dt){for(const h of this.heroes)if(h.robL&&h.robL.length)for(const r of h.robL.slice()){r.t-=dt;if(r.e)r.e.robT=r.t;if(r.e&&r.e.dead&&!r.paid){r.paid=1;const RB=(h.base&&h.base.char&&h.base.char.abilities||[]).find(a=>a.id==='robbery');if(RB&&RB.killEn>0&&h.alive){const g=r.n*RB.killEn;h.en=Math.min(h.enMax||100,(h.en||0)+g);this.text(this.heroX(h),(h.gy||this.G)-44,'+'+Math.round(g)+' EN','#7ad0ff');}}   /* 0.12.711 Heavy_Pockets full bonus: robbed zombies pay out energy */if(r.t<=0||!r.e||r.e.dead)this.robEnd(h,r);}}
   paintSlimes(o,x,gy,n,h0){const MU=((o.base&&o.base.char&&o.base.char.abilities)||[]).find(a=>a.id==='muse')||{life:10,spd:12,heal:.05,buff:.15,buffT:5,dmg:[1,4]};const have=(this.pslimes||[]).filter(q=>q.owner===o&&!q.done).length;n=Math.min(Math.round(n),(MU.cap||6)+3-have);for(let i=0;i<n;i++)(this.pslimes=this.pslimes||[]).push({owner:o,M:MU,x,gy,h:h0||6,vh:70+this.rng()*50,vx:(this.rng()-.5)*120,ph:'fly',t:0,col:Math.floor(this.rng()*5),face:1});}
   kill(e,src){
+    if(e.plague&&e.poison>0&&!e._plagued){e._plagued=1;const nx=this.enemies.filter(o=>!o.dead&&o!==e&&!(o.E&&o.E.poisonImm)&&Math.abs(o.x-e.x)<120).sort((a,b)=>Math.abs(a.x-e.x)-Math.abs(b.x-e.x))[0];if(nx&&this.addPoison(nx,e.poison)){nx.plague=1;this.text(nx.x,(nx.y||nx.gy||this.G)-56,'PLAGUE','#7dff6a');}}   /* 0.12.767 Poison_Darts full points: a poisoned zombie's stacks jump to the nearest one when it dies */
     if(src&&src.key==='painter'&&e.slowT>0&&!e.fly){const WC=((src.base&&src.base.char&&src.base.char.abilities)||[]).find(x=>x.id==='wetcanvas');if(WC&&WC.drip)this.paintSlimes(src,e.x,e.gy!=null?e.gy:this.G,1);}   /* 0.12.753 Drip full bonus */
     if(src&&src.key==='falconer'&&e.markT>0){const KE=((src.base&&src.base.char&&src.base.char.abilities)||[]).find(x=>x.id==='keen');if(KE&&KE.pass){const n=this.enemies.filter(o=>o!==e&&!o.dead&&Math.abs(o.x-e.x)<60).sort((a,b)=>Math.abs(a.x-e.x)-Math.abs(b.x-e.x))[0];if(n){n.markT=Math.max(n.markT||0,e.markT);n.markAmp=Math.max(n.markAmp||0,e.markAmp||.12);this.pfx({s:'status',st:'mark',src:n,x:n.x,life:n.markT,c:'#ff3040'});}}}   /* 0.12.748 Apex full bonus: the mark jumps to the next zombie */
     if(src&&src.key&&src.key!=='teeg'&&CHAR[src.key]&&!src.pet&&!this.demo)Comms.hype(this,src,e);
@@ -3684,7 +3685,7 @@ class Game{
     /* Fan_The_Hammer: empties the pistol into the nearest zombies */
     const FH=A('fanhammer');if(FH&&T.fanhammer<=0&&en>=FH.en&&!(h.fanT>0)){const tg=near(FH.range,40).concat(live.filter(e=>e.fly&&Math.abs(e.x-hx)<FH.range));   /* 0.12.503 (Kyle): bats count too */if(tg.length>=2||(tg.length&&T.fanhammer<-4)){h.en-=FH.en;T.fanhammer=cd(FH);this.abilXp(h,FH);
         const n=Math.max(1,Math.round(FH.shots||6)),gap=Math.min(.18,1/n);h.fanT=n*gap+.1;h.fanT0=this.t;h.fanG=gap;h.animR=h.fanT;h.animRT=h.fanT;this.text(hx,gy-56,'FAN THE HAMMER!','#ffb040');
-        for(let i=0;i<n;i++)setTimeoutSafe(this,i*gap,()=>{if(!h.alive)return;const hx2=this.heroX(h);const T2=this.enemies.filter(e=>!e.dead&&Math.abs(e.x-hx2)<FH.range*1.1).sort((a,b)=>Math.abs(a.x-hx2)-Math.abs(b.x-hx2));const t=T2[i%Math.max(1,Math.min(3,T2.length))];if(!t)return;h.face=t.x>hx2?1:-1;
+        for(let i=0;i<n;i++)setTimeoutSafe(this,i*gap,()=>{if(!h.alive)return;const hx2=this.heroX(h);const T2=this.enemies.filter(e=>!e.dead&&Math.abs(e.x-hx2)<FH.range*1.1).sort((a,b)=>Math.abs(a.x-hx2)-Math.abs(b.x-hx2));const t=T2[i%Math.max(1,Math.min(3,T2.length))];if(!t)return;h.face=t.x>hx2?1:-1;if(FH.lastCrit&&i===n-1)h.sureCrit=1;   /* 0.12.767 Fast_Hammer full points: the last bullet always crits */
           this.shoot(h,t,'bullet',this.rollDice(FH.dice)+(FH.flat||0)+((h&&h.flatRanged)||0),{});this.ev('fanshot',{i});   /* 0.12.608 (Kyle): its own sound and a big bright muzzle flash */
           {const fx=hx2+(h.face<0?-15:15),fy=(h.gy||this.G)-15.5;this.pfx({s:'fanflash',x:fx,y:fy,dir:h.face||1,life:.13});}});
         this.gearFire(h,'cast');if(this.rng()<.3)Comms.bubble(this,h,Comms.pick(['Dance, dead boys!','Six for six!','Bang bang bang!']));return;}}
@@ -4730,7 +4731,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
           if(p.opt&&p.opt.ram&&!p.ramDone)this.boltRam(p,e);
           if(p.aimedBy&&e.dead&&p.aimedBy.abT>0){p.aimedBy.abT*=p.aimedReset?0:.5;p.aimedBy=null;}   /* 0.12.735 Clean kill full bonus resets it */   /* 0.12.63 (Kyle): an Aimed Shot kill halves what's left of its cooldown */
           if(p.blowBy&&isUndead(e)&&p.blowBy.bgT>0){p.blowBy.bgT*=.5;p.blowBy=null;}   /* Blow_Gun into a poison-immune target: remaining cooldown halved */
-          if(p.poison&&!e.dead){let n=1;for(const ch of p.poison)if(this.rng()<ch)n++;this.addPoison(e,n);}
+          if(p.poison&&!e.dead){let n=1;for(const ch of p.poison)if(this.rng()<ch)n++;this.addPoison(e,n);if(p.plague)e.plague=1;}
           if(p.kind==='kunai'&&!e.dead&&this.rng()<.5)this.addPoison(e,1);   /* 0.12.63 (Kyle): kunai have a 50% chance to add/refresh a poison stack */
           if(p.stunCh&&!e.dead&&this.rng()<p.stunCh){e.stun=Math.max(e.stun||0,p.stunT*(e.boss?.3:1));this.text(e.x,e.y-(e.fly?20:48),'STUNNED','#ffffff');}
           this.fx.push({k:'spark',x:p.x,y:p.y,t:0,c:PCOL[p.kind]||'#fff'});
@@ -4930,8 +4931,8 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         if(K.gone>=K.dist||nx<6||nx>this.W-6){h.charge=null;h.animM=0;}return;}
       if(h.kleap){const L=h.kleap;L.t+=dt;h.pauseT=Math.max(h.pauseT||0,.05);h.moving=false;const u=Math.min(1,L.t/LS.T);h.x=L.x0+(L.x1-L.x0)*u;h.leapH=Math.sin(Math.PI*u)*34;
         if(u>=1){h.kleap=null;h.leapH=0;const tg=L.tg;this.fx.push({k:'ring',x:this.heroX(h)+L.dir*8,y:gy-2,t:0,r:16,c:'#ff5a5a'});this.ev('boom',{});this.shake=Math.max(this.shake||0,.3);
-          if(tg&&!tg.dead){this.hitEnemy(tg,(this.rollDice(LS.dice)+(LS.flat||0))*(h.atk/h.base.atk)*(h.cryDmg||1),h,{sure:1});if(!tg.dead){tg.stun=Math.max(tg.stun||0,tg.boss?LS.stun*.4:LS.stun);this.text(tg.x,lane(tg)-26,'STUN','#ffe07a');}}
-          for(const e of this.enemies){if(e.dead||e===tg||e.fly)continue;if(Math.abs(e.x-(this.heroX(h)+L.dir*8))<16+(LS.splashR||0)&&Math.abs(lane(e)-gy)<10)this.hitEnemy(e,this.rollDice(LS.splash)*(h.atk/h.base.atk),h,{sure:1});}}
+          if(tg&&!tg.dead){this.hitEnemy(tg,(this.rollDice(LS.dice)+(LS.flat||0))*(h.atk/h.base.atk)*(h.cryDmg||1),h,{sure:1});if(LS.quake&&!tg.dead&&!tg.boss){tg.kbv=Math.max(tg.kbv||0,60*(1-((tg.E&&tg.E.kbRes)||0)));tg.kbDir=tg.x>=this.heroX(h)?1:-1;}if(!tg.dead){tg.stun=Math.max(tg.stun||0,tg.boss?LS.stun*.4:LS.stun);this.text(tg.x,lane(tg)-26,'STUN','#ffe07a');}}
+          for(const e of this.enemies){if(e.dead||e===tg||e.fly)continue;if(Math.abs(e.x-(this.heroX(h)+L.dir*8))<16+(LS.splashR||0)&&Math.abs(lane(e)-gy)<10){this.hitEnemy(e,this.rollDice(LS.splash)*(h.atk/h.base.atk),h,{sure:1});if(LS.quake&&!e.dead&&!e.boss){e.kbv=Math.max(e.kbv||0,60*(1-((e.E&&e.E.kbRes)||0)));e.kbDir=e.x>=this.heroX(h)?1:-1;}}}   /* 0.12.767 Crater full points (Kyle's flavor pass): QUAKE knocks everything the landing hits back */}
         return;}
       const live=this.enemies.filter(e=>!e.dead&&!e.fly&&e.x>2&&e.x<this.W+2);const al=this.alive().filter(o=>o!==h&&!o.pet);
       const onMe=live.filter(e=>Math.abs(e.x-hx)<20&&Math.abs(lane(e)-gy)<10).length;
@@ -5553,7 +5554,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         
         setTimeoutSafe(this,BG.releaseAt,()=>{if(!h.alive)return;const tg=live.dead?this.enemies.find(e=>!e.dead&&Math.abs(e.x-h.x)<=BG.range):live;if(!tg)return;this.ev('bow',{});
           const mz=MUZZLE[h.key];MUZZLE[h.key]=[12,12];const p=this.shoot(h,tg,'dart',(this.rollDice(BG.base)+(isUndead(tg)?0:this.rollDice(BG.dice)))*(h.atk/h.base.atk)*h.rangedDmg*(h.cryDmg||1),{});MUZZLE[h.key]=mz;
-          p.poison=isUndead(tg)?null:BG.extra;if(isUndead(tg))p.blowBy=h;this.aim(p,h,tg);});
+          p.poison=isUndead(tg)?null:BG.extra;p.plague=BG.plague;if(isUndead(tg))p.blowBy=h;this.aim(p,h,tg);});
         return;}}
     if(C.ranged&&C.ranged.lazer){const LZ=C.ranged.lazer;   // 0.12.67 Warhound: IF the lazer is reloaded AND a target is 200-500 screen px out THEN charge it up
       if(!h.lz&&!(h.lzReload>0)&&tgt&&tgt.x<this.W-4){const d=Math.abs(tgt.x-this.heroX(h));if(d>=LZ.min&&d<=LZ.max){const dir=tgt.x>=h.x?1:-1;h.face=dir;unstealth(h);
