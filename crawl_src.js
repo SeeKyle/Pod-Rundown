@@ -3769,7 +3769,7 @@ class Game{
         this.text(hx,gy-58,'LET IT RIDE!','#ffd23a');const tx=tg.x,tgy=tg.gy!=null?tg.gy:this.G;
         setTimeoutSafe(this,.45,()=>{if(!h.alive)return;(this.slotm=this.slotm||[]).push({h,A:SL,am,x0:this.heroX(h)+(h.face||1)*8,gy0:gy,x1:tx,gy1:tgy,x:this.heroX(h),gy,t:0,T:.55,st:'fly',R,show:[0,1,2],stop:[0,0,0],seed:this.rng()*99});});}}
     const CF=A('coinflip');if(CF&&T.coinflip<=0&&en>=CF.en){const tg=this.gPack(h,CF.range,CF.r,2);if(tg){h.en-=CF.en;T.coinflip=CF.cd*(1-(h.cdr||0));this.abilXp(h,CF);h.gFlipT=.8;h.face=tg.x>hx?1:-1;
-        const heads=this.rng()<Math.min(.75,CF.heads+lk*.5);this.text(hx,gy-58,'DOUBLE OR NOTHING!','#ffd23a');
+        const heads=this.rng()<Math.min(.8,CF.heads+lk*.5)   /* 0.12.771 (Kyle): heads caps at 80% (was 75%) */;this.text(hx,gy-58,'DOUBLE OR NOTHING!','#ffd23a');
         (this.gcoins=this.gcoins||[]).push({h,A:CF,am,x0:hx,gy0:gy,x1:tg.x,gy1:tg.gy!=null?tg.gy:this.G,t:0,T:1.1,heads});}}
     if(T.wheel==null)T.wheel=5;if(T.cards==null)T.cards=3;
     const WH=A('wheel');if(WH&&T.wheel<=0&&(h.en||0)>=WH.en&&this.enemies.filter(e=>!e.dead&&Math.abs(e.x-hx)<160).length>=3){h.en-=WH.en;T.wheel=WH.cd*(1-(h.cdr||0));this.abilXp(h,WH);h.gFlipT=.8;
