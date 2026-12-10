@@ -248,14 +248,14 @@
 "Turtle Power": {
 "repair": [
 {
-"card": "Donatello, the Brains",
-"value": 0.66,
-"our_rank": 58,
+"card": "Cultivate",
+"value": 1.5,
+"our_rank": 46,
 "of": 59,
-"inclusion": 0.59,
-"read": "okay",
-"blend": 0.3,
-"why": "A Mutagen token for each batch of tokens is small next to the deck's real payoffs, and Threats is the deck's deepest stat.",
+"inclusion": 41.38,
+"read": "good",
+"blend": 0.66,
+"why": "Two lands for 3 mana. Mana is the deck's second-best stat (and 39 lands is plenty), so one ramp spell can go. Donatello stays: he's a Turtle and grows the token plan.",
 "idea": "",
 "swaps": [
 {
@@ -488,45 +488,6 @@
 "anycost": ""
 },
 {
-"card": "Kediss, Emberclaw Familiar",
-"value": 1.16,
-"our_rank": 52,
-"of": 65,
-"inclusion": 2.4,
-"read": "good",
-"blend": 0.57,
-"why": "Copies your commander's combat damage to every other opponent. Strong, but the deck has plenty of finishers and almost no cards or answers.",
-"idea": "",
-"swaps": [
-{
-"tier": "Super budget",
-"card": "Lightning Bolt",
-"why": "1 mana, instant: 3 damage to any target.",
-"usd": 1.02
-},
-{
-"tier": "Super budget",
-"card": "Big Score",
-"why": "discard a card, draw two, and make two Treasures.",
-"usd": 0.64
-},
-{
-"tier": "Medium",
-"card": "Kaldra Compleat",
-"why": "a 7-mana living weapon: a 5/5 with first strike, trample, indestructible and haste, and it exiles any creature it damages.",
-"usd": 9.6
-},
-{
-"tier": "Any cost",
-"card": "Sword of Fire and Ice",
-"why": "protection from red and blue, and each hit deals 2 damage to any target and draws a card.",
-"usd": 46.18
-}
-],
-"budget": "",
-"anycost": ""
-},
-{
 "card": "Mob Rule",
 "value": 1.29,
 "our_rank": 48,
@@ -566,7 +527,7 @@
 "anycost": ""
 }
 ],
-"repair_note": "All four cuts come from Finish, this deck's highest stat (14): it has more ways to end the game than it needs. The swaps aim at its lowest stats, Cards (2) and Interaction (3).",
+"repair_note": "Three cuts, all from Finish, this deck's highest stat (14): it has more ways to end the game than it needs. Kediss stays as part of the kill-shot plan. The swaps aim at its lowest stats, Cards (2) and Interaction (3).",
 "talk": "It kills people, but it has almost no card draw (Cards is 2) and only three real answers. Once its equipment is on the table, it has nothing left in hand. More draw and a few cheap removal spells would keep it going after the first big swing."
 },
 "Felothar": {
@@ -1382,14 +1343,14 @@
 "anycost": ""
 },
 {
-"card": "Fearless Skald",
-"value": 0.69,
-"our_rank": 61,
+"card": "Teshar, Ancestor's Apostle",
+"value": 1.2,
+"our_rank": 40,
 "of": 64,
-"inclusion": 0.03,
-"read": "below average",
-"blend": 0.12,
-"why": "A 3/2 double striker whose backup gives another creature double strike for one turn. Fine, but Threats is a top stat here, so one small body can go.",
+"inclusion": 1.71,
+"read": "good",
+"blend": 0.61,
+"why": "Brings back a 3-drop creature whenever you cast an artifact or legend. It isn't a Dwarf or a Vehicle, and Depala's cheap creatures rarely die in a way it can use.",
 "idea": "",
 "swaps": [
 {
@@ -1421,14 +1382,14 @@
 "anycost": ""
 },
 {
-"card": "Dwarven Recruiter",
-"value": 1.09,
-"our_rank": 50,
+"card": "Reconnaissance",
+"value": 0.95,
+"our_rank": 53,
 "of": 64,
-"inclusion": 0.28,
+"inclusion": 3.52,
 "read": "good",
-"blend": 0.4,
-"why": "Stacks your Dwarves on top of your library, but you still have to draw them one a turn. Consistency is the deck's highest stat already.",
+"blend": 0.59,
+"why": "Pulls one of your attackers out of combat and untaps it. Not a Dwarf, Vehicle or Equipment, and it does nothing to win the game.",
 "idea": "",
 "swaps": [
 {
@@ -1460,7 +1421,7 @@
 "anycost": ""
 }
 ],
-"repair_note": "Most cuts come from the deck's top two stats, Consistency (10) and Threats: it has more small bodies than it needs. The swaps aim at Cards (3), Mana (4) and Finish.",
+"repair_note": "Dwarves, Vehicles and Equipment are the theme, so the cuts are the two weakest Dwarves (both plainly bad cards) and two cards that don't fit the theme at all. The swaps aim at Cards (3), Mana (4) and Finish.",
 "talk": "The Dwarf and Vehicle plan is focused, but the deck is short on mana (Mana 4) and cards (Cards 3). It often runs out of things to do or can't crew everything. A few more rocks and draw engines would smooth it out a lot."
 },
 "Narset, Enlightened Master": {
@@ -1829,14 +1790,14 @@
 "anycost": ""
 },
 {
-"card": "Draconic Muralists",
-"value": 1.25,
-"our_rank": 54,
+"card": "Goblin Anarchomancer",
+"value": 0.75,
+"our_rank": 62,
 "of": 64,
-"inclusion": 0.4,
-"read": "okay",
-"blend": 0.32,
-"why": "A 4/3 that tutors a Dragon only when it dies. Not a Dragon itself, so Miirym ignores it.",
+"inclusion": 11.08,
+"read": "good",
+"blend": 0.58,
+"why": "A 2/2 that makes red and green spells cost 1 less. Not a Dragon, so Miirym never copies it, and it dies to everything.",
 "idea": "",
 "swaps": [
 {
@@ -1868,14 +1829,14 @@
 "anycost": ""
 },
 {
-"card": "Stingerback Terror",
-"value": 1.3,
-"our_rank": 52,
+"card": "Karametra's Acolyte",
+"value": 1.07,
+"our_rank": 59,
 "of": 64,
-"inclusion": 0.06,
-"read": "below average",
-"blend": 0.18,
-"why": "A flier that shrinks for every card in your hand, so it's weakest exactly when you're full of Dragons to cast.",
+"inclusion": 1.15,
+"read": "good",
+"blend": 0.47,
+"why": "A 1/4 that taps for G equal to your green devotion. In a Dragon deck that's mostly red, it makes 1-2 mana, and it isn't a Dragon.",
 "idea": "",
 "swaps": [
 {
@@ -1946,7 +1907,7 @@
 "anycost": ""
 }
 ],
-"repair_note": "Cuts come from the deck's top two stats, Reach (11) and Threats: the weakest bodies that aren't doing much with Miirym. The swaps aim at Cards (3), Survival (2) and Politics.",
+"repair_note": "Dragons stay: three of the four cuts aren't Dragons, so Miirym never copies them. Volcanic Dragon is the exception, a vanilla 4/4 that every other Dragon outclasses. The swaps aim at Cards (3), Survival (2) and Politics.",
 "talk": "Big Dragons and lots of answers, but the deck can run out of cards fast and has no way to keep the table off it. More draw (Cards is 3) and a bit of protection for Miirym would help most."
 },
 "The Last of Us": {
@@ -4013,14 +3974,14 @@
 "anycost": ""
 },
 {
-"card": "Spider-Gwen, Free Spirit",
-"value": 1.0,
-"our_rank": 50,
+"card": "The Clone Saga",
+"value": 0.62,
+"our_rank": 59,
 "of": 63,
 "inclusion": 0.4,
-"read": "good",
-"blend": 0.42,
-"why": "A 2/3 reach that loots when it taps. One of the weaker Spiders, and Consistency is a top stat.",
+"read": "okay",
+"blend": 0.29,
+"why": "A slow saga: surveil, then one copied creature, then a small card bonus. It isn't a Spider, and the deck has faster ways to do all three.",
 "idea": "",
 "swaps": [
 {
@@ -4052,7 +4013,7 @@
 "anycost": ""
 }
 ],
-"repair_note": "Cuts come from Mana (8) and Consistency, this deck's top two stats, and the Spiders stay unless they're truly weak. The swaps aim at Finish (1), Cards (4) and Reach.",
+"repair_note": "Cuts come from Mana (8) and Consistency, this deck's top two stats, and every Spider stays. The swaps aim at Finish (1), Cards (4) and Reach.",
 "talk": "Lots of mana and good Spiders, but Finish is just 1 and Cards is low. It sets up and then can't close or refill. Draw tied to Spiders and a real finisher are the biggest needs."
 },
 "Bumbleflower's Gifts": {
@@ -4544,14 +4505,14 @@
 "Mothman Cometh!": {
 "repair": [
 {
-"card": "Embalmer's Tools",
-"value": 1.1,
-"our_rank": 57,
+"card": "Krosan Restorer",
+"value": 1.0,
+"our_rank": 58,
 "of": 62,
-"inclusion": 0.1,
+"inclusion": 0.2,
 "read": "okay",
-"blend": 0.23,
-"why": "Graveyard abilities cost 1 less, and Zombies can tap to mill one. Mill is already covered by better cards here.",
+"blend": 0.25,
+"why": "A 1/2 that untaps a land (three with threshold). Not a Zombie and doesn't mill: the weakest mana piece in the deck.",
 "idea": "",
 "swaps": [
 {
@@ -4700,7 +4661,7 @@
 "anycost": ""
 }
 ],
-"repair_note": "Cuts come from the deck's top two stats, Threats (11) and Reach, keeping the Zombie and mill core. The swaps aim at Interaction (2), Finish (1) and Politics, and several feed off the mill.",
+"repair_note": "Cuts come from the deck's top two stats, Threats (11) and Reach, keeping the Zombie and mill core. Three of the cuts are Zombies, but they're the deck's weakest ones. The swaps aim at Interaction (2), Finish (1) and Politics, and several feed off the mill.",
 "talk": "Lots of Zombies and mill, but almost no removal (Interaction 2) and little to end the game. It can't stop anyone else's plan. A few cheap answers and a mill payoff that drains would help most."
 },
 "Bruce Banner": {
