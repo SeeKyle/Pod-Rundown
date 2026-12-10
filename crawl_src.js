@@ -269,7 +269,7 @@ Object.assign(TREE7,{
       ['en9',2,'Hard_Hat','⛑️',5,'',{m:{armor:1,dodge:1}},'+{1} armor and +{1}% dodge.'],
       ['en10',3,'Quick_Fuse','⏱️',5,'en7',{ab:'satchel',mul:{cd:-.06}},'Satchel_Charge comes back {6}% sooner.',[{ab:'satchel',add:{kb:40}},'The satchel\'s shove throws zombies much further.']],
       ['en11',3,'Overtime','🕐',5,'en8',{ab:'repair',add:{towerHit:.5}},'Overclock lasts +{0.5}s.',[{ab:'repair',add:{spark:1}},'SPARKS: when Overclock kicks in, zombies within 40px of his buildings get zapped for 2d6 and stunned 0.5s.']],
-      ['en12',3,'Junkyard_Guns','🚗',5,'',{ab:'attach',path:'car',add:{burst:1}},'Car turrets fire +{1} more round a burst.',[{ab:'attach',path:'car',add:{reload:-1.5}},'Car turrets reload 1.5s faster.']],
+      ['en12',3,'Junkyard_Guns','🚗',5,'',{ab:'attach',path:'car',add:{burst:1}},'Car turrets fire +{1} more round a burst.',[{ab:'attach',add:{mechKeep:1}},'MECH MOUNTS: a turret on the Warhound or Brood_Bot lasts 5s longer, and stays on if the robot goes down (it just stops shooting until it\'s back up).']],
       ['en13',4,'Life_Tether','🔗',1,'',{unlock:'syphon'},'Unlocks Life_Tether (a beam of life to a zombie or a friend).'],
       ['en14',4,'Foreman','👷',5,'',{ab:'build',path:'tower',add:{hitAdd:1}},'Watchtowers take +{1} more hit.',[{ab:'build',path:'tower',add:{regen:.01}},'MEDICAL towers heal 2% a second (was 1%).']],
       ['en15',4,'Grenade_Belt','🎒',5,'',{ab:'_ranged',mul:{reload:-.05}},'Grenade launcher reloads {5}% faster.'],
@@ -1929,7 +1929,7 @@ CHAR.robot={name:'Warhound',role:'Flamethrower + Targeted Lazer',combo:0,flatHp:
      (0.12.77) now: starts 50 px in front of the target and sweeps 150 px forward in 1s; 2d4 every 0.25s to everything within 20 px of the tip, with a little ground fire riding along.
      2s reload that only starts once the beam is done. (All in screen px; world = /3.) */
   ranged:{dice:[2,4],flat:0,every:0,range:167,clip:0,reload:0,pellets:1,anim:.45,
-    lazer:{charge:.5,fire:1,min:30,max:167,lead:50/3,travel:50,tick:.35,r:20/3,dice:[1,4],flat:1,reload:4.5,travelS:70,rS:25/3,diceS:[1,4],flatS:3}},   // 0.12.93 (Kyle: way too much DPS): 1d4 every .35s (was 2d4 every .25s), 3.25s between shots, Arc_Surge 2d4   // 0.12.77 (Kyle): starts 50px in front of the target, sweeps 150px in 1s; 2.75s between shots
+    lazer:{charge:.5,fire:1.5,min:30,max:167,lead:12,travel:26,tick:.25,r:4.8,dice:[1,4],flat:2,reload:3.5,travelS:70,rS:25/3,diceS:[1,4],flatS:3}},   // 0.12.93 (Kyle: way too much DPS): 1d4 every .35s (was 2d4 every .25s), 3.25s between shots, Arc_Surge 2d4   // 0.12.77 (Kyle): starts 50px in front of the target, sweeps 150px in 1s; 2.75s between shots
   acc:10,walkPenalty:8,crit:.08,critMul:1.8,luck:10,xp:0,run:1/* 0.12.38 (Kyle): the Warhound only walks */,turn:.3,enMax:100,enRegen:4.6,
   abilities:[
     // Arc_Surge (0.12.67, now activated): IF the lazer is up (or 3+ enemies are in lazer range) THEN 30 energy, 15s CD, 8s:
@@ -1984,7 +1984,7 @@ CHAR.eng={name:'Engineer',role:'Wrench + Grenade_Launcher',combo:0,flatHp:0,stam
       barrier:{cd:14.5,T:3,hp:80,depth:9,acc:8,behind:40}},
     // Repair: no cooldown, slow: fixes buildings (6 HP/s, or 1 tower hit every 1.5s, up to 2 per repair) and the Warhound (2% a second). Pauses his other cooldowns.
     {id:'repair',name:'Overclock',en:45,cd:16.5,bld:.5,mech:1,towerHit:6,towerMax:.25},   /* 0.12.429 (Kyle): repairing moved to every Builder's hidden Tinker; this is Overclock now (bld = turret/nest fire rate, towerMax = allies' attack speed, towerHit = seconds, mech = noise-maker reach) */
-    {id:'attach',name:'Attach_Turret',en:35,cd:11,charges:3,T:2,   /* 0.12.756 (Kyle): 35 energy; every turret fires a quick, wild 5-round burst every 2s, 1d3 a bullet (0.12.759: shots in the burst 20% slower) */
+    {id:'attach',name:'Attach_Turret',en:35,cd:11,charges:3,T:2,mechKeep:0,   /* 0.12.756 (Kyle): 35 energy; every turret fires a quick, wild 5-round burst every 2s, 1d3 a bullet (0.12.759: shots in the burst 20% slower) */
       car:{range:180,   /* 0.12.424 (Kyle): +25% */burst:5,gap:.096,reload:1.616,dice:[1,3],hit:.35,wild:1},
       tow:{range:165,burst:5,gap:.096,reload:1.616,dice:[1,3],hit:.35,wild:1}},
     // Satchel_Charge: tosses a satchel that never goes off by itself; he sets it off when it's worth it (3+ zombies on it, or something big).
@@ -3053,7 +3053,7 @@ class Game{
     /* 0.12.676 (Kyle) EVERYONE CAN MISS. Shots roll the shoot boxes (accuracy). Every other hit from a hero, pet or summon (melee swings,
        magic, blasts, Talon, Snappy!, dogs...) has a flat chance to miss (Kyle): melee swings, physical abilities and pets/summons 28%, magic and blasts 35%. Hit chance grows +1% a
        point over 6 of DEX (was AGI) for the melee side and FOC for the magic side (melee lands at most 97%, magic 95%). Bleeds, burns and other ticks never miss. */
-    if(!opt.ranged&&!opt.dot&&!opt.raw&&!opt._gp&&!opt._fx6&&!opt.dw&&!opt.fr&&src&&!this.demo){let o=src,nn=0;while(o&&o.owner&&!o.base&&nn++<4)o=o.owner;
+    if(!opt.ranged&&!opt.dot&&!opt.tick&&!opt.raw&&!opt._gp&&!opt._fx6&&!opt.dw&&!opt.fr&&src&&!this.demo){   /* 0.12.763: a beam or stream's ticks never miss either */let o=src,nn=0;while(o&&o.owner&&!o.base&&nn++<4)o=o.owner;
       if(o&&o.base&&o.key){const nk=Object.keys(opt).length,mg=!(src!==o)&&(opt.magic||(o.abMagic&&nk>0)||opt.blast),st=mg?'FOC':'DEX',dx=Math.max(0,((o.st6&&o.st6[st])||6)-6)*.01;
         const land=mg?Math.min(.95,.65+dx):Math.min(.97,.72+dx);
         if(this.rng()>land){if(!opt.quiet&&this.rng()<.5)this.text(e.x,(e.y||e.gy||this.G)-30,'miss','#9aa');this.failAct(src);return 0;}}}
@@ -4011,7 +4011,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
     if(W.k==='tower'){const A=BU.tower;const b={bld:1,k:'tower',floors:[W.kind],x:W.x,gy:W.gy,A,owner:h,t:0,occ:[null,null,null],tur:[],life:TOWER_LIFE[0],lifeMax:TOWER_LIFE[0]};b.max=this.towerHitsMax(b);b.hp=b.max;B.push(b);this.text(W.x,W.gy-40,KN[W.kind]+' TOWER','#ffd23f');}
     else if(W.k==='floor'){const T=W.tgt;if(T&&T.hp>0&&T.floors.length<3&&!T.floors.includes(W.kind)){T.floors.push(W.kind);T.life=T.lifeMax=TOWER_LIFE[T.floors.length-1];const m=this.towerHitsMax(T);T.hp+=m-T.max;T.max=m;this.text(T.x,T.gy-30*T.floors.length-20,'+'+KN[W.kind]+' FLOOR','#ffd23f');}}
     else if(W.k==='barrier'){const A=BU.barrier;B.push({bld:1,k:'barrier',x:W.x,gy:W.gy,hp:A.hp,max:A.hp,A,owner:h,t:0});}
-    else if(W.k==='turret'&&AT){if(W.mech){const M=W.mech,O=MECH_TUR[M.key];if(O&&M.alive&&!B.some(b=>b.k==='turret'&&b.mech===M&&b.hp>0)){B.push({bld:1,k:'turret',mech:M,ox:O.ox,oy:O.oy,x:this.heroX(M),gy:M.gy||this.G,hp:1,max:1,A:AT.tow,owner:h,t:0,rl:0,shots:0,sT:0,face:M.face||1});this.text(this.heroX(M),(M.gy||this.G)-40,'TURRET MOUNTED','#ffcc33');}}
+    else if(W.k==='turret'&&AT){if(W.mech){const M=W.mech,O=MECH_TUR[M.key];if(O&&M.alive&&!B.some(b=>b.k==='turret'&&b.mech===M&&b.hp>0)){B.push({bld:1,k:'turret',mech:M,keep:!!AT.mechKeep,life:30+(AT.mechKeep?5:0),ox:O.ox,oy:O.oy,x:this.heroX(M),gy:M.gy||this.G,hp:1,max:1,A:AT.tow,owner:h,t:0,rl:0,shots:0,sT:0,face:M.face||1});this.text(this.heroX(M),(M.gy||this.G)-40,'TURRET MOUNTED','#ffcc33');}}
       else if(W.car){const car=W.car;if(this.obst.includes(car)&&!car.turret){car.turret=1;B.push({bld:1,k:'turret',car,x:car.x,gy:LANES[Math.max(...car.lanes)],hp:40,max:40,A:AT.car,owner:h,t:0,rl:0,shots:0,sT:0,face:-1});}}
       else if(W.tower){const T=W.tower;if(T.hp>0&&W.fl<T.floors.length&&!T.tur.some(q=>q.fl===W.fl&&q.side===W.side)){const q={bld:1,k:'turret',tower:T,fl:W.fl,side:W.side,x:T.x+W.side*11,gy:T.gy,hp:1,max:1,A:AT.tow,owner:h,t:0,rl:0,shots:0,sT:0,face:W.side};T.tur.push(q);B.push(q);}}}}
   bldBlock(e,dt){for(const b of this.blds){if(b.hp<=0)continue;const ey=e.gy!=null?e.gy:this.G;
@@ -4103,8 +4103,8 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(b.k==='barrier'&&b.hp>0){if(b.life==null){b.life=HESCO_LIFE;b.lifeMax=HESCO_LIFE;}if(b.keepT>0)b.keepT-=dt;else{b.life-=dt;if(b.life<=0)b.hp=0;}}   /* 0.12.399 (Kyle): HESCO cells wear out, 10% of max life a second */
       if(b.k==='tower'&&b.hp>0&&b.life!=null){b.life-=dt;if(b.life<=0)b.hp=0;}   /* 0.12.399 (Kyle): towers only stand for a while */
       if(b.k==='turret'&&b.tower){const T=b.tower;b.x=T.x+b.side*11;b.gy=T.gy;if(T.hp<=0||T.gone)b.hp=0;}
-      if(b.k==='turret'&&b.mech){const M=b.mech;if(!M.alive||b.t>=30){if(b.hp>0&&M.alive)this.text(this.heroX(M),(M.gy||this.G)-40,'TURRET FELL OFF','#c8ccd4');b.hp=0;b.gone=1;}else{const d=(M.face||1)>0?1:-1;b.x=this.heroX(M)+d*b.ox;b.gy=M.gy||this.G;b.lift=(M.leapH||0)*1.2*UNIT_SCALE;b.face=d;}}   /* 0.12.760: rides on the robot; falls off after 30s (0.12.761) or if it goes down */
-      if(b.tuneT>0)b.tuneT-=dt;if(b.k==='turret'&&b.hp>0){const A=b.A,tu=b.tuneT>0?1+b.tuneB:1;if(b.rl>0)b.rl-=dt*tu;else{b.sT-=dt*(this.overT>0?1+(this.overB||0):1)*tu;if(b.sT<=0){
+      if(b.k==='turret'&&b.mech){const M=b.mech;if((!M.alive&&!b.keep)||b.t>=(b.life||30)){if(b.hp>0&&M.alive)this.text(this.heroX(M),(M.gy||this.G)-40,'TURRET FELL OFF','#c8ccd4');b.hp=0;b.gone=1;}else if(!M.alive){b.x=M.x;b.gy=M.gy||this.G;b.lift=0;}else{const d=(M.face||1)>0?1:-1;b.x=this.heroX(M)+d*b.ox;b.gy=M.gy||this.G;b.lift=(M.leapH||0)*1.2*UNIT_SCALE;b.face=d;}}   /* 0.12.760: rides on the robot; falls off after 30s (0.12.761) or if it goes down */
+      if(b.tuneT>0)b.tuneT-=dt;if(b.k==='turret'&&b.hp>0&&!(b.mech&&!b.mech.alive)){   /* a robot turret just stops shooting while its robot is down (Mech_Mounts) */const A=b.A,tu=b.tuneT>0?1+b.tuneB:1;if(b.rl>0)b.rl-=dt*tu;else{b.sT-=dt*(this.overT>0?1+(this.overB||0):1)*tu;if(b.sT<=0){
           /* 0.12.326 tower turrets only cover their own side (straight down out to level) and get their floor's range bonus */
           const rng=A.range*(b.tower?1+(b.tower.A.range[b.fl]||0):1)*(b.tuneT>0?1+b.tuneB:1),my=this.turretY(b);
           const T=this.enemies.filter(e=>!e.dead&&(b.tower?Math.sign(e.x-b.x)===b.side||Math.abs(e.x-b.x)<3:b.mech?(Math.sign(e.x-b.x)===(b.face||1)||Math.abs(e.x-b.x)<3):e.x>b.x-20)&&Math.abs(e.x-b.x)<rng).sort((p,q)=>Math.abs(p.x-b.x)-Math.abs(q.x-b.x))[0];
@@ -4206,10 +4206,10 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     h.fuelIdle=0;const dir=mt.x>=h.x?1:-1;h.face=dir;if(this.t-(h.flLast||-9)>1){h.flN=(h.flN||0)+1;h.flRun=0;if(h.flN%3===0&&r('w11')){this.r7Napalm(h);h.flRun=0;}}else{h.flRun=(h.flRun||0)+dt;if(h.flRun>=3&&r('w11')){h.flRun=0;this.r7Napalm(h);}}h.flLast=this.t;   /* 0.12.683 (Kyle): every 3rd time he opens up, or every 3s of nonstop fire */h.flaming=.2;   /* a new stream = he'd stopped for 1s+ */h.fuel-=Math.max(5,F.drain-2*r('w16'))*dt;
     const spd=1+((h.meleeSpd||1)-1)/2+(h.odB||0)/2;const tick=F.tick/(spd*(1+.1*r('w8')));h.flT=(h.flT||0)+dt;
     if((h.flFx||0)<=0){h.flFx=.12;this.fx.push({k:'flame',x:h.x+dir*12,gy:h.gy!=null?h.gy:this.G,dir,len:FL.len,w0:FL.w0,w1:FL.w1,t:0,life:.3,raw:1,src:h});if(this.rng()<.3)this.ev('whoosh',{});}h.flFx-=dt;
-    while(h.flT>=tick){h.flT-=tick;this.basicEn(h,tick,1,.5);const gy=h.gy!=null?h.gy:this.G,x0=h.x+dir*12,RL=FL.len*1.2,mul=(h.atk/h.base.atk)*h.rangedDmg*(h.cryDmg||1);
-      const inCone=(x,y)=>{const d=(x-x0)*dir;if(d<-2||d>RL)return false;return Math.abs(y-gy)<=FL.w0+(FL.w1-FL.w0)*Math.max(0,d)/RL;};
+    while(h.flT>=tick){h.flT-=tick;this.basicEn(h,tick,1,.5);const gy=h.gy!=null?h.gy:this.G,x0=this.heroX(h)+dir*12,RL=FL.len*1.2,mul=(h.atk/h.base.atk)*h.rangedDmg*(h.cryDmg||1);
+      const inCone=(x,y)=>{const d=(x-x0)*dir;if(d<-14||d>RL)return false;return Math.abs(y-gy)<=FL.w0+(FL.w1-FL.w0)*Math.max(0,d)/RL;};   /* 0.12.763 fix: the cone starts at his body, so zombies right up on him burn too (it used to start 12px out and miss them) */
       if((this.pools&&this.pools.length)||(this.barrels&&this.barrels.length))this.igniteAt(h.x+dir*FL.len/2,gy,FL.len/2+6,FL.w1*.8);
-      for(const e of this.enemies){if(e.dead||e.fly)continue;const ey=e.gy!=null?e.gy:this.G;if(!(inCone(e.x,ey)||(e.boss&&Math.abs(e.x-x0)<FL.len+e.w&&Math.sign(e.x-x0)===dir)))continue;this.hitEnemy(e,this.rollDice(F.dice)*mul,h,{sure:1,fire:1,quiet:1});}
+      for(const e of this.enemies){if(e.dead||e.fly)continue;const ey=e.gy!=null?e.gy:this.G;if(!(inCone(e.x,ey)||(e.boss&&Math.abs(e.x-x0)<FL.len+e.w&&Math.sign(e.x-x0)===dir)))continue;this.hitEnemy(e,this.rollDice(F.dice)*mul,h,{sure:1,fire:1,quiet:1,tick:1});}
       if(this.hardcore)for(const o of this.alive()){if(o===h||o.pet&&o.owner===h)continue;if(inCone(this.heroX(o),o.gy||this.G))this.hurtHero(o,this.rollDice(F.dice),null);}}
     if(h.fuel<=0){h.fuel=0;h.fuelR=r('w6')>=5?5:F.reload;h.fuelRT=h.fuelR;this.text(this.heroX(h),(h.gy||this.G)-50,'RELOADING FUEL','#9aa8b8');}
     return true;}
@@ -4304,10 +4304,10 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
   robotLazer(h,dt,LZ){const L=h.lz;L.t+=dt;h.pauseT=Math.max(h.pauseT||0,.05);h.moving=false;h.face=L.dir;const S=h.surgeT>0;L.tx-=(this.scroll||0)*dt;
     if(L.t<LZ.charge){if(L.tg&&!L.tg.dead){L.tx=L.tg.x-L.dir*LZ.lead;L.gy=L.tg.gy!=null?L.tg.gy:this.G;}return;}
     if(!L.fired){L.fired=1;this.ev('lazer',{d:LZ.fire});this.basicEn(h,3,1);}   /* 0.12.129 (Kyle): a proper bzzzz for the lazer */
-    const q7=h.t7r||(()=>0);L.tx+=L.dir*((S?LZ.travelS:LZ.travel)+20/3*q7('w14'))/LZ.fire*dt;   /* 0.12.77: a smooth fast sweep */if(this.pools&&this.pools.length)this.igniteAt(L.tx,L.gy,6);   /* 0.12.216 the lazer lights oil */
-    L.dt+=dt;if(L.dt>=LZ.tick||L.first==null){L.first=1;if(L.dt>=LZ.tick)L.dt-=LZ.tick;else L.dt=0;const r=(S?LZ.rS:LZ.r)+5/3*q7('w3'),dice=S?LZ.diceS:LZ.dice,mul=(h.atk/h.base.atk)*h.rangedDmg*(h.cryDmg||1)*(h.aerialT>0?1+.1*q7('u_aer2'):1),dzM=q7('w14')>=3?Math.max(4,r*.75)+(LANES[1]-LANES[0])*1.1:Math.max(4,r*.75);L.puff=1;L.r7=r;L.deep=q7('w14')>=3;
+    const q7=h.t7r||(()=>0);const trav=(S?LZ.travelS:LZ.travel)+20/3*q7('w14');L.tx+=L.dir*trav/LZ.fire*dt;   /* 0.12.763 (Kyle): the tip sweeps the ground slowly: just big and slow enough to tick twice on a zombie standing still, usually once on one walking into it */   /* 0.12.77: a smooth fast sweep */if(this.pools&&this.pools.length)this.igniteAt(L.tx,L.gy,6);   /* 0.12.216 the lazer lights oil */
+    L.dt+=dt;if(L.dt>=LZ.tick||L.first==null){L.first=1;if(L.dt>=LZ.tick)L.dt-=LZ.tick;else L.dt=0;const r=(S?LZ.rS:LZ.r)+.5*q7('w3'),dice=S?LZ.diceS:LZ.dice,mul=(h.atk/h.base.atk)*h.rangedDmg*(h.cryDmg||1)*(h.aerialT>0?1+.1*q7('u_aer2'):1),dzM=q7('w14')>=3?Math.max(4,r*.75)+(LANES[1]-LANES[0])*1.1:Math.max(4,r*.75);L.puff=1;L.r7=r;L.deep=q7('w14')>=3;
       for(const e of this.enemies){if(e.dead)continue;const dx=Math.abs(e.x-L.tx)-(e.boss?e.w*.5:0),dz=e.fly?0:Math.abs((e.gy!=null?e.gy:this.G)-L.gy);if(dx>r||dz>dzM)continue;
-        this.hitEnemy(e,(this.rollDice(dice)+(S?(LZ.flatS||0):(LZ.flat||0))+(h.flatRanged||0))*mul,h,{sure:1});   /* 0.12.245 (Kyle): basic lazer 1d4+1 */if(S&&!e.dead)e.fb={T:(h.base.char.abilities.find(a=>a.id==='surge')||{}).burn||2,tick:e.fb?e.fb.tick:.2,src:h,mul};}
+        this.hitEnemy(e,(this.rollDice(dice)+(S?(LZ.flatS||0):(LZ.flat||0))+(h.flatRanged||0))*mul,h,{sure:1,tick:1});   /* 0.12.245 (Kyle): basic lazer 1d4+1 */if(S&&!e.dead)e.fb={T:(h.base.char.abilities.find(a=>a.id==='surge')||{}).burn||2,tick:e.fb?e.fb.tick:.2,src:h,mul};}
       if(this.hardcore)for(const o of this.alive()){if(Math.abs(this.heroX(o)-L.tx)<=r&&Math.abs((o.gy||this.G)-L.gy)<=Math.max(4,r*.75)){this.hurtHero(o,this.rollDice(dice)*.8,null);const S8=this.st8(h);S8.ff=(S8.ff||0)+1;}}}
     if(L.t>=LZ.charge+LZ.fire||L.tx<-4||L.tx>this.W+6){h.lz=null;h.lzReload=LZ.reload;}}
   /* Tactical_Retreat: an arc on the jetpack back to ~100 screen px from the left edge, then a slow landing. Same flight time from anywhere. */
@@ -6647,11 +6647,11 @@ function newSlot(player){const heroes={};for(const h of DATA.heroes)heroes[h.key
 /* 0.12.103 (Kyle: average hero damage in stage 1 about 300, healer and utility heroes lower). Scales ALL of a hero's damage: basic attacks, abilities and anything he summons or builds. */
 /* 0.12.676 (Kyle: early stages too brutal): the first stages go easy on life and damage, ramping to normal by stage 12 */
 function EARLY_EASE(n){n=n||1;return n>=12?1:EASE0+(1-EASE0)*(n-1)/11;}let EASE0=.6;
-function stageHpM(n){n=n||1;return Math.pow(1.03,n-1)*Math.pow(1.03,Math.floor(n/5));}   /* 0.12.674 (Kyle): +3% a stage and +3% more every 5th (was 2% / 2%) */   /* 0.12.415 (Kyle) */
+function stageHpM(n){n=n||1;return Math.pow(1.045,n-1)*Math.pow(1.03,Math.floor(n/5));}   /* 0.12.763 (Kyle): +4.5% a stage (was 3%), still +3% more every 5th */   /* 0.12.674 (Kyle): +3% a stage and +3% more every 5th (was 2% / 2%) */   /* 0.12.415 (Kyle) */
 const STAGE_FLAT=n=>Math.floor((n||1)/10);
 const MECH_TUR={robot:{ox:-3,oy:22},broodbot:{ox:-3.5,oy:11.75}};   /* 0.12.760 (Kyle): where the Engineer bolts a turret onto the Warhound (upper back) and the Brood_Bot (back of the hull) */
 const TOWER_CD=13;   /* 0.12.752 (Kyle): +4s, he was building them slightly too often early */   /* 0.12.499 (Kyle) balance: Engineer top-2 nerf (0.12.496: 8s, before that 10s) */   /* 0.12.456 (Kyle): the Engineer builds towers far more often */   /* 0.12.424 (Kyle): shared between all three towers */
-const ZOMBIE_HP_ADD=5;const ENEMY_DMG=1.4;const ENEMY_HP=.75;   /* 0.12.674 (Kyle: early stages too brutal): every enemy starts at 75% life, but grows faster per stage; even at stage ~25, tougher after */   /* 0.12.388 (Kyle): every enemy is 100% of its base life at stage 1 (was .54) */   /* 0.12.104: .63 -> .52 with the bigger waves, to hold ~300 */   /* every enemy's HP; heroes hit for about .76 of before on average, so time-to-kill stays about the same and the numbers land near 300 */
+const ZOMBIE_HP_ADD=0;   /* 0.12.763 (Kyle): every enemy -5 life at base (was +5) */const ENEMY_DMG=1.4;const ENEMY_HP=.75;   /* 0.12.674 (Kyle: early stages too brutal): every enemy starts at 75% life, but grows faster per stage; even at stage ~25, tougher after */   /* 0.12.388 (Kyle): every enemy is 100% of its base life at stage 1 (was .54) */   /* 0.12.104: .63 -> .52 with the bigger waves, to hold ~300 */   /* every enemy's HP; heroes hit for about .76 of before on average, so time-to-kill stays about the same and the numbers land near 300 */
 /* 0.12.676: Painter, Gambler and Falconer -14%, Bub -10% (they ran away with early stages) */
 function tuneAt(T,lv){const q=Math.max(0,Math.min(1,(lv-5)/30))*(T.length-1),i=Math.min(T.length-2,Math.floor(q));return T[i]+(T[i+1]-T[i])*(q-i);}   /* values at hero level 5 .. 35, evenly spaced */
 const HERO_TUNE={painter:[.42,.46,.55],gambler:[.88,.76,.7],falconer:[.9,.95,1],teeg:[1,1,.66]};   /* 0.12.679 (Kyle): the 5 newest heroes brought down into the same range as the 5 first heroes (sim, early/mid/late) */
@@ -8222,7 +8222,7 @@ function t7Txt(k,id,cur){const D=TREE7[k];const n=t7Node(k,id);if(!n)return '';c
   const T={
   w1:()=>`All missiles (Missile_Barrage and Primary_Directive) blast +${s(10,'%')} wider.`+F('+1 die on every missile\'s damage.'),
   w2:()=>`Missile_Barrage lands tighter: its fall spread shrinks by ${s(20,'%')}.`,
-  w3:()=>`Targeted_Laser's burn spot is +${s(5)} px wider.`+F('Targeted_Laser recharges 25% faster.'),
+  w3:()=>`Targeted_Laser's burn spot is +${s(1.5)} px wider.`+F('Targeted_Laser recharges 25% faster.'),
   w4:()=>`Unlocks the active Primary_Directive: Tactical_Retreat (free, under 30% life he jets back out) or Carpet_Bomb (55 energy, he jets forward and drops 6 missiles). One shared cooldown.`,
   w5:()=>`Nano-Tech_Repair_Bots heal ${tot(5,1,'%')} of max life a second (base 5%).`,
   w6:()=>`The fuel canister holds +${s(10)} fuel.`+F('Reloading the canister takes 5s instead of 7s.'),
