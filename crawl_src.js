@@ -703,17 +703,35 @@ Object.assign(ROBOT_SKILL,SK7);
 /* upgrades for skill picks that are the hero's own (older) abilities: they change that ability's numbers */
 const UPA=(sk,id,name,icon,max,fx,d)=>[id,name,icon,max,Object.assign({ab:sk},fx),d];
 Object.assign(TREE7,{
-  archer:{start:['rapid','pin','wind'],
+  archer:{start:['rapid','pin','wind'],   /* 0.12.733 rebuilt the Warhound way: every talent works her own kit */
     talents:[
-      ['ar1',0,'Yew_Bow','🏹',5,'',{m:{rangedDmg:6}},'Arrows +{6}% damage.'],['ar2',0,'Light_Step','🪶',5,'',{m:{dodge:2}},'+{2}% dodge.'],['ar3',0,'Steady_Aim','🎯',3,'',{m:{acc:2}},'+{2} accuracy.'],
-      ['ar4',1,'Arrow_Rain','🌧️',1,'',{unlock:'rain'},'Unlocks Arrow_Rain.'],['ar5',1,'Deep_Pin','📌',5,'',{ab:'pin',add:{root:.25}},'Pinning_Shot roots +{0.25}s longer.'],['ar6',1,'Quick_Nock','⚡',3,'',{ab:'rapid',mul:{cd:-.06}},'One Nocked cooldown {6}% shorter.'],
-      ['ar7',2,'Downpour','💧',3,'ar4',{ab:'rain',add:{count:2}},'Arrow_Rain drops +{2} more arrows.'],['ar8',2,'Read_the_Wind','🍃',5,'',{ab:'wind',add:{acc:2}},'Wind_Reading +{2} more accuracy.'],['ar9',2,'Marked','🎯',5,'',{ab:'pin',add:{amp:.03}},'Pinned zombies take +{3}% more.'],
-      ['ar10',3,'Blow_Gun','🎋',1,'',{unlock:'blowgun'},'Unlocks Blow_Gun.'],['ar11',3,'Bow_Strike','🥋',5,'',{m:{meleeDmg:4,dodge:1}},'Bow strikes +{4}% damage and +{1}% dodge.'],['ar12',3,'Eagle_Eye','👁️',5,'',{m:{crit:1}},'+{1}% crit.'],
-      ['ar13',4,'Poison_Darts','☠️',3,'ar10',{ab:'blowgun',mul:{cd:-.08}},'Blow_Gun cooldown {8}% shorter.'],['ar14',4,'Far_Sight','🔭',5,'ar8',{ab:'wind',add:{critMul:.05}},'Wind_Reading crits +{5}% harder.'],['ar15',4,'Swift_Feet','👟',5,'',{m:{move:4}},'+{4}% move speed.'],
-      ['ar16',5,'Calm_Breath','🌬️',5,'',{m:{enRegen:.25}},'+{0.25} energy a second.'],['ar17',5,'Quick_Draw','🏹',5,'',{m:{rangedSpd:5}},'Shoots {5}% faster.'],['ar18',5,'Monsoon','⛈️',5,'ar7',{ab:'rain',mul:{cd:-.06}},'Arrow_Rain cooldown {6}% shorter.']],
+      ['ar1',0,'Yew_Bow','🏹',5,'',{m:{rangedDmg:7}},'Arrows +{7}% damage.',[{ab:'_ranged',face:2},'Heavy arrows: longbow dice +2 sides.']],
+      ['ar2',0,'Light_Step','🪶',5,'',{m:{dodge:1,move:2}},'+{1}% dodge and +{2}% move speed.'],
+      ['ar3',0,'Steady_Aim','🎯',3,'',{ab:'wind',add:{acc:3}},'Wind_Reading +{3} more accuracy.',[{ab:'wind',add:{far:-20}},'Reads the wind sooner: it kicks in 60px closer.']],
+      ['ar4',1,'Arrow_Rain','🌧️',1,'',{unlock:'rain'},'Unlocks Arrow_Rain (16 arrows fall on the thickest pack).'],
+      ['ar5',1,'Deep_Pin','📌',5,'',{ab:'pin',add:{root:.25}},'Pinning_Shot roots +{0.25}s longer.',[{ab:'pin',add:{bleed:1}},'Barbed: pinned zombies bleed 6 over 3s.']],
+      ['ar6',1,'Quick_Nock','⚡',5,'',{ab:'rapid',mul:{cd:-.06}},'One Nocked comes back {6}% sooner.',[{ab:'rapid',add:{shots:1}},'Two in hand, one in the teeth: 4 arrows in a row.']],
+      ['ar7',2,'Downpour','💧',3,'ar4',{ab:'rain',add:{count:2}},'Arrow_Rain drops +{2} more arrows.',[{ab:'rain',add:{hail:1}},'Hailstorm: every arrow slows its zombie 30% for 1s.']],
+      ['ar8',2,'Read_the_Wind','🍃',5,'',{ab:'wind',add:{critMul:.05}},'Wind_Reading crits +{5}% harder.'],
+      ['ar9',2,'Marked','🎯',5,'',{ab:'pin',add:{amp:.03}},'Pinned zombies take +{3}% more.',[{ab:'pin',add:{mark:2}},'The mark lasts 2s longer.']],
+      ['ar10',3,'Monsoon','⛈️',5,'ar7',{ab:'rain',mul:{cd:-.06}},'Arrow_Rain comes back {6}% sooner.',[{ab:'rain',add:{spread:12}},'Wide storm: the arrows spread 36px wider.']],
+      ['ar11',3,'Blow_Gun','🎋',1,'',{unlock:'blowgun'},'Unlocks Blow_Gun (a poison dart that stacks poison).'],
+      ['ar12',3,'Eagle_Eye','👁️',5,'',{m:{crit:1,acc:1}},'+{1}% crit and +{1} accuracy.'],
+      ['ar13',4,'Quick_Draw','🏹',5,'',{m:{rangedSpd:4}},'Shoots {4}% faster.'],
+      ['ar14',4,'Poison_Darts','☠️',3,'ar11',{ab:'blowgun',mul:{cd:-.08}},'Blow_Gun comes back {8}% sooner.',[{ab:'blowgun',face:2},'Stronger brew: poison dice +2 sides.']],
+      ['ar15',4,'Bow_Strike','🥋',5,'',{m:{meleeDmg:4,kbRes:3}},'Bow strikes +{4}% damage and +{3}% knockback resistance.'],
+      ['ar16',5,'Far_Sight','🔭',5,'',{ab:'pin',mul:{cd:-.05}},'Pinning_Shot comes back {5}% sooner.',[{ab:'pin',add:{range:40}},'Long shot: she pins from 120px further.']],
+      ['ar17',5,'Long_Darts','🎯',3,'ar14',{ab:'blowgun',add:{range:10}},'Blow_Gun reaches +{30}px further.'],
+      ['ar18',5,'Calm_Breath','🌬️',5,'',{m:{enRegen:.25}},'+{0.25} energy a second.']],
     skills:[{at:10,opts:['ar_volley','ar_step','ar_mark']},{at:25,opts:['ar_heart','ar_spirit','ar_storm']}],ult:{at:30,opts:['ar_thousand','ar_dragon']},
-    ups:upsStd({ar_volley:['Long_Volley','Bodkin_Points'],ar_step:['Long_Step','Evasion'],ar_mark:['Long_Hunt','Deep_Mark'],ar_heart:['Long_Shot','Broadhead'],ar_spirit:['Long_Spirit','Ghost_Feathers'],ar_storm:['Long_Storm','Wide_Storm'],
-      ar_thousand:['Endless_Sky','Steel_Tips','Wide_Sky','Quick_Quiver'],ar_dragon:['Long_Dragon','Dragon_Fire','Big_Dragon','Dragon_Breath']}),
+    ups:{ar_volley:[['u_arv1','Long_Volley','🏹',5,{sk:'ar_volley',add:{T:.5}},'Volley rains +{0.5}s longer.',[{sk:'ar_volley',add:{slow:.3}},'Pinned in place: Volley slows everything under it 30%.']],['u_arv2','Bodkin_Points','🔩',3,{sk:'ar_volley',add:{hits:.15}},'Volley hits {15}% harder.']],
+      ar_step:[['u_ars1','Long_Step','💨',5,{sk:'ar_step',add:{T:.5}},'Back_Step lasts +{0.5}s.',[{sk:'ar_step',add:{'st.sp':.15}},'Shoot and scoot: +15% attack speed while it lasts.']],['u_ars2','Evasion','🪶',3,{sk:'ar_step',add:{dr:.05}},'Back_Step blocks {5}% more.']],
+      ar_mark:[['u_arm1','Long_Hunt','🎯',5,{sk:'ar_mark',add:{T:1}},'Hunters_Mark lasts +{1}s.',[{sk:'ar_mark',add:{range:80}},'Eagle eyes: she marks from 80px further.']],['u_arm2','Deep_Mark','🩸',3,{sk:'ar_mark',add:{amp:.05}},'Hunters_Mark +{5}% more damage taken.']],
+      ar_heart:[['u_arh1','Long_Shot','💘',5,{sk:'ar_heart',add:{len:20}},'Heart_Seeker flies +{20}px further.',[{sk:'ar_heart',add:{stun:.5}},'Heartstopper: everything it hits is stunned 0.5s.']],['u_arh2','Broadhead','🔪',3,{sk:'ar_heart',add:{hits:.15}},'Heart_Seeker hits {15}% harder.']],
+      ar_spirit:[['u_arp1','Long_Spirit','✨',5,{sk:'ar_spirit',add:{T:1}},'Spirit_Arrows lasts +{1}s.',[{sk:'ar_spirit',add:{'st.mv':.15}},'Spirit stride: +15% move speed while it lasts.']],['u_arp2','Ghost_Feathers','👻',3,{sk:'ar_spirit',add:{'st.cr':3}},'Spirit_Arrows +{3}% more crit.']],
+      ar_storm:[['u_art1','Long_Storm','🌧️',5,{sk:'ar_storm',add:{T:.5}},'Arrow_Storm lasts +{0.5}s.',[{sk:'ar_storm',add:{r:15}},'Wide storm: it covers 15px more.']],['u_art2','Sleet','❄️',3,{sk:'ar_storm',add:{slow:.1}},'Arrow_Storm slows {10}% more.']],
+      ar_thousand:[['u_arx1','Endless_Sky','🌌',5,{sk:'ar_thousand',add:{T:.5}},'Thousand_Arrows lasts +{0.5}s.',[{sk:'ar_thousand',add:{slow:.4}},'Grounded: everything under it is slowed 40%.']],['u_arx2','Steel_Tips','🔩',5,{sk:'ar_thousand',add:{hits:.06}},'Thousand_Arrows hits {6}% harder.'],['u_arx3','Wide_Sky','↔️',3,{sk:'ar_thousand',add:{r:10}},'Thousand_Arrows covers +{10}px more.'],['u_arx4','Quick_Quiver','♻️',3,{sk:'ar_thousand',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
+      ar_dragon:[['u_ard1','Long_Dragon','🐉',5,{sk:'ar_dragon',add:{len:20}},'Dragon_Arrow flies +{20}px further.',[{sk:'ar_dragon',add:{kb:20}},'Dragon wind: it throws every zombie it hits back.']],['u_ard2','Dragon_Fire','🔥',5,{sk:'ar_dragon',add:{hits:.06}},'Dragon_Arrow hits {6}% harder.'],['u_ard3','Big_Dragon','🐲',3,{sk:'ar_dragon',add:{w:4}},'Dragon_Arrow hits zombies +{4}px off her lane.'],['u_ard4','Dragon_Breath','♻️',3,{sk:'ar_dragon',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
     nudge:NUDGE7(['Close_Quarters','🥋','more of a Slasher: she fights close with bow strikes'],['Long_Range','🏹','more of a Shooter: she keeps her distance'],['Hunter','🐂','more Reckless: she pushes forward'],['Patient','🧱','more Careful: she waits for clean shots']),perk:20},
   falconer:{start:['talon','dive','pbolt'],
     talents:[
@@ -876,7 +894,7 @@ const FB7={
   /* Knight: his bonuses live in his tree now (0.12.718) */
   /* Soldier: his bonuses live in his tree now (0.12.732) */
   /* Lumber_Jack: his bonuses live in his tree now */
-  /* Yumi_Archer */ ar1:[{m:{critMul:15}},'Crits +15% harder.'],ar5:[{ab:'pin',mul:{cd:-.15}},'Pinning_Shot cooldown 15% shorter.'],ar8:[{ab:'wind',add:{far:-20}},'Wind_Reading kicks in 20px closer.'],ar9:[{ab:'pin',add:{mark:2}},'Pin marks last 2s longer.'],ar12:[{m:{acc:5}},'+5 accuracy.'],ar17:[{ab:'rapid',add:{shots:1}},'One Nocked fires 1 more arrow.'],ar18:[{ab:'rain',face:2},'Arrow_Rain dice +2 sides.'],
+  /* Yumi_Archer: her bonuses live in her tree now (0.12.733) */
   /* Falconer */ fa1:[{m:{critMul:15}},'Crits +15% harder.'],fa2:[{ab:'talon',face:2},'Talon dice +2 sides.'],fa5:[{ab:'dive',add:{n:1}},'Talon_Dive hits 1 more zombie.'],fa8:[{ab:'dive',face:2},'Talon_Dive dice +2 sides.'],fa9:[{ab:'pbolt',face:2},'Piercing_Bolt dice +2 sides.'],fa11:[{ab:'talon',add:{mark:.05}},'Talon marks for 5% more.'],fa18:[{m:{critMul:15}},'Crits +15% harder again.'],
   /* The_Gambler */ gb1:[{m:{critMul:15}},'Crits +15% harder.'],gb2:[{m:{dodge:5}},'+5% dodge.'],gb5:[{ab:'slots',face:2},'One-Armed_Bandit dice +2 sides.'],gb8:[{m:{crit:3}},'+3% crit.'],gb9:[{ab:'slots',mul:{r:.15}},'One-Armed_Bandit 15% wider.'],gb13:[{ab:'coinflip',face:2},'Double_or_Nothing dice +2 sides.'],gb18:[{m:{crit:5}},'+5% crit.'],
   /* The_Painter */ pa1:[{m:{critMul:15}},'Crits +15% harder.'],pa2:[{ab:'paintally',add:{slow:.1}},'Living_Portrait slows 10% more.'],pa5:[{ab:'snappy',add:{heal:.1}},'Snappy heals 10% more.'],pa8:[{ab:'snappy',add:{every:-.25}},'Snappy bites 0.25s faster.'],pa9:[{ab:'paintally',mul:{cd:-.15}},'Living_Portrait cooldown 15% shorter.'],pa14:[{ab:'snappy',add:{hp:10}},'Snappy +10 life.'],pa18:[{ab:'paintally',add:{dur:2}},'Living_Portrait lasts 2s longer.'],
@@ -4465,7 +4483,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       this.cyclones=this.cyclones.filter(T=>!T.done);}
     // ---- Arrow_Rain arrows in the air: drop, then hit whatever they land on and stick in the ground
     if(this.rain&&this.rain.length){for(const R of this.rain){R.t+=dt;R.x-=scroll*dt;if(R.t>=R.T&&!R.landed){R.landed=1;
-        for(const e of this.enemies){if(e.dead||e.fly)continue;if(Math.abs(e.x-R.x)<=R.A.hitR+(e.boss?e.w:0)&&(e.boss||Math.abs((e.gy!=null?e.gy:this.G)-R.gy)<=4))this.hitEnemy(e,R.dmg,R.src&&R.src.alive?R.src:null,{});}
+        for(const e of this.enemies){if(e.dead||e.fly)continue;if(Math.abs(e.x-R.x)<=R.A.hitR+(e.boss?e.w:0)&&(e.boss||Math.abs((e.gy!=null?e.gy:this.G)-R.gy)<=4)){this.hitEnemy(e,R.dmg,R.src&&R.src.alive?R.src:null,{});if(R.A.hail&&!e.dead&&!e.boss){e.slow=Math.max(e.slow||0,.3);e.slowT=Math.max(e.slowT||0,1);}}}   /* 0.12.733 Hailstorm full bonus */
         this.ffArea(R.src,R.x,R.gy,R.A.hitR,4,R.dmg);this.fx.push({k:'stuck',x:R.x,gy:R.gy,t:0,life:2,raw:1});}}
       this.rain=this.rain.filter(R=>!R.landed);}
     // ---- traps (Trip Bomb): arm, wait for a ground enemy to walk into the wire, then blow
@@ -5319,7 +5337,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(h.piT<=0&&pt&&(h.en||0)>=PN.en&&spendEnergy(h,PN.en,PN)){h.piT=PN.cd*(1-(h.cdr||0));h.animR=PN.anim;h.animRT=PN.anim;faceToward(h,pt.x,1);
         setTimeoutSafe(this,PN.releaseAt,()=>{if(!h.alive)return;const tg=pt.dead?this.enemies.find(e=>!e.dead):pt;if(!tg)return;this.ev('bow',{});
           const dmg=this.rollDice(PN.dice)*(h.atk/h.base.atk)*h.rangedDmg*(h.cryDmg||1);
-          const p=this.shoot(h,tg,'yarrow',dmg,{onHit:(e,d)=>{this.hitEnemy(e,d,h,{});if(e.dead)return;e.markT=PN.mark;e.markAmp=PN.amp;if(!e.boss){e.slow=Math.max(e.slow||0,.97);e.slowT=Math.max(e.slowT||0,PN.root);e.rootT=PN.root;}
+          const p=this.shoot(h,tg,'yarrow',dmg,{onHit:(e,d)=>{this.hitEnemy(e,d,h,{});if(e.dead)return;e.markT=PN.mark;e.markAmp=PN.amp;if(PN.bleed)this.addBleed(e,6,3);   /* 0.12.733 Barbed full bonus */if(!e.boss){e.slow=Math.max(e.slow||0,.97);e.slowT=Math.max(e.slowT||0,PN.root);e.rootT=PN.root;}
             this.fx.push({k:'pinned',e,x:e.x,gy:e.gy!=null?e.gy:this.G,dir:e.x>=h.x?1:-1,t:0,life:PN.root+.4,raw:1});}});p.pin=1;p.sure=1;h._forceBox='bot';this.aim(p,h,tg);h._forceBox=null;});   /* 0.12.68 (Kyle): auto-aimed at the legs, ignores accuracy */
         return;}}
     const AR=(C.abilities||[]).find(a=>a.id==='rain');if(AR){if(h.arT==null)h.arT=(AR?AR.cd:0)*.25;if(h.arT>0)h.arT-=dt;
@@ -6402,7 +6420,7 @@ const Save={
   pinHash(p,pin){return String(strHash('crypt:'+p+':'+pin+':pod'));},
 };
 const SAVE_EPOCH=2;   // 0.12.1: runs reset when the roster was cut to two heroes   // bump only for a change so big that runs in progress can't be carried over (hero levels still stay)
-const T7_REV={seekyle:719,lumberjack:707,eng:719,teeg:711,broodbot:712,jp:713,edward:714,cheez:715,druid:716,chibi:717,knight:718,soldier:732};   /* 0.12.707: bump a hero here when his tree is rebuilt */
+const T7_REV={seekyle:719,lumberjack:707,eng:719,teeg:711,broodbot:712,jp:713,edward:714,cheez:715,druid:716,chibi:717,knight:718,soldier:732,archer:733};   /* 0.12.707: bump a hero here when his tree is rebuilt */
 function migrateSlot(slot,player){
   for(const [k,H] of Object.entries(slot.heroes||{})){if(!H||!H.tree||!TREE7[k])continue;for(const id of Object.keys(H.tree)){const n=t7Node(k,id);if(n&&H.tree[id]>n.max)H.tree[id]=n.max;}}   /* 0.12.720: a talent that shrank (5 to 3 points) gives the extra points back */
   for(const [k,rv] of Object.entries(T7_REV)){const H=slot.heroes&&slot.heroes[k];if(!H)continue;if(k==='seekyle'&&H.ks703&&!H.t7rev)H.t7rev=703;if(H.t7rev!==rv){H.t7rev=rv;if(H.treeV===9){H.treeV=0;treeInit(H);}}}   /* rebuilt trees give their talent points back once */
