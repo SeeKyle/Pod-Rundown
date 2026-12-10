@@ -1466,12 +1466,24 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!
 // 0.12.13 one floating tooltip for the whole game: follows what you hover, always fits on screen.
 //   Any element with data-tiph (html) gets a rich tip; any plain title="" is taken over so it looks the same.
 /* 0.12.213 (Kyle: cleaner ability tooltips) one layout for every ability: a small cost/cooldown line, then one short line per sentence */
+/* 0.12.741 (Kyle): role keywords show in their tag's color, and an ability shows what the hero's roles do to it */
+const ROLE_KW=[['Defenders?','defender'],['Bruisers?','bruiser'],['Berserkers?','berserker'],['Rage','berserker'],['Rangers?','ranger'],['Supports?','support'],['Tinkers?','builder'],['Tune_Up','builder'],['Medics?','medic'],['Techs?','tech'],['Arcanes?','arcane'],['Handlers?','handler'],['Familia','familia'],['Survivors?','survivor'],['Exalted','exalted'],['Lone Wolf','exalted'],['LONE WOLF','exalted'],['Demolition','demolition']];
+const ROLE_KW_RE=new RegExp('\\b('+ROLE_KW.map(x=>x[0]).join('|')+')\\b','g');
+function roleKw(html){return String(html).split(/(<[^>]*>)/).map(seg=>seg.startsWith('<')?seg:seg.replace(ROLE_KW_RE,w=>{const E=ROLE_KW.find(([re])=>new RegExp('^(?:'+re+')$').test(w));const Rr=E&&ROLES[E[1]];return Rr?`<b style="color:${Rr.c}">${w}</b>`:w;})).join('');}
+function roleTier(k,r){const s=typeof SLOT==='function'?SLOT():null,run=s&&s.run;const team=run&&run.team&&run.team.includes(k)?run.team:[k];const T=teamRoles(team);return T[r]?T[r].t:ROLES[r].tiers[0];}
+function roleFx(k,A,txt){if(!A)return '';const my=rolesOf(k),out=[],q=x=>Math.round(x*4)/4,t=String(txt||'');const line=(r,s2)=>{const Rr=ROLES[r];out.push(`<div class="tt-l" style="color:${Rr.c}">${Rr.icon} <b>${Rr.name}</b>: ${s2}</div>`);};
+  if(my.includes('support')&&!A.passive&&A.cd>0){const T=roleTier(k,'support');line('support',`cooldown ${q(A.cd)}s → ${q(A.cd*(1-T.cdr/100))}s, and its buffs last ${T.buff}% longer`);}
+  if(my.includes('medic')&&(A.heal||A.hot||/\bheal/i.test(t))){const T=roleTier(k,'medic');line('medic',`heals ${T.mh}% more`);}
+  if(my.includes('handler')&&(A.kind==='summon'||/summon|companion|\bpet\b|minion/i.test(t))){const T=roleTier(k,'handler');line('handler',`summons last ${T.dur}% longer, pets +${T.crit}% crit`);}
+  if(my.includes('demolition')&&/blast|explo|bomb|grenade|missile|boom/i.test(t)){const T=roleTier(k,'demolition');line('demolition',`blasts ${T.r}% bigger`);}
+  if(my.includes('arcane')&&/magic/i.test(t)){const T=roleTier(k,'arcane');line('arcane',`+${T.cr}% magic crit chance, magic crits +${T.cm}% harder`);}
+  return out.join('');}
 function fmtAbil(txt){txt=String(txt||'');let meta=[],body=txt;const P=txt.split(' · ');
   if(P.length>1){P.shift();const m=[];while(P.length){const p=P[0];const dot=p.search(/\.\s/);const head=dot>=0?p.slice(0,dot):p;
       if(/energy|^\d|life|passive|basic attack|\(passive\)|^Passive/i.test(head)&&head.length<48){m.push(head.replace(/^\(|\)$/g,''));if(dot>=0){P[0]=p.slice(dot+2);break;}P.shift();}else break;}
     meta=m;body=P.join(' · ');}
   const S=body.split(/(?<=[.!?])\s+(?=[A-Z(])/).filter(Boolean);
-  return (meta.length?`<div class="tt-m">${meta.map(esc).join(' · ')}</div>`:'')+S.map(s=>`<div class="tt-l">${esc(s)}</div>`).join('');}
+  return roleKw((meta.length?`<div class="tt-m">${meta.map(esc).join(' · ')}</div>`:'')+S.map(s=>`<div class="tt-l">${esc(s)}</div>`).join(''));}
 function howTip(k,insp){const D=heroDef(k)||{name:k},C=CHAR[k]||{};const p=personaOf({key:k,insp});
   return `<div class="tt-h">${esc(D.name)}</div><div class="tt-r">${esc(C.role||'')} · ${esc(personaTitle({key:k,insp}))}</div><div class="tt-b">${esc(BEHAVIOR[k]||D.blurb||'')}</div>`+
     `<div class="tt-s">${SLIDERS.map(([sk,l,r])=>{const v=p[sk]??5,s=Math.abs(v-5)/5;   // 0.12.24: the harder it leans, the brighter and bolder that side's word
@@ -1709,7 +1721,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.740</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.741</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -1864,10 +1876,10 @@ const ROLE={melee:'Melee',ranged:'Ranged',caster:'Caster',duo:'Duo',gunner:'Rifl
 /* 0.12.170 (Kyle): a save keeps one team for good. The party is picked once, when the save is made; later runs restart with that same team. */
 function restartSameTeam(s,team){for(const k of team){const H=s.heroes[k];if(H){H.lvl=1;H.xp=0;H.pts={};H.tal=[];H.offer=null;H.tree={};H.treeV=5;H.tk=k;}}const wasU=!!(s.run&&s.run.uncensored);s.run=newRun(team,s);const M=s.lastModes||{};s.run.hardcore=!!M.hardcore;s.run.dnd=!!M.dnd;s.run.uncensored=wasU;if(s.run.dnd)s.run.rolls=rollPersonas(team);s.runs++;persist();showCamp();}
 /* 0.12.424 (Kyle) role chips and the team-role bar */
-function roleChips(k,sm){return (ROLE_OF[k]||[]).map(r=>{const R=ROLES[r];return `<span class="cc-role" style="--rc:${R.c};${sm?'font-size:9px;padding:0 4px':''}" title="${esc(R.name)}: ${esc(roleSum(r))}">${R.icon} ${R.name}</span>`;}).join('');}
+function roleChips(k,sm){return (ROLE_OF[k]||[]).map(r=>{const R=ROLES[r];return `<span class="cc-role" style="--rc:${R.c};${sm?'font-size:9px;padding:0 4px':''};cursor:help" data-tiph="${esc('<div class="tt-h" style="color:'+R.c+'">'+R.icon+' '+esc(R.name)+' (1/2/3 on the team)</div><div class="tt-l">'+roleKw(esc(roleSum(r)))+'</div>')}">${R.icon} ${R.name}</span>`;}).join('');}
 function roleBar(keys,full){const T=teamRoles(keys);const L=Object.keys(ROLES).filter(r=>full||T[r]);const pos=i=>!full?'':`grid-column:${Math.floor(i/5)+1};grid-row:${i%5+1};`;   /* 0.12.606: 15 roles = 3 even columns of 5 */   /* 0.12.556 (Kyle): character select shows every role in 3 even columns (5, 4, 4), all boxes the same size */
   return `<div class="${full?'cc-rbar cc-rgrid':'cc-rbar'}">${L.map((r,i)=>{const R=ROLES[r],on=T[r],n=on?on.n:0;
-  return `<div class="cc-rb${on?' on':''}" style="--rc:${R.c};${pos(i)}" title="${esc(R.name)} (1/2/3 heroes): ${esc(roleSum(r))}"><b>${R.icon} ${R.name}</b> <span class="pips">${[0,1,2].map(i=>`<i class="${i<n?'f':''}"></i>`).join('')}</span><span class="rt">${on?esc(roleSum(r,Math.min(3,n))):esc(roleSum(r))}</span></div>`;}).join('')||'<span class="cc-sub" style="font-size:11px">No team roles yet.</span>'}</div>`;}
+  return `<div class="cc-rb${on?' on':''}" style="--rc:${R.c};${pos(i)}" data-tiph="${esc('<div class="tt-h" style="color:'+R.c+'">'+R.icon+' '+esc(R.name)+' (1/2/3 heroes)</div><div class="tt-l">'+roleKw(esc(roleSum(r)))+'</div>')}"><b>${R.icon} ${R.name}</b> <span class="pips">${[0,1,2].map(i=>`<i class="${i<n?'f':''}"></i>`).join('')}</span><span class="rt">${on?esc(roleSum(r,Math.min(3,n))):esc(roleSum(r))}</span></div>`;}).join('')||'<span class="cc-sub" style="font-size:11px">No team roles yet.</span>'}</div>`;}
 /* 0.12.464 (Kyle) role filter over a hero grid: All starts selected; pick one or more roles to show only heroes with any of them */
 function roleFilter(P){P.querySelectorAll('.cc-heroes').forEach(G=>{if(G.previousElementSibling&&G.previousElementSibling.classList.contains('cc-rfilt'))return;
   const bar=document.createElement('div');bar.className='cc-rfilt';bar.innerHTML=`<button data-rf="all" class="on">All</button>`+Object.keys(ROLES).map(r=>`<button data-rf="${r}" style="--rc:${ROLES[r].c}">${ROLES[r].icon} ${ROLES[r].name}</button>`).join('');
@@ -2103,7 +2115,7 @@ function campScene(host,run){const W=171,H=96;const c=document.createElement('ca
 /* 0.12.335 talent tree v2 overlay. Tap a talent to see everything about it (per-rank numbers, your current rank lit up, why it's locked);
    tap it again or hit + to put a point in. Lines show how the tiers link: capstones pull from the two talents above them, and a red dashed line
    shows the far-side T4 talent a T3 capstone locks. On narrow screens the 3 branches become tabs. Spending, taking back and resetting is free. */
-function treeHL(t){return esc(t).replace(/⟦([^⟧]*)⟧/g,'<b class="tq-on">$1</b>');}
+function treeHL(t){return roleKw(esc(t).replace(/⟦([^⟧]*)⟧/g,'<b class="tq-on">$1</b>'));}
 /* 0.12.395 (Kyle) TALENTS v3: laid out like the old WoW talent calculator. Three trees side by side, each on its own painted backdrop,
    7 tiers x 4 columns of square talent buttons with a rank badge (0/5). Gold arrows show which talent unlocks which. */
 /* 0.12.565 (Kyle) the v6 sideways tree: mastery bar with module slots on top, 8 columns that scroll sideways, chains drawn as lines */
@@ -2498,8 +2510,8 @@ function showCamp(){try{const uf=document.querySelector('#cc .cc-uf'),R=SLOT()&&
       return `<div class="cc-card cc-lh"><span data-por="${k}"></span><div style="flex:1;min-width:0"><b>${d.icon} ${esc(d.name)}</b> <span class="cc-sub" style="font-size:11px">LV ${L.lvl} · Gear ${gearSlotsOf(k).filter(x=>((s.gear&&s.gear.eq&&s.gear.eq[k])||{})[x[0]]).length}/${gearSlotsOf(k).length} · ${hv.dead?'fallen (revives at 25%)':Math.round((hv.hpf==null?1:hv.hpf)*100)+'% HP'}</span>
         ${''}
         ${(()=>{const C=CHAR[k]||{};const DG=heroDmgG(k),SS6=heroStats(k,L,null);const abTag=A=>A.passive?'':` · ${DG.dt==='m'?'magic':'physical'}, grade ${DG.a} (+${statFlat(SS6.tot,DG.a,DG.dt==='m')} from stats)`;   /* 0.12.575 */
-          const C6=abFilter6(k,L,C)||C;const ab=abOrder(C6.abilities).map(A=>[A.passive?'✦':'⚔',A.name||A.id,(abilDesc(k,L,A.id)||'')+abTag(A)]);const dk=L.insp?deckSkills(L.insp):[];   /* 0.12.56 (Kyle): Skills tab: his own abilities plus what his deck gives him; hover any for the details */
-          const chip=([ic,n,d],col)=>`<span class="cc-chip" style="cursor:help;border-color:${col}" data-tiph="${esc('<div class="tt-h">'+esc(n.replace(/_/g,' '))+'</div>'+fmtAbil(d))}">${ic} ${esc(n.replace(/_/g,' '))}</span>`;
+          const C6=abFilter6(k,L,C)||C;const ab=abOrder(C6.abilities).map(A=>[A.passive?'✦':'⚔',A.name||A.id,(abilDesc(k,L,A.id)||'')+abTag(A),A]);const dk=L.insp?deckSkills(L.insp):[];   /* 0.12.56 (Kyle): Skills tab: his own abilities plus what his deck gives him; hover any for the details */
+          const chip=([ic,n,d,A0],col)=>`<span class="cc-chip" style="cursor:help;border-color:${col}" data-tiph="${esc('<div class="tt-h">'+esc(n.replace(/_/g,' '))+'</div>'+fmtAbil(d)+roleFx(k,A0,d))}">${ic} ${esc(n.replace(/_/g,' '))}</span>`;
           const v6=TREE6[k]?tree6Unlocks(k,L):[];   /* 0.12.570 (Kyle): abilities he's unlocked in the new tree, and his six stats (tap one for what it gives him) */
           return stat6Chips(k,L)+`<details class="cc-skills" style="margin-top:4px"><summary class="cc-sub" style="font-size:11px;margin:0;cursor:pointer">📜 Abilities${v6.length?` <span style="color:#ffd23f">+${v6.length} from talents</span>`:''}</summary><div class="cc-chips" style="margin-top:4px">${ab.map(x=>chip(x,'#7fd0ff')).join('')}${v6.map(x=>chip(x,x[0]==='👑'?'#ffd23f':x[0]==='⭐'?'#7ad8ff':'#a6ff2e')).join('')}${dk.map(x=>chip(x,'#c8a0ff')).join('')||(L.insp?'':'<span class="cc-sub" style="font-size:11px;margin:0">No inspiration</span>')}</div>${L.insp?`<div class="cc-sub" style="font-size:10px;margin:3px 0 0;opacity:.75">✨ ${esc(inspTitle(L.insp))}${inspText(L.insp)?': '+esc(inspText(L.insp)):''}</div>`:''}</details>`;})()}
         ${MECH_KEYS.has(k)&&!run.heroes[k].dead?(()=>{const n=needsOf(run,k);const c=['#7ee081','#ffd060','#ff9040','#ff4a3a'][n.h];   /* 0.12.342 Warhound upkeep */
@@ -2590,7 +2602,7 @@ function endRun(s,victory){const r=s.run;if(!r)return;const tot=r.score;
   if(r.prestige*100+r.stage>s.best.prestige*100+s.best.stage){s.best.stage=r.stage;s.best.prestige=r.prestige;}s.best.score=Math.max(s.best.score,tot);s.run=null;persist();}
 // ---------------------------------------------------------------- playing
 function ufTip(h){const C=CHAR[h.key]||{};const ab=abOrder(C.abilities||[]);   /* 0.12.81: phone unit-frame tip: abilities (actives first, passives last) */
-  return `<div class="tt-h">${esc(h.def.name)} · LV ${h.lvl}</div>`+ab.map(A=>`<div class="tt-b"><b>${A.passive?'✦':'⚔'} ${esc((A.name||A.id).replace(/_/g,' '))}</b>${A.passive?' <span style="opacity:.6">(passive)</span>':''}${fmtAbil(abilDesc(h.key,(SLOT()&&SLOT().heroes[h.key])||null,A.id)||'')}</div>`).join('')+`<div class="tt-b" style="opacity:.7;margin-top:4px">Tap again to close.</div>`;}
+  return `<div class="tt-h">${esc(h.def.name)} · LV ${h.lvl}</div>`+ab.map(A=>`<div class="tt-b"><b>${A.passive?'✦':'⚔'} ${esc((A.name||A.id).replace(/_/g,' '))}</b>${A.passive?' <span style="opacity:.6">(passive)</span>':''}${(()=>{const d=abilDesc(h.key,(SLOT()&&SLOT().heroes[h.key])||null,A.id)||'';return fmtAbil(d)+roleFx(h.key,A,d);})()}</div>`).join('')+`<div class="tt-b" style="opacity:.7;margin-top:4px">Tap again to close.</div>`;}
 /* 0.12.99 (Kyle): when a deck gives cooldown reduction, show THIS hero's ability cooldowns before -> after so players can choose */
 function cdrTable(k,d){const I=inspE(d);const r=I&&I.mod&&I.mod.cdr;if(!r)return '';const C=CHAR[k]||{};const rows=[];
   for(const A of abOrder(C.abilities||[])){if(A.passive&&!A.icd)continue;const nm=(A.name||A.id).replace(/_/g,' ');
