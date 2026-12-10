@@ -3953,14 +3953,24 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
   /* 0.12.429 (Kyle) TINKER: every Builder's hidden ability, like petting the dog. When it's quiet he stops by a hurt building or the Warhound and fixes it by hand.
      It's the only way the Warhound gets patched up besides its own repair bots (healing magic and potions don't work on machines). */
   tinkerStep(dt,al){const B=this.blds||[];const nearF=(h,r)=>this.enemies.filter(e=>!e.dead&&!e.fly&&Math.abs(e.x-this.heroX(h))<r).length;
-    for(const h of al){if(h.pet||h.dog||h.perch||h.jet||h.bwork||h.bgo||h.mgMan||h.mgGo||h.building||h.search){if(h.tink)h.tink=null;continue;}
-      const T=h.tink;if(T){const tg=T.tg,tx=tg.E?0:(tg.key?this.heroX(tg):tg.x),full=tg.key?tg.hp>=tg.max*.97||!tg.alive:tg.hp>=tg.max||tg.hp<=0;
+    for(const h of al){h.tinkW=0;if(h.pet||h.dog||h.perch||h.jet||h.bwork||h.bgo||h.mgMan||h.mgGo||h.building||h.search){if(h.tink)h.tink=null;continue;}
+      const T=h.tink;
+      /* 0.12.764 (Kyle): tinkering a robot is a 1.25s weld from up close: 4% of its max life every 0.4s, sparks flying. The robot can only be worked on once every 12s. */
+      if(T&&T.tg&&T.tg.key){const tg=T.tg,tx=this.heroX(tg),d=tx-this.heroX(h);
+        if(!tg.alive||nearF(h,20)>=2||this.exiting||Math.abs(d)>110||(T.ch==null&&tg.hp>=tg.max*.97)){h.tink=null;h.tinkGo=null;continue;}
+        if(T.ch==null&&Math.abs(d)>14){h.tinkGo=tx-Math.sign(d)*10;continue;}
+        if(T.ch==null){if(Math.abs(d)>25){h.tinkGo=tx-Math.sign(d)*10;continue;}T.ch=0;T.tk=0;tg.tinkCd=this.t+12;this.text(tx,(tg.gy||this.G)-42,'WELDING','#9ad8ff');}
+        h.tinkGo=null;h.moving=false;h.pauseT=Math.max(h.pauseT||0,.05);h.face=d>=0?1:-1;h.tinkW=1;T.ch+=dt;T.tk+=dt;
+        const wx=tx-Math.sign(d||1)*4,wy=(tg.gy||this.G)-14+Math.sin(this.t*9)*3;if(Math.random()<dt*22)this.fx.push({k:'spark',x:wx+(Math.random()-.5)*3,y:wy,t:0,c:Math.random()<.5?'#fff6c0':'#9ad8ff'});if(Math.random()<dt*10)this.pfx({s:'flash',x:wx,y:wy,life:.08,c:'#cfe8ff'});
+        while(T.tk>=.4){T.tk-=.4;const rp=h.mechRep||1;this._mech=1;this.healHero(tg,tg.max*.04*rp,true,h);this._mech=0;}
+        if(T.ch>=1.25){h.tink=null;}continue;}
+      if(T){const tg=T.tg,tx=tg.E?0:(tg.key?this.heroX(tg):tg.x),full=tg.key?tg.hp>=tg.max*.97||!tg.alive:tg.hp>=tg.max||tg.hp<=0;
         if(full||nearF(h,30)>0||this.exiting){h.tink=null;h.tkCd=this.t+3;continue;}const d=tx-this.heroX(h);
         if(Math.abs(d)>12){h.tinkGo=tx-Math.sign(d)*8;continue;}h.tinkGo=null;h.moving=false;h.pauseT=Math.max(h.pauseT||0,.05);h.face=d>=0?1:-1;
         const rp=h.mechRep||1;   /* 0.12.684 (Kyle): everyone can tinker machines and buildings back up; Mechanics 2-3x as fast */if(tg.key){this._mech=1;this.healHero(tg,tg.max*.025*rp*dt,true,h);this._mech=0;}else tg.hp=Math.min(tg.max,tg.hp+tg.max*.06*rp*dt);if(Math.random()<dt*6)this.fx.push({k:'spark',x:tx+(Math.random()-.5)*8,y:(tg.gy||this.G)-12,t:0,c:'#ffd25a'});continue;}
-      if((h.tkCd||0)>this.t||nearF(h,60)>0||this.heroes.some(o=>!o.alive&&o.downed))continue;const hx=this.heroX(h);
-      const W=al.find(o=>isMech(o)&&o!==h&&o.hp<o.max*.85&&Math.abs(this.heroX(o)-hx)<90);const Bd=B.filter(b=>b.hp>0&&b.k!=='turret'&&b.hp<b.max*.85&&Math.abs(b.x-hx)<90)[0];
-      const tg=W||Bd;if(tg&&Math.random()<dt*2){h.tink={tg};if(Math.random()<.5)Comms.bubble(this,h,Comms.pick(W?['Hold still, big guy.','Let me tighten that up.','Easy, I got you.']:['Patching this up.','Two minutes, tops.','Duct tape fixes everything.']));}}}
+      if(this.heroes.some(o=>!o.alive&&o.downed))continue;const hx=this.heroX(h);const quiet=(h.tkCd||0)<=this.t&&nearF(h,60)===0;   /* robots can be welded mid-fight; buildings still wait for a lull */
+      const W=al.find(o=>isMech(o)&&o!==h&&o.hp<o.max*.85&&(o.tinkCd||0)<=this.t&&Math.abs(this.heroX(o)-hx)<75);const Bd=B.filter(b=>b.hp>0&&b.k!=='turret'&&b.hp<b.max*.85&&Math.abs(b.x-hx)<90)[0];
+      const tg=(nearF(h,20)<2?W:null)||(quiet?Bd:null);if(tg&&(W===tg||Math.random()<dt*2)){if(W===tg&&al.some(o=>o!==h&&o.tink&&o.tink.tg===W))continue;h.tink={tg};if(Math.random()<.5)Comms.bubble(this,h,Comms.pick(W?['Hold still, big guy.','Let me tighten that up.','Easy, I got you.']:['Patching this up.','Two minutes, tops.','Duct tape fixes everything.']));}}}
   buildStep(dt,al){this.tinkerStep(dt,al);const F=this.founds;if(!F||!F.length){for(const h of al)if(h.bwork||h.bgo){h.bwork=null;h.bgo=null;}return;}
     const sc=this.scroll||0;for(const f of F){f.x-=sc*dt;f.t+=dt;if(f.li==null){let bd=1e9;LANES.forEach((l,i)=>{const d=Math.abs(l-f.gy);if(d<bd){bd=d;f.li=i;}});}}
     const near=(h,r)=>this.enemies.filter(e=>!e.dead&&!e.fly&&Math.abs(e.x-this.heroX(h))<r&&Math.abs((e.gy!=null?e.gy:this.G)-(h.gy||this.G))<10).length;
