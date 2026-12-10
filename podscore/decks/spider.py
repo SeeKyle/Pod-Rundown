@@ -99,3 +99,6 @@ add_tags(TAGS, 'Lathiel, the Bounteous Dawn', 'lifelink', survive(2, life=2, eng
 add_tags(TAGS, 'Miles Morales // Ultimate Spider-Man', 'Camouflage: hexproof and a counter', scale(survive(6, prot1=1, hexp=1, eng=1, label='Survive (Protect): Camouflage, 2: hexproof and a counter (MV:6)'), 0.7))
 add_tags(TAGS, 'Spider-Man Noir', '4/4 menace', tall(4, 5), evasive(4, 'menace'))
 add_tags(TAGS, 'Gwen Stacy // Ghost-Spider', 'Ghost-Spider flies', scale(evasive(4, 'fly'), 0.7))
+
+# 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
+add_tags(TAGS, 'Ezekiel Sims, Spider-Totem', '3/5 reach body', body(3, 5))

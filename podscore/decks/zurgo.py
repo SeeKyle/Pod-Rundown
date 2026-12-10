@@ -88,3 +88,8 @@ META['cmd_engine'] = {"Zurgo, Thunder's Decree": ['wide']}
 add_tags(TAGS, 'Boldwyr Aggressor', '2/5 body', body(2, 5))
 add_tags(TAGS, 'Bre of Clan Stoutarm', '4/4 body', tall(4, 4))
 add_tags(TAGS, "Phlage, Titan of Fire's Fury", 'gains 3 each time', survive(3, lifeoneoff=3))
+
+# 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
+add_tags(TAGS, 'Sunrise Sovereign', '5/5 body', tall(5, 6))
+add_tags(TAGS, 'Boldwyr Intimidator', '5/5 body', tall(5, 7))
+add_tags(TAGS, 'Primaris Eliminator', 'second mode: -2/-2 to a player\'s team; 3/2 body', answer(5, 'damage', wipe=1, oneside=1, cond=0.3, nc=0), body(3, 2))

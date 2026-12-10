@@ -94,3 +94,6 @@ for _n in ('Airship Engine Room', 'Meditation Pools', 'Omashu City', "Racers' Ri
     add_tags(TAGS, _n, 'sacrifice late to draw a card', draw(0.3, 4))
 add_tags(TAGS, 'Bitter Work', 'exhaust: earthbend 4', tall(4, 4, cond=0.7))
 add_tags(TAGS, 'Retreat to Coralhelm', 'landfall can tap a blocker', answer(3, 'bounce', eng=1, cond=0.5))
+
+# 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
+add_tags(TAGS, 'Swiftfoot Boots', 'haste for the creature wearing it', gives_ev(0, 'fly', 2, eng=1, cost=1, label='Reach: haste for one creature (equipment)'))

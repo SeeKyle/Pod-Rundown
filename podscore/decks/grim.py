@@ -5,6 +5,12 @@ META = dict(file='The_Grim_Throne', deck='The Grim Throne', icon='🏴‍☠️'
             archetype='Big-Creature Cheat', board=16, creatures=4)
 LAND0 = T('basic land')
 TAGS = {
+ 'Hostage Taker': T('2/3; ETB exiles a creature or artifact and you can cast it with any mana',
+    answer(4, 'steal', kinds='ca', nc=0)),
+ 'Sneak Attack': T('R: drop a creature from hand with haste; it is sacrificed at the end step (pairs with Industrial Advancement)',
+    cheat(8, 1, 4, choose=1, stays=0, eng=1)),
+ 'Industrial Advancement': T('end step: sacrifice a creature, look at that many cards and put a creature onto the battlefield',
+    cheat(7, 0, 4, choose=1, stays=1, eng=1, odds=0.75)),
  'Kenrith, the Returned King': T('5/5; pay R team trample+haste, G counter, W 5 life, U draw, B reanimate',
     gives_ev(16, 'trample', 5, eng=1, cost=1), draw(1, 5, eng=1, nc=0), survive(5, ret=1, eng=1),
     survive(5, life=5, eng=1), politics(5, hug=1, eng=1)),
@@ -23,8 +29,6 @@ TAGS = {
     tall(8, 7, haste=1), evasive(8, 'trample'), select(2, loot=1)),
  'Titanoth Rex': T('11/11 trample; cycles for 2 and gives a trample counter',
     tall(11, 9, 'B'), evasive(11, 'trample'), select(2, loot=1)),
- 'Wayward Swordtooth': T('extra land each turn; 5/5 that needs the city\'s blessing',
-    ramp(0.5, 3, boost=True), tall(5, 3, cond=0.5)),
  'Indoraptor, the Perfect Hybrid': T('3/1 menace, bloodthirst X: cast after combat it enters huge; enrage hits a random opponent for its power',
     bloodthirst(3, 6, 3, 'P'), evasive(9, 'menace')),
  'Ghalta, Primal Hunger': T('12/12 trample; costs about 4 here (MV:4)',
@@ -51,7 +55,6 @@ TAGS = {
  'Amphin Mutineer': T('ETB exile a creature (they get a 4/3); encore hits every opponent',
     answer(4, 'exile', extra=1),
     second_life('Encore: a copy attacks each opponent and exiles a creature each', answer(6, 'exile', extra=2))),
- 'Venomous Changeling': T('1/3 deathtouch changeling; crafting fodder', survive(3, tough=3, bdt=1)),
  'Maskwood Nexus': T('all creatures are every type (crafting); makes 2/2 changelings',
     wide(2, 4, eng=1)),
  'Taurean Mauler': T('changeling that grows every opponent spell', tall(6, 3, 'P')),
@@ -112,8 +115,6 @@ TAGS = {
     draw(7, 3, nc=0), survive(3, sac=1), tall(12, 4, cond=0.5), second_life('{2}{B}: return to hand from the graveyard', draw(7, 3, nc=0))),
  'Greater Good': T('sacrifice a creature: draw its power, discard 3',
     draw(4, 4, eng=1, nc=0), survive(4, sac=1, sacfree=1)),
- 'Symbiote Spider-Man': T('combat damage: dig that many, rest to graveyard', select(3, dig=2, eng=1, slow=1),
-    second_life('Find New Host gives the dig-and-keep ability to a big evasive attacker', select(3, dig=6, eng=1), draw(1, 3, eng=1, restr=1))),
  "Lifestream's Blessing": T('instant: draw X = your biggest power', draw(7, 6, imm=1)),
  'Deadbridge Chant': T('mill 10; random graveyard card back every upkeep',
     draw(1, 6, eng=1, src='S'), survive(6, ret=1, eng=1)),
@@ -156,3 +157,8 @@ TAGS = {
 
 # 0.12.89 commander engine: these entries on the commander count x2 (always available from the command zone)
 META['cmd_engine'] = {'Kenrith, the Returned King': ['givesev', 'draw', 'survive']}
+
+# 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
+add_tags(TAGS, 'Kenrith, the Returned King', '5/5 body', tall(5, 5))
+drop_tags(TAGS, 'Hostage Taker', 'Answer')
+add_tags(TAGS, 'Hostage Taker', '', answer(4, 'steal', hits='2', kinds='ca', nc=0), body(2, 3))

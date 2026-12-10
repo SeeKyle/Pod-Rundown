@@ -94,3 +94,6 @@ TAGS = {
 
 # 0.12.362 tag audit (Kyle): effects the cards do that had no tag yet, and tags that didn't fit
 add_tags(TAGS, 'Towering Titan', 'sac a defender: team trample', gives_ev(10, 'trample', 6, oneoff=1, cond=0.5))
+
+# 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
+add_tags(TAGS, 'Nikya of the Old Ways', '5/5 body', tall(5, 5))

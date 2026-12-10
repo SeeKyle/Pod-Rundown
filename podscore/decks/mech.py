@@ -115,3 +115,7 @@ add_tags(TAGS, "Commander's Sphere", 'sacrifice to draw', draw(0.3, 3))
 # 0.12.362 tag audit (Kyle): effects the cards do that had no tag yet, and tags that didn't fit
 add_tags(TAGS, 'Cyberdrive Awakener', 'its own 4/4 flying body', tall(4, 6), evasive(4, 'fly'))
 add_tags(TAGS, 'Pentavus', 'flying Pentavites', evasive(3, 'fly'))
+
+# 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
+add_tags(TAGS, 'Depthshaker Titan', '5/5 body', tall(5, 7))
+add_tags(TAGS, 'Rolling Hamsphere', 'every attack shoots X damage at any target', answer(7, 'damage', hits='any', eng=1, cond=0.6))

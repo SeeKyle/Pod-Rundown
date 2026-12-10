@@ -105,3 +105,6 @@ META['cmd_engine'] = {'Kotis, the Fangkeeper': ['draw']}
 
 # 0.12.362 tag audit (Kyle): effects the cards do that had no tag yet, and tags that didn't fit
 add_tags(TAGS, "Commander's Sphere", 'sacrifice to draw', draw(0.3, 3))
+
+# 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
+add_tags(TAGS, 'Lavaspur Boots', 'haste for the creature wearing it', gives_ev(0, 'fly', 1, eng=1, cost=1, label='Reach: haste for one creature (equipment)'))

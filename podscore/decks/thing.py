@@ -140,3 +140,7 @@ TAGS = {
 # 0.12.362 tag audit (Kyle): effects the cards do that had no tag yet, and tags that didn't fit
 add_tags(TAGS, 'Bruce Banner // The Incredible Hulk', 'Hulk has reach and trample', scale(evasive(8, 'trample'), 0.7))
 add_tags(TAGS, "King T'Challa // Black Panther, Hope Enduring", 'flips into a double strike Black Panther that can\'t be damaged', tall(6, 6, cond=0.6), scale(survive(6, ownkw=1, prevent=0.5), 0.6))
+
+# 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
+add_tags(TAGS, 'Shark Typhoon', 'cycling draws a card', scale(draw(1, 3, imm=1), 0.5))
+add_tags(TAGS, 'Kynaios and Tiro of Meletis', 'extra land each end step', scale(ramp(1, 4, land=1, kind='L'), 0.5))

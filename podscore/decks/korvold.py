@@ -95,3 +95,6 @@ META['cmd_engine'] = {'Korvold, Fae-Cursed King': ['draw']}
 # 0.12.362 tag audit (Kyle): effects the cards do that had no tag yet, and tags that didn't fit
 add_tags(TAGS, "Commander's Sphere", 'sacrifice to draw', draw(0.3, 3))
 add_tags(TAGS, 'Moldervine Reclamation', '1 life per death', survive(5, life=2, eng=1))
+
+# 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
+add_tags(TAGS, 'Swiftfoot Boots', 'haste for the creature wearing it', gives_ev(0, 'fly', 2, eng=1, cost=1, label='Reach: haste for one creature (equipment)'))

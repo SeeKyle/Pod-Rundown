@@ -153,3 +153,9 @@ TAGS.update({
  "Uro, Titan of Nature's Wrath": T('draw, gain 3, drop a land; escapes as a 6/6', draw(1, 3), ramp(1, 3, land=1), second_life('escape', tall(6, 4))),
  'Druid of Purification': T("each player picks an artifact or enchantment you don't control: all destroyed (up to four, never yours)", answer(4, 'destroy', extra=2, kinds='ae'), politics(4, vote=1)),
 })
+
+# 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
+add_tags(TAGS, 'Lightning Greaves', 'haste for the creature wearing it', gives_ev(0, 'fly', 2, eng=1, cost=0, label='Reach: haste for one creature (equipment)'))
+add_tags(TAGS, 'Swiftfoot Boots', 'haste for the creature wearing it', gives_ev(0, 'fly', 2, eng=1, cost=1, label='Reach: haste for one creature (equipment)'))
+add_tags(TAGS, 'Xenagos, God of Revels', 'gives a creature haste every combat', gives_ev(0, 'fly', 5, eng=1, label='Reach: haste for one creature'))
+add_tags(TAGS, 'Nikya of the Old Ways', '5/5 body', tall(5, 5))

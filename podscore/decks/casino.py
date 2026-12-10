@@ -97,3 +97,6 @@ add_tags(TAGS, 'Professional Face-Breaker', 'menace', evasive(2, 'menace'))
 add_tags(TAGS, 'Lobelia Sackville-Baggins', 'menace', evasive(2, 'menace'))
 # 0.12.647 (Kyle) tag audit: bottom-10 review, effects the tags had missed
 add_tags(TAGS, 'Mangara, the Diplomat', 'lifelink', survive(4, life=2))
+
+# 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
+add_tags(TAGS, 'Alibou, Ancient Witness', 'artifact attacks shoot X damage at any target', answer(5, 'damage', hits='any', eng=1, cond=0.6))

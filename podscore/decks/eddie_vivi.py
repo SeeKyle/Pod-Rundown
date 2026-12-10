@@ -88,3 +88,6 @@ TAGS = {
 
 # 0.12.362 tag audit (Kyle): effects the cards do that had no tag yet, and tags that didn't fit
 add_tags(TAGS, 'Staff of Domination', '4: tap a creature', answer(4, 'bounce', eng=1, cond=0.6))
+
+# 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
+add_tags(TAGS, 'Shark Typhoon', 'cycling draws a card', scale(draw(1, 3, imm=1), 0.5))

@@ -92,3 +92,6 @@ TAGS = {
  'Temple of Epiphany': T('tapped U/R scry land', land(1, C, 'T'), select(0, scry=1, onland=1)),
  'Multiversal Incursion': T('copy every nontoken creature you control', wide(10, 7), swing('M', 7, what='doubles your board')),
 }
+
+# 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
+add_tags(TAGS, 'Swiftfoot Boots', 'haste for the creature wearing it', gives_ev(0, 'fly', 2, eng=1, cost=1, label='Reach: haste for one creature (equipment)'))

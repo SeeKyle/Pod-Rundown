@@ -108,3 +108,6 @@ add_tags(TAGS, 'Summoning Materia', 'equipped creature taps for G', ramp(0.7, 2)
 
 # 0.12.362 tag audit (Kyle): lands can only add this deck's own colors
 fix_land(TAGS, 'Spire of Industry', C, k=0.75, life=1)
+
+# 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
+add_tags(TAGS, 'Lightning Greaves', 'haste for the creature wearing it', gives_ev(0, 'fly', 2, eng=1, cost=0, label='Reach: haste for one creature (equipment)'))

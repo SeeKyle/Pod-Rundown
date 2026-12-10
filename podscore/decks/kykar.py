@@ -110,3 +110,7 @@ add_tags(TAGS, 'Gods Willing', 'scry 1', select(1, scry=1, inst=1))
 add_tags(TAGS, 'Azorius Locket', 'sacrifice to draw two', draw(0.6, 3))
 add_tags(TAGS, 'Izzet Locket', 'sacrifice to draw two', draw(0.6, 3))
 add_tags(TAGS, 'Electrostatic Infantry', 'trample', evasive(5, 'trample'))
+
+# 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
+add_tags(TAGS, 'Swiftfoot Boots', 'haste for the creature wearing it', gives_ev(0, 'fly', 2, eng=1, cost=1, label='Reach: haste for one creature (equipment)'))
+add_tags(TAGS, 'Grapeshot', 'storm pings can kill small creatures', answer(2, 'damage', cond=0.5))
