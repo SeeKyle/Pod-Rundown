@@ -1726,7 +1726,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.786</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.787</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -2019,17 +2019,48 @@ function heroAbilHTML(k,L,C){const DG=heroDmgG(k);const abTag=A=>A.passive?'':` 
   const seen=new Set(ab.map(x=>x[1]));const v6=(TREE6[k]?tree6Unlocks(k,L):[]).filter(x=>!seen.has(x[1])&&seen.add(x[1]));
   return `<div class="cc-chips">${ab.map(x=>chip(x,'#7fd0ff')).join('')}${v6.map(x=>chip(x,x[0]==='👑'?'#ffd23f':x[0]==='⭐'?'#7ad8ff':'#a6ff2e')).join('')}${dk.map(x=>chip(x,'#c8a0ff')).join('')||(L.insp?'':'<span class="cc-sub" style="font-size:11px;margin:0">No inspiration</span>')}</div>${L.insp?`<div class="cc-sub" style="font-size:11px;margin:6px 0 0;opacity:.8">✨ ${esc(inspTitle(L.insp))}${inspText(L.insp)?': '+esc(inspText(L.insp)):''}</div>`:''}`;}
 function sheetHero(k){let h=null;try{const s=SLOT();const run=JSON.parse(JSON.stringify(s.run||newRun([k],s)));run.team=[k];run.inspV=1;if(!run.heroes||!run.heroes[k]){const r2=newRun([k],s);run.heroes=Object.assign({},run.heroes,r2.heroes);}const g=new Game({run,slot:s,demo:false});h=g.heroes[0];}catch(e){}return h;}
-function sheetCombat(k,L,h){
-  if(!h)return '';const C=(h.base&&h.base.char)||CHAR[k]||{};const r1=x=>Math.round(x*10)/10,r2=x=>Math.round(x*100)/100,pc=x=>r1(x*100)+'%';const dc=D=>D?D[0]+'d'+D[1]:'';
-  const rows=[];const add=(n,v,t)=>rows.push(`<div class="cs-c"${t?` title="${esc(t)}"`:''}><span>${n}</span><b>${v}</b></div>`);
-  add('❤️ Max HP',Math.round(h.max));add('💗 HP a second',r2(BASE_REGEN+(h.spiRegen||0)));add('🛡️ Armor',r1(h.armorPts||0)+' pts ('+pc(Math.min(.9,armorReduction(h.armorPts||0)*(h.armEff||1)))+' less physical damage)');
-  add('💨 Dodge',pc(h.dodge||0));add('🪨 Knockback resist',pc(h.kbRes||0));if(h.endRes)add('🧱 Knockback, stagger and slows on you',r1(100-h.endRes*100)+'%');
-  if(C.melee&&!C.melee.flame){const M=C.melee;add('🗡️ Swing',dc(M.dice)+'+'+((M.flat||0)+((h.fl6&&h.fl6.melee)||0)));add('⏱️ Swings every',r2(M.every/(h.meleeSpd||1))+'s');if(M.reach)add('📏 Swing reach',M.reach);}
-  if(C.ranged&&C.ranged.dice){const R=C.ranged;add('🏹 Shot',(R.pellets>1?R.pellets+'× ':'')+dc(R.dice)+'+'+((R.flat||0)+((h.fl6&&(h.abMagic&&heroDmgG(k).rM?h.fl6.magic:h.fl6.ranged))||0)));add('⏱️ Shoots every',r2(R.every/(h.rangedSpd||1))+'s');
-    if(R.clip)add('🔋 Magazine',R.clip+' shots');if(R.reload)add('🔄 Reload',r2(R.reload/(h.rangedSpd||1))+'s');if(R.range)add('📏 Range',Math.round(R.range*(h.roleRange||1)));add('🎯 Accuracy',r1(h.acc||0));}
-  add('💥 Crit chance',pc((h.crit||0)+(h.pCrit||0))+(h.mCrit?' · magic '+pc((h.crit||0)+h.mCrit):''));add('💥 Crit damage','x'+r2((h.critMul||1.75)+(h.pCritMulM||0))+(h.pCritMulR?' · ranged x'+r2((h.critMul||1.75)+h.pCritMulR):'')+(h.mCritMul?' · magic x'+r2((h.critMul||1.75)+h.mCritMul):''));
-  add('🏃 Move speed',r1(100*(h.mvMul||1))+'%');add('⚡ Energy',Math.round(h.enMaxB||100)+' max, '+r2(h.enRegenB||5)+' a second');add('⏳ Cooldowns',pc(h.cdr||0)+' shorter');
-  add('💚 Healing received',r1(100*(h.healIn||1))+'%');add('🤝 Healing given',r1(100*(h.healOut||1))+'%');add('🧪 Ailment resist',pc(h.ailRes||0));add('🍀 Luck',r1(h.luck||0));
+function sheetCombat(k,L,h){   /* 0.12.787 (Kyle): each line shows base [+bonus] (total); hover the bracket to see where the bonus comes from */
+  if(!h)return '';const C=(h.base&&h.base.char)||CHAR[k]||{},C0=CHAR[k]||{};const r1=x=>Math.round(x*10)/10,r2=x=>Math.round(x*100)/100,pc=x=>r1(x*100)+'%';const dc=D=>D?D[0]+'d'+D[1]:'';
+  const SS=heroStats(k,L,null),T6=h.st6||SS.tot,BI={};STATS6.forEach((n,i)=>BI[n]=SS.base[i]);const T=n=>Math.max(0,T6[n]||0),Tb=n=>Math.max(0,BI[n]||0),T3=n=>Math.floor(T(n)/3),T3b=n=>Math.floor(Tb(n)/3);
+  const SN=n=>STAT_NAME6[n]+' '+r1(T(n));
+  const rows=[];
+  /* fin = his real number now; base = his own starting number before any stat; src = [[name, amount]] from stats; the rest is talents, gear and other effects */
+  const line=(ic,nm,fin,base,src,f,neg)=>{f=f||(x=>r1(x));src=(src||[]).filter(x=>Math.abs(x[1])>1e-6);const fromSt=src.reduce((t,x)=>t+x[1],0),oth=fin-base-fromSt;if(Math.abs(oth)>1e-4)src.push(['Talents, gear and other effects',oth]);
+    const bon=fin-base,sg=x=>(x>=0?'+':'−')+String(f(Math.abs(x))).replace(/^x/,'');
+    const tip='<div class="tt-h">'+esc(nm)+'</div>'+src.map(x=>'<div class="tt-b">'+esc(x[0])+': <b>'+esc(sg(x[1]))+'</b></div>').join('');
+    const v=Math.abs(bon)<1e-4?`<b>${f(fin)}</b>`:`<span style="opacity:.8">${f(base)}</span> <span class="cs-bon" data-tiph="${esc(tip)}">[${sg(bon)}]</span> <b>(${f(fin)})</b>`;
+    rows.push(`<div class="cs-c"><span>${ic} ${nm}</span><span class="cs-cv">${v}</span></div>`);};
+  const plain=(ic,nm,v)=>rows.push(`<div class="cs-c"><span>${ic} ${nm}</span><span class="cs-cv"><b>${v}</b></span></div>`);
+  const life=LIFE_BASE[k]!=null?LIFE_BASE[k]:Math.round(h.max-10*T('VIT'));
+  line('❤️','Max HP',h.max,life,[[SN('VIT'),10*T('VIT')]],x=>Math.round(x));
+  line('💗','HP a second',BASE_REGEN+(h.spiRegen||0),BASE_REGEN,[[SN('VIT'),.25*T('VIT')]],r2);
+  line('🛡️','Armor',h.armorPts||0,C0.armorPts||0,[],x=>r1(x)+' pts');
+  plain('🛡️','Armor blocks',pc(Math.min(.9,armorReduction(h.armorPts||0)*(h.armEff||1)))+' of physical damage');
+  line('💨','Dodge',h.dodge||0,C0.dodge||0,[],pc);
+  line('🪨','Knockback resist',h.kbRes||0,0,[[SN('END'),h.endRes||0]],pc);
+  line('🧱','Knockback, stagger and slows on you',1-(h.endRes||0),1,[[SN('END'),-(h.endRes||0)]],pc);
+  const DG=heroDmgG(k),BO={};STATS6.forEach(n=>BO[n]=BI[n]);
+  if(C.melee&&!C.melee.flame){const M=C.melee,M0=C0.melee||M;const fin=(M.flat||0)+((h.fl6&&h.fl6.melee)||0),base=(M0.flat||0)+statFlat(BO,DG.m,false)-T3b('STR');
+    line('🗡️','Swing '+dc(M.dice),fin,base,[[SN('STR'),T3('STR')]],x=>Math.round(x));
+    const spd=h.meleeSpd||1;line('⏱️','Swings every',M.every/spd,M0.every||M.every,[],x=>r2(x)+'s');if(M.reach)plain('📏','Swing reach',M.reach);}
+  if(C.ranged&&C.ranged.dice){const R=C.ranged,R0=C0.ranged||R,mg=h.abMagic&&DG.rM;const fin=(R.flat||0)+((h.fl6&&(mg?h.fl6.magic:h.fl6.ranged))||0),base=(R0.flat||0)+statFlat(BO,DG.r,DG.rM)-(mg?T3b('INT'):T3b('DEX'));
+    line('🏹','Shot '+(R.pellets>1?R.pellets+'× ':'')+dc(R.dice),fin,base,[[mg?SN('INT'):SN('DEX'),mg?T3('INT'):T3('DEX')]],x=>Math.round(x));
+    line('⏱️','Shoots every',R.every/(h.rangedSpd||1),R0.every||R.every,[],x=>r2(x)+'s');
+    if(R.clip)plain('🔋','Magazine',R.clip+' shots');if(R.reload)line('🔄','Reload',R.reload/(h.rangedSpd||1),R0.reload||R.reload,[],x=>r2(x)+'s');if(R.range)line('📏','Range',R.range*(h.roleRange||1),R0.range||R.range,[],x=>Math.round(x));}
+  line('🎯','Accuracy',h.acc||0,(C0.acc||0)-2*T3b('FOC'),[[SN('FOC'),2*T3('FOC')]],r1);
+  line('💥','Crit chance',(h.crit||0)+(h.pCrit||0),C0.crit||0,[[SN('DEX'),.005*T3('DEX')]],pc);
+  if(h.mCrit)line('💥','Magic crit chance',(h.crit||0)+h.mCrit,C0.crit||0,[[SN('INT'),.005*T3('INT')]],pc);
+  const cm0=C0.critMul||1.75;line('💥','Melee crit damage',(h.critMul||1.75)+(h.pCritMulM||0),cm0,[[SN('STR'),h.pCritMulM||0]],x=>'x'+r2(x));
+  if(C.ranged&&C.ranged.dice)line('💥','Ranged crit damage',(h.critMul||1.75)+(h.pCritMulR||0),cm0,[[SN('DEX'),h.pCritMulR||0]],x=>'x'+r2(x));
+  if(h.mCritMul||DG.dt==='m')line('💥','Magic crit damage',(h.critMul||1.75)+(h.mCritMul||0),cm0,[[SN('INT'),h.mCritMul||0]],x=>'x'+r2(x));
+  line('🏃','Move speed',h.mvMul||1,1-.005*Tb('DEX'),[[SN('DEX'),.005*T('DEX')]],pc);
+  line('⚡','Max energy',h.enMaxB||100,100-3*Tb('INT'),[[SN('INT'),3*T('INT')]],x=>Math.round(x));
+  line('🔋','Energy a second',h.enRegenB||5,5-.05*Tb('FOC')-.07*Tb('SPI'),[[SN('FOC'),.05*T('FOC')],[SN('SPI'),.07*T('SPI')]],r2);
+  line('⏳','Cooldowns shorter',h.cdr||0,0,[[SN('FOC'),.0025*T('FOC')]],pc);
+  line('💚','Healing received',h.healIn||1,1,[[SN('VIT'),.0075*T('VIT')]],pc);
+  line('🤝','Healing given',h.healOut||1,1,[[SN('SPI'),.01*T('SPI')]],pc);
+  line('🧪','Ailment resist',h.ailRes||0,0,[[SN('SPI'),Math.min(.4,.015*T3('SPI'))]],pc);
+  line('🍀','Luck',h.luck||0,C0.luck||0,[['Luck '+r1(T('LCK')),2.5*(T('LCK')-Tb('LCK'))]],r1);
   return `<div class="cs-grid">${rows.join('')}</div>`;}
 function showSheet(k){const s=SLOT(),L=s&&s.heroes[k];if(!L)return;const C=heroDef(k)||CHAR[k]||{};let ov=document.getElementById('cc-sheet');if(ov)ov.remove();
   ov=document.createElement('div');ov.id='cc-sheet';ov.style.cssText='position:fixed;inset:0;z-index:9000;background:rgba(4,2,8,.88);display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box';
@@ -2039,7 +2070,7 @@ function showSheet(k){const s=SLOT(),L=s&&s.heroes[k];if(!L)return;const C=heroD
     .cs-h{font-size:20px;font-weight:800;margin:0 0 2px}.cs-sub{font-size:12px;color:#b9a8d0;margin:0 0 10px}.cs-sec{font-weight:800;color:#c890ff;margin:12px 0 6px;font-size:14px}
     .cs-row{background:#1e1430;border:1px solid #3e2a5a;border-radius:8px;padding:7px 9px;margin:0 0 6px}.cs-st{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
     .cs-v{font-weight:800;font-size:16px}.cs-up{color:#a6ff2e;font-size:14px}.cs-tip{font-size:12px;color:#cdbfe0;margin-top:3px;line-height:1.35}.cs-now{font-size:12px;color:#ffe08a;margin-top:3px;line-height:1.35}
-    .cs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px}.cs-c{display:flex;justify-content:space-between;gap:8px;background:#1e1430;border:1px solid #3e2a5a;border-radius:7px;padding:5px 8px;font-size:13px}.cs-c b{color:#fff;text-align:right}
+    .cs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px}.cs-c{display:flex;justify-content:space-between;gap:8px;background:#1e1430;border:1px solid #3e2a5a;border-radius:7px;padding:5px 8px;font-size:13px}.cs-c b{color:#fff}.cs-cv{text-align:right;white-space:nowrap}.cs-bon{color:#a6ff2e;cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
     .cs-hint{text-decoration:underline dotted #9a80c0;text-underline-offset:3px;cursor:help}
     .cs-x{position:sticky;top:0;z-index:5;float:right;background:#2a1c40;color:#fff;border:1px solid #7a4ab0;border-radius:8px;font-size:16px;padding:2px 10px;cursor:pointer}
   </style><button class="cs-x" data-csx>✕</button><p class="cs-h">📋 ${esc((C.name||k).replace(/_/g,' '))}</p><p class="cs-sub">LV ${L.lvl||1}. Each stat shows what he started with, and <span style="color:#a6ff2e">(+gained)</span> from mastery, modules and gear.</p>
