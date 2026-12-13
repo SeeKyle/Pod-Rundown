@@ -1726,7 +1726,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.787</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.788</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -2027,9 +2027,9 @@ function sheetCombat(k,L,h){   /* 0.12.787 (Kyle): each line shows base [+bonus]
   /* fin = his real number now; base = his own starting number before any stat; src = [[name, amount]] from stats; the rest is talents, gear and other effects */
   const line=(ic,nm,fin,base,src,f,neg)=>{f=f||(x=>r1(x));src=(src||[]).filter(x=>Math.abs(x[1])>1e-6);const fromSt=src.reduce((t,x)=>t+x[1],0),oth=fin-base-fromSt;if(Math.abs(oth)>1e-4)src.push(['Talents, gear and other effects',oth]);
     const bon=fin-base,sg=x=>(x>=0?'+':'−')+String(f(Math.abs(x))).replace(/^x/,'');
-    const tip='<div class="tt-h">'+esc(nm)+'</div>'+src.map(x=>'<div class="tt-b">'+esc(x[0])+': <b>'+esc(sg(x[1]))+'</b></div>').join('');
+    const tip='<div class="tt-h">'+esc(nm.replace(/<[^>]*>/g,'').replace(/^M /,'Melee ').replace(/^R /,'Ranged '))+'</div>'+src.map(x=>'<div class="tt-b">'+esc(x[0])+': <b>'+esc(sg(x[1]))+'</b></div>').join('');
     const v=Math.abs(bon)<1e-4?`<b>${f(fin)}</b>`:`<span style="opacity:.8">${f(base)}</span> <span class="cs-bon" data-tiph="${esc(tip)}">[${sg(bon)}]</span> <b>(${f(fin)})</b>`;
-    rows.push(`<div class="cs-c"><span>${ic} ${nm}</span><span class="cs-cv">${v}</span></div>`);};
+    rows.push(`<div class="cs-c"><span>${ic} ${nm}</span><span class="cs-cv">${v}</span></div>`);};   /* nm may hold a small hover tag (M / R) */
   const plain=(ic,nm,v)=>rows.push(`<div class="cs-c"><span>${ic} ${nm}</span><span class="cs-cv"><b>${v}</b></span></div>`);
   const life=LIFE_BASE[k]!=null?LIFE_BASE[k]:Math.round(h.max-10*T('VIT'));
   line('❤️','Max HP',h.max,life,[[SN('VIT'),10*T('VIT')]],x=>Math.round(x));
@@ -2043,15 +2043,18 @@ function sheetCombat(k,L,h){   /* 0.12.787 (Kyle): each line shows base [+bonus]
   if(C.melee&&!C.melee.flame){const M=C.melee,M0=C0.melee||M;const fin=(M.flat||0)+((h.fl6&&h.fl6.melee)||0),base=(M0.flat||0)+statFlat(BO,DG.m,false)-T3b('STR');
     line('🗡️','Swing '+dc(M.dice),fin,base,[[SN('STR'),T3('STR')]],x=>Math.round(x));
     const spd=h.meleeSpd||1;line('⏱️','Swings every',M.every/spd,M0.every||M.every,[],x=>r2(x)+'s');if(M.reach)plain('📏','Swing reach',M.reach);}
+  else{plain('🗡️','Swing',C.melee&&C.melee.flame?'flamethrower':'<span style="opacity:.55">N/A</span>');plain('⏱️','Swings every','<span style="opacity:.55">N/A</span>');plain('📏','Swing reach','<span style="opacity:.55">N/A</span>');}
   if(C.ranged&&C.ranged.dice){const R=C.ranged,R0=C0.ranged||R,mg=h.abMagic&&DG.rM;const fin=(R.flat||0)+((h.fl6&&(mg?h.fl6.magic:h.fl6.ranged))||0),base=(R0.flat||0)+statFlat(BO,DG.r,DG.rM)-(mg?T3b('INT'):T3b('DEX'));
     line('🏹','Shot '+(R.pellets>1?R.pellets+'× ':'')+dc(R.dice),fin,base,[[mg?SN('INT'):SN('DEX'),mg?T3('INT'):T3('DEX')]],x=>Math.round(x));
     line('⏱️','Shoots every',R.every/(h.rangedSpd||1),R0.every||R.every,[],x=>r2(x)+'s');
     if(R.clip)plain('🔋','Magazine',R.clip+' shots');if(R.reload)line('🔄','Reload',R.reload/(h.rangedSpd||1),R0.reload||R.reload,[],x=>r2(x)+'s');if(R.range)line('📏','Range',R.range*(h.roleRange||1),R0.range||R.range,[],x=>Math.round(x));}
+  else{plain('🏹','Shot','<span style="opacity:.55">N/A</span>');plain('⏱️','Shoots every','<span style="opacity:.55">N/A</span>');plain('🔄','Reload','<span style="opacity:.55">N/A</span>');plain('📏','Range','<span style="opacity:.55">N/A</span>');}
   line('🎯','Accuracy',h.acc||0,(C0.acc||0)-2*T3b('FOC'),[[SN('FOC'),2*T3('FOC')]],r1);
   line('💥','Crit chance',(h.crit||0)+(h.pCrit||0),C0.crit||0,[[SN('DEX'),.005*T3('DEX')]],pc);
   if(h.mCrit)line('💥','Magic crit chance',(h.crit||0)+h.mCrit,C0.crit||0,[[SN('INT'),.005*T3('INT')]],pc);
-  const cm0=C0.critMul||1.75;line('💥','Melee crit damage',(h.critMul||1.75)+(h.pCritMulM||0),cm0,[[SN('STR'),h.pCritMulM||0]],x=>'x'+r2(x));
-  if(C.ranged&&C.ranged.dice)line('💥','Ranged crit damage',(h.critMul||1.75)+(h.pCritMulR||0),cm0,[[SN('DEX'),h.pCritMulR||0]],x=>'x'+r2(x));
+  const cm0=C0.critMul||1.75;line('💥','<span class="cs-hint" title="Melee">M</span> crit damage',(h.critMul||1.75)+(h.pCritMulM||0),cm0,[[SN('STR'),h.pCritMulM||0]],x=>'x'+r2(x));
+  if(C.ranged&&C.ranged.dice)line('💥','<span class="cs-hint" title="Ranged">R</span> crit damage',(h.critMul||1.75)+(h.pCritMulR||0),cm0,[[SN('DEX'),h.pCritMulR||0]],x=>'x'+r2(x));
+  else plain('💥','<span class="cs-hint" title="Ranged">R</span> crit damage','<span style="opacity:.55">N/A</span>');
   if(h.mCritMul||DG.dt==='m')line('💥','Magic crit damage',(h.critMul||1.75)+(h.mCritMul||0),cm0,[[SN('INT'),h.mCritMul||0]],x=>'x'+r2(x));
   line('🏃','Move speed',h.mvMul||1,1-.005*Tb('DEX'),[[SN('DEX'),.005*T('DEX')]],pc);
   line('⚡','Max energy',h.enMaxB||100,100-3*Tb('INT'),[[SN('INT'),3*T('INT')]],x=>Math.round(x));
