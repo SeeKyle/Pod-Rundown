@@ -4562,7 +4562,8 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(!((h.building&&h.walkTo==null)||h.repairing)){const ty=LANES[h.laneI];h.gy+=Math.sign(ty-h.gy)*Math.min(Math.abs(ty-h.gy),LANE_SPD*1.4*dt);}
       if(h.leap){h.leap.age=(h.leap.age||0)+dt;if(h.leap.age>1.2){h.x=h.leap.x1;h.leap=null;h.leapH=0;}}
       if(h.rush){this.familiaStep(h,dt);continue;}
-      if(h.noEff){this.noEffortStep(h,dt);continue;}   /* 0.12.310 Tee_Grizzle's No_Effort sweep: nothing else happens until it's done */
+      if(h.noEff){this.noEffortStep(h,dt);continue;}
+      if(h.dash2){this.dash2Step(h,dt);continue;}if(this.dash2Try(h))continue;   /* 0.12.808 (Kyle): everyone's Dash */   /* 0.12.310 Tee_Grizzle's No_Effort sweep: nothing else happens until it's done */
       if(h.strapT>0)h.strapT-=dt;
       if(h.petting){const P=h.petting,D=P.dog;P.t+=dt;h.moving=false;if(D&&D.alive){D.pauseT=Math.max(D.pauseT||0,.1);h.face=D.x>=h.x?1:-1;}
         const foe=this.enemies.some(e=>!e.dead&&Math.abs(e.x-h.x)<45);
@@ -5710,6 +5711,22 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
   /* 0.12.310 (Kyle) No_Effort. Timeline matches his Shot_2 clip: ~0.55s blinking up to the top lane, then a fast sweep down (one shot per
      lane, ~0.07s apart, lands inside the clip's burst). Any crit in a pass and he sweeps back the other way (the clip restarts at its burst).
      Up to 5 passes. He can't be stunned or knocked back while it runs. */
+  /* 0.12.808 (Kyle) DASH: every hero has it. 30 energy, 15s cooldown: a 200px dash (67 world units) over 0.75s. While dashing it's the
+     only thing he does, and nothing can hurt him. He uses it to get out of trouble when hurt and swarmed, or to push through a pack to
+     reach a downed friend. */
+  dash2Try(h){const D=DASH;if(h.pet||h.dog||!h.alive||h.downed||(h.dashCd2>this.t)||(h.en||0)<D.en*(h.enCostM||1))return false;
+    if(h.cast||h.leap||h.whirl||h.jet||h.lz||h.building||h.repairing||h.slam||h.stun>0||h.riseT>0||h.gbite||h.chopping>0||h.mgMan||h.bwork)return false;
+    const hx=h.x,gy=h.gy||this.G,W=this.W||300,near=this.enemies.filter(e=>!e.dead&&!e.fly&&Math.abs(e.x-hx)<28&&Math.abs((e.gy!=null?e.gy:this.G)-gy)<14);let to=null,why='';
+    const down=this.heroes.filter(o=>!o.pet&&!o.alive&&o.downed&&!(o.revT>0&&false)).map(o=>({o,dx:o.x-hx})).filter(q=>Math.abs(q.dx)>=30&&Math.abs(q.dx)<=140).sort((a,b)=>Math.abs(a.dx)-Math.abs(b.dx))[0];
+    if(down){const lo=Math.min(hx,down.o.x),hi=Math.max(hx,down.o.x);const pack=this.enemies.filter(e=>!e.dead&&!e.fly&&e.x>lo+4&&e.x<hi-4).length;if(pack>=2&&h.hp>h.max*.3){to=hx+Math.sign(down.dx)*Math.min(D.dist,Math.abs(down.dx)-6);why='rescue';}}
+    if(to==null&&h.hp<h.max*.35&&near.length>=2){const cx=near.reduce((a,e)=>a+e.x,0)/near.length;const dir=cx>=hx?-1:1;to=hx+dir*D.dist;why='escape';}
+    if(to==null)return false;to=Math.max(6,Math.min(W-6,to));if(Math.abs(to-hx)<15)return false;
+    if(!spendEnergy(h,D.en))return false;h.dashCd2=this.t+D.cd*(1-Math.min(.5,h.cdr||0));h.dash2={t:0,T:D.T,x0:hx,x1:to,why};h.face=to>hx?1:-1;h.moving=true;h.invulnT=Math.max(h.invulnT||0,D.T);
+    this.text(this.heroX(h),gy-56,'DASH!','#9ae6ff');this.fx.push({k:'ring',x:this.heroX(h),y:gy-6,r:10,t:0,c:'#9ae6ff'});this.ev('whoosh',{});
+    if(this.rng()<.35)Comms.bubble(this,h,Comms.pick(why==='rescue'?['Coming for you!','Hang on!','Make a hole!']:['Nope!','Falling back!','Too hot!']),true);return true;}
+  dash2Step(h,dt){const P=h.dash2;P.t+=dt;const k=Math.min(1,P.t/P.T),e=1-Math.pow(1-k,2);h.x=P.x0+(P.x1-P.x0)*e;h.moving=true;h.walkT=(h.walkT||0)+dt*3;h.kbv=0;h.stun=0;h.invulnT=Math.max(h.invulnT||0,.05);h.pauseT=0;
+    if(!(P.ft>this.t)){P.ft=this.t+.06;this.fx.push({k:'dashghost',x:this.heroX(h),gy:h.gy||this.G,face:h.face,key:h.key,t:0,life:.3,raw:1});}
+    if(k>=1){h.dash2=null;h.invulnT=Math.max(h.invulnT||0,.1);}}
   noEffortStep(h,dt){const N=h.noEff,A=N.A;N.t+=dt;h.kbv=0;h.stun=0;h.moving=false;const nL=LANES.length;
     const up=N.first?.55:.08,sweep=.4;   // first pass: dash to the top first; later passes start sweeping right away
     if(N.t<up){const ty=N.dir>0?LANES[0]:LANES[nL-1];h.gy+=(ty-h.gy)*Math.min(1,dt*14);return;}
@@ -7341,6 +7358,7 @@ function dayAdd(run,clear){run.day=Math.round(((run.day||0)+(clear?1:.25))*100)/
    a failed one a quarter). The Camp Kitchen halves the food. What can't be covered makes them hungrier and thirstier; spare food and water
    left over afterwards brings them back up a tier at a time. Machines run on spare parts instead (unchanged). */
 const r2d=x=>Math.round(x*100)/100;
+const DASH={en:30,cd:15,dist:200/3,T:.75};   /* 0.12.808 (Kyle): 200px on screen = 67 world units */
 function mealDay(s,run){const log=[];if(run.mealAt==null){run.mealAt=run.day||0;return log;}const dd=r2d((run.day||0)-run.mealAt);if(!(dd>0))return log;run.mealAt=run.day||0;
   const away=missAwaySet(run);const eat=run.team.filter(k=>!MECH_KEYS.has(k)&&run.heroes[k]&&!run.heroes[k].dead&&!away.has(k));if(!eat.length)return log;
   const fc=upgT(run,'kitchen')?.5:1;const nF=r2d(eat.length*dd*fc),nW=r2d(eat.length*dd);const gF=Math.min(run.food||0,nF),gW=Math.min(run.water||0,nW);
