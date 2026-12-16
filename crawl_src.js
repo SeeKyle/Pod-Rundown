@@ -2829,6 +2829,7 @@ const POT={heal:['Drink: heals {p}% of max HP','drink'],regen:['Drink: heals {p}
   holy:['Throw: holy water ({d}x damage to the undead)','throw'],boom:['Throw: a blasting jelly ({d}x damage) that knocks them back','throw'],stunf:['Throw: a thunder flask ({d}x damage) that stuns them 1s','throw'],web:['Throw: a sticky jar that roots everything in it for 1.5s','throw'],
   mist:['Team: everyone within 180px heals {p}% of max HP','team'],cheer:['Team: everyone within 180px gets +{p}% damage for 5s','team'],ward:['Team: everyone within 180px gets a shield worth {p}% of max HP for 5s','team']};
 function potTxt(U,m){const P=POT[U.e];if(!P)return '';const pw=U.pw*(m||1);return P[0].replace(/\{p\}/g,Math.round(pw)).replace(/\{d\}/g,Math.round(pw*10)/10)+` · every ${U.cd}s`;}
+function gearSV(x,v,m){const y=v*(m||1);return x==='enRegen'?Math.round(y*10)/10:Math.round(y);}   /* 0.12.831 (Kyle): gear stats round to whole numbers after quality (energy/s keeps one decimal) */
 function gearQ(it){return GEAR_Q[it&&it.q!=null?it.q:1];}
 function gearName(it){const D=gearDef(it);if(!D)return '?';const q=gearQ(it).n;return (q?q+' ':'')+D.n;}
 function newGear(id,rng,q){const D=GEAR_DB[id];rng=rng||Math.random;return {g:id,q:q!=null?q:1,ch:D.p.map(p=>p.lo+Math.floor(rng()*(p.hi-p.lo+1))),u:Math.floor(rng()*1e9)};}
@@ -2839,9 +2840,9 @@ function gearRoll(rng,luck,src,stage){rng=rng||Math.random;const L=Math.max(0,lu
 function gearSlot(slot){if(!slot)return null;slot.gear=slot.gear||{stash:[],eq:{}};slot.gear.stash=slot.gear.stash||[];slot.gear.eq=slot.gear.eq||{};return slot.gear;}
 function gearOn(slot,k){const G=gearSlot(slot);if(!G)return {};const E=G.eq[k]=G.eq[k]||{};if(k==='flannel'&&E.P){G.stash.push(E.P);E.P=null;}return E;}
 function gearStat(slot,k,SL){const E=slot&&slot.gear&&slot.gear.eq&&slot.gear.eq[k];if(!E)return null;const o={};for(const s of SL||GEAR_ALL){const it=E[s];const D=gearDef(it);if(!D)continue;const m=gearQ(it).m;
-  for(const [x,v] of Object.entries(D.st))o[x]=(o[x]||0)+v*m;}return o;}
+  for(const [x,v] of Object.entries(D.st))o[x]=(o[x]||0)+gearSV(x,v,m);}return o;}
 function gearProcs(slot,k,SL){const E=slot&&slot.gear&&slot.gear.eq&&slot.gear.eq[k];const out=[];if(!E)return out;for(const s of SL||GEAR_ALL){const it=E[s];const D=gearDef(it);if(!D)continue;const m=gearQ(it).m;
-  D.p.forEach((p,i)=>out.push({t:p.t,e:p.e,ch:Math.min(60,((it.ch||[])[i]||p.lo)*m),it,sl:s}));}return out;}
+  D.p.forEach((p,i)=>out.push({t:p.t,e:p.e,ch:Math.min(60,Math.round(((it.ch||[])[i]||p.lo)*m)),it,sl:s}));}return out;}
 function gearEquip(slot,k,si,want){const G=gearSlot(slot);const it=G.stash[si];const D=gearDef(it);if(!D)return false;const SL=gearSlotsOf(k).map(x=>x[0]);let to=D.s;
   if(D.s==='P'&&k==='alchemist')to=want&&/^P/.test(want)?want:(['P','P2','P3'].find(x=>!gearOn(slot,k)[x])||'P');if(D.s==='W'&&k==='flannel')to=want==='W2'?'W2':'W';if(!SL.includes(to))return false;const E=gearOn(slot,k);G.stash.splice(si,1);if(E[to])G.stash.push(E[to]);E[to]=it;return true;}
 function gearUnequip(slot,k,s){const G=gearSlot(slot);const E=gearOn(slot,k);if(!E[s])return false;if(G.stash.length>=GEAR_STASH)return false;G.stash.push(E[s]);E[s]=null;return true;}
@@ -2871,11 +2872,11 @@ const EX_STATS=new Set(['armor','crit','acc','dmgPct','move','dodge','kbRes','en
 function exMulFor(k,run){if(!(ROLE_OF[k]||[]).includes('exalted'))return 0;const team=run&&run.team&&run.team.includes(k)?run.team:[k];const R=teamRoles(team);return R.exalted?R.exalted.t.mul:1.5;}
 function gearTxtHtml(it,k,run){const T=gearTxt(it),D=gearDef(it);const mul=D&&(D.s==='W'||D.s==='A')?exMulFor(k,run):0;if(!mul)return {stats:T.stats.map(esc),procs:T.procs.map(esc),mul:0};
   const m=gearQ(it).m,r1=x=>Math.round(x*10)/10,C=ROLES.exalted.c;
-  return {mul,stats:Object.entries(D.st).map(([x,v])=>{const L=GEAR_STAT[x]||[' '+x,0];return esc(`+${r1(v*m)}${L[0]}`)+(EX_STATS.has(x)?` <span style="color:${C}">(+${r1(v*m*mul)} when <b>Exalted</b>)</span>`:'');}),
+  return {mul,stats:Object.entries(D.st).map(([x,v])=>{const L=GEAR_STAT[x]||[' '+x,0];return esc(`+${gearSV(x,v,m)}${L[0]}`)+(EX_STATS.has(x)?` <span style="color:${C}">(+${gearSV(x,v,m*mul)} when <b>Exalted</b>)</span>`:'');}),
     procs:T.procs.map(p=>esc(p)+` <span style="color:${C}">(${mul}x as strong when <b>Exalted</b>)</span>`)};}
 function gearTxt(it){const D=gearDef(it);if(!D)return {stats:[],procs:[]};const m=gearQ(it).m;const r1=x=>Math.round(x*10)/10;if(D.u){const T0=gearTxt0(it);T0.procs.unshift(potTxt(D.u,m));return T0;}return gearTxt0(it);}
 function gearTxt0(it){const D=gearDef(it);const m=gearQ(it).m;const r1=x=>Math.round(x*10)/10;
-  return {stats:Object.entries(D.st).map(([x,v])=>{const L=GEAR_STAT[x]||[' '+x,0];return `+${r1(v*m)}${L[0]}`;}),
+  return {stats:Object.entries(D.st).map(([x,v])=>{const L=GEAR_STAT[x]||[' '+x,0];return `+${gearSV(x,v,m)}${L[0]}`;}),
     procs:D.p.map((p,i)=>{const c=Math.min(60,Math.round(((it.ch||[])[i]||p.lo)*m));return p.t==='every5'||p.t==='start'?`${p.t==='start'?'At the start of a stage':'Every 5s'}, ${c}% chance: ${procTxt(p)}`:p.t==='summon'?`${c}% Chance on Summon attack: ${GEAR_EFF[p.e]||p.e}`:`${c}% chance ${GEAR_TRIG[p.t]||p.t}: ${procTxt(p)}`;})};}
 /* 0.12.357 (Kyle) OMINOUS TRAILS (Blackwater Lake) and DOORS/WINDOWS (Downtown). Now and then one shows up along the back edge.
    - A hero can CHECK it (Perceptive units are keener and better at it). Pass: it's just scenery. Fail: he calls it out and it becomes a SPAWNER.
@@ -3006,7 +3007,7 @@ class Game{
       const pct=h.max?h.hp/h.max:1;
       h.max=b.hp*hpM;h.atk=b.atk*atkM*T.dmg*(1+((this.run&&this.run.attendB&&this.run.team.includes('cheez'))?this.run.attendB:0));h.aspd=b.aspd*aspd;h.crit=Math.min(.6,crit);h.acc=b.acc||0;h.dr=Math.min(.45,dr);h.armor=h.dr;h.cdr=Math.min(.5,cdr);
       h.dodge=Math.min(.4,b.dodge+T.dodge);h.luck=luck;h.scoreM=1+score;h.pow=b.pow;h.reach=b.reach;
-      h.critMul=b.critMul||1.75;h.armorPts=b.armorPts||0;h.kbRes=b.kbRes||0;h.enMaxB=100;h.enRegenB=5;h.xpBonus=0;h.lifesteal=0;h.mvMul=1;h.meleeDmg=1;h.rangedDmg=1;h.meleeSpd=1;h.rangedSpd=1;h.kbAdd=0;h.flatRanged=this.run?ffT(this.run,'dmg'):0;h.flatMelee=this.run?ffT(this.run,'dmg'):0;
+      h.critMul=b.critMul||1.75;h.armorPts=b.armorPts||0;h.kbRes=b.kbRes||0;h.enMaxB=100;h.enRegenB=4.85;h.xpBonus=0;   /* 0.12.831 (Kyle): starting regen 4.85/s (was 5) */h.lifesteal=0;h.mvMul=1;h.meleeDmg=1;h.rangedDmg=1;h.meleeSpd=1;h.rangedSpd=1;h.kbAdd=0;h.flatRanged=this.run?ffT(this.run,'dmg'):0;h.flatMelee=this.run?ffT(this.run,'dmg'):0;
       const I=inspE(h.insp)&&!this.heroes.slice(0,this.heroes.indexOf(h)).some(o=>inspK(o.insp)===inspK(h.insp))?inspE(h.insp):null;if(I){const m=Object.assign({},I.mod||{},(I.trait&&I.trait.mod)||{});   /* 0.12.580: one hero per player inspiration */
         if(m.acc)h.acc+=m.acc;if(m.crit)h.crit+=m.crit/100;if(m.critMul)h.critMul+=m.critMul;if(m.dodge)h.dodge+=m.dodge/100;if(m.armor)h.armorPts+=m.armor;
         if(m.stamina){const add=m.stamina*((b.char&&b.char.hpPerStamina)||HP_PER_STAMINA);h.max+=add;}if(m.luck)h.luck+=m.luck;if(m.xp)h.xpBonus+=m.xp/100;
@@ -3061,7 +3062,7 @@ class Game{
         h.endRes=Math.max(0,Math.min(.75,.005*T('END')));h.kbRes=Math.min(.95,(h.kbRes||0)+h.endRes);h.armEff=1+.01*T3('END');   /* 0.12.791 (Kyle) stat buffs */
         h.kbOut=1+.005*T('STR');h.stagOut=1+.005*T('STR');h.pCritMulM=.03*T3('STR');
         h.meleeSpd*=1+.005*dl('DEX');h.rangedSpd*=1+.005*dl('DEX');h.mvMul+=.005*dl('DEX');h.pCrit=.01*T3('DEX');h.pCritMulR=.03*T3('DEX');h.pCritMul=0;h.dexGain=dl('DEX');h.armorPts=(h.armorPts||0)+(Math.floor(T('DEX')/5)-Math.floor(Tb('DEX')/5));   /* 0.12.818 (Kyle): every 5 DEX gained +1 armor */
-        h.acc+=2*d3('FOC');   /* accuracy: his starting accuracy already counts his starting Focus */h.enRegenB+=.05*dl('FOC')+.07*dl('SPI');h.cdr=Math.max(0,Math.min(.5,(h.cdr||0)+.005*T('FOC')));h.focHit=.005*T3('FOC');
+        h.acc+=2*d3('FOC');   /* accuracy: his starting accuracy already counts his starting Focus */h.enRegenB+=.035*dl('FOC')+.05*dl('SPI');   /* 0.12.831 (Kyle): FOC 0.035, SPI 0.05 a point (were 0.05 / 0.07) */h.cdr=Math.max(0,Math.min(.5,(h.cdr||0)+.005*T('FOC')));h.focHit=.005*T3('FOC');
         h.enMaxB+=3*dl('INT');{const ms=(H&&TREE7[h.key]&&H.mast)||0;h.max+=3*ms;h.enMaxB+=2*ms;h.mastLife=3*ms;h.mastEn=2*ms;}   /* 0.12.818 (Kyle): each mastery bar point +3 max life, +2 max energy */h.mCritMul=(h.mCritMul||0)+.03*T3('INT');   /* 0.12.790 fix: keep the Arcane role's crit damage */h.mCrit=.01*T3('INT')+(this.roles&&this.roles.arcane&&!h.pet&&rolesOf(h.key).includes('arcane')?this.roles.arcane.t.cr/100:0);
         h.ailRes=Math.max(0,Math.min(.4,.03*T3('SPI')));h.ailShort=0;h.healOut=1+.015*T('SPI');h.revSpi=Math.max(0,.015*T('SPI'));h.revSpd=1;
         h.luck+=2.5*d(5);
