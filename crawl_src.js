@@ -396,6 +396,7 @@ Object.assign(SK7,{
   dr_wolf:{name:'Spirit_Wolf',icon:'🐺',en:50,cd:28,kind:'summon',T:15,every:.8,dice:[2,6],range:120,count:1,n:2,big:1,c:'#9ad8ff',txt:'Spirit_Wolf · 50 energy · 28s. A spirit wolf fights for 15s, biting 2d6 every 0.8s.'},
   dr_wild:{name:'Wild_Growth',icon:'🌱',en:50,cd:26,kind:'buff',team:1,r:9999,heal:.2,T:1,low:.6,n:9,c:'#7dff9a',txt:'Wild_Growth · 50 energy · 26s. The whole team heals 20% of max life at once.'},
   dr_tranq:{name:'Tranquility',icon:'🍃',ult:1,cd:75,kind:'buff',team:1,r:9999,hot:.6,dr:.1,T:10,low:.6,n:9,c:'#7dff9a',txt:'Tranquility · ult · 75s. The whole team heals 60% of max life over 10s and takes 10% less damage.'},
+  dr_bear:{name:'Guardian_of_the_Grove',icon:'🐻',ult:1,cd:40,kind:'bear',range:160,r:50,taunt:3,dice:[2,6],every:1,slow:.2,armor:6,share:.25,endx:2,c:'#46e6aa',txt:'Guardian_of_the_Grove · ult · 40s. She charges the thickest pack (2d6 and a knock-up to everything she runs through), roars (zombies within 150px come at her for 3s) and becomes the painted bear: bonus life equal to 2x her Endurance, +6 armor, a claw swipe every 1s for 2d6 that slows 20%. Her swipes heal every other friend within 150px for 25% of the damage. She stays a bear until she drops to 25% life (she backs off and turns back) or the team badly needs her heals. The cooldown starts when she turns back.'},
   dr_wrath:{name:'Natures_Wrath',icon:'⛈️',ult:1,cd:70,kind:'zone',r:80,T:6,every:.4,dice:[2,6],stun:.2,range:220,n:3,c:'#7fd0ff',txt:'Natures_Wrath · ult · 70s. A storm on the thickest pack: 2d6 every 0.4s within 80px for 6s.'}});
 Object.assign(ROBOT_SKILL,SK7);
 function upsStd(map){const o={};for(const [sk,nm] of Object.entries(map)){const S=SK7[sk];const P=sk.split('_')[0];if(S.ult){o[sk]=[UP(sk,'u_'+sk+'1',nm[0],'🕐',5,{T:S.kind==='zone'?.5:1},S.name+' lasts +{'+(S.kind==='zone'?0.5:1)+'}s.'),
@@ -530,7 +531,7 @@ Object.assign(TREE7,{
       ["dr19",6,"Fey_Grace","🧚",3,"",{"m":{"heal":4,"dodge":1}},"Heals +{4}% stronger and +{1}% dodge."],
       ["dr21",6,"Long_Thorns","🌵",3,"",{"ab":"thorns","add":{"dur":0.2}},"Thorn Wave rolls +{0.2}s longer."],
       ["dr20",6,"Mending_Touch","🌿",3,"",{"ab":"mend","add":{"heal":0.01}},"Mend heals +{1}% more."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['dr_roots','dr_grove','dr_bark']},{at:25,opts:['dr_swarm','dr_wolf','dr_wild']}],ult:{at:35,opts:['dr_tranq','dr_wrath']},
+    skills:[{at:10,opts:['dr_roots','dr_grove','dr_bark']},{at:25,opts:['dr_swarm','dr_wolf','dr_wild']}],ult:{at:35,opts:['dr_tranq','dr_bear']},
     ups:{dr_roots:[['u_drr1','Deep_Roots_II','🌿',5,{sk:'dr_roots',add:{T:.5}},'Entangling_Roots hold +{0.5}s.',[{sk:'dr_roots',add:{stun:.2}},'Strangle: they stun 0.2s longer.']],['u_drr2','Strangle_Vines','🥀',3,{sk:'dr_roots',add:{slow:.1}},'Entangling_Roots slow {10}% more.']],
       dr_grove:[['u_drg1','Old_Grove','🌳',5,{sk:'dr_grove',add:{hot:.03}},'Healing_Grove heals +{3}% more.',[{sk:'dr_grove',add:{r:40}},'It shades friends 40px further out.']],['u_drg2','Lush_Grove','🌺',3,{sk:'dr_grove',add:{T:1}},'Healing_Grove lasts +{1}s.']],
       dr_bark:[['u_drb1','Thick_Bark','🪵',5,{sk:'dr_bark',add:{T:.5}},'Barkskin lasts +{0.5}s.',[{sk:'dr_bark',add:{'st.ar':3}},'Old oak: +3 more armor.']],['u_drb2','Ironwood','🛡️',3,{sk:'dr_bark',add:{dr:.05}},'Barkskin blocks {5}% more.']],
@@ -538,7 +539,7 @@ Object.assign(TREE7,{
       dr_wolf:[['u_drw1','Pack_Spirit','🐺',5,{sk:'dr_wolf',add:{T:1}},'Spirit_Wolf stays +{1}s.',[{sk:'dr_wolf',add:{every:-.15}},'Hunting pace: it bites every 0.65s.']],['u_drw2','Spirit_Fangs','🦷',3,{sk:'dr_wolf',add:{hits:.15}},'Spirit_Wolf bites {15}% harder.']],
       dr_wild:[['u_drl1','Wild_Bloom','🌱',5,{sk:'dr_wild',add:{heal:.02}},'Wild_Growth heals +{2}% more.',[{sk:'dr_wild',add:{low:.1}},'She calls it sooner: when the team is under 70% (was 60%).']],['u_drl2','Spring_Rain','🌧️',3,{sk:'dr_wild',add:{cdm:-.05}},'Wild_Growth cooldown {5}% shorter.']],
       dr_tranq:[['u_drt1','Long_Song','🍃',5,{sk:'dr_tranq',add:{T:1}},'Tranquility lasts +{1}s.',[{sk:'dr_tranq',add:{dr:.1}},'Deep calm: the team takes another 10% less damage.']],['u_drt2','Deep_Peace','🌿',5,{sk:'dr_tranq',add:{hot:.04}},'Tranquility heals +{4}% more.'],['u_drt3','Still_Waters','💧',3,{sk:'dr_tranq',add:{low:.05}},'She sings it sooner.'],['u_drt4','Quiet_Mind','♻️',3,{sk:'dr_tranq',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
-      dr_wrath:[['u_drx1','Long_Storm','⛈️',5,{sk:'dr_wrath',add:{T:.5}},'Natures_Wrath lasts +{0.5}s.',[{sk:'dr_wrath',add:{stun:.3}},'Thunderclap: every strike stuns 0.3s longer.']],['u_drx2','Thunder','⚡',5,{sk:'dr_wrath',add:{hits:.06}},'Natures_Wrath hits {6}% harder.'],['u_drx3','Wide_Storm','🌊',3,{sk:'dr_wrath',add:{r:6}},'Natures_Wrath +{6}px wider.'],['u_drx4','Quick_Storm','♻️',3,{sk:'dr_wrath',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
+      dr_bear:[['u_drx1','Thick_Hide','🛡️',5,{sk:'dr_bear',add:{armor:1}},'+{1} armor as the bear.',[{sk:'dr_bear',add:{taunt:1}},'Thunderous roar: it holds them 1s longer.']],['u_drx2','Savage_Claws','🐾',5,{sk:'dr_bear',add:{hits:.06}},'Bear swipes hit {6}% harder.'],['u_drx3','Spirit_Bond','💚',3,{sk:'dr_bear',add:{share:.05}},'Bear swipes heal friends +{5}% more of the damage.'],['u_drx4','Wild_Heart','♻️',3,{sk:'dr_bear',add:{cdm:-.05}},'Cooldown {5}% shorter.']]}   /* 0.12.817 (Kyle): Bear form replaces Natures_Wrath */,
     nudge:NUDGE7(['Wild_Shape','🐾','more of a Slasher: she fights up close with claws'],['Grove_Keeper','🌿','more of a Shooter: she hangs back with bolts and heals'],['Wild','🐂','more Reckless: she pushes in'],['Warden','🧱','more Careful: she keeps the team alive']),perk:20}});
 
 /* 0.12.696 (Kyle) talent trees batch 3: Tide_Warrior, Crimson_Knight, Soldier, Lumber_Jack */
@@ -4382,6 +4383,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     const inR=(x,r)=>E.filter(e=>!e.fly&&Math.abs(e.x-x)<=r);const dense=(range,r)=>{let b=null,n=0;for(const e of E){if(e.fly||Math.abs(e.x-hx)>range)continue;const c=inR(e.x,r).length+(e.boss?2:0);if(c>n){n=c;b=e;}}return [b,n];};
     const near=E.filter(e=>Math.abs(e.x-hx)<(P.range||160)).length;
     switch(S.kind){
+      case 'bear':{if(h.bear)return false;const [b,n]=dense(P.range||160,25);if(check)return !!b&&n>=3&&h.hp/h.max>.45;if(!b)return false;this.bearStart(h,P,b);return true;}
       case 'zone':{const [c,n]=dense(P.range||160,P.r);if(check)return !!c&&n>=(P.n||2);(this.zones7=this.zones7||[]).push({x:c.x,gy:c.gy!=null?c.gy:this.G,P,h,atk,t:0,tick:0,c:S.c});break;}
       case 'blast':{const [c,n]=dense(P.range||160,P.r);if(check)return !!c&&n>=(P.n||2);const cx=c.x,cg=c.gy!=null?c.gy:this.G;for(const e of inR(cx,P.r)){this.hitEnemy(e,this.rollDice(P.dice)*atk*(P.hits||1),h,{sure:1,blast:1});if(P.stun&&!e.dead&&!e.boss)e.stun=Math.max(e.stun||0,P.stun);}
         this.fx.push({k:'ring',x:cx,y:cg-10,r:P.r,t:0,c:S.c||'#ff8a3a'});this.shake=Math.max(this.shake||0,.3);break;}
@@ -4562,7 +4564,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     // heroes
     this.stepObstacles(dt,scroll);this.stepMines(dt,scroll);this.stepRobot(dt,scroll);this.stepDark(dt,scroll);
     if(this.glides&&this.glides.length){for(const G of this.glides){G.u.x=Math.max(8,G.u.x+G.dir*G.v*dt);G.v=Math.max(0,G.v-G.v*8*dt-4*dt);}this.glides=this.glides.filter(G=>G.v>0&&!G.u.alive);}   /* 0.12.201 a downed friend shoved by Familia slides */
-    for(const [i,h] of this.heroes.entries()){if(h.laneI==null){h.laneI=[2,1,3][i%3];h.gy=LANES[h.laneI];}}
+    for(const [i,h] of this.heroes.entries()){if(h.laneI==null){h.laneI=[2,1,3][i%3];h.gy=LANES[h.laneI];}if(h.bear&&!h.alive)this.bearEnd(h,false);}
     for(const h of al){
       {const hx=h.x;this._ignoreMine=h.defuse&&h.defuse.M;const want=this.freeLane(h.plan&&h.plan.lane!=null?h.plan.lane:h.laneI,h.laneI,hx-8,hx+(scroll?55:14));   // walk around obstacles
        if(want!==h.laneI&&Math.abs(h.gy-LANES[h.laneI])<1)h.laneI+=Math.sign(want-h.laneI);}
@@ -4570,7 +4572,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(h.leap){h.leap.age=(h.leap.age||0)+dt;if(h.leap.age>1.2){h.x=h.leap.x1;h.leap=null;h.leapH=0;}}
       if(h.rush){this.familiaStep(h,dt);continue;}
       if(h.noEff){this.noEffortStep(h,dt);continue;}
-      if(h.dash2){this.dash2Step(h,dt);continue;}if(this.dash2Try(h))continue;   /* 0.12.808 (Kyle): everyone's Dash */   /* 0.12.310 Tee_Grizzle's No_Effort sweep: nothing else happens until it's done */
+      if(h.dash2){this.dash2Step(h,dt);continue;}if(h.bear){this.bearStep(h,dt);continue;}if(this.dash2Try(h))continue;   /* 0.12.808 (Kyle): everyone's Dash */   /* 0.12.310 Tee_Grizzle's No_Effort sweep: nothing else happens until it's done */
       if(h.strapT>0)h.strapT-=dt;
       if(h.petting){const P=h.petting,D=P.dog;P.t+=dt;h.moving=false;if(D&&D.alive){D.pauseT=Math.max(D.pauseT||0,.1);h.face=D.x>=h.x?1:-1;}
         const foe=this.enemies.some(e=>!e.dead&&Math.abs(e.x-h.x)<45);
@@ -5757,6 +5759,39 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       case 'slow':for(const e of foes(R0)){e.slow=Math.max(e.slow||0,F.slow*r);e.slowT=Math.max(e.slowT||0,F.T||3);if(full&&F.root&&!big(e))e.rootT=Math.max(e.rootT||0,F.root);}break;
       case 'energy':for(const o of (full&&F.team?pals(F.team):[h])){o.en=Math.min(o.enMax||100,(o.en||0)+F.en*r);this.text(this.heroX(o),(o.gy||this.G)-44,'+'+Math.round(F.en*r)+' ⚡','#7ad8ff');}break;}
     if(F.also)this.flourish(h,Object.assign({},F.also,{also:null}),r,full,name+'_');}
+  /* 0.12.817 (Kyle) GUARDIAN OF THE GROVE: the Druid's bear form (art made from the Wendigo sheet, with tribal paint). */
+  bearStart(h,P,b){const hx=this.heroX(h),gy=h.gy||this.G;const END=(h.st6&&h.st6.END)||10,B=Math.round(END*(P.endx||2));
+    h.bear={t:0,P,B,arm:P.armor,ch:{x0:h.x,x1:Math.max(6,Math.min(this.W-6,b.x-(b.x>hx?8:-8))),t:0,T:.45},swT:.4,need:0,name:SK7.dr_bear.name};h.skin='druidbear';
+    h.max+=B;h.hp+=B;h.armorPts=(h.armorPts||0)+P.armor;h.kbRes=(h.kbRes||0)+.5;h.face=b.x>=hx?1:-1;h.invulnT=Math.max(h.invulnT||0,.45);h.cast=null;h.casting=0;
+    for(const e of this.enemies)if(!e.dead&&!e.boss&&Math.abs(e.x-hx)<=P.r+30){e.tauntT=Math.max(e.tauntT||0,P.taunt);e.tauntBy=h;e.target=h;}
+    this.text(hx,gy-66,'GUARDIAN OF THE GROVE!','#46e6aa');this.text(hx,gy-56,'+'+B+' life','#7dff9a');
+    this.fx.push({k:'flare7',x:hx,gy,r:P.r,t:0,life:.7,raw:1,c:'#46e6aa'});this.fx.push({k:'poof',x:hx,gy,t:0,c:'#46e6aa'});this.ev('shout',{});
+    if(this.rng()<.6)Comms.bubble(this,h,Comms.pick(['RRRAAAWR!','The grove protects!','Get behind me!']),true);}
+  bearEnd(h,low){const B=h.bear;if(!B)return;h.bear=null;h.skin=null;h.max=Math.max(1,h.max-B.B);if(h.alive)h.hp=Math.min(h.hp,h.max);h.armorPts=Math.max(0,(h.armorPts||0)-B.arm);h.kbRes=Math.max(0,(h.kbRes||0)-.5);
+    h.ulT=h.ulT||{};h.ulT[B.name]=(B.P.cd||60)*(1-(h.cdr||0));if(!h.alive)return;const hx=this.heroX(h),gy=h.gy||this.G;
+    this.fx.push({k:'poof',x:hx,gy,t:0,c:'#46e6aa'});this.text(hx,gy-56,low?'BACKING OFF!':'BACK TO DRUID','#7dff9a');
+    if(low){const near=this.enemies.filter(e=>!e.dead&&Math.abs(e.x-hx)<60);const cx=near.length?near.reduce((a,e)=>a+e.x,0)/near.length:hx+1;const to=Math.max(6,Math.min(this.W-6,hx+(cx>=hx?-1:1)*DASH.dist));
+      h.dash2={t:0,T:DASH.T,x0:h.x,x1:to,why:'escape'};h.face=to>hx?1:-1;h.invulnT=Math.max(h.invulnT||0,DASH.T);}}
+  bearStep(h,dt){const B=h.bear,P=B.P;B.t+=dt;h.ulT=h.ulT||{};h.ulT[B.name]=Math.max(h.ulT[B.name]||0,P.cd||60);const hx=this.heroX(h),gy=h.gy||this.G;h.pauseT=0;
+    if(B.ch){const C=B.ch;C.t+=dt;const k=Math.min(1,C.t/C.T);h.x=C.x0+(C.x1-C.x0)*k;h.moving=true;h.running=true;h.invulnT=Math.max(h.invulnT||0,.05);
+      for(const e of this.enemies){if(e.dead||e.fly||e._bch===B||Math.abs(e.x-this.heroX(h))>10||Math.abs((e.gy!=null?e.gy:this.G)-gy)>12)continue;e._bch=B;const d=this.rollDice(P.dice)*(h.atk/h.base.atk);this.hitEnemy(e,d,h,{sure:1,kb:6});if(!e.dead&&!e.boss){e.stun=Math.max(e.stun||0,.5);e.airT=.5;}this.fx.push({k:'spark',x:e.x,y:(e.gy!=null?e.gy:this.G)-14,t:0,c:'#46e6aa'});}
+      if(k>=1)B.ch=null;return;}
+    // turn back: too hurt, or the team badly needs her heals
+    if(h.hp<=h.max*.25){this.bearEnd(h,true);return;}
+    const pals=this.alive().filter(o=>o!==h&&!o.pet&&!o.dog);const bad=pals.filter(o=>o.hp/o.max<.3).length,low2=pals.filter(o=>o.hp/o.max<.5).length;
+    B.need=(bad>=1&&low2>=2)||bad>=2?(B.need||0)+dt:0;if(B.need>1.5){this.bearEnd(h,false);return;}
+    if(this.over||this.exiting){this.bearEnd(h,false);return;}
+    const foes=this.enemies.filter(e=>!e.dead&&!e.fly&&e.x>-4&&e.x<this.W+4);const T=foes.sort((a,b)=>Math.abs(a.x-hx)-Math.abs(b.x-hx))[0];
+    if(B.swT>0)B.swT-=dt*(h.meleeSpd||1);
+    if(T){const dx=T.x-hx;h.face=dx>=0?1:-1;const reach=16;
+      if(Math.abs(dx)>reach-2){h.x+=Math.sign(dx)*Math.min(Math.abs(dx)-(reach-4),46*(h.spdMul||1)*dt);h.moving=true;h.running=Math.abs(dx)>40;}else{h.moving=false;h.running=false;}
+      if(T.laneI!=null&&h.laneI!==T.laneI&&Math.abs(dx)<40)h.laneI+=Math.sign(T.laneI-h.laneI);
+      if(Math.abs(dx)<=reach&&B.swT<=0){B.swT=P.every;h.animM=.45;h.swingAnim=null;let dealt=0;
+        for(const e of this.enemies){if(e.dead||e.fly)continue;const ex=(e.x-hx)*h.face;if(ex<-4||ex>24||Math.abs((e.gy!=null?e.gy:this.G)-gy)>12)continue;
+          const d=this.rollDice(P.dice)*(h.atk/h.base.atk)*(P.hits||1);const hp0=e.hp;this.hitEnemy(e,d,h,{sure:1,kb:4});dealt+=Math.max(0,Math.min(d,hp0-Math.max(0,e.hp)));if(!e.dead){e.slow=Math.max(e.slow||0,P.slow);e.slowT=Math.max(e.slowT||0,2);}}
+        this.fx.push({k:'spark',x:hx+h.face*12,y:gy-12,t:0,c:'#46e6aa'});
+        if(dealt>0)for(const o of pals)if(o.alive&&Math.abs(this.heroX(o)-hx)<=50&&o.hp<o.max){this.healHero(o,dealt*(P.share||.25),false,h);this.fx.push({k:'plus',x:this.heroX(o),y:(o.gy||this.G)-14,t:0,life:.8});}}}
+    else{h.moving=false;h.running=false;}}
   noEffortStep(h,dt){const N=h.noEff,A=N.A;N.t+=dt;h.kbv=0;h.stun=0;h.moving=false;const nL=LANES.length;
     const up=N.first?.55:.08,sweep=.4;   // first pass: dash to the top first; later passes start sweeping right away
     if(N.t<up){const ty=N.dir>0?LANES[0]:LANES[nL-1];h.gy+=(ty-h.gy)*Math.min(1,dt*14);return;}
@@ -6792,6 +6827,7 @@ const T7_REV={robot:815,seekyle:815,lumberjack:815,eng:815,teeg:815,broodbot:815
 const EXALT_START={cheez:[269,302],teeg:[287,260],chibi:[264,301]};   // Cheez: Knock-Off Iron Scimitar (his beam katana's sad cousin) + Chipped Work Gloves (the casino tech). Teeg: Duct-Taped Pocket Pistol (his quick-draw) + Cracked Leather Jacket. Chibi: Rusted-Through Iron Shortsword (a little sword) + Wobbly Wooden Buckler
 function exaltStart(slot){const G=gearSlot(slot);if(!G)return;G.exSt=G.exSt||{};for(const [k,R] of Object.entries(ROLE_OF)){if(!R.includes('exalted')||G.exSt[k])continue;const ids=EXALT_START[k];if(!ids)continue;G.exSt[k]=1;const E=gearOn(slot,k);if(!E.W)E.W=newGear(ids[0],null,1);if(!E.A)E.A=newGear(ids[1],null,1);}}
 function migrateSlot(slot,player){exaltStart(slot);
+  for(const H of Object.values(slot.heroes||{}))if(H&&H.ab6)for(const q in H.ab6)if(H.ab6[q]==='dr_wrath')H.ab6[q]='dr_bear';   /* 0.12.817: Natures_Wrath became Guardian_of_the_Grove */
   for(const [k,H] of Object.entries(slot.heroes||{})){const D=TREE7[k];if(!H||!D||!D.ult||!H.ab6)continue;if(H.ab6[30]!=null&&H.ab6[35]==null&&!D.skills.some(S=>S.at===30)){H.ab6[35]=H.ab6[30];delete H.ab6[30];}}   /* 0.12.799: the ultimate moved from 30 to 35 mastery */
   for(const [k,H] of Object.entries(slot.heroes||{})){if(!H||!H.tree||!TREE7[k])continue;for(const id of Object.keys(H.tree)){const n=t7Node(k,id);if(n&&H.tree[id]>n.max)H.tree[id]=n.max;}}   /* 0.12.720: a talent that shrank (5 to 3 points) gives the extra points back */
   for(const [k,rv] of Object.entries(T7_REV)){const H=slot.heroes&&slot.heroes[k];if(!H)continue;if(k==='seekyle'&&H.ks703&&!H.t7rev)H.t7rev=703;if(H.t7rev!==rv){H.t7rev=rv;if(H.treeV===9){H.treeV=0;treeInit(H);}}}   /* rebuilt trees give their talent points back once */
