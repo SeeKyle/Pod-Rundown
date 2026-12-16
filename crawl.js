@@ -229,25 +229,25 @@ Object.assign(TREE7,{
   teeg:{start:['thechop','noeffort','robbery'],   /* 0.12.711 rebuilt the Warhound way: every talent works his own kit */
     talents:[
       ["tg1",0,"Drako_Drum","🥁",5,"",{"ab":"_ranged","add":{"clip":2}},"Drako clip +{2} rounds.",[{"ab":"_ranged","add":{"burst":1}},"Every trigger pull is a 4-round burst (was 3)."]],
-      ["tg2",0,"Hatchet_Hand","🪓",5,"",{"m":{"meleeDmg":4}},"Hatchet hits +{4}% damage.",[{"ab":"robbery","add":{"hatchetRob":1}},"Every hatchet hit robs 2 stacks at once."]],
       ["tg3",0,"Cold_Blooded","🧊",3,"",{"m":{"crit":1,"acc":1}},"+{1}% crit and +{1} accuracy."],
+      ["tg2",0,"Hatchet_Hand","🪓",5,"",{"m":{"meleeDmg":4}},"Hatchet hits +{4}% damage.",[{"ab":"robbery","add":{"hatchetRob":1}},"Every hatchet hit robs 2 stacks at once."]],
       ["tg4",1,"Strapped","🔫",1,"",{"unlock":"strapped"},"Unlocks Strapped (he passes out extra iron: his shooters get +damage, attack speed and faster reloads)."],
-      ["tg5",1,"Trick_Shot","🎱",5,"",{"ab":"noeffort","add":{"crit":0.01}},"No_Effort rounds +{1}% crit (every crit keeps the sweep going).",[{"ab":"noeffort","add":{"critRob":2}},"Every No_Effort crit robs the target 2 more stacks."]],
       ["tg6",1,"Pickpocket","🤏",3,"",{"ab":"robbery","add":{"max":1}},"Robbery stacks to +{1} more."],
+      ["tg5",1,"Trick_Shot","🎱",5,"",{"ab":"noeffort","add":{"crit":0.01}},"No_Effort rounds +{1}% crit (every crit keeps the sweep going).",[{"ab":"noeffort","add":{"critRob":2}},"Every No_Effort crit robs the target 2 more stacks."]],
       ["tg7",2,"Strapped_Up","💪",3,"tg4",{"ab":"strapped","add":{"dmg":0.05}},"Strapped gives +{5}% more damage.",[{"ab":"strapped","add":{"n":1}},"Strapped reaches one more shooter."]],
-      ["tg8",2,"Heat_Sensor","🌡️",5,"",{"ab":"thechop","mul":{"every":-0.04}},"The Chop fires {4}% faster.",[{"ab":"thechop","add":{"pierce":1}},"Chop rounds punch through one zombie into the next."]],
       ["tg9",2,"Slick_Reload","🔄",5,"",{"ab":"_ranged","mul":{"reload":-0.06}},"Drako reloads {6}% faster.",[{"ab":"_ranged","add":{"killReload":1}},"Every kill with a bullet puts 3 rounds back in the Drako."]],
+      ["tg8",2,"Heat_Sensor","🌡️",5,"",{"ab":"thechop","mul":{"every":-0.04}},"The Chop fires {4}% faster.",[{"ab":"thechop","add":{"pierce":1}},"Chop rounds punch through one zombie into the next."]],
       ["tg10",3,"Pistol_Play","🔫",1,"tg7",{"unlock":"pistolplay"},"Unlocks Pistol_Play (a zombie in his face: he slide-dashes back and empties a pistol)."],
-      ["tg11",3,"Heavy_Pockets","💰",5,"",{"ab":"robbery","mul":{"steal":0.08}},"Robbery takes {8}% more armor per stack.",[{"ab":"robbery","add":{"killEn":3}},"When a robbed zombie dies he pockets 3 energy per stack."]],
       ["tg12",3,"Street_Smarts","👟",5,"",{"m":{"dodge":1,"move":2}},"+{1}% dodge and +{2}% move speed."],
+      ["tg11",3,"Heavy_Pockets","💰",5,"",{"ab":"robbery","mul":{"steal":0.08}},"Robbery takes {8}% more armor per stack.",[{"ab":"robbery","add":{"killEn":3}},"When a robbed zombie dies he pockets 3 energy per stack."]],
       ["tg13",4,"Fan_the_Hammer","🔥",3,"tg10",{"ab":"pistolplay","add":{"shots":1}},"Pistol_Play fires +{1} more round.",null,{"xor":"tg15"}],
-      ["tg14",4,"Kingpin","👑",5,"tg11",{"ab":"robbery","add":{"dur":3}},"Robbery stacks last +{3}s.",[{"ab":"robbery","add":{"targets":1}},"He can rob one more zombie at once (4)."]],
       ["tg15",4,"Gunslinger","🤠",5,"tg10",{"ab":"pistolplay","add":{"crit":0.02}},"Pistol_Play rounds +{2}% crit.",null,{"xor":"tg13"}],
+      ["tg14",4,"Kingpin","👑",5,"tg11",{"ab":"robbery","add":{"dur":3}},"Robbery stacks last +{3}s.",[{"ab":"robbery","add":{"targets":1}},"He can rob one more zombie at once (4)."]],
       ["tg16",5,"Getaway","💨",5,"tg13",{"ab":"pistolplay","mul":{"cd":-0.06}},"Pistol_Play comes back {6}% sooner."],
-      ["tg17",5,"Chopper_City","🚁",5,"",{"ab":"thechop","add":{"dur":0.25}},"Hit_'Em_With_The_Chop lasts +{0.25}s.",[{"ab":"thechop","add":{"heatMark":0.1}},"Heat-marked: every zombie the Chop hits takes 10% more damage from everyone for 3s."]],
+      ["tg17",5,"Slick_Slide","💨",3,"tg15",{"ab":"pistolplay","add":{"slide":5}},"Pistol_Play slides him +{15}px further back."],
       ["tg18",5,"Bandolier","🎒",3,"",{"m":{"enRegen":0.25,"armor":2}},"+{0.25} energy a second and +{2} armor."],
-      ["tg19",6,"Made_Man","💼",3,"",{"m":{"rangedDmg":3,"luck":2}},"Pistol +{3}% damage and +{2} Luck."],
-      ["tg20",6,"Hot_Chop","🔥",3,"",{"ab":"thechop","add":{"dur":0.25}},"Hit 'Em With The Chop fires +{0.25}s longer."],
+      ["tg19",6,"Lead_Storm","🌪️",3,"tg16",{"fl":{"ab":"pistolplay","k":"nova","n":1,"s":6,"r":28,"kb":6,"stun":0.4,"c":"#ffb040"}},"Pistol_Play ends in a storm of ricochets: {1}d6 to every zombie within 85px of him.",[{},"Full points: the ricochets stun them 0.4s."]],
+      ["tg20",6,"Dead_Eye","🎯",3,"tg17",{"fl":{"ab":"pistolplay","k":"mark","amp":0.05,"T":5,"r":40,"c":"#ff4a5a"}},"Every zombie within 120px gets marked: it takes +{5}% damage from everyone for 5s."],
       ["tg21",6,"Trick_Bounce","🎱",1,"",{"ab":"noeffort","add":{"passes":1}},"No_Effort bullets pass through +{1} more zombie."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['tg_smoke','tg_molly','tg_snitch']},{at:25,opts:['tg_driveby','tg_shield','tg_streak']}],ult:{at:35,opts:['tg_spray','tg_last']},
     ups:{tg_smoke:[['u_tgs1','Thick_Smoke','🌫️',5,{sk:'tg_smoke',add:{T:.5}},'Smoke_Bomb lasts +{0.5}s.',[{sk:'tg_smoke',add:{r:12}},'The cloud spreads 12px wider.']],['u_tgs2','Pepper_Mix','🌶️',3,{sk:'tg_smoke',add:{slow:.1}},'Smoke_Bomb slows {10}% more.']],
@@ -262,27 +262,27 @@ Object.assign(TREE7,{
            {at:25,opts:[['Reckless','🐂',{aggr:3},'more Reckless: he pushes in and keeps shooting'],['Careful','🧱',{aggr:-3},'more Careful: he waits for good moments']]}],perk:20},
   eng:{start:['build','attach','plating'],   /* 0.12.708 (Kyle) rebuilt the Warhound way */
     talents:[
-      ["en1",0,"Quick_Hands","✋",5,"",{"m":{"build":5}},"He builds {5}% faster."],
       ["en2",0,"Wrench_Wrist","🔧",5,"",{"m":{"meleeDmg":4,"kbRes":4}},"Wrench hits +{4}% damage and +{4}% knockback resistance."],
       ["en3",0,"Fat_Nades","💣",3,"",{"m":{"rangedDmg":5}},"Grenades +{5}% damage."],
-      ["en4",1,"Satchel_Charge","🎒",1,"",{"unlock":"satchel"},"Unlocks Satchel_Charge (the biggest blast in the game, set off when it's worth it)."],
+      ["en1",0,"Quick_Hands","✋",5,"",{"m":{"build":5}},"He builds {5}% faster."],
       ["en5",1,"Turret_Mounts","🔩",3,"",{"ab":"attach","add":{"charges":1}},"Attach_Turret holds +{1} more charge."],
+      ["en4",1,"Satchel_Charge","🎒",1,"",{"unlock":"satchel"},"Unlocks Satchel_Charge (the biggest blast in the game, set off when it's worth it)."],
       ["en6",1,"Riveted","🛡️",5,"",{"ab":"plating","add":{"hits":1}},"Field_Plating lasts +{1} more hit.",[{"ab":"plating","add":{"react":1}},"REACTIVE PLATES: when a plate breaks it bursts, shoving nearby zombies back and stunning them 0.5s."]],
+      ["en9",2,"Shaped_Charge","🧨",3,"en4",{"ab":"satchel","add":{"kb":15}},"Satchel_Charge blasts zombies +{15} further.",[{"ab":"satchel","mul":{"cd":-0.2}},"Demolition crew: Satchel_Charge comes back 20% sooner."],{"xor":"en7"}],
       ["en7",2,"Cluster_Charge","💥",3,"en4",{"ab":"satchel","mul":{"r":0.1}},"Satchel_Charge blast {10}% bigger.",[{"ab":"satchel","add":{"cluster":3}},"CLUSTER: the satchel throws 3 bomblets that pop 0.5s later for 1d6 each."],{"xor":"en9"}],
       ["en8",2,"Overclock","⚙️",1,"",{"unlock":"repair"},"Unlocks Overclock (cranks everything he's built)."],
-      ["en9",2,"Shaped_Charge","🧨",3,"en4",{"ab":"satchel","add":{"kb":15}},"Satchel_Charge blasts zombies +{15} further.",[{"ab":"satchel","mul":{"cd":-0.2}},"Demolition crew: Satchel_Charge comes back 20% sooner."],{"xor":"en7"}],
-      ["en10",3,"Quick_Fuse","⏱️",5,"en7",{"ab":"satchel","mul":{"cd":-0.06}},"Satchel_Charge comes back {6}% sooner.",[{"ab":"satchel","add":{"kb":40}},"The satchel's shove throws zombies much further."]],
+      ["en12",3,"Long_Throw","🎒",5,"en9",{"ab":"satchel","add":{"max":10}},"Satchel_Charge can be thrown +{30}px further."],
       ["en11",3,"Overtime","🕐",5,"en8",{"ab":"repair","add":{"towerHit":0.5}},"Overclock lasts +{0.5}s.",[{"ab":"repair","add":{"spark":1}},"SPARKS: when Overclock kicks in, zombies within 40px of his buildings get zapped for 2d6 and stunned 0.5s."]],
-      ["en12",3,"Junkyard_Guns","🚗",5,"",{"ab":"attach","path":"car","add":{"burst":1}},"Car turrets fire +{1} more round a burst.",[{"ab":"attach","add":{"mechKeep":1}},"MECH MOUNTS: a turret on the Warhound or Brood_Bot lasts 5s longer, and stays on if the robot goes down (it just stops shooting until it's back up)."]],
-      ["en13",4,"Life_Tether","🔗",1,"",{"unlock":"syphon"},"Unlocks Life_Tether (a beam of life to a zombie or a friend)."],
+      ["en10",3,"Quick_Fuse","⏱️",5,"en7",{"ab":"satchel","mul":{"cd":-0.06}},"Satchel_Charge comes back {6}% sooner.",[{"ab":"satchel","add":{"kb":40}},"The satchel's shove throws zombies much further."]],
+      ["en15",4,"Demo_Rush","🧨",3,"en10",{"fl":{"ab":"satchel","k":"buff","b":{"sp":0.04,"mv":0.04},"T":5,"r":50,"c":"#ffb040"}},"Blowing a Satchel_Charge pumps up the crew: friends within 150px get +{4}% attack and move speed for 5s."],
       ["en14",4,"Foreman","👷",5,"",{"ab":"build","path":"tower","add":{"hitAdd":1}},"Watchtowers take +{1} more hit.",[{"ab":"build","path":"tower","add":{"regen":0.01}},"MEDICAL towers heal 2% a second (was 1%)."]],
-      ["en15",4,"Grenade_Belt","🎒",5,"",{"ab":"_ranged","mul":{"reload":-0.05}},"Grenade launcher reloads {5}% faster."],
-      ["en16",5,"Power_Tools","🔋",3,"",{"m":{"enRegen":0.25,"crit":2}},"+{0.25} energy a second and +{2}% crit."],
-      ["en17",5,"Long_Tether","📏",5,"en13",{"ab":"syphon","add":{"pct":0.005}},"Life_Tether drains and heals +{0.5}% more a tick."],
+      ["en16",4,"Backblast","🌐",3,"en12",{"fl":{"ab":"satchel","k":"nova","n":1,"s":8,"r":30,"kb":12,"stun":0.5,"c":"#ffd23f"}},"The blast's shockwave rolls back past him: {1}d8 and a shove to every zombie within 90px.",[{},"Full points: the shockwave stuns 0.5s."]],
+      ["en13",5,"Life_Tether","🔗",1,"",{"unlock":"syphon"},"Unlocks Life_Tether (a beam of life to a zombie or a friend)."],
       ["en18",5,"Master_Builder","🏗️",5,"en14",{"ab":"build","path":"tower","add":{"r":6}},"Tower auras reach +{6}px further.",[{"ab":"build","path":"tower","add":{"acc":6}},"SPOTTER towers give 6 more accuracy."]],
-      ["en19",6,"Union_Rules","📋",3,"",{"m":{"enMax":5,"cdr":2}},"+{5} max energy and {2}% shorter cooldowns."],
-      ["en20",6,"Quick_Mount","🔩",3,"",{"ab":"attach","mul":{"cd":-0.06}},"Attach_Turret recharges {6}% faster."],
-      ["en21",6,"Quick_Plates","🛡️",3,"",{"ab":"plating","mul":{"T":-0.08}},"Friends standing by him get their Field_Plating {8}% sooner."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
+      ["en19",5,"Union_Rules","📋",3,"",{"m":{"enMax":5,"cdr":2}},"+{5} max energy and {2}% shorter cooldowns."],
+      ["en17",6,"Long_Tether","📏",5,"en13",{"ab":"syphon","add":{"pct":0.005}},"Life_Tether drains and heals +{0.5}% more a tick."],
+      ["en21",6,"Quick_Plates","🛡️",3,"",{"ab":"plating","mul":{"T":-0.08}},"Friends standing by him get their Field_Plating {8}% sooner."],
+      ["en20",6,"Quick_Mount","🔩",3,"",{"ab":"attach","mul":{"cd":-0.06}},"Attach_Turret recharges {6}% faster."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['en_sentry','en_coil','en_barr']},{at:25,opts:['en_mech','en_drones','en_mines']}],ult:{at:35,opts:['en_fort','en_orbit']},
     ups:{en_sentry:[['u_ens1','Belt_Feed','🔗',5,{sk:'en_sentry',add:{T:1}},'Sentry_Gun runs +{1}s longer.',[{sk:'en_sentry',add:{count:1}},'He drops two sentries.']],['u_ens2','Hot_Barrel','🔥',3,{sk:'en_sentry',add:{every:-.05}},'The sentry fires {0.05}s faster.']],
       en_coil:[['u_enc1','Copper_Wind','🌀',5,{sk:'en_coil',add:{r:5}},'Tesla_Coil reaches +{5}px.',[{sk:'en_coil',add:{slow:.3}},'The zaps also slow zombies 30%.']],['u_enc2','High_Voltage','⚡',3,{sk:'en_coil',add:{stun:.1}},'Each zap stuns +{0.1}s longer.']],
@@ -306,16 +306,16 @@ Object.assign(TREE7,{
       ["ks8",2,"Encore","🎶",5,"ks5",{"ab":"beatbox","add":{"spd":0.02}},"Friends on the beat swing +{2}% faster.",[{"ab":"beatbox","add":{"dropHeal":0.03}},"Every BASS DROP also heals friends in range 3% of their life."]],
       ["ks9",2,"Big_Portions","🥘",3,"ks6",{"ab":"orderup","add":{"dur":1}},"Family_Meal cooks +{1}s longer.",[{"ab":"orderup","add":{"spicy":0.15}},"Extra spicy: every plate also gives +15% attack and move speed for 4s."]],
       ["ks10",3,"Everyone_Come_Together","🤝",1,"",{"unlock":"together"},"Unlocks Everyone, Come Together (the meetup circle)."],
-      ["ks11",3,"Dad_Jokes","😂",5,"",{"ab":"heartdad","add":{"under":0.02}},"Heart_Warrior_Dad kicks in +{2}% sooner (at more life).",[{"ab":"heartdad","add":{"roar":1}},"DAD ROAR: when it kicks in, zombies within 80px get knocked back and stunned 1s."]],
       ["ks12",3,"Thick_Skin","🧥",5,"",{"m":{"armor":1}},"+{1} armor."],
+      ["ks11",3,"Dad_Jokes","😂",5,"",{"ab":"heartdad","add":{"under":0.02}},"Heart_Warrior_Dad kicks in +{2}% sooner (at more life).",[{"ab":"heartdad","add":{"roar":1}},"DAD ROAR: when it kicks in, zombies within 80px get knocked back and stunned 1s."]],
       ["ks13",4,"Hype_Man","📣",3,"ks10",{"ab":"together","add":{"per":0.03}},"Come Together gives +{3}% more per head.",null,{"xor":"ks14"}],
       ["ks14",4,"Group_Hug","🤗",5,"ks10",{"ab":"together","add":{"rx":5}},"Everyone, Come Together pulls friends from +{15}px further.",[{"ab":"together","add":{"max":1}},"Plus-one: one more friend counts."],{"xor":"ks13"}],
       ["ks15",4,"Vibe_Coding","💻",1,"",{"unlock":"vibecode"},"Unlocks Vibe_Coding (he prompts Claude mid-fight)."],
-      ["ks16",5,"Howl_Along","🎶",5,"",{"ab":"beatbox","add":{"wolfBeat":0.06},"also":{"ab":"wolfout","add":{"heal":0.0025}}},"During Wolf Out!!!, Drop_the_Beat hits +{6}% harder and Leon heals +{0.25}% more."],
-      ["ks17",5,"Dad_Bod","🧔",5,"",{"ab":"heartdad","add":{"selfHeal":0.03}},"Heart_Warrior_Dad also heals him {3}% of his life."],
+      ["ks16",5,"Block_Party","🎉",1,"ks13",{"ab":"together","add":{"max":1}},"Everyone, Come Together counts +{1} more friend."],
+      ["ks17",5,"Huddle_Up","🫂",5,"ks14",{"ab":"together","add":{"pull":0.03}},"Everyone, Come Together pulls friends in {3}% harder."],
       ["ks18",5,"Hotfix","🩹",5,"ks15",{"ab":"vibecode","add":{"bug":-0.02}},"Vibe_Coding breaks {2}% less often."],
-      ["ks19",6,"Short_Order","🍳",3,"",{"m":{"heal":4,"enRegen":0.15}},"Heals +{4}% stronger and +{0.15} energy a second."],
-      ["ks20",6,"Zoomies","🐺",3,"",{"ab":"wolfout","add":{"spd":6}},"Wolf Out runs +{6} faster."],
+      ["ks19",6,"Hype_Train","📣",3,"ks16",{"fl":{"ab":"together","k":"buff","b":{"dm":0.04,"sp":0.03},"T":7,"r":55,"c":"#ff8ad2"}},"Calling everyone together fires them up: friends within 165px get +{4}% damage and +{3}% attack speed for 7s."],
+      ["ks20",6,"Family_Dinner","🍲",3,"ks17",{"fl":{"ab":"together","k":"heal","pct":0.03,"r":55,"cleanse":1,"c":"#7dff9a"}},"When he calls them over, friends within 165px heal {3}% of their life.",[{},"Full points: it also clears bleeds, slows and poison."]],
       ["ks21",6,"Bass_Drop","🔊",3,"",{"ab":"beatbox","add":{"drop":1}},"Drop_the_Beat drops +{1} more beat."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['ks_battle','ks_snack','ks_boys']},{at:25,opts:['ks_night','ks_cmdr','ks_rally']}],ult:{at:35,opts:['ks_dice','ks_dad']},
     ups:{ks_battle:[[ 'u_ksb1','Freestyle','🎤',5,{sk:'ks_battle',add:{T:.5}},'Beatbox_Battle lasts +{0.5}s.',[{sk:'ks_battle',add:{dr:.1}},'He takes another 10% less damage while battling.']],['u_ksb2','Crowd_Goes_Wild','🙌',3,{sk:'ks_battle',add:{'st.sp':.05}},'+{5}% attack speed while battling.']],
@@ -333,24 +333,24 @@ Object.assign(TREE7,{
       ["bb1",0,"Bigger_Brood","🕷️",3,"",{"ab":"spiderbot","mul":{"hp":0.1}},"Spider bots +{10}% life."],
       ["bb2",0,"Claw_Grip","🦀",5,"",{"m":{"meleeDmg":3,"kb":2}},"Claw +{3}% damage and shoves +{2} harder."],
       ["bb3",0,"Hot_Rivets","🔩",5,"",{"m":{"rangedDmg":4,"acc":1}},"Rivets +{4}% damage and +{1} accuracy.",[{"ab":"_ranged","add":{"weld":0.25}},"Spot weld: rivets hit 25% harder on a zombie one of his bots is biting."]],
-      ["bb4",1,"Volatile_Core","💥",3,"",{"ab":"spiderbot","mul":{"r":0.1}},"Spider bots pop {10}% bigger."],
       ["bb5",1,"Wire_Web","🕸️",1,"",{"unlock":"wireweb"},"Unlocks Wire_Web (a slowing net on the thickest pack)."],
       ["bb6",1,"Recycler","♻️",5,"",{"ab":"scrapper","add":{"rep":0.005}},"Scrap_Recycler repairs +{0.5}% more.",[{"ab":"scrapper","add":{"en2":4}},"Every pop also gives him +4 more energy."]],
+      ["bb4",1,"Volatile_Core","💥",3,"",{"ab":"spiderbot","mul":{"r":0.1}},"Spider bots pop {10}% bigger."],
       ["bb7",2,"Shock_Web","⚡",5,"bb5",{"ab":"wireweb","add":{"slowT":0.5}},"Wire_Web holds +{0.5}s longer.",[{"ab":"wireweb","mul":{"r":0.3}},"Big web: Wire_Web is 30% wider."],{"xor":"bb8"}],
       ["bb8",2,"Sticky_Web","🧵",3,"bb5",{"ab":"wireweb","add":{"slow":0.04}},"Wire_Web slows {4}% more.",null,{"xor":"bb7"}],
       ["bb9",2,"Chain_Reaction","⛓️",5,"",{"ab":"detonate","mul":{"r":0.08}},"Chain_Detonation blasts {8}% bigger.",[{"ab":"detonate","add":{"stun":0.4}},"Chain_Detonation stuns 0.4s longer."]],
+      ["bb11",3,"Long_Throw","🎯",5,"bb7",{"ab":"wireweb","add":{"range":10}},"Wire_Web flies +{30}px further."],
+      ["bb15",3,"Wide_Spool","🕸️",5,"bb8",{"ab":"wireweb","add":{"r":2}},"Wire_Web is +{6}px wider."],
       ["bb10",3,"Overclock","⚡",1,"",{"unlock":"botclock"},"Unlocks Overclock (his bots go fast and tough)."],
-      ["bb11",3,"Riveted_Hull","🛡️",5,"",{"m":{"armor":1,"dodge":1}},"+{1} armor and +{1}% dodge."],
-      ["bb12",3,"Big_Boom","💣",5,"bb9",{"ab":"detonate","mul":{"cd":-0.05}},"Chain_Detonation comes back {5}% sooner."],
-      ["bb13",4,"Hot_Clock","🔥",3,"bb10",{"ab":"botclock","add":{"dur":1}},"Overclock lasts +{1}s.",[{"ab":"botclock","add":{"spd":0.15}},"Overclocked bots move and bite another 15% faster."]],
       ["bb14",4,"Brood_Mother","👑",5,"",{"ab":"spiderbot","mul":{"cd":-0.06}},"Spider_Bot comes back {6}% sooner.",[{"ab":"spiderbot","add":{"cap":1}},"+1 spider bot at once (4)."]],
-      ["bb15",4,"Rapid_Rivets","🔩",5,"",{"m":{"rangedSpd":5}},"Rivet gun fires {5}% faster.",[{"ab":"_ranged","add":{"clip":4}},"Rivet gun clip +4."]],
-      ["bb16",5,"Battery_Pack","🔋",3,"",{"m":{"enRegen":0.25,"move":3}},"+{0.25} energy a second and +{3}% move speed."],
+      ["bb18",4,"Scrap_Plating","🛡️",3,"bb15",{"fl":{"ab":"wireweb","k":"shield","pct":0.03,"T":5,"team":50,"c":"#c0ff7a"}},"Throwing Wire_Web bolts scrap onto him: a shield worth {3}% of his max life for 5s.",[{},"Full points: friends within 150px get the shield too."]],
+      ["bb16",4,"Live_Wires","⚡",3,"bb11",{"fl":{"ab":"wireweb","k":"chain","n":1,"d":[1,8],"range":80,"slow":0.3,"c":"#7ad8ff"}},"Throwing Wire_Web sparks off him: lightning arcs through 1 + {1} zombies within 240px for 1d8 each.",[{},"Full points: the arcs slow them 30% for 2s."]],
       ["bb17",5,"Hive_Mind","🐝",5,"bb14",{"ab":"spiderbot","mul":{"every":-0.05}},"Spider bots bite {5}% faster.",[{"ab":"spiderbot","mul":{"hp":0.25}},"Spider bots +25% life."]],
-      ["bb18",5,"Gyro_Sights","🎯",5,"",{"m":{"acc":1,"crit":1}},"+{1} accuracy and +{1}% crit."],
+      ["bb13",5,"Hot_Clock","🔥",3,"bb10",{"ab":"botclock","add":{"dur":1}},"Overclock lasts +{1}s.",[{"ab":"botclock","add":{"spd":0.15}},"Overclocked bots move and bite another 15% faster."]],
+      ["bb12",5,"Big_Boom","💣",5,"bb9",{"ab":"detonate","mul":{"cd":-0.05}},"Chain_Detonation comes back {5}% sooner."],
       ["bb19",6,"Hive_Armor","🛡️",3,"",{"m":{"rangedSpd":3,"kbRes":3}},"Rivets fire +{3}% faster and +{3}% knockback resistance."],
-      ["bb20",6,"Big_Clutch","🕷️",1,"",{"ab":"spiderbot","add":{"cap":1}},"+{1} more Spider_Bot out at once."],
-      ["bb21",6,"Short_Fuse","⏱️",3,"",{"ab":"detonate","mul":{"cd":-0.06}},"Chain_Detonation comes back {6}% sooner."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
+      ["bb21",6,"Short_Fuse","⏱️",3,"",{"ab":"detonate","mul":{"cd":-0.06}},"Chain_Detonation comes back {6}% sooner."],
+      ["bb20",6,"Big_Clutch","🕷️",1,"",{"ab":"spiderbot","add":{"cap":1}},"+{1} more Spider_Bot out at once."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['bb_turret','bb_leech','bb_arcnet']},{at:25,opts:['bb_burst','bb_golem','bb_shell']}],ult:{at:35,opts:['bb_infest','bb_boom']},
     ups:{bb_turret:[['u_bbt1','Welded_Tight','🔩',5,{sk:'bb_turret',add:{T:1}},'Scrap_Turret lasts +{1}s.',[{sk:'bb_turret',add:{every:-.05}},'Faster feed: it fires every 0.35s.']],['u_bbt2','Double_Feed','🔫',3,{sk:'bb_turret',add:{hits:.15}},'Scrap_Turret hits {15}% harder.']],
       bb_leech:[['u_bbl1','Fat_Leech','🪱',5,{sk:'bb_leech',add:{hot:.03}},'Leech_Bot heals +{3}% more.',[{sk:'bb_leech',add:{'st.ls':3}},'+3% more lifesteal while it feeds.']],['u_bbl2','Long_Feed','🔌',3,{sk:'bb_leech',add:{T:1}},'Leech_Bot lasts +{1}s.']],
@@ -411,26 +411,26 @@ Object.assign(TREE7,{
   jp:{start:['noscope','trash','baked'],   /* 0.12.713 rebuilt the Warhound way: every talent works his own kit */
     talents:[
       ["jp1",0,"Bolt_Action","🔫",5,"",{"m":{"rangedDmg":6}},"Kar98 shots +{6}% damage.",[{"ab":"noscope","add":{"crit":0.1}},"Same rifle: No_Scope +10% crit too."]],
-      ["jp2",0,"Sword_&_Board","🛡️",5,"",{"ab":"baked","add":{"block":0.01}},"The homemade board blocks +{1}% more hits.",[{"ab":"baked","add":{"blockStun":0.5}},"Shield check: every block stuns the zombie that swung for 0.5s."]],
       ["jp3",0,"Steady_Breath","🌬️",3,"",{"m":{"acc":1,"critMul":3}},"+{1} accuracy, and crits hit +{3}% harder."],
+      ["jp2",0,"Sword_&_Board","🛡️",5,"",{"ab":"baked","add":{"block":0.01}},"The homemade board blocks +{1}% more hits.",[{"ab":"baked","add":{"blockStun":0.5}},"Shield check: every block stuns the zombie that swung for 0.5s."]],
       ["jp4",1,"Toke_Break","🍃",1,"",{"unlock":"toke"},"Unlocks Toke_Break (a quick smoke: patched up and HIGH for 30s)."],
-      ["jp5",1,"Deep_Scope","🔭",3,"",{"ab":"noscope","add":{"pierce":1}},"No_Scope punches through +{1} more zombie.",[{"ab":"noscope","add":{"range":40}},"Long glass: No_Scope reaches 40px further."]],
       ["jp6",1,"Long_Line","🎣",3,"",{"ab":"trash","add":{"len":10}},"Trawl_Line reaches +{10}px."],
+      ["jp5",1,"Deep_Scope","🔭",3,"",{"ab":"noscope","add":{"pierce":1}},"No_Scope punches through +{1} more zombie.",[{"ab":"noscope","add":{"range":40}},"Long glass: No_Scope reaches 40px further."]],
       ["jp7",2,"Good_Kush","🌿",3,"jp4",{"ab":"toke","add":{"heal":0.02}},"Toke_Break heals +{2}% more.",[{"ab":"toke","add":{"high":10}},"Top shelf: the high lasts 10s longer."],{"xor":"jp8"}],
       ["jp8",2,"Hotbox","💨",5,"jp4",{"ab":"toke","add":{"dur":0.5}},"Toke_Break lasts +{0.5}s longer.",[{"ab":"toke","add":{"high":10}},"Hotbox: the high lasts 10s longer."],{"xor":"jp7"}],
       ["jp9",2,"Heavy_Catch","🐟",5,"",{"ab":"trash","add":{"dmgMul":0.05}},"Trawl_Line hits {5}% harder.",[{"ab":"trash","add":{"stun":0.5}},"Every zombie in the net is stunned 0.5s when he hauls it in."]],
+      ["jp12",3,"Pass_It_Around","🤝",5,"jp7",{"ab":"toke","mul":{"cd":-0.05}},"Toke_Break comes back {5}% sooner."],
       ["jp10",3,"Protect_the_Familia","🤝",1,"",{"unlock":"familia"},"Unlocks Protect_the_Familia (he charges in to shield a hurt friend and bashes the zombie on them)."],
-      ["jp11",3,"Mellow","😌",5,"",{"ab":"baked","add":{"dr":0.02}},"While high he takes {2}% less damage.",[{"ab":"baked","add":{"en":0.5}},"High energy: +0.5 more energy a second while high."]],
-      ["jp12",3,"Raid_Boots","🥾",5,"",{"m":{"move":2,"luck":1}},"+{2}% move speed and +{1} Luck."],
+      ["jp17",3,"Second_Wind","🫁",5,"jp8",{"fl":{"ab":"toke","k":"energy","en":4,"c":"#a6ff2e"}},"Toke_Break gives him +{4} energy."],
+      ["jp15",4,"Contact_High","🌿",3,"jp12",{"fl":{"ab":"toke","k":"heal","pct":0.025,"r":50,"c":"#8ae03a"}},"His smoke drifts over: friends within 150px heal {2.5}% when he lights up."],
       ["jp13",4,"Big_Shield","🛡️",3,"jp10",{"ab":"familia","add":{"shield":0.05}},"Protect_the_Familia shield +{5}% stronger."],
-      ["jp14",4,"Slippery","💨",5,"jp11",{"ab":"baked","add":{"dodge":0.02}},"While high: +{2}% dodge."],
-      ["jp15",4,"Gamer_Reflex","🎮",5,"",{"ab":"noscope","mul":{"cd":-0.06}},"No_Scope comes back {6}% sooner.",[{"ab":"noscope","add":{"killEn":15}},"Clip it!: every zombie a No_Scope kills gives back 15 energy."]],
+      ["jp18",4,"Hotbox_Cloud","💨",3,"jp17",{"fl":{"ab":"toke","k":"fear","T":0.4,"r":35,"slow":0.3,"c":"#a6ff2e"}},"The cloud chokes zombies: everything within 105px backs off for {0.4}s.",[{},"Full points: then they stumble 30% slower."]],
+      ["jp11",5,"Mellow","😌",5,"",{"ab":"baked","add":{"dr":0.02}},"While high he takes {2}% less damage.",[{"ab":"baked","add":{"en":0.5}},"High energy: +0.5 more energy a second while high."]],
       ["jp16",5,"Familia_First","❤️",5,"jp13",{"ab":"familia","add":{"shieldT":0.5}},"Protect_the_Familia's shield lasts +{0.5}s longer.",[{"ab":"familia","add":{"bashStun":0.5}},"The shield bash stuns 0.5s longer."]],
-      ["jp17",5,"Guild_Leader","👑",3,"",{"m":{"cdr":5,"enRegen":0.25}},"Cooldowns {5}% faster and +{0.25} energy a second."],
-      ["jp18",5,"Shield_Slam","🪨",5,"",{"m":{"meleeDmg":3,"kb":2}},"Sword hits +{3}% damage and shove +{2} harder."],
-      ["jp19",6,"Sniper_Nest","🪺",3,"",{"m":{"rangedDmg":3,"critMul":4}},"Rifle +{3}% damage, and crits hit +{4}% harder."],
-      ["jp20",6,"Through_And_Through","🎯",1,"",{"ab":"noscope","add":{"pierce":1}},"No_Scope pierces +{1} more zombie."],
-      ["jp21",6,"Big_Net","🎣",3,"",{"ab":"trash","add":{"max":1}},"Trawl_Line drags +{1} more zombie."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
+      ["jp19",5,"Sniper_Nest","🪺",3,"",{"m":{"rangedDmg":3,"critMul":4}},"Rifle +{3}% damage, and crits hit +{4}% harder."],
+      ["jp14",6,"Slippery","💨",5,"jp11",{"ab":"baked","add":{"dodge":0.02}},"While high: +{2}% dodge."],
+      ["jp21",6,"Big_Net","🎣",3,"",{"ab":"trash","add":{"max":1}},"Trawl_Line drags +{1} more zombie."],
+      ["jp20",6,"Through_And_Through","🎯",1,"",{"ab":"noscope","add":{"pierce":1}},"No_Scope pierces +{1} more zombie."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['jp_drag','jp_hotbox','jp_flash']},{at:25,opts:['jp_wall','jp_spot','jp_volley']}],ult:{at:35,opts:['jp_arty','jp_raid']},
     ups:{jp_drag:[['u_jpd1','Strong_Line','🪝',5,{sk:'jp_drag',add:{pct:.04}},'They come back with +{4}% more life.',[{sk:'jp_drag',add:{cdm:-.15}},'Quick cast: Drag_Net cooldown 15% shorter.']],['u_jpd2','Quick_Reel','🎣',3,{sk:'jp_drag',add:{cdm:-.05}},'Drag_Net cooldown {5}% shorter.']],
       jp_hotbox:[['u_jph1','Long_Sesh','🌫️',5,{sk:'jp_hotbox',add:{T:.5}},'Hotbox lasts +{0.5}s.',[{sk:'jp_hotbox',add:{r:12}},'Everybody\'s invited: the cloud is 12px wider.']],['u_jph2','Dense_Smoke','💨',3,{sk:'jp_hotbox',add:{slow:.1}},'Hotbox slows {10}% more.']],
@@ -453,14 +453,14 @@ Object.assign(TREE7,{
       ["ed8",2,"Big_Mouth","📣",5,"ed4",{"ab":"chutz","add":{"r":5}},"Chutzpah reaches +{15}px further.",[{"ab":"chutz","add":{"max":2}},"Loud and proud: Chutzpah counts 2 more hits."],{"xor":"ed7"}],
       ["ed9",2,"Good_Arm","💪",5,"",{"ab":"toolbox","mul":{"cd":-0.05}},"Toolbox_Toss comes back {5}% sooner.",[{"ab":"toolbox","add":{"refund":0.5}},"Measure twice: a toolbox that kills its target comes back twice as fast."]],
       ["ed10",3,"Bulldog","🐶",5,"ed7",{"ab":"chutz","add":{"dur":0.5}},"Chutzpah lasts +{0.5}s.",[{"ab":"chutz","add":{"r":30}},"Louder mouth: Chutzpah pulls zombies from 30px further."]],
+      ["ed12",3,"Trash_Talk","🗯️",5,"ed8",{"ab":"chutz","add":{"per":0.02}},"Every Chutzpah stack is worth +{2}% more."],
       ["ed11",3,"Power_of_Friendship","🤝",1,"",{"unlock":"friend"},"Unlocks Power_of_Friendship (he powers up and the friends near him hit harder)."],
-      ["ed12",3,"Anime_Fan","📺",5,"",{"m":{"crit":1,"critMul":3}},"+{1}% crit and crits hit +{3}% harder."],
-      ["ed13",4,"Work_Boots","👢",5,"",{"m":{"armor":1,"kbRes":2}},"+{1} armor and +{2}% knockback resistance."],
+      ["ed13",4,"Come_At_Me","💢",3,"ed10",{"fl":{"ab":"chutz","k":"shield","pct":0.04,"T":4,"c":"#ffd27a"}},"Calling them out, he braces: a shield worth {4}% of his max life for 4s."],
+      ["ed15",4,"Loudmouth","📢",3,"ed12",{"fl":{"ab":"chutz","k":"slow","slow":0.08,"T":3,"r":40,"root":0.6,"c":"#ffd27a"}},"His yelling rattles them: zombies within 120px are {8}% slower for 3s.",[{},"Full points: and rooted for 0.6s."]],
       ["ed14",4,"Nakama","🫂",3,"ed11",{"ab":"friend","add":{"spd":0.03}},"Power_of_Friendship: friends attack +{3}% faster."],
-      ["ed15",4,"Nail_It","🎯",5,"",{"m":{"rangedDmg":5}},"Nails +{5}% damage.",[{"ab":"_ranged","add":{"pin":1}},"Framing nail: every 5th nail that hits pins the zombie in place for 1s."]],
       ["ed16",5,"Two_Jobs","⏰",3,"",{"m":{"enRegen":0.25,"build":5}},"+{0.25} energy a second and he builds {5}% faster."],
-      ["ed17",5,"Plot_Armor","📖",5,"ed14",{"ab":"friend","add":{"r":5}},"Power_of_Friendship reaches +{15}px further.",[{"ab":"friend","add":{"ally":0.1}},"Believe it: friends near him get +10% more damage too."]],
       ["ed18",5,"Got_Your_Back","🐕‍🦺",5,"",{"ab":"loyal","add":{"en":1}},"Every hit he soaks for a friend gives him +{1} energy.",[{"ab":"loyal","add":{"under":0.1}},"He jumps in sooner: friends under 40% (was 30%)."]],
+      ["ed17",5,"Plot_Armor","📖",5,"ed14",{"ab":"friend","add":{"r":5}},"Power_of_Friendship reaches +{15}px further.",[{"ab":"friend","add":{"ally":0.1}},"Believe it: friends near him get +10% more damage too."]],
       ["ed19",6,"Overtime_Grit","⏰",3,"",{"m":{"meleeDmg":3,"kbRes":3}},"Toolbox swings +{3}% damage and +{3}% knockback resistance."],
       ["ed20",6,"Dented_Box","🧰",3,"",{"ab":"toolbox","add":{"stun":0.2}},"Toolbox_Toss stuns +{0.2}s longer."],
       ["ed21",6,"Nail_Field","📌",3,"",{"ab":"nails","add":{"field":1}},"Nail_Strip lays +{1} more nails."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
@@ -476,27 +476,27 @@ Object.assign(TREE7,{
     nudge:NUDGE7(['Toolbox_First','🧰','more of a Slasher: he gets stuck in with the toolbox'],['Nail_Gunner','📌','more of a Shooter: he hangs back with the nail gun'],['Main_Character','🐂','more Reckless: he charges in'],['Team_Player','🧱','more Careful: he sticks with the team']),perk:20},
   cheez:{start:['iai','sake','host'],   /* 0.12.715 rebuilt the Warhound way: every talent works his own kit */
     talents:[
-      ["cz1",0,"Beam_Edge","⚔️",5,"",{"m":{"meleeDmg":5,"meleeSpd":2}},"Beam sword +{5}% damage and swings +{2}% faster.",[{"ab":"iai","face":2},"The beam runs hot: Iaijutsu dice +2 sides."]],
       ["cz2",0,"Quick_Draw","⚡",5,"",{"ab":"iai","mul":{"cd":-0.05}},"Iaijutsu comes back {5}% sooner.",[{"ab":"iai","add":{"spd":60}},"Faster draw: the wave flies 30% faster."]],
       ["cz3",0,"Focus","🧘",3,"",{"m":{"crit":1,"dodge":1}},"+{1}% crit and +{1}% dodge."],
+      ["cz1",0,"Beam_Edge","⚔️",5,"",{"m":{"meleeDmg":5,"meleeSpd":2}},"Beam sword +{5}% damage and swings +{2}% faster.",[{"ab":"iai","face":2},"The beam runs hot: Iaijutsu dice +2 sides."]],
       ["cz4",1,"Error_Code_Fix","💻",1,"",{"unlock":"errfix"},"Unlocks Error_Code_Fix (REBOOT a hurt friend, or OVERRIDE a big zombie)."],
       ["cz5",1,"Long_Cut","📏",5,"",{"ab":"iai","add":{"range":10}},"Iaijutsu waves travel +{10}px."],
       ["cz6",1,"Good_Sake","🍶",3,"",{"ab":"sake","add":{"dur":1}},"Sake_Break lasts +{1}s."],
       ["cz7",2,"Patch_Notes","📝",3,"cz4",{"ab":"errfix","add":{"stun":0.25}},"Error_Code_Fix stuns +{0.25}s longer.",[{"ab":"errfix","add":{"arm":3}},"Hard reset: the OVERRIDE armor cut lasts 3s longer."],{"xor":"cz8"}],
-      ["cz8",2,"Rollback","⏪",5,"cz4",{"ab":"errfix","add":{"arm":1}},"Error_Code_Fix gives friends +{1} armor.",[{"ab":"errfix","mul":{"cd":-0.2}},"Hot patch: Error_Code_Fix comes back 20% sooner."],{"xor":"cz7"}],
       ["cz9",2,"Dice_Boys","🎲",5,"",{"ab":"host","add":{"dmg":0.02}},"Dice-Boys_Banner gives +{2}% more damage.",[{"ab":"host","add":{"crit":0.05}},"Hot table: the banner gives +5% more crit."]],
+      ["cz8",2,"Rollback","⏪",5,"cz4",{"ab":"errfix","add":{"arm":1}},"Error_Code_Fix gives friends +{1} armor.",[{"ab":"errfix","mul":{"cd":-0.2}},"Hot patch: Error_Code_Fix comes back 20% sooner."],{"xor":"cz7"}],
       ["cz10",3,"Hotfix","🔧",5,"cz7",{"ab":"errfix","add":{"heal":0.02}},"Error_Code_Fix heals +{2}% more."],
-      ["cz11",3,"Light_Feet","🪶",5,"",{"m":{"dodge":1,"move":2}},"+{1}% dodge and +{2}% move speed."],
       ["cz12",3,"Big_Banner","🚩",5,"cz9",{"ab":"host","add":{"dur":1}},"Dice-Boys_Banner stands +{1}s.",[{"ab":"host","add":{"r":30}},"Bigger party: the banner reaches 30px further."]],
+      ["cz11",3,"Clean_Install","📡",5,"cz8",{"ab":"errfix","add":{"heal":0.02}},"REBOOT heals friends +{2}% more."],
+      ["cz14",4,"Blue_Screen","💻",3,"cz10",{"fl":{"ab":"errfix","k":"chain","n":1,"d":[1,10],"range":80,"slow":0.3,"c":"#36e2ff"}},"Error_Code_Fix crashes nearby zombies too: a glitch arcs through 1 + {1} zombies for 1d10.",[{},"Full points: they lag 30% slower for 2s."]],
       ["cz13",4,"Perfect_Attendance","📅",1,"",{"unlock":"attend"},"Unlocks Perfect_Attendance: every clean stage (nobody went down) gives the team +3% damage next stage, up to +9% (without it: +2%, up to 6%)."],
-      ["cz14",4,"Ronin","🗡️",5,"",{"m":{"critMul":8}},"Crits hit +{8}% harder."],
-      ["cz15",4,"Bottomless_Cup","🍶",5,"",{"ab":"sake","add":{"share":1}},"A shared swig lasts +{1}s.",[{"ab":"sake","add":{"vul":-0.15}},"No hangover: Sake_Break no longer makes him take more damage."]],
-      ["cz16",5,"Never_Late","⏰",5,"cz13",{"ab":"attend","add":{"max":0.01}},"Perfect_Attendance can stack +{1}% higher.",[{"ab":"attend","add":{"per":0.01}},"Early bird: each clean stage gives +1% more."]],
+      ["cz15",4,"System_Restore","💾",3,"cz11",{"fl":{"ab":"errfix","k":"energy","en":5,"team":50,"c":"#36e2ff"}},"Every fix refunds him +{5} energy.",[{},"Full points: friends within 150px get it too."]],
       ["cz17",5,"Iron_Will","🛡️",3,"",{"m":{"armor":2,"enRegen":0.25}},"+{2} armor and +{0.25} energy a second."],
+      ["cz16",5,"Never_Late","⏰",5,"cz13",{"ab":"attend","add":{"max":0.01}},"Perfect_Attendance can stack +{1}% higher.",[{"ab":"attend","add":{"per":0.01}},"Early bird: each clean stage gives +1% more."]],
       ["cz18",5,"Comp_Drinks","🍹",3,"",{"ab":"host","add":{"regen":0.25}},"Dice-Boys_Banner gives +{0.25} more energy a second."],
-      ["cz19",6,"Ronin_Path","🗡️",3,"",{"m":{"critMul":4,"meleeSpd":3}},"Crits hit +{4}% harder and he swings +{3}% faster."],
       ["cz20",6,"Long_Draw","🌙",3,"",{"ab":"iai","add":{"range":15}},"Iaijutsu reaches +{45}px further."],
-      ["cz21",6,"Round_On_Me","🍶",3,"",{"ab":"sake","add":{"share":1}},"Sake_Break shares with +{1} more friend."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
+      ["cz21",6,"Round_On_Me","🍶",3,"",{"ab":"sake","add":{"share":1}},"Sake_Break shares with +{1} more friend."],
+      ["cz19",6,"Ronin_Path","🗡️",3,"",{"m":{"critMul":4,"meleeSpd":3}},"Crits hit +{4}% harder and he swings +{3}% faster."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['cz_step','cz_jackpot','cz_parry']},{at:25,opts:['cz_slots','cz_duel','cz_bento']}],ult:{at:35,opts:['cz_cuts','cz_house']},
     ups:{cz_step:[['u_czs1','Long_Step','⚡',5,{sk:'cz_step',add:{len:12}},'Flash_Step reaches +{12}px.',[{sk:'cz_step',add:{w:6}},'Afterimage: it covers 6px more of the lane.']],['u_czs2','Sharp_Edge','🗡️',3,{sk:'cz_step',add:{hits:.15}},'Flash_Step hits {15}% harder.']],
       cz_jackpot:[['u_czj1','Hot_Table','🎰',5,{sk:'cz_jackpot',add:{T:1}},'Jackpot lasts +{1}s.',[{sk:'cz_jackpot',add:{'st.dm':.08}},'Payout: the team gets +8% damage too.']],['u_czj2','Big_Payout','💰',3,{sk:'cz_jackpot',add:{'st.cr':2}},'Jackpot +{2}% more crit.']],
@@ -509,26 +509,26 @@ Object.assign(TREE7,{
     nudge:NUDGE7(['Blade_First','⚔️','more of a Slasher: he closes in with the katana'],['Measured','🧘','more distance: he picks his moments'],['Reckless','🐂','more Reckless: he dives the pack'],['Patient','🧱','more Careful: he waits for an opening']),perk:20},
   druid:{start:['mend','thorns','resurge'],   /* 0.12.716 rebuilt the Warhound way: every talent works her own kit */
     talents:[
+      ["dr3",0,"Mending_Staff","🪄",3,"",{"m":{"rangedSpd":10,"mendStaff":1}},"Her staff shots heal any hurt friend they hit first (for what they would have dealt), and she shoots {10}% faster."],
       ["dr1",0,"Green_Thumb","🌿",5,"",{"m":{"heal":6}},"Her heals +{6}%.",[{"ab":"mend","add":{"under":0.1}},"Quick to help: Mend picks up anyone under 95% (was 85%)."]],
       ["dr2",0,"Sharp_Thorns","🌵",5,"",{"ab":"thorns","add":{"poisonCh":0.05}},"Thorn Wave +{5}% poison chance.",[{"ab":"thorns","face":2},"Thorn Wave dice +2 sides."]],
-      ["dr3",0,"Mending_Staff","🪄",3,"",{"m":{"rangedSpd":10,"mendStaff":1}},"Her staff shots heal any hurt friend they hit first (for what they would have dealt), and she shoots {10}% faster."],
+      ["dr6",1,"Wide_Roots","🌾",3,"",{"ab":"thorns","add":{"depth":2}},"Thorn Wave bursts +{2}px wider across the lane."],
       ["dr4",1,"Rejuvenating_Bloom","🌸",1,"",{"unlock":"bloom"},"Unlocks Rejuvenating Bloom (a vine heart that heals a hurt friend over time)."],
       ["dr5",1,"Quick_Mend","✨",5,"",{"ab":"mend","add":{"heal":0.01}},"Mend heals +{1}% more.",[{"ab":"mend","mul":{"cd":-0.2}},"Mend comes back 20% sooner."]],
-      ["dr6",1,"Wide_Roots","🌾",3,"",{"ab":"thorns","add":{"depth":2}},"Thorn Wave bursts +{2}px wider across the lane."],
       ["dr7",2,"Long_Bloom","🌺",3,"dr4",{"ab":"bloom","add":{"dur":1}},"Bloom lasts +{1}s.",[{"ab":"bloom","add":{"twin":1}},"Twin bloom: every Bloom also wraps the next most-hurt friend."],{"xor":"dr8"}],
       ["dr8",2,"Wild_Bloom","🌺",5,"dr4",{"ab":"bloom","add":{"under":0.03}},"Rejuvenating Bloom picks up friends under +{3}% more life.",[{"ab":"bloom","mul":{"cd":-0.2}},"Spring fever: Rejuvenating Bloom comes back 20% sooner."],{"xor":"dr7"}],
-      ["dr9",2,"Deep_Roots","🌳",5,"",{"ab":"resurge","add":{"heal":0.03}},"Verdant_Resurgence heals +{3}% more.",[{"ab":"resurge","add":{"dur":1}},"The vines hold 1s longer."]],
+      ["dr9",2,"Deep_Roots","🌳",5,"",{"ab":"resurge","add":{"heal":0.03}},"Verdant_Resurgence heals +{3}% more."],
+      ["dr13",3,"Quick_Bloom","🌼",5,"dr8",{"ab":"bloom","mul":{"tick":-0.05}},"Bloom heals {5}% faster."],
       ["dr10",3,"Overgrowth","🌱",5,"dr7",{"ab":"bloom","add":{"pct":0.005}},"Bloom heals +{0.5}% more a tick."],
       ["dr11",3,"Cyclone","🌪️",1,"",{"unlock":"cyclone"},"Unlocks Cyclone (a whirlwind that wanders ahead and pulls a pack in)."],
-      ["dr12",3,"Old_Growth","🌲",5,"dr9",{"ab":"resurge","mul":{"icd":-0.06}},"Verdant_Resurgence comes back {6}% sooner.",[{"ab":"resurge","add":{"thorns":1}},"Thorns of the grave: when the vines catch a friend, a Thorn Wave bursts out from them."]],
-      ["dr13",4,"Wild_Claws","🐾",5,"",{"m":{"meleeDmg":4,"heal":3}},"Claw hits +{4}% damage and her heals +{3}%."],
-      ["dr14",4,"Eye_of_the_Storm","🌀",3,"dr11",{"ab":"cyclone","add":{"inR":2}},"Cyclone grabs zombies from +{6}px further.",[{"ab":"cyclone","add":{"pull":8}},"It pulls zombies in harder."]],
-      ["dr15",4,"Moonwell","🌙",5,"",{"ab":"mend","mul":{"en":-0.04}},"Mend costs {4}% less energy."],
-      ["dr16",5,"Fey_Speed","🦌",5,"",{"m":{"move":3,"dodge":1}},"+{3}% move speed and +{1}% dodge."],
-      ["dr17",5,"Gale_Force","💨",5,"dr14",{"ab":"cyclone","mul":{"cd":-0.06}},"Cyclone comes back {6}% sooner.",[{"ab":"cyclone","add":{"fling":1}},"Debris: when the Cyclone dies out it throws everything inside outward, stunning them 0.5s."]],
+      ["dr16",4,"Strangling_Vines","🌿",3,"dr13",{"fl":{"ab":"bloom","k":"slow","slow":0.1,"T":3,"r":40,"root":0.8,"c":"#8ae03a"}},"Vines whip out from her: zombies within 120px are {10}% slower for 3s.",[{},"Full points: the vines root them for 0.8s."]],
+      ["dr15",4,"Pollen_Burst","🌸",3,"dr10",{"fl":{"ab":"bloom","k":"heal","pct":0.02,"r":45,"cleanse":1,"c":"#ff8ad2"}},"Each Bloom bursts with pollen: friends within 135px heal {2}%.",[{},"Full points: the pollen also clears bleeds, slows and poison."]],
+      ["dr14",4,"Eye_of_the_Storm","🌀",3,"dr11",{"ab":"cyclone","add":{"inR":2}},"Cyclone grabs zombies from +{6}px further."],
       ["dr18",5,"Lifebinder","💚",3,"",{"m":{"heal":7,"enRegen":0.25}},"Her heals +{7}% and +{0.25} energy a second."],
-      ["dr19",6,"Fey_Grace","🧚",3,"",{"m":{"heal":4,"dodge":1}},"Heals +{4}% stronger and +{1}% dodge."],
+      ["dr17",5,"Gale_Force","💨",5,"dr14",{"ab":"cyclone","mul":{"cd":-0.06}},"Cyclone comes back {6}% sooner.",[{"ab":"cyclone","add":{"fling":1}},"Debris: when the Cyclone dies out it throws everything inside outward, stunning them 0.5s."]],
+      ["dr12",5,"Old_Growth","🌲",5,"dr9",{"ab":"resurge","mul":{"icd":-0.06}},"Verdant_Resurgence comes back {6}% sooner.",[{"ab":"resurge","add":{"thorns":1}},"Thorns of the grave: when the vines catch a friend, a Thorn Wave bursts out from them."]],
       ["dr20",6,"Mending_Touch","🌿",3,"",{"ab":"mend","add":{"heal":0.01}},"Mend heals +{1}% more."],
+      ["dr19",6,"Fey_Grace","🧚",3,"",{"m":{"heal":4,"dodge":1}},"Heals +{4}% stronger and +{1}% dodge."],
       ["dr21",6,"Long_Thorns","🌵",3,"",{"ab":"thorns","add":{"dur":0.2}},"Thorn Wave rolls +{0.2}s longer."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['dr_roots','dr_grove','dr_bark']},{at:25,opts:['dr_swarm','dr_wolf','dr_wild']}],ult:{at:35,opts:['dr_tranq','dr_wrath']},
     ups:{dr_roots:[['u_drr1','Deep_Roots_II','🌿',5,{sk:'dr_roots',add:{T:.5}},'Entangling_Roots hold +{0.5}s.',[{sk:'dr_roots',add:{stun:.2}},'Strangle: they stun 0.2s longer.']],['u_drr2','Strangle_Vines','🥀',3,{sk:'dr_roots',add:{slow:.1}},'Entangling_Roots slow {10}% more.']],
@@ -579,27 +579,27 @@ Object.assign(ROBOT_SKILL,SK7);
 Object.assign(TREE7,{
   chibi:{start:['dash','clone','momentum'],   /* 0.12.717 rebuilt the Warhound way: every talent works his own kit */
     talents:[
-      ["tw1",0,"Tide_Blade","🗡️",5,"",{"m":{"meleeDmg":5,"lifesteal":1}},"Tide blade +{5}% damage and +{1}% lifesteal.",[{"ab":"dash","add":{"dmgMul":0.5}},"The wave carries the blade: Wave Dash hits 50% harder."]],
-      ["tw2",0,"Long_Dash","🌊",5,"",{"ab":"dash","add":{"dist":10}},"Wave Dash rides +{10}px further.",[{"ab":"dash","add":{"depth":6}},"A wider wave: Wave Dash reaches 6px further into the lanes beside him."]],
       ["tw3",0,"Sea_Legs","🦵",3,"",{"m":{"dodge":1,"move":2}},"+{1}% dodge and +{2}% move speed."],
-      ["tw4",1,"Poultice","🩹",1,"",{"unlock":"poultice"},"Unlocks Poultice (he wraps a hurt friend in a healing seaweed poultice)."],
-      ["tw5",1,"Deep_Shadow","👥",5,"",{"ab":"clone","add":{"dur":0.5}},"Shadow_Clone lasts +{0.5}s.",[{"ab":"clone","add":{"decoy":0.15}},"Better bait: hits meant for him go to the clone 15% more often."]],
+      ["tw2",0,"Long_Dash","🌊",5,"",{"ab":"dash","add":{"dist":10}},"Wave Dash rides +{10}px further.",[{"ab":"dash","add":{"depth":6}},"A wider wave: Wave Dash reaches 6px further into the lanes beside him."]],
+      ["tw1",0,"Tide_Blade","🗡️",5,"",{"m":{"meleeDmg":5,"lifesteal":1}},"Tide blade +{5}% damage and +{1}% lifesteal.",[{"ab":"dash","add":{"dmgMul":0.5}},"The wave carries the blade: Wave Dash hits 50% harder."]],
       ["tw6",1,"Building_Wave","📈",3,"",{"ab":"momentum","add":{"window":0.5}},"Momentum stays up +{0.5}s longer between hits."],
-      ["tw7",2,"Strong_Poultice","🌿",3,"tw4",{"ab":"poultice","add":{"pct":0.005}},"Poultice heals +{0.5}% more a tick.",[{"ab":"poultice","add":{"under":0.15}},"He wraps friends sooner: under 75% (was 60%)."],{"xor":"tw8"}],
-      ["tw8",2,"Quick_Poultice","🩹",5,"tw4",{"ab":"poultice","mul":{"en":-0.06}},"Poultice costs {6}% less energy.",[{"ab":"poultice","mul":{"cd":-0.2}},"Field medic: Poultice comes back 20% sooner."],{"xor":"tw7"}],
+      ["tw5",1,"Deep_Shadow","👥",5,"",{"ab":"clone","add":{"dur":0.5}},"Shadow_Clone lasts +{0.5}s.",[{"ab":"clone","add":{"decoy":0.15}},"Better bait: hits meant for him go to the clone 15% more often."]],
+      ["tw4",1,"Poultice","🩹",1,"",{"unlock":"poultice"},"Unlocks Poultice (he wraps a hurt friend in a healing seaweed poultice)."],
       ["tw9",2,"Mirror_Image","🪞",5,"",{"ab":"clone","add":{"mirror":0.04}},"Shadow_Clone hits {4}% harder (of his damage).",[{"ab":"clone","add":{"burst":1}},"Breaking wave: when the clone fades it bursts, 2d6 to every zombie next to it."]],
+      ["tw8",2,"Quick_Poultice","🩹",5,"tw4",{"ab":"poultice","mul":{"en":-0.06}},"Poultice costs {6}% less energy.",[{"ab":"poultice","mul":{"cd":-0.2}},"Field medic: Poultice comes back 20% sooner."],{"xor":"tw7"}],
+      ["tw7",2,"Strong_Poultice","🌿",3,"tw4",{"ab":"poultice","add":{"pct":0.005}},"Poultice heals +{0.5}% more a tick.",[{"ab":"poultice","add":{"under":0.15}},"He wraps friends sooner: under 75% (was 60%)."],{"xor":"tw8"}],
       ["tw10",3,"War_Cry","📣",1,"",{"unlock":"shout"},"Unlocks War Cry (damage and attack speed for everyone near him)."],
-      ["tw11",3,"Salt_Skin","🧂",5,"",{"m":{"armor":1,"kbRes":2}},"+{1} armor and +{2}% knockback resistance."],
-      ["tw12",3,"Riding_High","🏄",5,"",{"ab":"momentum","add":{"per":0.01}},"Momentum gives +{1}% more attack speed per stack.",[{"ab":"momentum","add":{"window":2}},"The wave keeps rolling: stacks hold 2s longer between hits."]],
+      ["tw12",3,"Quick_Hands","✋",5,"tw8",{"ab":"poultice","mul":{"tick":-0.05}},"Poultice heals {5}% faster."],
+      ["tw11",3,"Long_Wrap","🩹",5,"tw7",{"ab":"poultice","add":{"dur":0.5}},"Poultice lasts +{0.5}s longer."],
       ["tw13",4,"Battle_Shout","🗣️",3,"tw10",{"ab":"shout","add":{"dmg":0.03}},"War Cry gives +{3}% more damage."],
-      ["tw14",4,"High_Tide","🌊",5,"",{"m":{"crit":1,"critMul":3}},"+{1}% crit and crits hit +{3}% harder."],
-      ["tw15",4,"Rip_Current","🌀",5,"",{"ab":"dash","add":{"kb":8}},"Wave Dash knocks zombies +{8} further.",[{"ab":"dash","add":{"momGain":1}},"Riding the wave: every zombie the dash hits adds a Momentum stack."]],
-      ["tw16",5,"Rallying_Cry","📯",5,"tw13",{"ab":"shout","add":{"dur":1}},"War Cry lasts +{1}s.",[{"ab":"shout","add":{"range":60}},"Louder: War Cry reaches friends 60px further."]],
+      ["tw15",4,"Undertow","🌀",3,"tw12",{"fl":{"ab":"poultice","k":"nova","n":1,"s":6,"r":30,"kb":10,"stun":0.4,"c":"#36c8ff"}},"A wave bursts out of him: {1}d6 and a shove to every zombie within 90px.",[{},"Full points: the wave stuns 0.4s."]],
+      ["tw14",4,"Tidal_Blessing","🌊",3,"tw11",{"fl":{"ab":"poultice","k":"shield","pct":0.03,"T":5,"team":50,"c":"#36c8ff"}},"Wrapping a friend wraps him in water too: a shield worth {3}% of his max life for 5s.",[{},"Full points: friends within 150px get the shield too."]],
       ["tw17",5,"Ocean_Breath","🫧",3,"",{"m":{"enRegen":0.25,"luck":3}},"+{0.25} energy a second and +{3} luck."],
-      ["tw18",5,"Tidecaller","🐚",5,"",{"ab":"clone","mul":{"cd":-0.06}},"Shadow_Clone comes back {6}% sooner."],
-      ["tw19",6,"Riptide_Rush","🌊",3,"",{"m":{"move":2,"lifesteal":1}},"+{2}% move speed and +{1}% lifesteal."],
+      ["tw18",5,"Tidecaller","🐚",5,"",{"ab":"clone","add":{"decoy":0.03}},"Shadow_Clone is {3}% more convincing as a decoy."],
+      ["tw16",5,"Rallying_Cry","📯",5,"tw13",{"ab":"shout","add":{"dur":1}},"War Cry lasts +{1}s.",[{"ab":"shout","add":{"range":60}},"Louder: War Cry reaches friends 60px further."]],
       ["tw20",6,"Crashing_Dash","💥",3,"",{"ab":"dash","add":{"kb":6}},"Wave Dash shoves +{6} harder."],
-      ["tw21",6,"Cheap_Clone","🎭",3,"",{"ab":"clone","mul":{"en":-0.06}},"Shadow_Clone costs {6}% less energy."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
+      ["tw21",6,"Cheap_Clone","🎭",3,"",{"ab":"clone","mul":{"en":-0.06}},"Shadow_Clone costs {6}% less energy."],
+      ["tw19",6,"Riptide_Rush","🌊",3,"",{"m":{"move":2,"lifesteal":1}},"+{2}% move speed and +{1}% lifesteal."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['tw_riptide','tw_spray','tw_guard']},{at:25,opts:['tw_mael','tw_crash','tw_flow']}],ult:{at:35,opts:['tw_tsunami','tw_kraken']},
     ups:{tw_riptide:[['u_twr1','Strong_Current','🌊',5,{sk:'tw_riptide',add:{T:.5}},'Riptide holds +{0.5}s.',[{sk:'tw_riptide',add:{r:12}},'A wider pull: it grabs zombies 12px further out.']],['u_twr2','Drag_Under','⚓',3,{sk:'tw_riptide',add:{slow:.1}},'Riptide slows {10}% more.']],
       tw_spray:[['u_tws1','Long_Spray','💦',5,{sk:'tw_spray',add:{len:12}},'Sea_Spray reaches +{12}px.',[{sk:'tw_spray',add:{w:6}},'A wider slash: it covers 6px more of the lane.']],['u_tws2','Salt_Sting','🧂',3,{sk:'tw_spray',add:{hits:.15}},'Sea_Spray hits {15}% harder.']],
@@ -616,23 +616,23 @@ Object.assign(TREE7,{
       ["kn2",0,"Tower_Shield","🛡️",5,"",{"ab":"oath","add":{"under":0.02},"m":{"armor":0.5}},"Blood_Oath kicks in +{2}% sooner (at more life), and the big shield gives +{0.5} armor."],
       ["kn3",0,"Hard_Charge","🐎",3,"",{"ab":"charge","add":{"dist":10}},"Crimson_Charge runs +{10}px further."],
       ["kn4",1,"Shield_Wall","🧱",1,"",{"unlock":"wall"},"Unlocks Shield_Wall (he plants the shield and holds them off the friends behind him)."],
-      ["kn5",1,"Heavy_Bash","🔨",3,"",{"ab":"bash","add":{"stun":0.25}},"Shield_Bash stuns +{0.25}s longer.",[{"ab":"bash","add":{"reach":8}},"Long arm: Shield_Bash reaches 8px further."]],
       ["kn6",1,"Blood_Pact","🩸",3,"",{"ab":"oath","add":{"heal":0.01}},"Blood_Oath kills heal +{1}% more."],
+      ["kn5",1,"Heavy_Bash","🔨",3,"",{"ab":"bash","add":{"stun":0.25}},"Shield_Bash stuns +{0.25}s longer.",[{"ab":"bash","add":{"reach":8}},"Long arm: Shield_Bash reaches 8px further."]],
       ["kn7",2,"Stand_Firm","🪨",3,"kn4",{"ab":"wall","mul":{"en":-0.06}},"Shield_Wall costs {6}% less energy.",[{"ab":"wall","add":{"dr":0.1}},"It blocks 10% more."],{"xor":"kn8"}],
       ["kn8",2,"Phalanx","🛡️",5,"kn4",{"ab":"wall","add":{"dr":0.02}},"Shield_Wall blocks +{2}% more.",[{"ab":"wall","add":{"dur":1}},"Hold the line: Shield_Wall lasts 1s longer."],{"xor":"kn7"}],
       ["kn9",2,"Oathkeeper","⚔️",5,"",{"ab":"oath","add":{"regen":0.05}},"Blood_Oath heals +{5}% more over time.",[{"ab":"oath","add":{"under":0.1}},"The oath kicks in sooner: under 60% (was 50%)."]],
       ["kn10",3,"Bulwark","🏰",5,"kn7",{"ab":"wall","add":{"r":6}},"Shield_Wall draws zombies from +{6}px further.",[{"ab":"wall","add":{"spikes":0.3}},"Spiked shield: zombies that hit him behind the wall take 30% of it back."]],
+      ["kn12",3,"Iron_Discipline","🧱",5,"kn8",{"ab":"wall","mul":{"cd":-0.05}},"Shield_Wall comes back {5}% sooner."],
       ["kn11",3,"Leap_Strike","🦘",1,"",{"unlock":"kleap"},"Unlocks Leap_Strike (he jumps into a pack and slams down)."],
-      ["kn12",3,"Riposte","↩️",5,"",{"m":{"critMul":3,"kbRes":2}},"Crits hit +{3}% harder and +{2}% knockback resistance."],
-      ["kn13",4,"Iron_Charge","🐂",5,"",{"ab":"charge","add":{"kb":8}},"Crimson_Charge throws zombies +{8} further."],
+      ["kn13",4,"Bloodied_Banner","🚩",3,"kn10",{"fl":{"ab":"wall","k":"buff","b":{"ar":1,"dm":0.03},"T":5,"r":50,"c":"#ff4a5a"}},"Planting the wall rallies the line: friends within 150px get +{1} armor and +{3}% damage for 5s."],
+      ["kn15",4,"Crimson_Rebuke","💥",3,"kn12",{"fl":{"ab":"wall","k":"nova","n":1,"s":8,"r":28,"kb":15,"stun":0.5,"c":"#ff4a5a"}},"He slams the shield down: {1}d8 and a big shove to every zombie within 85px.",[{},"Full points: the slam stuns 0.5s."]],
       ["kn14",4,"High_Jump","⬆️",3,"kn11",{"ab":"kleap","add":{"stun":0.25}},"Leap_Strike stuns +{0.25}s longer.",[{"ab":"kleap","add":{"splashR":8}},"Bigger crater: the landing splash hits 8px wider."]],
-      ["kn15",4,"Bloodlust","🧛",5,"",{"m":{"lifesteal":1}},"+{1}% lifesteal.",[{"ab":"oath","add":{"regen":0.1}},"Blood calls: +0.1 more HP a second for every zombie near him."]],
       ["kn16",5,"Second_Wind","🌬️",3,"",{"m":{"enRegen":0.25,"kbRes":2}},"+{0.25} energy a second and +{2}% knockback resistance."],
-      ["kn17",5,"Crater","💥",5,"kn14",{"ab":"kleap","add":{"max":15}},"Leap_Strike reaches +{45}px further.",[{"ab":"kleap","add":{"quake":1}},"Quake: everything the landing hits gets knocked back."]],
       ["kn18",5,"Shield_Drill","🛡️",5,"",{"ab":"bash","add":{"reach":2}},"Shield_Bash reaches +{6}px further."],
-      ["kn19",6,"Blood_Plate","🩸",3,"",{"m":{"armor":0.5,"lifesteal":1}},"+{0.5} armor and +{1}% lifesteal."],
+      ["kn17",5,"Crater","💥",5,"kn14",{"ab":"kleap","add":{"max":15}},"Leap_Strike reaches +{45}px further.",[{"ab":"kleap","add":{"quake":1}},"Quake: everything the landing hits gets knocked back."]],
+      ["kn21",6,"Bell_Ringer","🔔",3,"",{"ab":"bash","add":{"stun":0.25}},"Shield_Bash stuns +{0.25}s longer."],
       ["kn20",6,"Long_Charge","🐎",3,"",{"ab":"charge","add":{"dist":10}},"Crimson_Charge runs +{30}px further."],
-      ["kn21",6,"Bell_Ringer","🔔",3,"",{"ab":"bash","add":{"stun":0.25}},"Shield_Bash stuns +{0.25}s longer."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
+      ["kn19",6,"Blood_Plate","🩸",3,"",{"m":{"armor":0.5,"lifesteal":1}},"+{0.5} armor and +{1}% lifesteal."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['kn_chal','kn_cleave','kn_banner']},{at:25,opts:['kn_bulwark','kn_exec','kn_quake']}],ult:{at:35,opts:['kn_crusade','kn_avatar']},
     ups:{kn_chal:[['u_knc1','Stubborn','🛡️',5,{sk:'kn_chal',add:{T:.5}},'Challenge lasts +{0.5}s.',[{sk:'kn_chal',add:{'st.ar':3}},'Iron pride: +3 more armor.']],['u_knc2','Iron_Will','🪨',3,{sk:'kn_chal',add:{dr:.05}},'Challenge blocks {5}% more.']],
       kn_cleave:[['u_knl1','Wide_Swing','⚔️',5,{sk:'kn_cleave',add:{r:4}},'Cleave +{4}px wider.',[{sk:'kn_cleave',add:{stun:.4}},'Rattled: everything it hits is stunned 0.4s.']],['u_knl2','Heavy_Blade','🗡️',3,{sk:'kn_cleave',add:{hits:.15}},'Cleave hits {15}% harder.']],
@@ -645,27 +645,27 @@ Object.assign(TREE7,{
     nudge:NUDGE7(['Vanguard','🛡️','more of a Slasher: he holds the very front'],['Guardian','🧱','he stays back by the squishies'],['Berserk','🐂','more Reckless: he charges every pack'],['Steady','🧱','more Careful: he waits for good charges']),perk:20},
   soldier:{start:['frag','suppress','hardened'],   /* 0.12.732 rebuilt the Warhound way: every talent works his own kit */
     talents:[
-      ["so1",0,"Big_Mag","📦",5,"",{"ab":"_ranged","add":{"clip":3},"m":{"acc":1}},"+{3} rounds in every mag and +{1} accuracy.",[{"ab":"_ranged","add":{"killReload":1}},"Topped off: every bullet kill puts 2 rounds back in the belt."]],
       ["so2",0,"Rifle_Butt","🪖",5,"",{"m":{"meleeDmg":4,"crit":1}},"Rifle-butt hits +{4}% harder and +{1}% crit."],
       ["so3",0,"Cooked_Frag","💣",3,"",{"ab":"frag","mul":{"r":0.08}},"Frag_Grenade blast {8}% wider.",[{"ab":"frag","add":{"stun":0.5}},"Concussion: the frag stuns 0.5s longer."]],
+      ["so1",0,"Big_Mag","📦",5,"",{"ab":"_ranged","add":{"clip":3},"m":{"acc":1}},"+{3} rounds in every mag and +{1} accuracy.",[{"ab":"_ranged","add":{"killReload":1}},"Topped off: every bullet kill puts 2 rounds back in the belt."]],
       ["so4",1,"Smoke_Grenade","🌫️",1,"",{"unlock":"smokegren"},"Unlocks Smoke_Grenade (a cloud that hides friends and makes zombies miss)."],
       ["so5",1,"Shrapnel","💥",5,"",{"ab":"frag","mul":{"cd":-0.05}},"Frag_Grenade comes back {5}% sooner.",[{"ab":"frag","add":{"shrap":1}},"Shrapnel: everything the frag hits bleeds 4 over 2s."]],
       ["so6",1,"Suppressing","🔫",3,"",{"ab":"suppress","add":{"n":2}},"Covering_Fire fires +{2} more rounds."],
       ["so7",2,"Thick_Smoke","💨",3,"so4",{"ab":"smokegren","add":{"miss":0.03}},"Zombies in the smoke miss +{3}% more.",[{"ab":"smokegren","add":{"r":10}},"Smoke screen: the cloud is 60px wider."],{"xor":"so8"}],
       ["so8",2,"Smoke_Screen","🌫️",3,"so4",{"ab":"smokegren","add":{"stealth":0.05}},"Friends in the smoke are +{5}% harder to see.",null,{"xor":"so7"}],
       ["so9",2,"Veteran","🎖️",5,"",{"ab":"hardened","add":{"dr":0.02}},"Battle_Hardened blocks +{2}% more.",[{"ab":"hardened","add":{"under":0.1}},"Old habits: Battle_Hardened kicks in at 60% life (was 50%)."]],
+      ["so11",3,"Medic_Cover","⛑️",5,"so7",{"ab":"smokegren","add":{"rev":0.05}},"Friends in the smoke help each other up {5}% faster."],
+      ["so12",3,"Choking_Smoke","😵",5,"so8",{"ab":"smokegren","add":{"slow":0.03}},"Zombies in the smoke are {3}% slower."],
       ["so10",3,"Ammo_Drop","📦",1,"",{"unlock":"ammodrop"},"Unlocks Ammo_Drop (a crate: faster reloads, harder shots and a free mag for the team)."],
-      ["so11",3,"Flak_Vest","🦺",5,"",{"m":{"armor":1}},"+{1} armor."],
-      ["so12",3,"Pin_Down","📌",5,"",{"ab":"suppress","add":{"slowT":0.25}},"Covering_Fire slows +{0.25}s longer.",[{"ab":"suppress","add":{"tracer":1}},"Tracer: the last round marks its zombie, +25% damage taken for 4s."]],
+      ["so14",4,"Pop_Smoke","🏃",3,"so11",{"fl":{"ab":"smokegren","k":"buff","b":{"mv":0.05,"ac":2},"T":5,"r":45,"c":"#c8ccd4"}},"Popping smoke gets everyone moving: friends within 135px get +{5}% move speed and +{2} accuracy for 5s."],
+      ["so15",4,"Covering_Smoke","🛡️",3,"so12",{"fl":{"ab":"smokegren","k":"shield","pct":0.03,"T":5,"team":45,"c":"#c8ccd4"}},"Throwing smoke, he ducks behind cover: a shield worth {3}% of his max life for 5s.",[{},"Full points: friends within 135px get the shield too."]],
       ["so13",4,"Resupply","🔄",3,"so10",{"ab":"ammodrop","add":{"reload":0.05}},"Ammo_Drop reloads +{5}% faster.",[{"ab":"ammodrop","add":{"enGift":20}},"Care package: grabbing a mag also gives 20 energy."]],
-      ["so14",4,"Quick_Reload","⚡",5,"",{"ab":"_ranged","mul":{"reload":-0.05}},"Reloads {5}% faster.",[{"m":{"rangedSpd":10}},"Trigger happy: +10% fire rate."]],
-      ["so15",4,"Hollow_Points","🎯",5,"",{"ab":"suppress","add":{"flat":0.25}},"Covering_Fire rounds +{0.25} damage."],
       ["so16",5,"Supply_Line","🚚",5,"so13",{"ab":"ammodrop","add":{"r":5}},"Ammo_Drop covers +{15}px wider.",[{"ab":"ammodrop","add":{"dur":2}},"Big crate: Ammo_Drop stays 2s longer."]],
       ["so17",5,"Hard_Target","🏃",5,"",{"m":{"dodge":1,"move":2}},"+{1}% dodge and +{2}% move speed."],
       ["so18",5,"MREs","🥫",5,"",{"m":{"enRegen":0.25}},"+{0.25} energy a second."],
-      ["so19",6,"Marksman","🎖️",3,"",{"m":{"rangedSpd":3,"acc":2}},"Fires +{3}% faster and +{2} accuracy."],
       ["so20",6,"Big_Frag","💣",3,"",{"ab":"frag","mul":{"r":0.08}},"Frag_Grenade blasts {8}% wider."],
-      ["so21",6,"Long_Burst","🔫",3,"",{"ab":"suppress","add":{"n":2}},"Covering_Fire shoots +{2} more rounds."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
+      ["so21",6,"Long_Burst","🔫",3,"",{"ab":"suppress","add":{"n":2}},"Covering_Fire shoots +{2} more rounds."],
+      ["so19",6,"Marksman","🎖️",3,"",{"m":{"rangedSpd":3,"acc":2}},"Fires +{3}% faster and +{2} accuracy."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['so_clay','so_medkit','so_flare']},{at:25,opts:['so_mortar','so_mg','so_stim']}],ult:{at:35,opts:['so_air','so_team']},
     ups:{so_clay:[['u_soc1','Wide_Fan','💣',5,{sk:'so_clay',add:{len:12}},'Claymore reaches +{12}px further.',[{sk:'so_clay',add:{stun:.4}},'Shell shock: everything it hits is stunned 0.4s.']],['u_soc2','Ball_Bearings','⚙️',3,{sk:'so_clay',add:{hits:.15}},'Claymore hits {15}% harder.']],
       so_medkit:[['u_som1','Big_Kit','🩹',5,{sk:'so_medkit',add:{heal:.02}},'Field_Medkit heals +{2}% more.',[{sk:'so_medkit',add:{low:.15}},'Triage: he uses it sooner, when a friend drops under 80% (was 65%).']],['u_som2','Long_Reach','📏',3,{sk:'so_medkit',add:{r:20}},'Field_Medkit reaches +{20}px further.']],
@@ -678,24 +678,24 @@ Object.assign(TREE7,{
     nudge:NUDGE7(['Bayonet','🪖','more of a Slasher: he gets close with the rifle butt'],['Overwatch','🎯','more of a Shooter: he hangs back with the MG'],['Assault','🐂','more Reckless: he pushes up'],['Dug_In','🧱','more Careful: he holds his position']),perk:20},
   lumberjack:{start:['whirl','chop','rhythm'],   /* 0.12.707 (Kyle) rebuilt the Warhound way */
     talents:[
-      ["lj1",0,"Sharp_Axe","🪓",5,"",{"m":{"meleeDmg":4,"crit":1}},"Axe hits +{4}% damage and +{1}% crit."],
       ["lj2",0,"Big_Swing","🌪️",3,"",{"ab":"whirl","mul":{"r":0.15}},"Whirl_Wind reaches {15}% wider.",[{"ab":"whirl","mul":{"every":-0.23}},"Spins 30% faster: Whirl_Wind hits 30% more often."]],
+      ["lj1",0,"Sharp_Axe","🪓",5,"",{"m":{"meleeDmg":4,"crit":1}},"Axe hits +{4}% damage and +{1}% crit."],
       ["lj3",0,"Thick_Flannel","🧥",5,"",{"m":{"armor":1}},"+{1} armor.",[{"m":{"stagRes":10}},"Staggers against him are 10% weaker."]],
-      ["lj4",1,"Hatchet_Leap","🦘",1,"",{"unlock":"leap"},"Unlocks Hatchet_Leap (leaps onto a zombie and slams down)."],
-      ["lj5",1,"Deep_Chop","🌲",3,"",{"ab":"chop","add":{"kb":5}},"Ground_Chop shoves +{5} harder.",[{"ab":"chop","add":{"after":0.5}},"AFTERSHOCK: Ground_Chop's shockwave rolls through again 0.5s later for half damage."]],
       ["lj6",1,"Steady_Rhythm","🥁",3,"",{"ab":"rhythm","add":{"bonus":0.1}},"Felling Blows hit +{10}% harder."],
-      ["lj7",2,"Long_Leap","⬆️",3,"lj4",{"ab":"leap","add":{"stun0":0.2}},"Hatchet_Leap's landing stuns +{0.2}s longer.",null,{"xor":"lj8"}],
-      ["lj8",2,"Crash_Landing","💥",5,"lj4",{"ab":"leap","add":{"stun1":0.1}},"Hatchet_Leap stuns everything around the landing +{0.1}s longer.",[{"ab":"leap","add":{"r":4}},"Crash: the landing is 12px wider."],{"xor":"lj7"}],
+      ["lj5",1,"Deep_Chop","🌲",3,"",{"ab":"chop","add":{"kb":5}},"Ground_Chop shoves +{5} harder.",[{"ab":"chop","add":{"after":0.5}},"AFTERSHOCK: Ground_Chop's shockwave rolls through again 0.5s later for half damage."]],
+      ["lj4",1,"Hatchet_Leap","🦘",1,"",{"unlock":"leap"},"Unlocks Hatchet_Leap (leaps onto a zombie and slams down)."],
       ["lj9",2,"Bow_String","🏹",5,"",{"ab":"rhythm","add":{"rBonus":0.05}},"Blazing Arrows hit +{5}% harder.",[{"ab":"rhythm","add":{"split":1,"caut":1}},"Blazing Arrows split into two arrows that fly apart in a V, and any ally they pass through is cauterized (bleeds removed)."]],
+      ["lj8",2,"Crash_Landing","💥",5,"lj4",{"ab":"leap","add":{"stun1":0.1}},"Hatchet_Leap stuns everything around the landing +{0.1}s longer.",[{"ab":"leap","add":{"r":4}},"Crash: the landing is 12px wider."],{"xor":"lj7"}],
+      ["lj7",2,"Long_Leap","⬆️",3,"lj4",{"ab":"leap","add":{"stun0":0.2}},"Hatchet_Leap's landing stuns +{0.2}s longer.",null,{"xor":"lj8"}],
       ["lj10",3,"Timber_Rage","😡",1,"",{"unlock":"rage"},"Unlocks Timber_Rage (he grows and goes wild)."],
-      ["lj11",3,"Heavy_Chop","💥",5,"",{"ab":"chop","mul":{"cd":-0.05}},"Ground_Chop comes back {5}% sooner.",[{"ab":"chop","add":{"dist":13}},"Ground_Chop's shockwave tears 40px further."]],
-      ["lj12",3,"Callused","✋",3,"",{"m":{"lifesteal":2,"enRegen":0.25}},"+{2}% lifesteal and +{0.25} energy a second."],
+      ["lj12",3,"Heavy_Landing","🪓",3,"lj8",{"ab":"leap","face":1},"Hatchet_Leap dice +{1} side."],
+      ["lj11",3,"High_Arc","🪂",5,"lj7",{"ab":"leap","add":{"range":6}},"Hatchet_Leap jumps +{18}px further."],
       ["lj13",4,"Seeing_Red","🔴",3,"lj10",{"ab":"rage","add":{"reach":2}},"Timber_Rage swings reach +{6}px further.",[{"ab":"rage","add":{"ls":0.05}},"Timber_Rage lifesteal doubles (10%)."]],
-      ["lj14",4,"Lumber_Lungs","🌲",5,"",{"ab":"rhythm","add":{"kb":0.1}},"Felling Blows knock zombies {10}% further.",[{"ab":"rhythm","add":{"fall":0.5}},"TIMBER!: a zombie hit by a Felling Blow topples like a tree, hitting everything behind it within 40px for half the damage."]],
-      ["lj15",4,"Splitter","🪵",5,"lj7",{"ab":"leap","face":1},"Hatchet_Leap dice +{1} side."],
+      ["lj14",4,"Lumberjack_Roar","🗣️",3,"lj12",{"fl":{"ab":"leap","k":"fear","T":0.4,"r":40,"slow":0.3,"delay":0.6,"c":"#e0c090"}},"He roars on landing: every zombie within 120px backs off for {0.4}s.",[{},"Full points: then they stagger 30% slower."]],
+      ["lj15",4,"Timber","🌲",3,"lj11",{"fl":{"ab":"leap","k":"nova","n":1,"s":10,"r":32,"kb":10,"stun":0.4,"delay":0.6,"c":"#e0c090"}},"TIMBER! The landing splits the ground: {1}d10 more to every zombie within 95px.",[{},"Full points: the split stuns them 0.4s."]],
+      ["lj18",5,"Big_Red","🪓",5,"lj13",{"ab":"rage","add":{"dur":1}},"Timber_Rage lasts +{1}s.",[{"ab":"rage","add":{"heal0":0.15}},"He heals 15% of his life the moment Timber_Rage starts."]],
       ["lj16",5,"Whetstone","🪨",5,"",{"ab":"whirl","face":1},"Whirl_Wind's slashes roll +{1} die side (1d4 becomes 1d5, 1d6...)."],
       ["lj17",5,"Lumber_Legs","🦵",5,"",{"m":{"move":3,"kbRes":2}},"+{3}% move speed and +{2}% knockback resistance."],
-      ["lj18",5,"Big_Red","🪓",5,"lj13",{"ab":"rage","add":{"dur":1}},"Timber_Rage lasts +{1}s.",[{"ab":"rage","add":{"heal0":0.15}},"He heals 15% of his life the moment Timber_Rage starts."]],
       ["lj19",6,"Mountain_Man","⛰️",3,"",{"m":{"meleeDmg":3,"stagRes":3}},"Axe +{3}% damage, and staggers against him are {3}% weaker."],
       ["lj20",6,"Wide_Whirl","🌪️",3,"",{"ab":"whirl","add":{"depth":1}},"Whirl_Wind reaches +{1} more lane width."],
       ["lj21",6,"Long_Chop","🪓",3,"",{"ab":"chop","add":{"dist":10}},"Ground_Chop's shockwave runs +{30}px further."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
@@ -743,26 +743,26 @@ Object.assign(TREE7,{
   archer:{start:['rapid','pin','wind'],   /* 0.12.733 rebuilt the Warhound way: every talent works her own kit */
     talents:[
       ["ar1",0,"Yew_Bow","🏹",5,"",{"m":{"rangedDmg":5,"acc":1}},"Bow +{5}% damage and +{1} accuracy.",[{"ab":"_ranged","face":2},"Heavy arrows: longbow dice +2 sides."]],
+      ["ar3",0,"Steady_Aim","🎯",3,"",{"ab":"wind","add":{"acc":3}},"Wind_Reading +{3} more accuracy."],
       ["ar2",0,"Light_Step","🪶",5,"",{"m":{"dodge":1,"move":2}},"+{1}% dodge and +{2}% move speed."],
-      ["ar3",0,"Steady_Aim","🎯",3,"",{"ab":"wind","add":{"acc":3}},"Wind_Reading +{3} more accuracy.",[{"ab":"wind","add":{"far":-20}},"Reads the wind sooner: it kicks in 60px closer."]],
       ["ar4",1,"Arrow_Rain","🌧️",1,"",{"unlock":"rain"},"Unlocks Arrow_Rain (16 arrows fall on the thickest pack)."],
       ["ar5",1,"Deep_Pin","📌",5,"",{"ab":"pin","add":{"root":0.25}},"Pinning_Shot roots +{0.25}s longer.",[{"ab":"pin","add":{"bleed":1}},"Barbed: pinned zombies bleed 6 over 3s."]],
       ["ar6",1,"Quick_Nock","⚡",5,"",{"ab":"rapid","mul":{"cd":-0.06}},"One Nocked comes back {6}% sooner.",[{"ab":"rapid","add":{"shots":1}},"Two in hand, one in the teeth: 4 arrows in a row."]],
       ["ar7",2,"Downpour","💧",3,"ar4",{"ab":"rain","add":{"count":2}},"Arrow_Rain drops +{2} more arrows.",[{"ab":"rain","add":{"hail":1}},"Hailstorm: every arrow slows its zombie 30% for 1s."],{"xor":"ar8"}],
       ["ar8",2,"Wide_Rain","🌧️",5,"ar4",{"ab":"rain","add":{"spread":4}},"Arrow_Rain spreads +{12}px wider.",null,{"xor":"ar7"}],
-      ["ar9",2,"Marked","🎯",5,"",{"ab":"pin","add":{"amp":0.03}},"Pinned zombies take +{3}% more.",[{"ab":"pin","add":{"mark":2}},"The mark lasts 2s longer."]],
+      ["ar9",2,"Marked","🎯",5,"",{"ab":"pin","add":{"amp":0.03}},"Pinned zombies take +{3}% more."],
       ["ar10",3,"Monsoon","⛈️",5,"ar7",{"ab":"rain","mul":{"en":-0.06}},"Arrow_Rain costs {6}% less energy."],
+      ["ar12",3,"Broadheads","🏹",5,"ar8",{"ab":"rain","add":{"hitR":1}},"Arrow_Rain arrows hit +{3}px wider."],
       ["ar11",3,"Blow_Gun","🎋",1,"",{"unlock":"blowgun"},"Unlocks Blow_Gun (a poison dart that stacks poison)."],
-      ["ar12",3,"Eagle_Eye","👁️",5,"",{"m":{"crit":1,"acc":1}},"+{1}% crit and +{1} accuracy."],
-      ["ar13",4,"Quick_Draw","🏹",5,"",{"m":{"rangedSpd":4}},"Shoots {4}% faster."],
+      ["ar13",4,"Storm_Caller","⛈️",3,"ar10",{"fl":{"ab":"rain","k":"chain","n":1,"d":[1,8],"range":100,"slow":0.3,"c":"#7ad8ff"}},"Arrow_Rain brings lightning: it arcs through 1 + {1} zombies within 300px for 1d8 each.",[{},"Full points: the lightning slows them 30% for 2s."]],
+      ["ar15",4,"Hunters_Focus","🎯",3,"ar12",{"fl":{"ab":"rain","k":"buff","b":{"cr":0.02,"ac":2},"T":6,"r":50,"self":1,"c":"#8ae03a"}},"After calling the rain she locks in: +{2}% crit and +{2} accuracy for 6s.",[{},"Full points: friends within 150px get it too."]],
       ["ar14",4,"Poison_Darts","☠️",3,"ar11",{"ab":"blowgun","mul":{"en":-0.08}},"Blow_Gun costs {8}% less energy.",[{"ab":"blowgun","add":{"plague":1}},"Plague: when a dart-poisoned enemy dies, its poison jumps to the nearest one."]],
-      ["ar15",4,"Bow_Strike","🥋",5,"",{"m":{"meleeDmg":4,"kbRes":3}},"Bow strikes +{4}% damage and +{3}% knockback resistance."],
+      ["ar18",5,"Calm_Breath","🌬️",5,"",{"m":{"enRegen":0.2,"acc":1}},"+{0.2} energy a second and +{1} accuracy."],
       ["ar16",5,"Far_Sight","🔭",5,"",{"ab":"pin","add":{"mark":1}},"Pinning_Shot's mark lasts +{1}s longer.",[{"ab":"pin","add":{"range":40}},"Long shot: she pins from 120px further."]],
       ["ar17",5,"Long_Darts","🎯",3,"ar14",{"ab":"blowgun","add":{"range":10}},"Blow_Gun reaches +{30}px further.",[{"ab":"blowgun","add":{"dart2":1}},"Deep darts: every dart puts on 2 poison stacks right away and is more likely to add extra ones."]],
-      ["ar18",5,"Calm_Breath","🌬️",5,"",{"m":{"enRegen":0.2,"acc":1}},"+{0.2} energy a second and +{1} accuracy."],
       ["ar19",6,"Hawkeye","🦅",3,"",{"m":{"crit":1,"acc":2}},"+{1}% crit and +{2} accuracy."],
-      ["ar20",6,"Third_Arrow","🏹",1,"",{"ab":"rapid","add":{"shots":1}},"One Nocked, Two in Hand fires +{1} more arrow."],
-      ["ar21",6,"Nailed_Down","📍",3,"",{"ab":"pin","add":{"root":0.25}},"Pinning_Shot holds +{0.25}s longer."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
+      ["ar21",6,"Nailed_Down","📍",3,"",{"ab":"pin","add":{"root":0.25}},"Pinning_Shot holds +{0.25}s longer."],
+      ["ar20",6,"Third_Arrow","🏹",1,"",{"ab":"rapid","add":{"shots":1}},"One Nocked, Two in Hand fires +{1} more arrow."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['ar_volley','ar_step','ar_mark']},{at:25,opts:['ar_heart','ar_spirit','ar_storm']}],ult:{at:35,opts:['ar_thousand','ar_dragon']},
     ups:{ar_volley:[['u_arv1','Long_Volley','🏹',5,{sk:'ar_volley',add:{T:.5}},'Volley rains +{0.5}s longer.',[{sk:'ar_volley',add:{slow:.3}},'Pinned in place: Volley slows everything under it 30%.']],['u_arv2','Bodkin_Points','🔩',3,{sk:'ar_volley',add:{hits:.15}},'Volley hits {15}% harder.']],
       ar_step:[['u_ars1','Long_Step','💨',5,{sk:'ar_step',add:{T:.5}},'Back_Step lasts +{0.5}s.',[{sk:'ar_step',add:{'st.sp':.15}},'Shoot and scoot: +15% attack speed while it lasts.']],['u_ars2','Evasion','🪶',3,{sk:'ar_step',add:{dr:.05}},'Back_Step blocks {5}% more.']],
@@ -775,27 +775,27 @@ Object.assign(TREE7,{
     nudge:NUDGE7(['Close_Quarters','🥋','more of a Slasher: she fights close with bow strikes'],['Long_Range','🏹','more of a Shooter: she keeps her distance'],['Hunter','🐂','more Reckless: she pushes forward'],['Patient','🧱','more Careful: she waits for clean shots']),perk:20},
   falconer:{start:['talon','dive','pbolt'],   /* 0.12.748 rebuilt the Warhound way: every talent works his crossbow, Talon or his bolts */
     talents:[
-      ["fa1",0,"Heavy_Bolts","🏹",5,"",{"m":{"rangedDmg":5,"kb":2}},"Crossbow +{5}% damage, and bolts shove +{2} harder.",[{"ab":"_ranged","face":2},"Broadheads: crossbow dice +2 sides."]],
       ["fa2",0,"Sharp_Talons","🦅",5,"",{"ab":"talon","add":{"mark":0.02}},"Talon's mark makes zombies take +{2}% more.",[{"ab":"talon","add":{"bleed":2}},"Rending talons: Talon's bleed is 2 stronger."]],
       ["fa3",0,"Leather_Bracer","🧤",3,"",{"ab":"dive","add":{"range":10},"m":{"armor":0.5}},"Talon_Dive reaches +{30}px further, and the bracer gives +{0.5} armor."],
+      ["fa1",0,"Heavy_Bolts","🏹",5,"",{"m":{"rangedDmg":5,"kb":2}},"Crossbow +{5}% damage, and bolts shove +{2} harder.",[{"ab":"_ranged","face":2},"Broadheads: crossbow dice +2 sides."]],
       ["fa4",1,"Long_Bolt","➡️",3,"",{"ab":"pbolt","add":{"pierce":1}},"Piercing_Bolt goes through +{1} more zombie.",[{"ab":"pbolt","add":{"ram":1}},"Slam: Piercing_Bolt drives its first target into the zombie behind it (within 75px), stunning both for 1s."]],
       ["fa5",1,"Deep_Dive","⬇️",5,"",{"ab":"talon","add":{"ch":0.02}},"+{2}% chance a basic attack sends Talon out.",[{"ab":"talon","add":{"win":1}},"Long hunt: each swoop strike lasts 1s longer."]],
       ["fa6",1,"Hooded_Strike","🪶",1,"",{"unlock":"hood"},"Unlocks Hooded_Strike (Talon's dives slow)."],
       ["fa7",2,"Bolt_Stock","🎒",5,"",{"ab":"pbolt","mul":{"cd":-0.05}},"Piercing_Bolt comes back {5}% sooner.",[{"ab":"pbolt","face":2},"Heavy shaft: Piercing_Bolt dice +2 sides."]],
       ["fa8",2,"Stooping_Dive","🌪️",5,"",{"ab":"dive","add":{"stun":0.1}},"Talon_Dive swoops stun +{0.1}s longer.",[{"ab":"dive","face":2},"Full stoop: Talon_Dive dice +2 sides."]],
       ["fa9",2,"Hobbled","🦵",3,"fa6",{"ab":"hood","add":{"slow":0.05}},"Hooded_Strike slows {5}% more."],
-      ["fa10",3,"Keen_Eye","👁️",1,"",{"unlock":"keen"},"Unlocks Keen_Eye (he hits marked zombies harder)."],
-      ["fa11",3,"Falcon_Bond","🤝",5,"",{"ab":"talon","add":{"bleed":1}},"Talon's bleed +{1}.",[{"ab":"talon","add":{"killExt":1}},"Blood sport: every zombie Talon kills during a strike adds 1s to it (up to 5s)."]],
       ["fa12",3,"Ranger_Cloak","🧥",3,"",{"m":{"dodge":2}},"+{2}% dodge."],
+      ["fa11",3,"Falcon_Bond","🤝",5,"",{"ab":"talon","add":{"bleed":1}},"Talon's bleed +{1}.",[{"ab":"talon","add":{"killExt":1}},"Blood sport: every zombie Talon kills during a strike adds 1s to it (up to 5s)."]],
+      ["fa10",3,"Keen_Eye","👁️",1,"",{"unlock":"keen"},"Unlocks Keen_Eye (he hits marked zombies harder)."],
       ["fa13",4,"Predator","🎯",3,"fa10",{"ab":"keen","add":{"amp":0.03}},"Keen_Eye +{3}% more.",null,{"xor":"fa15"}],
-      ["fa14",4,"Big_Talon","🦅",5,"",{"ab":"talon","add":{"range":10}},"Talon hunts +{10}px further out.",[{"ab":"talon","add":{"acc":4}},"Eagle eye: +4 more accuracy while Talon is overhead."]],
+      ["fa14",4,"Big_Talon","🦅",5,"",{"ab":"talon","add":{"range":10}},"Talon hunts +{10}px further out."],
       ["fa15",4,"Eagle_Sight","🦅",5,"fa10",{"ab":"keen","add":{"pass":0.05}},"Keen_Eye passes +{5}% more to the team.",null,{"xor":"fa13"}],
       ["fa16",5,"Apex","👑",5,"fa13",{"ab":"talon","add":{"markT":0.5}},"Talon's marks last +{0.5}s longer.",[{"ab":"keen","add":{"pass":1}},"Apex: when he or Talon kills a marked zombie, the nearest zombie gets the mark."]],
-      ["fa17",5,"Trail_Mix","🥜",5,"",{"m":{"enRegen":0.25}},"+{0.25} energy a second."],
       ["fa18",5,"Woodcraft","🌲",5,"",{"m":{"acc":2,"dodge":1}},"+{2} accuracy and +{1}% dodge."],
-      ["fa19",6,"Wind_Rider","🌬️",3,"",{"m":{"dodge":1,"rangedDmg":3}},"+{1}% dodge and crossbow +{3}% damage."],
-      ["fa20",6,"Hunting_Mark","🎯",3,"",{"ab":"talon","add":{"mark":0.03}},"Talon's mark makes zombies take +{3}% more damage."],
-      ["fa21",6,"Skewer","🗡️",3,"",{"ab":"pbolt","add":{"pierce":1}},"Piercing_Bolt goes through +{1} more zombie."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
+      ["fa17",5,"Spotter","🔭",5,"fa15",{"fl":{"ab":"keen","k":"mark","amp":0.04,"T":5,"r":45,"icd":6,"c":"#c8a060"}},"At most every 6s, a hit on a marked zombie spreads the mark: every zombie within 135px is marked for 5s (+{4}% damage taken)."],
+      ["fa19",6,"Death_From_Above","🦅",3,"fa16",{"fl":{"ab":"keen","k":"nova","n":1,"s":8,"r":25,"kb":6,"icd":6,"stun":0.4,"c":"#c8a060"}},"At most every 6s, his hit on a marked zombie brings Talon screaming down: {1}d8 to every zombie within 75px.",[{},"Full points: the dive stuns 0.4s."]],
+      ["fa21",6,"Skewer","🗡️",3,"",{"ab":"pbolt","add":{"pierce":1}},"Piercing_Bolt goes through +{1} more zombie."],
+      ["fa20",6,"Wingbeat","🪶",3,"fa17",{"fl":{"ab":"keen","k":"buff","b":{"mv":0.05,"sp":0.03},"T":5,"r":50,"icd":8,"c":"#c8a060"}},"At most every 8s, a hit on a marked zombie lifts the team: friends within 150px get +{5}% move and +{3}% attack speed for 5s."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['netbolt','twinbolt','fa_call']},{at:25,opts:['fa_hunt','fa_flock','fa_trap']}],ult:{at:35,opts:['fa_sky','fa_thunder']},
     ups:{netbolt:[UPA('netbolt','u_fan1','Heavy_Net','🕸️',5,{add:{root:.2}},'Net_Bolt holds them +{0.2}s longer.').concat([[{ab:'netbolt',face:2},'Lead weights: Net_Bolt dice +2 sides.']]),UPA('netbolt','u_fan2','Wide_Net','🥅',3,{mul:{r:.1}},'Net_Bolt\'s net is {10}% wider.')],
       twinbolt:[UPA('twinbolt','u_fat1','Twin_Steel','🏹',5,{face:1},'Twin_Bolts dice +{1} side.').concat([[{ab:'twinbolt',add:{n:1}},'Triple threat: a third bolt flies at a third zombie.']]),UPA('twinbolt','u_fat2','Fletching','🪶',3,{add:{range:20}},'Twin_Bolts reach +{20}px further.')],
@@ -809,25 +809,25 @@ Object.assign(TREE7,{
   gambler:{start:['slots','coinflip','streak'],   /* 0.12.750 rebuilt the Warhound way: every talent works his coins, the slot machine, the coin flip, his streak or House_Edge */
     talents:[
       ["gb1",0,"Loaded_Coins","🪙",5,"",{"m":{"rangedDmg":5,"enRegen":0.1}},"Thrown coins +{5}% damage and +{0.1} energy a second.",[{"ab":"_ranged","face":2},"Weighted coins: coin dice +2 sides."]],
-      ["gb2",0,"Big_Bandit","🎰",5,"",{"ab":"slots","add":{"range":10}},"One-Armed_Bandit reaches +{30}px further.",[{"ab":"slots","face":2},"Big payout: One-Armed_Bandit dice +2 sides."]],
       ["gb3",0,"Poker_Face","😐",3,"",{"m":{"crit":1,"luck":1}},"+{1}% crit and +{1} luck."],
+      ["gb2",0,"Big_Bandit","🎰",5,"",{"ab":"slots","add":{"range":10}},"One-Armed_Bandit reaches +{30}px further.",[{"ab":"slots","face":2},"Big payout: One-Armed_Bandit dice +2 sides."]],
       ["gb4",1,"Two_Headed_Coin","🪙",3,"",{"ab":"coinflip","mul":{"cd":-0.06}},"Double_or_Nothing comes back {6}% sooner."],
-      ["gb5",1,"Fast_Reels","⚡",5,"",{"ab":"slots","mul":{"en":-0.05}},"One-Armed_Bandit costs {5}% less energy.",[{"ab":"slots","add":{"freeSpin":1}},"Free spin: a JACKPOT makes One-Armed_Bandit ready again right away."]],
       ["gb6",1,"House_Edge","🏠",1,"",{"unlock":"houseedge"},"Unlocks House_Edge (kills on a streak can pay back energy)."],
-      ["gb7",2,"Big_Bet","💰",5,"",{"ab":"coinflip","add":{"mul":0.15}},"Double_or_Nothing pays +{0.15}x more on heads.",[{"ab":"coinflip","add":{"heads":0.1}},"Weighted coin: Double_or_Nothing lands heads 10% more often."]],
-      ["gb8",2,"Card_Counter","🃏",5,"gb6",{"ab":"houseedge","add":{"heal":0.01}},"House_Edge heals +{1}% more.",[{"ab":"houseedge","add":{"en":2}},"Comp the table: House_Edge gives +2 more energy."],{"xor":"gb9"}],
+      ["gb5",1,"Fast_Reels","⚡",5,"",{"ab":"slots","mul":{"en":-0.05}},"One-Armed_Bandit costs {5}% less energy.",[{"ab":"slots","add":{"freeSpin":1}},"Free spin: a JACKPOT makes One-Armed_Bandit ready again right away."]],
       ["gb9",2,"High_Roller","💎",3,"gb6",{"ab":"houseedge","add":{"ch":0.05}},"House_Edge pays out more often.",null,{"xor":"gb8"}],
-      ["gb10",3,"Card_Sharp","🃏",5,"",{"m":{"critMul":8}},"Crits hit +{8}% harder.",[{"m":{"crit":3}},"Ace up the sleeve: +3% crit."]],
-      ["gb11",3,"Lucky_Charm","🍀",5,"",{"m":{"luck":2}},"+{2} luck.",[{"ab":"streak","add":{"nudge":0.004}},"Charmed: his luck nudges the slot machine's last reel even harder."]],
+      ["gb8",2,"Card_Counter","🃏",5,"gb6",{"ab":"houseedge","add":{"heal":0.01}},"House_Edge heals +{1}% more.",[{"ab":"houseedge","add":{"en":2}},"Comp the table: House_Edge gives +2 more energy."],{"xor":"gb9"}],
+      ["gb7",2,"Big_Bet","💰",5,"",{"ab":"coinflip","add":{"mul":0.15}},"Double_or_Nothing pays +{0.15}x more on heads.",[{"ab":"coinflip","add":{"heads":0.1}},"Weighted coin: Double_or_Nothing lands heads 10% more often."]],
       ["gb12",3,"Comped","🍸",5,"gb9",{"ab":"houseedge","add":{"en":1}},"House_Edge pays +{1} more energy.",[{"ab":"houseedge","add":{"heal":0.03}},"Comped: every House_Edge payout also heals him 3%."]],
-      ["gb13",4,"Hedge_Bet","🛡️",3,"",{"ab":"coinflip","mul":{"en":-0.05}},"Double_or_Nothing costs {5}% less energy."],
-      ["gb14",4,"Fast_Hands","💨",5,"",{"m":{"rangedSpd":4}},"Coins fly {4}% faster."],
+      ["gb10",3,"Lucky_Streak","🍀",5,"gb8",{"ab":"houseedge","add":{"ch":0.03}},"House_Edge pays out +{3}% more often."],
+      ["gb11",3,"Lucky_Charm","🍀",5,"",{"m":{"luck":2}},"+{2} luck.",[{"ab":"streak","add":{"nudge":0.004}},"Charmed: his luck nudges the slot machine's last reel even harder."]],
+      ["gb14",4,"Comp_The_Table","🥂",3,"gb12",{"fl":{"ab":"houseedge","k":"buff","b":{"dm":0.03,"cr":0.01},"T":5,"r":50,"icd":6,"c":"#ffd23f"}},"When the house pays out, drinks are on her: friends within 150px get +{3}% damage and +{1}% crit for 5s (at most every 6s)."],
+      ["gb13",4,"Jackpot","🎰",3,"gb10",{"fl":{"ab":"houseedge","k":"nova","n":1,"s":6,"r":30,"kb":4,"icd":5,"stun":0.3,"c":"#ffd23f"}},"When the house pays out, coins burst off her: {1}d6 to every zombie within 90px (at most every 5s).",[{},"Full points: the coins stun 0.3s."]],
       ["gb15",4,"Pit_Boss","🍾",5,"",{"m":{"enRegen":0.25}},"+{0.25} energy a second."],
-      ["gb16",5,"Bodyguard","🕶️",5,"",{"m":{"armor":1,"kbRes":2}},"+{1} armor and +{2}% knockback resistance."],
       ["gb17",5,"Marked_Deck","🎴",5,"",{"m":{"acc":2,"crit":1}},"+{2} accuracy and +{1}% crit."],
       ["gb18",5,"Whale","🐋",5,"",{"ab":"coinflip","add":{"range":10}},"Double_or_Nothing reaches +{30}px further.",[{"ab":"coinflip","add":{"ride":1}},"Let it ride: heads gives 2 streak stacks instead of 1."]],
-      ["gb19",6,"All_In","🎰",3,"",{"m":{"luck":2,"critMul":4}},"+{2} Luck, and crits hit +{4}% harder."],
+      ["gb16",5,"Bodyguard","🕶️",5,"",{"m":{"armor":1,"kbRes":2}},"+{1} armor and +{2}% knockback resistance."],
       ["gb20",6,"Jackpot_Reels","💰",3,"",{"ab":"slots","face":1},"One-Armed_Bandit dice +{1} side."],
+      ["gb19",6,"All_In","🎰",3,"",{"m":{"luck":2,"critMul":4}},"+{2} Luck, and crits hit +{4}% harder."],
       ["gb21",6,"Double_Down","🪙",3,"",{"ab":"coinflip","add":{"mul":0.1}},"Double_or_Nothing pays +{0.1}x more on heads."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['ldice','cards','gb_chips']},{at:25,opts:['wheel','gb_allin','gb_jack']}],ult:{at:35,opts:['gb_777','gb_vegas']},
     ups:{ldice:[UPA('ldice','u_gbd1','Heavier_Dice','🎲',5,{add:{pip:.1}},'Loaded_Dice hits +{0.1} more per pip.').concat([[{ab:'ldice',mul:{r:.25}},'Big dice: Loaded_Dice explodes 25% wider.']]),UPA('ldice','u_gbd2','Quick_Roll','⚡',3,{mul:{cd:-.08}},'Loaded_Dice comes back {8}% sooner.')],
@@ -841,27 +841,27 @@ Object.assign(TREE7,{
     nudge:NUDGE7(['Up_Close','🃏','more of a Slasher: he gets in close'],['Table_Side','🎰','more of a Shooter: he hangs back and throws'],['High_Stakes','🐂','more Reckless: he bets big'],['Card_Counter','🧱','more Careful: he plays the odds']),perk:20},
   painter:{start:['paintally','snappy','muse'],   /* 0.12.753 rebuilt the Warhound way: every talent works her flicks, Living_Portrait, Snappy!, Muse or Wet_Canvas */
     talents:[
+      ["pa3",0,"Smock","👕",3,"",{"ab":"splash","mul":{"r":0.06},"m":{"armor":0.5}},"Color_Splash {6}% wider, and the smock gives +{0.5} armor."],
       ["pa1",0,"Bold_Strokes","🖌️",5,"",{"m":{"rangedDmg":5,"critMul":3}},"Paint shots +{5}% damage, and their crits hit +{3}% harder.",[{"ab":"_ranged","face":2},"Thick paint: flick dice +2 sides."]],
       ["pa2",0,"Long_Portrait","🖼️",5,"",{"ab":"paintally","add":{"mirror":0.02}},"Living_Portrait copies +{2}% more of the target.",[{"ab":"paintally","add":{"slow":0.1}},"Tacky: Living_Portrait slows 10% more."]],
-      ["pa3",0,"Smock","👕",3,"",{"ab":"splash","mul":{"r":0.06},"m":{"armor":0.5}},"Color_Splash {6}% wider, and the smock gives +{0.5} armor."],
-      ["pa4",1,"Wet_Canvas","💧",1,"",{"unlock":"wetcanvas"},"Unlocks Wet_Canvas (her flicks leave zombies sticky)."],
-      ["pa5",1,"Mirror_Paint","🪞",5,"",{"ab":"paintally","add":{"mirror":0.03}},"Living_Portrait copies {3}% more damage.",[{"ab":"paintally","mul":{"cd":-0.15}},"Speed painter: Living_Portrait comes back 15% sooner."]],
       ["pa6",1,"Big_Snappy","🐊",5,"",{"ab":"snappy","add":{"hp":4}},"Snappy! +{4} life.",[{"ab":"snappy","add":{"heal":0.1}},"Touch-up: recasting heals Snappy! 10% more."]],
+      ["pa5",1,"Mirror_Paint","🪞",5,"",{"ab":"paintally","add":{"mirror":0.03}},"Living_Portrait copies {3}% more damage.",[{"ab":"paintally","mul":{"cd":-0.15}},"Speed painter: Living_Portrait comes back 15% sooner."]],
+      ["pa4",1,"Wet_Canvas","💧",1,"",{"unlock":"wetcanvas"},"Unlocks Wet_Canvas (her flicks leave zombies sticky)."],
       ["pa7",2,"Sticky_Paint","🍯",3,"pa4",{"ab":"wetcanvas","add":{"slow":0.05}},"Wet_Canvas slows {5}% more.",null,{"xor":"pa9"}],
       ["pa8",2,"Inspired","✨",3,"",{"ab":"muse","add":{"ch":0.02}},"Muse drips a slime {2}% more often."],
       ["pa9",2,"Slick_Paint","🖌️",5,"pa4",{"ab":"wetcanvas","add":{"slowT":0.5}},"Wet_Canvas slows +{0.5}s longer.",[{"ab":"wetcanvas","add":{"drip":1}},"Drip art: Wet_Canvas leaves paint slime behind."],{"xor":"pa7"}],
       ["pa10",3,"Drying_Time","⏳",5,"pa7",{"ab":"wetcanvas","add":{"slowT":0.5}},"Wet_Canvas stays sticky +{0.5}s longer.",[{"ab":"wetcanvas","add":{"drip":1}},"Drip: a sticky zombie that dies drops a paint slime."]],
       ["pa11",3,"Mixed_Media","🎨",5,"pa8",{"ab":"muse","add":{"buff":0.03}},"Slimes pump her summons +{3}% more.",[{"ab":"muse","add":{"heal":0.03}},"Healing pigment: slimes heal her summons 3% more."]],
-      ["pa12",3,"Snappy_Bite","🦷",3,"",{"ab":"snappy","add":{"slow":0.04}},"Snappy!'s bites slow {4}% more."],
-      ["pa13",4,"Quick_Flick","⚡",5,"",{"m":{"rangedSpd":4,"acc":1}},"Paint shots +{4}% faster and +{1} accuracy."],
+      ["pa12",3,"Bold_Colors","🖌️",5,"pa9",{"ab":"wetcanvas","add":{"slow":0.03}},"Wet_Canvas slows {3}% more."],
+      ["pa13",4,"Splatter","🎨",3,"pa10",{"fl":{"ab":"wetcanvas","k":"mark","amp":0.04,"T":5,"r":30,"icd":5,"c":"#ff8ad2"}},"Fresh paint marks them: at most every 5s, zombies within 90px of her take +{4}% damage for 5s."],
+      ["pa15",4,"Rainbow_Burst","🌈",3,"pa12",{"fl":{"ab":"wetcanvas","k":"buff","b":{"sp":0.03,"mv":0.03},"T":5,"r":50,"icd":6,"c":"#ff8ad2"}},"At most every 6s, a splash of color lifts the team: friends within 150px get +{3}% attack and move speed for 5s."],
       ["pa14",4,"Gallery","🏛️",3,"pa11",{"ab":"muse","add":{"cap":1}},"Muse can keep +{1} more slime out."],
-      ["pa15",4,"Fresh_Coat","🧴",5,"",{"m":{"dodge":2}},"+{2}% dodge."],
       ["pa16",5,"Creative_Flow","🌊",5,"",{"m":{"enRegen":0.25}},"+{0.25} energy a second."],
-      ["pa17",5,"Opus","📜",5,"",{"ab":"muse","add":{"life":1}},"Paint slimes last +{1}s.",[{"ab":"paintally","add":{"opus":3}},"Opus: a Living_Portrait melts into 3 paint slimes when it ends."]],
       ["pa18",5,"Brush_Work","🖌️",5,"",{"m":{"meleeDmg":4,"crit":1}},"Brush hits +{4}% harder and +{1}% crit."],
-      ["pa19",6,"Masterwork","🖼️",3,"",{"m":{"enRegen":0.15,"cdr":2}},"+{0.15} energy a second and {2}% shorter cooldowns."],
+      ["pa17",5,"Opus","📜",5,"",{"ab":"muse","add":{"life":1}},"Paint slimes last +{1}s.",[{"ab":"paintally","add":{"opus":3}},"Opus: a Living_Portrait melts into 3 paint slimes when it ends."]],
       ["pa20",6,"True_Likeness","🪞",3,"",{"ab":"paintally","add":{"mirror":0.03}},"Living_Portrait copies +{3}% more."],
-      ["pa21",6,"Big_Snappy","🐊",3,"",{"ab":"snappy","add":{"hp":4}},"Snappy has +{4} more life."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
+      ["pa21",6,"Big_Snappy","🐊",3,"",{"ab":"snappy","add":{"hp":4}},"Snappy has +{4} more life."],
+      ["pa19",6,"Masterwork","🖼️",3,"",{"m":{"enRegen":0.15,"cdr":2}},"+{0.15} energy a second and {2}% shorter cooldowns."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['splash','still','pa_doodle']},{at:25,opts:['partillery','pa_mural','pa_abstract']}],ult:{at:35,opts:['pa_master','pa_gallery']},
     ups:{splash:[UPA('splash','u_pas1','Big_Splash','💦',5,{mul:{r:.06}},'Color_Splash {6}% wider.').concat([[{ab:'splash',face:2},'Bucket of it: Color_Splash dice +2 sides.']]),UPA('splash','u_pas2','Thick_Coat','🎨',3,{add:{slow:.05}},'Color_Splash slows {5}% more.')],
       still:[UPA('still','u_pat1','Long_Pose','🖼️',5,{add:{stun:.2}},'Still_Life freezes them +{0.2}s longer.').concat([[{ab:'still',mul:{r:.25}},'Big frame: Still_Life 25% wider.']]),UPA('still','u_pat2','Quick_Frame','⚡',3,{mul:{cd:-.08}},'Still_Life comes back {8}% sooner.')],
@@ -919,27 +919,27 @@ Object.assign(ROBOT_SKILL,SK7);
 Object.assign(TREE7,{
   flannel:{start:['aimed','trip','elite'],   /* 0.12.735 rebuilt the Warhound way: every talent works his own kit */
     talents:[
-      ["fl1",0,"Big_Iron","🔫",5,"",{"m":{"rangedDmg":5,"crit":1}},"Rifle +{5}% damage and +{1}% crit.",[{"ab":"_ranged","face":2},"Big iron: rifle dice +2 sides."]],
       ["fl2",0,"Crowbar","🪛",5,"",{"m":{"meleeDmg":4,"move":2}},"Crowbar hits +{4}% harder and +{2}% move speed."],
       ["fl3",0,"Flannel_Layers","🧥",3,"",{"ab":"trip","add":{"kb":5},"m":{"armor":0.5}},"Proximity_Bomb shoves +{5} harder, and the layers give +{0.5} armor."],
-      ["fl4",1,"Set_Camp","⛺",1,"",{"unlock":"camp"},"Unlocks Set_Camp (a campfire that makes friends COZY)."],
+      ["fl1",0,"Big_Iron","🔫",5,"",{"m":{"rangedDmg":5,"crit":1}},"Rifle +{5}% damage and +{1}% crit.",[{"ab":"_ranged","face":2},"Big iron: rifle dice +2 sides."]],
       ["fl5",1,"Steady_Shot","🎯",5,"",{"ab":"aimed","add":{"critAdd":0.02}},"Aimed Shot +{2}% crit.",[{"ab":"aimed","add":{"critMul":0.5}},"Dead center: Aimed Shot crits hit +0.5x harder."]],
       ["fl6",1,"Live_Wire","💣",3,"",{"ab":"trip","mul":{"en":-0.06}},"Proximity_Bomb costs {6}% less energy.",[{"ab":"trip","path":"bleed","add":{"chance":0.5}},"Rusty nails: every zombie the bomb hits bleeds."]],
-      ["fl7",2,"Cozy_Camp","🔥",3,"fl4",{"ab":"camp","add":{"cast":-0.1}},"Set_Camp goes up {0.1}s faster.",[{"ab":"camp","add":{"ward":1}},"Campfire: zombies near the fire are slowed 30%."],{"xor":"fl8"}],
+      ["fl4",1,"Set_Camp","⛺",1,"",{"unlock":"camp"},"Unlocks Set_Camp (a campfire that makes friends COZY)."],
       ["fl8",2,"Campfire_Stories","📖",3,"fl4",{"ab":"camp","add":{"life":1}},"Set_Camp takes +{1} more hit before it goes out.",null,{"xor":"fl7"}],
       ["fl9",2,"Elite","🎖️",5,"",{"ab":"elite","add":{"palSpd":0.05}},"Traveling_Companion attacks and reloads {5}% faster.",[{"ab":"elite","add":{"palCozy":1,"palFace":2}},"Road buddies: she gets double the Campfire Cozy effect and +2 dice faces on her basic attacks."]],
-      ["fl10",3,"Big_Camp","🏕️",5,"fl7",{"ab":"camp","mul":{"radius":0.06}},"Set_Camp reaches {6}% further."],
+      ["fl7",2,"Cozy_Camp","🔥",3,"fl4",{"ab":"camp","add":{"cast":-0.1}},"Set_Camp goes up {0.1}s faster.",[{"ab":"camp","add":{"ward":1}},"Campfire: zombies near the fire are slowed 30%."],{"xor":"fl8"}],
+      ["fl12",3,"Dry_Kindling","🪵",5,"fl8",{"ab":"camp","add":{"cast":-0.1}},"Set_Camp goes up {0.1}s faster."],
       ["fl11",3,"True_Grit","😤",1,"",{"unlock":"grit"},"Unlocks True_Grit (he digs in: half damage and up close)."],
-      ["fl12",3,"Elite_Hunters","🦌",5,"",{"ab":"elite","add":{"ownAcc":2,"palAcc":2}},"Flannel_Man and his Companion each get +{2} accuracy.",[{"ab":"elite","add":{"critBleed":1}},"Their basic ranged crits make the target bleed 100% of the damage dealt over 5s."]],
-      ["fl13",4,"Snap_Shot","🔭",3,"",{"ab":"aimed","add":{"cast":-0.25}},"Aimed Shot aims {0.25}s faster."],
+      ["fl10",3,"Big_Camp","🏕️",5,"fl7",{"ab":"camp","mul":{"radius":0.06}},"Set_Camp reaches {6}% further."],
+      ["fl15",4,"Ghost_Stories","👻",3,"fl12",{"fl":{"ab":"camp","k":"fear","T":0.4,"r":45,"slow":0.3,"c":"#ffb040"}},"His campfire tales spook them: every zombie within 135px backs off for {0.4}s.",[{},"Full points: then they creep 30% slower."]],
       ["fl14",4,"Thick_Hide","🦬",3,"fl11",{"ab":"grit","add":{"under":0.03}},"True_Grit kicks in +{3}% sooner (at more life).",[{"ab":"grit","add":{"endHeal":0.1}},"Second wind: when True_Grit ends he heals 10%."]],
-      ["fl15",4,"Partner","🤝",5,"",{"ab":"elite","add":{"palHp":0.05}},"His partner has +{5}% more life.",[{"ab":"elite","add":{"palDmg":0.15,"palCdr":0.15}},"Partners in crime: she deals 15% more damage and her abilities come back 15% sooner."]],
-      ["fl16",5,"Coffee","☕",5,"",{"m":{"enRegen":0.2,"rangedSpd":2}},"+{0.2} energy a second and +{2}% faster shots."],
-      ["fl17",5,"Hard_Man","💪",5,"fl14",{"ab":"grit","mul":{"en":-0.06}},"True_Grit costs {6}% less energy."],
+      ["fl13",4,"Bonfire","🔥",3,"fl10",{"fl":{"ab":"camp","k":"burn","dmg":4,"T":3,"r":45,"c":"#ffb040"}},"Lighting the camp throws embers: zombies within 135px burn for {4} over 3s."],
       ["fl18",5,"Rifle_Upkeep","🧰",5,"",{"ab":"_ranged","mul":{"reload":-0.03}},"His rifle reloads {3}% faster.",[{"ab":"_ranged","add":{"dex2":1}},"Well kept: the rifle's Dexterity damage bonus becomes +2 per 3 points (was +1)."]],
-      ["fl19",6,"Old_Timer","🎩",3,"",{"m":{"rangedDmg":3,"kbRes":3}},"Rifle +{3}% damage and +{3}% knockback resistance."],
+      ["fl17",5,"Hard_Man","💪",5,"fl14",{"ab":"grit","mul":{"en":-0.06}},"True_Grit costs {6}% less energy."],
+      ["fl16",5,"Coffee","☕",5,"",{"m":{"enRegen":0.2,"rangedSpd":2}},"+{0.2} energy a second and +{2}% faster shots."],
       ["fl20",6,"Steady_Hands","🎯",3,"",{"ab":"aimed","add":{"dexPct":0.1}},"Aimed Shot adds +{10}% more of his Dexterity."],
-      ["fl21",6,"Big_Shove","💣",3,"",{"ab":"trip","add":{"kb":10}},"Proximity_Bomb shoves +{10} harder."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
+      ["fl21",6,"Big_Shove","💣",3,"",{"ab":"trip","add":{"kb":10}},"Proximity_Bomb shoves +{10} harder."],
+      ["fl19",6,"Old_Timer","🎩",3,"",{"m":{"rangedDmg":3,"kbRes":3}},"Rifle +{3}% damage and +{3}% knockback resistance."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['fl_flare','fl_snare','fl_jerky']},{at:25,opts:['fl_double','fl_dug','fl_dog']}],ult:{at:35,opts:['fl_last','fl_crew']},
     ups:{fl_flare:[['u_flf1','Bright','🎆',5,{sk:'fl_flare',add:{T:1}},'Signal_Flare burns +{1}s longer.',[{sk:'fl_flare',add:{range:80}},'Flare gun: he lights them up from 80px further.']],['u_flf2','Painted','🎯',3,{sk:'fl_flare',add:{amp:.05}},'Signal_Flare +{5}% more damage taken.']],
       fl_snare:[['u_fls1','Long_Line','🪢',5,{sk:'fl_snare',add:{T:.5}},'Snare_Line holds +{0.5}s longer.',[{sk:'fl_snare',add:{stun:.3}},'Tangled: every snare tick holds them 0.3s longer.']],['u_fls2','Tight_Wire','🧵',3,{sk:'fl_snare',add:{r:6}},'Snare_Line +{6}px wider.']],
@@ -962,11 +962,11 @@ Object.assign(TREE7,{
       ["al8",2,"Long_Steep","🫖",3,"al6",{"ab":"brew","mul":{"cd":-0.06}},"Rapid_Brew comes back {6}% sooner.",[{"ab":"brew","add":{"boost":0.1}},"Double strength: Rapid_Brew boosts 10% more."],{"xor":"al9"}],
       ["al9",2,"Strong_Batch","🍶",3,"al6",{"ab":"brew","add":{"boost":0.05}},"Rapid_Brew's potion boost +{5}% stronger.",null,{"xor":"al8"}],
       ["al10",3,"Transmute","🪙",1,"",{"unlock":"transmute"},"Unlocks Transmute (turns a weak zombie to gold)."],
-      ["al11",3,"Dead_Calm","😶",5,"",{"m":{"heal":5}},"Her heals +{5}%."],
+      ["al11",3,"Cheap_Reagents","⏳",5,"al8",{"ab":"brew","mul":{"en":-0.06}},"Rapid_Brew costs {6}% less energy."],
       ["al12",3,"Long_Brew","🕐",5,"al9",{"ab":"brew","mul":{"en":-0.06}},"Rapid_Brew costs {6}% less energy.",[{"ab":"brew","mul":{"cd":-0.15}},"Fresh stock: Rapid_Brew comes back 15% sooner."]],
       ["al13",4,"Midas","👑",3,"al10",{"ab":"transmute","add":{"under":0.03}},"Transmute works on zombies up to {3}% healthier."],
-      ["al14",4,"Formaldehyde","🧴",5,"",{"m":{"enRegen":0.25}},"+{0.25} energy a second."],
-      ["al15",4,"Bonk","🍾",5,"",{"m":{"meleeDmg":4,"heal":2}},"Flask bonks +{4}% damage and her heals +{2}%."],
+      ["al14",4,"Volatile_Fumes","☁️",3,"al11",{"fl":{"ab":"brew","k":"burn","dmg":4,"T":3,"r":40,"c":"#8ae03a"}},"The brew boils over: zombies within 120px burn for {4} over 3s."],
+      ["al15",4,"Elixir_Of_Life","🧪",3,"al12",{"fl":{"ab":"brew","k":"heal","pct":0.03,"r":50,"cleanse":1,"c":"#7dff9a"}},"A splash of elixir: friends within 150px heal {3}%.",[{},"Full points: it also clears bleeds, slows and poison."]],
       ["al16",5,"Gold_Rush","💰",5,"al13",{"ab":"transmute","add":{"stun":0.2}},"Transmute stuns +{0.2}s longer.",[{"ab":"transmute","add":{"goldHeal":0.05}},"Philosopher's touch: a Transmute heals the whole team 5%."]],
       ["al17",5,"Stitched","🪡",5,"",{"m":{"hpPct":2,"kbRes":2}},"+{2}% max life and +{2}% knockback resistance."],
       ["al18",5,"Reagents","⚗️",5,"",{"ab":"flask","add":{"pw":0.03}},"Volatile_Flask hits {3}% harder.",[{"ab":"flask","mul":{"cd":-0.15}},"Stockpile: Volatile_Flask comes back 15% sooner."]],
@@ -985,9 +985,9 @@ Object.assign(TREE7,{
     nudge:NUDGE7(['Bonker','🍾','more of a Slasher: she bonks up close'],['Lobber','🧪','more of a Shooter: she hangs back and throws'],['Mad','🐂','more Reckless: she pushes in'],['Careful_Chemist','🧱','more Careful: she keeps her distance']),perk:20},
   cultist:{start:['syphon','tentacle','blade'],   /* 0.12.754 rebuilt the Warhound way: every talent works his void bolts, dagger, Life_Tether, tentacles, Ritual_Blade, Profane_Restoration or Call_of_Cthulhu */
     talents:[
+      ["cu3",0,"Dark_Robes","🥋",3,"",{"ab":"syphon","add":{"dur":0.5},"m":{"armor":0.5}},"Life_Tether lasts +{0.5}s longer, and the robes give +{0.5} armor."],
       ["cu1",0,"Void_Bolts","🔮",5,"",{"m":{"rangedDmg":5,"lifesteal":1}},"Void bolts +{5}% damage and +{1}% lifesteal.",[{"ab":"_ranged","face":2},"Deep void: bolt dice +2 sides."]],
       ["cu2",0,"More_Tentacles","🦑",3,"",{"ab":"tentacle","add":{"cap":1}},"+{1} tentacle at once."],
-      ["cu3",0,"Dark_Robes","🥋",3,"",{"ab":"syphon","add":{"dur":0.5},"m":{"armor":0.5}},"Life_Tether lasts +{0.5}s longer, and the robes give +{0.5} armor."],
       ["cu4",1,"Deep_Tether","🔗",5,"",{"ab":"syphon","add":{"pct":0.005}},"Life_Tether drains +{0.5}% more.",[{"ab":"syphon","add":{"dur":1}},"Long leash: Life_Tether lasts 1s longer."]],
       ["cu5",1,"Thick_Tentacles","🐙",5,"",{"ab":"tentacle","add":{"hp":3}},"Tentacles +{3} life.",[{"ab":"tentacle","add":{"grip":1}},"Death grip: a tentacle wraps up what it hits, holding it 0.6s (once every 3s per zombie)."]],
       ["cu6",1,"Profane_Restoration","🩸",1,"",{"unlock":"profane"},"Unlocks Profane_Restoration."],
@@ -995,17 +995,17 @@ Object.assign(TREE7,{
       ["cu8",2,"Dark_Rite","🕯️",5,"cu6",{"ab":"profane","add":{"drain":0.0025}},"Profane_Restoration drains +{0.25}% more a tick.",[{"ab":"profane","add":{"dur":1}},"Long rite: Profane_Restoration lasts 1s longer."],{"xor":"cu9"}],
       ["cu9",2,"Unholy","✝️",3,"cu6",{"ab":"profane","mul":{"en":-0.06}},"Profane_Restoration costs {6}% less energy.",null,{"xor":"cu8"}],
       ["cu10",3,"Call_of_Cthulhu","🐙",1,"",{"unlock":"cthulhu"},"Unlocks Call_of_Cthulhu."],
-      ["cu11",3,"Grasp","✋",5,"",{"ab":"tentacle","add":{"hp":2}},"Tentacles have +{2} more life.",[{"ab":"tentacle","add":{"steal":0.1}},"Hungry tentacles: they steal 10% more life."]],
+      ["cu11",3,"Reaching_Hunger","🩸",5,"cu8",{"ab":"profane","add":{"range":10}},"Profane_Restoration reaches +{30}px further."],
       ["cu12",3,"Blood_Rite","🩸",5,"cu9",{"ab":"profane","add":{"drain":0.0025}},"Profane_Restoration drains +{0.25}% more a tick.",[{"ab":"profane","add":{"range":30}},"Far reach: Profane_Restoration reaches 30px further."]],
       ["cu13",4,"Great_Old_One","👁️",3,"cu10",{"ab":"cthulhu","add":{"size":0.1}},"Cthulhu is {10}% bigger."],
-      ["cu14",4,"Ritual_Dagger","🗡️",5,"",{"m":{"meleeDmg":4,"lifesteal":1}},"Dagger hits +{4}% harder and +{1}% lifesteal."],
-      ["cu15",4,"Dark_Whispers","🗣️",5,"",{"m":{"enRegen":0.2,"enMax":3}},"+{0.2} energy a second and +{3} max energy."],
+      ["cu14",4,"Void_Howl","👁️",3,"cu11",{"fl":{"ab":"profane","k":"fear","T":0.4,"r":40,"slow":0.3,"c":"#8a4aff"}},"The rite howls from the void: every zombie within 120px backs off for {0.4}s.",[{},"Full points: then they crawl 30% slower."]],
+      ["cu15",4,"Eldritch_Bolts","🌀",3,"cu12",{"fl":{"ab":"profane","k":"chain","n":1,"d":[1,10],"range":80,"slow":0.3,"c":"#8a4aff"}},"Void bolts arc out: they jump through 1 + {1} zombies within 240px for 1d10 each.",[{},"Full points: the bolts slow them 30% for 2s."]],
       ["cu16",5,"Elder_Sign","⛧",5,"cu13",{"ab":"cthulhu","add":{"fear":0.2}},"Cthulhu's fear lasts +{0.2}s longer.",[{"ab":"cthulhu","add":{"mark":0.15}},"Elder sign: everything it terrifies takes 15% more damage while it's scared."]],
       ["cu17",5,"Madness","🌀",5,"",{"m":{"crit":1,"critMul":4}},"+{1}% crit and crits +{4}% harder."],
       ["cu18",5,"Shadow_Step","👣",5,"",{"m":{"dodge":2}},"+{2}% dodge."],
+      ["cu21",6,"Writhing_Mass","🐙",1,"",{"ab":"tentacle","add":{"cap":1}},"+{1} more tentacle out at once."],
       ["cu19",6,"Elder_Blood","🩸",3,"",{"m":{"lifesteal":1,"enMax":5}},"+{1}% lifesteal and +{5} max energy."],
-      ["cu20",6,"Deep_Drain","🔗",3,"",{"ab":"syphon","add":{"pct":0.005}},"Life_Tether drains +{0.5}% more."],
-      ["cu21",6,"Writhing_Mass","🐙",1,"",{"ab":"tentacle","add":{"cap":1}},"+{1} more tentacle out at once."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
+      ["cu20",6,"Deep_Drain","🔗",3,"",{"ab":"syphon","add":{"pct":0.005}},"Life_Tether drains +{0.5}% more."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['cu_void','cu_curse','cu_ward']},{at:25,opts:['cu_rift','cu_mass','cu_spawn']}],ult:{at:35,opts:['cu_eclipse','cu_ascend']},
     ups:{cu_void:[['u_cuv1','Long_Tear','🕐',5,{sk:'cu_void',add:{T:.5}},'Void_Zone lasts +{0.5}s.',[{sk:'cu_void',add:{stun:.2}},'Event horizon: every tick holds them 0.2s.']],['u_cuv2','Deep_Void','🕳️',3,{sk:'cu_void',add:{hits:.15}},'Void_Zone hits {15}% harder.']],
       cu_curse:[['u_cuc1','Long_Curse','🕐',5,{sk:'cu_curse',add:{T:1}},'Curse lasts +{1}s.',[{sk:'cu_curse',add:{'team.ls':4}},'Blood curse: while it lasts the team has +4% lifesteal.']],['u_cuc2','Hex','🔮',3,{sk:'cu_curse',add:{amp:.05}},'Curse +{5}% more damage taken.']],
@@ -1018,27 +1018,27 @@ Object.assign(TREE7,{
     nudge:NUDGE7(['Blade_Rite','🗡️','more of a Slasher: he gets close with the dagger'],['Distant_Rite','🔮','more of a Shooter: he hangs back with void bolts'],['Zealot','🐂','more Reckless: he pushes in'],['Patient_Cult','🧱','more Careful: he waits it out']),perk:20},
   shoshi:{start:['trial','reboot','online'],   /* 0.12.734 rebuilt the Warhound way: every talent works his own kit (no melee talents: he never hits up close) */
     talents:[
-      ["sh1",0,"Auto_Pistol","🔫",5,"",{"m":{"rangedDmg":5,"rangedSpd":2}},"Pistol +{5}% damage and fires +{2}% faster.",[{"ab":"_ranged","add":{"clip":6}},"Extended mag: +6 rounds."]],
-      ["sh2",0,"Laptop_Bag","💼",5,"",{"ab":"online","add":{"auraR":8},"m":{"armor":0.5}},"Always_Online's aura reaches +{24}px further, and the laptop bag soaks hits: +{0.5} armor."],
       ["sh3",0,"Ticket_Queue","🎫",3,"",{"ab":"trial","add":{"energy":1}},"Tech_Support gives +{1} more energy.",[{"ab":"trial","add":{"heal":0.03}},"Patch notes: Tech_Support also heals each ally 3%."]],
+      ["sh1",0,"Auto_Pistol","🔫",5,"",{"m":{"rangedDmg":5,"rangedSpd":2}},"Pistol +{5}% damage and fires +{2}% faster."],
+      ["sh2",0,"Laptop_Bag","💼",5,"",{"ab":"online","add":{"auraR":8},"m":{"armor":0.5}},"Always_Online's aura reaches +{24}px further, and the laptop bag soaks hits: +{0.5} armor."],
+      ["sh6",1,"Wifi","📶",5,"",{"ab":"online","add":{"auraAcc":1}},"Always_Online aura +{1} accuracy."],
       ["sh4",1,"Ctrl_Z","⏪",1,"",{"unlock":"undo"},"Unlocks Ctrl_Z (undoes the last few seconds of damage on an ally)."],
       ["sh5",1,"Clean_Boot","🔄",5,"",{"ab":"reboot","add":{"under":0.02}},"Turn_It_Off_And_On_Again picks up friends under +{2}% more life.",[{"ab":"reboot","add":{"n":2}},"Hard reset: it refreshes 2 cooldowns."]],
-      ["sh6",1,"Wifi","📶",5,"",{"ab":"online","add":{"auraAcc":1}},"Always_Online aura +{1} accuracy.",[{"ab":"online","add":{"auraR":20}},"Mesh network: the aura reaches 20px further."]],
       ["sh7",2,"Undo_History","📜",3,"sh4",{"ab":"undo","add":{"win":0.5}},"Ctrl_Z reaches back +{0.5}s further.",[{"ab":"undo","add":{"redo":1}},"Redo: the ally also gets a 10% shield for 4s."],{"xor":"sh8"}],
       ["sh8",2,"Redo","↪️",3,"sh4",{"ab":"undo","add":{"min":0.05}},"Ctrl_Z brings friends back with at least +{5}% more life.",null,{"xor":"sh7"}],
       ["sh9",2,"SLA","⏱️",5,"",{"ab":"trial","add":{"energy":1}},"Tech_Support gives +{1} more energy.",[{"ab":"trial","add":{"cut":0.05}},"Priority ticket: it cuts cooldowns 5% more."]],
       ["sh10",3,"Autosave","💾",5,"sh7",{"ab":"undo","add":{"min":0.05}},"Ctrl_Z brings friends back with at least +{5}% more life.",[{"ab":"undo","add":{"refund":15}},"Saved progress: Ctrl_Z gives 15 energy back."]],
+      ["sh12",3,"Version_History","📶",5,"sh8",{"ab":"undo","add":{"win":0.5}},"Ctrl_Z reaches back +{0.5}s further."],
       ["sh11",3,"Dad_Mode","🧔",1,"",{"unlock":"dad"},"Unlocks Dad_Mode (he plants himself next to a hurt friend and shields them)."],
-      ["sh12",3,"Debugger","🐞",5,"",{"m":{"acc":1,"cdr":1}},"+{1} accuracy and {1}% shorter cooldowns."],
-      ["sh13",4,"Overclocked_CPU","💻",3,"",{"m":{"rangedSpd":4,"enRegen":0.1}},"Fires +{4}% faster and +{0.1} energy a second."],
+      ["sh13",4,"Patch_Tuesday","🛡️",3,"sh10",{"fl":{"ab":"undo","k":"shield","pct":0.03,"T":5,"team":50,"c":"#36e2ff"}},"Undoing damage patches him too: a shield worth {3}% of his max life for 5s.",[{},"Full points: friends within 150px get the shield too."]],
+      ["sh15",4,"Firewall","🔥",3,"sh12",{"fl":{"ab":"undo","k":"nova","n":1,"s":8,"r":30,"kb":8,"stun":0.4,"c":"#36e2ff"}},"A firewall flares around him: {1}d8 to every zombie within 90px.",[{},"Full points: it stuns them 0.4s."]],
       ["sh14",4,"Big_Dad","💪",3,"sh11",{"ab":"dad","add":{"dr":0.03}},"Dad_Mode blocks {3}% more.",[{"ab":"dad","add":{"shield":0.1}},"Dad hug: the ally's shield is 10% bigger."]],
-      ["sh15",4,"Life360","📍",5,"",{"ab":"online","add":{"move":0.05}},"PING! runs +{5}% faster."],
+      ["sh18",5,"Firmware","🧬",5,"",{"m":{"dodge":1,"move":2}},"+{1}% dodge and +{2}% move speed."],
       ["sh16",5,"Uptime","🔋",5,"",{"m":{"enRegen":0.2,"luck":1}},"+{0.2} energy a second and +{1} Luck."],
       ["sh17",5,"On_Call","📞",5,"sh14",{"ab":"dad","add":{"under":0.03}},"Dad_Mode kicks in +{3}% sooner (at more life).",[{"ab":"dad","add":{"stun":1}},"Dad joke: zombies he shoves are stunned 1s."]],
-      ["sh18",5,"Firmware","🧬",5,"",{"m":{"dodge":1,"move":2}},"+{1}% dodge and +{2}% move speed."],
-      ["sh19",6,"Fiber_Optic","💡",3,"",{"m":{"cdr":2,"move":2}},"{2}% shorter cooldowns and +{2}% move speed."],
       ["sh20",6,"Priority_Ticket","🎫",3,"",{"ab":"trial","add":{"cut":0.01}},"Tech_Support cuts cooldowns +{1}% more."],
-      ["sh21",6,"Hard_Reset","🔌",3,"",{"ab":"reboot","add":{"heal":0.02}},"Turn_It_Off_And_On_Again heals +{2}% more."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
+      ["sh21",6,"Hard_Reset","🔌",3,"",{"ab":"reboot","add":{"heal":0.02}},"Turn_It_Off_And_On_Again heals +{2}% more."],
+      ["sh19",6,"Fiber_Optic","💡",3,"",{"m":{"cdr":2,"move":2}},"{2}% shorter cooldowns and +{2}% move speed."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['sh_ping','sh_firewall','sh_patch']},{at:25,opts:['sh_ddos','sh_drone','sh_ot']}],ult:{at:35,opts:['sh_root','sh_cloud']},
     ups:{sh_ping:[['u_shp1','Long_Ping','📡',5,{sk:'sh_ping',add:{T:1}},'Ping lasts +{1}s.',[{sk:'sh_ping',add:{range:80}},'Long range: he pings from 80px further.']],['u_shp2','Hard_Ping','📈',3,{sk:'sh_ping',add:{amp:.05}},'Ping +{5}% more damage taken.']],
       sh_firewall:[['u_shf1','Long_Wall','🧱',5,{sk:'sh_firewall',add:{T:.5}},'Firewall lasts +{0.5}s.',[{sk:'sh_firewall',add:{'st.ar':3}},'Hardened: +3 more armor.']],['u_shf2','Strong_Wall','🛡️',3,{sk:'sh_firewall',add:{dr:.05}},'Firewall blocks {5}% more.']],
@@ -1051,27 +1051,27 @@ Object.assign(TREE7,{
     nudge:NUDGE7(['Up_Close','👊','he hangs at the front with the pistol'],['Remote','💻','more of a Shooter: he hangs back'],['Hotfix','🐂','more Reckless: he pushes in'],['Careful','🧱','more Careful: he hangs back with the team']),perk:20},
   bub:{start:['fanhammer','gravebite','undying'],   /* 0.12.754 rebuilt the Warhound way: every talent works his pistol, arm swings, Fan_The_Hammer, Grave_Bite, Undying_Appetite, Ode_To_Joy or Bucket_Of_Scraps */
     talents:[
+      ["bu3",0,"Grave_Dirt","🪦",3,"",{"ab":"undying","add":{"heal":0.005},"m":{"armor":0.5}},"Undying_Appetite heals +{0.5}% more, and the grave dirt gives +{0.5} armor."],
       ["bu1",0,"Rusty_Pistol","🔫",5,"",{"m":{"rangedDmg":5,"dodge":1}},"Pistol +{5}% damage and +{1}% dodge.",[{"ab":"_ranged","face":2},"Hot loads: pistol dice +2 sides."]],
       ["bu2",0,"Big_Bite","🦷",5,"",{"ab":"gravebite","add":{"ls":0.05}},"Grave_Bite heals {5}% more.",[{"ab":"gravebite","face":2},"Gnashers: Grave_Bite dice +2 sides."]],
-      ["bu3",0,"Grave_Dirt","🪦",3,"",{"ab":"undying","add":{"heal":0.005},"m":{"armor":0.5}},"Undying_Appetite heals +{0.5}% more, and the grave dirt gives +{0.5} armor."],
       ["bu4",1,"Fast_Hammer","🔨",5,"",{"ab":"fanhammer","add":{"shots":1}},"Fan_The_Hammer +{1} more shot.",[{"ab":"fanhammer","add":{"lastCrit":1}},"Last bullet: the final shot of every Fan_The_Hammer is a sure crit."]],
       ["bu5",1,"Deep_Bite","🩸",5,"",{"ab":"gravebite","face":1},"Grave_Bite dice +{1} side.",[{"ab":"gravebite","add":{"stun":1}},"Lockjaw: Grave_Bite stuns what it bites for 1s."]],
       ["bu6",1,"Ode_To_Joy","🎶",1,"",{"unlock":"ofrenda"},"Unlocks Ode_To_Joy."],
-      ["bu7",2,"Quick_Draw","⚡",3,"",{"ab":"fanhammer","face":1},"Fan_The_Hammer dice +{1} side."],
       ["bu8",2,"Feast_Day","🍖",5,"bu6",{"ab":"ofrenda","add":{"en2":1}},"Ode_To_Joy gives +{1} more energy a tick.",[{"ab":"ofrenda","add":{"heal":0.004}},"Feast: Ode_To_Joy heals 0.4% more a tick."],{"xor":"bu9"}],
+      ["bu7",2,"Quick_Draw","⚡",3,"",{"ab":"fanhammer","face":1},"Fan_The_Hammer dice +{1} side."],
       ["bu9",2,"Joyful","😄",3,"bu6",{"ab":"ofrenda","add":{"r":5}},"Ode_To_Joy reaches +{15}px wider.",null,{"xor":"bu8"}],
       ["bu10",3,"Bucket_Of_Scraps","🪣",1,"",{"unlock":"sugarskull"},"Unlocks Bucket_Of_Scraps."],
-      ["bu11",3,"Arm_Swing","💪",5,"",{"m":{"meleeDmg":4,"lifesteal":1}},"Arm swings +{4}% harder and +{1}% lifesteal."],
       ["bu12",3,"Fiesta","💃",5,"bu9",{"ab":"ofrenda","add":{"heal":0.0025}},"Ode_To_Joy heals +{0.25}% more a second.",[{"ab":"ofrenda","add":{"encore":0.1}},"Encore: everyone in the song gets +10% attack speed."]],
+      ["bu11",3,"Turn_It_Up","🎶",5,"bu8",{"ab":"ofrenda","add":{"r":5}},"Ode_To_Joy reaches +{15}px wider."],
+      ["bu14",4,"Fiesta_Fireworks","🎆",3,"bu11",{"fl":{"ab":"ofrenda","k":"nova","n":1,"s":6,"r":35,"kb":6,"stun":0.3,"c":"#ffb040"}},"Fireworks go off around him: {1}d6 to every zombie within 105px.",[{},"Full points: the bangs stun 0.3s."]],
       ["bu13",4,"Scary_Skull","😱",3,"bu10",{"ab":"sugarskull","add":{"fear":0.5}},"Bucket_Of_Scraps scares +{0.5}s longer."],
-      ["bu14",4,"Hard_to_Kill","💀",5,"",{"m":{"hpPct":2,"kbRes":2}},"+{2}% max life and +{2}% knockback resistance."],
-      ["bu15",4,"Long_Barrel","🎯",5,"",{"ab":"fanhammer","add":{"range":15}},"Fan_The_Hammer reaches +{15}px further."],
+      ["bu15",4,"Dance_Of_The_Dead","💃",3,"bu12",{"fl":{"ab":"ofrenda","k":"buff","b":{"sp":0.04,"mv":0.04},"T":6,"r":55,"c":"#ffb040"}},"Everybody dances: friends within 165px get +{4}% attack and move speed for 6s."],
+      ["bu18",5,"No_Sleep","🌙",5,"",{"m":{"enRegen":0.2,"meleeSpd":2}},"+{0.2} energy a second and swings +{2}% faster."],
       ["bu16",5,"Big_Bucket","🪣",5,"bu13",{"ab":"sugarskull","add":{"min":-5}},"Bucket_Of_Scraps can be thrown {15}px closer in.",[{"ab":"sugarskull","add":{"mark":0.1}},"Ripe: Bucket_Of_Scraps marks for 10% more."]],
       ["bu17",5,"Shamble","🧟",5,"",{"m":{"move":3,"crit":1}},"+{3}% move speed and +{1}% crit."],
-      ["bu18",5,"No_Sleep","🌙",5,"",{"m":{"enRegen":0.2,"meleeSpd":2}},"+{0.2} energy a second and swings +{2}% faster."],
-      ["bu19",6,"Bottomless_Pit","🕳️",3,"",{"m":{"meleeDmg":3,"lifesteal":1}},"Arm swings +{3}% damage and +{1}% lifesteal."],
       ["bu20",6,"Gorge","🍖",3,"",{"ab":"gravebite","add":{"ls":0.05}},"Grave_Bite heals +{5}% more of the damage."],
-      ["bu21",6,"Seventh_Round","🔫",1,"",{"ab":"fanhammer","add":{"shots":1}},"Fan_The_Hammer fires +{1} more round."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
+      ["bu21",6,"Seventh_Round","🔫",1,"",{"ab":"fanhammer","add":{"shots":1}},"Fan_The_Hammer fires +{1} more round."],
+      ["bu19",6,"Bottomless_Pit","🕳️",3,"",{"m":{"meleeDmg":3,"lifesteal":1}},"Arm swings +{3}% damage and +{1}% lifesteal."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['bu_rot','bu_bones','bu_feast']},{at:25,opts:['bu_swing','bu_buddies','bu_shots']}],ult:{at:35,opts:['bu_dia','bu_undead']},
     ups:{bu_rot:[['u_bur1','Long_Stink','🕐',5,{sk:'bu_rot',add:{T:.5}},'Rot_Cloud lingers +{0.5}s.',[{sk:'bu_rot',add:{slow:.2}},'Gag reflex: it slows 20% more.']],['u_bur2','Big_Stink','🤢',3,{sk:'bu_rot',add:{r:6}},'Rot_Cloud +{6}px wider.']],
       bu_bones:[['u_bub1','Thick_Bones','🦴',5,{sk:'bu_bones',add:{T:1}},'Bone_Armor lasts +{1}s.',[{sk:'bu_bones',add:{'st.ar':3}},'Ribcage: +3 more armor.']],['u_bub2','Calcium','🥛',3,{sk:'bu_bones',add:{dr:.05}},'Bone_Armor blocks {5}% more.']],
@@ -3189,7 +3189,7 @@ class Game{
      if(ip.includes('growth')){if(src.growSt!==this.st.n){src.growSt=this.st.n;src.growN=0;}amt*=1+.01*(src.growN||0);}   /* +1/+1 Counters */
      if(ip.includes('deathtouch')&&!e.boss&&!e.bossForm&&!e.nem&&this.rng()<.05){amt=Math.max(amt,e.hp*20);opt._dt=1;this.text(e.x,e.y-50,'DEATHTOUCH','#7dff6a');}}   /* 7% to kill any non-boss outright */
     if(opt.fire&&this.pools&&this.pools.length){for(const P of this.pools)if(!(P.fire>0)&&e.x>=P.x0&&e.x<=P.x1&&Math.abs((e.gy!=null?e.gy:this.G)-P.gy)<P.dz)this.lightPool(P);}
-    {const DM=this.roles&&this.roles.demolition&&!opt.raw&&opt.blast?this.roles.demolition.t:null;const BH=o0B(src);if(BH&&BH.key==='gambler'&&BH.gStreak>0&&amt>0&&!opt.dot){const SK=((BH.base&&BH.base.char&&BH.base.char.abilities)||[]).find(x=>x.id==='streak');if(SK)amt*=1+SK.dmg*BH.gStreak;}   /* 0.12.628 Lucky_Streak */if(BH&&BH.key==='falconer'&&e.markT>0&&amt>0&&!opt.dot){const KE=((BH.base&&BH.base.char&&BH.base.char.abilities)||[]).find(x=>x.id==='keen');if(KE)amt*=1+KE.amp;}   /* 0.12.630 Keen_Eye */if(BH&&BH.key==='painter'&&src===BH&&!opt.raw&&!opt.dot&&!opt.slime&&!opt.snap&&!opt.blast&&amt>0){const MU=((BH.base&&BH.base.char&&BH.base.char.abilities)||[]).find(x=>x.id==='muse');if(MU&&this.t>=(BH.museCd||0)&&this.rng()<MU.ch&&(this.pslimes||[]).filter(p=>p.owner===BH).length<(MU.cap||6)){BH.museCd=this.t+(MU.icd||.6);   /* 0.12.619 Muse: a paint droplet flies off and becomes a little paint slime */
+    {const DM=this.roles&&this.roles.demolition&&!opt.raw&&opt.blast?this.roles.demolition.t:null;const BH=o0B(src);if(BH&&BH.key==='gambler'&&BH.gStreak>0&&amt>0&&!opt.dot){const SK=((BH.base&&BH.base.char&&BH.base.char.abilities)||[]).find(x=>x.id==='streak');if(SK)amt*=1+SK.dmg*BH.gStreak;}   /* 0.12.628 Lucky_Streak */if(BH&&BH.key==='falconer'&&e.markT>0&&amt>0&&!opt.dot){const KE=((BH.base&&BH.base.char&&BH.base.char.abilities)||[]).find(x=>x.id==='keen');if(KE){amt*=1+KE.amp;this.castFx(BH,KE);}}   /* 0.12.630 Keen_Eye (0.12.812: hits on marked zombies set off its flourishes) */if(BH&&BH.key==='painter'&&src===BH&&!opt.raw&&!opt.dot&&!opt.slime&&!opt.snap&&!opt.blast&&amt>0){const MU=((BH.base&&BH.base.char&&BH.base.char.abilities)||[]).find(x=>x.id==='muse');if(MU&&this.t>=(BH.museCd||0)&&this.rng()<MU.ch&&(this.pslimes||[]).filter(p=>p.owner===BH).length<(MU.cap||6)){BH.museCd=this.t+(MU.icd||.6);   /* 0.12.619 Muse: a paint droplet flies off and becomes a little paint slime */
        {const bf=BH.face||1;(this.pslimes=this.pslimes||[]).push({owner:BH,M:MU,x:this.heroX(BH)+bf*11,gy:(BH.gy||this.G)+(this.rng()-.5)*3,h:18,vh:20+this.rng()*20,vx:bf*(8+this.rng()*14),   /* 0.12.652 (Kyle): it drips off her brush, just in front of her (was where the shot landed) */ph:'fly',t:0,col:Math.floor(this.rng()*5),face:1});}}}if(BH&&this.roles&&this.roles.arcane&&!opt.raw&&(opt.magic||(BH.abMagic&&!opt.ranged&&Object.keys(opt).filter(x=>x!=='fr').length>0)))amt*=1+this.roles.arcane.t.dmg/100;   /* 0.12.607 Arcane */
      
      amt=mitigate(e,amt,opt.type,DM?DM.pen/100:0);} if(e.shred>0)amt*=1.2;if(e.markT>0)amt*=1+(e.markAmp||.25);if(this.run&&!this.demo&&this.run.troph&&this.run.troph[e.type]&&upgT(this.run,'trophy'))amt*=1+.03*this.run.troph[e.type];   /* 0.12.688 Trophy Wall: +3% per trophy vs that type, Alphas and normies */   // Pinning_Shot mark
@@ -3296,7 +3296,7 @@ class Game{
   /* 0.12.146 (Kyle): a really tiny XP trickle for doing supporty things: 0.03 XP per HP healed on someone else (or repaired on a building),
      3 XP for helping someone up, 0.25 XP per ally Tech_Support reaches. Goes straight to that hero. */
   /* 0.12.456 (Kyle) every ability used gives the caster +3 XP, support/healing ones +2 more */
-  abilXp(h,A){if(!h||this.demo)return;const o=A.o||A;const sup=!!(o.heal||o.shield||o.cleanse||o.shieldTeam||o.energyTeam||o.spTeam||o.medic||SUP_ABIL.has(A.id||o.custom||''));this.supXp(h,sup?2:1);}   /* 0.12.720 (Kyle): +1 per ability, healing/buff ones +2 (was 3/5) */
+  abilXp(h,A){if(h&&!this.demo)this.castFx(h,A);if(!h||this.demo)return;const o=A.o||A;const sup=!!(o.heal||o.shield||o.cleanse||o.shieldTeam||o.energyTeam||o.spTeam||o.medic||SUP_ABIL.has(A.id||o.custom||''));this.supXp(h,sup?2:1);}   /* 0.12.720 (Kyle): +1 per ability, healing/buff ones +2 (was 3/5) */
   supXp(h,x){if(!h||!h.key||this.demo||!this.slot||!(x>0))return;x*=(1+ffT(this.run,'xp'));while(h&&h.owner&&!h.base)h=h.owner;   /* 0.12.456: the new XP amounts are exact (no hidden multiplier) */const H=h&&this.slot.heroes[h.key];if(!H)return;H.xp+=x;
     while(H.lvl<MAX_LVL&&H.xp>=needHeroXp(H.lvl)){H.xp-=needHeroXp(H.lvl);H.lvl++;this.ev('herolevel',{key:h.key,lvl:H.lvl});this.text(h.x,this.G-70,'LV '+H.lvl,'#7dff9a',true);}if(H.lvl>=MAX_LVL)H.xp=0;}
   healHero(h,amt,quiet,by){if(!h||!h.alive||amt<=0||h.dog)return;if(by&&by.t7heal)amt*=1+by.t7heal;if(h.healIn)amt*=h.healIn;   /* 0.12.677 Spirit: more healing received */if(by&&by!==h&&by.healOut)amt*=by.healOut;   /* 0.12.774 Spirit: more healing given too */if(by&&by!==h&&by.alive&&hasPerk(by,'grouphug'))this.healHero(by,amt*.25,true,null);   /* 0.12.592 Group Hug */if(by&&by.fx6&&by.fx6.overgrowth&&h.hp/h.max<.5&&!(h._ogT>this.t)){h._ogT=this.t+4;h.shield=Math.max(h.shield||0,h.max*.03*by.fx6.overgrowth);h.shieldT=Math.max(h.shieldT||0,4);this.pfx({s:'bloom',x:this.heroX(h),y:h.gy||this.G,r:16,life:.6,c:'#7dff6a'});}   /* 0.12.581 Overgrowth */if(h.gp&&h.gp.length&&amt>=1)this.gearFire(h,'healed');if(by&&by!==h&&by.gp&&by.gp.length&&amt>=1)this.gearFire(by,'healOther',null,0,h);if(h.healTakenMul)amt*=h.healTakenMul;{const M0=by||this._healBy;amt*=1+(h.roleHealIn||0)+(M0&&M0.medHeal||0);}   /* 0.12.684 Medic: team heal received + Medics' heals */   /* 0.12.465 Medic tag */   /* 0.12.296 Deep Wound */if(h.hunger>0)amt*=1-HUNGER.heal[h.hunger];   /* 0.12.72: a starving body heals badly */if(!fleshy(h)&&!this._mech)return;   /* 0.12.58: herbs, medkits and healing magic do nothing for the Warhound */{const M=by||this._healBy;if(M&&M.healBonus)amt*=1+M.healBonus;if(M&&hasPerk(M,'medicine'))amt*=1.3;}/* 0.12.56 Medicine Man: heals he gives +30% */const before=h.hp;h.hp=Math.min(h.max,h.hp+amt);{const B=by||this._healBy||h;if(B&&B.key&&!this.demo){this.st8(B).heal+=h.hp-before;}}if(!quiet&&h.hp-before>=1)this.text(h.x,this.G-56,'+'+Math.round(h.hp-before),'#7dff9a');}
@@ -3706,7 +3706,7 @@ class Game{
   shoot(h,target,kind,dmg,opt){
     if(h&&h.key==='alchemist'&&kind==='flask'&&target&&!opt.noLob){const hx=this.heroX(h),gy=h.gy||this.G,d=Math.abs(target.x-hx);   /* 0.12.463 (Kyle): her basic attack is a lobbed flask like a Bloater's: a small green blast that poisons */
       (this.flasks=this.flasks||[]).push({x0:hx+(h.face<0?-4:4),gy0:gy,x1:target.x+(this.wind?this.wind.dir*this.wind.str*14:0),gy1:target.gy!=null?target.gy:this.G,t:0,T:.7+d/380,e:'poisonB',dmg,r:20,arc:75,src:h,basic:1});   /* 0.12.477 (Kyle): a high lob that bursts on the ground, hitting everything in the splash */return {dead:true,hit:new Set(),opt,src:h,kind,x:hx,y:gy,tx:target};}
-    if(h&&h.key==='painter'&&kind==='paint'&&!opt.onHit){const WC=((h.base&&h.base.char&&h.base.char.abilities)||[]).find(x=>x.id==='wetcanvas');if(WC){opt=Object.assign({},opt);opt.onHit=(e,d)=>{const r=this.hitEnemy(e,d,h,{magic:1});if(!e.dead&&!e.boss){e.slow=Math.max(e.slow||0,WC.slow);e.slowT=Math.max(e.slowT||0,WC.slowT);}return r;};}}   /* 0.12.630 Wet_Canvas */
+    if(h&&h.key==='painter'&&kind==='paint'&&!opt.onHit){const WC=((h.base&&h.base.char&&h.base.char.abilities)||[]).find(x=>x.id==='wetcanvas');if(WC){opt=Object.assign({},opt);opt.onHit=(e,d)=>{const r=this.hitEnemy(e,d,h,{magic:1});if(!e.dead&&!e.boss){e.slow=Math.max(e.slow||0,WC.slow);e.slowT=Math.max(e.slowT||0,WC.slowT);}this.castFx(h,WC);return r;};}}   /* 0.12.630 Wet_Canvas (0.12.812: sticky hits set off its flourishes) */
     if(h&&h.key==='gambler'&&kind==='coin'&&!opt.onHit){opt=Object.assign({},opt,{magic:1});opt.onHit=(e,d)=>{const r=this.hitEnemy(e,d,h,{magic:1});this.gKill(h,e);const gy=e.gy!=null?e.gy:this.G;for(const o of this.enemies)if(o!==e&&!o.dead&&!o.fly&&Math.abs(o.x-e.x)<20&&Math.abs((o.gy!=null?o.gy:this.G)-gy)<10)this.hitEnemy(o,d*.4,h,{magic:1,quiet:1});this.pfx({s:'coins',x:e.x,y:gy,gy,life:.4,c:'#ffd23a',n:4});return r;};}   /* 0.12.628 his lucky coins burst on hit: 40% splash */
     const mz=MUZZLE[h.key]||[10,30];const lift=h.perch?(h.leapH||0)*.6:0;const y0=this.G-mz[1]-lift;   /* 0.12.76: up on the lookout, shots leave from up there */const p={kind,x:h.x+(h.face<0?-mz[0]:mz[0]),y:y0,tx:target,dmg,src:h,spd:PSPD[kind]||160,pierce:opt.pierce||(h.style&&h.style.pierce)||0,opt,t:0,vy:kind==='brick'?-70:0,hit:new Set()};
        /* 0.12.195 Overcharge */
@@ -3872,7 +3872,7 @@ class Game{
       this.hitEnemy(e,dmg*GAMB_K*(1-.4*q),h&&h.alive?h:null,Object.assign({magic:1,blast:1,bx:x,sure:1,kb:(o&&o.kb)||6},o||{}));this.gKill(h,e);if(o&&o.stun&&!e.dead)e.stun=Math.max(e.stun||0,o.stun);}return n;}
   gPack(h,R,r,min){const hx=this.heroX(h);let best=null,bn=0;for(const e of this.enemies){if(e.dead||e.fly||Math.abs(e.x-hx)>R||e.x<-4||e.x>this.W+4)continue;const eg=e.gy!=null?e.gy:this.G;
       const n=this.enemies.filter(o=>!o.dead&&!o.fly&&Math.abs(o.x-e.x)<r*.8&&Math.abs((o.gy!=null?o.gy:this.G)-eg)<r*.4).length;if(n>bn){bn=n;best=e;}}return bn>=(min||2)?best:null;}
-  gKill(h,e){if(!h||!e||!e.dead||e._gke||!(h.gStreak>0))return;e._gke=1;const HE=((h.base&&h.base.char&&h.base.char.abilities)||[]).find(x=>x.id==='houseedge');if(HE&&this.rng()<HE.ch){h.en=Math.min(h.enMax||100,(h.en||0)+HE.en);if(HE.heal)this.healHero(h,h.max*HE.heal,true,h);this.text(this.heroX(h),(h.gy||this.G)-50,'+'+HE.en+' ⚡','#7ad8ff');}}   /* 0.12.630 House_Edge */
+  gKill(h,e){if(!h||!e||!e.dead||e._gke||!(h.gStreak>0))return;e._gke=1;const HE=((h.base&&h.base.char&&h.base.char.abilities)||[]).find(x=>x.id==='houseedge');if(HE&&this.rng()<HE.ch){h.en=Math.min(h.enMax||100,(h.en||0)+HE.en);if(HE.heal)this.healHero(h,h.max*HE.heal,true,h);this.text(this.heroX(h),(h.gy||this.G)-50,'+'+HE.en+' ⚡','#7ad8ff');this.castFx(h,HE);}}   /* 0.12.630 House_Edge (0.12.812: payouts set off its flourishes) */
   gWin(h,on,txt){const SK=((h.base&&h.base.char&&h.base.char.abilities)||[]).find(x=>x.id==='streak');if(!SK)return;const hx=this.heroX(h),gy=h.gy||this.G;
     if(on){h.gStreak=Math.min(Math.round(SK.max),(h.gStreak||0)+on);if(h.gStreak>1)this.text(hx,gy-66,'STREAK x'+h.gStreak,'#ffd23a');}
     else if(h.gStreak>0){h.gStreak=0;this.text(hx,gy-66,'STREAK LOST','#c8a0a0');}}
@@ -5169,7 +5169,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
           const hurt=al.filter(o=>o.hp/o.max<.4&&onU(o)>=2&&Math.abs(this.heroX(o)-hx)<=SG.max);
           if(downed){tgt=downed;why='covering a downed ally';}else if(T('self')>.6){tgt=hurt.find(o=>o===h)||hurt[0];}else tgt=hurt.sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];if(tgt&&!why)why=tgt===h?'covering myself':'covering a hurt ally';
           if(!tgt&&T('cover')>.6){const front=al.reduce((b,o)=>!b||this.heroX(o)>this.heroX(b)?o:b,null);if(front&&onU(front)>=3&&Math.abs(this.heroX(front)-hx)<=SG.max){tgt=front;why='taking cover';}}
-          const tx0=tgt?(tgt.alive?this.heroX(tgt):tgt.x):0;if(tgt&&!(this.clouds||[]).some(S=>Math.abs(S.x-tx0)<S.r)&&spendEnergy(h,SG.en,SG)){h.sgT=SG.cd*(1-(h.cdr||0));const spot=tx0+(tgt===h?0:3),sgy=tgt.gy||this.G;faceToward(h,spot,1);h.throwT=h.throwT0=.75;h.pauseT=Math.max(h.pauseT||0,.75);h.moving=false;
+          const tx0=tgt?(tgt.alive?this.heroX(tgt):tgt.x):0;if(tgt&&!(this.clouds||[]).some(S=>Math.abs(S.x-tx0)<S.r)&&spendEnergy(h,SG.en,SG)){h.sgT=SG.cd*(1-(h.cdr||0));this.castFx(h,SG);const spot=tx0+(tgt===h?0:3),sgy=tgt.gy||this.G;faceToward(h,spot,1);h.throwT=h.throwT0=.75;h.pauseT=Math.max(h.pauseT||0,.75);h.moving=false;
             Comms.bubble(this,h,Comms.pick(['Smoke out!','Popping smoke!','Covering you!']),true);h.abWhy='SMOKE: '+why;h.abWhyT=this.t+3;
             setTimeoutSafe(this,.42,()=>{if(!h.alive)return;this.ev('whoosh',{});(this.nades=this.nades||[]).push({x0:h.x,x:h.x,x1:spot,gy0:h.gy||this.G,gy:sgy,t:0,T:SG.throw,A:SG,src:h});});return;}}
         if(SP&&h.spT<=0&&(h.en||0)>=SP.en&&!(h.throwT>0)){const FG2=(C2.abilities||[]).find(a=>a.id==='frag');const short=T('energy')>.6&&FG2&&(h.fgT||0)<3&&(h.en||0)-SP.en<FG2.en;
@@ -5269,7 +5269,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         if(!(best&&bn>=3)){const big=live.filter(e=>!e.fly&&e.x-hx>=SC.min&&e.x-hx<=SC.max+40&&(e.boss||e.elite||e.max>=60)).sort((p,q)=>q.max-p.max)[0];if(big){best=big;bn=3;}else if(best&&bn>=2&&live.length>=4){bn=3;}}   /* 0.12.79: bosses/big ones, or a pair when the field is busy */
         if(best&&bn>=3&&spendEnergy(h,SC.en,SC)){h.scT=SC.cd*(1-(h.cdr||0));h.animM=.45;h.face=1;(this.satchels=this.satchels||[]).push({x0:hx+3,x:hx,x1:best.x-6,gy0:gy,gy:best.gy!=null?best.gy:gy,gy1:best.gy!=null?best.gy:gy,t:0,T:SC.fly,A:SC,owner:h});this.ev('whoosh',{});return;}}}
     // ---- 0.12.70 Void_Cultist (Kyle's rework): life costs, all IF/THEN on the field; runs before the attack so Lethal_Strikes works up close
-    if(h.key==='cultist'){const CB=id=>(C.abilities||[]).find(a=>a.id===id);const SY=CB('syphon'),TN=CB('tentacle'),CT=CB('cthulhu'),PR=SY;   /* PR: the beam's heal mode uses Life_Tether's numbers */
+    if(h.key==='cultist'){const CB=id=>(C.abilities||[]).find(a=>a.id===id);const SY=CB('syphon'),TN=CB('tentacle'),CT=CB('cthulhu'),PF=CB('profane'),PR=SY&&PF?Object.assign({},SY,{dur:PF.dur,range:PF.range,tick:PF.tick,dr:PF.dr,spd:PF.spd,stop:PF.stop,pct:SY.pct*(PF.drain/.025),en:PF.en||0}):SY;   /* 0.12.812 fix: once Profane_Restoration is learned, its own numbers (and its talents) run the heal beam */   /* PR: the beam's heal mode uses Life_Tether's numbers */
       for(const [A,k] of [[SY,'syT'],[TN,'tnT'],[CT,'ctT']])if(A){if(h[k]==null)h[k]=A.cd*.25;if(h[k]>0)h[k]-=dt*(k==='tnT'&&h.cthT>0?2:1);}
       if(h.cthT>0)h.cthT-=dt;
       if(h.summonT>0){h.summonT-=dt;h.pauseT=Math.max(h.pauseT||0,.05);return;}
@@ -5289,7 +5289,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
           return;}}
       // IF an ally in reach is under 60% life AND I'm over 50% AND Profane_Restoration is ready THEN start the beam
       if(PR&&h.syT<=0&&!h.prof&&!h.syph&&hp>.5&&(h.en||0)>=(SY.en||0)&&!towerBlocks(h,PR)){const T=this.alive().filter(o=>o!==h&&!o.pet&&!o.dog&&fleshy(o)&&o.hp/o.max<.6&&Math.abs(this.heroX(o)-hx)<=PR.range).sort((p,q)=>p.hp/p.max-q.hp/q.max)[0];
-        if(T&&spendEnergy(h,SY.en||0,SY)){h.syT=SY.cd*(1-(h.cdr||0));h.prof={tg:T,t:0,acc:PR.tick*.99};tbuff(T,{sp:PR.spd},PR.dur);this.fx.push({k:'ring',x:this.heroX(T),y:(T.gy||this.G)-10,r:14,t:0,c:'#b8ff5a'});unstealth(h);
+        if(T&&spendEnergy(h,SY.en||0,SY)){h.syT=SY.cd*(1-(h.cdr||0));h.prof={tg:T,t:0,acc:PR.tick*.99};this.castFx(h,{id:'profane'});tbuff(T,{sp:PR.spd},PR.dur);this.fx.push({k:'ring',x:this.heroX(T),y:(T.gy||this.G)-10,r:14,t:0,c:'#b8ff5a'});unstealth(h);
           Comms.bubble(this,h,Comms.pick(['Take it. Take all of it.','My blood, your breath.','Rise. I insist.','The dark mends what it keeps.','Not yet, friend.']));return;}}
       // IF Call_of_Cthulhu is ready AND (2+ tentacles are up OR 4+ zombies are coming) AND I can afford it THEN call
       const tents=(this.tentacles||[]).filter(T=>T.src===h&&T.anim!=='death');
@@ -5325,7 +5325,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         this.fx.push({k:'poof',x:h.x-(h.face||1)*10,y:this.G-20,t:0});this.ev('whoosh',{});Comms.say(this,h,'clone',{});}}
     const PO=AB_x(C,'poultice');if(PO){if(h.poT==null)h.poT=(PO?PO.cd:0)*.2;if(h.poT>0)h.poT-=dt;
       const PT=h.poT<=0?this.alive().filter(o=>!o.pet&&fleshy(o)&&!(o.hotT>0)&&o.hp/o.max<PO.under&&Math.abs(this.heroX(o)-this.heroX(h))<60).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0]:null;   /* 0.12.400 (Kyle): Poultice on anyone in reach, the lowest first */
-      if(PT&&(h.en||0)>=PO.en&&spendEnergy(h,PO.en,PO)){h.poT=PO.cd*(1-(h.cdr||0));PT.hotT=PO.dur;PT.hotTick=0;PT.hotSrc=h;PT.hotAmt=PT.max*PO.pct;PT.hotEvery=PO.tick;PT.poulticeT=PO.dur;if(PT!==h){h.en=Math.min(h.enMax||100,(h.en||0)+PO.en/2);h.poT/=2;}
+      if(PT&&(h.en||0)>=PO.en&&spendEnergy(h,PO.en,PO)){h.poT=PO.cd*(1-(h.cdr||0));this.castFx(h,PO);PT.hotT=PO.dur;PT.hotTick=0;PT.hotSrc=h;PT.hotAmt=PT.max*PO.pct;PT.hotEvery=PO.tick;PT.poulticeT=PO.dur;if(PT!==h){h.en=Math.min(h.enMax||100,(h.en||0)+PO.en/2);h.poT/=2;}
         this.ev('heal',{});}}
     if(h.poulticeT>0)h.poulticeT-=dt;
     const DA=(C.abilities||[]).find(a=>a.id==='dash'),SA=(C.abilities||[]).find(a=>a.id==='shout');
@@ -5734,6 +5734,28 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
   dash2Step(h,dt){const P=h.dash2;P.t+=dt;const k=Math.min(1,P.t/P.T),e=1-Math.pow(1-k,2);h.x=P.x0+(P.x1-P.x0)*e;h.moving=true;h.walkT=(h.walkT||0)+dt*3;h.kbv=0;h.stun=0;h.invulnT=Math.max(h.invulnT||0,.05);h.pauseT=0;
     if(!(P.ft>this.t)){P.ft=this.t+.06;this.fx.push({k:'dashghost',x:this.heroX(h),gy:h.gy||this.G,face:h.face,key:h.key,t:0,life:.3,raw:1});}
     if(k>=1){h.dash2=null;h.invulnT=Math.max(h.invulnT||0,.1);}}
+  /* 0.12.812 (Kyle) FLOURISHES: the second talent after each fork adds a new, flashy effect that goes off when that skill is used
+     (passive skills: when they kick in). Each has its own short cooldown so fast skills don't spam it. */
+  castFx(h,A){const id=A&&(A.id||A.custom||(A.o&&A.o.id));if(!id||!h||!h.t7r||!h.alive)return;const D=TREE7[h.key];if(!D)return;
+    for(const t of D.talents){const F=t[6]&&t[6].fl;if(!F||F.ab!==id)continue;const r=h.t7r(t[0]);if(!r)continue;h._flT=h._flT||{};if(h._flT[t[0]]>this.t)continue;h._flT[t[0]]=this.t+(F.icd||4);
+      const go=()=>{try{if(h.alive)this.flourish(h,F,r,r>=t[4],t[2]);}catch(e){}};if(F.delay)setTimeoutSafe(this,F.delay,go);else go();}}
+  flourish(h,F,r,full,name){const hx=this.heroX(h),gy=h.gy||this.G,c=F.c||'#ffd23f',R0=(F.r||30)*(full&&F.fbR?F.fbR:1);
+    const foes=rr=>this.enemies.filter(e=>!e.dead&&e.x<this.W+4&&Math.abs(e.x-hx)<=rr&&(e.fly||Math.abs((e.gy!=null?e.gy:this.G)-gy)<=rr*.6));
+    const pals=rr=>this.alive().filter(o=>!o.dog&&Math.abs(this.heroX(o)-hx)<=rr);
+    this.text(hx,gy-66,name.replace(/_/g,' ').toUpperCase()+'!',c);this.fx.push({k:'flare7',x:hx,gy,r:R0,t:0,life:.55,raw:1,c,kind:F.k});
+    const big=e=>e.boss||e.bossForm;
+    switch(F.k){
+      case 'nova':for(const e of foes(R0)){this.hitEnemy(e,this.rollDice([F.n*r,F.s||6])*(h.atk/h.base.atk),h,{sure:1,kb:F.kb||0});if(full&&F.stun&&!big(e)&&!e.dead)e.stun=Math.max(e.stun||0,F.stun);}break;
+      case 'chain':{const T=foes(F.range||70).sort((a,b)=>Math.abs(a.x-hx)-Math.abs(b.x-hx)).slice(0,(F.n||2)+r);let px=hx,py=gy-16;for(const e of T){const ey=(e.gy!=null?e.gy:this.G)-14;this.fx.push({k:'tesla',x0:px,y0:py,x1:e.x,y1:ey,t:0,life:.25,raw:1,c});px=e.x;py=ey;this.hitEnemy(e,this.rollDice(F.d||[1,8])*(h.atk/h.base.atk),h,{sure:1});if(full&&F.slow&&!e.dead){e.slow=Math.max(e.slow||0,F.slow);e.slowT=Math.max(e.slowT||0,2);}}break;}
+      case 'shield':for(const o of (full&&F.team?pals(F.team):[h])){o.shield=Math.max(o.shield||0,o.max*F.pct*r);o.shieldT=Math.max(o.shieldT||0,F.T||5);this.fx.push({k:'ring',x:this.heroX(o),y:(o.gy||this.G)-14,r:9,t:0,c});}break;
+      case 'buff':for(const o of (F.self&&!full?[h]:pals(F.r||45))){const B={};for(const q in F.b)B[q]=F.b[q]*r*(full&&F.fbx?F.fbx:1);tbuff(o,B,F.T||5);this.fx.push({k:'ring',x:this.heroX(o),y:(o.gy||this.G)-6,r:7,t:0,c});}break;
+      case 'heal':for(const o of pals(R0)){if(!o.alive)continue;this.healHero(o,o.max*F.pct*r,false,h);if(full&&F.cleanse){o.bleedT=0;o.bleeds=null;o.slow=0;o.slowT=0;o.poisonT=0;}}break;
+      case 'fear':for(const e of foes(R0)){if(big(e))continue;e.retreatT=Math.max(e.retreatT||0,F.T*r);e.fearT=Math.max(e.fearT||0,F.T*r);if(full&&F.slow){e.slow=Math.max(e.slow||0,F.slow);e.slowT=Math.max(e.slowT||0,F.T*r+1);}}break;
+      case 'mark':for(const e of foes(R0)){e.markT=Math.max(e.markT||0,F.T||5);e.markAmp=Math.max(e.markAmp||0,F.amp*r);}break;
+      case 'burn':for(const e of foes(R0)){this.addBleed(e,F.dmg*r*(h.atk/h.base.atk),F.T||3);this.pfx({s:'status',st:'burn',src:e,x:e.x,life:F.T||3,c});}break;
+      case 'slow':for(const e of foes(R0)){e.slow=Math.max(e.slow||0,F.slow*r);e.slowT=Math.max(e.slowT||0,F.T||3);if(full&&F.root&&!big(e))e.rootT=Math.max(e.rootT||0,F.root);}break;
+      case 'energy':for(const o of (full&&F.team?pals(F.team):[h])){o.en=Math.min(o.enMax||100,(o.en||0)+F.en*r);this.text(this.heroX(o),(o.gy||this.G)-44,'+'+Math.round(F.en*r)+' ⚡','#7ad8ff');}break;}
+    if(F.also)this.flourish(h,Object.assign({},F.also,{also:null}),r,full,name+'_');}
   noEffortStep(h,dt){const N=h.noEff,A=N.A;N.t+=dt;h.kbv=0;h.stun=0;h.moving=false;const nL=LANES.length;
     const up=N.first?.55:.08,sweep=.4;   // first pass: dash to the top first; later passes start sweeping right away
     if(N.t<up){const ty=N.dir>0?LANES[0]:LANES[nL-1];h.gy+=(ty-h.gy)*Math.min(1,dt*14);return;}
@@ -6764,7 +6786,7 @@ const Save={
   pinHash(p,pin){return String(strHash('crypt:'+p+':'+pin+':pod'));},
 };
 const SAVE_EPOCH=2;   // 0.12.1: runs reset when the roster was cut to two heroes   // bump only for a change so big that runs in progress can't be carried over (hero levels still stay)
-const T7_REV={seekyle:798,lumberjack:798,eng:798,teeg:798,broodbot:798,jp:798,edward:798,cheez:798,druid:798,chibi:798,knight:798,soldier:798,archer:798,shoshi:798,flannel:798,falconer:798,gambler:798,painter:798,alchemist:798,cultist:798,bub:798};   /* 0.12.798 (Kyle) talent pass: every tree changed, so everyone gets their points back once */   /* 0.12.707: bump a hero here when his tree is rebuilt */
+const T7_REV={seekyle:812,lumberjack:812,eng:812,teeg:812,broodbot:812,jp:812,edward:812,cheez:812,druid:812,chibi:812,knight:812,soldier:812,archer:812,shoshi:812,flannel:812,falconer:812,gambler:812,painter:812,alchemist:812,cultist:812,bub:812};   /* 0.12.798 (Kyle) talent pass: every tree changed, so everyone gets their points back once */   /* 0.12.707: bump a hero here when his tree is rebuilt */
 /* 0.12.740 (Kyle): every Exalted hero starts with a beat-up weapon and armor that fit them. Only fills empty slots, once per save. */
 const EXALT_START={cheez:[269,302],teeg:[287,260],chibi:[264,301]};   // Cheez: Knock-Off Iron Scimitar (his beam katana's sad cousin) + Chipped Work Gloves (the casino tech). Teeg: Duct-Taped Pocket Pistol (his quick-draw) + Cracked Leather Jacket. Chibi: Rusted-Through Iron Shortsword (a little sword) + Wobbly Wooden Buckler
 function exaltStart(slot){const G=gearSlot(slot);if(!G)return;G.exSt=G.exSt||{};for(const [k,R] of Object.entries(ROLE_OF)){if(!R.includes('exalted')||G.exSt[k])continue;const ids=EXALT_START[k];if(!ids)continue;G.exSt[k]=1;const E=gearOn(slot,k);if(!E.W)E.W=newGear(ids[0],null,1);if(!E.A)E.A=newGear(ids[1],null,1);}}
@@ -8682,12 +8704,12 @@ function ccImgRetry(){const im=this,n=(im._rt||0)+1;if(n>4||!im.src)return;im._r
   setTimeout(()=>{try{im.src=base+(base.includes('?')?'&':'?')+'rt='+n;}catch(e){}},[800,2500,6000,12000][n-1]);}
 const Image=function(w,h){const im=w!=null?new window.Image(w,h):new window.Image();im.addEventListener('error',ccImgRetry);return im;};
 {const P=CanvasRenderingContext2D.prototype;if(!P._ccSafe){P._ccSafe=1;const D=P.drawImage;P.drawImage=function(im){if(im&&im instanceof window.HTMLImageElement&&!(im.complete&&im.naturalWidth))return;return D.apply(this,arguments);};}}
-const IMG=new Image();IMG.src='crawl.png?v=1797427011';const BGI=new Image();BGI.src='crawl_bg.png?v=1797427011';
-const SP=ATLAS.sprites,BGA=ATLAS.bg,RES=ATLAS.res||1;const UNITS=ATLAS.units||{};const UIMG=new Image();UIMG.src='crawl_units.png?v=1797427011';const RAIN={f:{fw:5,fh:18,n:1,ax:2,ay:17,x:0,y:0,img:'rain'},s:{fw:5,fh:11,n:1,ax:2,ay:10,x:8,y:7,img:'rain'}};
+const IMG=new Image();IMG.src='crawl.png?v=1797428517';const BGI=new Image();BGI.src='crawl_bg.png?v=1797428517';
+const SP=ATLAS.sprites,BGA=ATLAS.bg,RES=ATLAS.res||1;const UNITS=ATLAS.units||{};const UIMG=new Image();UIMG.src='crawl_units.png?v=1797428517';const RAIN={f:{fw:5,fh:18,n:1,ax:2,ay:17,x:0,y:0,img:'rain'},s:{fw:5,fh:11,n:1,ax:2,ay:10,x:8,y:7,img:'rain'}};
 const CAMPF={fw:34,fh:40,ax:17,ay:37,y:0,img:'camp'};
-const XIMG={cityob:new Image(),cars:new Image(),cultist:new Image(),tentacle:new Image(),robot:new Image(),obst:new Image(),lumberjack:new Image(),camp:new Image(),druid:new Image(),tornado:new Image(),vine:new Image(),thorn:new Image(),rain:new Image(),flannel:new Image(),alchemist:new Image(),boom:new Image(),pal:new Image(),chibi:new Image(),wave:new Image(),archer:new Image(),falconer:new Image(),falcon:new Image(),painter:new Image(),gambler:new Image(),snappy:new Image(),pslime:new Image()};XIMG.archer.src='crawl_archer.png?v=1797427011';XIMG.falconer.src='crawl_falconer.png?v=1797427011';XIMG.falcon.src='crawl_falcon.png?v=1797427011';XIMG.painter.src='crawl_painter.png?v=1797427011';XIMG.gambler.src='crawl_gambler.png?v=1797427011';XIMG.snappy.src='crawl_snappy.png?v=1797427011';XIMG.pslime.src='crawl_pslime.png?v=1797427011';XIMG.wave.src='crawl_wave.png?v=1797427011';XIMG.chibi.src='crawl_chibi.png?v=1797427011';XIMG.flannel.src='crawl_flannel.png?v=1797427011';XIMG.alchemist.src='crawl_alch.png?v=1797427011';XIMG.jp=new Image();XIMG.jp.src='crawl_jp.png?v=1797427011';XIMG.eng=new Image();XIMG.eng.src='crawl_eng.png?v=1797427011';XIMG.shoshi=new Image();XIMG.shoshi.src='crawl_shoshi.png?v=1797427011';XIMG.teeg=new Image();XIMG.teeg.src='crawl_teeg.png?v=1797427011';XIMG.seekyle=new Image();XIMG.seekyle.src='crawl_seekyle.png?v=1797427011';XIMG.kids=new Image();XIMG.kids.src='crawl_kids.png?v=1797427011';XIMG.gear=new Image();XIMG.gear.src='crawl_gear.png?v=1797427011';XIMG.portals=new Image();XIMG.portals.src='crawl_portals.png?v=1797427011';XIMG.skel=new Image();XIMG.skel.src='crawl_skel.png?v=1797427011';XIMG.knight=new Image();XIMG.knight.src='crawl_knight.png?v=1797427011';XIMG.strike=new Image();XIMG.strike.src='crawl_strike.png?v=1797427011';XIMG.soldier=new Image();XIMG.soldier.src='crawl_soldier.png?v=1797427011';XIMG.bghood=new Image();XIMG.bghood.src='crawl_bg_hood.png?v=1797427011';XIMG.milcars=new Image();XIMG.milcars.src='crawl_milcars.png?v=1797427011';XIMG.bgqz=new Image();XIMG.bgqz.src='crawl_bg_qz.png?v=1797427011';XIMG.qz=new Image();XIMG.qz.src='crawl_qz.png?v=1797427011';XIMG.bloater=new Image();XIMG.hazmat=new Image();XIMG.hazmat.src='crawl_hazmat.png?v=1797427011';XIMG.bloater.src='crawl_bloater.png?v=1797427011';XIMG.screamer=new Image();XIMG.screamer.src='crawl_screamer.png?v=1797427011';XIMG.tengu=new Image();XIMG.tengu.src='crawl_tengu.png?v=1797427011';XIMG.flame=new Image();XIMG.flame.src='crawl_flame.png?v=1797427011';XIMG.rain.src='crawl_rain.png?v=1797427011';XIMG.druid.src='crawl_druid.png?v=1797427011';XIMG.camp.src='crawl_campfire.png?v=1797427011';XIMG.lumberjack.src='crawl_lumberjack.png?v=1797427011';XIMG.tornado.src='crawl_fx_tornado.png?v=1797427011';XIMG.broodbot=new Image();XIMG.broodbot.src='crawl_broodbot.png?v=1797427011';XIMG.bub=new Image();XIMG.bub.src='crawl_bub.png?v=1797427011';XIMG.vine.src='crawl_fx_vine.png?v=1797427011';XIMG.thorn.src='crawl_fx_thorn.png?v=1797427011';
+const XIMG={cityob:new Image(),cars:new Image(),cultist:new Image(),tentacle:new Image(),robot:new Image(),obst:new Image(),lumberjack:new Image(),camp:new Image(),druid:new Image(),tornado:new Image(),vine:new Image(),thorn:new Image(),rain:new Image(),flannel:new Image(),alchemist:new Image(),boom:new Image(),pal:new Image(),chibi:new Image(),wave:new Image(),archer:new Image(),falconer:new Image(),falcon:new Image(),painter:new Image(),gambler:new Image(),snappy:new Image(),pslime:new Image()};XIMG.archer.src='crawl_archer.png?v=1797428517';XIMG.falconer.src='crawl_falconer.png?v=1797428517';XIMG.falcon.src='crawl_falcon.png?v=1797428517';XIMG.painter.src='crawl_painter.png?v=1797428517';XIMG.gambler.src='crawl_gambler.png?v=1797428517';XIMG.snappy.src='crawl_snappy.png?v=1797428517';XIMG.pslime.src='crawl_pslime.png?v=1797428517';XIMG.wave.src='crawl_wave.png?v=1797428517';XIMG.chibi.src='crawl_chibi.png?v=1797428517';XIMG.flannel.src='crawl_flannel.png?v=1797428517';XIMG.alchemist.src='crawl_alch.png?v=1797428517';XIMG.jp=new Image();XIMG.jp.src='crawl_jp.png?v=1797428517';XIMG.eng=new Image();XIMG.eng.src='crawl_eng.png?v=1797428517';XIMG.shoshi=new Image();XIMG.shoshi.src='crawl_shoshi.png?v=1797428517';XIMG.teeg=new Image();XIMG.teeg.src='crawl_teeg.png?v=1797428517';XIMG.seekyle=new Image();XIMG.seekyle.src='crawl_seekyle.png?v=1797428517';XIMG.kids=new Image();XIMG.kids.src='crawl_kids.png?v=1797428517';XIMG.gear=new Image();XIMG.gear.src='crawl_gear.png?v=1797428517';XIMG.portals=new Image();XIMG.portals.src='crawl_portals.png?v=1797428517';XIMG.skel=new Image();XIMG.skel.src='crawl_skel.png?v=1797428517';XIMG.knight=new Image();XIMG.knight.src='crawl_knight.png?v=1797428517';XIMG.strike=new Image();XIMG.strike.src='crawl_strike.png?v=1797428517';XIMG.soldier=new Image();XIMG.soldier.src='crawl_soldier.png?v=1797428517';XIMG.bghood=new Image();XIMG.bghood.src='crawl_bg_hood.png?v=1797428517';XIMG.milcars=new Image();XIMG.milcars.src='crawl_milcars.png?v=1797428517';XIMG.bgqz=new Image();XIMG.bgqz.src='crawl_bg_qz.png?v=1797428517';XIMG.qz=new Image();XIMG.qz.src='crawl_qz.png?v=1797428517';XIMG.bloater=new Image();XIMG.hazmat=new Image();XIMG.hazmat.src='crawl_hazmat.png?v=1797428517';XIMG.bloater.src='crawl_bloater.png?v=1797428517';XIMG.screamer=new Image();XIMG.screamer.src='crawl_screamer.png?v=1797428517';XIMG.tengu=new Image();XIMG.tengu.src='crawl_tengu.png?v=1797428517';XIMG.flame=new Image();XIMG.flame.src='crawl_flame.png?v=1797428517';XIMG.rain.src='crawl_rain.png?v=1797428517';XIMG.druid.src='crawl_druid.png?v=1797428517';XIMG.camp.src='crawl_campfire.png?v=1797428517';XIMG.lumberjack.src='crawl_lumberjack.png?v=1797428517';XIMG.tornado.src='crawl_fx_tornado.png?v=1797428517';XIMG.broodbot=new Image();XIMG.broodbot.src='crawl_broodbot.png?v=1797428517';XIMG.bub=new Image();XIMG.bub.src='crawl_bub.png?v=1797428517';XIMG.vine.src='crawl_fx_vine.png?v=1797428517';XIMG.thorn.src='crawl_fx_thorn.png?v=1797428517';
 const TORN={fw:96,fh:96,n:16,ax:48,ay:90,x:0,y:0,img:'tornado',art:1},VINE={fw:260,fh:116,n:7,ax:130,ay:110,x:0,y:0,img:'vine',art:1};
-const THORNS=[[0,35,53],[37,67,79],[106,36,82],[144,87,74]].map(([x,w,h])=>({fw:w,fh:h,n:1,ax:w/2,ay:81,x,y:82-h,img:'thorn',art:1}));XIMG.pal.src='crawl_pal.png?v=1797427011';XIMG.axe=new Image();XIMG.axe.src='crawl_axe.png?v=1797427011';XIMG.kidbat=new Image();XIMG.kidbat.src='crawl_kidbat.png?v=1797427011';XIMG.fxp=new Image();XIMG.fxp.src='crawl_fxpack.png?v=1797427011';XIMG.nest=new Image();XIMG.nest.src='crawl_mgnest.png?v=1797427011';XIMG.dog=new Image();XIMG.dog.src='crawl_dog.png?v=1797427011';XIMG.bat=new Image();XIMG.bat.src='crawl_bat.png?v=1797427011';XIMG.edward=new Image();XIMG.edward.src='crawl_edward.png?v=1797427011';XIMG.cheez=new Image();XIMG.cheez.src='crawl_cheez.png?v=1797427011';XIMG.chumboom=new Image();XIMG.chumboom.src='crawl_chumboom.png?v=1797427011';XIMG.cheezhorse=new Image();XIMG.cheezhorse.src='crawl_cheezhorse.png?v=1797427011';XIMG.obst.src='crawl_obst.png?v=1797427011';XIMG.cityob.src='crawl_cityob.png?v=1797427011';XIMG.cars.src='crawl_cars.png?v=1797427011';XIMG.robot.src='crawl_robot.png?v=1797427011';XIMG.cultist.src='crawl_cultist.png?v=1797427011';XIMG.tentacle.src='crawl_tentacle.png?v=1797427011';XIMG.boom.src='crawl_boom.png?v=1797427011';XIMG.firearrow=new Image();XIMG.firearrow.src='crawl_firearrow.png?v=1797427011';
+const THORNS=[[0,35,53],[37,67,79],[106,36,82],[144,87,74]].map(([x,w,h])=>({fw:w,fh:h,n:1,ax:w/2,ay:81,x,y:82-h,img:'thorn',art:1}));XIMG.pal.src='crawl_pal.png?v=1797428517';XIMG.axe=new Image();XIMG.axe.src='crawl_axe.png?v=1797428517';XIMG.kidbat=new Image();XIMG.kidbat.src='crawl_kidbat.png?v=1797428517';XIMG.fxp=new Image();XIMG.fxp.src='crawl_fxpack.png?v=1797428517';XIMG.nest=new Image();XIMG.nest.src='crawl_mgnest.png?v=1797428517';XIMG.dog=new Image();XIMG.dog.src='crawl_dog.png?v=1797428517';XIMG.bat=new Image();XIMG.bat.src='crawl_bat.png?v=1797428517';XIMG.edward=new Image();XIMG.edward.src='crawl_edward.png?v=1797428517';XIMG.cheez=new Image();XIMG.cheez.src='crawl_cheez.png?v=1797428517';XIMG.chumboom=new Image();XIMG.chumboom.src='crawl_chumboom.png?v=1797428517';XIMG.cheezhorse=new Image();XIMG.cheezhorse.src='crawl_cheezhorse.png?v=1797428517';XIMG.obst.src='crawl_obst.png?v=1797428517';XIMG.cityob.src='crawl_cityob.png?v=1797428517';XIMG.cars.src='crawl_cars.png?v=1797428517';XIMG.robot.src='crawl_robot.png?v=1797428517';XIMG.cultist.src='crawl_cultist.png?v=1797428517';XIMG.tentacle.src='crawl_tentacle.png?v=1797428517';XIMG.boom.src='crawl_boom.png?v=1797428517';XIMG.firearrow=new Image();XIMG.firearrow.src='crawl_firearrow.png?v=1797428517';
 const WAVE={fw:110,fh:68,n:1,ax:48,ay:63,x:0,y:0,img:'wave'};   // Wave Dash energy wave (3 flickering frames)
 const BOOM={fw:128,fh:131,n:15,ax:64,ay:128,x:0,y:0,img:'boom',art:1};   // explosion frames from Kyle's sheet (15 frames, half size)
 const ART_SCALE=21/152;   // full-detail character art drawn at the in-game size Kyle liked (his 152px-tall art = 21 world px)
@@ -8722,7 +8744,7 @@ function musicStop(){try{if(BGM)BGM.pause();}catch(e){}}
 /* 0.12.310 recorded clips (Tee_Grizzle): decoded once, played through the same AudioContext as the synth sounds */
 const SAMP={teeg1:{src:'crawl_teeg1',off:.34},teeg2:{src:'crawl_teeg2',off:0},teeg3:{src:'crawl_teeg3',off:0},jp1:{src:'crawl_jp1',off:0},kidhowl:{src:'crawl_kidhowl',off:0},leiftag:{src:'crawl_leiftag',off:0},beat1:{src:'crawl_beat1',off:0},beat2:{src:'crawl_beat2',off:0},beat3:{src:'crawl_beat3',off:0},beat4:{src:'crawl_beat4',off:0}};   /* 0.12.660: Kyle's own beatboxing for Drop_the_Beat */   /* 0.12.394: the boys' howl, Leif's "tag!" */   /* 0.12.380: Tee's Pistol_Play line, JP's No_Scope line */
 function sampLoad(k){const S=SAMP[k];if(!S||S.buf||S.loading||!AC)return;S.loading=1;const ext=(new Audio()).canPlayType('audio/ogg; codecs="vorbis"')?'.ogg':'.mp3';
-  fetch(S.src+ext+'?v=1797427011').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b,d=>{S.buf=d;},()=>{})).catch(()=>{});}
+  fetch(S.src+ext+'?v=1797428517').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b,d=>{S.buf=d;},()=>{})).catch(()=>{});}
 function sampPlay(k,off,vol,soft){const S=SAMP[k];if(!S)return;if(!S.buf){sampLoad(k);return;}const src=AC.createBufferSource(),g=AC.createGain();src.buffer=S.buf;g.gain.value=vol==null?.55:vol;
   if(soft){const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=soft;lp.Q.value=.5;src.playbackRate.value=.94+Math.random()*.1;src.connect(lp);lp.connect(g);}else src.connect(g);g.connect(AC.destination);src.start(0,off==null?S.off:off);return src;}   /* 0.12.329 (Kyle: a bit less annoying): Tee's clips play softer, muffled (low-pass) and with a little pitch wobble */
 function sfx(k,o){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;
@@ -9373,6 +9395,11 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!
     for(const h of g.heroes)if(h.key==='robot'&&h.drone7&&(h.alive||h.downed)){const d=(h.face||1)>0?1:-1,bx=g.heroX(h)-d*6,by=(h.gy||g.G)-20-(h.alive?(h.leapH||0)*1.2*HS:0)+Math.sin(g.t*3+1)*1.2;   /* 0.12.680 (Kyle) Battle_Drone: bobs over him (or his downed body) */
       ctx.save();ctx.fillStyle='#3a4038';ctx.fillRect(bx-3,by-1,6,2);ctx.fillStyle='#6f8a63';ctx.fillRect(bx-2,by-1,4,1);ctx.fillStyle='#1d2420';ctx.fillRect(bx+d*2,by+1,2,1);ctx.strokeStyle='rgba(200,210,200,.6)';ctx.lineWidth=.4;const sp=Math.sin(g.t*40)*2.5;for(const o of [-3,3]){ctx.beginPath();ctx.moveTo(bx+o-sp,by-1.6);ctx.lineTo(bx+o+sp,by-1.6);ctx.stroke();}ctx.globalCompositeOperation='lighter';glow(ctx,bx-d*2.5,by,1,'#7dff9a',.8);ctx.restore();}
     for(const f of g.fx){const k=f.t/f.life;
+      if(f.k==='flare7'){ctx.save();ctx.globalCompositeOperation='lighter';const R=f.r*(.25+.75*Math.sqrt(k)),al=(1-k);   /* 0.12.812 flourish burst */
+        ctx.strokeStyle=f.c;ctx.globalAlpha=.85*al;ctx.lineWidth=2.2*(1-k)+.6;ctx.beginPath();ctx.ellipse(f.x,f.gy-4,R,R*.38,0,0,7);ctx.stroke();
+        ctx.globalAlpha=.4*al;ctx.lineWidth=5*(1-k);ctx.beginPath();ctx.ellipse(f.x,f.gy-4,R*.8,R*.3,0,0,7);ctx.stroke();
+        glow(ctx,f.x,f.gy-16,10+10*(1-k),f.c,.55*al);ctx.globalAlpha=al;ctx.fillStyle=f.c;for(let i=0;i<10;i++){const a=i*.628+f.x,rr=R*(.6+.4*((i*37)%10)/10);ctx.fillRect(f.x+Math.cos(a)*rr-1,f.gy-4+Math.sin(a)*rr*.38-1-k*10*((i%3)+1),2,2);}
+        ctx.restore();continue;}
       if(f.k==='dashghost'){const d=f.face||1;ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(154,230,255,${.55*(1-k)})`;ctx.lineWidth=1;for(const [yy,ln] of [[-20,10],[-13,14],[-6,9]]){ctx.beginPath();ctx.moveTo(f.x-d*4,f.gy+yy);ctx.lineTo(f.x-d*(4+ln*(1-k*.5)),f.gy+yy);ctx.stroke();}ctx.restore();continue;}   /* 0.12.808 Dash speed lines */
       if(f.k==='gbpull'){ctx.save();ctx.globalCompositeOperation='lighter';const now=performance.now()/1000,a0=.55+.45*(f.a||0);   /* 0.12.805 (Kyle): Grave_Bite's wicked red life-drain tether */
         for(const [w,c,amp,ph] of [[4,'rgba(140,0,20,'+(.35*a0)+')',5,0],[2,'rgba(255,40,60,'+(.6*a0)+')',3.5,1.7],[.9,'rgba(255,110,110,'+(.8*a0)+')',2,3.1]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();for(let i=0;i<=14;i++){const u=i/14,x=f.x0+(f.x1-f.x0)*u,y=f.y0+(f.y1-f.y0)*u+Math.sin(u*9+now*18+ph)*amp*Math.sin(u*Math.PI);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);}ctx.stroke();}
@@ -9381,7 +9408,7 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!
         ctx.restore();continue;}
       if(f.k==='gborb'){if(f.t<(f.d||0))continue;const u=Math.min(1,(f.t-(f.d||0))/Math.max(.05,f.life-(f.d||0))),e=u*u*(3-2*u),x=f.x0+(f.x1-f.x0)*e,y=f.y0+(f.y1-f.y0)*e-Math.sin(u*Math.PI)*(8+(f.w||0));ctx.save();ctx.globalCompositeOperation='lighter';
         glow(ctx,x,y,3.5*(1-.5*u),'#ff1a2a',.7);ctx.fillStyle='rgba(255,90,90,'+(1-u*.6)+')';ctx.fillRect(x-1,y-1,2,2);ctx.restore();continue;}
-      if(f.k==='tesla'){ctx.save();ctx.globalCompositeOperation='lighter';for(const [w,c] of [[2.2,'rgba(60,160,255,.55)'],[.8,'rgba(220,245,255,1)']]){ctx.strokeStyle=c;ctx.lineWidth=w;zig(f.x0,f.y0,f.x1,f.y1,Math.max(3,Math.round(Math.abs(f.x1-f.x0)/8)),2.4);}glow(ctx,f.x1,f.y1,3,'#7ad8ff',.6);if(f.ball0){const pu=.8+.2*Math.sin(performance.now()/60);glow(ctx,f.x0,f.y0,3.2*pu,'#7ad8ff',.75);ctx.fillStyle='rgba(225,248,255,.95)';ctx.beginPath();ctx.arc(f.x0,f.y0,1.6*pu,0,7);ctx.fill();}ctx.restore();continue;}   /* 0.12.805 (Kyle): a small crackling ball where the lightning leaves Warhound */
+      if(f.k==='tesla'){ctx.save();ctx.globalCompositeOperation='lighter';for(const [w,c] of [[2.2,f.c||'rgba(60,160,255,.55)'],[.8,'rgba(220,245,255,1)']]){ctx.strokeStyle=c;ctx.globalAlpha=f.c&&w>1?.6:1;ctx.lineWidth=w;zig(f.x0,f.y0,f.x1,f.y1,Math.max(3,Math.round(Math.abs(f.x1-f.x0)/8)),2.4);}glow(ctx,f.x1,f.y1,3,f.c||'#7ad8ff',.6);if(f.ball0){const pu=.8+.2*Math.sin(performance.now()/60);glow(ctx,f.x0,f.y0,3.2*pu,'#7ad8ff',.75);ctx.fillStyle='rgba(225,248,255,.95)';ctx.beginPath();ctx.arc(f.x0,f.y0,1.6*pu,0,7);ctx.fill();}ctx.restore();continue;}   /* 0.12.805 (Kyle): a small crackling ball where the lightning leaves Warhound */
       if(f.k==='gwave'){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=1-k;const R=8+6*k;for(const [w,c] of [[3,'rgba(40,220,90,.55)'],[1.1,'rgba(200,255,210,.95)']]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.arc(f.x-f.dir*4,f.gy-9,R,f.dir>0?-1.2:Math.PI+1.2,f.dir>0?1.2:Math.PI-1.2,f.dir<0);ctx.stroke();}ctx.restore();continue;}
       if(f.k==='arc'){const d=f.dir,cx=f.x+d*6,cy=f.gy-10,R=f.big?13:10;ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=1-k;ctx.lineCap='round';
         for(const [w,c] of [[3.2,'rgba(30,140,255,.6)'],[1.3,'rgba(200,245,255,.95)']]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();const a0=d>0?-1.25:Math.PI+1.25,a1=d>0?1.1:Math.PI-1.1,s=a0+(a1-a0)*Math.min(1,k*2.2);ctx.arc(cx-d*4,cy,R,Math.min(a0,s),Math.max(a0,s));ctx.stroke();}
@@ -10420,7 +10447,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.811</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.812</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -10853,7 +10880,7 @@ function showKennelBook(run){let ov=document.getElementById('cc-kbook');if(ov)ov
   ov.querySelectorAll('[data-kpick]').forEach(b=>b.onclick=()=>{const [i,c,n]=b.dataset.kpick.split('|');const D=dogPrefs(run)[+i];D[c]=D[c]===n?null:n;try{persist();}catch(e){}const sc=ov.querySelector('.kb-box').scrollTop;showKennelBook(run);const nb=document.querySelector('#cc-kbook .kb-box');if(nb)nb.scrollTop=sc;});
   ov.querySelectorAll('[data-dogskin]').forEach(cv=>{const A=(UNITS[cv.dataset.dogskin]||{}).idle;if(!A)return;const draw=()=>{const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,124,68);x.drawImage(XIMG.dog,A.x,A.y,A.fw,A.fh,0,0,124,68);};if(XIMG.dog.complete)draw();else XIMG.dog.addEventListener('load',draw,{once:true});});}
 const DEN_BLANK=document.createElement('canvas');DEN_BLANK.width=DEN_BLANK.height=1;const DEN_BAR_Y=77;   /* 0.12.648: feet lower than this (in the den picture) stand in front of the bar */
-const DENBG=new Image();DENBG.src='crawl_denbg.png?v=1797427011';const DENFG=new Image();DENFG.src='crawl_denfg.png?v=1797427011';   /* 0.12.546 (Kyle): the Hideout den */
+const DENBG=new Image();DENBG.src='crawl_denbg.png?v=1797428517';const DENFG=new Image();DENFG.src='crawl_denfg.png?v=1797428517';   /* 0.12.546 (Kyle): the Hideout den */
 function denScene(host,run,picks,givers,onPick){const keys=picks.map(p=>p[0]);const W=171,H=96,top=CFG.H-H;host.style.position='relative';const c=document.createElement('canvas');c.className='cc-fire';c.style.display='block';c.width=W*RES;c.height=H*RES;host.appendChild(c);
   const x=c.getContext('2d');let g;try{const r2=newRun(keys.slice(),null);r2.stage=run.stage;r2.prestige=run.prestige||0;g=new Game({run:r2,slot:null,demo:true,W});}catch(e){c.remove();return;}
   g.enemies=[];g.obst=[];g.mines=[];g.bomblets=[];g.crates=[];g.loot=[];g.proj=[];g.fx=[];g.texts=[];g.pets=[];g.bgImg=DENBG;
@@ -11204,7 +11231,7 @@ function showTree(k){const s=SLOT(),L=s&&s.heroes[k];if(!L)return;L.tk=k;treeIni
 /* 0.12.338 (Kyle) GEAR screen: 3 slots per hero (Weapon / Armor / Trinket), a stash, free swaps. Tap anything to see it in full
    (no hover needed). Spare parts raise an item a quality tier (Rusted -> plain -> Fine -> Masterwork); scrapping gives parts back. */
 function gearIcon(it,sz){const D=gearDef(it);if(!D)return '';sz=sz||32;const k=sz/32;const R=GEAR_RAR[D.r];
-  return `<span style="display:inline-block;width:${sz}px;height:${sz}px;background:url(crawl_gear.png?v=1797427011) ${-(D.id%16)*sz}px ${-Math.floor(D.id/16)*sz}px/${512*k}px auto;image-rendering:pixelated;filter:drop-shadow(0 0 3px ${R.c}aa)${it.q===0?' sepia(.7) saturate(.6)':''}"></span>`;}
+  return `<span style="display:inline-block;width:${sz}px;height:${sz}px;background:url(crawl_gear.png?v=1797428517) ${-(D.id%16)*sz}px ${-Math.floor(D.id/16)*sz}px/${512*k}px auto;image-rendering:pixelated;filter:drop-shadow(0 0 3px ${R.c}aa)${it.q===0?' sepia(.7) saturate(.6)':''}"></span>`;}
 function showGear(k0){const s=SLOT();if(!s)return;const run=s.run;const team=(run&&run.team)||[k0];let k=k0;let sel=null,filt='all';gearSlot(s);
   let ov=document.getElementById('cc-gear');if(ov)ov.remove();ov=document.createElement('div');ov.id='cc-gear';
   ov.style.cssText='position:fixed;inset:0;z-index:9000;background:radial-gradient(ellipse at 50% 20%,rgba(40,30,70,.6),rgba(4,2,8,.96));overflow:hidden';   /* 0.12.501 (Kyle): full screen and scrollable, close in the top-right (works on the flipped screen too) */
