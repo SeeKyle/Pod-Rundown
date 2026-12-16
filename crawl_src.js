@@ -164,10 +164,10 @@ const TREE7={robot:{
     ['w1',0,'Blast_Radius','💥',5,''],['w2',0,'Guided_Payload','🎯',3,''],['w3',0,'Focused_Lens','🔴',5,''],
     ['w4',1,'Primary_Directive','🚀',1,''],['w5',1,'Nano_Overclock','🔧',3,''],['w6',1,'Expanded_Canister','🛢️',5,''],
     ['w7',2,'Directive_Uplink','📡',3,'w4'],['w8',2,'Fuel_Potency','🔥',3,''],['w9',2,'Overcharged_Coils','⚡',5,''],
-    ['w10',3,'Burning_Earth','🌋',5,'w7'],['w11',3,'Napalm','🧯',5,''],['w12',3,'Defensive_Protocol','🛡️',5,''],
-    ['w13',4,'Bombardier','💣',5,''],['w14',4,'Long_Range_Lens','🔭',3,''],['w15',4,'Deconstruction','🦠',3,'w12'],
-    ['w16',5,'Fuel_Efficiency','⛽',5,''],['w17',5,'Pneumatic_Drive','🦿',5,''],['w18',5,'Superior_Hull','🔩',5,'w15'],
-    ['w19',6,'Heat_Sink','🌡️',3,''],['w20',6,'Extra_Payload','🚀',1,'w17',null,null,null,{xor:'w21'}],['w21',6,'Nanite_Swarm','🧬',5,'w17',null,null,null,{xor:'w20'}]],   /* 0.12.801 (Kyle): Warhound's 7th tier, all on his starting kit */
+    ['w10',3,'Burning_Earth','🌋',5,'w7'],['w12',3,'Defensive_Protocol','🛡️',5,''],['w14',3,'Long_Range_Lens','🔭',3,''],
+    ['w20',4,'Extra_Payload','🚀',1,'w10',null,null,null,{xor:'w11'}],['w15',4,'Deconstruction','🦠',3,'w12'],['w11',4,'Napalm','🧯',5,'w10',null,null,null,{xor:'w20'}],
+    ['w13',5,'Bombardier','💣',5,'w20'],['w18',5,'Superior_Hull','🔩',5,'w15'],['w16',5,'Fuel_Efficiency','⛽',5,'w11'],
+    ['w23',6,'Target_Lock','🎯',3,'w13',{fl:{ab:'missiles',k:'mark',amp:.04,T:5,r:80,c:'#ff4a5a'}}],['w21',6,'Nanite_Swarm','🧬',5,''],['w22',6,'Afterburners','🔥',5,'w16']],   /* 0.12.813 (Kyle): Pneumatic_Drive and Heat_Sink are gone; after Burning_Earth he picks Missiles (Extra_Payload) or Flames (Napalm), two talents deep each way */
   skills:[{at:10,opts:['emp','tesla','smoke']},{at:25,opts:['hullslam','drone','medbay']}],
   ult:{at:35,opts:['aerial','overdrive']},
   ups:{
@@ -4978,7 +4978,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         if((ahead.length>=need||ahead.some(e=>e.boss))&&hx+(CB.minDist||0)<=this.W-20&&spendEnergy(h,CB.en,CB)){h.abWhy='CARPET BOMB: '+ahead.length+' ahead';h.abWhyT=this.t+3;this.startJet(h,'carpet');return;}}}
       // IF 3+ enemies are bunched 40-260px out (or a boss is up) THEN missile barrage on the thickest spot
       if(MS&&h.msT<=0&&en>=MS.en&&!(h.launchT>0)&&!h.lz){let best=null,bn=0;for(const e of live){const d=e.x-hx;if(d<MS.min||d>MS.range)continue;const n=live.filter(o=>Math.abs(o.x-e.x)<MS.spread*1.6).length+(e.boss?3:0);if(n>bn){bn=n;best=e;}}
-        if(best&&bn>=(h.cap&&h.cap.rb_swarm?2:3)&&spendEnergy(h,MS.en,MS)){h.msT=MS.cd*(1-.05*r7('w13'))*(1-(h.cdr||0));if(h.t7r)this.r7Stack(h);h.launchT=.2+MS.n*MS.gap+.2;
+        if(best&&bn>=(h.cap&&h.cap.rb_swarm?2:3)&&spendEnergy(h,MS.en,MS)){h.msT=MS.cd*(1-.05*r7('w13'))*(1-(h.cdr||0));if(h.t7r)this.r7Stack(h);this.castFx(h,{id:'missiles'});h.launchT=.2+MS.n*MS.gap+.2;
           for(let i=0;i<MS.n;i++)setTimeoutSafe(this,.2+i*MS.gap,()=>{if(!h.alive)return;const T=best.dead?(live.find(e=>!e.dead)||best):best;this.fireMissile(h,T,MS);});
           Comms.say(this,h,'missiles',{});return;}}
       // Targeted Lazer in progress (he plants and holds the beam); IF something gets right on top of me THEN drop the beam and use the flamethrower
@@ -5732,6 +5732,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     this.text(this.heroX(h),gy-56,'DASH!','#9ae6ff');this.fx.push({k:'ring',x:this.heroX(h),y:gy-6,r:10,t:0,c:'#9ae6ff'});this.ev('whoosh',{});
     if(this.rng()<.35)Comms.bubble(this,h,Comms.pick(why==='rescue'?['Coming for you!','Hang on!','Make a hole!']:['Nope!','Falling back!','Too hot!']),true);return true;}
   dash2Step(h,dt){const P=h.dash2;P.t+=dt;const k=Math.min(1,P.t/P.T),e=1-Math.pow(1-k,2);h.x=P.x0+(P.x1-P.x0)*e;h.moving=true;h.walkT=(h.walkT||0)+dt*3;h.kbv=0;h.stun=0;h.invulnT=Math.max(h.invulnT||0,.05);h.pauseT=0;
+    if(h.key==='robot'&&h.t7r&&h.t7r('w22')>=5){const hx=this.heroX(h),gy=h.gy||this.G;for(const e of this.enemies)if(!e.dead&&!e.fly&&Math.abs(e.x-hx)<10&&Math.abs((e.gy!=null?e.gy:this.G)-gy)<10&&!(e._abT>this.t)){e._abT=this.t+1;this.addBleed(e,6*(h.atk/h.base.atk),3);this.pfx({s:'status',st:'burn',src:e,x:e.x,life:3});}if(this.rng()<.6)this.fx.push({k:'spark',x:hx-(h.face||1)*6,y:gy-4,t:0,c:'#ff7a2a'});}   /* 0.12.813 Afterburners full points: a fire trail */
     if(!(P.ft>this.t)){P.ft=this.t+.06;this.fx.push({k:'dashghost',x:this.heroX(h),gy:h.gy||this.G,face:h.face,key:h.key,t:0,life:.3,raw:1});}
     if(k>=1){h.dash2=null;h.invulnT=Math.max(h.invulnT||0,.1);}}
   /* 0.12.812 (Kyle) FLOURISHES: the second talent after each fork adds a new, flashy effect that goes off when that skill is used
@@ -6786,7 +6787,7 @@ const Save={
   pinHash(p,pin){return String(strHash('crypt:'+p+':'+pin+':pod'));},
 };
 const SAVE_EPOCH=2;   // 0.12.1: runs reset when the roster was cut to two heroes   // bump only for a change so big that runs in progress can't be carried over (hero levels still stay)
-const T7_REV={seekyle:812,lumberjack:812,eng:812,teeg:812,broodbot:812,jp:812,edward:812,cheez:812,druid:812,chibi:812,knight:812,soldier:812,archer:812,shoshi:812,flannel:812,falconer:812,gambler:812,painter:812,alchemist:812,cultist:812,bub:812};   /* 0.12.798 (Kyle) talent pass: every tree changed, so everyone gets their points back once */   /* 0.12.707: bump a hero here when his tree is rebuilt */
+const T7_REV={robot:813,seekyle:812,lumberjack:812,eng:812,teeg:812,broodbot:812,jp:812,edward:812,cheez:812,druid:812,chibi:812,knight:812,soldier:812,archer:812,shoshi:812,flannel:812,falconer:812,gambler:812,painter:812,alchemist:812,cultist:812,bub:812};   /* 0.12.798 (Kyle) talent pass: every tree changed, so everyone gets their points back once */   /* 0.12.707: bump a hero here when his tree is rebuilt */
 /* 0.12.740 (Kyle): every Exalted hero starts with a beat-up weapon and armor that fit them. Only fills empty slots, once per save. */
 const EXALT_START={cheez:[269,302],teeg:[287,260],chibi:[264,301]};   // Cheez: Knock-Off Iron Scimitar (his beam katana's sad cousin) + Chipped Work Gloves (the casino tech). Teeg: Duct-Taped Pocket Pistol (his quick-draw) + Cracked Leather Jacket. Chibi: Rusted-Through Iron Shortsword (a little sword) + Wobbly Wooden Buckler
 function exaltStart(slot){const G=gearSlot(slot);if(!G)return;G.exSt=G.exSt||{};for(const [k,R] of Object.entries(ROLE_OF)){if(!R.includes('exalted')||G.exSt[k])continue;const ids=EXALT_START[k];if(!ids)continue;G.exSt[k]=1;const E=gearOn(slot,k);if(!E.W)E.W=newGear(ids[0],null,1);if(!E.A)E.A=newGear(ids[1],null,1);}}
@@ -8444,10 +8445,10 @@ function t7Txt(k,id,cur){const D=TREE7[k];const n=t7Node(k,id);if(!n)return '';c
   w14:()=>`Targeted_Laser sweeps +${s(20)} px further.`+F('The laser beam is two lanes deep, so it burns the lane behind its target too.'),
   w15:()=>`While Nano-Tech_Repair_Bots run, they also tear zombies apart: every zombie within 150 px loses ${s(2,'%')} of its max life a second.`+F('Nano-Tech_Repair_Bots kick in under 55% life (was 40%).'),
   w16:()=>`Fuel_Efficiency: the flamethrower burns ${s(2)} less fuel a second (base 25).`,
-  w19:()=>`Heat_Sink: the flamethrower and Targeted_Laser deal +${s(3,'%')} damage, and he gets +${s(5)} max energy.`,
-  w20:()=>`Extra_Payload: Missile_Barrage fires +1 missile. (Fork after Pneumatic_Drive: pick this or Nanite_Swarm, not both.)`,
-  w21:()=>`Nanite_Swarm: Nano-Tech_Repair_Bots run +${s(.5,'s')} longer (base 5s). (Fork after Pneumatic_Drive: pick this or Extra_Payload, not both.)`+F('Nano-Tech_Repair_Bots come back 20% sooner.'),
-  w17:()=>`Pneumatic_Drive: he moves ${s(15,'%')} faster.`,
+  w22:()=>`Afterburners: he moves ${s(12,'%')} faster.`+F('His Dash leaves a trail of fire: zombies he passes burn for 6 over 3s.'),
+  w23:()=>`Target_Lock: firing Missile_Barrage paints every zombie within 240px: they take +${s(4,'%')} damage from everyone for 5s.`,
+  w20:()=>`Extra_Payload: Missile_Barrage fires +1 missile. (Fork after Burning_Earth: pick this or Napalm, not both.)`,
+  w21:()=>`Nanite_Swarm: Nano-Tech_Repair_Bots run +${s(.5,'s')} longer (base 5s).`+F('Nano-Tech_Repair_Bots come back 20% sooner.'),
   w18:()=>`Superior_Hull: each active ability he uses, and each time a passive kicks in, gives a stack of Enhanced_Armor (+2 armor a stack for 10s; a new stack refreshes the timer). Up to ${s(2)} stacks.`+F('Nano-Tech_Repair_Bots give 2 stacks instead of 1.'),
   u_emp1:()=>`EMP_Strike's zaps hit ${s(10,'%')} harder.`+F('EMP_Strike\'s zap reaches 25% further.'),
   u_emp2:()=>`EMP_Strike stuns ${treeSer(.5,x=>'+'+x+'s',R)} longer.`,
@@ -8489,7 +8490,7 @@ function t7Recalc(g,h,H,m){const tr=Object.assign({},H.tree||{});h.t7=tr;h.t7r=i
   for(const N of D.nudge){const v=(H.nud7||{})[N.at];if(v!=null&&(H.mast||0)>=N.at&&N.opts[v])addMood(h,N.opts[v][2],1e9,'module');}
   if(h.key!=='robot'){const r=h.t7r;h.sk7m={};h.t7build=0;h.t7heal=0;for(const t of D.talents)if(r(t[0])&&t[6]){if(!t[6].ab)t7Fx(h,m,t[6],r(t[0]));else if(t[6].m)t7Fx(h,m,{m:t[6].m},r(t[0]));}   /* 0.12.798: an ability talent can carry a small stat too (old armor talents) */for(const L of Object.values(D.ups))for(const u of L)if(r(u[0]))t7Fx(h,m,u[4],r(u[0]));for(const t of D.talents)if(t[8]&&r(t[0])>=t[4])t7Fx(h,m,t[8][0],1);for(const L of Object.values(D.ups))for(const u of L)if(u[6]&&r(u[0])>=u[3])t7Fx(h,m,u[6][0],1);   /* full-point bonuses */
     h.ults=(h.ults||[]).filter(u=>!(u.o&&u.o.sk7));const kit=t7Kit(h.key,H);for(const id of kit){if(!SK7[id])continue;const S=SK7[id],P=sk7P(h,id);h.ults.push({name:S.name,cd:P.cd,en:S.ult?0:P.en,ult:S.ult?1:0,o:{custom:'sk7_'+id,cd:P.cd,sk7:1}});}}   /* 0.12.694 generic tree-7 heroes */
-  if(h.key==='robot'){const r=h.t7r;if(r('w17'))m.move=(m.move||0)+15*r('w17');if(r('w19')){m.meleeDmg=(m.meleeDmg||0)+3*r('w19');m.rangedDmg=(m.rangedDmg||0)+3*r('w19');m.enMax=(m.enMax||0)+5*r('w19');}
+  if(h.key==='robot'){const r=h.t7r;if(r('w22'))m.move=(m.move||0)+12*r('w22');
     h.ults=(h.ults||[]).filter(u=>!(u.o&&u.o.r7));const kit=t7Kit('robot',H);
     for(const id of ['emp','tesla','hullslam','medbay','aerial','overdrive'])if(kit.has(id)){const S=ROBOT_SKILL[id];let cd=S.cd;if(id==='tesla')cd-=r('u_tes2');if(id==='aerial')cd*=1-.05*r('u_aer4');if(id==='overdrive')cd*=1-.1*r('u_ovd4');
       h.ults.push({name:S.name,cd,en:S.ult?0:S.en,ult:S.ult?1:0,o:{custom:id==='aerial'?'aerial':'r7_'+id,cd,r7:1}});}
