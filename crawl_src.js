@@ -489,7 +489,7 @@ Object.assign(TREE7,{
     talents:[
       ['dr1',0,'Green_Thumb','🌿',5,'',{m:{heal:6}},'Her heals +{6}%.',[{ab:'mend',add:{under:.1}},'Quick to help: Mend picks up anyone under 95% (was 85%).']],
       ['dr2',0,'Sharp_Thorns','🌵',5,'',{ab:'thorns',add:{dist:10}},'Thorn Wave reaches +{10}px.',[{ab:'thorns',face:2},'Thorn Wave dice +2 sides.']],
-      ['dr3',0,'Bark_Hide','🪵',3,'',{m:{armor:1,kbRes:2}},'+{1} armor and +{2}% knockback resistance.'],
+      ['dr3',0,'Mending_Staff','🪄',3,'',{m:{rangedSpd:10,mendStaff:1}},'Her staff shots heal any hurt friend they hit first (for what they would have dealt), and she shoots {10}% faster.'],   /* 0.12.791 (Kyle) */
       ['dr4',1,'Rejuvenating_Bloom','🌸',1,'',{unlock:'bloom'},'Unlocks Rejuvenating Bloom (a vine heart that heals a hurt friend over time).'],
       ['dr5',1,'Quick_Mend','✨',5,'',{ab:'mend',add:{heal:.01}},'Mend heals +{1}% more.',[{ab:'mend',mul:{cd:-.2}},'Mend comes back 20% sooner.']],
       ['dr6',1,'Wide_Roots','🌾',3,'',{ab:'thorns',add:{depth:2}},'Thorn Wave bursts +{2}px wider across the lane.'],
@@ -645,8 +645,8 @@ Object.assign(TREE7,{
   lumberjack:{start:['whirl','chop','rhythm'],   /* 0.12.707 (Kyle) rebuilt the Warhound way */
     talents:[
       ['lj1',0,'Sharp_Axe','🪓',5,'',{m:{meleeDmg:4,crit:1}},'Axe hits +{4}% damage and +{1}% crit.'],
-      ['lj2',0,'Big_Swing','🌪️',5,'',{ab:'whirl',mul:{r:.06}},'Whirl_Wind reaches {6}% wider.',[{ab:'whirl',add:{bleedX:1}},'SAWDUST STORM: Whirl_Wind\'s bleed is doubled.']],
-      ['lj3',0,'Thick_Flannel','🧥',3,'',{m:{armor:1,kbRes:3}},'+{1} armor and +{3}% knockback resistance.'],
+      ['lj2',0,'Big_Swing','🌪️',3,'',{ab:'whirl',mul:{r:.15}},'Whirl_Wind reaches {15}% wider.',[{ab:'whirl',mul:{every:-.23}},'Spins 30% faster: Whirl_Wind hits 30% more often.']],   /* 0.12.791 (Kyle) */
+      ['lj3',0,'Thick_Flannel','🧥',5,'',{m:{armor:1}},'+{1} armor.',[{m:{stagRes:10}},'Staggers against him are 10% weaker.']],   /* 0.12.791 (Kyle) */
       ['lj4',1,'Hatchet_Leap','🦘',1,'',{unlock:'leap'},'Unlocks Hatchet_Leap (leaps onto a zombie and slams down).'],
       ['lj5',1,'Deep_Chop','🌲',3,'',{ab:'chop',add:{stun:.25}},'Ground_Chop stuns +{0.25}s longer.',[{ab:'chop',add:{after:.5}},'AFTERSHOCK: Ground_Chop\'s shockwave rolls through again 0.5s later for half damage.']],
       ['lj6',1,'Steady_Rhythm','🥁',3,'',{ab:'rhythm',add:{bonus:.1}},'Felling Blows hit +{10}% harder.'],
@@ -721,7 +721,7 @@ Object.assign(TREE7,{
       ['ar14',4,'Poison_Darts','☠️',3,'ar11',{ab:'blowgun',mul:{cd:-.08}},'Blow_Gun comes back {8}% sooner.',[{ab:'blowgun',add:{plague:1}},'Plague: when a dart-poisoned enemy dies, its poison jumps to the nearest one.']],
       ['ar15',4,'Bow_Strike','🥋',5,'',{m:{meleeDmg:4,kbRes:3}},'Bow strikes +{4}% damage and +{3}% knockback resistance.'],
       ['ar16',5,'Far_Sight','🔭',5,'',{ab:'pin',mul:{cd:-.05}},'Pinning_Shot comes back {5}% sooner.',[{ab:'pin',add:{range:40}},'Long shot: she pins from 120px further.']],
-      ['ar17',5,'Long_Darts','🎯',3,'ar14',{ab:'blowgun',add:{range:10}},'Blow_Gun reaches +{30}px further.'],
+      ['ar17',5,'Long_Darts','🎯',3,'ar14',{ab:'blowgun',add:{range:10}},'Blow_Gun reaches +{30}px further.',[{ab:'blowgun',add:{dart2:1}},'Deep darts: every dart puts on 2 poison stacks right away and is more likely to add extra ones.']],   /* 0.12.791 (Kyle) */
       ['ar18',5,'Calm_Breath','🌬️',5,'',{m:{enRegen:.25}},'+{0.25} energy a second.']],
     skills:[{at:10,opts:['ar_volley','ar_step','ar_mark']},{at:25,opts:['ar_heart','ar_spirit','ar_storm']}],ult:{at:30,opts:['ar_thousand','ar_dragon']},
     ups:{ar_volley:[['u_arv1','Long_Volley','🏹',5,{sk:'ar_volley',add:{T:.5}},'Volley rains +{0.5}s longer.',[{sk:'ar_volley',add:{slow:.3}},'Pinned in place: Volley slows everything under it 30%.']],['u_arv2','Bodkin_Points','🔩',3,{sk:'ar_volley',add:{hits:.15}},'Volley hits {15}% harder.']],
@@ -878,16 +878,16 @@ Object.assign(TREE7,{
       ['fl6',1,'Live_Wire','💣',3,'',{ab:'trip',mul:{cd:-.06}},'Proximity_Bomb comes back {6}% sooner.',[{ab:'trip',path:'bleed',add:{chance:.5}},'Rusty nails: every zombie the bomb hits bleeds.']],
       ['fl7',2,'Cozy_Camp','🔥',3,'fl4',{ab:'camp',add:{life:1}},'Set_Camp takes +{1} more hit before it goes out.',[{ab:'camp',add:{ward:1}},'Campfire: zombies near the fire are slowed 30%.']],
       ['fl8',2,'Quick_Aim','⚡',5,'',{ab:'aimed',mul:{cd:-.05}},'Aimed Shot comes back {5}% sooner.',[{ab:'aimed',add:{reset:1}},'Clean kill: an Aimed Shot kill resets it fully (was half).']],
-      ['fl9',2,'Elite','🎖️',5,'',{ab:'elite',add:{dodge:.01}},'Elite_Survivors +{1}% dodge.',[{ab:'elite',add:{r:15}},'Watch your six: the bonus reaches 15px further.']],
+      ['fl9',2,'Elite','🎖️',5,'',{ab:'elite',add:{palSpd:.05}},'Traveling_Companion attacks and reloads {5}% faster.',[{ab:'elite',add:{palCozy:1,palFace:2}},'Road buddies: she gets double the Campfire Cozy effect and +2 dice faces on her basic attacks.']],   /* 0.12.791 (Kyle) */
       ['fl10',3,'Big_Camp','🏕️',5,'fl7',{ab:'camp',mul:{radius:.06}},'Set_Camp reaches {6}% further.',[{ab:'camp',mul:{cd:-.15}},'Seasoned camper: Set_Camp comes back 15% sooner.']],
       ['fl11',3,'True_Grit','😤',1,'',{unlock:'grit'},'Unlocks True_Grit (he digs in: half damage and up close).'],
-      ['fl12',3,'Hunter','🦌',5,'',{m:{crit:2,acc:2}},'+{2}% crit and +{2} accuracy.'],
+      ['fl12',3,'Elite_Hunters','🦌',5,'',{ab:'elite',add:{ownAcc:2,palAcc:2}},'Flannel_Man and his Companion each get +{2} accuracy.',[{ab:'elite',add:{critBleed:1}},'Their basic ranged crits make the target bleed 100% of the damage dealt over 5s.']],   /* 0.12.791 (Kyle) */
       ['fl13',4,'Snap_Shot','🔭',3,'',{ab:'aimed',add:{cast:-.25}},'Aimed Shot aims {0.25}s faster.'],
       ['fl14',4,'Thick_Hide','🦬',3,'fl11',{ab:'grit',add:{dur:1}},'True_Grit lasts +{1}s.',[{ab:'grit',add:{endHeal:.1}},'Second wind: when True_Grit ends he heals 10%.']],
-      ['fl15',4,'Partner','🤝',5,'',{ab:'elite',add:{palHp:.05}},'His partner has +{5}% more life.'],
+      ['fl15',4,'Partner','🤝',5,'',{ab:'elite',add:{palHp:.05}},'His partner has +{5}% more life.',[{ab:'elite',add:{palDmg:.15,palCdr:.15}},'Partners in crime: she deals 15% more damage and her abilities come back 15% sooner.']],   /* 0.12.791 (Kyle) */
       ['fl16',5,'Coffee','☕',5,'',{m:{enRegen:.25}},'+{0.25} energy a second.'],
       ['fl17',5,'Hard_Man','💪',5,'fl14',{ab:'grit',mul:{cd:-.06}},'True_Grit comes back {6}% sooner.',[{ab:'grit',add:{move:.1}},'Charge: True_Grit gives +10% more move speed.']],
-      ['fl18',5,'Hollow_Points','💥',5,'',{ab:'_ranged',add:{flat:.5}},'Rifle rounds +{0.5} damage.']],
+      ['fl18',5,'Rifle_Upkeep','🧰',5,'',{ab:'_ranged',mul:{reload:-.03}},'His rifle reloads {3}% faster.',[{ab:'_ranged',add:{dex2:1}},'Well kept: the rifle\'s Dexterity damage bonus becomes +2 per 3 points (was +1).']]],   /* 0.12.791 (Kyle) */
     skills:[{at:10,opts:['fl_flare','fl_snare','fl_jerky']},{at:25,opts:['fl_double','fl_dug','fl_dog']}],ult:{at:30,opts:['fl_last','fl_crew']},
     ups:{fl_flare:[['u_flf1','Bright','🎆',5,{sk:'fl_flare',add:{T:1}},'Signal_Flare burns +{1}s longer.',[{sk:'fl_flare',add:{range:80}},'Flare gun: he lights them up from 80px further.']],['u_flf2','Painted','🎯',3,{sk:'fl_flare',add:{amp:.05}},'Signal_Flare +{5}% more damage taken.']],
       fl_snare:[['u_fls1','Long_Line','🪢',5,{sk:'fl_snare',add:{T:.5}},'Snare_Line holds +{0.5}s longer.',[{sk:'fl_snare',add:{stun:.3}},'Tangled: every snare tick holds them 0.3s longer.']],['u_fls2','Tight_Wire','🧵',3,{sk:'fl_snare',add:{r:6}},'Snare_Line +{6}px wider.']],
@@ -1446,7 +1446,7 @@ const CHAR={
   //   games all day and smokes a lot of weed (not a drinker). Plays sword-fight with his kids. Mixes jokey and sensible.
   jp:{name:'JP',role:'Sword & Board + Kar98',flatHp:0,stamina:8,hpPerStamina:7,armorPts:5.5,dodge:.05,kbRes:.35,
     melee:{dice:[3,3],every:1.25,reach:18,kb:18,hitAt:.15}   /* 0.12.341 (Kyle): sword 3d3 */,                    // sword: medium speed, low-medium damage
-    ranged:{dice:[2,8],flat:0,every:3.67,range:290,   /* 0.12.460 (Kyle): 3.25s between shots */   /* 0.12.394 (Kyle): Kar98 2d8+1 (the +1 is the everyone-gets-it basic bonus), a shot every 1.25s (was 2.25s) */clip:1,reload:3.7,pellets:1,quietReload:1,aimT:.25},   // 0.12.163 (Kyle): Kar98 1d8+4 with a 0.25s aim wind-up before the shot (was 4d4-2, no wind-up); 2.25s; he doesn't call out reloads
+    ranged:{dice:[2,8],flat:0,every:5,range:290,   /* 0.12.791 (Kyle): a rifle shot every 5s */   /* 0.12.460 (Kyle): 3.25s between shots */   /* 0.12.394 (Kyle): Kar98 2d8+1 (the +1 is the everyone-gets-it basic bonus), a shot every 1.25s (was 2.25s) */clip:1,reload:3.7,pellets:1,quietReload:1,aimT:.25},   // 0.12.163 (Kyle): Kar98 1d8+4 with a 0.25s aim wind-up before the shot (was 4d4-2, no wind-up); 2.25s; he doesn't call out reloads
     acc:20,walkPenalty:12,crit:.12,critMul:2,luck:18,xp:0,run:2,turn:.22,enMax:100,enRegen:4.6,
     blockCh:.2,   // 0.12.79 Sword & Board (built into his melee kit): 20% to BLOCK a hit outright with the homemade shield. Any unit with a shield gets blockCh.
     abilities:[
@@ -1475,12 +1475,12 @@ const CHAR={
     abilities:[{id:'flask',name:'Volatile_Flask',en:50,cd:13,pw:1.4,r:26},{id:'panacea',name:'Panacea_Mist',en:50,cd:23,heal:.12,r:60},{id:'brew',name:'Rapid_Brew',en:45,cd:34.5,boost:.3,dur:8},{id:'transmute',name:'Transmute',en:50,cd:28.5,under:.35,range:180,gold:[3,6],r:40,stun:1},{id:'catalyst',name:'Catalyst',passive:true,pcd:.2}]},
   flannel:{name:'Flannel_Man',role:'Crowbar + Rifle',flatHp:0,stamina:10,hpPerStamina:7,armorPts:6,dodge:.05,kbRes:.40,
     melee:{dice:[1,12],every:1.13,reach:20,kb:23,hitAt:.15},                 // crowbar: d12, swing every 1.5s, 20px reach, knockback 23/100
-    ranged:{dice:[1,8],flat:0,every:1.32,range:250,clip:1,reload:1.3,pellets:1},   /* bolt-action rifle: d8, 1.75s between shots (0.12.38: -0.25s), reloads after every shot */
+    ranged:{dice:[1,8],flat:0,every:5,range:250,clip:1,reload:1.3,pellets:1},   /* 0.12.791 (Kyle): a rifle shot every 5s */   /* bolt-action rifle: d8, 1.75s between shots (0.12.38: -0.25s), reloads after every shot */
     acc:18,walkPenalty:12,crit:.12,critMul:2,luck:21,xp:0,run:2,turn:.22,enMax:100,enRegen:4.6,
     // abilities (Kyle). Aimed Shot: skips the accuracy roll and lands in the MIDDLE box, +5% crit chance, crits hit 2.5x.
     //   Damage = the rifle's dice + every flat damage bonus, so it grows with future flat-damage items/effects.
     //   Cost: 40 energy (8s of base regen) and 14s cooldown: a big hit you see a few times a stage, leaving room for more abilities.
-    abilities:[{id:'aimed',name:'Aimed Shot',en:55,cd:11,cast:1.6,pierce:1,box:'mid',critAdd:.05,critMul:2.5},
+    abilities:[{id:'aimed',name:'Aimed Shot',en:75,cd:15,cast:3,pierce:1,box:'mid',critAdd:.05,critMul:2.5,dexPct:.75},   /* 0.12.791 (Kyle): 75 energy, 3s aim, 15s cooldown, always a headshot for rifle damage + 75% of his Dexterity (rounded down) */
       // Trip Bomb: 1s to crouch and set a nail bomb on a stake with a tripwire, a little ahead in his lane. It arms after 0.6s and
       //   blows the first time a ground enemy walks into the wire: CROSS-shaped area damage (36px each way along the lane, 2 lanes
       //   up and down across it; full in the middle, half at the ends), a hard shove away from the blast, and nails that make 50% of victims bleed. 30 energy, 20s cooldown, 1 out at a time.
@@ -1513,8 +1513,9 @@ const CHAR={
       //     Tripped before that: 2d4+2 and 2s back on the cooldown. Activated: 2d4+6.
       //   PLACE: 3s kneeling (no moving), put 5px (1.7) in front, active at once: 6d4+2, blast +20px wide (+-20) and +10px in the side lanes (+-8.3).
       //   Left behind off screen: what's left of the cooldown is halved.
-      {id:'trip',name:'Proximity_Bomb',en:55,cd:8,arm:0,trig:{w0:6.7,w1:3.3},blast:{w0:16.7,w1:6.7},
-        hurl:{min:100,max:150,h:42,dur:.95,cast:.8,dmg:[[2,4],6],w1:10},lob:{dist:33,h:7,dur:.55,roll:16.7,rollSpd:26,settle:.5,cast:.4,early:[[2,4],2],live:[[2,4],6],refund:2},
+      /* 0.12.791 (Kyle): no more PLACE. Blasts are about 50% bigger (to the nearest 5 screen px), and a fully activated UNDERHAND bomb gets the old PLACE damage and size (+50%). */
+      {id:'trip',name:'Proximity_Bomb',en:55,cd:8,arm:0,trig:{w0:6.7,w1:3.3},blast:{w0:25,w1:10},
+        hurl:{min:100,max:150,h:42,dur:.95,cast:.8,dmg:[[2,4],6],w1:15},lob:{dist:33,h:7,dur:.55,roll:16.7,rollSpd:26,settle:.5,cast:.4,early:[[2,4],2],live:[[6,4],2],liveBlast:{w0:30,w1:13.3},refund:2},
         place:{cast:2.4,off:1.7,dmg:[[6,4],2],w0:20,w1:8.3},kb:45,bleed:{chance:.5,dmg:12,dur:4},life:40}]},
 };
 /* 0.12.390 (Kyle): +1 damage on every hero's basic ranged and melee attack, +2 on the much slower ones (2s or more between attacks).
@@ -1642,8 +1643,8 @@ const ABIL_DESC={
   noscope:'No_Scope · 50 energy · 16.5s. The gamer in him: a hip-fired Kar98 flick that punches through up to 3 zombies in a line for 3d6 each, with +15% crit. Used when 2+ zombies line up in front of him, on one big one, or right after a Kar98 shot to finish off a lone zombie it would likely kill.',
   trash:'Trawl_Line · 50 energy · 13s. He drags a weighted net line across the lane in front of him: up to 6 zombies within 150px ahead take 2d4 and get dragged into a tight bunch on his lane about 40px in front of him, slowed 20% for 2s. All lined up for a No_Scope: it takes 3s off No_Scope\'s cooldown, and if that makes it ready he fires it right after. He uses it when 3+ zombies are ahead of him, or 2 that are spread out. While HIGH it comes back 25% sooner.',
   baked:'Wake_n_Bake · Passive. While HIGH: Trawl_Line comes back 25% sooner, +20% dodge, 20% less damage taken, +1 energy a second, +20% sword speed, and he leans 4 toward Slasher. Sober for 10s+: -6 accuracy and 10% slower moving and attacking. Sword & Board (built in): 20% to BLOCK a hit outright with the shield.',
-  aimed:'Aimed Shot · 55 energy · 11s · 1.6s cast with a laser sight. Never misses the head box, +5% crit, 2.5x crit damage, pierces. If the shot kills, what\'s left of its cooldown is halved.',
-  trip:'Proximity_Bomb · 55 energy · 8s. Goes off when a zombie comes within 40px in its lane (20px a lane up or down). OVERHAND: thrown 300-450px, blows on impact for 2d4+6. UNDERHAND: rolls 150px ahead and arms in 0.4s for 2d4+6 (2d4+2 if tripped early). PLACE: 2.4s kneeling, right in front, 6d4+2 and a wider blast. A bomb left behind off screen halves the rest of the cooldown.',
+  aimed:'Aimed Shot · 75 energy · 15s · 3s aim with a laser sight. Always a headshot for rifle damage + 75% of his Dexterity, +5% crit, 2.5x crit damage, pierces. If the shot kills, what\'s left of its cooldown is halved.',
+  trip:'Proximity_Bomb · 55 energy · 8s. Goes off when a zombie comes within 40px in its lane (20px a lane up or down). OVERHAND: thrown 300-450px, blows on impact for 2d4+6. UNDERHAND: rolls 150px ahead and arms in a moment for 6d4+2 and a wider blast (2d4+2 if tripped early). A bomb left behind off screen halves the rest of the cooldown.',
   grit:'True_Grit · 50 energy · 12s. For 8s he takes 50% less damage, moves 25% faster, and goes all in: his Calculated/Aggression and Shooter/Slasher sliders both jump to 10, so he wades in with the crowbar.',
   camp:'Set_Camp · 55 energy · 24s. Kneels for 1.45s and lights a fire in front of him. Allies within 400px get COZY while they stay close: +0.5 life and +0.5 energy a second, +10% melee attack speed and +10% move speed. The fire takes 5 hits on Flannel_Man or his companion before it goes out.',
   elite:'Elite_Survivors (passive) · his Traveling_Companion starts every stage beside him; while they\'re within 150px both get +10% dodge. He has Scavenger built in (searches wrecks for medkits, batteries and scrap). She throws bricks (never miss, 75% stun) and a Bottle_Distraction (34 energy, 16s): every zombie within 72px of where it lands walks to the noise for 1.8s (she aims it just behind the tightest knot of zombies).',
@@ -1792,7 +1793,7 @@ CHAR.chibi={name:'Tide_Warrior',role:'Sword + Ranged N/A',combo:1,flatHp:0,stami
 //   arrow's tip in his draw pose, at the moment of release in his Ranged animation (0.55s into a 0.8s draw). No reloading.
 CHAR.archer={name:'Yumi_Archer',role:'Bow Strike + Longbow',flatHp:0,stamina:14.5,hpPerStamina:7,armorPts:9.5,dodge:.04,kbRes:.25,
   melee:{dice:[1,10],flat:1,every:.86,reach:22,kb:18,hitAt:.2},   /* 0.12.495 (Kyle) balance: bow strike 1d10+1 (was 1d8) */
-  ranged:{dice:[2,6],flat:2,every:.91,range:280,   /* 0.12.499 (Kyle) balance: longbow 2d6+2 (0.12.496: 1d12+1, before that 1d10) */clip:0,reload:0,pellets:1,anim:.8,releaseAt:.55},
+  ranged:{dice:[2,6],flat:2,every:.91,range:280,acc:5,   /* 0.12.791 (Kyle): +5 accuracy on bow shots */   /* 0.12.499 (Kyle) balance: longbow 2d6+2 (0.12.496: 1d12+1, before that 1d10) */clip:0,reload:0,pellets:1,anim:.8,releaseAt:.55},
   acc:22,walkPenalty:15,crit:.12,critMul:2,luck:18,xp:0,run:2,turn:.25,enMax:100,enRegen:4.6,
   // One Nocked, Two in Hand (Kyle's name, with the archery spelling 'nocked'): his next 3 arrows come much faster (time between shots x0.3, quicker draw). 30 energy, 14s cooldown.
   abilities:[{id:'rapid',name:'One Nocked, Two in Hand',en:55,cd:5.5,shots:3,accPen:5,over:1},   // 0.12.63 (Kyle): 3 shots in 1s, 40 energy, 10s, can't crit; any crit she lands halves its remaining cooldown   // 0.12.23: 3 basic shots in 1.5s
@@ -2062,6 +2063,7 @@ CHAR.flannel_pal=(()=>{const C=CHAR.flannel,f=PAL_FRAC;return {name:'Traveling_C
    GRADES: see DICE + STAT DAMAGE below (0.12.572).
    PHYSICAL (weapons, bullets, arrows, blades, bombs, shrapnel, bleeds) scales off STR/DEX/FOC; MAGIC (fire, frost, lightning, poison, acid, holy, void, nature, ghosts) off INT. */
 const STATS6=['VIT','STR','DEX','FOC','INT','LCK','SPI','END'];   /* 0.12.677 (Kyle): Spirit added; 0.12.776: Endurance added (INT shows as Wisdom, SPI as Faith) */
+let SHEET_NOROLE=0;   /* 0.12.791: the Character Sheet sets this for a moment to see what his team roles add */
 const STAT_LBL={VIT:'VIT',STR:'STR',DEX:'DEX',FOC:'FOC',INT:'WIS',LCK:'LCK',SPI:'FTH',END:'END'},STAT_NAME6={VIT:'Vitality',STR:'Strength',DEX:'Dexterity',FOC:'Focus',INT:'Wisdom',LCK:'Luck',SPI:'Faith',END:'Endurance'};
 /* 0.12.776 (Kyle) starting Vitality re-done (rangers and casters lower; starting HP itself is unchanged) and Endurance added */
 const VIT_BASE={knight:7,lumberjack:6,robot:6,bub:6,broodbot:6,teeg:6,seekyle:6,cheez:6,chibi:6,eng:6,soldier:8,archer:10,falconer:7,jp:6,flannel:7,edward:6,shoshi:6,alchemist:6,druid:6,gambler:6,painter:6,cultist:6};   /* 0.12.782 (Kyle): nobody starts under 6 Vitality */   /* 0.12.777 (Kyle): max HP = starting life (5-15) + 10 per Vitality */
@@ -2915,7 +2917,7 @@ class Game{
         if(m.acc)h.acc+=m.acc;if(m.crit)h.crit+=m.crit/100;if(m.critMul)h.critMul+=m.critMul;if(m.dodge)h.dodge+=m.dodge/100;if(m.armor)h.armorPts+=m.armor;
         if(m.stamina){const add=m.stamina*((b.char&&b.char.hpPerStamina)||HP_PER_STAMINA);h.max+=add;}if(m.luck)h.luck+=m.luck;if(m.xp)h.xpBonus+=m.xp/100;
         if(m.kbRes)h.kbRes+=m.kbRes/100;if(m.enMax)h.enMaxB+=m.enMax;if(m.enRegen)h.enRegenB+=m.enRegen;if(m.lifesteal)h.lifesteal+=m.lifesteal/100;if(m.move)h.mvMul+=m.move/100;
-        if(m.meleeDmg)h.meleeDmg+=m.meleeDmg/100;if(m.rangedDmg)h.rangedDmg+=m.rangedDmg/100;if(m.meleeSpd)h.meleeSpd+=m.meleeSpd/100;if(m.rangedSpd)h.rangedSpd+=m.rangedSpd/100;if(m.kb)h.kbAdd+=m.kb;if(m.cdr)h.cdr=Math.min(.5,(h.cdr||0)+m.cdr/100);}
+        if(m.meleeDmg)h.meleeDmg+=m.meleeDmg/100;if(m.rangedDmg)h.rangedDmg+=m.rangedDmg/100;if(m.meleeSpd)h.meleeSpd+=m.meleeSpd/100;if(m.rangedSpd)h.rangedSpd+=m.rangedSpd/100;if(m.kb)h.kbAdd+=m.kb;if(m.stagRes)h.stagRes=(h.stagRes||0)+m.stagRes/100;if(m.mendStaff)h.mendStaff=1;if(m.cdr)h.cdr=Math.min(.5,(h.cdr||0)+m.cdr/100);}
       {const H=this.slot&&this.slot.heroes&&this.slot.heroes[h.key];const P=(H&&H.pts)||{};   /* level-up stat points (chosen at camp) */
         {const tl=talPicks(H);h.ults=tl.filter(x=>x.startsWith('ul:')).map(x=>{const n=treeNode(H.tk,x.slice(3));const q=n&&n.parts.find(q=>q.ult||q.abil);return q&&(q.ult?Object.assign({cd:(q.ult.o&&q.ult.o.cd)||50,en:0,ult:1},q.ult):q.abil);}).filter(Boolean);h.pas=new Set(tl.filter(x=>x.startsWith('pa:')).map(x=>x.slice(3)));h.fx6={};const m={};let hpP=0,dmP=0;h.healBonus=0;h.revBonus=0;h.cap={};
           personaOf(h);h.moods=h.moods.filter(q=>q.name!=='module');if(H&&TREE7[h.key]&&H.treeV===9)t7Recalc(this,h,H,m);   /* 0.12.657 behavior modules re-applied fresh each recalc */
@@ -2935,9 +2937,9 @@ class Game{
           if(m.acc)h.acc+=m.acc;if(m.crit)h.crit+=m.crit/100;if(m.dodge)h.dodge+=m.dodge/100;if(m.armor)h.armorPts+=m.armor;if(m.luck)h.luck+=m.luck;
           if(m.kbRes)h.kbRes+=m.kbRes/100;if(m.enMax)h.enMaxB+=m.enMax;if(m.enRegen)h.enRegenB+=m.enRegen;if(m.move)h.mvMul+=m.move/100;
           if(m.meleeDmg)h.meleeDmg+=m.meleeDmg/100;if(m.rangedDmg)h.rangedDmg+=m.rangedDmg/100;if(m.lifesteal)h.lifesteal+=m.lifesteal/100;if(m.critMul)h.critMul+=m.critMul/100;if(m.xp)h.xpBonus+=m.xp/100;   /* 0.12.287 these talent stats now apply */
-          if(m.meleeSpd)h.meleeSpd+=m.meleeSpd/100;if(m.rangedSpd)h.rangedSpd+=m.rangedSpd/100;if(m.kb)h.kbAdd+=m.kb;if(m.cdr)h.cdr=Math.min(.5,(h.cdr||0)+m.cdr/100);}   /* 0.12.106 talents */
+          if(m.meleeSpd)h.meleeSpd+=m.meleeSpd/100;if(m.rangedSpd)h.rangedSpd+=m.rangedSpd/100;if(m.kb)h.kbAdd+=m.kb;if(m.stagRes)h.stagRes=(h.stagRes||0)+m.stagRes/100;if(m.mendStaff)h.mendStaff=1;if(m.cdr)h.cdr=Math.min(.5,(h.cdr||0)+m.cdr/100);}   /* 0.12.106 talents */
           if(h.pet&&this.run&&!this.demo){const R=teamRoles(this.run.team);if(R.handler){h.meleeSpd*=1+R.handler.t.pet/100;h.rangedSpd=(h.rangedSpd||1)*(1+R.handler.t.pet/100);}}   /* 0.12.684 Handler: pets attack faster */
-          if(!h.pet&&this.run&&!this.demo){const R=teamRoles(this.run.team);this.roles=R;const my=rolesOf(h.key),has=r=>my.includes(r)&&R[r]?R[r].t:null;   /* 0.12.684 (Kyle) roles: team part for everyone, the rest only for heroes with the role */
+          if(!h.pet&&this.run&&!this.demo){const R=SHEET_NOROLE?{}:teamRoles(this.run.team);this.roles=R;const my=rolesOf(h.key),has=r=>my.includes(r)&&R[r]?R[r].t:null;   /* 0.12.684 (Kyle) roles: team part for everyone, the rest only for heroes with the role */
             h.roleDefDR=0;h.roleLs=0;h.stag4=0;h.rageOn=0;h.roleRange=1;h.buffMul=1;h.roleHealIn=0;h.medHeal=0;h.medRev=0;h.alarmSp=0;h.remoteAlarm=0;h.mCritMul=0;h.famHeal=0;h.survPt=0;h.survBurst=0;h.exMul=0;h.mechRep=1;h.demoR=0;
             if(R.defender){h.armorPts+=R.defender.t.armor;const t=has('defender');if(t)h.roleDefDR=t.dr/100;}
             if(R.bruiser){h.roleDmg=R.bruiser.t.atk;const t=has('bruiser');if(t){h.roleLs=t.ls/100;h.stag4=1;}}
@@ -2962,14 +2964,15 @@ class Game{
            every point he gains from there adds the full amount. Per-3 bonuses count off his total (12 -> 15 is the next +1). */
         const T=n=>Math.max(0,SS.tot[n]||0),Tb=n=>Math.max(0,B[STATS6.indexOf(n)]||0),dl=n=>T(n)-Tb(n),d3=n=>Math.floor(T(n)/3)-Math.floor(Tb(n)/3),T3=n=>Math.floor(T(n)/3);   /* 0.12.786 (Kyle): bonuses that start from nothing (resists, cooldowns, healing, knockback, crit damage, hit chance) count his whole stat */
         {const C0=CHAR[h.key]||{};const old=(C0.flatHp||0)+(C0.stamina||0)*(C0.hpPerStamina||7);if(LIFE_BASE[h.key]!=null&&old>0)h.max*=(LIFE_BASE[h.key]+10*T('VIT'))/old;else h.max+=10*dl('VIT');}h.spiRegen=.25*T('VIT');h.healIn=1+.0075*T('VIT');
-        h.endRes=Math.max(0,Math.min(.75,.0015*T('END')));h.kbRes=Math.min(.95,(h.kbRes||0)+h.endRes);h.armEff=1+.0015*T3('END');
-        h.kbOut=1+.0035*T('STR');h.stagOut=1+.0035*T('STR');h.pCritMulM=.03*T3('STR');
-        h.meleeSpd*=1+.005*dl('DEX');h.rangedSpd*=1+.005*dl('DEX');h.mvMul+=.005*dl('DEX');h.pCrit=.005*T3('DEX');h.pCritMulR=.03*T3('DEX');h.pCritMul=0;h.dexGain=dl('DEX');
-        h.acc+=2*d3('FOC');   /* accuracy: his starting accuracy already counts his starting Focus */h.enRegenB+=.05*dl('FOC')+.07*dl('SPI');h.cdr=Math.max(0,Math.min(.5,(h.cdr||0)+.0025*T('FOC')));h.focHit=.005*T3('FOC');
-        h.enMaxB+=3*dl('INT');h.mCritMul=(h.mCritMul||0)+.03*T3('INT');   /* 0.12.790 fix: keep the Arcane role's crit damage */h.mCrit=.005*T3('INT')+(this.roles&&this.roles.arcane&&!h.pet&&rolesOf(h.key).includes('arcane')?this.roles.arcane.t.cr/100:0);
-        h.ailRes=Math.max(0,Math.min(.4,.015*T3('SPI')));h.ailShort=0;h.healOut=1+.01*T('SPI');h.revSpi=Math.max(0,.01*T('SPI'));h.revSpd=1;
+        h.endRes=Math.max(0,Math.min(.75,.005*T('END')));h.kbRes=Math.min(.95,(h.kbRes||0)+h.endRes);h.armEff=1+.01*T3('END');   /* 0.12.791 (Kyle) stat buffs */
+        h.kbOut=1+.005*T('STR');h.stagOut=1+.005*T('STR');h.pCritMulM=.03*T3('STR');
+        h.meleeSpd*=1+.005*dl('DEX');h.rangedSpd*=1+.005*dl('DEX');h.mvMul+=.005*dl('DEX');h.pCrit=.01*T3('DEX');h.pCritMulR=.03*T3('DEX');h.pCritMul=0;h.dexGain=dl('DEX');
+        h.acc+=2*d3('FOC');   /* accuracy: his starting accuracy already counts his starting Focus */h.enRegenB+=.05*dl('FOC')+.07*dl('SPI');h.cdr=Math.max(0,Math.min(.5,(h.cdr||0)+.005*T('FOC')));h.focHit=.005*T3('FOC');
+        h.enMaxB+=3*dl('INT');h.mCritMul=(h.mCritMul||0)+.03*T3('INT');   /* 0.12.790 fix: keep the Arcane role's crit damage */h.mCrit=.01*T3('INT')+(this.roles&&this.roles.arcane&&!h.pet&&rolesOf(h.key).includes('arcane')?this.roles.arcane.t.cr/100:0);
+        h.ailRes=Math.max(0,Math.min(.4,.03*T3('SPI')));h.ailShort=0;h.healOut=1+.015*T('SPI');h.revSpi=Math.max(0,.015*T('SPI'));h.revSpd=1;
         h.luck+=2.5*d(5);
-        {const DG=heroDmgG(h.key);const BO={};STATS6.forEach((n,i)=>BO[n]=B[i]);h.fl6={melee:statFlat(BO,DG.m,false)+d3('STR'),ranged:(DG.rM?statFlat(BO,DG.r,true)+d3('INT'):statFlat(BO,DG.r,false)+d3('DEX')),abil:statFlat(BO,DG.a,false)+d3('STR'),magic:statFlat(BO,DG.dt==='m'?DG.a:'C',true)+d3('INT')};}h.abMagic=heroDmgG(h.key).dt==='m';}
+        {const ELa=((h.base.char&&h.base.char.abilities)||[]).find(a=>a.id==='elite');if(ELa){if(ELa.ownAcc)h.acc+=ELa.ownAcc;if(ELa.critBleed)h.critBleedR=1;}}   /* 0.12.791 Elite_Hunters */
+        {const DG=heroDmgG(h.key);const BO={};STATS6.forEach((n,i)=>BO[n]=B[i]);h.fl6={melee:statFlat(BO,DG.m,false)+d3('STR'),ranged:(DG.rM?statFlat(BO,DG.r,true)+d3('INT'):statFlat(BO,DG.r,false)+d3('DEX')+((h.base.char.ranged&&h.base.char.ranged.dex2)?T3('DEX'):0)),abil:statFlat(BO,DG.a,false)+d3('STR'),magic:statFlat(BO,DG.dt==='m'?DG.a:'C',true)+d3('INT')};}h.abMagic=heroDmgG(h.key).dt==='m';}
       else if(h.pet&&!(h.kbRes>0))h.kbRes=Math.min(.95,KB_PER_VIT*statEff((h.base&&h.base.stamina)||5));   /* pets: knockback resist from their own toughness */
       if(h.hp!=null)h.hp=Math.min(h.max,pct*h.max);}
   }
@@ -3072,8 +3075,8 @@ class Game{
       if(o&&o.base&&o.key){const nk=Object.keys(opt).length,mg=!(src!==o)&&(opt.magic||(o.abMagic&&nk>0)||opt.blast),dx=(o.focHit||0);   /* 0.12.774 (Kyle): Focus is the hit stat for swings and magic, +1% per 3 points over 6 */
         const land=mg?Math.min(.95,.65+dx):Math.min(.97,.72+dx);
         if(this.rng()>land){if(!opt.quiet&&this.rng()<.5)this.text(e.x,(e.y||e.gy||this.G)-30,'miss','#9aa');this.failAct(src);return 0;}}}
-    let crit=false;if(src&&((src.sureCrit&&opt.ranged)||(src.sureAny&&!opt.dot))&&!opt.nocrit){if(src.sureCrit&&opt.ranged)src.sureCrit=0;else src.sureAny=0;amt*=(opt.critMul||src.critMul||1.75);crit=true;}   /* 0.12.565 Kneecapper: a sure crit */
-    else if(src&&!opt.nocrit&&this.rng()<src.crit+((opt.magic||(src.abMagic&&!opt.ranged&&Object.keys(opt).length>0))?src.mCrit||0:(src.pCrit||0))+(opt.critAdd||0)+.01*(src.inevN||0)+(src.laughT>0?.05:0)+((src.pet||src.dog)&&src.owner&&src.owner.petCrit||0)){amt*=(opt.critMul||src.critMul||1.75)+((opt.magic||(src.abMagic&&!opt.ranged&&Object.keys(opt).length>0))?src.mCritMul||0:(opt.ranged?src.pCritMulR||0:src.pCritMulM||0));crit=true;   /* 0.12.774: DEX feeds physical crits, INT magic ones */if(src.raT>0&&src.key==='archer')src.raT*=.5;   /* One Nocked passive: any crit halves its remaining cooldown */if(src.inevN){src.luck-=2*src.inevN*(hasPerk(src,'superlucky')?2:1);src.inevN=0;}
+    let crit=false;if(src&&((src.sureCrit&&opt.ranged)||(src.sureAny&&!opt.dot))&&!opt.nocrit){if(src.sureCrit&&opt.ranged)src.sureCrit=0;else src.sureAny=0;amt*=(opt.critMul||src.critMul||1.75);crit=true;this._hc=1;}   /* 0.12.565 Kneecapper: a sure crit */
+    else if(src&&!opt.nocrit&&this.rng()<src.crit+((opt.magic||(src.abMagic&&!opt.ranged&&Object.keys(opt).length>0))?src.mCrit||0:(src.pCrit||0))+(opt.critAdd||0)+.01*(src.inevN||0)+(src.laughT>0?.05:0)+((src.pet||src.dog)&&src.owner&&src.owner.petCrit||0)){amt*=(opt.critMul||src.critMul||1.75)+((opt.magic||(src.abMagic&&!opt.ranged&&Object.keys(opt).length>0))?src.mCritMul||0:(opt.ranged?src.pCritMulR||0:src.pCritMulM||0));crit=true;this._hc=1;   /* 0.12.774: DEX feeds physical crits, INT magic ones */if(src.raT>0&&src.key==='archer')src.raT*=.5;   /* One Nocked passive: any crit halves its remaining cooldown */if(src.inevN){src.luck-=2*src.inevN*(hasPerk(src,'superlucky')?2:1);src.inevN=0;}
       const HR=!opt.fromTent&&src.base&&src.base.char&&(src.base.char.abilities||[]).find(a=>a.id==='herald');if(HR){src.critRegenT=HR.critT;for(const T of this.tentacles||[])T.heraldT=HR.critT;}}   // Herald: his crits (not his tentacles') feed him and every tentacle he has out   // Herald: crits feed energy
     if(src&&src.base&&!this.demo){   /* 0.12.396 proc talents (Deep Wounds, Flurry, Ruthlessness, Clearcasting) */
       if(crit){if(src.pBleed>0&&!opt.dw){e.dwD=(e.dwD||0)+amt*src.pBleed/100;e.dwT=3;e.dwSrc=src;}if(src.pFlurry>0&&!(src.flurT>0)){src.flurT=3;tbuff(src,{sp:src.pFlurry/100},3);}if(src.pCritEn>0)src.en=Math.min(src.enMax||100,(src.en||0)+src.pCritEn);}
@@ -3522,7 +3525,7 @@ class Game{
     const poise=(u.poiseMul||1)*(hero?(u.pet?.3:.3*(1+(u.endRes||0))):u.boss?1.4:u.bossForm?.9:((u.E&&u.E.poise)||.35));
     const once=u.stagN!=null&&u.stagN===((this.st&&this.st.n)||0)?.5:1;   /* 0.12.652 (Kyle): once staggered, it builds 50% slower (for the rest of the stage) */
     u.stag=(u.stag||0)+amt*w*once/(mx*poise*2);   /* 0.12.652 (Kyle): thresholds twice as big */u.stagLast=this.t;if(u.stag<1)return;u.stag=0;u.stagImm=this.t+2;u.stagN=(this.st&&this.st.n)||0;const d=u.boss?.25:.5;
-    if(hero){const d2=d*(1-(u.endRes||0));u.pauseT=Math.max(u.pauseT||0,d2);u.mT=0;u.rT=0;u.stagT=this.t+d2;this.text(u.pet?u.x:this.heroX(u),(u.gy||this.G)-58,'STAGGERED','#ffb060');}
+    if(hero){const d2=d*(1-(u.endRes||0))*(1-(u.stagRes||0));u.pauseT=Math.max(u.pauseT||0,d2);u.mT=0;u.rT=0;u.stagT=this.t+d2;this.text(u.pet?u.x:this.heroX(u),(u.gy||this.G)-58,'STAGGERED','#ffb060');}
     else{const so=this._stagSrc&&(this._stagSrc.stagOut||(this._stagSrc.owner&&this._stagSrc.owner.stagOut))||1;u.stun=Math.max(u.stun||0,d*so);this.text(u.x,(u.y||this.G)-38,'STAGGER','#ffe060');}
     this.pfx({s:'status',st:'stun',src:u,x:u.pet||!hero?u.x:this.heroX(u),life:d,c:'#ffb060'});}
   rhythmTick(h,RY){h.rhyN=(this.t-(h.rhyT==null?-99:h.rhyT)<=RY.window)?(h.rhyN||0)+1:1;h.rhyT=this.t;if(h.rhyN>=RY.n){h.rhyN=0;return 1;}return 0;}
@@ -4704,7 +4707,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         if(T.rollLeft>0){const Lb=A.lob,v=Lb.rollSpd*Math.max(.3,T.rollLeft/T.roll0);const s=Math.min(T.rollLeft,v*dt);T.x+=s;T.rollLeft-=s;T.spin=(T.spin||0)+s*.6;
           if(T.rollLeft<=.05){T.rollLeft=0;T.settleT=0;}}
         if(T.how==='toss'&&!T.live){if(near()){T.early=1;if(T.owner&&T.owner.tbT>0)T.owner.tbT=Math.max(0,T.owner.tbT-A.lob.refund);this.tripBoom(T);continue;}   /* tripped before it truly activated: 2d4+2, 2s back on the cooldown */
-          if(!(T.rollLeft>0)){T.settleT=(T.settleT||0)+dt;if(T.settleT>=A.lob.settle){T.live=1;T.dice=A.lob.live[0];T.flat=A.lob.live[1];this.fx.push({k:'ring',x:T.x,y:T.gy-3,t:0,r:6,c:'#ff4030'});}}continue;}   /* truly activated: 2d4+6 */if(T.x<-6&&!T.done){T.done=1;if(T.owner&&T.owner.tbT>0)T.owner.tbT*=.5;continue;}   /* 0.12.59 (Kyle): left behind off screen: cooldown halved */
+          if(!(T.rollLeft>0)){T.settleT=(T.settleT||0)+dt;if(T.settleT>=A.lob.settle){T.live=1;T.dice=A.lob.live[0];T.flat=A.lob.live[1];if(A.lob.liveBlast)T.blast={w0:A.lob.liveBlast.w0,w1:A.lob.liveBlast.w1};this.fx.push({k:'ring',x:T.x,y:T.gy-3,t:0,r:6,c:'#ff4030'});}}continue;}   /* truly activated: 2d4+6 */if(T.x<-6&&!T.done){T.done=1;if(T.owner&&T.owner.tbT>0)T.owner.tbT*=.5;continue;}   /* 0.12.59 (Kyle): left behind off screen: cooldown halved */
         if(T.t>A.life){T.done=1;continue;}
         if(near())this.tripBoom(T);}
       this.traps=this.traps.filter(T=>!T.done);}
@@ -4742,12 +4745,12 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
               ok=xb>=e.x-w2&&xa<=e.x+w2&&hb2>=lift&&ha<=lift+hbT.h*sc;}
             if(ok)p.headNow=isHead(e,Math.max(lift,Math.min(p.h,lift+hbT.h*sc))-lift);}
           if(!ok)continue;
-          p.hit.add(e);const big=BIGP[p.kind]||0;if(p.src&&p.src.key==='broodbot'&&!p.opt.onHit&&!p.weldDone){const _R=p.src.base&&p.src.base.char&&p.src.base.char.ranged;if(_R&&_R.weld&&(this.sbots||[]).some(b=>!b.gone&&b.src===p.src&&Math.abs(b.x-e.x)<10)){p.dmg*=1+_R.weld;p.weldDone=1;}}   /* 0.12.712 Hot_Rivets full bonus */const _dl=p.opt.onHit?p.opt.onHit(e,p.dmg,0):this.hitEnemy(e,p.dmg,p.src,{ranged:1,kb:big,critAdd:p.critAdd,critMul:p.critMul,head:!!p.headNow&&!e.fly&&!e.boss,sure:p.sure,nocrit:p.nocrit,fr:p.opt&&p.opt.fr});p.headNow=false;if(_dl>0&&p.src&&p.src.key==='edward'&&!e.dead){const _R=p.src.base&&p.src.base.char&&p.src.base.char.ranged;if(_R&&_R.pin){p.src.nailP=(p.src.nailP||0)+1;if(p.src.nailP%5===0&&!e.boss&&!e.bossForm){e.stun=Math.max(e.stun||0,1);this.text(e.x,(e.gy||this.G)-30,'PINNED','#c8ccd4');}}}   /* 0.12.714 Nail_It full bonus */if(_dl>0&&p.kind==='bullet'&&p.src&&p.src.key==='teeg'){this.robHit(p.src,e);const _R=p.src.base&&p.src.base.char&&p.src.base.char.ranged;if(e.dead&&_R&&_R.killReload&&_R.clip>0&&p.src.ammo!=null){p.src.ammo=Math.min(_R.clip,p.src.ammo+3);this.text(this.heroX(p.src),(p.src.gy||this.G)-40,'+3','#e8b04a');}}   /* 0.12.711 Slick_Reload full bonus */if(_dl>0&&p.kind==='bullet'&&p.src&&p.src.key==='soldier'&&e.dead){const _R=p.src.base&&p.src.base.char&&p.src.base.char.ranged;if(_R&&_R.killReload&&_R.clip>0&&p.src.ammo!=null){p.src.ammo=Math.min(_R.clip,p.src.ammo+2);this.text(this.heroX(p.src),(p.src.gy||this.G)-40,'+2','#e8b04a');}}   /* 0.12.732 Big_Mag full bonus */
+          p.hit.add(e);const big=BIGP[p.kind]||0;if(p.src&&p.src.key==='broodbot'&&!p.opt.onHit&&!p.weldDone){const _R=p.src.base&&p.src.base.char&&p.src.base.char.ranged;if(_R&&_R.weld&&(this.sbots||[]).some(b=>!b.gone&&b.src===p.src&&Math.abs(b.x-e.x)<10)){p.dmg*=1+_R.weld;p.weldDone=1;}}   /* 0.12.712 Hot_Rivets full bonus */this._hc=0;const _dl=p.opt.onHit?p.opt.onHit(e,p.dmg,0):this.hitEnemy(e,p.dmg,p.src,{ranged:1,kb:big,critAdd:p.critAdd,critMul:p.critMul,head:!!p.headNow&&!e.fly&&!e.boss,sure:p.sure,nocrit:p.nocrit,fr:p.opt&&p.opt.fr});p.headNow=false;if(_dl>0&&this._hc&&p.basicR&&p.src&&p.src.critBleedR&&!e.dead)this.addBleed(e,_dl,5);   /* 0.12.791 Elite_Hunters full points: basic ranged crits bleed 100% over 5s */if(_dl>0&&p.src&&p.src.key==='edward'&&!e.dead){const _R=p.src.base&&p.src.base.char&&p.src.base.char.ranged;if(_R&&_R.pin){p.src.nailP=(p.src.nailP||0)+1;if(p.src.nailP%5===0&&!e.boss&&!e.bossForm){e.stun=Math.max(e.stun||0,1);this.text(e.x,(e.gy||this.G)-30,'PINNED','#c8ccd4');}}}   /* 0.12.714 Nail_It full bonus */if(_dl>0&&p.kind==='bullet'&&p.src&&p.src.key==='teeg'){this.robHit(p.src,e);const _R=p.src.base&&p.src.base.char&&p.src.base.char.ranged;if(e.dead&&_R&&_R.killReload&&_R.clip>0&&p.src.ammo!=null){p.src.ammo=Math.min(_R.clip,p.src.ammo+3);this.text(this.heroX(p.src),(p.src.gy||this.G)-40,'+3','#e8b04a');}}   /* 0.12.711 Slick_Reload full bonus */if(_dl>0&&p.kind==='bullet'&&p.src&&p.src.key==='soldier'&&e.dead){const _R=p.src.base&&p.src.base.char&&p.src.base.char.ranged;if(_R&&_R.killReload&&_R.clip>0&&p.src.ammo!=null){p.src.ammo=Math.min(_R.clip,p.src.ammo+2);this.text(this.heroX(p.src),(p.src.gy||this.G)-40,'+2','#e8b04a');}}   /* 0.12.732 Big_Mag full bonus */
           if(p.blaze){const RY=p.blaze;if(!p.blazeTxt){p.blazeTxt=1;this.text(e.x,(e.y||this.G)-34,'BLAZING ARROW!','#ff9a30');}if(!e.dead){this.addBleed(e,p.dmg*RY.burn,3);this.pfx({s:'status',st:'burn',src:e,x:e.x,life:3,c:'#ff9a30'});}this.pfx({s:'flash',x:e.x,y:(e.gy!=null?e.gy:this.G)-12,life:.2,c:'#ff9a30'});}   /* 0.12.561 Feller's_Rhythm blazing arrow: burns everything it passes through */
           if(p.opt&&p.opt.ram&&!p.ramDone)this.boltRam(p,e);
           if(p.aimedBy&&e.dead&&p.aimedBy.abT>0){p.aimedBy.abT*=p.aimedReset?0:.5;p.aimedBy=null;}   /* 0.12.735 Clean kill full bonus resets it */   /* 0.12.63 (Kyle): an Aimed Shot kill halves what's left of its cooldown */
           if(p.blowBy&&isUndead(e)&&p.blowBy.bgT>0){p.blowBy.bgT*=.5;p.blowBy=null;}   /* Blow_Gun into a poison-immune target: remaining cooldown halved */
-          if(p.poison&&!e.dead){let n=1;for(const ch of p.poison)if(this.rng()<ch)n++;this.addPoison(e,n);if(p.plague)e.plague=1;}
+          if(p.poison&&!e.dead){let n=p.dart2?2:1;for(const ch of p.poison)if(this.rng()<ch+(p.dart2?.15:0))n++;   /* 0.12.791 Long_Darts full points */this.addPoison(e,n);if(p.plague)e.plague=1;}
           if(p.kind==='kunai'&&!e.dead&&this.rng()<.5)this.addPoison(e,1);   /* 0.12.63 (Kyle): kunai have a 50% chance to add/refresh a poison stack */
           if(p.stunCh&&!e.dead&&this.rng()<p.stunCh){e.stun=Math.max(e.stun||0,p.stunT*(e.boss?.3:1));this.text(e.x,e.y-(e.fly?20:48),'STUNNED','#ffffff');}
           this.fx.push({k:'spark',x:p.x,y:p.y,t:0,c:PCOL[p.kind]||'#fff'});
@@ -4831,8 +4834,8 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     if(h.laughT>0)h.laughT-=dt;
     this.gactStep(h,dt);
     if(h.hearthC){h._hcAcc=(h._hcAcc||0)+dt;while(h._hcAcc>=.5){h._hcAcc-=.5;this.healHero(h,.25,true,h);h.en=Math.min(h.enMax||100,(h.en||0)+.25);}}
-    if(h.cozyT>0){h.cozyT-=dt;h._cozyAcc=(h._cozyAcc||0)+dt;while(h._cozyAcc>=.5){h._cozyAcc-=.5;this.healHero(h,.25,true,h);h.en=Math.min(h.enMax||100,(h.en||0)+.25);}}
-    h.mT=(h.mT||0)+dt*h.meleeSpd*spdB*(1+(h.zoneB||0)+(h.gHasteT>0?.25:0)+(h.hdT>0?.15:0))*(h.cozyT>0?1+COZY.melee:1)*(h.hearthC?1+COZY.melee:1)*(h.key==='jp'?(h.highT>0?1.2:(h.soberT||0)>10?.9:1):1)*(h.hunger>0?1-HUNGER.spd[h.hunger]:1);h.rT=(h.rT||0)+dt*h.rangedSpd*spdB*(h.hunger>0?1-HUNGER.spd[h.hunger]:1)*(h.ammoBuffT>0?1.15:1)*(h.strapT>0?1+(h.strapSpd||.25):1)*(1+(h.zoneB||0)+(h.gHasteT>0?.25:0)+(h.hdT>0?.15:0));if(h.animM>0)h.animM-=dt;if(h.animR>0)h.animR-=dt;
+    if(h.cozyT>0){h.cozyT-=dt;h._cozyAcc=(h._cozyAcc||0)+dt;const cz=h.cozy2?2:1;while(h._cozyAcc>=.5){h._cozyAcc-=.5;this.healHero(h,.25*cz,true,h);h.en=Math.min(h.enMax||100,(h.en||0)+.25*cz);}}
+    h.mT=(h.mT||0)+dt*h.meleeSpd*spdB*(1+(h.zoneB||0)+(h.gHasteT>0?.25:0)+(h.hdT>0?.15:0))*(h.cozyT>0?1+COZY.melee*(h.cozy2?2:1):1)*(h.hearthC?1+COZY.melee:1)*(h.key==='jp'?(h.highT>0?1.2:(h.soberT||0)>10?.9:1):1)*(h.hunger>0?1-HUNGER.spd[h.hunger]:1);h.rT=(h.rT||0)+dt*h.rangedSpd*spdB*(h.hunger>0?1-HUNGER.spd[h.hunger]:1)*(h.ammoBuffT>0?1.15:1)*(h.strapT>0?1+(h.strapSpd||.25):1)*(1+(h.zoneB||0)+(h.gHasteT>0?.25:0)+(h.hdT>0?.15:0));if(h.animM>0)h.animM-=dt;if(h.animR>0)h.animR-=dt;
     if(h.ammo==null)h.ammo=C.ranged?(C.ranged.clip||Infinity):0;   // clip 0 = never reloads
     if(C.ranged&&h.ammo<=0&&C.ranged.clip>0){if(!h.reloadT&&C.ranged.reload>=1.5&&!C.ranged.quietReload)Comms.onReload(this,h);h.reloadT=(h.reloadT||0)+dt*h.rangedSpd*spdB*(h.key==='soldier'&&h.hp<h.max*.5?1.25:1)*(h.crateT>0?1.5:1)*(h.strapT>0?1+(h.strapRel||.3):1)*(1+(h.zoneB||0));   /* 0.12.200 Ammo_Drop: 50% faster reloads near the crate */if(h.reloadT>=(h.key==='soldier'&&h.clipStk>0?3.5:C.ranged.reload)){if(h.key==='soldier'&&h.clipStk>0){h.clipStk--;this.text(this.heroX(h),(h.gy||this.G)-40,'SPARE MAG','#ffd27a');}h.reloadT=0;h.ammo=C.ranged.clip;}}
     if(h.key==='soldier'){h.clipCT=(h.clipCT||0)+dt;if(h.clipCT>=15){h.clipCT=0;if((h.clipStk||0)<2)h.clipStk=(h.clipStk||0)+1;}}   /* 0.12.202 (Kyle) Battle_Hardened: a spare mag every 15s (max 2); a reload with one takes 3.5s instead of 7s */
@@ -5451,8 +5454,8 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       const aggr=trait(h,'aggr'),plan=trait(h,'plan'),wantQuick=near1<45||(h.hp/h.max<.5)||aggr>.65;
       if(best&&best.sc>=2&&(wantQuick||near1<70||Math.random()<.5)){const cx=live.filter(o=>Math.abs(o.x-best.e.x)<16).reduce((s,o)=>s+o.x,0)/Math.max(1,best.n);h.tossing={t:0,T:H.cast,kind:'throw',tx:cx-4,gy:best.e.gy!=null?best.e.gy:gy0};return;}
       if(inLane.length&&near1>=18){h.tossing={t:0,T:TB.lob.cast,kind:'toss',gy:gy0};return;}
-      if(near1>70&&near1<260&&!wantQuick&&Math.random()<.35+.4*(1-aggr)+.2*plan){h.setting={t:0,T:TB.place.cast};return;}
-      if(!live.length&&this._clear&&Math.random()<dt*.25){if(Math.random()<.5)h.setting={t:0,T:TB.place.cast};else h.tossing={t:0,T:TB.lob.cast,kind:'toss',gy:gy0};return;}}
+      if(near1>70&&near1<260&&!wantQuick&&Math.random()<.35+.4*(1-aggr)+.2*plan){h.tossing={t:0,T:TB.lob.cast,kind:'toss',gy:gy0};return;}
+      if(!live.length&&this._clear&&Math.random()<dt*.25){h.tossing={t:0,T:TB.lob.cast,kind:'toss',gy:gy0};return;}}
     // Aimed Shot has a 2s cast: he stands still with a laser on the target, then fires. A foe in crowbar reach breaks the cast
     //   (no energy spent, the cooldown doesn't start). If the target dies mid-cast he swings the laser to the next one in range.
     if(h.cast){const K=h.cast;
@@ -5461,7 +5464,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         K.t+=dt;h.pauseT=Math.max(h.pauseT||0,.1);
         if(K.t>=K.T){h.cast=null;if(!spendEnergy(h,AB.en,AB))return;
           h.abT=AB.cd*(1-(h.cdr||0));h.rT=0;h.ammo-=1;h.animR=.5;h.firedMoving=false;this.ev('gun',{rifle:1});this.shake=Math.max(this.shake||0,.2);
-          const dmg=(this.rollDice(C.ranged.dice)+(C.ranged.flat||0)+(h.flatRanged||0))*(h.atk/h.base.atk)*h.rangedDmg;
+          const dmg=(this.rollDice(C.ranged.dice)+(C.ranged.flat||0)+(h.flatRanged||0)+Math.floor((AB.dexPct||0)*Math.max(0,(h.st6&&h.st6.DEX)||0)))*(h.atk/h.base.atk)*h.rangedDmg;
           h._forceBox=AB.box;const p=this.shoot(h,K.tgt,st.proj,dmg,{pierce:AB.pierce||0});p.critAdd=AB.critAdd;p.critMul=AB.critMul;p.aimedBy=h;p.aimedReset=AB.reset||0;this.aim(p,h,K.tgt);h._forceBox=null;}
         return;}}
     // IF Aimed Shot is ready AND loaded AND standing still AND enough energy (Preserve-minded units keep a cushion) THEN start the cast
@@ -5570,7 +5573,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         
         setTimeoutSafe(this,BG.releaseAt,()=>{if(!h.alive)return;const tg=live.dead?this.enemies.find(e=>!e.dead&&Math.abs(e.x-h.x)<=BG.range):live;if(!tg)return;this.ev('bow',{});
           const mz=MUZZLE[h.key];MUZZLE[h.key]=[12,12];const p=this.shoot(h,tg,'dart',(this.rollDice(BG.base)+(isUndead(tg)?0:this.rollDice(BG.dice)))*(h.atk/h.base.atk)*h.rangedDmg*(h.cryDmg||1),{});MUZZLE[h.key]=mz;
-          p.poison=isUndead(tg)?null:BG.extra;p.plague=BG.plague;if(isUndead(tg))p.blowBy=h;this.aim(p,h,tg);});
+          p.poison=isUndead(tg)?null:BG.extra;p.plague=BG.plague;p.dart2=BG.dart2;if(isUndead(tg))p.blowBy=h;this.aim(p,h,tg);});
         return;}}
     if(C.ranged&&C.ranged.lazer){const LZ=C.ranged.lazer;   // 0.12.67 Warhound: IF the lazer is reloaded AND a target is 200-500 screen px out THEN charge it up
       if(!h.lz&&!(h.lzReload>0)&&tgt&&tgt.x<this.W-4){const d=Math.abs(tgt.x-this.heroX(h));if(d>=LZ.min&&d<=LZ.max){const dir=tgt.x>=h.x?1:-1;h.face=dir;unstealth(h);
@@ -5591,9 +5594,11 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       const RYr=(C.abilities||[]).find(a=>a.id==='rhythm');const fellR=RYr?this.rhythmTick(h,RYr):0;   /* 0.12.561 Feller's_Rhythm: bow shots count too */
       const fire=()=>{if(!h.alive)return;const tg=tgt.dead?this.liveE().sort((p,q)=>Math.abs(p.x-h.x)-Math.abs(q.x-h.x))[0]:tgt;if(!tg)return;if(C.ranged.flame){this.flameSpray(h,tg,C.ranged.flame);return;}if(C.ranged.gl){this.launchNade(h,tg,dmg,C.ranged.gl);return;}if(C.ranged.releaseAt)this.ev('bow',{});
         const WR=(C.abilities||[]).find(a=>a.id==='wind');const far=WR&&Math.abs(tg.x-h.x)>WR.far;   // Wind_Reading
-        for(let i=0;i<C.ranged.pellets;i++){const acc=h.moving?Math.max(1,h.acc-C.walkPenalty):h.acc;h._accBonus=acc-h.acc+(far?WR.acc:0)+(C.ranged.burst?(h.shAcc||0):0);
+        if(h.mendStaff){const hx=this.heroX(h),gT=tg.gy!=null?tg.gy:this.G,lo=Math.min(hx,tg.x),hi=Math.max(hx,tg.x);const al=this.heroes.filter(o=>o!==h&&o.alive&&o.hp<o.max&&Math.abs((o.gy!=null?o.gy:this.G)-gT)<=4&&this.heroX(o)>lo&&this.heroX(o)<hi).sort((a,b)=>Math.abs(this.heroX(a)-hx)-Math.abs(this.heroX(b)-hx))[0];   /* 0.12.791 (Kyle) Mending_Staff: a hurt friend in the way catches the shot as healing */
+          if(al){const amt=Math.max(1,Math.round(dmg));this.healHero(al,amt,false,h);this.pfx({s:'flash',x:this.heroX(al),y:(al.gy!=null?al.gy:this.G)-16,life:.3,c:'#7dff9a'});return;}}
+        for(let i=0;i<C.ranged.pellets;i++){const acc=h.moving?Math.max(1,h.acc-C.walkPenalty):h.acc;h._accBonus=acc-h.acc+(C.ranged.acc||0)+(far?WR.acc:0)+(C.ranged.burst?(h.shAcc||0):0);
           let T2=tg;if(C.ranged.spread&&i>0){const side=i===1?-1:1;const alt=this.liveE().filter(e=>e!==tg&&Math.abs(e.x-h.x)<=C.ranged.range&&Math.sign((e.gy||this.G)-(tg.gy||this.G))===side).sort((p,q)=>Math.abs(p.x-tg.x)-Math.abs(q.x-tg.x))[0];if(alt&&Math.abs(alt.x-tg.x)<50)T2=alt;}   /* outer pellets go after whoever is up or down a lane from the target */
-          const p=this.shoot(h,T2,C.ranged.proj||st.proj,dmg/C.ranged.pellets*(fellR?1+RYr.rBonus:1),Object.assign(fellR?{pierce:RYr.pierce}:{},C.ranged.pellets>1?{fr:1/C.ranged.pellets}:{}));if(fellR){p.blaze=RYr;p.pierce=RYr.pierce;}if(h.fx6&&h.fx6.stillpierce&&!h.moving)p.pierce=(p.pierce||0)+1;   /* 0.12.568 Steady Aim */if(C.ranged.spread&&i>0)h._accBonus-=12;this.aim(p,h,T2);h._accBonus=0;if(far)p.critMul=(h.critMul||1.75)+WR.critMul;if(fellR&&RYr.split&&p.aimed&&!p.dead){const p2=Object.assign({},p,{hit:new Set()});p2.tgy=(p.tgy!=null?p.tgy:p.gy0)+5;p.tgy=(p.tgy!=null?p.tgy:p.gy0)-5;this.proj.push(p2);}   /* 0.12.707 Bow_String full points: the blazing arrow splits in a V */
+          const p=this.shoot(h,T2,C.ranged.proj||st.proj,dmg/C.ranged.pellets*(fellR?1+RYr.rBonus:1),Object.assign(fellR?{pierce:RYr.pierce}:{},C.ranged.pellets>1?{fr:1/C.ranged.pellets}:{}));p.basicR=1;if(fellR){p.blaze=RYr;p.pierce=RYr.pierce;}if(h.fx6&&h.fx6.stillpierce&&!h.moving)p.pierce=(p.pierce||0)+1;   /* 0.12.568 Steady Aim */if(C.ranged.spread&&i>0)h._accBonus-=12;this.aim(p,h,T2);h._accBonus=0;if(far)p.critMul=(h.critMul||1.75)+WR.critMul;if(fellR&&RYr.split&&p.aimed&&!p.dead){const p2=Object.assign({},p,{hit:new Set()});p2.tgy=(p.tgy!=null?p.tgy:p.gy0)+5;p.tgy=(p.tgy!=null?p.tgy:p.gy0)-5;this.proj.push(p2);}   /* 0.12.707 Bow_String full points: the blazing arrow splits in a V */
           if(C.ranged.spread&&i>0&&T2===tg){const side=i===1?-1:1;p.tgy+=side*(4+this.rng()*3);p.aimH+=(this.rng()*2-1)*8;}   /* wild outer pellets angle off up and down the lanes */
           else if(C.ranged.spread&&i>0){p.tgy+=(this.rng()*2-1)*2;}}};
       const nb=C.ranged.burst||1;for(let b=0;b<nb;b++){const tt=rel+b*(C.ranged.burstGap||.08);if(tt>0)setTimeoutSafe(this,tt,fire);else fire();}}}
@@ -5641,7 +5646,8 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       atkT:0,anim:0,animT:0,walkT:0,shield:0,shieldT:0,buffT:0,lowT:0,nearT:0,hitFlash:0,alt:0,face:1,
       max:b.hp,hp:b.hp,atk:b.atk,aspd:1,crit:b.crit,acc:b.acc,dr:0,armor:0,cdr:0,dodge:b.dodge,luck:0,scoreM:1,pow:1,reach:1,critMul:b.critMul,armorPts:b.armorPts,kbRes:b.kbRes,
       enMaxB:100,enRegenB:5,xpBonus:0,lifesteal:0,mvMul:1,meleeDmg:1,rangedDmg:1,meleeSpd:1,rangedSpd:1,kbAdd:0,flatRanged:0,flatMelee:0};
-    {const EL=((h.base.char&&h.base.char.abilities)||[]).find(a=>a.id==='elite')||{};if(EL.palHp){pal.max*=1+EL.palHp;pal.hp=pal.max;}if(EL.palDmg)pal.atk*=1+EL.palDmg;}   /* 0.12.472 Travel tree */
+    {const EL=((h.base.char&&h.base.char.abilities)||[]).find(a=>a.id==='elite')||{};if(EL.palHp){pal.max*=1+EL.palHp;pal.hp=pal.max;}if(EL.palDmg)pal.atk*=1+EL.palDmg;if(EL.palCdr)pal.cdr=Math.min(.5,(pal.cdr||0)+EL.palCdr);if(EL.palSpd){pal.meleeSpd*=1+EL.palSpd;pal.rangedSpd*=1+EL.palSpd;}if(EL.palAcc)pal.acc+=EL.palAcc;if(EL.palCozy)pal.cozy2=1;if(EL.critBleed)pal.critBleedR=1;
+      if(EL.palFace&&pal.base&&pal.base.char){const c=pal.base.char=JSON.parse(JSON.stringify(pal.base.char));if(c.melee&&c.melee.dice)c.melee.dice=[c.melee.dice[0],c.melee.dice[1]+EL.palFace];if(c.ranged&&c.ranged.dice)c.ranged.dice=[c.ranged.dice[0],c.ranged.dice[1]+EL.palFace];}}   /* 0.12.791 (Kyle) Partner, Elite and Elite_Hunters talents */   /* 0.12.472 Travel tree */
     {const GS=gearStat(this.slot,h.key,['W2']);if(GS){if(GS.hpPct){pal.max*=1+GS.hpPct/100;pal.hp=pal.max;}if(GS.dmgPct)pal.atk*=1+GS.dmgPct/100;if(GS.acc)pal.acc+=GS.acc;if(GS.crit)pal.crit+=GS.crit/100;if(GS.dodge)pal.dodge+=GS.dodge/100;
       if(GS.armor)pal.armorPts+=GS.armor;if(GS.kbRes)pal.kbRes+=GS.kbRes/100;if(GS.move)pal.mvMul+=GS.move/100;if(GS.cdr)pal.cdr=Math.min(.5,GS.cdr/100);if(GS.luck)pal.luck+=GS.luck;}pal.gp=gearProcs(this.slot,h.key,['W2']);}   /* 0.12.469 (Kyle): the Companion Weapon slot */
     this.pets.push(pal);this.fx.push({k:'poof',x:pal.x,y:this.G-20,t:0});}
