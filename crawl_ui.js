@@ -1312,6 +1312,25 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!
     shadow(ctx,b.fuse<0?b.x0+(b.x1-b.x0)*Math.min(1,b.t/b.T):b.x1,b.fuse<0?b.gy0+(b.gy1-b.gy0)*Math.min(1,b.t/b.T):b.gy1,1.6);ctx.fillStyle='#2a201a';ctx.beginPath();ctx.arc(x,y,1.4,0,7);ctx.fill();ctx.fillStyle='#6a4a30';ctx.fillRect(x-.5+Math.cos(b.spin)*.6,y-.9,.8,.6);
     const blink=b.fuse<0?Math.floor(g.t*8)%2===0:Math.floor(g.t*24)%2===0;if(blink){ctx.fillStyle='#ff3a2a';ctx.fillRect(x-.4,y-1.6,.8,.8);glow(ctx,x,y-1.2,2,'#ff3a2a',.35);}}
   for(const h of g.alive())if(h.mine>0){const x=Math.round(g.heroX(h)-8),y=Math.round((h.gy||g.G)-31);ctx.fillStyle='#1c1412';ctx.fillRect(x-1,y,5,3);ctx.fillStyle='#6a2a1e';ctx.fillRect(x,y+1,3,1);ctx.fillStyle='#ff3a2a';ctx.fillRect(x+1,y,1,1);}   /* carrying a defused mine */
+  /* 0.12.821 (Kyle) Tranquility: a huge glowing circle of the wild on the ground, under everyone */
+  const groveDraw=()=>{for(const G of g.groves||[]){const a=Math.min(1,G.t/.4)*(G.t>G.T?Math.max(0,1-(G.t-G.T)/.6):1);if(a<=0)continue;const rx=G.r,ry=Math.max(10,G.r*.2),x=G.x,gy=G.gy,pulse=.5+.5*Math.sin(g.t*2.2);let sd=G.seed||1;const RN=()=>{sd=(sd*9301+49297)%233280;return sd/233280;};
+    ctx.save();ctx.globalCompositeOperation='lighter';
+    const gr=ctx.createRadialGradient(x,gy,2,x,gy,rx);gr.addColorStop(0,`rgba(140,255,170,${.22*a})`);gr.addColorStop(.7,`rgba(70,220,120,${.12*a})`);gr.addColorStop(1,'rgba(40,160,90,0)');
+    ctx.save();ctx.translate(x,gy);ctx.scale(1,ry/rx);ctx.fillStyle=gr;ctx.beginPath();ctx.arc(0,0,rx,0,7);ctx.fill();ctx.restore();
+    ctx.lineWidth=1;ctx.strokeStyle=`rgba(150,255,180,${(.45+.25*pulse)*a})`;ctx.beginPath();ctx.ellipse(x,gy,rx,ry,0,0,7);ctx.stroke();
+    ctx.setLineDash([3,4]);ctx.lineDashOffset=-g.t*6;ctx.strokeStyle=`rgba(220,255,160,${.35*a})`;ctx.beginPath();ctx.ellipse(x,gy,rx*.82,ry*.82,0,0,7);ctx.stroke();ctx.setLineDash([]);
+    ctx.restore();ctx.save();ctx.globalAlpha=a;
+    for(let i=0;i<22;i++){const an=i/22*6.283+RN()*.2,px=x+Math.cos(an)*rx,py=gy+Math.sin(an)*ry,dir=RN()<.5?-1:1,len=6+RN()*7,sw=Math.sin(g.t*1.5+i)*1.2;
+      ctx.strokeStyle=i%3?'#2f8a3a':'#4fb84a';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(px,py);ctx.quadraticCurveTo(px+dir*len*.6+sw,py-len*.9,px+dir*len*.2+sw,py-len*1.4);ctx.stroke();
+      ctx.fillStyle='#6fe06a';ctx.fillRect(Math.round(px+dir*len*.45+sw),Math.round(py-len*.8),2,1);if(i%4===0){ctx.fillStyle='#bfffb0';ctx.fillRect(Math.round(px+dir*len*.2+sw),Math.round(py-len*1.4),1,1);}}
+    for(let i=0;i<26;i++){const an=RN()*6.283,rr=Math.sqrt(RN())*.9,px=Math.round(x+Math.cos(an)*rx*rr),py=Math.round(gy+Math.sin(an)*ry*rr),k=RN(),grow=Math.min(1,(G.t-RN()*.6)*2);if(grow<=0)continue;
+      if(k<.45){ctx.fillStyle='#3e9a3a';ctx.fillRect(px,py-2,1,2);ctx.fillRect(px+1,py-3,1,3);ctx.fillRect(px+2,py-1,1,1);}
+      else{const c=k<.65?'#ff8ad2':k<.82?'#ffe36a':k<.92?'#ffffff':'#9ad8ff';ctx.fillStyle='#3e9a3a';ctx.fillRect(px,py-2,1,2);ctx.fillStyle=c;ctx.fillRect(px-1,py-3,3,1);ctx.fillRect(px,py-4,1,3);ctx.fillStyle='#fff6a0';ctx.fillRect(px,py-3,1,1);}}
+    ctx.restore();ctx.save();ctx.globalCompositeOperation='lighter';
+    for(let i=0;i<14;i++){const ph=(g.t*.35+i/14+RN()*.3)%1,an=RN()*6.283,rr=Math.sqrt(RN())*.85,px=x+Math.cos(an)*rx*rr+Math.sin(g.t*2+i)*3,py=gy+Math.sin(an)*ry*rr-ph*34;
+      glow(ctx,px,py,3,i%3?'#b0ff7a':'#7dffd0',.5*a*(1-ph));ctx.fillStyle=`rgba(240,255,200,${a*(1-ph)})`;ctx.fillRect(Math.round(px),Math.round(py),1,1);}
+    ctx.restore();}};
+  groveDraw();
   for(const it of items){ctx.save();try{it[3]();}catch(err){drawErr(err);}ctx.restore();}   /* 0.12.497 invisible-units fix: one unit that can't draw no longer blanks every unit */;
   engFx();voidFx();slamDraw();pinnedDraw();bottleDraw();nadeDraw();laser();waves();banners();iaiWaves();druidFx();robotFx();darkFx();quakes();logs();flames();jpFx();poultices();booms();if(g.st&&g.st.biome&&g.st.biome.id==='qz')qzFront(ctx,g,W);wxFront(ctx,g,W);
   // projectiles
@@ -1754,7 +1773,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.820</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.821</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
