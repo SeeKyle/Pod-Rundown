@@ -167,7 +167,7 @@ const TREE7={robot:{
     ['w10',3,'Burning_Earth','🌋',5,'w7'],['w11',3,'Napalm','🧯',5,''],['w12',3,'Defensive_Protocol','🛡️',5,''],
     ['w13',4,'Bombardier','💣',5,''],['w14',4,'Long_Range_Lens','🔭',3,''],['w15',4,'Deconstruction','🦠',3,'w12'],
     ['w16',5,'Fuel_Efficiency','⛽',5,''],['w17',5,'Pneumatic_Drive','🦿',5,''],['w18',5,'Superior_Hull','🔩',5,'w15'],
-    ['w19',6,'Heat_Sink','🌡️',3,''],['w20',6,'Extra_Payload','🚀',1,''],['w21',6,'Nanite_Swarm','🦠',5,'']],   /* 0.12.801 (Kyle): Warhound's 7th tier, all on his starting kit */
+    ['w19',6,'Heat_Sink','🌡️',3,''],['w20',6,'Extra_Payload','🚀',1,'w17',null,null,null,{xor:'w21'}],['w21',6,'Nanite_Swarm','🧬',5,'w17',null,null,null,{xor:'w20'}]],   /* 0.12.801 (Kyle): Warhound's 7th tier, all on his starting kit */
   skills:[{at:10,opts:['emp','tesla','smoke']},{at:25,opts:['hullslam','drone','medbay']}],
   ult:{at:35,opts:['aerial','overdrive']},
   ups:{
@@ -281,8 +281,8 @@ Object.assign(TREE7,{
       ["en17",5,"Long_Tether","📏",5,"en13",{"ab":"syphon","add":{"pct":0.005}},"Life_Tether drains and heals +{0.5}% more a tick."],
       ["en18",5,"Master_Builder","🏗️",5,"en14",{"ab":"build","path":"tower","add":{"r":6}},"Tower auras reach +{6}px further.",[{"ab":"build","path":"tower","add":{"acc":6}},"SPOTTER towers give 6 more accuracy."]],
       ["en19",6,"Union_Rules","📋",3,"",{"m":{"enMax":5,"cdr":2}},"+{5} max energy and {2}% shorter cooldowns."],
-      ["en20",6,"Extra_Mount","🔩",1,"",{"ab":"attach","add":{"charges":1}},"Attach_Turret +{1} charge."],
-      ["en21",6,"Big_Charge","💣",3,"",{"ab":"satchel","add":{"r":3}},"Satchel_Charge blasts +{9}px wider."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
+      ["en20",6,"Quick_Mount","🔩",3,"",{"ab":"attach","mul":{"cd":-0.06}},"Attach_Turret recharges {6}% faster."],
+      ["en21",6,"Quick_Plates","🛡️",3,"",{"ab":"plating","mul":{"T":-0.08}},"Friends standing by him get their Field_Plating {8}% sooner."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['en_sentry','en_coil','en_barr']},{at:25,opts:['en_mech','en_drones','en_mines']}],ult:{at:35,opts:['en_fort','en_orbit']},
     ups:{en_sentry:[['u_ens1','Belt_Feed','🔗',5,{sk:'en_sentry',add:{T:1}},'Sentry_Gun runs +{1}s longer.',[{sk:'en_sentry',add:{count:1}},'He drops two sentries.']],['u_ens2','Hot_Barrel','🔥',3,{sk:'en_sentry',add:{every:-.05}},'The sentry fires {0.05}s faster.']],
       en_coil:[['u_enc1','Copper_Wind','🌀',5,{sk:'en_coil',add:{r:5}},'Tesla_Coil reaches +{5}px.',[{sk:'en_coil',add:{slow:.3}},'The zaps also slow zombies 30%.']],['u_enc2','High_Voltage','⚡',3,{sk:'en_coil',add:{stun:.1}},'Each zap stuns +{0.1}s longer.']],
@@ -8363,8 +8363,8 @@ function t7Txt(k,id,cur){const D=TREE7[k];const n=t7Node(k,id);if(!n)return '';c
   w15:()=>`While Nano-Tech_Repair_Bots run, they also tear zombies apart: every zombie within 150 px loses ${s(2,'%')} of its max life a second.`+F('Nano-Tech_Repair_Bots kick in under 55% life (was 40%).'),
   w16:()=>`Fuel_Efficiency: the flamethrower burns ${s(2)} less fuel a second (base 25).`,
   w19:()=>`Heat_Sink: the flamethrower and Targeted_Laser deal +${s(3,'%')} damage, and he gets +${s(5)} max energy.`,
-  w20:()=>`Extra_Payload: Missile_Barrage fires +1 missile.`,
-  w21:()=>`Nanite_Swarm: Nano-Tech_Repair_Bots run +${s(.5,'s')} longer (base 5s).`+F('Nano-Tech_Repair_Bots come back 20% sooner.'),
+  w20:()=>`Extra_Payload: Missile_Barrage fires +1 missile. (Fork after Pneumatic_Drive: pick this or Nanite_Swarm, not both.)`,
+  w21:()=>`Nanite_Swarm: Nano-Tech_Repair_Bots run +${s(.5,'s')} longer (base 5s). (Fork after Pneumatic_Drive: pick this or Extra_Payload, not both.)`+F('Nano-Tech_Repair_Bots come back 20% sooner.'),
   w17:()=>`Pneumatic_Drive: he moves ${s(15,'%')} faster.`,
   w18:()=>`Superior_Hull: each active ability he uses, and each time a passive kicks in, gives a stack of Enhanced_Armor (+2 armor a stack for 10s; a new stack refreshes the timer). Up to ${s(2)} stacks.`+F('Nano-Tech_Repair_Bots give 2 stacks instead of 1.'),
   u_emp1:()=>`EMP_Strike's zaps hit ${s(10,'%')} harder.`+F('EMP_Strike\'s zap reaches 25% further.'),
