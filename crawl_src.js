@@ -5786,7 +5786,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     this.fx.push({k:'flare7',x:hx,gy,r:P.r,t:0,life:.7,raw:1,c:'#46e6aa'});this.fx.push({k:'poof',x:hx,gy,t:0,c:'#46e6aa'});this.ev('shout',{});
     if(this.rng()<.6)Comms.bubble(this,h,Comms.pick(['RRRAAAWR!','The grove protects!','Get behind me!']),true);}
   ultDur(h,o){const c=o&&o.custom;if(!c)return 0;if(c==='aerial')return Math.max(0,h.aerialT||0);if(c==='r7_overdrive')return Math.max(0,h.odTT||0);
-    if(c.startsWith('sk7_')){const id=c.slice(4),S=SK7[id];if(!S||!S.ult||S.kind==='bear')return 0;const P=sk7P(h,id);return Math.max(0,(P&&P.T)||S.T||0);}return 0;}
+    if(c.startsWith('sk7_')){const id=c.slice(4),S=SK7[id];if(!S||!S.ult||S.kind==='bear'||S.kind==='zone')return 0;   /* 0.12.819 (Kyle: only where it makes sense): damage zones keep the plain cooldown; buffs, heals, summons and marks wait for the effect to end */const P=sk7P(h,id);return Math.max(0,(P&&P.T)||S.T||0);}return 0;}
   bearEnd(h,low){const B=h.bear;if(!B)return;h.bear=null;h.skin=null;h.max=Math.max(1,h.max-B.B);if(h.alive)h.hp=Math.min(h.hp,h.max);h.armorPts=Math.max(0,(h.armorPts||0)-B.arm);h.kbRes=Math.max(0,(h.kbRes||0)-.5);
     h.ulT=h.ulT||{};h.ulT[B.name]=(B.P.cd||60)*(1-(h.cdr||0));if(!h.alive)return;const hx=this.heroX(h),gy=h.gy||this.G;
     this.fx.push({k:'poof',x:hx,gy,t:0,c:'#46e6aa'});this.text(hx,gy-56,low?'BACKING OFF!':'BACK TO DRUID','#7dff9a');
