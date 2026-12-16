@@ -1337,7 +1337,8 @@ const WX_BIOME={grave:{fog:8},hood:{wind:4,fullmoon:2},city:{rain:6,fog:-4}};   
 function wxHash(str){let h=2166136261>>>0;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h/4294967296;}
 function weatherFor(run,n,biome){if(run&&run.wxForce)return run.wxForce;{const id=run&&n===run.stage?scoutWx(run):null;if(id)return SCOUT[id].wx;}if(!run||!(n>=2))return 'clear';if(run.wxSeed==null)run.wxSeed=Math.floor(Math.random()*1e9);
   const B=WX_BIOME[biome]||{};const ks=Object.keys(WEATHER).filter(k=>!(WEATHER[k].min>n));const ws=ks.map(k=>Math.max(0,WEATHER[k].w+(B[k]||0)));const T=ws.reduce((a,b)=>a+b,0);
-  let r=wxHash(run.wxSeed+':'+n+':'+(run.prestige||0))*T;for(let i=0;i<ks.length;i++){r-=ws[i];if(r<0)return ks[i];}return 'clear';}
+  const re=(run.wxRe&&run.wxRe[n])||0;if(re){const ci=ks.indexOf('clear');if(ci>=0){const T0=T;ws[ci]+=HUNKER.clear;}}const T2=ws.reduce((a,b)=>a+b,0);   /* 0.12.806: Hunker Down re-rolls it, a little more often clear */
+  let r=wxHash(run.wxSeed+':'+n+':'+(run.prestige||0)+(re?':h'+re:''))*T2;for(let i=0;i<ks.length;i++){r-=ws[i];if(r<0)return ks[i];}return 'clear';}
 const WX_KIND={bullet:.35,buck:.3,shell:.3,arrow:1,yarrow:1,kunai:.85,dart:.9,flask:1.2,nade:1.1,void:.6,orb:.6,shard:.7,frost:.7,zap:.5,brick:.9,nail:.5};
 const TENGU_PER_STAGE=n=>n<6?0:Math.min(3,1+Math.floor((n-6)/5));   // 0.12.522 (Kyle) Karasu-Tengu: 1 from stage 6, 2 from 11, 3 from 16
 const WOLVES_PER_STAGE=n=>n<2?0:Math.min(8,2+Math.floor((n-2)*.5));   // 0.12.84 (Kyle): no werewolves on stage 1; 2 on stage 2, one more every 2 stages, max 8   // 0.12.65 (Kyle: too weak / too few): 3 on stage 1, one more about every 2 stages   // 0.12.13 (Kyle): 2 on stage 1, then one more about every 2-3 stages (2,2,2,3,3,4,4,4,5...)
@@ -6705,7 +6706,7 @@ const PCOL={coin:'#ffd23a',card:'#ffffff',void:'#b05cff',gat:'#ffd27a',buck:'#ff
 for(const nm of ['cast','procs','basic','companion','callPal','sigArea','sigShot','sigMulti','sigChain','sigFront','sigMark','sigDrain']){const f=Game.prototype[nm];if(!f)continue;Game.prototype[nm]=function(h){const p=this._healBy;this._healBy=h&&h.key?h:p;try{return f.apply(this,arguments);}finally{this._healBy=p;}};}
 function newRun(team,slot){if(slot){{const seen={};for(const k of team){const H=slot.heroes&&slot.heroes[k];const p=H&&inspK(H.insp);if(!p)continue;if(seen[p])H.insp=null;else{seen[p]=1;H.insp=p;}}}   /* 0.12.580: one hero per player inspiration (the pick screen already stops doubles) */slot.gold=0;slot.parts=0;slot._stash=null;for(const k of team){const H=slot.heroes&&slot.heroes[k];if(slotHasIP(H,'bankroll'))slot.gold+=50;const St=H&&(inspE(H.insp)||{}).stash;if(St){slot.gold+=St.gold||0;slot.parts+=St.parts||0;slot._stash=slot._stash||{food:0,water:0};slot._stash.food+=St.food||0;slot._stash.water+=St.water||0;}}}   /* 0.12.41 (Kyle): every new run starts broke: gold and spare parts reset to 0 */
   if(slot){slot.partySize=3;team=team.slice(0,3);}
-  const run={inspV:1,team:team.slice(),stage:1,prestige:0,score:0,xp:0,lv:0,pending:0,rerolls:1,heroes:{},bag:[]};
+  const run={inspV:1,mealAt:0,team:team.slice(),stage:1,prestige:0,score:0,xp:0,lv:0,pending:0,rerolls:1,heroes:{},bag:[]};
   if(slot&&slot.medKeep){run.med=Object.assign({},slot.medKeep);delete slot.medKeep;}   /* 0.12.298 (Kyle): med supplies survive a lost run */
   if(slot&&slot._stash){run.food=slot._stash.food;run.water=slot._stash.water;delete slot._stash;}   /* deck starting stashes */
   run.food=(run.food||0)+START_SUPPLY.food;run.water=(run.water||0)+START_SUPPLY.water;if(slot)slot.parts=(slot.parts||0)+START_SUPPLY.parts;   /* 0.12.344 (Kyle): every new game starts with 5 food, 5 water, 5 spare parts (on top of any deck stash) */
@@ -7326,6 +7327,26 @@ function fairBuy(s,run,i){const f=(run.fair||[])[i];if(!f||f.sold)return 'none';
 /* 0.12.689 (Kyle) DAYS: a cleared stage is 1 Day, a failed or retried one is a quarter Day. New things happen once per whole Day:
    the Trade Fair turns over 3 stalls, new missions come up, missions come home, and you might scavenge a blueprint. */
 function dayAdd(run,clear){run.day=Math.round(((run.day||0)+(clear?1:.25))*100)/100;}
+/* 0.12.806 (Kyle): food and water are taken automatically as Days pass: each hero eats 1 food and drinks 1 water a Day (a cleared stage is 1 Day,
+   a failed one a quarter). The Camp Kitchen halves the food. What can't be covered makes them hungrier and thirstier; spare food and water
+   left over afterwards brings them back up a tier at a time. Machines run on spare parts instead (unchanged). */
+const r2d=x=>Math.round(x*100)/100;
+function mealDay(s,run){const log=[];if(run.mealAt==null){run.mealAt=run.day||0;return log;}const dd=r2d((run.day||0)-run.mealAt);if(!(dd>0))return log;run.mealAt=run.day||0;
+  const away=missAwaySet(run);const eat=run.team.filter(k=>!MECH_KEYS.has(k)&&run.heroes[k]&&!run.heroes[k].dead&&!away.has(k));if(!eat.length)return log;
+  const fc=upgT(run,'kitchen')?.5:1;const nF=r2d(eat.length*dd*fc),nW=r2d(eat.length*dd);const gF=Math.min(run.food||0,nF),gW=Math.min(run.water||0,nW);
+  run.food=r2d((run.food||0)-gF);run.water=r2d((run.water||0)-gW);const mF=(nF-gF)/fc/eat.length,mW=(nW-gW)/eat.length;
+  for(const k of eat){const hv=run.heroes[k];hv.hD=(hv.hD||0)+mF;hv.tD=(hv.tD||0)+mW;while(hv.hD>=.999){hv.hD-=1;hv.hunger=Math.min(3,(hv.hunger||0)+1);}while(hv.tD>=.999){hv.tD-=1;hv.thirst=Math.min(3,(hv.thirst||0)+1);}if(hv.hunger>=3)hv.hD=0;if(hv.thirst>=3)hv.tD=0;}
+  let fx=0,wx=0;for(let g=0;g<6;g++)for(const k of eat){const hv=run.heroes[k];if(hv.hunger>0&&run.food>=fc){run.food=r2d(run.food-fc);hv.hunger--;hv.hD=0;fx++;}if(hv.thirst>0&&run.water>=1){run.water=r2d(run.water-1);hv.thirst--;hv.tD=0;wx++;}}
+  log.push(`🍽️ ${dd===1?'A Day':dd+' Day'} of meals: -${r2d(gF+fx*fc)} food, -${r2d(gW+wx)} water`+(nF-gF>.001||nW-gW>.001?` (not enough to go round: they're getting hungrier${nW-gW>.001?' and thirstier':''})`:'')+'.');return log;}
+/* 0.12.806 (Kyle) Hunker Down: skip a Day (not the stage) for 5 food + 5 water. The weather is re-rolled, a little more likely to be clear.
+   Short on supplies? Every missing food makes every hero one tier hungrier, every missing water one tier thirstier. */
+const HUNKER={food:5,water:5,clear:8};
+function hunkerDown(s,run){const f=Math.min(run.food||0,HUNKER.food),w=Math.min(run.water||0,HUNKER.water);run.food=r2d((run.food||0)-f);run.water=r2d((run.water||0)-w);
+  const mf=Math.ceil(HUNKER.food-f-1e-6),mw=Math.ceil(HUNKER.water-w-1e-6);const away=missAwaySet(run);
+  for(const k of run.team){if(MECH_KEYS.has(k)||away.has(k))continue;const hv=run.heroes[k];if(!hv||hv.dead)continue;hv.hunger=Math.min(3,(hv.hunger||0)+mf);hv.thirst=Math.min(3,(hv.thirst||0)+mw);}
+  run.day=r2d((run.day||0)+1);run.mealAt=run.day;run.wxRe=run.wxRe||{};run.wxRe[run.stage]=(run.wxRe[run.stage]||0)+1;
+  const log=[`⛺ Hunkered down for a Day: -${f} food, -${w} water`+(mf||mw?` (short ${mf?mf+' food':''}${mf&&mw?' and ':''}${mw?mw+' water':''}: everyone ${mf?Math.min(3,mf)+' tier'+(mf>1?'s':'')+' hungrier':''}${mf&&mw?', ':''}${mw?Math.min(3,mw)+' tier'+(mw>1?'s':'')+' thirstier':''})`:'')+'. The weather has changed.'];
+  for(const x of campDay(s,run))log.push(x);return log;}
 function campDay(s,run){const log=[];bpOf(run);if(!run.mOff)run.mOff=missOffers(run);if(!(run.fair&&run.fair.length))fairRefresh(s,run);if(run.dayAt==null)run.dayAt=Math.floor(run.day||0);
   while(run.dayAt<Math.floor(run.day||0)){run.dayAt++;missResolve(s,run,log);run.mOff=missOffers(run);fairRefresh(s,run);
     if(Math.random()<.25){const id=bpRoll(run,0);if(id){const t=bpGain(run,id);log.push('📜 Scavenged a blueprint: '+bpName(id,t));}}}
@@ -7348,7 +7369,7 @@ function haggleOf(s,run){const n=run.team.filter(k=>slotHasIP(s.heroes[k],'haggl
 function campArrive(s,run){if(run.campAt===run.stage)return [];run.campAt=run.stage;const log=[];
   run.food=run.food||0;run.water=run.water||0;s.parts=s.parts||0;run.fed={};run.triageN=0;run.brewN=0;run.upgBought=0;run.picked=[];run.offers=campOffers(run);if(run.reroll!=null){if(run.reroll>0&&!(run.rerolls>=1))run.rerolls=1;delete run.reroll;delete run.rerollWait;}   /* 0.12.277 (Kyle): one shared reroll for camp offers and level-up picks; old saves fold their camp reroll in */   /* 0.12.188 (Kyle): one camp-pick reroll; after you use it, it comes back 2 camps later */run.scoutOffers=scoutRoll(run);run.scoutPick=null;
   run.needFeed0=(run.needFeed||[]).slice();const hungry=(run.needFeed||[]).filter(k=>run.team.includes(k)&&!MECH_KEYS.has(k));run.needFeed=hungry;
-  for(const k of hungry){const hv=run.heroes[k];if(!hv||hv.dead)continue;hv.hunger=Math.min(3,(hv.hunger||0)+1);hv.thirst=Math.min(3,(hv.thirst||0)+1);}   /* 0.12.72 Hunger & Thirst */
+  /* 0.12.806 (Kyle): hunger and thirst now come from Days (mealDay), not from each camp */
   for(const mk of MECH_KEYS)if(run.team.includes(mk)&&(run.needFeed0||[]).includes(mk)){const hv=run.heroes[mk];   /* 0.12.626 (Kyle): Brood Bot wears down like the Warhound */   /* only after a stage he actually ran (not on the first camp of a new game) */if(hv&&!hv.dead){hv.hunger=Math.min(3,(hv.hunger||0)+1);hv.thirst=hv.hunger;}}   /* 0.12.342 (Kyle): the Warhound wears down every camp; spare parts are his food and water */
   const g=upgT(run,'garden');if(g){const n=g===1?(Math.random()<.5?1:0):g===2?1:2;if(n){run.food+=n;log.push(`🌱 Garden: +${n} food`);}}
   const r=upgT(run,'water');if(r){run.water+=1;log.push(`🚰 Water Station: +1 water`);}
@@ -7364,8 +7385,8 @@ function campArrive(s,run){if(run.campAt===run.stage)return [];run.campAt=run.st
 /* 0.12.72 (Kyle) Hunger & Thirst: tiers that only get worse while ignored. Every time the team gets back to camp each unit that eats and drinks
    goes up one tier of each (max 3); each food lowers Hunger by 1 and each water lowers Thirst by 1 (by 2 with the Camp Kitchen / Water Purifier).
    Whatever tier they leave camp at lasts the whole next stage. The Warhound needs neither. Hard-roguelike punishing on purpose. */
-const HUNGER={names:['Satiated','Hungry','Very Hungry','Starving'],heal:[0,.15,.3,.5],spd:[0,.06,.13,.22],acc:[0,2,5,9],hp:[0,.1,.2,.35]};
-const THIRST={names:['Quenched','Parched','Mildly Dehydrated','Severely Dehydrated'],perc:[0,2,4,7],think:[0,1,2,4],slow:[1,1.15,1.35,1.65],drain:[0,.0004,.001,.002]};
+const HUNGER={names:['Satiated','Hungry','Very Hungry','Starving'],heal:[0,.2,.4,.6],spd:[0,.08,.16,.28],acc:[0,3,6,11],hp:[0,.12,.25,.4]};   /* 0.12.806 (Kyle): harsher now that eating is automatic */
+const THIRST={names:['Quenched','Parched','Mildly Dehydrated','Severely Dehydrated'],perc:[0,3,5,8],think:[0,1,3,5],slow:[1,1.2,1.45,1.8],drain:[0,.0006,.0015,.003]};
 function needsOf(run,k){const hv=run.heroes&&run.heroes[k];return {h:(hv&&hv.hunger)||0,t:(hv&&hv.thirst)||0};}
 function missingOf(run,k){if(!run.team.includes(k))return 0;const n=needsOf(run,k);return MECH_KEYS.has(k)?n.h:n.h+n.t;}
 /* 0.12.342 (Kyle) WARHOUND UPKEEP: 1 spare part per wear tier. Left worn he gets the full hunger AND thirst penalties for that tier. */
