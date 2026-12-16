@@ -156,8 +156,8 @@ const ROBOT_SKILL={
   hullslam:{id:'hullslam',name:'Hull_Slam',icon:'💥',en:50,cd:25,dist:25,T:.5,vit:.5,kb:25,stun:1,dice2:[2,4]},
   drone:{id:'drone',name:'Battle_Drone',icon:'🛸',passive:1},
   medbay:{id:'medbay',name:'Medical_Bay_Upgrade',icon:'💉',en:35,cd:20,heal:.5,T:10,dr:.2,spd:.2},
-  aerial:{id:'aerial',name:'Aerial_Assault',icon:'🛩️',ult:1,cd:65},
-  overdrive:{id:'overdrive',name:'Maximum_Overdrive',icon:'🔥',ult:1,cd:50,T:12,stun:5,spd:1,cdr:.5,regen:5}};
+  aerial:{id:'aerial',name:'Aerial_Assault',icon:'🛩️',ult:1,cd:45},
+  overdrive:{id:'overdrive',name:'Maximum_Overdrive',icon:'🔥',ult:1,cd:40,T:15,stun:5,spd:1,cdr:.5,regen:5}};
 const TREE7={robot:{
   start:['missiles','surge','nano'],
   talents:[
@@ -193,8 +193,8 @@ const SK7={
   tg_driveby:{name:'Drive_By',icon:'🚗',en:50,cd:22,kind:'line',len:120,w:14,dice:[2,6],hits:1,n:2,c:'#ffd23f',txt:'Drive_By · 50 energy · 22s. A burst sprays down his lane: every zombie in the next 120px takes 2d6.'},
   tg_shield:{name:'Human_Shield',icon:'🧍',en:45,cd:24,kind:'buff',st:{ar:6},dr:.4,T:5,range:60,n:2,c:'#c8a8ff',txt:'Human_Shield · 45 energy · 24s. He grabs a zombie and hides behind it: 40% less damage taken and +6 armor for 5s.'},
   tg_streak:{name:'Hot_Streak',icon:'🔥',en:40,cd:25,kind:'buff',st:{sp:.25,cr:5},T:8,range:180,n:3,c:'#ff6a3a',txt:'Hot_Streak · 40 energy · 25s. He gets in the zone: +25% attack speed and +5% crit for 8s.'},
-  tg_spray:{name:'Spray_and_Pray',icon:'🔥',ult:1,cd:70,kind:'zone',r:70,T:6,every:.25,dice:[1,6],range:260,n:3,c:'#ffd23f',txt:'Spray_and_Pray · ult · 70s. He goes full auto on the thickest pack: 1d6 every 0.25s to everything within 70px for 6s.'},
-  tg_last:{name:'Last_Stand',icon:'💀',ult:1,cd:75,kind:'buff',st:{sp:.5,dm:.2},T:10,undying:1,range:200,n:3,c:'#ff3a5a',txt:'Last_Stand · ult · 75s. For 10s: +50% attack speed, +20% damage, and he can\'t drop below 1 life.'},
+  tg_spray:{name:'Spray_and_Pray',icon:'🔥',ult:1,cd:45,kind:'zone',r:70,T:10,every:.25,dice:[1,6],range:260,n:3,c:'#ffd23f',txt:'Spray_and_Pray · ult · 45s. He goes full auto on the thickest pack: 1d6 every 0.25s to everything within 70px for 10s.'},
+  tg_last:{name:'Last_Stand',icon:'💀',ult:1,cd:45,kind:'buff',st:{sp:.5,dm:.2},T:15,undying:1,range:200,n:3,c:'#ff3a5a',txt:'Last_Stand · ult · 45s. For 15s: +50% attack speed, +20% damage, and he can\'t drop below 1 life.'},
   /* Engineer */
   en_sentry:{name:'Sentry_Gun',icon:'🔫',en:45,cd:22,kind:'summon',T:15,every:.5,dice:[1,4],range:180,count:1,n:2,c:'#9affd0',txt:'Sentry_Gun · 45 energy · 22s. He drops a little auto-turret that shoots 1d4 every 0.5s for 15s.'},
   en_coil:{name:'Tesla_Coil',icon:'⚡',en:45,cd:20,kind:'zone',r:45,T:8,every:1,dice:[1,6],stun:.3,range:160,n:2,c:'#7fd0ff',txt:'Tesla_Coil · 45 energy · 20s. A coil zaps everything within 45px for 1d6 every second for 8s.'},
@@ -202,8 +202,8 @@ const SK7={
   en_mech:{name:'Mech_Suit',icon:'🦾',en:55,cd:30,kind:'buff',st:{ar:8,dm:.3,sp:.15},T:10,range:120,n:3,c:'#9ad8ff',txt:'Mech_Suit · 55 energy · 30s. He hops in a suit for 10s: +8 armor, +30% damage, +15% attack speed.'},
   en_drones:{name:'Drone_Swarm',icon:'🛸',en:50,cd:28,kind:'summon',T:15,every:.6,dice:[1,3],range:200,count:3,n:2,c:'#9affd0',txt:'Drone_Swarm · 50 energy · 28s. Three drones fly out and shoot 1d3 every 0.6s each for 15s.'},
   en_mines:{name:'Landmine_Belt',icon:'💣',en:45,cd:20,kind:'line',len:90,w:14,dice:[3,6],kb:40,n:2,c:'#ff8a3a',txt:'Landmine_Belt · 45 energy · 20s. A row of mines goes off down his lane: 3d6 to everything in the next 90px.'},
-  en_fort:{name:'Fortress',icon:'🏰',ult:1,cd:70,kind:'buff',team:1,r:9999,st:{ar:6,dm:.2},dr:.25,T:12,range:200,n:3,c:'#ffd27a',txt:'Fortress · ult · 70s. The whole team digs in for 12s: +6 armor, +20% damage, 25% less damage taken.'},
-  en_orbit:{name:'Orbital_Laser',icon:'🛰️',ult:1,cd:80,kind:'zone',r:70,T:6,every:.3,dice:[2,6],burn:1,range:260,n:3,c:'#ff3a5a',txt:'Orbital_Laser · ult · 80s. A beam from the sky burns the thickest pack for 6s: 2d6 every 0.3s within 70px.'},
+  en_fort:{name:'Fortress',icon:'🏰',ult:1,cd:45,kind:'buff',team:1,r:9999,st:{ar:6,dm:.2},dr:.25,T:15,range:200,n:3,c:'#ffd27a',txt:'Fortress · ult · 45s. The whole team digs in for 15s: +6 armor, +20% damage, 25% less damage taken.'},
+  en_orbit:{name:'Orbital_Laser',icon:'🛰️',ult:1,cd:45,kind:'zone',r:70,T:10,every:.3,dice:[2,6],burn:1,range:260,n:3,c:'#ff3a5a',txt:'Orbital_Laser · ult · 45s. A beam from the sky burns the thickest pack for 10s: 2d6 every 0.3s within 70px.'},
   /* K-Swiss */
   ks_battle:{name:'Beatbox_Battle',icon:'🎤',en:40,cd:22,kind:'buff',st:{ar:5},dr:.3,T:5,range:80,n:3,c:'#c58cff',txt:'Beatbox_Battle · 40 energy · 22s. He steps up and battles them: 30% less damage taken and +5 armor for 5s.'},
   ks_snack:{name:'Midnight_Snack',icon:'🌮',en:45,cd:30,kind:'buff',team:1,r:9999,heal:.15,st:{dm:.1},T:10,low:.7,n:4,c:'#7dff9a',txt:'Midnight_Snack · 45 energy · 30s. Snacks for everyone: the team heals 15% of max life and gets +10% damage for 10s.'},
@@ -211,8 +211,8 @@ const SK7={
   ks_night:{name:'Game_Night',icon:'🎲',en:50,cd:35,kind:'buff',team:1,r:9999,st:{sp:.2,cr:5},T:10,n:3,c:'#ffd23f',txt:'Game_Night · 50 energy · 35s. Everyone pulls up a chair: the team gets +20% attack speed and +5% crit for 10s.'},
   ks_cmdr:{name:'Commander_Damage',icon:'⚔️',en:45,cd:25,kind:'mark',T:8,amp:.4,range:250,c:'#ff6a3a',txt:'Commander_Damage · 45 energy · 25s. He calls out the biggest threat: it takes 40% more damage from everyone for 8s.'},
   ks_rally:{name:'Rally_Cry',icon:'📣',en:55,cd:40,kind:'revive',pct:.3,c:'#7dff9a',txt:'Rally_Cry · 55 energy · 40s. He yells a downed ally back on their feet with 30% life.'},
-  ks_dice:{name:'Dice_Boys_Assemble',icon:'🎲',ult:1,cd:75,kind:'summon',T:12,every:.5,dice:[2,4],range:220,count:4,n:3,c:'#ff4ad2',txt:'Dice_Boys_Assemble · ult · 75s. The pod shows up: 4 friends fight beside him for 12s, 2d4 every 0.5s each.'},
-  ks_dad:{name:'Dad_Mode',icon:'🧔',ult:1,cd:70,kind:'buff',team:1,r:9999,hot:.4,dr:.2,T:12,low:.6,n:3,c:'#f2eee6',txt:'Dad_Mode · ult · 70s. Full dad mode for 12s: the whole team heals 40% of max life over the time and takes 20% less damage.'},
+  ks_dice:{name:'Dice_Boys_Assemble',icon:'🎲',ult:1,cd:45,kind:'summon',T:15,every:.5,dice:[2,4],range:220,count:4,n:3,c:'#ff4ad2',txt:'Dice_Boys_Assemble · ult · 45s. The pod shows up: 4 friends fight beside him for 15s, 2d4 every 0.5s each.'},
+  ks_dad:{name:'Dad_Mode',icon:'🧔',ult:1,cd:45,kind:'buff',team:1,r:9999,hot:.5,dr:.2,T:15,low:.6,n:3,c:'#f2eee6',txt:'Dad_Mode · ult · 45s. Full dad mode for 15s: the whole team heals 50% of max life over the time and takes 20% less damage.'},
   /* Brood_Bot */
   bb_turret:{name:'Scrap_Turret',icon:'🔩',en:45,cd:22,kind:'summon',T:12,every:.4,dice:[1,4],range:170,count:1,n:2,c:'#9affd0',txt:'Scrap_Turret · 45 energy · 22s. He welds scrap into a turret: 1d4 every 0.4s for 12s.'},
   bb_leech:{name:'Leech_Bot',icon:'🪱',en:40,cd:20,kind:'buff',hot:.25,st:{ls:5},T:8,range:120,n:2,c:'#7dff9a',txt:'Leech_Bot · 40 energy · 20s. A leech drone plugs into him: heals 25% of max life over 8s and +5% lifesteal.'},
@@ -220,8 +220,8 @@ const SK7={
   bb_arcnet:{name:'Arc_Net',icon:'🕸️',en:45,cd:20,kind:'zone',r:45,T:6,every:.5,dice:[1,4],slow:.4,stun:.2,range:180,n:2,c:'#7fd0ff',txt:'Arc_Net · 45 energy · 20s. An electric web: slowed 40% and zapped 1d4 every 0.5s for 6s.'},
   bb_golem:{name:'Junk_Golem',icon:'🗿',en:55,cd:32,kind:'summon',T:15,every:1,dice:[2,6],range:120,count:1,n:3,big:1,c:'#c8a060',txt:'Junk_Golem · 55 energy · 32s. A scrap golem stomps in for 15s, slamming 2d6 every second.'},
   bb_shell:{name:'Carapace',icon:'🐚',en:45,cd:24,kind:'buff',st:{ar:6},dr:.35,T:6,range:80,n:3,c:'#c0ff7a',txt:'Carapace · 45 energy · 24s. His brood piles on him as armor: 35% less damage taken and +6 armor for 6s.'},
-  bb_infest:{name:'Infestation',icon:'🕷️',ult:1,cd:70,kind:'summon',T:12,every:.4,dice:[1,4],range:200,count:10,n:3,c:'#c0ff7a',txt:'Infestation · ult · 70s. Ten spider bots pour out for 12s, 1d4 every 0.4s each.'},
-  bb_boom:{name:'Self_Destruct_Protocol',icon:'💥',ult:1,cd:65,kind:'blast',r:80,dice:[6,6],stun:1,range:200,n:3,c:'#ff6a3a',txt:'Self_Destruct_Protocol · ult · 65s. Every bot he has leaps and blows at once: 6d6 to everything within 80px of the thickest pack, stunned 1s.'}};
+  bb_infest:{name:'Infestation',icon:'🕷️',ult:1,cd:45,kind:'summon',T:15,every:.4,dice:[1,4],range:200,count:10,n:3,c:'#c0ff7a',txt:'Infestation · ult · 45s. Ten spider bots pour out for 15s, 1d4 every 0.4s each.'},
+  bb_boom:{name:'Self_Destruct_Protocol',icon:'💥',ult:1,cd:45,kind:'blast',r:80,dice:[6,6],stun:1,range:200,n:3,c:'#ff6a3a',txt:'Self_Destruct_Protocol · ult · 45s. Every bot he has leaps and blows at once: 6d6 to everything within 80px of the thickest pack, stunned 1s.'}};
 Object.assign(ROBOT_SKILL,SK7);
 const UP=(sk,id,name,icon,max,add,d)=>[id,name,icon,max,{sk,add},d];
 const UPS7=(o)=>o;
@@ -371,33 +371,33 @@ Object.assign(SK7,{
   jp_wall:{name:'Shield_Wall',icon:'🛡️',en:50,cd:28,kind:'buff',team:1,r:120,st:{ar:4},dr:.25,T:6,n:3,c:'#9ad8ff',txt:'Shield_Wall · 50 energy · 28s. He plants the board: the team near him gets +4 armor and 25% less damage for 6s.'},
   jp_spot:{name:'Spotter',icon:'🔭',en:40,cd:20,kind:'mark',T:8,amp:.3,range:290,c:'#ffd23f',txt:'Spotter · 40 energy · 20s. He spots the biggest threat through the scope: it takes 30% more damage for 8s.'},
   jp_volley:{name:'Kar_Volley',icon:'🎯',en:50,cd:22,kind:'line',len:260,w:10,dice:[4,8],n:2,c:'#ffd23f',txt:'Kar_Volley · 50 energy · 22s. A round that punches down his whole lane: 4d8 to every zombie in the next 260px.'},
-  jp_arty:{name:'Artillery_Strike',icon:'💣',ult:1,cd:75,kind:'zone',r:70,T:5,every:.5,dice:[2,8],stun:.2,range:290,n:3,c:'#ff8a3a',txt:'Artillery_Strike · ult · 75s. He calls in shells on the thickest pack: 2d8 every 0.5s within 70px for 5s.'},
-  jp_raid:{name:'Vibe_Raiders',icon:'⚔️',ult:1,cd:75,kind:'summon',T:12,every:.6,dice:[2,4],range:200,count:4,n:3,c:'#c64aff',txt:'Vibe_Raiders · ult · 75s. His guild logs on: 4 raiders fight beside him for 12s, 2d4 every 0.6s each.'},
+  jp_arty:{name:'Artillery_Strike',icon:'💣',ult:1,cd:45,kind:'zone',r:70,T:10,every:.5,dice:[2,8],stun:.2,range:290,n:3,c:'#ff8a3a',txt:'Artillery_Strike · ult · 45s. He calls in shells on the thickest pack: 2d8 every 0.5s within 70px for 10s.'},
+  jp_raid:{name:'Vibe_Raiders',icon:'⚔️',ult:1,cd:45,kind:'summon',T:15,every:.6,dice:[2,4],range:200,count:4,n:3,c:'#c64aff',txt:'Vibe_Raiders · ult · 45s. His guild logs on: 4 raiders fight beside him for 15s, 2d4 every 0.6s each.'},
   ed_staple:{name:'Staple_Spray',icon:'📌',en:45,cd:18,kind:'line',len:120,w:14,dice:[2,4],n:2,c:'#c8c8c8',txt:'Staple_Spray · 45 energy · 18s. He fans the nail gun down his lane: 2d4 to every zombie in the next 120px.'},
   ed_scaff:{name:'Scaffolding',icon:'🏗️',en:45,cd:26,kind:'buff',team:1,r:120,st:{ar:4},dr:.15,T:8,n:3,c:'#c8a060',txt:'Scaffolding · 45 energy · 26s. Quick cover for the crew: +4 armor and 15% less damage for 8s.'},
   ed_tape:{name:'Duct_Tape',icon:'🩹',en:40,cd:22,kind:'buff',heal:.2,st:{ar:3},T:6,low:.55,n:9,c:'#c8c8c8',txt:'Duct_Tape · 40 energy · 22s. He tapes himself up: heals 20% of max life and +3 armor for 6s.'},
   ed_power:{name:'Power_Up',icon:'⚡',en:50,cd:28,kind:'buff',st:{dm:.3,sp:.2},T:8,n:3,c:'#ffd23f',txt:'Power_Up · 50 energy · 28s. Anime power-up: +30% damage and +20% attack speed for 8s.'},
   ed_drill:{name:'Power_Drill',icon:'🔩',en:50,cd:20,kind:'blast',r:30,dice:[4,6],stun:.5,range:60,n:2,c:'#ff8a3a',txt:'Power_Drill · 50 energy · 20s. He drills into the pack in front of him: 4d6 within 30px and a short stun.'},
   ed_crew:{name:'Work_Crew',icon:'👷',en:50,cd:30,kind:'summon',T:12,every:.6,dice:[1,6],range:160,count:2,n:2,c:'#ffd27a',txt:'Work_Crew · 50 energy · 30s. Two buddies show up with nail guns for 12s, 1d6 every 0.6s each.'},
-  ed_final:{name:'Final_Form',icon:'🌟',ult:1,cd:70,kind:'buff',st:{dm:.5,sp:.3,ar:6},T:12,n:3,c:'#ffd23f',txt:'Final_Form · ult · 70s. His final form: +50% damage, +30% attack speed, +6 armor for 12s.'},
-  ed_storm:{name:'Nail_Storm',icon:'🌪️',ult:1,cd:70,kind:'zone',r:60,T:6,every:.25,dice:[1,4],range:200,n:3,c:'#c8c8c8',txt:'Nail_Storm · ult · 70s. Nails rain on the thickest pack: 1d4 every 0.25s within 60px for 6s.'},
+  ed_final:{name:'Final_Form',icon:'🌟',ult:1,cd:45,kind:'buff',st:{dm:.5,sp:.3,ar:6},T:15,n:3,c:'#ffd23f',txt:'Final_Form · ult · 45s. His final form: +50% damage, +30% attack speed, +6 armor for 15s.'},
+  ed_storm:{name:'Nail_Storm',icon:'🌪️',ult:1,cd:45,kind:'zone',r:60,T:10,every:.25,dice:[1,4],range:200,n:3,c:'#c8c8c8',txt:'Nail_Storm · ult · 45s. Nails rain on the thickest pack: 1d4 every 0.25s within 60px for 10s.'},
   cz_step:{name:'Flash_Step',icon:'⚡',en:45,cd:16,kind:'line',len:140,w:12,dice:[2,8],n:2,c:'#c64aff',txt:'Flash_Step · 45 energy · 16s. A blur down his lane: 2d8 to every zombie in the next 140px.'},
   cz_jackpot:{name:'Jackpot',icon:'🎰',en:45,cd:26,kind:'buff',team:1,r:9999,st:{cr:8},T:8,n:3,c:'#ffd23f',txt:'Jackpot · 45 energy · 26s. The whole team gets +8% crit for 8s.'},
   cz_parry:{name:'Parry_Stance',icon:'🗡️',en:40,cd:20,kind:'buff',st:{ar:4},dr:.4,T:4,range:60,n:2,c:'#9ad8ff',txt:'Parry_Stance · 40 energy · 20s. He sets his blade: 40% less damage taken and +4 armor for 4s.'},
   cz_slots:{name:'Slot_Machine',icon:'🎲',en:50,cd:22,kind:'blast',r:40,dice:[3,8],range:150,n:2,c:'#ff4ad2',txt:'Slot_Machine · 50 energy · 22s. He pulls the lever: 3d8 to everything within 40px of the thickest pack.'},
   cz_duel:{name:'Honor_Duel',icon:'⚔️',en:45,cd:24,kind:'mark',T:6,amp:.5,range:160,c:'#ff6a3a',txt:'Honor_Duel · 45 energy · 24s. He calls out the toughest zombie: it takes 50% more damage for 6s.'},
   cz_bento:{name:'Bento_Box',icon:'🍱',en:45,cd:30,kind:'buff',team:1,r:9999,heal:.15,st:{dm:.1},T:8,low:.7,n:4,c:'#7dff9a',txt:'Bento_Box · 45 energy · 30s. Lunch for the team: heals 15% of max life and +10% damage for 8s.'},
-  cz_cuts:{name:'Thousand_Cuts',icon:'🌸',ult:1,cd:70,kind:'zone',r:60,T:4,every:.2,dice:[1,8],range:150,n:3,c:'#ff4ad2',txt:'Thousand_Cuts · ult · 70s. Petals and blades: 1d8 every 0.2s within 60px of the thickest pack for 4s.'},
-  cz_house:{name:'House_Always_Wins',icon:'🃏',ult:1,cd:70,kind:'mark',all:1,T:10,amp:.25,team:{cr:10},c:'#ffd23f',txt:'House_Always_Wins · ult · 70s. Every zombie on screen takes 25% more damage for 10s, and the team gets +10% crit.'},
+  cz_cuts:{name:'Thousand_Cuts',icon:'🌸',ult:1,cd:45,kind:'zone',r:60,T:4,every:.2,dice:[1,8],range:150,n:3,c:'#ff4ad2',txt:'Thousand_Cuts · ult · 45s. Petals and blades: 1d8 every 0.2s within 60px of the thickest pack for 4s.'},
+  cz_house:{name:'House_Always_Wins',icon:'🃏',ult:1,cd:45,kind:'mark',all:1,T:15,amp:.25,team:{cr:10},c:'#ffd23f',txt:'House_Always_Wins · ult · 45s. Every zombie on screen takes 25% more damage for 15s, and the team gets +10% crit.'},
   dr_roots:{name:'Entangling_Roots',icon:'🌿',en:40,cd:18,kind:'zone',r:40,T:5,every:.5,dice:[1,3],slow:.6,stun:.3,range:200,n:2,c:'#5adc5a',txt:'Entangling_Roots · 40 energy · 18s. Roots grab a pack: slowed 60%, held in place, and 1d3 every 0.5s for 5s.'},
   dr_grove:{name:'Healing_Grove',icon:'🌳',en:45,cd:24,kind:'buff',team:1,r:150,hot:.25,T:8,low:.7,n:9,c:'#7dff9a',txt:'Healing_Grove · 45 energy · 24s. Everyone near him heals 25% of max life over 8s.'},
   dr_bark:{name:'Barkskin',icon:'🪵',en:40,cd:22,kind:'buff',team:1,r:100,st:{ar:4},dr:.2,T:6,n:3,c:'#c8a060',txt:'Barkskin · 40 energy · 22s. Bark grows over the team near him: +4 armor and 20% less damage for 6s.'},
   dr_swarm:{name:'Insect_Swarm',icon:'🐝',en:45,cd:20,kind:'zone',r:50,T:6,every:.5,dice:[1,4],slow:.2,range:200,n:2,c:'#ffd23f',txt:'Insect_Swarm · 45 energy · 20s. A swarm chews a pack: 1d4 every 0.5s and slowed 20% for 6s.'},
   dr_wolf:{name:'Spirit_Wolf',icon:'🐺',en:50,cd:28,kind:'summon',T:15,every:.8,dice:[2,6],range:120,count:1,n:2,big:1,c:'#9ad8ff',txt:'Spirit_Wolf · 50 energy · 28s. A spirit wolf fights for 15s, biting 2d6 every 0.8s.'},
   dr_wild:{name:'Wild_Growth',icon:'🌱',en:50,cd:26,kind:'buff',team:1,r:9999,heal:.2,T:1,low:.6,n:9,c:'#7dff9a',txt:'Wild_Growth · 50 energy · 26s. The whole team heals 20% of max life at once.'},
-  dr_tranq:{name:'Tranquility',icon:'🍃',ult:1,cd:75,kind:'buff',team:1,r:9999,hot:.6,dr:.1,T:10,low:.6,n:9,c:'#7dff9a',txt:'Tranquility · ult · 75s. The whole team heals 60% of max life over 10s and takes 10% less damage.'},
+  dr_tranq:{name:'Tranquility',icon:'🍃',ult:1,cd:45,kind:'buff',team:1,r:9999,hot:.9,dr:.1,T:15,low:.6,n:9,c:'#7dff9a',txt:'Tranquility · ult · 45s. The whole team heals 90% of max life over 15s and takes 10% less damage.'},
   dr_bear:{name:'Guardian_of_the_Grove',icon:'🐻',ult:1,cd:40,kind:'bear',range:160,r:50,taunt:3,dice:[2,6],every:1,slow:.2,armor:6,share:.25,endx:2,c:'#46e6aa',txt:'Guardian_of_the_Grove · ult · 40s. She charges the thickest pack (2d6 and a knock-up to everything she runs through), roars (zombies within 150px come at her for 3s) and becomes the painted bear: bonus life equal to 2x her Endurance, +6 armor, a claw swipe every 1s for 2d6 that slows 20%. Her swipes heal every other friend within 150px for 25% of the damage. She stays a bear until she drops to 25% life (she backs off and turns back) or the team badly needs her heals. The cooldown starts when she turns back.'},
-  dr_wrath:{name:'Natures_Wrath',icon:'⛈️',ult:1,cd:70,kind:'zone',r:80,T:6,every:.4,dice:[2,6],stun:.2,range:220,n:3,c:'#7fd0ff',txt:'Natures_Wrath · ult · 70s. A storm on the thickest pack: 2d6 every 0.4s within 80px for 6s.'}});
+  dr_wrath:{name:'Natures_Wrath',icon:'⛈️',ult:1,cd:45,kind:'zone',r:80,T:10,every:.4,dice:[2,6],stun:.2,range:220,n:3,c:'#7fd0ff',txt:'Natures_Wrath · ult · 45s. A storm on the thickest pack: 2d6 every 0.4s within 80px for 10s.'}});
 Object.assign(ROBOT_SKILL,SK7);
 function upsStd(map){const o={};for(const [sk,nm] of Object.entries(map)){const S=SK7[sk];const P=sk.split('_')[0];if(S.ult){o[sk]=[UP(sk,'u_'+sk+'1',nm[0],'🕐',5,{T:S.kind==='zone'?.5:1},S.name+' lasts +{'+(S.kind==='zone'?0.5:1)+'}s.'),
     UP(sk,'u_'+sk+'2',nm[1],'📈',5,S.kind==='zone'||S.kind==='summon'||S.kind==='blast'||S.kind==='line'?{hits:.06}:S.kind==='mark'?{amp:.03}:S.dr?{dr:.03}:{hot:.04},S.kind==='zone'||S.kind==='summon'||S.kind==='blast'||S.kind==='line'?S.name+' hits {6}% harder.':S.kind==='mark'?S.name+' +{3}% more damage taken.':S.dr?S.name+' blocks {3}% more.':S.name+' heals +{4}% more.'),
@@ -508,28 +508,28 @@ Object.assign(TREE7,{
       cz_cuts:[['u_czc1','Endless_Petals','🌸',5,{sk:'cz_cuts',add:{T:.5}},'Thousand_Cuts lasts +{0.5}s.',[{sk:'cz_cuts',add:{every:-.05}},'Faster blades: a cut every 0.15s.']],['u_czc2','Keen_Blades','🗡️',5,{sk:'cz_cuts',add:{hits:.06}},'Cuts hit {6}% harder.'],['u_czc3','Wide_Arc','🌊',3,{sk:'cz_cuts',add:{r:6}},'Thousand_Cuts +{6}px wider.'],['u_czc4','Swift_Draw','♻️',3,{sk:'cz_cuts',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
       cz_house:[['u_czh1','Long_Night','🃏',5,{sk:'cz_house',add:{T:1}},'House_Always_Wins lasts +{1}s.',[{sk:'cz_house',add:{amp:.1}},'Rigged tables: zombies take 10% more on top.']],['u_czh2','House_Edge','🎲',5,{sk:'cz_house',add:{amp:.03}},'Zombies take +{3}% more.'],['u_czh3','High_Roller','💎',3,{sk:'cz_house',add:{'team.cr':2}},'The team gets +{2}% more crit.'],['u_czh4','Comp_Room','♻️',3,{sk:'cz_house',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
     nudge:NUDGE7(['Blade_First','⚔️','more of a Slasher: he closes in with the katana'],['Measured','🧘','more distance: he picks his moments'],['Reckless','🐂','more Reckless: he dives the pack'],['Patient','🧱','more Careful: he waits for an opening']),perk:20},
-  druid:{start:['mend','thorns','resurge'],   /* 0.12.716 rebuilt the Warhound way: every talent works her own kit */
+  druid:{start:['mend','cyclone','resurge'],   /* 0.12.818 (Kyle): Cyclone is her starting move now, Thorn Wave is the talent unlock */   /* 0.12.716 rebuilt the Warhound way: every talent works her own kit */
     talents:[
-      ["dr2",0,"Sharp_Thorns","🌵",5,"",{"ab":"thorns","add":{"poisonCh":0.05}},"Thorn Wave +{5}% poison chance.",[{"ab":"thorns","face":2},"Thorn Wave dice +2 sides."]],
+      ["dr2",0,"Razor_Wind","💨",3,"",{"ab":"cyclone","face":1},"Cyclone dice +{1} sides."],
       ["dr3",0,"Mending_Staff","🪄",3,"",{"m":{"rangedSpd":10,"mendStaff":1}},"Her staff shots heal any hurt friend they hit first (for what they would have dealt), and she shoots {10}% faster."],
       ["dr1",0,"Green_Thumb","🌿",5,"",{"m":{"heal":6}},"Her heals +{6}%.",[{"ab":"mend","add":{"under":0.1}},"Quick to help: Mend picks up anyone under 95% (was 85%)."]],
-      ["dr6",1,"Wide_Roots","🌾",3,"",{"ab":"thorns","add":{"depth":2}},"Thorn Wave bursts +{2}px wider across the lane."],
+      ["dr6",1,"Howling_Winds","🌪️",5,"",{"ab":"cyclone","add":{"inR":2,"pullR":4}},"Cyclone grows +{6}px wider and pulls from +{12}px further.",[{"ab":"cyclone","add":{"chill":1}},"Freezing Winds: the Cyclone turns icy and stacks Cold on every zombie inside it (each spin)."]],
       ["dr4",1,"Rejuvenating_Bloom","🌸",1,"",{"unlock":"bloom"},"Unlocks Rejuvenating Bloom (a vine heart that heals a hurt friend over time)."],
       ["dr5",1,"Quick_Mend","✨",5,"",{"ab":"mend","add":{"heal":0.01}},"Mend heals +{1}% more.",[{"ab":"mend","mul":{"cd":-0.2}},"Mend comes back 20% sooner."]],
       ["dr9",2,"Deep_Roots","🌳",5,"",{"ab":"resurge","add":{"heal":0.03}},"Verdant_Resurgence heals +{3}% more."],
       ["dr7",2,"Long_Bloom","🌺",3,"dr4",{"ab":"bloom","add":{"dur":1}},"Bloom lasts +{1}s.",[{"ab":"bloom","add":{"twin":1}},"Twin bloom: every Bloom also wraps the next most-hurt friend."],{"xor":"dr8"}],
       ["dr8",2,"Wild_Bloom","🌺",5,"dr4",{"ab":"bloom","add":{"under":0.03}},"Rejuvenating Bloom picks up friends under +{3}% more life.",[{"ab":"bloom","mul":{"cd":-0.2}},"Spring fever: Rejuvenating Bloom comes back 20% sooner."],{"xor":"dr7"}],
-      ["dr11",3,"Cyclone","🌪️",1,"",{"unlock":"cyclone"},"Unlocks Cyclone (a whirlwind that wanders ahead and pulls a pack in)."],
+      ["dr11",3,"Thorn_Wave","🌵",1,"",{"unlock":"thorns"},"Unlocks Thorn Wave (a line of thorny vines bursts down the lane, cutting and poisoning)."],
       ["dr15",3,"Pollen_Burst","🌸",3,"dr7",{"fl":{"ab":"bloom","k":"heal","pct":0.02,"r":45,"cleanse":1,"c":"#ff8ad2"}},"Each Bloom bursts with pollen: friends within 135px heal {2}%.",[{},"Full points: the pollen also clears bleeds, slows and poison."]],
       ["dr16",3,"Strangling_Vines","🌿",3,"dr8",{"fl":{"ab":"bloom","k":"slow","slow":0.1,"T":3,"r":40,"root":0.8,"c":"#8ae03a"}},"Vines whip out from her: zombies within 120px are {10}% slower for 3s.",[{},"Full points: the vines root them for 0.8s."]],
-      ["dr14",4,"Eye_of_the_Storm","🌀",3,"dr11",{"ab":"cyclone","add":{"inR":2}},"Cyclone grabs zombies from +{6}px further."],
+      ["dr14",4,"Wide_Roots","🌾",3,"dr11",{"ab":"thorns","add":{"depth":2}},"Thorn Wave bursts +{2}px wider across the lane."],
       ["dr10",4,"Overgrowth","🌱",5,"",{"ab":"bloom","add":{"pct":0.005}},"Bloom heals +{0.5}% more a tick."],
       ["dr18",4,"Lifebinder","💚",3,"",{"m":{"heal":7,"enRegen":0.25}},"Her heals +{7}% and +{0.25} energy a second."],
-      ["dr17",5,"Gale_Force","💨",5,"dr14",{"ab":"cyclone","mul":{"cd":-0.06}},"Cyclone comes back {6}% sooner.",[{"ab":"cyclone","add":{"fling":1}},"Debris: when the Cyclone dies out it throws everything inside outward, stunning them 0.5s."]],
+      ["dr17",5,"Sharp_Thorns","🌵",5,"dr14",{"ab":"thorns","add":{"poisonCh":0.05}},"Thorn Wave +{5}% poison chance."],
       ["dr12",5,"Old_Growth","🌲",5,"",{"ab":"resurge","mul":{"icd":-0.06}},"Verdant_Resurgence comes back {6}% sooner.",[{"ab":"resurge","add":{"thorns":1}},"Thorns of the grave: when the vines catch a friend, a Thorn Wave bursts out from them."]],
       ["dr13",5,"Quick_Bloom","🌼",5,"",{"ab":"bloom","mul":{"tick":-0.05}},"Bloom heals {5}% faster."],
       ["dr19",6,"Fey_Grace","🧚",3,"",{"m":{"heal":4,"dodge":1}},"Heals +{4}% stronger and +{1}% dodge."],
-      ["dr21",6,"Long_Thorns","🌵",3,"",{"ab":"thorns","add":{"dur":0.2}},"Thorn Wave rolls +{0.2}s longer."],
+      ["dr21",6,"Gale_Force","💨",5,"",{"ab":"cyclone","add":{"en":-3}},"Cyclone costs {3} less energy.",[{"ab":"cyclone","add":{"fling":1}},"Debris: when the Cyclone dies out it throws everything inside outward, stunning them 0.5s."]],
       ["dr20",6,"Mending_Touch","🌿",3,"",{"ab":"mend","add":{"heal":0.01}},"Mend heals +{1}% more."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['dr_roots','dr_grove','dr_bark']},{at:25,opts:['dr_swarm','dr_wolf','dr_wild']}],ult:{at:35,opts:['dr_tranq','dr_bear']},
     ups:{dr_roots:[['u_drr1','Deep_Roots_II','🌿',5,{sk:'dr_roots',add:{T:.5}},'Entangling_Roots hold +{0.5}s.',[{sk:'dr_roots',add:{stun:.2}},'Strangle: they stun 0.2s longer.']],['u_drr2','Strangle_Vines','🥀',3,{sk:'dr_roots',add:{slow:.1}},'Entangling_Roots slow {10}% more.']],
@@ -550,32 +550,32 @@ Object.assign(SK7,{
   tw_mael:{name:'Maelstrom',icon:'🌀',en:50,cd:22,kind:'blast',r:45,dice:[3,6],stun:.8,range:120,n:2,c:'#4ab8ff',txt:'Maelstrom · 50 energy · 22s. A whirlpool bursts under a pack: 3d6 within 45px and a short stun.'},
   tw_crash:{name:'Crashing_Wave',icon:'🌊',en:50,cd:22,kind:'line',len:160,w:16,dice:[3,6],kb:60,n:2,c:'#7fd0ff',txt:'Crashing_Wave · 50 energy · 22s. A wave rolls down his lane: 3d6 and a big knockback to every zombie in the next 160px.'},
   tw_flow:{name:'Flow_State',icon:'💧',en:45,cd:24,kind:'buff',st:{sp:.3,mv:.2},T:8,n:3,c:'#7fd0ff',txt:'Flow_State · 45 energy · 24s. +30% attack speed and +20% move speed for 8s.'},
-  tw_tsunami:{name:'Tsunami',icon:'🌊',ult:1,cd:75,kind:'zone',r:90,T:4,every:.3,dice:[2,6],slow:.5,range:220,n:3,c:'#4ab8ff',txt:'Tsunami · ult · 75s. A huge wave buries the thickest pack: 2d6 every 0.3s within 90px and slowed 50% for 4s.'},
-  tw_kraken:{name:'Kraken',icon:'🦑',ult:1,cd:75,kind:'summon',T:12,every:.8,dice:[3,6],range:140,count:1,n:3,big:1,c:'#c64aff',txt:'Kraken · ult · 75s. A kraken rises beside him for 12s, slamming 3d6 every 0.8s.'},
+  tw_tsunami:{name:'Tsunami',icon:'🌊',ult:1,cd:45,kind:'zone',r:90,T:4,every:.3,dice:[2,6],slow:.5,range:220,n:3,c:'#4ab8ff',txt:'Tsunami · ult · 45s. A huge wave buries the thickest pack: 2d6 every 0.3s within 90px and slowed 50% for 4s.'},
+  tw_kraken:{name:'Kraken',icon:'🦑',ult:1,cd:45,kind:'summon',T:15,every:.8,dice:[3,6],range:140,count:1,n:3,big:1,c:'#c64aff',txt:'Kraken · ult · 45s. A kraken rises beside him for 15s, slamming 3d6 every 0.8s.'},
   kn_chal:{name:'Challenge',icon:'🛡️',en:40,cd:20,kind:'buff',st:{ar:6},dr:.3,T:5,range:70,n:2,c:'#e8183a',txt:'Challenge · 40 energy · 20s. He dares them to try: 30% less damage and +6 armor for 5s.'},
   kn_cleave:{name:'Cleave',icon:'⚔️',en:45,cd:14,kind:'blast',r:30,dice:[3,6],range:40,n:2,c:'#ff6a3a',txt:'Cleave · 45 energy · 14s. A wide swing: 3d6 to everything within 30px in front of him.'},
   kn_banner:{name:'Crimson_Banner',icon:'🚩',en:45,cd:26,kind:'buff',team:1,r:9999,st:{dm:.15,ar:2},T:8,n:3,c:'#e8183a',txt:'Crimson_Banner · 45 energy · 26s. The team gets +15% damage and +2 armor for 8s.'},
   kn_bulwark:{name:'Bulwark',icon:'🏰',en:50,cd:28,kind:'buff',team:1,r:100,dr:.3,T:5,n:3,c:'#9ad8ff',txt:'Bulwark · 50 energy · 28s. Allies near him take 30% less damage for 5s.'},
   kn_exec:{name:'Execute',icon:'🩸',en:40,cd:18,kind:'mark',T:4,amp:.5,range:60,c:'#e8183a',txt:'Execute · 40 energy · 18s. He marks the zombie in front of him for death: 50% more damage taken for 4s.'},
   kn_quake:{name:'Shield_Quake',icon:'💥',en:50,cd:22,kind:'blast',r:50,dice:[2,6],stun:1.2,range:60,n:2,c:'#ffd23f',txt:'Shield_Quake · 50 energy · 22s. He slams his shield down: 2d6 within 50px and a 1.2s stun.'},
-  kn_crusade:{name:'Crusade',icon:'✝️',ult:1,cd:70,kind:'buff',team:1,r:9999,st:{dm:.25,sp:.15},hot:.2,T:10,n:3,c:'#ffd23f',txt:'Crusade · ult · 70s. The team gets +25% damage and +15% attack speed for 10s and heals 20% of max life over it.'},
-  kn_avatar:{name:'Blood_Avatar',icon:'🩸',ult:1,cd:70,kind:'buff',st:{dm:.4,ls:10},dr:.3,T:12,n:3,c:'#e8183a',txt:'Blood_Avatar · ult · 70s. For 12s: +40% damage, 10% lifesteal and 30% less damage taken.'},
+  kn_crusade:{name:'Crusade',icon:'✝️',ult:1,cd:45,kind:'buff',team:1,r:9999,st:{dm:.25,sp:.15},hot:.3,T:15,n:3,c:'#ffd23f',txt:'Crusade · ult · 45s. The team gets +25% damage and +15% attack speed for 15s and heals 30% of max life over it.'},
+  kn_avatar:{name:'Blood_Avatar',icon:'🩸',ult:1,cd:45,kind:'buff',st:{dm:.4,ls:10},dr:.3,T:15,n:3,c:'#e8183a',txt:'Blood_Avatar · ult · 45s. For 15s: +40% damage, 10% lifesteal and 30% less damage taken.'},
   so_clay:{name:'Claymore',icon:'💣',en:45,cd:18,kind:'line',len:70,w:16,dice:[4,6],kb:40,n:2,c:'#ff8a3a',txt:'Claymore · 45 energy · 18s. A mine fires down his lane: 4d6 to every zombie in the next 70px.'},
   so_medkit:{name:'Field_Medkit',icon:'🩹',en:45,cd:26,kind:'buff',team:1,r:120,heal:.15,T:1,low:.65,n:9,c:'#7dff9a',txt:'Field_Medkit · 45 energy · 26s. Allies near him heal 15% of max life.'},
   so_flare:{name:'Flare',icon:'🎆',en:35,cd:18,kind:'mark',T:8,amp:.25,range:260,c:'#ff4a4a',txt:'Flare · 35 energy · 18s. He lights up the toughest zombie: 25% more damage taken for 8s.'},
   so_mortar:{name:'Mortar',icon:'💥',en:50,cd:22,kind:'zone',r:50,T:4,every:.5,dice:[2,6],range:260,n:3,c:'#ff8a3a',txt:'Mortar · 50 energy · 22s. Shells walk over the thickest pack: 2d6 every 0.5s within 50px for 4s.'},
   so_mg:{name:'Deployable_MG',icon:'🔫',en:50,cd:28,kind:'summon',T:12,every:.25,dice:[1,4],range:200,count:1,n:2,c:'#ffd23f',txt:'Deployable_MG · 50 energy · 28s. He sets up a gun that fires 1d4 every 0.25s for 12s.'},
   so_stim:{name:'Stim_Shot',icon:'💉',en:40,cd:24,kind:'buff',st:{sp:.3,mv:.2},T:8,n:3,c:'#7dff9a',txt:'Stim_Shot · 40 energy · 24s. +30% attack speed and +20% move speed for 8s.'},
-  so_air:{name:'Airstrike',icon:'✈️',ult:1,cd:75,kind:'line',len:300,w:22,dice:[6,6],n:3,c:'#ff6a3a',txt:'Airstrike · ult · 75s. A jet strafes his whole lane: 6d6 to every zombie in the next 300px.'},
-  so_team:{name:'Fireteam',icon:'🪖',ult:1,cd:75,kind:'summon',T:12,every:.5,dice:[1,6],range:220,count:3,n:3,c:'#8ae03a',txt:'Fireteam · ult · 75s. Three soldiers move up with him for 12s, 1d6 every 0.5s each.'},
+  so_air:{name:'Airstrike',icon:'✈️',ult:1,cd:45,kind:'line',len:300,w:22,dice:[6,6],n:3,c:'#ff6a3a',txt:'Airstrike · ult · 45s. A jet strafes his whole lane: 6d6 to every zombie in the next 300px.'},
+  so_team:{name:'Fireteam',icon:'🪖',ult:1,cd:45,kind:'summon',T:15,every:.5,dice:[1,6],range:220,count:3,n:3,c:'#8ae03a',txt:'Fireteam · ult · 45s. Three soldiers move up with him for 15s, 1d6 every 0.5s each.'},
   lj_log:{name:'Log_Roll',icon:'🪵',en:45,cd:18,kind:'line',len:130,w:16,dice:[2,8],kb:50,n:2,c:'#c8a060',txt:'Log_Roll · 45 energy · 18s. He rolls a log down his lane: 2d8 and a knockback to every zombie in the next 130px.'},
   lj_tar:{name:'Pine_Tar',icon:'🌲',en:40,cd:22,kind:'buff',st:{ls:8,ar:3},T:8,n:2,c:'#5adc5a',txt:'Pine_Tar · 40 energy · 22s. +8% lifesteal and +3 armor for 8s.'},
   lj_timber:{name:'Timber!',icon:'🌲',en:50,cd:20,kind:'blast',r:50,dice:[3,8],stun:1,range:80,n:2,c:'#c8a060',txt:'Timber! · 50 energy · 20s. He drops a tree on a pack: 3d8 within 50px and a 1s stun.'},
   lj_flannel:{name:'Flannel_Up',icon:'🧥',en:40,cd:22,kind:'buff',st:{ar:6},dr:.3,T:6,n:2,c:'#e8183a',txt:'Flannel_Up · 40 energy · 22s. 30% less damage and +6 armor for 6s.'},
   lj_sap:{name:'Sap_Trap',icon:'🍯',en:40,cd:18,kind:'zone',r:45,T:6,every:.5,slow:.6,range:160,n:2,c:'#ffb020',txt:'Sap_Trap · 40 energy · 18s. A puddle of sap slows a pack 60% for 6s.'},
   lj_bear:{name:'Bear_Buddy',icon:'🐻',en:55,cd:30,kind:'summon',T:15,every:1,dice:[2,8],range:120,count:1,n:2,big:1,c:'#c8a060',txt:'Bear_Buddy · 55 energy · 30s. His bear buddy fights for 15s, mauling 2d8 every second.'},
-  lj_forest:{name:'Angry_Forest',icon:'🌳',ult:1,cd:70,kind:'zone',r:90,T:6,every:.5,dice:[2,6],stun:.2,range:220,n:3,c:'#5adc5a',txt:'Angry_Forest · ult · 70s. The trees fight back: 2d6 every 0.5s within 90px of the thickest pack for 6s.'},
-  lj_paul:{name:'Paul_Bunyan',icon:'🪓',ult:1,cd:70,kind:'buff',st:{dm:.5,sp:.2,ar:8},T:12,n:3,c:'#e8183a',txt:'Paul_Bunyan · ult · 70s. He grows huge for 12s: +50% damage, +20% attack speed, +8 armor.'}});
+  lj_forest:{name:'Angry_Forest',icon:'🌳',ult:1,cd:45,kind:'zone',r:90,T:10,every:.5,dice:[2,6],stun:.2,range:220,n:3,c:'#5adc5a',txt:'Angry_Forest · ult · 45s. The trees fight back: 2d6 every 0.5s within 90px of the thickest pack for 10s.'},
+  lj_paul:{name:'Paul_Bunyan',icon:'🪓',ult:1,cd:45,kind:'buff',st:{dm:.5,sp:.2,ar:8},T:15,n:3,c:'#e8183a',txt:'Paul_Bunyan · ult · 45s. He grows huge for 15s: +50% damage, +20% attack speed, +8 armor.'}});
 Object.assign(ROBOT_SKILL,SK7);
 Object.assign(TREE7,{
   chibi:{start:['dash','clone','momentum'],   /* 0.12.717 rebuilt the Warhound way: every talent works his own kit */
@@ -719,24 +719,24 @@ Object.assign(SK7,{
   ar_heart:{name:'Heart_Seeker',icon:'💘',en:50,cd:22,kind:'line',len:300,w:8,dice:[4,8],n:2,c:'#ff4a6a',txt:'Heart_Seeker · 50 energy · 22s. One arrow through her whole lane: 4d8 to every zombie in the next 300px.'},
   ar_spirit:{name:'Spirit_Arrows',icon:'✨',en:45,cd:24,kind:'buff',st:{sp:.3,cr:8},T:8,n:3,c:'#c58cff',txt:'Spirit_Arrows · 45 energy · 24s. +30% attack speed and +8% crit for 8s.'},
   ar_storm:{name:'Arrow_Storm',icon:'🌧️',en:50,cd:24,kind:'zone',r:60,T:5,every:.3,dice:[1,6],range:280,n:3,c:'#8ae03a',txt:'Arrow_Storm · 50 energy · 24s. 1d6 every 0.3s within 60px of the thickest pack for 5s.'},
-  ar_thousand:{name:'Thousand_Arrows',icon:'🌌',ult:1,cd:75,kind:'zone',r:100,T:5,every:.2,dice:[1,6],range:320,n:3,c:'#8ae03a',txt:'Thousand_Arrows · ult · 75s. The sky goes dark with arrows: 1d6 every 0.2s within 100px for 5s.'},
-  ar_dragon:{name:'Dragon_Arrow',icon:'🐉',ult:1,cd:70,kind:'line',len:340,w:24,dice:[8,6],n:3,c:'#ff6a3a',txt:'Dragon_Arrow · ult · 70s. A dragon-shaped arrow tears down her lane: 8d6 to every zombie in the next 340px.'},
+  ar_thousand:{name:'Thousand_Arrows',icon:'🌌',ult:1,cd:45,kind:'zone',r:100,T:10,every:.2,dice:[1,6],range:320,n:3,c:'#8ae03a',txt:'Thousand_Arrows · ult · 45s. The sky goes dark with arrows: 1d6 every 0.2s within 100px for 10s.'},
+  ar_dragon:{name:'Dragon_Arrow',icon:'🐉',ult:1,cd:45,kind:'line',len:340,w:24,dice:[8,6],n:3,c:'#ff6a3a',txt:'Dragon_Arrow · ult · 45s. A dragon-shaped arrow tears down her lane: 8d6 to every zombie in the next 340px.'},
   fa_call:{name:'Falcon_Call',icon:'🦅',en:45,cd:22,kind:'summon',T:12,every:.7,dice:[2,4],range:220,count:1,n:2,c:'#c8a060',txt:'Falcon_Call · 45 energy · 22s. A second falcon joins Talon for 12s, diving for 2d4 every 0.7s.'},
   fa_hunt:{name:'Hunting_Party',icon:'🎯',en:40,cd:20,kind:'mark',T:8,amp:.3,range:260,c:'#ffd23f',txt:'Hunting_Party · 40 energy · 20s. The toughest zombie in range takes 30% more damage for 8s.'},
   fa_flock:{name:'Flock',icon:'🐦',en:50,cd:26,kind:'summon',T:8,every:.6,dice:[1,4],range:200,count:4,n:3,c:'#c8a060',txt:'Flock · 50 energy · 26s. Four hawks harry the pack for 8s, 1d4 every 0.6s each.'},
   fa_trap:{name:'Bear_Trap',icon:'🪤',en:40,cd:18,kind:'zone',r:30,T:4,every:1,dice:[2,6],stun:1,range:200,n:2,c:'#c8c8c8',txt:'Bear_Trap · 40 energy · 18s. Traps snap on a pack: 2d6 and a 1s stun every second for 4s.'},
-  fa_sky:{name:'Sky_Hunters',icon:'🦅',ult:1,cd:75,kind:'summon',T:10,every:.5,dice:[2,4],range:240,count:6,n:3,c:'#c8a060',txt:'Sky_Hunters · ult · 75s. Six birds of prey hunt for 10s, 2d4 every 0.5s each.'},
-  fa_thunder:{name:'Thunderbird',icon:'⚡',ult:1,cd:70,kind:'zone',r:80,T:5,every:.4,dice:[2,6],stun:.2,range:260,n:3,c:'#7fd0ff',txt:'Thunderbird · ult · 70s. A storm bird circles the thickest pack: 2d6 every 0.4s within 80px for 5s.'},
+  fa_sky:{name:'Sky_Hunters',icon:'🦅',ult:1,cd:45,kind:'summon',T:15,every:.5,dice:[2,4],range:240,count:6,n:3,c:'#c8a060',txt:'Sky_Hunters · ult · 45s. Six birds of prey hunt for 15s, 2d4 every 0.5s each.'},
+  fa_thunder:{name:'Thunderbird',icon:'⚡',ult:1,cd:45,kind:'zone',r:80,T:10,every:.4,dice:[2,6],stun:.2,range:260,n:3,c:'#7fd0ff',txt:'Thunderbird · ult · 45s. A storm bird circles the thickest pack: 2d6 every 0.4s within 80px for 10s.'},
   gb_chips:{name:'Poker_Chips',icon:'🪙',en:45,cd:16,kind:'line',len:150,w:12,dice:[2,6],n:2,c:'#ffd23f',txt:'Poker_Chips · 45 energy · 16s. A spray of razor chips down his lane: 2d6 to every zombie in the next 150px.'},
   gb_allin:{name:'All_In',icon:'🃏',en:45,cd:26,kind:'buff',st:{dm:.4,cr:10},T:8,n:3,c:'#ff4ad2',txt:'All_In · 45 energy · 26s. He pushes all his chips in: +40% damage and +10% crit for 8s.'},
   gb_jack:{name:'Blackjack',icon:'🂡',en:50,cd:20,kind:'blast',r:40,dice:[3,7],range:200,n:2,c:'#c64aff',txt:'Blackjack · 50 energy · 20s. 21 or bust: 3d7 to everything within 40px of the thickest pack.'},
-  gb_777:{name:'Triple_Seven',icon:'🎰',ult:1,cd:75,kind:'zone',r:80,T:5,every:.35,dice:[2,7],range:240,n:3,c:'#ffd23f',txt:'Triple_Seven · ult · 75s. The jackpot hits the thickest pack: 2d7 every 0.35s within 80px for 5s.'},
-  gb_vegas:{name:'Viva_Las_Vegas',icon:'🌃',ult:1,cd:70,kind:'buff',team:1,r:9999,st:{dm:.2,cr:10},T:12,n:3,c:'#ff4ad2',txt:'Viva_Las_Vegas · ult · 70s. The whole team gets +20% damage and +10% crit for 12s.'},
+  gb_777:{name:'Triple_Seven',icon:'🎰',ult:1,cd:45,kind:'zone',r:80,T:10,every:.35,dice:[2,7],range:240,n:3,c:'#ffd23f',txt:'Triple_Seven · ult · 45s. The jackpot hits the thickest pack: 2d7 every 0.35s within 80px for 10s.'},
+  gb_vegas:{name:'Viva_Las_Vegas',icon:'🌃',ult:1,cd:45,kind:'buff',team:1,r:9999,st:{dm:.2,cr:10},T:15,n:3,c:'#ff4ad2',txt:'Viva_Las_Vegas · ult · 45s. The whole team gets +20% damage and +10% crit for 15s.'},
   pa_doodle:{name:'Doodle_Bots',icon:'✏️',en:45,cd:24,kind:'summon',T:12,every:.6,dice:[1,4],range:180,count:2,n:2,c:'#ff8ad2',txt:'Doodle_Bots · 45 energy · 24s. She sketches two little robots that run in and punch zombies for 12s, 1d4 every 0.6s each.'},
   pa_mural:{name:'Mural',icon:'🖼️',en:45,cd:26,kind:'buff',team:1,r:9999,st:{dm:.15,ar:3},T:10,n:3,c:'#c58cff',txt:'Mural · 45 energy · 26s. An inspiring mural: the team gets +15% damage and +3 armor for 10s.'},
   pa_abstract:{name:'Abstract_Art',icon:'🎨',en:45,cd:20,kind:'zone',r:55,T:5,every:.5,dice:[1,6],slow:.3,range:220,n:2,c:'#ff4ad2',txt:'Abstract_Art · 45 energy · 20s. A splash of chaos: 1d6 every 0.5s and slowed 30% within 55px for 5s.'},
-  pa_master:{name:'Masterpiece',icon:'🖌️',ult:1,cd:75,kind:'summon',T:15,every:.6,dice:[3,6],range:160,count:1,n:3,big:1,c:'#c58cff',txt:'Masterpiece · ult · 75s. She paints a living masterpiece that fights for 15s, 3d6 every 0.6s.'},
-  pa_gallery:{name:'Gallery_Night',icon:'🏛️',ult:1,cd:70,kind:'buff',team:1,r:9999,hot:.4,st:{dm:.2},T:10,low:.6,n:3,c:'#7dff9a',txt:'Gallery_Night · ult · 70s. The team heals 40% of max life over 10s and gets +20% damage.'}});
+  pa_master:{name:'Masterpiece',icon:'🖌️',ult:1,cd:45,kind:'summon',T:20,every:.6,dice:[3,6],range:160,count:1,n:3,big:1,c:'#c58cff',txt:'Masterpiece · ult · 45s. She paints a living masterpiece that fights for 20s, 3d6 every 0.6s.'},
+  pa_gallery:{name:'Gallery_Night',icon:'🏛️',ult:1,cd:45,kind:'buff',team:1,r:9999,hot:.6,st:{dm:.2},T:15,low:.6,n:3,c:'#7dff9a',txt:'Gallery_Night · ult · 45s. The team heals 60% of max life over 15s and gets +20% damage.'}});
 Object.assign(ROBOT_SKILL,SK7);
 /* upgrades for skill picks that are the hero's own (older) abilities: they change that ability's numbers */
 const UPA=(sk,id,name,icon,max,fx,d)=>[id,name,icon,max,Object.assign({ab:sk},fx),d];
@@ -882,40 +882,40 @@ Object.assign(SK7,{
   fl_double:{name:'Double_Tap',icon:'🎯',en:50,cd:20,kind:'line',len:280,w:8,dice:[4,8],n:2,c:'#ffd23f',txt:'Double_Tap · 50 energy · 20s. A rifle round that goes through his whole lane: 4d8 to every zombie in the next 280px.'},
   fl_dug:{name:'Dug_In',icon:'⛺',en:45,cd:26,kind:'buff',team:1,r:100,st:{ar:4},dr:.2,T:8,n:3,c:'#8ae03a',txt:'Dug_In · 45 energy · 26s. The team near him digs in: +4 armor and 20% less damage for 8s.'},
   fl_dog:{name:'Camp_Dog',icon:'🐕',en:50,cd:30,kind:'summon',T:15,every:.8,dice:[2,6],range:120,count:1,n:2,big:1,c:'#c8a060',txt:'Camp_Dog · 50 energy · 30s. A scrappy camp dog fights beside him for 15s, biting 2d6 every 0.8s.'},
-  fl_last:{name:'Last_Man_Standing',icon:'🎖️',ult:1,cd:75,kind:'buff',st:{dm:.4,sp:.25},T:10,undying:1,n:3,c:'#ff6a3a',txt:'Last_Man_Standing · ult · 75s. For 10s: +40% damage, +25% attack speed, and he can\'t drop below 1 life.'},
-  fl_crew:{name:'Survivor_Crew',icon:'👥',ult:1,cd:75,kind:'summon',T:12,every:.6,dice:[2,4],range:220,count:3,n:3,c:'#8ae03a',txt:'Survivor_Crew · ult · 75s. Three survivors he saved show up for 12s, 2d4 every 0.6s each.'},
+  fl_last:{name:'Last_Man_Standing',icon:'🎖️',ult:1,cd:45,kind:'buff',st:{dm:.4,sp:.25},T:15,undying:1,n:3,c:'#ff6a3a',txt:'Last_Man_Standing · ult · 45s. For 15s: +40% damage, +25% attack speed, and he can\'t drop below 1 life.'},
+  fl_crew:{name:'Survivor_Crew',icon:'👥',ult:1,cd:45,kind:'summon',T:15,every:.6,dice:[2,4],range:220,count:3,n:3,c:'#8ae03a',txt:'Survivor_Crew · ult · 45s. Three survivors he saved show up for 15s, 2d4 every 0.6s each.'},
   al_acid:{name:'Acid_Pool',icon:'🧪',en:45,cd:18,kind:'zone',r:45,T:6,every:.5,dice:[1,4],slow:.2,range:200,n:2,c:'#8ae03a',txt:'Acid_Pool · 45 energy · 18s. A pool of acid: 1d4 every 0.5s and slowed 20% within 45px for 6s.'},
   al_smell:{name:'Smelling_Salts',icon:'⚗️',en:50,cd:35,kind:'revive',pct:.25,c:'#7dff9a',txt:'Smelling_Salts · 50 energy · 35s. Gets a downed ally back up with 25% life.'},
   al_elixir:{name:'Elixir',icon:'🍷',en:45,cd:24,kind:'buff',team:1,r:120,hot:.2,st:{sp:.1},T:8,low:.7,n:9,c:'#7dff9a',txt:'Elixir · 45 energy · 24s. Allies nearby heal 20% of max life over 8s and get +10% attack speed.'},
   al_plague:{name:'Plague_Flask',icon:'☠️',en:50,cd:22,kind:'zone',r:55,T:6,every:.5,dice:[1,6],range:200,n:3,c:'#5adc5a',txt:'Plague_Flask · 50 energy · 22s. A plague cloud: 1d6 every 0.5s within 55px for 6s.'},
   al_bomb:{name:'Big_Bang',icon:'💥',en:50,cd:22,kind:'blast',r:50,dice:[4,6],stun:.6,range:200,n:3,c:'#ff8a3a',txt:'Big_Bang · 50 energy · 22s. A big flask goes off: 4d6 within 50px of the thickest pack.'},
   al_homun:{name:'Homunculus',icon:'🧟',en:50,cd:30,kind:'summon',T:15,every:.8,dice:[2,6],range:120,count:1,n:2,big:1,c:'#8ae03a',txt:'Homunculus · 50 energy · 30s. A little flesh golem fights for 15s, 2d6 every 0.8s.'},
-  al_philo:{name:'Philosophers_Stone',icon:'💎',ult:1,cd:75,kind:'buff',team:1,r:9999,hot:.4,st:{dm:.2},T:10,low:.6,n:3,c:'#ff4a6a',txt:'Philosophers_Stone · ult · 75s. The team heals 40% of max life over 10s and gets +20% damage.'},
-  al_toxic:{name:'Toxic_Rain',icon:'☔',ult:1,cd:70,kind:'zone',r:90,T:6,every:.4,dice:[2,6],slow:.3,range:240,n:3,c:'#5adc5a',txt:'Toxic_Rain · ult · 70s. Poison falls on the thickest pack: 2d6 every 0.4s within 90px and slowed 30% for 6s.'},
+  al_philo:{name:'Philosophers_Stone',icon:'💎',ult:1,cd:45,kind:'buff',team:1,r:9999,hot:.6,st:{dm:.2},T:15,low:.6,n:3,c:'#ff4a6a',txt:'Philosophers_Stone · ult · 45s. The team heals 60% of max life over 15s and gets +20% damage.'},
+  al_toxic:{name:'Toxic_Rain',icon:'☔',ult:1,cd:45,kind:'zone',r:90,T:10,every:.4,dice:[2,6],slow:.3,range:240,n:3,c:'#5adc5a',txt:'Toxic_Rain · ult · 45s. Poison falls on the thickest pack: 2d6 every 0.4s within 90px and slowed 30% for 10s.'},
   cu_void:{name:'Void_Zone',icon:'🕳️',en:45,cd:18,kind:'zone',r:45,T:5,every:.5,dice:[1,6],slow:.3,range:200,n:2,c:'#8a4aff',txt:'Void_Zone · 45 energy · 18s. A tear in reality: 1d6 every 0.5s and slowed 30% within 45px for 5s.'},
   cu_curse:{name:'Curse',icon:'🔮',en:40,cd:18,kind:'mark',T:8,amp:.3,range:220,c:'#c64aff',txt:'Curse · 40 energy · 18s. The toughest zombie in range takes 30% more damage for 8s.'},
   cu_ward:{name:'Dark_Ward',icon:'🛡️',en:40,cd:22,kind:'buff',st:{ar:4,ls:6},dr:.25,T:6,n:2,c:'#8a4aff',txt:'Dark_Ward · 40 energy · 22s. 25% less damage, +4 armor and +6% lifesteal for 6s.'},
   cu_rift:{name:'Rift',icon:'🌀',en:50,cd:22,kind:'blast',r:50,dice:[4,6],stun:1,range:200,n:3,c:'#8a4aff',txt:'Rift · 50 energy · 22s. Reality snaps shut: 4d6 within 50px and a 1s stun.'},
   cu_mass:{name:'Dark_Mass',icon:'🕯️',en:45,cd:26,kind:'buff',team:1,r:9999,st:{dm:.15,ls:5},T:8,n:3,c:'#c64aff',txt:'Dark_Mass · 45 energy · 26s. The team gets +15% damage and +5% lifesteal for 8s.'},
   cu_spawn:{name:'Void_Spawn',icon:'👁️',en:50,cd:28,kind:'summon',T:12,every:.7,dice:[2,6],range:160,count:2,n:2,c:'#8a4aff',txt:'Void_Spawn · 50 energy · 28s. Two void things crawl out for 12s, 2d6 every 0.7s each.'},
-  cu_eclipse:{name:'Eclipse',icon:'🌑',ult:1,cd:75,kind:'zone',r:100,T:6,every:.5,dice:[2,6],slow:.3,range:260,n:3,c:'#8a4aff',txt:'Eclipse · ult · 75s. The sun goes out over the thickest pack: 2d6 every 0.5s within 100px and slowed 30% for 6s.'},
-  cu_ascend:{name:'Ascension',icon:'🌌',ult:1,cd:70,kind:'buff',st:{dm:.5,ls:10},dr:.2,T:12,n:3,c:'#c64aff',txt:'Ascension · ult · 70s. For 12s: +50% damage, 10% lifesteal and 20% less damage taken.'},
+  cu_eclipse:{name:'Eclipse',icon:'🌑',ult:1,cd:45,kind:'zone',r:100,T:10,every:.5,dice:[2,6],slow:.3,range:260,n:3,c:'#8a4aff',txt:'Eclipse · ult · 45s. The sun goes out over the thickest pack: 2d6 every 0.5s within 100px and slowed 30% for 10s.'},
+  cu_ascend:{name:'Ascension',icon:'🌌',ult:1,cd:45,kind:'buff',st:{dm:.5,ls:10},dr:.2,T:15,n:3,c:'#c64aff',txt:'Ascension · ult · 45s. For 15s: +50% damage, 10% lifesteal and 20% less damage taken.'},
   sh_ping:{name:'Ping',icon:'📡',en:35,cd:16,kind:'mark',T:8,amp:.25,range:260,c:'#36e2ff',txt:'Ping · 35 energy · 16s. He pings the toughest zombie: 25% more damage taken for 8s.'},
   sh_firewall:{name:'Firewall',icon:'🧱',en:45,cd:24,kind:'buff',team:1,r:120,st:{ar:4},dr:.2,T:6,n:3,c:'#ff8a3a',txt:'Firewall · 45 energy · 24s. Allies nearby get +4 armor and 20% less damage for 6s.'},
   sh_patch:{name:'Hotfix',icon:'🩹',en:40,cd:22,kind:'buff',team:1,r:150,heal:.12,T:1,low:.6,n:9,c:'#7dff9a',txt:'Hotfix · 40 energy · 22s. Allies nearby heal 12% of max life.'},
   sh_ddos:{name:'DDoS',icon:'💻',en:50,cd:22,kind:'zone',r:50,T:5,every:.4,dice:[1,4],stun:.2,range:200,n:3,c:'#36e2ff',txt:'DDoS · 50 energy · 22s. Overloads a pack: 1d4 every 0.4s with short stuns within 50px for 5s.'},
   sh_drone:{name:'Tracking_Drone',icon:'🛸',en:45,cd:26,kind:'summon',T:15,every:.5,dice:[1,4],range:200,count:1,n:2,c:'#36e2ff',txt:'Tracking_Drone · 45 energy · 26s. A drone shoots 1d4 every 0.5s for 15s.'},
   sh_ot:{name:'Overtime',icon:'⏰',en:45,cd:26,kind:'buff',team:1,r:9999,st:{sp:.15},T:8,n:3,c:'#ffd23f',txt:'Overtime · 45 energy · 26s. The whole team gets +15% attack speed for 8s.'},
-  sh_root:{name:'Root_Access',icon:'🔓',ult:1,cd:75,kind:'mark',all:1,T:10,amp:.3,team:{sp:.15},c:'#36e2ff',txt:'Root_Access · ult · 75s. Every zombie on screen takes 30% more damage for 10s, and the team gets +15% attack speed.'},
-  sh_cloud:{name:'Cloud_Backup',icon:'☁️',ult:1,cd:75,kind:'buff',team:1,r:9999,hot:.4,dr:.15,T:10,low:.6,n:3,c:'#7fd0ff',txt:'Cloud_Backup · ult · 75s. The team heals 40% of max life over 10s and takes 15% less damage.'},
+  sh_root:{name:'Root_Access',icon:'🔓',ult:1,cd:45,kind:'mark',all:1,T:15,amp:.3,team:{sp:.15},c:'#36e2ff',txt:'Root_Access · ult · 45s. Every zombie on screen takes 30% more damage for 15s, and the team gets +15% attack speed.'},
+  sh_cloud:{name:'Cloud_Backup',icon:'☁️',ult:1,cd:45,kind:'buff',team:1,r:9999,hot:.6,dr:.15,T:15,low:.6,n:3,c:'#7fd0ff',txt:'Cloud_Backup · ult · 45s. The team heals 60% of max life over 15s and takes 15% less damage.'},
   bu_rot:{name:'Rot_Cloud',icon:'🤢',en:40,cd:18,kind:'zone',r:45,T:5,every:.5,dice:[1,4],slow:.2,range:160,n:2,c:'#8ae03a',txt:'Rot_Cloud · 40 energy · 18s. A stink cloud: 1d4 every 0.5s and slowed 20% within 45px for 5s.'},
   bu_bones:{name:'Bone_Armor',icon:'🦴',en:40,cd:22,kind:'buff',st:{ar:6},dr:.3,T:6,n:2,c:'#f2eee6',txt:'Bone_Armor · 40 energy · 22s. 30% less damage and +6 armor for 6s.'},
   bu_feast:{name:'Feast',icon:'🍖',en:40,cd:22,kind:'buff',heal:.15,st:{ls:8},T:6,low:.6,n:3,c:'#e8183a',txt:'Feast · 40 energy · 22s. He heals 15% of max life and gets +8% lifesteal for 6s.'},
   bu_swing:{name:'Big_Swing',icon:'💪',en:50,cd:20,kind:'blast',r:35,dice:[4,6],stun:.8,range:50,n:2,c:'#ff6a3a',txt:'Big_Swing · 50 energy · 20s. A huge arm swing: 4d6 within 35px in front of him and a short stun.'},
   bu_buddies:{name:'Grave_Buddies',icon:'💀',en:50,cd:28,kind:'summon',T:12,every:.8,dice:[1,6],range:150,count:3,n:2,c:'#f2eee6',txt:'Grave_Buddies · 50 energy · 28s. Three skeleton pals climb out for 12s, 1d6 every 0.8s each.'},
   bu_shots:{name:'Six_Shooter',icon:'🔫',en:45,cd:18,kind:'line',len:180,w:10,dice:[3,6],n:2,c:'#ffd23f',txt:'Six_Shooter · 45 energy · 18s. Six quick shots down his lane: 3d6 to every zombie in the next 180px.'},
-  bu_dia:{name:'Dia_de_los_Muertos',icon:'💀',ult:1,cd:75,kind:'summon',T:12,every:.5,dice:[2,6],range:200,count:5,n:3,c:'#ff8ad2',txt:'Dia_de_los_Muertos · ult · 75s. Five spirits dance with him for 12s, 2d6 every 0.5s each.'},
-  bu_undead:{name:'Truly_Undying',icon:'⚰️',ult:1,cd:75,kind:'buff',st:{dm:.4,ls:12},T:10,undying:1,n:3,c:'#8ae03a',txt:'Truly_Undying · ult · 75s. For 10s: +40% damage, 12% lifesteal, and he can\'t drop below 1 life.'}});
+  bu_dia:{name:'Dia_de_los_Muertos',icon:'💀',ult:1,cd:45,kind:'summon',T:15,every:.5,dice:[2,6],range:200,count:5,n:3,c:'#ff8ad2',txt:'Dia_de_los_Muertos · ult · 45s. Five spirits dance with him for 15s, 2d6 every 0.5s each.'},
+  bu_undead:{name:'Truly_Undying',icon:'⚰️',ult:1,cd:45,kind:'buff',st:{dm:.4,ls:12},T:15,undying:1,n:3,c:'#8ae03a',txt:'Truly_Undying · ult · 45s. For 15s: +40% damage, 12% lifesteal, and he can\'t drop below 1 life.'}});
 Object.assign(ROBOT_SKILL,SK7);
 Object.assign(TREE7,{
   flannel:{start:['aimed','trip','elite'],   /* 0.12.735 rebuilt the Warhound way: every talent works his own kit */
@@ -1699,8 +1699,8 @@ const ABIL_DESC={
   hullslam:'Hull_Slam · 50 energy · 25s. Dashes up to 75 px behind a green energy wave and rams the first zombie for half his Vitality. It flies back 75 px; if it hits another zombie or an obstacle on the way, both are stunned 1s and take 2d4.',
   drone:'Battle_Drone (passive) · a drone hovers just over and behind him all stage and fires like the Engineer\'s turrets. It can\'t be hit, and keeps fighting over his body if he goes down.',
   medbay:'Medical_Bay_Upgrade · 35 energy · 20s. He injects a hurt ally (not a machine) with a serum: 50% of their max life healed over 10s, 20% less damage taken, and 20% faster attacks and movement. While this is picked he also counts as a Medic for team roles.',
-  aerial:'Aerial_Assault (ultimate) · no energy · 65s. He flies up for 15s: ground zombies can\'t touch him, his lazer reaches 50% further, and Arc_Surge and Missile_Barrage come back twice as fast.',
-  overdrive:'Maximum_Overdrive (ultimate) · no energy · 50s. For 12s he redlines: up to +100% attack and move speed, +50% cooldown speed and +5 energy a second, holding strong for 8s and then fading fast over the last 4s. When it ends he is stunned for 5s.',
+  aerial:'Aerial_Assault (ultimate) · no energy · 45s. He flies up for 20s: ground zombies can\'t touch him, his lazer reaches 50% further, and Arc_Surge and Missile_Barrage come back twice as fast.',
+  overdrive:'Maximum_Overdrive (ultimate) · no energy · 40s. For 15s he redlines: up to +100% attack and move speed, +50% cooldown speed and +5 energy a second, holding strong for 10s and then fading fast over the last 5s. When it ends he is stunned for 5s.',
   directive:'Primary_Directive · one skill, two choices, one shared cooldown. TACTICAL_RETREAT (free, 53.5s): when he drops under 30% he jetpacks in a big arc back to the rear; a blue shield caps every hit at 5 in the air and he fires about 3 missiles on the way. CARPET_BOMB (45 energy, 40s): jetpacks FORWARD 350 to 600px (never a short hop) over the horde and drops 6 missiles onto whatever is under him (same shield). Either one lands with a GROUND SMASH: 2d6 to everything within 135px, knocked hard away from him. Using either puts both on cooldown. He bombs on 4+ zombies (or a boss) ahead while over 45%, and saves it to bail out when he\'s low.',
   missiles:'Missile_Barrage · 60 energy · 20s. The pod on his back pops open and lobs 3 missiles high over the fight onto a group, spread wide; each one 2d4 in a small blast.',
   smoke:'Smoke_Screen · 50 energy · 21.5s. Lobs smoke between a hurt ally and the zombies on them: a 180px cloud for 6s. Zombies inside move 30% slower and miss half their attacks. Allies inside dodge 25% of hits and are STEALTHED (zombies lose track of them) until 5s after they step out or attack.',
@@ -3060,9 +3060,9 @@ class Game{
         {const C0=CHAR[h.key]||{};const old=(C0.flatHp||0)+(C0.stamina||0)*(C0.hpPerStamina||7);if(LIFE_BASE[h.key]!=null&&old>0)h.max*=(LIFE_BASE[h.key]+10*T('VIT'))/old;else h.max+=10*dl('VIT');}h.spiRegen=.25*T('VIT');h.healIn=1+.0075*T('VIT');
         h.endRes=Math.max(0,Math.min(.75,.005*T('END')));h.kbRes=Math.min(.95,(h.kbRes||0)+h.endRes);h.armEff=1+.01*T3('END');   /* 0.12.791 (Kyle) stat buffs */
         h.kbOut=1+.005*T('STR');h.stagOut=1+.005*T('STR');h.pCritMulM=.03*T3('STR');
-        h.meleeSpd*=1+.005*dl('DEX');h.rangedSpd*=1+.005*dl('DEX');h.mvMul+=.005*dl('DEX');h.pCrit=.01*T3('DEX');h.pCritMulR=.03*T3('DEX');h.pCritMul=0;h.dexGain=dl('DEX');
+        h.meleeSpd*=1+.005*dl('DEX');h.rangedSpd*=1+.005*dl('DEX');h.mvMul+=.005*dl('DEX');h.pCrit=.01*T3('DEX');h.pCritMulR=.03*T3('DEX');h.pCritMul=0;h.dexGain=dl('DEX');h.armorPts=(h.armorPts||0)+(Math.floor(T('DEX')/5)-Math.floor(Tb('DEX')/5));   /* 0.12.818 (Kyle): every 5 DEX gained +1 armor */
         h.acc+=2*d3('FOC');   /* accuracy: his starting accuracy already counts his starting Focus */h.enRegenB+=.05*dl('FOC')+.07*dl('SPI');h.cdr=Math.max(0,Math.min(.5,(h.cdr||0)+.005*T('FOC')));h.focHit=.005*T3('FOC');
-        h.enMaxB+=3*dl('INT');h.mCritMul=(h.mCritMul||0)+.03*T3('INT');   /* 0.12.790 fix: keep the Arcane role's crit damage */h.mCrit=.01*T3('INT')+(this.roles&&this.roles.arcane&&!h.pet&&rolesOf(h.key).includes('arcane')?this.roles.arcane.t.cr/100:0);
+        h.enMaxB+=3*dl('INT');{const ms=(H&&TREE7[h.key]&&H.mast)||0;h.max+=3*ms;h.enMaxB+=2*ms;h.mastLife=3*ms;h.mastEn=2*ms;}   /* 0.12.818 (Kyle): each mastery bar point +3 max life, +2 max energy */h.mCritMul=(h.mCritMul||0)+.03*T3('INT');   /* 0.12.790 fix: keep the Arcane role's crit damage */h.mCrit=.01*T3('INT')+(this.roles&&this.roles.arcane&&!h.pet&&rolesOf(h.key).includes('arcane')?this.roles.arcane.t.cr/100:0);
         h.ailRes=Math.max(0,Math.min(.4,.03*T3('SPI')));h.ailShort=0;h.healOut=1+.015*T('SPI');h.revSpi=Math.max(0,.015*T('SPI'));h.revSpd=1;
         h.luck+=2.5*d(5);
         {const ELa=((h.base.char&&h.base.char.abilities)||[]).find(a=>a.id==='elite');if(ELa){if(ELa.ownAcc)h.acc+=ELa.ownAcc;if(ELa.critBleed)h.critBleedR=1;}}   /* 0.12.791 Elite_Hunters */
@@ -3237,7 +3237,25 @@ class Game{
   robSum(h){h.robGain=(h.robL||[]).reduce((s,r)=>s+r.n*r.per*(r.keep!=null?r.keep:.5),0);h.robN=(h.robL||[]).length;}
   robStep(dt){for(const h of this.heroes)if(h.robL&&h.robL.length)for(const r of h.robL.slice()){r.t-=dt;if(r.e)r.e.robT=r.t;if(r.e&&r.e.dead&&!r.paid){r.paid=1;const RB=(h.base&&h.base.char&&h.base.char.abilities||[]).find(a=>a.id==='robbery');if(RB&&RB.killEn>0&&h.alive){const g=r.n*RB.killEn;h.en=Math.min(h.enMax||100,(h.en||0)+g);this.text(this.heroX(h),(h.gy||this.G)-44,'+'+Math.round(g)+' EN','#7ad0ff');}}   /* 0.12.711 Heavy_Pockets full bonus: robbed zombies pay out energy */if(r.t<=0||!r.e||r.e.dead)this.robEnd(h,r);}}
   paintSlimes(o,x,gy,n,h0){const MU=((o.base&&o.base.char&&o.base.char.abilities)||[]).find(a=>a.id==='muse')||{life:10,spd:12,heal:.05,buff:.15,buffT:5,dmg:[1,4]};const have=(this.pslimes||[]).filter(q=>q.owner===o&&!q.done).length;n=Math.min(Math.round(n),(MU.cap||6)+3-have);for(let i=0;i<n;i++)(this.pslimes=this.pslimes||[]).push({owner:o,M:MU,x,gy,h:h0||6,vh:70+this.rng()*50,vx:(this.rng()-.5)*120,ph:'fly',t:0,col:Math.floor(this.rng()*5),face:1});}
+  /* 0.12.818 (Kyle) COLD: a shared mechanic any ice/snow move can use. addCold(e,n,src) stacks Cold on a zombie:
+     each stack slows it 8% (up to 40%); at 6 stacks (12 for Alphas and bosses) it FREEZES solid (2s, Alphas/bosses 1s),
+     tinted a dark icy blue, then gets 2.5s of thaw before Cold can build again. Stacks melt off one at a time after 3s
+     with no new Cold. Anything that dies while frozen SHATTERS: ice shards hit every zombie close by (12% of the
+     frozen one's max life, 5% for an Alpha/boss) and give each one a stack of Cold, so packs can chain-shatter. */
+  addCold(e,n,src){if(!e||e.dead||!(n>0))return false;if(e.frozenT>0||e.coldImm>0)return false;if(e.E&&e.E.coldImm)return false;
+    const big=!!(e.boss||e.bossForm),cap=big?12:6;e.cold=Math.min(cap,(e.cold||0)+n);e.coldT=3;if(src&&src.key)e.coldSrc=src;
+    if(e.cold>=cap)this.freeze(e,big?1:2,src);return true;}
+  freeze(e,T,src){if(!e||e.dead)return;e.cold=0;e.frozenT=Math.max(e.frozenT||0,T);e.frozen0=e.frozenT;e.stun=Math.max(e.stun||0,T);e.coldImm=T+2.5;if(src&&src.key)e.coldSrc=src;
+    const y=(e.y!=null&&e.fly?e.y:(e.gy!=null?e.gy:this.G));this.text(e.x,y-52,'FROZEN!','#9ad8ff');this.pfx({s:'burst',x:e.x,y:y-14,gy:y,life:.5,c:'#cfefff',n:10});this.fx.push({k:'ring',x:e.x,y:y-6,r:18,t:0,c:'#9ad8ff'});this.ev('freeze',{});}
+  coldStep(e,dt){if(e.frozenT>0){e.frozenT-=dt;if(e.frozenT<=0){e.frozenT=0;const y=e.gy!=null?e.gy:this.G;this.pfx({s:'burst',x:e.x,y:y-14,gy:y,life:.35,c:'#e8f8ff',n:5});}}
+    if(e.coldImm>0)e.coldImm-=dt;
+    if(e.cold>0){e.coldT=(e.coldT||0)-dt;if(e.coldT<=0){e.cold--;e.coldT=.75;}const cs=Math.min(.4,.08*e.cold);if(cs>0){e.slow=Math.max(e.slow||0,cs);e.slowT=Math.max(e.slowT||0,.15);}}}
+  shatter(e,src){const big=!!(e.boss||e.bossForm),dmg=Math.max(4,e.max*(big?.05:.12)),S=(e.coldSrc&&e.coldSrc.alive)?e.coldSrc:(src&&src.key&&src.alive?src:null);
+    const x=e.x,y=e.fly&&e.y!=null?e.y:(e.gy!=null?e.gy:this.G);this.text(x,y-58,'SHATTER!','#cfefff');this.ev('shatter',{});
+    this.fx.push({k:'shards',x,y:y-16,gy:y,t:0,life:.7,n:big?18:12,seed:(e.id||x)*.37});this.pfx({s:'burst',x,y:y-14,gy:y,life:.6,c:'#e8f8ff',n:14});this.fx.push({k:'ring',x,y:y-6,r:40,t:0,c:'#9ad8ff'});
+    for(const o of this.enemies){if(o===e||o.dead)continue;const oy=o.gy!=null?o.gy:this.G;if(Math.abs(o.x-x)<=40+(o.boss?o.w||0:0)&&(o.boss||o.fly||Math.abs(oy-(e.gy!=null?e.gy:this.G))<=14)){this.hitEnemy(o,dmg,S,{nocrit:1});if(!o.dead)this.addCold(o,1,S);}}}
   kill(e,src){
+    if(e.frozenT>0&&!e._shat){e._shat=1;this.shatter(e,src);}   /* 0.12.818: a zombie that dies frozen shatters */
     if(e.plague&&e.poison>0&&!e._plagued){e._plagued=1;const nx=this.enemies.filter(o=>!o.dead&&o!==e&&!(o.E&&o.E.poisonImm)&&Math.abs(o.x-e.x)<120).sort((a,b)=>Math.abs(a.x-e.x)-Math.abs(b.x-e.x))[0];if(nx&&this.addPoison(nx,e.poison)){nx.plague=1;this.text(nx.x,(nx.y||nx.gy||this.G)-56,'PLAGUE','#7dff6a');}}   /* 0.12.767 Poison_Darts full points: a poisoned zombie's stacks jump to the nearest one when it dies */
     if(src&&src.key==='painter'&&e.slowT>0&&!e.fly){const WC=((src.base&&src.base.char&&src.base.char.abilities)||[]).find(x=>x.id==='wetcanvas');if(WC&&WC.drip)this.paintSlimes(src,e.x,e.gy!=null?e.gy:this.G,1);}   /* 0.12.753 Drip full bonus */
     if(src&&src.key==='falconer'&&e.markT>0){const KE=((src.base&&src.base.char&&src.base.char.abilities)||[]).find(x=>x.id==='keen');if(KE&&KE.pass){const n=this.enemies.filter(o=>o!==e&&!o.dead&&Math.abs(o.x-e.x)<60).sort((a,b)=>Math.abs(a.x-e.x)-Math.abs(b.x-e.x))[0];if(n){n.markT=Math.max(n.markT||0,e.markT);n.markAmp=Math.max(n.markAmp||0,e.markAmp||.12);this.pfx({s:'status',st:'mark',src:n,x:n.x,life:n.markT,c:'#ff3040'});}}}   /* 0.12.748 Apex full bonus: the mark jumps to the next zombie */
@@ -3418,7 +3436,7 @@ class Game{
     case 'aegis':{if(check)return near(160).length>=3||E.some(e=>e.E&&(e.E.lob||e.E.ranged||e.type==='skarcher')&&Math.abs(e.x-hx)<260);const T0=near(260)[0],dir=T0?Math.sign(T0.x-hx)||1:1;(this.walls=this.walls||[]).push({x:hx+dir*24,t:10,dir,src:h,seen:new Map()});this.text(hx,gy-56,'AEGIS!','#7fb8ff');return true;}
     case 'hound':{if(check)return near(160).length>=2&&!(this.pets||[]).some(p=>p.hound&&p.alive);const dg=this.spawnDog(4,1,true);if(dg){dg.hound=1;dg.houndT=25;dg.def={key:'dog',name:'Crimson_Hound'};dg.max=dg.hp=110;dg.dmgMul=(dg.dmgMul||1)*1.5;dg.owner=h;dg.x=h.x-8;}this.text(hx,gy-56,'CRIMSON HOUND!','#ff3a4a');return true;}
     case 'driveby':{if(check)return E.filter(e=>!e.fly&&e.x>0&&e.x<this.W).length>=4;(this.cars=this.cars||[]).push({t:0,T:2.6,acc:0,n:0,src:h});this.text(hx,gy-56,'DRIVE BY!','#c070ff');return true;}
-    case 'aerial':{if(check)return near(200).length>=3&&!(h.aerialT>0);const a7=h.t7r||(()=>0);h.aerialT=15+a7('u_aer1');if(a7('u_aer1')>=5)h.msT=0;if(a7('u_aer2')>=5){const SU7=(h.base.char.abilities||[]).find(a=>a.id==='surge');if(SU7){h.surgeT=SU7.dur+a7('w9');addMood(h,{range:SU7.slide},h.surgeT,'surge');}}if(h.t7r)this.r7Stack(h);const SU=(h.base.char.abilities||[]).find(a=>a.id==='surge');if(SU&&!h.aerSave){h.aerSave=SU.range;SU.range*=1.5;}this.text(hx,gy-56,'AERIAL ASSAULT!','#9ad0ff');return true;}
+    case 'aerial':{if(check)return near(200).length>=3&&!(h.aerialT>0);const a7=h.t7r||(()=>0);h.aerialT=20+a7('u_aer1');if(a7('u_aer1')>=5)h.msT=0;if(a7('u_aer2')>=5){const SU7=(h.base.char.abilities||[]).find(a=>a.id==='surge');if(SU7){h.surgeT=SU7.dur+a7('w9');addMood(h,{range:SU7.slide},h.surgeT,'surge');}}if(h.t7r)this.r7Stack(h);const SU=(h.base.char.abilities||[]).find(a=>a.id==='surge');if(SU&&!h.aerSave){h.aerSave=SU.range;SU.range*=1.5;}this.text(hx,gy-56,'AERIAL ASSAULT!','#9ad0ff');return true;}
     case 'fema':{const al=this.alive().filter(o=>!o.pet);const mine=(this.blds||[]).some(b=>b.k==='fema'&&b.hp>0)||(this.founds||[]).some(f=>f.k==='fema');const hurt=al.reduce((a,o)=>a+(1-o.hp/o.max),0)/Math.max(1,al.length);
       if(check)return !mine&&(hurt>.15||this.enemies.filter(e=>!e.dead&&e.x<this.W).length>=3);const cx=this.openSpot(Math.max(14,al.reduce((a,o)=>a+this.heroX(o),0)/Math.max(1,al.length)-10),20)||Math.max(14,al.reduce((a,o)=>a+this.heroX(o),0)/Math.max(1,al.length)-10);
       (this.founds=this.founds||[]).push({k:'fema',x:cx,gy:LANES[2],pct:0,owner:h,t:0,W:{k:'fema'}});this.text(cx,LANES[2]-30,'FEMA PROVISIONS','#7ab8ff');Comms.bubble(this,h,Comms.pick(['Supplies are here!','Help me set up the station!','FEMA drop, build it up!']),true);return true;}   /* 0.12.426 (Kyle) */
@@ -3485,7 +3503,7 @@ class Game{
         else if(vk==='wave')this.pfx({s:'wave',x:hx+dir*R,y:gy,r:R,life:.5,c:vc});
         else if(vk==='streak')for(const e of ts)this.pfx({s:'streak',x:hx,y:gy-14,x1:e.x,y1:eg(e)-8,life:.3,c:vc});
         else for(const e of ts)this.pfx({s:vk,x:e.x,y:vk==='slash2'||vk==='flash'?eg(e)-12:eg(e),gy:eg(e),dir,life:vk==='thunder'?.4:.5,c:vc,n:8,seed:e.x});}
-      h.ulT[U.name]=(U.cd||50)*(1-(h.cdr||0));this.text(hx,gy-62,U.name.replace(/_/g,' ').toUpperCase()+'!','#ffd23f');this.fx.push({k:'ring',x:hx,y:gy-14,r:o.aoe?o.aoe[0]:26,t:0,c:'#ffd23f'});this.ev('shout',{});}}
+      h.ulT[U.name]=(U.cd||50)*(1-(h.cdr||0))+this.ultDur(h,o);   /* 0.12.818 (Kyle): a timed ultimate's cooldown starts once its effect is over */this.text(hx,gy-62,U.name.replace(/_/g,' ').toUpperCase()+'!','#ffd23f');this.fx.push({k:'ring',x:hx,y:gy-14,r:o.aoe?o.aoe[0]:26,t:0,c:'#ffd23f'});this.ev('shout',{});}}
   hurtHero(h,amt,from){if(amt>0&&from&&from.x!=null&&!from.key){const hx=this.heroX(h);if(this.walls&&this.walls.some(w=>Math.abs(from.x-hx)>30&&Math.sign(from.x-w.x)!==Math.sign(hx-w.x)))return 0;if(h.aerialT>0&&!(this._airOK||from.fly||from.type==='bat'||(from.E&&(from.E.lob||from.E.ranged||from.E.fly||from.type==='skarcher'))))return 0;}   /* 0.12.457 (Kyle): up in the air only bats, lobs, arrows and thrown axes reach him */
     if(amt>0&&!(from&&from.key))amt*=ENEMY_DMG;
     if(amt>0&&!h.pet&&(h.hp-amt)/h.max<.4&&h.hp/h.max>=.4)for(const S of this.heroes)if(S!==h&&S.alive&&S.fx6&&S.fx6.ping&&Math.abs(this.heroX(S)-this.heroX(h))<150){S.en=Math.min(S.enMax||100,(S.en||0)+8*S.fx6.ping);this.text(this.heroX(S),(S.gy||this.G)-56,'PING','#7ad8ff');}   /* 0.12.581 Ping */
@@ -3676,7 +3694,7 @@ class Game{
       case 'meteor':{const x=E.x,g2=eg(E);this.procAnim(h);this.pfx({s:'proj',p:'meteor',x:x+30,y:g2-130,x0:x+30,y0:g2-130,x1:x,y1:g2-4,arc:0,life:.55,c:'#ff7020'});
         setTimeoutSafe(this,.55,()=>{this.pfx({s:'boom',x,y:g2,r:30,life:.8});this.pfx({s:'wave',x,y:g2,r:40,life:.5,c:'#ff7020'});this.pfx({s:'scorch',x,y:g2,life:3});this.shake=Math.max(this.shake||0,.22);this.ev('boom',{});
           for(const o of foeNear(x,g2,32)){this.hitEnemy(o,a*1.5,h,O);this.addBleed(o,a*.4,3);st(o,'burn',3,'#ff9a30');}});break;}
-      case 'frostNova':{this.procAnim(h);this.pfx({s:'nova',x:hx,y:gy,r:42,life:.6,c:'#a8e8ff'});for(const o of foeNear(hx,gy,42)){this.hitEnemy(o,a*.5,h,O);o.slow=Math.max(o.slow||0,.5);o.slowT=Math.max(o.slowT||0,3);st(o,'slow',3,'#a8e8ff');}break;}
+      case 'frostNova':{this.procAnim(h);this.pfx({s:'nova',x:hx,y:gy,r:42,life:.6,c:'#a8e8ff'});for(const o of foeNear(hx,gy,42)){this.hitEnemy(o,a*.5,h,O);if(!o.dead)this.addCold(o,2,h);o.slow=Math.max(o.slow||0,.5);o.slowT=Math.max(o.slowT||0,3);st(o,'slow',3,'#a8e8ff');}break;}
       case 'spikes':{this.procAnim(h);const d=E?(E.x>=hx?1:-1):fc,hit=new Set();for(let i=0;i<5;i++){const x=hx+d*(14+i*16);setTimeoutSafe(this,.06*i,()=>{this.pfx({s:'spike',x,y:gy,life:.55,seed:i*7.1+hx});
           for(const o of foeNear(x,gy,10))if(!hit.has(o)){hit.add(o);this.hitEnemy(o,a*.7,h,O);}});}break;}
       case 'cyclone':{this.procAnim(h);const d=E?(E.x>=hx?1:-1):fc;const C=this.pfx({s:'cyclone',x:hand[0],y:gy,x0:hand[0],dir:d,life:1.6,c:'#d8e8f0'});
@@ -4056,7 +4074,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
         else if(f.e==='stunf'){for(let i=0;i<4;i++)this.pfx({s:'flash',x:f.x1+(this.rng()-.5)*(f.r||22),y:by-this.rng()*8,life:.25+i*.06,c:'#fff070'});this.pfx({s:'bloom',x:f.x1,y:by,r:f.r||22,life:.5,c:'#f0e040'});this.ev('zap',{});}}if(f.e==='boom'||f.e==='fire')this.ev('boom',{});
       for(const e of hit){if(f.e==='poisonB'){this.hitEnemy(e,f.dmg,h&&h.alive?h:null,{ranged:1});if(!e.dead&&this.rng()<.5)this.addPoison(e,1);continue;}   /* 0.12.466: 50% to poison */   /* basic flask: the whole little splash takes the hit and a poison stack */
         if(f.pw)this.hitEnemy(e,a*f.pw,h,O);if(e.dead)continue;
-        if(f.e==='fire')this.addBleed(e,a*.9,3);else if(f.e==='acid')this.addBleed(e,a*.8,5);else if(f.e==='frost'){e.slow=Math.max(e.slow||0,.5);e.slowT=Math.max(e.slowT||0,3);}
+        if(f.e==='fire')this.addBleed(e,a*.9,3);else if(f.e==='acid')this.addBleed(e,a*.8,5);else if(f.e==='frost'){e.slow=Math.max(e.slow||0,.5);e.slowT=Math.max(e.slowT||0,3);this.addCold(e,3,h);}   /* 0.12.818 frost flasks stack Cold */
         else if(f.e==='boom'){const res=(e.E&&e.E.kbRes)||0;e.kbv=Math.max(e.kbv||0,70*(1-res));e.kbDir=e.x>=f.x1?1:-1;}else if(f.e==='stunf')e.stun=Math.max(e.stun||0,e.bossForm?.3:1);else if(f.e==='web')e.rootT=Math.max(e.rootT||0,e.bossForm?.5:1.5);}}
     this.flasks=F.filter(f=>!f.done);}
   /* 0.12.456 (Kyle) anything built only goes in open ground: no wreck, rock or other building on that spot. Searches outward from x. */
@@ -4645,7 +4663,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(e.bleedT>0||e.bleeds){e.hp-=this.bleedStep(e,dt)*dt;if(e.hp<=0){this.kill(e,null);continue;}}   // nail bleed from Trip Bomb (ignores armor)
       if(e.E&&e.E.ccHalf){if(e.slowT>0)e.slowT-=dt;if(e.stun>0)e.stun-=dt;if(e.rootT>0)e.rootT-=dt;if(e.fearT>0)e.fearT-=dt;if(e.dazeT>0)e.dazeT-=dt;}   /* 0.12.201 (Kyle) Fireman: slows, stuns, roots, dazes run out twice as fast */
       if(e.E&&e.E.kbRes>=1)e.kbv=0;
-      if(e.slowT>0){e.slowT-=dt;if(e.slowT<=0)e.slow=0;}
+      if(e.cold>0||e.frozenT>0||e.coldImm>0)this.coldStep(e,dt);   /* 0.12.818 COLD */      if(e.slowT>0){e.slowT-=dt;if(e.slowT<=0)e.slow=0;}
       if(e.kbv>0){e.x+=(e.kbDir||1)*e.kbv*dt;e.kbv=Math.max(0,e.kbv-e.kbv*8*dt-4*dt);}
       if(e.shoveT>0)this.shoveStep(e,dt);
       if(e.stun>0){e.stun-=dt;continue;}
@@ -4790,7 +4808,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         T.tick=(T.tick||0)+dt;const ticking=T.tick>=A.every;if(ticking)T.tick-=A.every;
         if(T.t<A.dur)for(const e of this.enemies){if(e.dead||e.fly)continue;const ex=e.x-T.x,ez=(e.gy!=null?e.gy:this.G)-T.gy,d=Math.abs(ex);
           if(!e.boss&&d<=A.pullR&&Math.abs(ez)<=A.depth*2){const k=1-d/A.pullR;e.x-=Math.sign(ex)*A.pull*k*dt*(1-((e.E&&e.E.kbRes)||0));if(e.gy!=null)e.gy-=Math.sign(ez)*Math.min(Math.abs(ez),6*k*dt);}   // slight pull toward the funnel
-          if(ticking&&d<=A.inR+(e.boss?e.w:0)&&(e.boss||Math.abs(ez)<=A.depth))this.hitEnemy(e,(this.rollDice(A.dice)+(T.src.flatRanged||0))*T.mul,T.src&&T.src.alive?T.src:null,{nocrit:1});}
+          if(ticking&&d<=A.inR+(e.boss?e.w:0)&&(e.boss||Math.abs(ez)<=A.depth)){this.hitEnemy(e,(this.rollDice(A.dice)+(T.src.flatRanged||0))*T.mul,T.src&&T.src.alive?T.src:null,{nocrit:1});if(A.chill&&!e.dead)this.addCold(e,A.chill,T.src);}}   /* 0.12.818 Freezing Winds */
         if(ticking&&T.t<A.dur)this.ffArea(T.src,T.x,T.gy,A.inR,A.depth,(this.rollDice(A.dice)+(T.src.flatRanged||0))*T.mul);
         if(T.t>=A.dur+.35){T.done=1;if(A.fling){for(const e of this.enemies){if(e.dead||e.fly||e.boss)continue;const ex=e.x-T.x;if(Math.abs(ex)<=A.inR*1.6&&Math.abs((e.gy!=null?e.gy:this.G)-T.gy)<=A.depth*1.5){e.kbv=Math.max(e.kbv||0,80*(1-((e.E&&e.E.kbRes)||0)));e.kbDir=ex>=0?1:-1;e.stun=Math.max(e.stun||0,.5);}}this.fx.push({k:'ring',x:T.x,y:T.gy-2,t:0,r:A.inR*1.6,c:'#bfe8c8'});}}   /* 0.12.768 Gale_Force full points: the funnel throws everything out as it dies */}
       this.cyclones=this.cyclones.filter(T=>!T.done);}
@@ -4877,7 +4895,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(Math.abs(p.x-tx)<8&&Math.abs(p.y-ty)<(tg.boss?40:16)){
         p.hit.add(tg);if(p.opt&&p.opt.ram&&!p.ramDone)this.boltRam(p,tg);const big=BIGP[p.kind]||0;const dmg=p.opt.onHit?p.opt.onHit(tg,p.dmg,0):this.hitEnemy(tg,p.dmg,p.src,{ranged:1,kb:big});if(dmg>0&&p.kind==='bullet'&&p.src&&p.src.key==='teeg')this.robHit(p.src,tg);
         if(p.splash)for(const o of this.enemies)if(o!==tg&&!o.dead&&Math.abs(o.x-tg.x)<p.splash)this.hitEnemy(o,p.dmg*.5,p.src,{ranged:1,nocrit:1});
-        if(p.chill&&!tg.dead){tg.slow=Math.max(tg.slow,.25);tg.slowT=1.5;}
+        if(p.chill&&!tg.dead){tg.slow=Math.max(tg.slow,.25);tg.slowT=1.5;this.addCold(tg,1,p.src);}
         this.fx.push({k:'spark',x:p.x,y:p.y,t:0,c:PCOL[p.kind]||'#fff'});
         if(p.opt.chain&&!p.chained){const n=this.enemies.filter(e=>!e.dead&&!p.hit.has(e)).sort((a,b)=>Math.abs(a.x-tg.x)-Math.abs(b.x-tg.x))[0];if(n){p.chained=1;p.tx=n;continue;}}
         if(p.pierce>0){p.pierce--;p.tx=null;}else p.dead=true;}
@@ -5767,6 +5785,8 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     this.text(hx,gy-66,'GUARDIAN OF THE GROVE!','#46e6aa');this.text(hx,gy-56,'+'+B+' life','#7dff9a');
     this.fx.push({k:'flare7',x:hx,gy,r:P.r,t:0,life:.7,raw:1,c:'#46e6aa'});this.fx.push({k:'poof',x:hx,gy,t:0,c:'#46e6aa'});this.ev('shout',{});
     if(this.rng()<.6)Comms.bubble(this,h,Comms.pick(['RRRAAAWR!','The grove protects!','Get behind me!']),true);}
+  ultDur(h,o){const c=o&&o.custom;if(!c)return 0;if(c==='aerial')return Math.max(0,h.aerialT||0);if(c==='r7_overdrive')return Math.max(0,h.odTT||0);
+    if(c.startsWith('sk7_')){const id=c.slice(4),S=SK7[id];if(!S||!S.ult||S.kind==='bear')return 0;const P=sk7P(h,id);return Math.max(0,(P&&P.T)||S.T||0);}return 0;}
   bearEnd(h,low){const B=h.bear;if(!B)return;h.bear=null;h.skin=null;h.max=Math.max(1,h.max-B.B);if(h.alive)h.hp=Math.min(h.hp,h.max);h.armorPts=Math.max(0,(h.armorPts||0)-B.arm);h.kbRes=Math.max(0,(h.kbRes||0)-.5);
     h.ulT=h.ulT||{};h.ulT[B.name]=(B.P.cd||60)*(1-(h.cdr||0));if(!h.alive)return;const hx=this.heroX(h),gy=h.gy||this.G;
     this.fx.push({k:'poof',x:hx,gy,t:0,c:'#46e6aa'});this.text(hx,gy-56,low?'BACKING OFF!':'BACK TO DRUID','#7dff9a');
@@ -6822,7 +6842,7 @@ const Save={
   pinHash(p,pin){return String(strHash('crypt:'+p+':'+pin+':pod'));},
 };
 const SAVE_EPOCH=2;   // 0.12.1: runs reset when the roster was cut to two heroes   // bump only for a change so big that runs in progress can't be carried over (hero levels still stay)
-const T7_REV={robot:815,seekyle:815,lumberjack:815,eng:815,teeg:815,broodbot:815,jp:815,edward:815,cheez:815,druid:815,chibi:815,knight:815,soldier:815,archer:815,shoshi:816,flannel:815,falconer:815,gambler:815,painter:815,alchemist:815,cultist:815,bub:815};   /* 0.12.798 (Kyle) talent pass: every tree changed, so everyone gets their points back once */   /* 0.12.707: bump a hero here when his tree is rebuilt */
+const T7_REV={robot:815,seekyle:815,lumberjack:815,eng:815,teeg:815,broodbot:815,jp:815,edward:815,cheez:815,druid:818,chibi:815,knight:815,soldier:815,archer:815,shoshi:816,flannel:815,falconer:815,gambler:815,painter:815,alchemist:815,cultist:815,bub:815};   /* 0.12.798 (Kyle) talent pass: every tree changed, so everyone gets their points back once */   /* 0.12.707: bump a hero here when his tree is rebuilt */
 /* 0.12.740 (Kyle): every Exalted hero starts with a beat-up weapon and armor that fit them. Only fills empty slots, once per save. */
 const EXALT_START={cheez:[269,302],teeg:[287,260],chibi:[264,301]};   // Cheez: Knock-Off Iron Scimitar (his beam katana's sad cousin) + Chipped Work Gloves (the casino tech). Teeg: Duct-Taped Pocket Pistol (his quick-draw) + Cracked Leather Jacket. Chibi: Rusted-Through Iron Shortsword (a little sword) + Wobbly Wooden Buckler
 function exaltStart(slot){const G=gearSlot(slot);if(!G)return;G.exSt=G.exSt||{};for(const [k,R] of Object.entries(ROLE_OF)){if(!R.includes('exalted')||G.exSt[k])continue;const ids=EXALT_START[k];if(!ids)continue;G.exSt[k]=1;const E=gearOn(slot,k);if(!E.W)E.W=newGear(ids[0],null,1);if(!E.A)E.A=newGear(ids[1],null,1);}}
@@ -8383,7 +8403,7 @@ function abFilter6(k,H,C){if(TREE7[k]&&C&&H){const ok=t7Kit(k,H);return Object.a
   if((C.abilities||[]).every(a=>ok.has(a.id)))return C;return Object.assign({},C,{abilities:(C.abilities||[]).filter(a=>ok.has(a.id))});}
 function tree6(k){return !!TREE6[k];}
 function tree6Open(H){const m=H.mast||0;let c=0;for(let i=0;i<TREE6_COL.length;i++)if(m>=TREE6_COL[i])c=i+1;return c;}   // columns open
-function tree6StatAdd(k,H){if(TREE7[k]&&H)return t7StatAdd(k,H);const D=TREE6[k];const o={};if(!D||!H)return o;const m=H.mast||0;const all=Math.round(m*.2*10)/10;for(const n of STATS6)o[n]=all;   /* 0.12.568 (Kyle): every bar point gives +0.2 to all six stats */
+function tree6StatAdd(k,H){if(TREE7[k]&&H)return t7StatAdd(k,H);const D=TREE6[k];const o={};if(!D||!H)return o;const m=H.mast||0;const all=0;for(const n of STATS6)o[n]=all;   /* 0.12.818 (Kyle): bar points no longer add stats (the +5 stat picks do); each point gives +3 max life and +2 max energy instead */   /* 0.12.568 (Kyle): every bar point gives +0.2 to all six stats */
   const open=tree6Open(H);for(const [c,st0] of Object.entries(H.mod6||{})){const st=st0==='AGI'?'DEX':st0;if(+c<=open&&STATS6.includes(st))o[st]=(o[st]||0)+TREE6_MOD;}return o;}
 function tree6Why(k,H,tr,mast){const T=TREES[k][0];let sp=mast;for(const [id,r] of Object.entries(tr)){const n=treeNode(k,id);if(!n||r<0)return 'unknown talent';if(r>n.max)return 'already maxed';sp+=r;}
   if(mast<0||mast>TREE6_BAR)return 'the mastery bar is full';if(sp>treePts(H))return 'no free points (2 per level)';
@@ -8498,14 +8518,14 @@ function t7Txt(k,id,cur){const D=TREE7[k];const n=t7Node(k,id);if(!n)return '';c
   u_drn2:()=>`The Battle_Drone fires ${s(10,'%')} faster.`,
   u_med1:()=>`Medical_Bay's serum heals +${s(10,'%')} more of max life over its 10s (base 50%).`+F('The serum also clears bleeds, burns and poison.'),
   u_med2:()=>`The serum's speed boost is +${s(10,'%')} bigger and its damage cut +${s(5,'%')} bigger.`,
-  u_aer1:()=>`Aerial_Assault lasts +${s(1,'s')} longer (base 15s).`+F('He drops a Missile_Barrage the moment he takes off.'),
+  u_aer1:()=>`Aerial_Assault lasts +${s(1,'s')} longer (base 20s).`+F('He drops a Missile_Barrage the moment he takes off.'),
   u_aer2:()=>`His laser hits ${s(10,'%')} harder while airborne.`+F('Arc_Surge turns on for free when he takes off.'),
   u_aer3:()=>`Missile_Barrage fires +${s(1)} missile while airborne.`,
   u_aer4:()=>`Aerial_Assault's cooldown is ${s(5,'%')} shorter.`,
   u_ovd1:()=>`Maximum_Overdrive's attack and move speed boost is +${s(10,'%')} bigger (base +100%).`+F('Its cooldown boost is +60% (was +50%).'),
-  u_ovd2:()=>`Maximum_Overdrive lasts +${s(1,'s')} longer (base 12s).`,
+  u_ovd2:()=>`Maximum_Overdrive lasts +${s(1,'s')} longer (base 15s).`,
   u_ovd3:()=>`The stun at the end of Maximum_Overdrive is ${s(1,'s')} shorter (base 5s).`,
-  u_ovd4:()=>`Maximum_Overdrive's cooldown is ${s(10,'%')} shorter (base 50s).`};
+  u_ovd4:()=>`Maximum_Overdrive's cooldown is ${s(10,'%')} shorter (base 40s).`};
   const f=T[id];return f?f():t7Gen(n,cur);}
 function t7Node(k,id){const D=TREE7[k];if(!D)return null;for(const t of D.talents)if(t[0]===id)return {id,tier:t[1],name:t[2],icon:t[3],max:t[4],req:t[5]||null,t7:1,kind:'tal',parts:[],c6:t[1]+1,fx:t[6],d:t[7],fb:t[8],xor:(t[9]&&t[9].xor)||null};
   for(const [sk,L] of Object.entries(D.ups))for(const u of L)if(u[0]===id)return {id,name:u[1],icon:u[2],max:u[3],up:sk,t7:1,kind:'up',parts:[],fx:u[4],d:u[5],fb:u[6]};return null;}
@@ -8519,7 +8539,7 @@ function t7Why(k,H,tr,mast){const D=TREE7[k];let sp=mast;for(const [id,r] of Obj
   return '';}
 function t7UpOpenM(k,H,sk,mast){const D=TREE7[k];for(const S of D.skills.concat([D.ult]))if((H.ab6||{})[S.at]===sk&&mast>=S.at)return true;return false;}
 function t7Kit(k,H){const D=TREE7[k];const ok=new Set(D.start);const tr=H.tree||{};if(k==='robot'&&(tr.w4||0))ok.add('directive');for(const t of D.talents)if(t[6]&&t[6].unlock&&(tr[t[0]]||0)>0)ok.add(t[6].unlock);for(const S of D.skills){const v=t7Pick(k,H,S.at);if(v)ok.add(v);}const u=t7Ult(k,H);if(u)ok.add(u);return ok;}
-function t7StatAdd(k,H){const o={};const m=H.mast||0;const all=Math.round(m*.2*10)/10;for(const n of STATS6)o[n]=all;for(const [at,st0] of Object.entries(H.mod6||{})){const st=st0==='AGI'?'DEX':st0;if(T7_STAT.includes(+at)&&m>=+at&&STATS6.includes(st))o[st]=(o[st]||0)+T7_STATV;}return o;}
+function t7StatAdd(k,H){const o={};const m=H.mast||0;const all=0;for(const n of STATS6)o[n]=all;   /* 0.12.818 (Kyle): bar points no longer add stats (the +5 stat picks do); each point gives +3 max life and +2 max energy instead */for(const [at,st0] of Object.entries(H.mod6||{})){const st=st0==='AGI'?'DEX':st0;if(T7_STAT.includes(+at)&&m>=+at&&STATS6.includes(st))o[st]=(o[st]||0)+T7_STATV;}return o;}
 function t7Perk(H){const D=H&&TREE7[H.tk];return D&&H.perk7&&(H.mast||0)>=D.perk&&QUIRK6_POOL.includes(H.perk7)?H.perk7:null;}
 /* the hero's numbers at the start of a run (all in one place, read by the fight code as h.t7r(id)) */
 function t7Recalc(g,h,H,m){const tr=Object.assign({},H.tree||{});h.t7=tr;h.t7r=id=>tr[id]||0;const D=TREE7[h.key];
