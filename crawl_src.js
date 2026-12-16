@@ -148,7 +148,7 @@ const STYLE={
 const ORDER={melee:0,blade:.5,duo:1,gunner:1.5,ranged:2,caster:3};
 // walking pace per hero (px/s): heavy/armored/stone slow, light and quick ones faster
 /* 0.12.424 (Kyle) TFT-style ROLES. Each hero has one or two. The more of a role on the team (1/2/3), the bigger the bonus, and it goes to the WHOLE team. */
-const T7_TIERS=[0,5,10,15,20,25,35],T7_BAR=35,T7_STAT=[5,15,20,30,35],T7_STATV=5;   /* 0.12.799 (Kyle): mastery bar to 35, a 7th talent tier and one more +5 stat */
+const T7_TIERS=[0,5,10,15,20,25,30],T7_BAR=35,T7_STAT=[5,15,20,30,35],T7_STATV=5;   /* 0.12.799 (Kyle): mastery bar to 35, a 7th talent tier at 30 and one more +5 stat; the ultimate moves to 35 so it stays last */
 const ROBOT_SKILL={
   emp:{id:'emp',name:'EMP_Strike',icon:'⚡',en:40,cd:35,r:100,dice:[3,6],stun:1},
   tesla:{id:'tesla',name:'Tesla_Beacon',icon:'🗼',en:25,cd:10,range:167,dur:7,every:.5,dice:[2,4],w:6},
@@ -168,7 +168,7 @@ const TREE7={robot:{
     ['w13',4,'Bombardier','💣',5,''],['w14',4,'Long_Range_Lens','🔭',3,''],['w15',4,'Deconstruction','🦠',3,'w12'],
     ['w16',5,'Fuel_Efficiency','⛽',5,''],['w17',5,'Pneumatic_Drive','🦿',5,''],['w18',5,'Superior_Hull','🔩',5,'w15']],
   skills:[{at:10,opts:['emp','tesla','smoke']},{at:25,opts:['hullslam','drone','medbay']}],
-  ult:{at:30,opts:['aerial','overdrive']},
+  ult:{at:35,opts:['aerial','overdrive']},
   ups:{
     emp:[['u_emp1','Capacitor_Bank','🔋',5],['u_emp2','Long_Blackout','🌑',3]],
     tesla:[['u_tes1','Long-Life_Rods','🗼',5],['u_tes2','Quick_Deploy','⏱️',3]],
@@ -248,7 +248,7 @@ Object.assign(TREE7,{
       ["tg19",6,"Made_Man","💼",3,"",{"m":{"rangedDmg":3,"luck":2}},"Pistol +{3}% damage and +{2} Luck."],
       ["tg20",6,"Hot_Chop","🔥",3,"",{"ab":"thechop","add":{"dur":0.25}},"Hit 'Em With The Chop fires +{0.25}s longer."],
       ["tg21",6,"Trick_Bounce","🎱",1,"",{"ab":"noeffort","add":{"passes":1}},"No_Effort bullets pass through +{1} more zombie."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['tg_smoke','tg_molly','tg_snitch']},{at:25,opts:['tg_driveby','tg_shield','tg_streak']}],ult:{at:30,opts:['tg_spray','tg_last']},
+    skills:[{at:10,opts:['tg_smoke','tg_molly','tg_snitch']},{at:25,opts:['tg_driveby','tg_shield','tg_streak']}],ult:{at:35,opts:['tg_spray','tg_last']},
     ups:{tg_smoke:[['u_tgs1','Thick_Smoke','🌫️',5,{sk:'tg_smoke',add:{T:.5}},'Smoke_Bomb lasts +{0.5}s.',[{sk:'tg_smoke',add:{r:12}},'The cloud spreads 12px wider.']],['u_tgs2','Pepper_Mix','🌶️',3,{sk:'tg_smoke',add:{slow:.1}},'Smoke_Bomb slows {10}% more.']],
       tg_molly:[['u_tgm1','High_Proof','🥃',5,{sk:'tg_molly',add:{T:1}},'Molotov burns +{1}s longer.',[{sk:'tg_molly',add:{every:-.1}},'Hotter fire: it burns every 0.4s (was 0.5s).']],['u_tgm2','Big_Bottle','🍾',3,{sk:'tg_molly',add:{r:5}},'Molotov pool +{5}px wider.']],
       tg_snitch:[['u_tgn1','Loud_Mouth','📢',5,{sk:'tg_snitch',add:{amp:.03}},'Snitched zombies take +{3}% more damage.',[{sk:'tg_snitch',add:{range:60}},'He snitches from 60px further away.']],['u_tgn2','Long_Memory','🧠',3,{sk:'tg_snitch',add:{T:2}},'Snitch lasts +{2}s.']],
@@ -282,7 +282,7 @@ Object.assign(TREE7,{
       ["en19",6,"Union_Rules","📋",3,"",{"m":{"enMax":5,"cdr":2}},"+{5} max energy and {2}% shorter cooldowns."],
       ["en20",6,"Extra_Mount","🔩",1,"",{"ab":"attach","add":{"charges":1}},"Attach_Turret +{1} charge."],
       ["en21",6,"Big_Charge","💣",3,"",{"ab":"satchel","add":{"r":3}},"Satchel_Charge blasts +{9}px wider."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['en_sentry','en_coil','en_barr']},{at:25,opts:['en_mech','en_drones','en_mines']}],ult:{at:30,opts:['en_fort','en_orbit']},
+    skills:[{at:10,opts:['en_sentry','en_coil','en_barr']},{at:25,opts:['en_mech','en_drones','en_mines']}],ult:{at:35,opts:['en_fort','en_orbit']},
     ups:{en_sentry:[['u_ens1','Belt_Feed','🔗',5,{sk:'en_sentry',add:{T:1}},'Sentry_Gun runs +{1}s longer.',[{sk:'en_sentry',add:{count:1}},'He drops two sentries.']],['u_ens2','Hot_Barrel','🔥',3,{sk:'en_sentry',add:{every:-.05}},'The sentry fires {0.05}s faster.']],
       en_coil:[['u_enc1','Copper_Wind','🌀',5,{sk:'en_coil',add:{r:5}},'Tesla_Coil reaches +{5}px.',[{sk:'en_coil',add:{slow:.3}},'The zaps also slow zombies 30%.']],['u_enc2','High_Voltage','⚡',3,{sk:'en_coil',add:{stun:.1}},'Each zap stuns +{0.1}s longer.']],
       en_barr:[['u_enb1','Sandbags','🧱',5,{sk:'en_barr',add:{T:1}},'Barricade_Kit lasts +{1}s.',[{sk:'en_barr',add:{heal:.1}},'Patched up: everyone behind it also heals 10%.']],['u_enb2','Steel_Plate','🛡️',3,{sk:'en_barr',add:{'st.ar':2}},'Barricade_Kit gives +{2} more armor.']],
@@ -316,7 +316,7 @@ Object.assign(TREE7,{
       ["ks19",6,"Short_Order","🍳",3,"",{"m":{"heal":4,"enRegen":0.15}},"Heals +{4}% stronger and +{0.15} energy a second."],
       ["ks20",6,"Zoomies","🐺",3,"",{"ab":"wolfout","add":{"spd":6}},"Wolf Out runs +{6} faster."],
       ["ks21",6,"Bass_Drop","🔊",3,"",{"ab":"beatbox","add":{"drop":1}},"Drop_the_Beat drops +{1} more beat."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['ks_battle','ks_snack','ks_boys']},{at:25,opts:['ks_night','ks_cmdr','ks_rally']}],ult:{at:30,opts:['ks_dice','ks_dad']},
+    skills:[{at:10,opts:['ks_battle','ks_snack','ks_boys']},{at:25,opts:['ks_night','ks_cmdr','ks_rally']}],ult:{at:35,opts:['ks_dice','ks_dad']},
     ups:{ks_battle:[[ 'u_ksb1','Freestyle','🎤',5,{sk:'ks_battle',add:{T:.5}},'Beatbox_Battle lasts +{0.5}s.',[{sk:'ks_battle',add:{dr:.1}},'He takes another 10% less damage while battling.']],['u_ksb2','Crowd_Goes_Wild','🙌',3,{sk:'ks_battle',add:{'st.sp':.05}},'+{5}% attack speed while battling.']],
       ks_snack:[['u_kss1','Extra_Cheese','🧀',5,{sk:'ks_snack',add:{heal:.02}},'Midnight_Snack heals +{2}% more.',[{sk:'ks_snack',add:{'st.sp':.1}},'Sugar rush: +10% attack speed too.']],['u_kss2','Leftovers','🥡',3,{sk:'ks_snack',add:{hot:.02}},'Leftovers heal another {2}% over the 10s.']],
       ks_boys:[['u_ksy1','Sugar_Rush','🍭',5,{sk:'ks_boys',add:{T:1}},'Leon_&_Leif keep throwing +{1}s longer.',[{sk:'ks_boys',add:{stun:.3}},'The sticky balls glue zombies in place for a moment.']],['u_ksy2','Good_Arm','⚾',3,{sk:'ks_boys',add:{slow:.1}},'The balls slow {10}% more.']],
@@ -350,7 +350,7 @@ Object.assign(TREE7,{
       ["bb19",6,"Hive_Armor","🛡️",3,"",{"m":{"rangedSpd":3,"kbRes":3}},"Rivets fire +{3}% faster and +{3}% knockback resistance."],
       ["bb20",6,"Big_Clutch","🕷️",1,"",{"ab":"spiderbot","add":{"cap":1}},"+{1} more Spider_Bot out at once."],
       ["bb21",6,"Short_Fuse","⏱️",3,"",{"ab":"detonate","mul":{"cd":-0.06}},"Chain_Detonation comes back {6}% sooner."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['bb_turret','bb_leech','bb_arcnet']},{at:25,opts:['bb_burst','bb_golem','bb_shell']}],ult:{at:30,opts:['bb_infest','bb_boom']},
+    skills:[{at:10,opts:['bb_turret','bb_leech','bb_arcnet']},{at:25,opts:['bb_burst','bb_golem','bb_shell']}],ult:{at:35,opts:['bb_infest','bb_boom']},
     ups:{bb_turret:[['u_bbt1','Welded_Tight','🔩',5,{sk:'bb_turret',add:{T:1}},'Scrap_Turret lasts +{1}s.',[{sk:'bb_turret',add:{every:-.05}},'Faster feed: it fires every 0.35s.']],['u_bbt2','Double_Feed','🔫',3,{sk:'bb_turret',add:{hits:.15}},'Scrap_Turret hits {15}% harder.']],
       bb_leech:[['u_bbl1','Fat_Leech','🪱',5,{sk:'bb_leech',add:{hot:.03}},'Leech_Bot heals +{3}% more.',[{sk:'bb_leech',add:{'st.ls':3}},'+3% more lifesteal while it feeds.']],['u_bbl2','Long_Feed','🔌',3,{sk:'bb_leech',add:{T:1}},'Leech_Bot lasts +{1}s.']],
       bb_arcnet:[['u_bba1','High_Voltage','⚡',5,{sk:'bb_arcnet',add:{hits:.1}},'Arc_Net zaps {10}% harder.',[{sk:'bb_arcnet',add:{stun:.2}},'Every zap stuns 0.2s longer.']],['u_bba2','Wide_Net','🕸️',3,{sk:'bb_arcnet',add:{r:6}},'Arc_Net +{6}px wider.']],
@@ -430,7 +430,7 @@ Object.assign(TREE7,{
       ["jp19",6,"Sniper_Nest","🪺",3,"",{"m":{"rangedDmg":3,"critMul":4}},"Rifle +{3}% damage, and crits hit +{4}% harder."],
       ["jp20",6,"Through_And_Through","🎯",1,"",{"ab":"noscope","add":{"pierce":1}},"No_Scope pierces +{1} more zombie."],
       ["jp21",6,"Big_Net","🎣",3,"",{"ab":"trash","add":{"max":1}},"Trawl_Line drags +{1} more zombie."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['jp_drag','jp_hotbox','jp_flash']},{at:25,opts:['jp_wall','jp_spot','jp_volley']}],ult:{at:30,opts:['jp_arty','jp_raid']},
+    skills:[{at:10,opts:['jp_drag','jp_hotbox','jp_flash']},{at:25,opts:['jp_wall','jp_spot','jp_volley']}],ult:{at:35,opts:['jp_arty','jp_raid']},
     ups:{jp_drag:[['u_jpd1','Strong_Line','🪝',5,{sk:'jp_drag',add:{pct:.04}},'They come back with +{4}% more life.',[{sk:'jp_drag',add:{cdm:-.15}},'Quick cast: Drag_Net cooldown 15% shorter.']],['u_jpd2','Quick_Reel','🎣',3,{sk:'jp_drag',add:{cdm:-.05}},'Drag_Net cooldown {5}% shorter.']],
       jp_hotbox:[['u_jph1','Long_Sesh','🌫️',5,{sk:'jp_hotbox',add:{T:.5}},'Hotbox lasts +{0.5}s.',[{sk:'jp_hotbox',add:{r:12}},'Everybody\'s invited: the cloud is 12px wider.']],['u_jph2','Dense_Smoke','💨',3,{sk:'jp_hotbox',add:{slow:.1}},'Hotbox slows {10}% more.']],
       jp_flash:[['u_jpf1','Bright_Flash','💥',5,{sk:'jp_flash',add:{r:4}},'Flashbang +{4}px wider.',[{sk:'jp_flash',add:{stun:.5}},'Loud enough to hear in Discord: it stuns 0.5s longer.']],['u_jpf2','Loud_Bang','🔊',3,{sk:'jp_flash',add:{hits:.15}},'Flashbang hits {15}% harder.']],
@@ -463,7 +463,7 @@ Object.assign(TREE7,{
       ["ed19",6,"Overtime_Grit","⏰",3,"",{"m":{"meleeDmg":3,"kbRes":3}},"Toolbox swings +{3}% damage and +{3}% knockback resistance."],
       ["ed20",6,"Dented_Box","🧰",3,"",{"ab":"toolbox","add":{"stun":0.2}},"Toolbox_Toss stuns +{0.2}s longer."],
       ["ed21",6,"Nail_Field","📌",3,"",{"ab":"nails","add":{"field":1}},"Nail_Strip lays +{1} more nails."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['ed_staple','ed_scaff','ed_tape']},{at:25,opts:['ed_power','ed_drill','ed_crew']}],ult:{at:30,opts:['ed_final','ed_storm']},
+    skills:[{at:10,opts:['ed_staple','ed_scaff','ed_tape']},{at:25,opts:['ed_power','ed_drill','ed_crew']}],ult:{at:35,opts:['ed_final','ed_storm']},
     ups:{ed_staple:[['u_eds1','Long_Spray','📏',5,{sk:'ed_staple',add:{len:12}},'Staple_Spray reaches +{12}px.',[{sk:'ed_staple',add:{w:6}},'A wider fan: it covers 6px more of the lane.']],['u_eds2','Big_Staples','📌',3,{sk:'ed_staple',add:{hits:.15}},'Staple_Spray hits {15}% harder.']],
       ed_scaff:[['u_edf1','Sturdy_Frame','🏗️',5,{sk:'ed_scaff',add:{T:1}},'Scaffolding stands +{1}s.',[{sk:'ed_scaff',add:{r:30}},'A bigger job site: it covers friends 30px further out.']],['u_edf2','Steel_Pipes','🔩',3,{sk:'ed_scaff',add:{dr:.05}},'Scaffolding blocks {5}% more.']],
       ed_tape:[['u_edt1','Extra_Roll','🩹',5,{sk:'ed_tape',add:{heal:.03}},'Duct_Tape heals +{3}% more.',[{sk:'ed_tape',add:{low:.1}},'He tapes up sooner: under 65% (was 55%).']],['u_edt2','Gorilla_Tape','🦍',3,{sk:'ed_tape',add:{'st.ar':2}},'Duct_Tape +{2} more armor.']],
@@ -496,7 +496,7 @@ Object.assign(TREE7,{
       ["cz19",6,"Ronin_Path","🗡️",3,"",{"m":{"critMul":4,"meleeSpd":3}},"Crits hit +{4}% harder and he swings +{3}% faster."],
       ["cz20",6,"Long_Draw","🌙",3,"",{"ab":"iai","add":{"range":15}},"Iaijutsu reaches +{45}px further."],
       ["cz21",6,"Round_On_Me","🍶",3,"",{"ab":"sake","add":{"share":1}},"Sake_Break shares with +{1} more friend."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['cz_step','cz_jackpot','cz_parry']},{at:25,opts:['cz_slots','cz_duel','cz_bento']}],ult:{at:30,opts:['cz_cuts','cz_house']},
+    skills:[{at:10,opts:['cz_step','cz_jackpot','cz_parry']},{at:25,opts:['cz_slots','cz_duel','cz_bento']}],ult:{at:35,opts:['cz_cuts','cz_house']},
     ups:{cz_step:[['u_czs1','Long_Step','⚡',5,{sk:'cz_step',add:{len:12}},'Flash_Step reaches +{12}px.',[{sk:'cz_step',add:{w:6}},'Afterimage: it covers 6px more of the lane.']],['u_czs2','Sharp_Edge','🗡️',3,{sk:'cz_step',add:{hits:.15}},'Flash_Step hits {15}% harder.']],
       cz_jackpot:[['u_czj1','Hot_Table','🎰',5,{sk:'cz_jackpot',add:{T:1}},'Jackpot lasts +{1}s.',[{sk:'cz_jackpot',add:{'st.dm':.08}},'Payout: the team gets +8% damage too.']],['u_czj2','Big_Payout','💰',3,{sk:'cz_jackpot',add:{'st.cr':2}},'Jackpot +{2}% more crit.']],
       cz_parry:[['u_czp1','Patient_Blade','🗡️',5,{sk:'cz_parry',add:{T:.5}},'Parry_Stance lasts +{0.5}s.',[{sk:'cz_parry',add:{'st.cr':10}},'Counter-cut: +10% crit while he holds it.']],['u_czp2','Iron_Guard','🛡️',3,{sk:'cz_parry',add:{dr:.05}},'Parry_Stance blocks {5}% more.']],
@@ -529,7 +529,7 @@ Object.assign(TREE7,{
       ["dr19",6,"Fey_Grace","🧚",3,"",{"m":{"heal":4,"dodge":1}},"Heals +{4}% stronger and +{1}% dodge."],
       ["dr20",6,"Mending_Touch","🌿",3,"",{"ab":"mend","add":{"heal":0.01}},"Mend heals +{1}% more."],
       ["dr21",6,"Long_Thorns","🌵",3,"",{"ab":"thorns","add":{"dur":0.2}},"Thorn Wave rolls +{0.2}s longer."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['dr_roots','dr_grove','dr_bark']},{at:25,opts:['dr_swarm','dr_wolf','dr_wild']}],ult:{at:30,opts:['dr_tranq','dr_wrath']},
+    skills:[{at:10,opts:['dr_roots','dr_grove','dr_bark']},{at:25,opts:['dr_swarm','dr_wolf','dr_wild']}],ult:{at:35,opts:['dr_tranq','dr_wrath']},
     ups:{dr_roots:[['u_drr1','Deep_Roots_II','🌿',5,{sk:'dr_roots',add:{T:.5}},'Entangling_Roots hold +{0.5}s.',[{sk:'dr_roots',add:{stun:.2}},'Strangle: they stun 0.2s longer.']],['u_drr2','Strangle_Vines','🥀',3,{sk:'dr_roots',add:{slow:.1}},'Entangling_Roots slow {10}% more.']],
       dr_grove:[['u_drg1','Old_Grove','🌳',5,{sk:'dr_grove',add:{hot:.03}},'Healing_Grove heals +{3}% more.',[{sk:'dr_grove',add:{r:40}},'It shades friends 40px further out.']],['u_drg2','Lush_Grove','🌺',3,{sk:'dr_grove',add:{T:1}},'Healing_Grove lasts +{1}s.']],
       dr_bark:[['u_drb1','Thick_Bark','🪵',5,{sk:'dr_bark',add:{T:.5}},'Barkskin lasts +{0.5}s.',[{sk:'dr_bark',add:{'st.ar':3}},'Old oak: +3 more armor.']],['u_drb2','Ironwood','🛡️',3,{sk:'dr_bark',add:{dr:.05}},'Barkskin blocks {5}% more.']],
@@ -599,7 +599,7 @@ Object.assign(TREE7,{
       ["tw19",6,"Riptide_Rush","🌊",3,"",{"m":{"move":2,"lifesteal":1}},"+{2}% move speed and +{1}% lifesteal."],
       ["tw20",6,"Crashing_Dash","💥",3,"",{"ab":"dash","add":{"kb":6}},"Wave Dash shoves +{6} harder."],
       ["tw21",6,"Cheap_Clone","🎭",3,"",{"ab":"clone","mul":{"en":-0.06}},"Shadow_Clone costs {6}% less energy."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['tw_riptide','tw_spray','tw_guard']},{at:25,opts:['tw_mael','tw_crash','tw_flow']}],ult:{at:30,opts:['tw_tsunami','tw_kraken']},
+    skills:[{at:10,opts:['tw_riptide','tw_spray','tw_guard']},{at:25,opts:['tw_mael','tw_crash','tw_flow']}],ult:{at:35,opts:['tw_tsunami','tw_kraken']},
     ups:{tw_riptide:[['u_twr1','Strong_Current','🌊',5,{sk:'tw_riptide',add:{T:.5}},'Riptide holds +{0.5}s.',[{sk:'tw_riptide',add:{r:12}},'A wider pull: it grabs zombies 12px further out.']],['u_twr2','Drag_Under','⚓',3,{sk:'tw_riptide',add:{slow:.1}},'Riptide slows {10}% more.']],
       tw_spray:[['u_tws1','Long_Spray','💦',5,{sk:'tw_spray',add:{len:12}},'Sea_Spray reaches +{12}px.',[{sk:'tw_spray',add:{w:6}},'A wider slash: it covers 6px more of the lane.']],['u_tws2','Salt_Sting','🧂',3,{sk:'tw_spray',add:{hits:.15}},'Sea_Spray hits {15}% harder.']],
       tw_guard:[['u_twg1','Deep_Water','🐚',5,{sk:'tw_guard',add:{T:.5}},'Tidal_Guard lasts +{0.5}s.',[{sk:'tw_guard',add:{'st.ar':3}},'Coral plates: +3 more armor.']],['u_twg2','Coral_Armor','🛡️',3,{sk:'tw_guard',add:{dr:.05}},'Tidal_Guard blocks {5}% more.']],
@@ -632,7 +632,7 @@ Object.assign(TREE7,{
       ["kn19",6,"Blood_Plate","🩸",3,"",{"m":{"armor":0.5,"lifesteal":1}},"+{0.5} armor and +{1}% lifesteal."],
       ["kn20",6,"Long_Charge","🐎",3,"",{"ab":"charge","add":{"dist":10}},"Crimson_Charge runs +{30}px further."],
       ["kn21",6,"Bell_Ringer","🔔",3,"",{"ab":"bash","add":{"stun":0.25}},"Shield_Bash stuns +{0.25}s longer."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['kn_chal','kn_cleave','kn_banner']},{at:25,opts:['kn_bulwark','kn_exec','kn_quake']}],ult:{at:30,opts:['kn_crusade','kn_avatar']},
+    skills:[{at:10,opts:['kn_chal','kn_cleave','kn_banner']},{at:25,opts:['kn_bulwark','kn_exec','kn_quake']}],ult:{at:35,opts:['kn_crusade','kn_avatar']},
     ups:{kn_chal:[['u_knc1','Stubborn','🛡️',5,{sk:'kn_chal',add:{T:.5}},'Challenge lasts +{0.5}s.',[{sk:'kn_chal',add:{'st.ar':3}},'Iron pride: +3 more armor.']],['u_knc2','Iron_Will','🪨',3,{sk:'kn_chal',add:{dr:.05}},'Challenge blocks {5}% more.']],
       kn_cleave:[['u_knl1','Wide_Swing','⚔️',5,{sk:'kn_cleave',add:{r:4}},'Cleave +{4}px wider.',[{sk:'kn_cleave',add:{stun:.4}},'Rattled: everything it hits is stunned 0.4s.']],['u_knl2','Heavy_Blade','🗡️',3,{sk:'kn_cleave',add:{hits:.15}},'Cleave hits {15}% harder.']],
       kn_banner:[['u_knb1','Long_March','🚩',5,{sk:'kn_banner',add:{T:1}},'Crimson_Banner flies +{1}s.',[{sk:'kn_banner',add:{'st.sp':.1}},'Charge!: the team gets +10% attack speed too.']],['u_knb2','Rally','📯',3,{sk:'kn_banner',add:{'st.dm':.03}},'Crimson_Banner +{3}% more damage.']],
@@ -665,7 +665,7 @@ Object.assign(TREE7,{
       ["so19",6,"Marksman","🎖️",3,"",{"m":{"rangedSpd":3,"acc":2}},"Fires +{3}% faster and +{2} accuracy."],
       ["so20",6,"Big_Frag","💣",3,"",{"ab":"frag","mul":{"r":0.08}},"Frag_Grenade blasts {8}% wider."],
       ["so21",6,"Long_Burst","🔫",3,"",{"ab":"suppress","add":{"n":2}},"Covering_Fire shoots +{2} more rounds."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['so_clay','so_medkit','so_flare']},{at:25,opts:['so_mortar','so_mg','so_stim']}],ult:{at:30,opts:['so_air','so_team']},
+    skills:[{at:10,opts:['so_clay','so_medkit','so_flare']},{at:25,opts:['so_mortar','so_mg','so_stim']}],ult:{at:35,opts:['so_air','so_team']},
     ups:{so_clay:[['u_soc1','Wide_Fan','💣',5,{sk:'so_clay',add:{len:12}},'Claymore reaches +{12}px further.',[{sk:'so_clay',add:{stun:.4}},'Shell shock: everything it hits is stunned 0.4s.']],['u_soc2','Ball_Bearings','⚙️',3,{sk:'so_clay',add:{hits:.15}},'Claymore hits {15}% harder.']],
       so_medkit:[['u_som1','Big_Kit','🩹',5,{sk:'so_medkit',add:{heal:.02}},'Field_Medkit heals +{2}% more.',[{sk:'so_medkit',add:{low:.15}},'Triage: he uses it sooner, when a friend drops under 80% (was 65%).']],['u_som2','Long_Reach','📏',3,{sk:'so_medkit',add:{r:20}},'Field_Medkit reaches +{20}px further.']],
       so_flare:[['u_sof1','Bright_Flare','🎆',5,{sk:'so_flare',add:{T:1}},'Flare burns +{1}s longer.',[{sk:'so_flare',add:{range:80}},'Flare gun: he lights them up from 80px further.']],['u_sof2','Painted','🎯',3,{sk:'so_flare',add:{amp:.05}},'Flare +{5}% more damage taken.']],
@@ -698,7 +698,7 @@ Object.assign(TREE7,{
       ["lj19",6,"Mountain_Man","⛰️",3,"",{"m":{"meleeDmg":3,"stagRes":3}},"Axe +{3}% damage, and staggers against him are {3}% weaker."],
       ["lj20",6,"Wide_Whirl","🌪️",3,"",{"ab":"whirl","add":{"depth":1}},"Whirl_Wind reaches +{1} more lane width."],
       ["lj21",6,"Long_Chop","🪓",3,"",{"ab":"chop","add":{"dist":10}},"Ground_Chop's shockwave runs +{30}px further."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['lj_log','lj_tar','lj_timber']},{at:25,opts:['lj_flannel','lj_sap','lj_bear']}],ult:{at:30,opts:['lj_forest','lj_paul']},
+    skills:[{at:10,opts:['lj_log','lj_tar','lj_timber']},{at:25,opts:['lj_flannel','lj_sap','lj_bear']}],ult:{at:35,opts:['lj_forest','lj_paul']},
     ups:{lj_log:[['u_ljg1','Rolling_Thunder','🪵',5,{sk:'lj_log',add:{len:12}},'Log_Roll rolls +{12}px further.',[{sk:'lj_log',add:{stun:.5}},'The log knocks zombies flat for 0.5s.']],['u_ljg2','Oak_Log','🌳',3,{sk:'lj_log',add:{hits:.15}},'Log_Roll hits {15}% harder.']],
       lj_tar:[['u_ljt1','Sticky_Hands','🖐️',5,{sk:'lj_tar',add:{T:1}},'Pine_Tar lasts +{1}s.',[{sk:'lj_tar',add:{'st.sp':.1}},'Good grip: +10% attack speed while it\'s on.']],['u_ljt2','Pitch_Black','⚫',3,{sk:'lj_tar',add:{'st.ls':2}},'Pine_Tar gives +{2}% more lifesteal.']],
       lj_timber:[['u_lji1','Tall_Pine','🌲',5,{sk:'lj_timber',add:{r:4}},'The tree lands +{4}px wider.',[{sk:'lj_timber',add:{stun:.5}},'Zombies under it stay stunned 0.5s longer.']],['u_lji2','Ironwood','🪨',3,{sk:'lj_timber',add:{hits:.2}},'The tree hits {20}% harder.']],
@@ -762,7 +762,7 @@ Object.assign(TREE7,{
       ["ar19",6,"Hawkeye","🦅",3,"",{"m":{"crit":1,"acc":2}},"+{1}% crit and +{2} accuracy."],
       ["ar20",6,"Third_Arrow","🏹",1,"",{"ab":"rapid","add":{"shots":1}},"One Nocked, Two in Hand fires +{1} more arrow."],
       ["ar21",6,"Nailed_Down","📍",3,"",{"ab":"pin","add":{"root":0.25}},"Pinning_Shot holds +{0.25}s longer."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['ar_volley','ar_step','ar_mark']},{at:25,opts:['ar_heart','ar_spirit','ar_storm']}],ult:{at:30,opts:['ar_thousand','ar_dragon']},
+    skills:[{at:10,opts:['ar_volley','ar_step','ar_mark']},{at:25,opts:['ar_heart','ar_spirit','ar_storm']}],ult:{at:35,opts:['ar_thousand','ar_dragon']},
     ups:{ar_volley:[['u_arv1','Long_Volley','🏹',5,{sk:'ar_volley',add:{T:.5}},'Volley rains +{0.5}s longer.',[{sk:'ar_volley',add:{slow:.3}},'Pinned in place: Volley slows everything under it 30%.']],['u_arv2','Bodkin_Points','🔩',3,{sk:'ar_volley',add:{hits:.15}},'Volley hits {15}% harder.']],
       ar_step:[['u_ars1','Long_Step','💨',5,{sk:'ar_step',add:{T:.5}},'Back_Step lasts +{0.5}s.',[{sk:'ar_step',add:{'st.sp':.15}},'Shoot and scoot: +15% attack speed while it lasts.']],['u_ars2','Evasion','🪶',3,{sk:'ar_step',add:{dr:.05}},'Back_Step blocks {5}% more.']],
       ar_mark:[['u_arm1','Long_Hunt','🎯',5,{sk:'ar_mark',add:{T:1}},'Hunters_Mark lasts +{1}s.',[{sk:'ar_mark',add:{range:80}},'Eagle eyes: she marks from 80px further.']],['u_arm2','Deep_Mark','🩸',3,{sk:'ar_mark',add:{amp:.05}},'Hunters_Mark +{5}% more damage taken.']],
@@ -795,7 +795,7 @@ Object.assign(TREE7,{
       ["fa19",6,"Wind_Rider","🌬️",3,"",{"m":{"dodge":1,"rangedDmg":3}},"+{1}% dodge and crossbow +{3}% damage."],
       ["fa20",6,"Hunting_Mark","🎯",3,"",{"ab":"talon","add":{"mark":0.03}},"Talon's mark makes zombies take +{3}% more damage."],
       ["fa21",6,"Skewer","🗡️",3,"",{"ab":"pbolt","add":{"pierce":1}},"Piercing_Bolt goes through +{1} more zombie."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['netbolt','twinbolt','fa_call']},{at:25,opts:['fa_hunt','fa_flock','fa_trap']}],ult:{at:30,opts:['fa_sky','fa_thunder']},
+    skills:[{at:10,opts:['netbolt','twinbolt','fa_call']},{at:25,opts:['fa_hunt','fa_flock','fa_trap']}],ult:{at:35,opts:['fa_sky','fa_thunder']},
     ups:{netbolt:[UPA('netbolt','u_fan1','Heavy_Net','🕸️',5,{add:{root:.2}},'Net_Bolt holds them +{0.2}s longer.').concat([[{ab:'netbolt',face:2},'Lead weights: Net_Bolt dice +2 sides.']]),UPA('netbolt','u_fan2','Wide_Net','🥅',3,{mul:{r:.1}},'Net_Bolt\'s net is {10}% wider.')],
       twinbolt:[UPA('twinbolt','u_fat1','Twin_Steel','🏹',5,{face:1},'Twin_Bolts dice +{1} side.').concat([[{ab:'twinbolt',add:{n:1}},'Triple threat: a third bolt flies at a third zombie.']]),UPA('twinbolt','u_fat2','Fletching','🪶',3,{add:{range:20}},'Twin_Bolts reach +{20}px further.')],
       fa_call:[['u_fac1','Long_Hunt','🕐',5,{sk:'fa_call',add:{T:1}},'Falcon_Call stays +{1}s longer.',[{sk:'fa_call',add:{count:1}},'A pair: two falcons answer the call.']],['u_fac2','Sharp_Beak','🦅',3,{sk:'fa_call',add:{hits:.15}},'The called falcon hits {15}% harder.']],
@@ -828,7 +828,7 @@ Object.assign(TREE7,{
       ["gb19",6,"All_In","🎰",3,"",{"m":{"luck":2,"critMul":4}},"+{2} Luck, and crits hit +{4}% harder."],
       ["gb20",6,"Jackpot_Reels","💰",3,"",{"ab":"slots","face":1},"One-Armed_Bandit dice +{1} side."],
       ["gb21",6,"Double_Down","🪙",3,"",{"ab":"coinflip","add":{"mul":0.1}},"Double_or_Nothing pays +{0.1}x more on heads."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['ldice','cards','gb_chips']},{at:25,opts:['wheel','gb_allin','gb_jack']}],ult:{at:30,opts:['gb_777','gb_vegas']},
+    skills:[{at:10,opts:['ldice','cards','gb_chips']},{at:25,opts:['wheel','gb_allin','gb_jack']}],ult:{at:35,opts:['gb_777','gb_vegas']},
     ups:{ldice:[UPA('ldice','u_gbd1','Heavier_Dice','🎲',5,{add:{pip:.1}},'Loaded_Dice hits +{0.1} more per pip.').concat([[{ab:'ldice',mul:{r:.25}},'Big dice: Loaded_Dice explodes 25% wider.']]),UPA('ldice','u_gbd2','Quick_Roll','⚡',3,{mul:{cd:-.08}},'Loaded_Dice comes back {8}% sooner.')],
       cards:[UPA('cards','u_gbc1','Full_House','🃏',5,{add:{n:1}},'Fifty-Two_Pickup throws +{1} more card.').concat([[{ab:'cards',face:2},'Razor-edged: card dice +2 sides.']]),UPA('cards','u_gbc2','Long_Throw','🎯',3,{add:{range:15}},'Fifty-Two_Pickup reaches +{15}px further.')],
       gb_chips:[['u_gbp1','Long_Toss','➡️',5,{sk:'gb_chips',add:{len:20}},'Poker_Chips flies +{20}px further.',[{sk:'gb_chips',add:{stun:.4}},'Chipped: everything it hits is stunned 0.4s.']],['u_gbp2','Razor_Chips','🪙',3,{sk:'gb_chips',add:{hits:.15}},'Poker_Chips hits {15}% harder.']],
@@ -861,7 +861,7 @@ Object.assign(TREE7,{
       ["pa19",6,"Masterwork","🖼️",3,"",{"m":{"enRegen":0.15,"cdr":2}},"+{0.15} energy a second and {2}% shorter cooldowns."],
       ["pa20",6,"True_Likeness","🪞",3,"",{"ab":"paintally","add":{"mirror":0.03}},"Living_Portrait copies +{3}% more."],
       ["pa21",6,"Big_Snappy","🐊",3,"",{"ab":"snappy","add":{"hp":4}},"Snappy has +{4} more life."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['splash','still','pa_doodle']},{at:25,opts:['partillery','pa_mural','pa_abstract']}],ult:{at:30,opts:['pa_master','pa_gallery']},
+    skills:[{at:10,opts:['splash','still','pa_doodle']},{at:25,opts:['partillery','pa_mural','pa_abstract']}],ult:{at:35,opts:['pa_master','pa_gallery']},
     ups:{splash:[UPA('splash','u_pas1','Big_Splash','💦',5,{mul:{r:.06}},'Color_Splash {6}% wider.').concat([[{ab:'splash',face:2},'Bucket of it: Color_Splash dice +2 sides.']]),UPA('splash','u_pas2','Thick_Coat','🎨',3,{add:{slow:.05}},'Color_Splash slows {5}% more.')],
       still:[UPA('still','u_pat1','Long_Pose','🖼️',5,{add:{stun:.2}},'Still_Life freezes them +{0.2}s longer.').concat([[{ab:'still',mul:{r:.25}},'Big frame: Still_Life 25% wider.']]),UPA('still','u_pat2','Quick_Frame','⚡',3,{mul:{cd:-.08}},'Still_Life comes back {8}% sooner.')],
       pa_doodle:[['u_pad1','Long_Doodle','🕐',5,{sk:'pa_doodle',add:{T:1}},'Doodle_Bots stay +{1}s longer.',[{sk:'pa_doodle',add:{count:1}},'Doodle army: a third bot joins.']],['u_pad2','Sharp_Pencil','✏️',3,{sk:'pa_doodle',add:{hits:.15}},'Doodle_Bots hit {15}% harder.']],
@@ -939,7 +939,7 @@ Object.assign(TREE7,{
       ["fl19",6,"Old_Timer","🎩",3,"",{"m":{"rangedDmg":3,"kbRes":3}},"Rifle +{3}% damage and +{3}% knockback resistance."],
       ["fl20",6,"Steady_Hands","🎯",3,"",{"ab":"aimed","add":{"dexPct":0.1}},"Aimed Shot adds +{10}% more of his Dexterity."],
       ["fl21",6,"Big_Shove","💣",3,"",{"ab":"trip","add":{"kb":10}},"Proximity_Bomb shoves +{10} harder."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['fl_flare','fl_snare','fl_jerky']},{at:25,opts:['fl_double','fl_dug','fl_dog']}],ult:{at:30,opts:['fl_last','fl_crew']},
+    skills:[{at:10,opts:['fl_flare','fl_snare','fl_jerky']},{at:25,opts:['fl_double','fl_dug','fl_dog']}],ult:{at:35,opts:['fl_last','fl_crew']},
     ups:{fl_flare:[['u_flf1','Bright','🎆',5,{sk:'fl_flare',add:{T:1}},'Signal_Flare burns +{1}s longer.',[{sk:'fl_flare',add:{range:80}},'Flare gun: he lights them up from 80px further.']],['u_flf2','Painted','🎯',3,{sk:'fl_flare',add:{amp:.05}},'Signal_Flare +{5}% more damage taken.']],
       fl_snare:[['u_fls1','Long_Line','🪢',5,{sk:'fl_snare',add:{T:.5}},'Snare_Line holds +{0.5}s longer.',[{sk:'fl_snare',add:{stun:.3}},'Tangled: every snare tick holds them 0.3s longer.']],['u_fls2','Tight_Wire','🧵',3,{sk:'fl_snare',add:{r:6}},'Snare_Line +{6}px wider.']],
       fl_jerky:[['u_flj1','Big_Bag','🥩',5,{sk:'fl_jerky',add:{heal:.02}},'Beef_Jerky heals +{2}% more.',[{sk:'fl_jerky',add:{'st.mv':.1}},'Spicy: the crew also gets +10% move speed.']],['u_flj2','Protein','💪',3,{sk:'fl_jerky',add:{'st.dm':.03}},'Beef_Jerky +{3}% more damage.']],
@@ -972,7 +972,7 @@ Object.assign(TREE7,{
       ["al19",6,"Philosopher","📜",3,"",{"m":{"heal":4,"cdr":2}},"Heals +{4}% stronger and {2}% shorter cooldowns."],
       ["al20",6,"Volatile_Mix","⚗️",3,"",{"ab":"flask","add":{"pw":0.05}},"Volatile_Flask +{5}% stronger."],
       ["al21",6,"Thick_Mist","🌫️",3,"",{"ab":"panacea","mul":{"r":0.1}},"Panacea_Mist {10}% wider."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['al_acid','al_smell','al_elixir']},{at:25,opts:['al_plague','al_bomb','al_homun']}],ult:{at:30,opts:['al_philo','al_toxic']},
+    skills:[{at:10,opts:['al_acid','al_smell','al_elixir']},{at:25,opts:['al_plague','al_bomb','al_homun']}],ult:{at:35,opts:['al_philo','al_toxic']},
     ups:{al_acid:[['u_ala1','Long_Burn','🕐',5,{sk:'al_acid',add:{T:.5}},'Acid_Pool lasts +{0.5}s.',[{sk:'al_acid',add:{slow:.2}},'Caustic: the pool slows 20% more.']],['u_ala2','Strong_Acid','🧪',3,{sk:'al_acid',add:{hits:.15}},'Acid_Pool burns {15}% harder.']],
       al_smell:[['u_als1','Strong_Salts','⚗️',5,{sk:'al_smell',add:{pct:.05}},'Smelling_Salts brings them back with +{5}% more life.',[{sk:'al_smell',add:{teamHeal:.1}},'Whiff for everyone: the rest of the team heals 10% too.']],['u_als2','Quick_Sniff','♻️',3,{sk:'al_smell',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
       al_elixir:[['u_ale1','Long_Elixir','🕐',5,{sk:'al_elixir',add:{T:1}},'Elixir lasts +{1}s.',[{sk:'al_elixir',add:{'st.dm':.1}},'Vintage: the Elixir also gives +10% damage.']],['u_ale2','Rich_Elixir','🍷',3,{sk:'al_elixir',add:{hot:.03}},'Elixir heals {3}% more.']],
@@ -1005,7 +1005,7 @@ Object.assign(TREE7,{
       ["cu19",6,"Elder_Blood","🩸",3,"",{"m":{"lifesteal":1,"enMax":5}},"+{1}% lifesteal and +{5} max energy."],
       ["cu20",6,"Deep_Drain","🔗",3,"",{"ab":"syphon","add":{"pct":0.005}},"Life_Tether drains +{0.5}% more."],
       ["cu21",6,"Writhing_Mass","🐙",1,"",{"ab":"tentacle","add":{"cap":1}},"+{1} more tentacle out at once."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['cu_void','cu_curse','cu_ward']},{at:25,opts:['cu_rift','cu_mass','cu_spawn']}],ult:{at:30,opts:['cu_eclipse','cu_ascend']},
+    skills:[{at:10,opts:['cu_void','cu_curse','cu_ward']},{at:25,opts:['cu_rift','cu_mass','cu_spawn']}],ult:{at:35,opts:['cu_eclipse','cu_ascend']},
     ups:{cu_void:[['u_cuv1','Long_Tear','🕐',5,{sk:'cu_void',add:{T:.5}},'Void_Zone lasts +{0.5}s.',[{sk:'cu_void',add:{stun:.2}},'Event horizon: every tick holds them 0.2s.']],['u_cuv2','Deep_Void','🕳️',3,{sk:'cu_void',add:{hits:.15}},'Void_Zone hits {15}% harder.']],
       cu_curse:[['u_cuc1','Long_Curse','🕐',5,{sk:'cu_curse',add:{T:1}},'Curse lasts +{1}s.',[{sk:'cu_curse',add:{'team.ls':4}},'Blood curse: while it lasts the team has +4% lifesteal.']],['u_cuc2','Hex','🔮',3,{sk:'cu_curse',add:{amp:.05}},'Curse +{5}% more damage taken.']],
       cu_ward:[['u_cuw1','Long_Ward','🕐',5,{sk:'cu_ward',add:{T:1}},'Dark_Ward lasts +{1}s.',[{sk:'cu_ward',add:{heal:.15}},'Dark mending: Dark_Ward also heals him 15%.']],['u_cuw2','Dark_Shell','🛡️',3,{sk:'cu_ward',add:{dr:.05}},'Dark_Ward blocks {5}% more.']],
@@ -1038,7 +1038,7 @@ Object.assign(TREE7,{
       ["sh19",6,"Fiber_Optic","💡",3,"",{"m":{"cdr":2,"move":2}},"{2}% shorter cooldowns and +{2}% move speed."],
       ["sh20",6,"Priority_Ticket","🎫",3,"",{"ab":"trial","add":{"cut":0.01}},"Tech_Support cuts cooldowns +{1}% more."],
       ["sh21",6,"Hard_Reset","🔌",3,"",{"ab":"reboot","add":{"heal":0.02}},"Turn_It_Off_And_On_Again heals +{2}% more."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['sh_ping','sh_firewall','sh_patch']},{at:25,opts:['sh_ddos','sh_drone','sh_ot']}],ult:{at:30,opts:['sh_root','sh_cloud']},
+    skills:[{at:10,opts:['sh_ping','sh_firewall','sh_patch']},{at:25,opts:['sh_ddos','sh_drone','sh_ot']}],ult:{at:35,opts:['sh_root','sh_cloud']},
     ups:{sh_ping:[['u_shp1','Long_Ping','📡',5,{sk:'sh_ping',add:{T:1}},'Ping lasts +{1}s.',[{sk:'sh_ping',add:{range:80}},'Long range: he pings from 80px further.']],['u_shp2','Hard_Ping','📈',3,{sk:'sh_ping',add:{amp:.05}},'Ping +{5}% more damage taken.']],
       sh_firewall:[['u_shf1','Long_Wall','🧱',5,{sk:'sh_firewall',add:{T:.5}},'Firewall lasts +{0.5}s.',[{sk:'sh_firewall',add:{'st.ar':3}},'Hardened: +3 more armor.']],['u_shf2','Strong_Wall','🛡️',3,{sk:'sh_firewall',add:{dr:.05}},'Firewall blocks {5}% more.']],
       sh_patch:[['u_shh1','Big_Patch','🩹',5,{sk:'sh_patch',add:{heal:.02}},'Hotfix heals +{2}% more.',[{sk:'sh_patch',add:{low:.15}},'Emergency patch: he pushes it sooner, when a friend drops under 75%.']],['u_shh2','Wide_Patch','📶',3,{sk:'sh_patch',add:{r:20}},'Hotfix reaches +{20}px further.']],
@@ -1071,7 +1071,7 @@ Object.assign(TREE7,{
       ["bu19",6,"Bottomless_Pit","🕳️",3,"",{"m":{"meleeDmg":3,"lifesteal":1}},"Arm swings +{3}% damage and +{1}% lifesteal."],
       ["bu20",6,"Gorge","🍖",3,"",{"ab":"gravebite","add":{"ls":0.05}},"Grave_Bite heals +{5}% more of the damage."],
       ["bu21",6,"Seventh_Round","🔫",1,"",{"ab":"fanhammer","add":{"shots":1}},"Fan_The_Hammer fires +{1} more round."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
-    skills:[{at:10,opts:['bu_rot','bu_bones','bu_feast']},{at:25,opts:['bu_swing','bu_buddies','bu_shots']}],ult:{at:30,opts:['bu_dia','bu_undead']},
+    skills:[{at:10,opts:['bu_rot','bu_bones','bu_feast']},{at:25,opts:['bu_swing','bu_buddies','bu_shots']}],ult:{at:35,opts:['bu_dia','bu_undead']},
     ups:{bu_rot:[['u_bur1','Long_Stink','🕐',5,{sk:'bu_rot',add:{T:.5}},'Rot_Cloud lingers +{0.5}s.',[{sk:'bu_rot',add:{slow:.2}},'Gag reflex: it slows 20% more.']],['u_bur2','Big_Stink','🤢',3,{sk:'bu_rot',add:{r:6}},'Rot_Cloud +{6}px wider.']],
       bu_bones:[['u_bub1','Thick_Bones','🦴',5,{sk:'bu_bones',add:{T:1}},'Bone_Armor lasts +{1}s.',[{sk:'bu_bones',add:{'st.ar':3}},'Ribcage: +3 more armor.']],['u_bub2','Calcium','🥛',3,{sk:'bu_bones',add:{dr:.05}},'Bone_Armor blocks {5}% more.']],
       bu_feast:[['u_buf1','Big_Meal','🍖',5,{sk:'bu_feast',add:{heal:.02}},'Feast heals +{2}% more.',[{sk:'bu_feast',add:{'st.dm':.1}},'Fed: the Feast also gives +10% damage.']],['u_buf2','Second_Helping','🍗',3,{sk:'bu_feast',add:{'st.ls':2}},'Feast gives +{2}% more lifesteal.']],
@@ -6733,6 +6733,7 @@ const T7_REV={seekyle:798,lumberjack:798,eng:798,teeg:798,broodbot:798,jp:798,ed
 const EXALT_START={cheez:[269,302],teeg:[287,260],chibi:[264,301]};   // Cheez: Knock-Off Iron Scimitar (his beam katana's sad cousin) + Chipped Work Gloves (the casino tech). Teeg: Duct-Taped Pocket Pistol (his quick-draw) + Cracked Leather Jacket. Chibi: Rusted-Through Iron Shortsword (a little sword) + Wobbly Wooden Buckler
 function exaltStart(slot){const G=gearSlot(slot);if(!G)return;G.exSt=G.exSt||{};for(const [k,R] of Object.entries(ROLE_OF)){if(!R.includes('exalted')||G.exSt[k])continue;const ids=EXALT_START[k];if(!ids)continue;G.exSt[k]=1;const E=gearOn(slot,k);if(!E.W)E.W=newGear(ids[0],null,1);if(!E.A)E.A=newGear(ids[1],null,1);}}
 function migrateSlot(slot,player){exaltStart(slot);
+  for(const [k,H] of Object.entries(slot.heroes||{})){const D=TREE7[k];if(!H||!D||!D.ult||!H.ab6)continue;if(H.ab6[30]!=null&&H.ab6[35]==null&&!D.skills.some(S=>S.at===30)){H.ab6[35]=H.ab6[30];delete H.ab6[30];}}   /* 0.12.799: the ultimate moved from 30 to 35 mastery */
   for(const [k,H] of Object.entries(slot.heroes||{})){if(!H||!H.tree||!TREE7[k])continue;for(const id of Object.keys(H.tree)){const n=t7Node(k,id);if(n&&H.tree[id]>n.max)H.tree[id]=n.max;}}   /* 0.12.720: a talent that shrank (5 to 3 points) gives the extra points back */
   for(const [k,rv] of Object.entries(T7_REV)){const H=slot.heroes&&slot.heroes[k];if(!H)continue;if(k==='seekyle'&&H.ks703&&!H.t7rev)H.t7rev=703;if(H.t7rev!==rv){H.t7rev=rv;if(H.treeV===9){H.treeV=0;treeInit(H);}}}   /* rebuilt trees give their talent points back once */
   if(!slot.reset689){slot.reset689=1;slot.supReset459=1;slot.upgHalf471=1;   /* 0.12.690 (Kyle): one-time reset for the blueprint camp. Hero levels, talents, gear and Lucky Dice stay. */
