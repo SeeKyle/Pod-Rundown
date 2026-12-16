@@ -693,7 +693,7 @@ Object.assign(TREE7,{
       ["lj10",3,"Timber_Rage","😡",1,"",{"unlock":"rage"},"Unlocks Timber_Rage (he grows and goes wild)."],
       ["lj12",4,"Heavy_Landing","🪓",3,"",{"ab":"leap","face":1},"Hatchet_Leap dice +{1} side."],
       ["lj16",4,"Whetstone","🪨",5,"",{"ab":"whirl","face":1},"Whirl_Wind's slashes roll +{1} die side (1d4 becomes 1d5, 1d6...)."],
-      ["lj13",4,"Seeing_Red","🔴",3,"lj10",{"ab":"rage","add":{"reach":2}},"Timber_Rage swings reach +{6}px further.",[{"ab":"rage","add":{"ls":0.05}},"Timber_Rage lifesteal doubles (10%)."]],
+      ["lj13",4,"Seeing_Red","🔴",3,"lj10",{"ab":"rage","add":{"reachPx":2}},"Timber_Rage swings reach +{6}px further.",[{"ab":"rage","add":{"ls":0.05}},"Timber_Rage lifesteal doubles (10%)."]],
       ["lj11",5,"High_Arc","🪂",5,"",{"ab":"leap","add":{"range":6}},"Hatchet_Leap jumps +{18}px further."],
       ["lj17",5,"Lumber_Legs","🦵",5,"",{"m":{"move":3,"kbRes":2}},"+{3}% move speed and +{2}% knockback resistance."],
       ["lj18",5,"Big_Red","🪓",5,"lj13",{"ab":"rage","add":{"dur":1}},"Timber_Rage lasts +{1}s.",[{"ab":"rage","add":{"heal0":0.15}},"He heals 15% of his life the moment Timber_Rage starts."]],
@@ -2102,7 +2102,7 @@ const XP_MUL=.8/3;   /* 0.12.395 (Kyle): all XP gains cut to about a third */ //
 const FF={xp:[0,.1,.15,.2,.25,.3],gold:[0,.2,.25,.3,.35,.4],keep:[0,0,0,0,0,0],dmg:[0,1,2,3,4,5],dr:[0,.03,.06,.09,.12,.15]};   /* 0.12.486 (Kyle): Fall Forward also cuts damage taken 3/6/9/12/15% */const FF_MAX=5;   /* 0.12.456 (Kyle) Fall Forward reworked: up to 5 stacks, only +damage, +XP and +gold piles (no score cushion) */   /* 0.12.394 (Kyle): + flat damage on every basic attack (melee and ranged) while carrying stacks: +1/+2/+3 (a % would be nothing on early 1d6 hits) */
 const ffT=(run,k)=>run&&run.ff?FF[k][Math.min(FF_MAX,run.ff)]:0;
 const CD_KEY={wolfout:'woT',together:'ctgT',orderup:'fmlT',beatbox:'vcT',vibecode:'vbT',   /* 0.12.596: K-Swiss's cooldowns were missing here */directive:'pdT',undo:'unT',reboot:'rbT',trial:'frT',dad:'ddT',syphon:'syT',profane:'prT',cthulhu:'ctT',nano:'nbT',tentacle:'tnT',pact:'paT',hex:'hxT',dread:'drT',clone:'clT',pin:'piT',surge:'suT',gatling:'gaT',missiles:'msT',smoke:'smT',grit:'grT',poultice:'poT',aimed:'abT',trip:'tbT',pal:'palT',camp:'caT',dash:'daT',shout:'shT',rapid:'raT',blowgun:'bgT',rain:'arT',mend:'mdT',bloom:'blT',thorns:'thT',cyclone:'cyT',
-  whirl:'whT',chop:'cpT',leap:'lpT',rage:'rgT',roll:'rlT',brick:'brT',bottle:'boT'};
+  whirl:'whT',chop:'cpT',leap:'lpT',rage:'trgT',roll:'rlT',brick:'brT',bottle:'boT'};
 const CLOSE_AB=new Set(['dread','clone','surge','grit','dash','whirl','chop','leap','rage','trip']),FAR_AB=new Set(['syphon','cthulhu','tentacle','hex','pin','gatling','missiles','smoke','aimed','rain','rapid','blowgun','thorns','cyclone','brick']);
 function abilityPlan(h){const C=h.base&&h.base.char;if(!C||!C.abilities||!C.abilities.length)return {};let close=0,far=0,farRange=0,ready=0;
   for(const a of C.abilities){const k=CD_KEY[a.id];const up=!(h[k]>0)&&(h.en||0)>=a.en;if(!up)continue;ready++;
@@ -4978,7 +4978,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     if(h.ammo==null)h.ammo=C.ranged?(C.ranged.clip||Infinity):0;   // clip 0 = never reloads
     if(C.ranged&&h.ammo<=0&&C.ranged.clip>0){if(!h.reloadT&&C.ranged.reload>=1.5&&!C.ranged.quietReload)Comms.onReload(this,h);h.reloadT=(h.reloadT||0)+dt*h.rangedSpd*spdB*(h.key==='soldier'&&h.hp<h.max*.5?1.25:1)*(h.crateT>0?1.5:1)*(h.strapT>0?1+(h.strapRel||.3):1)*(1+(h.zoneB||0));   /* 0.12.200 Ammo_Drop: 50% faster reloads near the crate */if(h.reloadT>=(h.key==='soldier'&&h.clipStk>0?3.5:C.ranged.reload)){if(h.key==='soldier'&&h.clipStk>0){h.clipStk--;this.text(this.heroX(h),(h.gy||this.G)-40,'SPARE MAG','#ffd27a');}h.reloadT=0;h.ammo=C.ranged.clip;}}
     if(h.key==='soldier'){h.clipCT=(h.clipCT||0)+dt;if(h.clipCT>=15){h.clipCT=0;if((h.clipStk||0)<2)h.clipStk=(h.clipStk||0)+1;}}   /* 0.12.202 (Kyle) Battle_Hardened: a spare mag every 15s (max 2); a reload with one takes 3.5s instead of 7s */
-    const reachPx=ENEMY_BODY+C.melee.reach*UNIT_SCALE*(h.rageT>0&&h.key==='lumberjack'?1.2:1);   // same body gap the zombies measure from, so a 20 reach out-reaches a 12 reach zombie
+    const RGa=h.rageT>0&&h.key==='lumberjack'?(C.abilities||[]).find(a=>a.id==='rage'):null;const reachPx=ENEMY_BODY+C.melee.reach*UNIT_SCALE*(RGa?1.2:1)+(RGa?(RGa.reachPx||0):0);   /* 0.12.838: Seeing_Red's extra reach now counts */   // same body gap the zombies measure from, so a 20 reach out-reaches a 12 reach zombie
     /* 0.12.67 Stealth AI (works for any stealth source): IF I'm hidden AND (I'm hurt under 45% OR a friend is down) THEN hold my fire and stay hidden
        (let heals land, get revived, or slip over and revive them: reviving doesn't break it); IF I'm hidden and healthy THEN take the free opening shot (which reveals me) */
     if(h.stealthT>0&&!h.pet&&(h.hp/h.max<.45||this.heroes.some(o=>!o.alive&&o.downed))){if(h.lz)h.lz=null;return;}
@@ -5628,7 +5628,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     // ---- Poultice (Tide_Warrior): self heal over time when he's hurt
     // ---- Lumber_Jack abilities
     const WH=AB_x(C,'whirl'),CP=AB_x(C,'chop'),LP=AB_x(C,'leap'),RG=AB_x(C,'rage'),RL=AB_x(C,'roll');
-    if(WH||CP||LP||RG||RL){for(const [A,k] of [[WH,'whT'],[CP,'cpT'],[LP,'lpT'],[RG,'rgT'],[RL,'rlT']])if(A){if(h[k]==null)h[k]=A.cd*.25;if(h[k]>0)h[k]-=dt;}
+    if(WH||CP||LP||RG||RL){for(const [A,k] of [[WH,'whT'],[CP,'cpT'],[LP,'lpT'],[RG,'trgT'],[RL,'rlT']])if(A){if(h[k]==null)h[k]=A.cd*.25;if(h[k]>0)h[k]-=dt;}
       if(h.rageT>0)h.rageT-=dt;
       const mul=(h.atk/h.base.atk)*h.meleeDmg*(h.cryDmg||1)*(h.rageT>0?1+RG.dmg:1);const flat=(C.melee.flat||0)+(h.flatMelee||0);
       // in-progress moves
@@ -5656,7 +5656,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
        if(RL&&h.rlT<=0&&(lane.length>=2||lane.some(e=>e.boss||e.max>=40))&&en>=RL.en&&spendEnergy(h,RL.en,RL)){h.rlT=RL.cd*(1-(h.cdr||0));h.face=1;h.animT=.32;h.lunge=4;
          (this.logs=this.logs||[]).push({x:h.x+8,gy:h.gy||this.G,x0:h.x+8,A:RL,h,hit:new Set(),mul,flat,t:0});this.ev('whoosh',{});return;}}
       // IF under half health AND Timber_Rage is ready THEN get angry
-      if(RG&&h.rgT<=0&&en>=RG.en&&this.enemies.some(e=>!e.dead&&Math.abs(e.x-h.x)<120)&&spendEnergy(h,RG.en,RG)){h.rgT=RG.cd*(1-(h.cdr||0));h.rageT=RG.dur;h.rage0=RG.dur;if(RG.heal0)this.healHero(h,h.max*RG.heal0,false,h);h.rageAnim=.7;addMood(h,{range:RG.slide||4},RG.dur,'rage');this.ev('shout',{});}
+      if(RG&&h.trgT<=0&&en>=RG.en&&this.enemies.some(e=>!e.dead&&Math.abs(e.x-h.x)<120)&&spendEnergy(h,RG.en,RG)){h.trgT=RG.cd*(1-(h.cdr||0));h.rageT=RG.dur;h.rage0=RG.dur;if(RG.heal0)this.healHero(h,h.max*RG.heal0,false,h);h.rageAnim=.7;addMood(h,{range:RG.slide||4},RG.dur,'rage');this.ev('shout',{});}
       // IF 2+ enemies are around me AND Whirl_Wind is ready THEN spin
       if(WH&&h.whT<=0&&(this.enemies.filter(e=>!e.dead&&!e.fly&&Math.abs(e.x-h.x)<=WH.r&&Math.abs((e.gy!=null?e.gy:this.G)-h.gy)<=WH.depth).length>=2||close.some(e=>e.boss||e.bossForm||e.nem||e.max>=60))&&en>=WH.en&&spendEnergy(h,WH.en,WH)){h.whT=WH.cd*(1-(h.cdr||0));h.whirl={t:0,tick:0,E:WH.every,r:WH.r,depth:WH.depth};this.ev('whoosh',{});return;}
       // IF an enemy is in my lane a little ahead (inside the shockwave) AND Ground_Chop is ready THEN chop
