@@ -273,7 +273,7 @@ function wxFront(ctx,g,W){const k=g.wxK;if(!k||k==='clear')return;const t=g.t,G=
     // splashes all over the road: a little crown that bursts up and a ripple ring
     for(let i=0;i<70;i++){const per=.38+WXR(i,8)*.3,ph=((t+WXR(i,9)*per)%per)/per,cyc=Math.floor((t+WXR(i,9)*per)/per),x=WXR(i,10+cyc%7)*W,y=G-24+WXR(i,17+cyc%5)*30;
       if(ph<.45){const q=ph/.45,a=(1-q)*.75;ctx.fillStyle=`rgba(215,228,250,${a.toFixed(2)})`;const h=3*Math.sin(Math.PI*q),sp=2+q*4;ctx.fillRect(x-sp,y-h,1,1);ctx.fillRect(x+sp,y-h,1,1);ctx.fillRect(x-sp*.4,y-h*1.6,1,1);ctx.fillRect(x+sp*.4,y-h*1.6,1,1);}
-      {const a=(1-ph)*.35;ctx.strokeStyle=`rgba(190,208,240,${a.toFixed(2)})`;ctx.lineWidth=.6;ctx.beginPath();ctx.ellipse(x,y+.5,1+ph*6,.5+ph*1.6,0,0,7);ctx.stroke();}}
+      {const a=(1-ph)*.35;ctx.strokeStyle=`rgba(190,208,240,${a.toFixed(2)})`;ctx.lineWidth=.6;ctx.beginPath();ctx.ellipse(x,y+.5,Math.max(0,1+ph*6),Math.max(0,.5+ph*1.6),0,0,7);ctx.stroke();}}
     ctx.fillStyle='rgba(16,24,44,.18)';ctx.fillRect(0,-200,W,H+400);
     if(g.flashT>0){ctx.fillStyle=`rgba(230,240,255,${(.6*g.flashT/.32).toFixed(3)})`;ctx.fillRect(0,-200,W,H+400);}
     if(g.bolt){const B=g.bolt,a=1-B.t/.35;ctx.lineCap='round';const zig=(x,y,yEnd,w,al)=>{ctx.strokeStyle=`rgba(235,245,255,${al.toFixed(2)})`;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);let n=0;
