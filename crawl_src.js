@@ -1492,7 +1492,7 @@ const CHAR={
       {id:'toolbox',name:'Toolbox_Toss',en:50,cd:31.5,min:40,max:140,dice:[2,8],splash:[1,4],stun:1.2,throw:.6},
       {id:'nails',name:'Nail_Strip',en:50,cd:31,range:100,dice:[1,4],bleed:[6,3],T:.7,field:5,slow:.3},   /* 0.12.211 (Kyle) */
       {id:'chutz',name:'Chutzpah',en:50,cd:21.5,r:116.7,   /* 0.12.413 (Kyle): 350px reach (was 300) */dur:3,dr:.3,per:.1,max:5},   /* 0.12.220 (Kyle) */
-      {id:'friend',name:'Power_of_Friendship',en:55,cd:69.5,dur:6,dmg:.3,spd:.3,ally:.1,r:100}]},
+      {id:'friend',name:'Power_of_Friendship',en:55,cd:29.5,dur:6,dmg:.3,spd:.3,ally:.1,r:100}]},
   soldier:{name:'Soldier',role:'Rifle Butt + Machine_Gun',flatHp:0,stamina:11.5,hpPerStamina:7,armorPts:10,dodge:.05,kbRes:.4,
     melee:{dice:[1,6],every:1.2,reach:15,kb:24,hitAt:.15},   // rifle-butt
     ranged:{dice:[1,2],flat:1,every:.2,range:240,clip:15,reload:8.75,pellets:1,anim:.15,burst:1,burstGap:.9,tapAcc:-3,sprayAcc:-15},   // 0.12.202 (Kyle) machine gun, hip-fired: 15-round mag, a round every 0.15s when he lets rip (big target or one on a hurt friend), otherwise slower taps; 1d2+1; 7s reload. Wild from the hip: much less accurate than Covering_Fire
