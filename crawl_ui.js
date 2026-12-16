@@ -696,7 +696,14 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!
     for(const h of g.heroes)if(h.key==='robot'&&h.drone7&&(h.alive||h.downed)){const d=(h.face||1)>0?1:-1,bx=g.heroX(h)-d*6,by=(h.gy||g.G)-20-(h.alive?(h.leapH||0)*1.2*HS:0)+Math.sin(g.t*3+1)*1.2;   /* 0.12.680 (Kyle) Battle_Drone: bobs over him (or his downed body) */
       ctx.save();ctx.fillStyle='#3a4038';ctx.fillRect(bx-3,by-1,6,2);ctx.fillStyle='#6f8a63';ctx.fillRect(bx-2,by-1,4,1);ctx.fillStyle='#1d2420';ctx.fillRect(bx+d*2,by+1,2,1);ctx.strokeStyle='rgba(200,210,200,.6)';ctx.lineWidth=.4;const sp=Math.sin(g.t*40)*2.5;for(const o of [-3,3]){ctx.beginPath();ctx.moveTo(bx+o-sp,by-1.6);ctx.lineTo(bx+o+sp,by-1.6);ctx.stroke();}ctx.globalCompositeOperation='lighter';glow(ctx,bx-d*2.5,by,1,'#7dff9a',.8);ctx.restore();}
     for(const f of g.fx){const k=f.t/f.life;
-      if(f.k==='tesla'){ctx.save();ctx.globalCompositeOperation='lighter';for(const [w,c] of [[2.2,'rgba(60,160,255,.55)'],[.8,'rgba(220,245,255,1)']]){ctx.strokeStyle=c;ctx.lineWidth=w;zig(f.x0,f.y0,f.x1,f.y1,Math.max(3,Math.round(Math.abs(f.x1-f.x0)/8)),2.4);}glow(ctx,f.x1,f.y1,3,'#7ad8ff',.6);ctx.restore();continue;}
+      if(f.k==='gbpull'){ctx.save();ctx.globalCompositeOperation='lighter';const now=performance.now()/1000,a0=.55+.45*(f.a||0);   /* 0.12.805 (Kyle): Grave_Bite's wicked red life-drain tether */
+        for(const [w,c,amp,ph] of [[4,'rgba(140,0,20,'+(.35*a0)+')',5,0],[2,'rgba(255,40,60,'+(.6*a0)+')',3.5,1.7],[.9,'rgba(255,110,110,'+(.8*a0)+')',2,3.1]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();for(let i=0;i<=14;i++){const u=i/14,x=f.x0+(f.x1-f.x0)*u,y=f.y0+(f.y1-f.y0)*u+Math.sin(u*9+now*18+ph)*amp*Math.sin(u*Math.PI);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);}ctx.stroke();}
+        glow(ctx,f.x0,f.y0,6,'#ff2030',.5*a0);glow(ctx,f.x1,f.y1,4,'#ff4050',.45*a0);
+        for(let i=0;i<4;i++){const u=((now*2.2+i/4)%1),x=f.x0+(f.x1-f.x0)*u,y=f.y0+(f.y1-f.y0)*u+Math.sin(u*9+now*18)*3*Math.sin(u*Math.PI);ctx.fillStyle='rgba(255,70,80,.9)';ctx.fillRect(x-1,y-1,2,2);}
+        ctx.restore();continue;}
+      if(f.k==='gborb'){if(f.t<(f.d||0))continue;const u=Math.min(1,(f.t-(f.d||0))/Math.max(.05,f.life-(f.d||0))),e=u*u*(3-2*u),x=f.x0+(f.x1-f.x0)*e,y=f.y0+(f.y1-f.y0)*e-Math.sin(u*Math.PI)*(8+(f.w||0));ctx.save();ctx.globalCompositeOperation='lighter';
+        glow(ctx,x,y,3.5*(1-.5*u),'#ff1a2a',.7);ctx.fillStyle='rgba(255,90,90,'+(1-u*.6)+')';ctx.fillRect(x-1,y-1,2,2);ctx.restore();continue;}
+      if(f.k==='tesla'){ctx.save();ctx.globalCompositeOperation='lighter';for(const [w,c] of [[2.2,'rgba(60,160,255,.55)'],[.8,'rgba(220,245,255,1)']]){ctx.strokeStyle=c;ctx.lineWidth=w;zig(f.x0,f.y0,f.x1,f.y1,Math.max(3,Math.round(Math.abs(f.x1-f.x0)/8)),2.4);}glow(ctx,f.x1,f.y1,3,'#7ad8ff',.6);if(f.ball0){const pu=.8+.2*Math.sin(performance.now()/60);glow(ctx,f.x0,f.y0,3.2*pu,'#7ad8ff',.75);ctx.fillStyle='rgba(225,248,255,.95)';ctx.beginPath();ctx.arc(f.x0,f.y0,1.6*pu,0,7);ctx.fill();}ctx.restore();continue;}   /* 0.12.805 (Kyle): a small crackling ball where the lightning leaves Warhound */
       if(f.k==='gwave'){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=1-k;const R=8+6*k;for(const [w,c] of [[3,'rgba(40,220,90,.55)'],[1.1,'rgba(200,255,210,.95)']]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.arc(f.x-f.dir*4,f.gy-9,R,f.dir>0?-1.2:Math.PI+1.2,f.dir>0?1.2:Math.PI-1.2,f.dir<0);ctx.stroke();}ctx.restore();continue;}
       if(f.k==='arc'){const d=f.dir,cx=f.x+d*6,cy=f.gy-10,R=f.big?13:10;ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=1-k;ctx.lineCap='round';
         for(const [w,c] of [[3.2,'rgba(30,140,255,.6)'],[1.3,'rgba(200,245,255,.95)']]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();const a0=d>0?-1.25:Math.PI+1.25,a1=d>0?1.1:Math.PI-1.1,s=a0+(a1-a0)*Math.min(1,k*2.2);ctx.arc(cx-d*4,cy,R,Math.min(a0,s),Math.max(a0,s));ctx.stroke();}
@@ -909,7 +916,7 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!
       else if((h.casting>0||h.animC>0||(h.animR>0&&mov))&&h.key==='druid'){if(mov&&U.walkfire){A=U.walkfire;f=Math.floor(g.t*8)%A.n;}else if(h.casting>0||h.animC>0){A=U.ranged;f=1;}else{A=rTilt(h,U);f=Math.min(A.n-1,Math.floor((1-h.animR/(h.animRT||.5))*A.n));}}   /* 0.12.609 (Kyle): on the move she walks with the staff held out (walk-and-cast row) instead of sliding in her cast pose */   // staff raised, tip glowing
       else if(h.volley>0&&U.ranged){A=U.ranged;f=Math.min(2,Math.floor((1-h.volley/(h.volleyT0||.6))*3));}   // draws and looses high
       else if(h.blowing>0&&U.blowgun){A=U.blowgun;f=Math.min(A.n-1,Math.floor((1-h.blowing/(h.blowT0||.7))*A.n));}
-      else if(h.whirl&&U.spin){A=U.spin;f=Math.floor(g.t*16)%A.n;}
+      else if(h.whirl&&U.spin){A=U.spin;const E=h.whirl.E;f=E?Math.floor(((h.whirl.t%E)/E)*A.n)%A.n:Math.floor(g.t*16)%A.n;}   /* 0.12.805 (Kyle): one full spin per damage tick */
       else if(h.leap&&U.leap){A=U.leap;const k=h.leap.t/.6;f=Math.min(A.n-1,k<.18?0:k<.82?2:3);}   /* 0.12.302 (Kyle): one clean jump: crouch, fly, slam (the spin-blur frame read like a double jump) */
       else if(h.rolling&&U.roll){A=U.roll;f=Math.min(A.n-1,Math.floor(h.rolling.t/.6*A.n));}
       else if(h.chopping>0&&U.chop){A=U.chop;f=Math.min(A.n-1,Math.floor((1-h.chopping/(h.chopT0||.5))*A.n));}
@@ -924,7 +931,7 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!
       else if(mov){A=(h.running&&U.run)||U.walk;f=Math.floor(g.t*(h.running?12:h.key==='lumberjack'?9:8))%A.n;
         if(h.running&&!U.run&&A.n>1){f=Math.floor(g.t*15)%A.n;runLean=((h.face||1)>0?1:-1)*.06;runBob=-Math.abs(Math.sin(g.t*15*Math.PI*2/A.n))*.7;}}   /* 0.12.38: no run row (druid): her walk played fast, leaning into it with a bounce */
       const bob=(mov&&A.n===1?-Math.abs(Math.sin(g.t*11))*1.6:0)+runBob;if(runLean&&!riseRot)riseRot=runLean;   // one-frame walk (companion art has no walk row): a little hop
-      if(h.whirl){ctx.save();const sp=g.t*16,WR=h.whirl.r||26,WD=(h.whirl.depth||7)/7;   /* 0.12.499: the wave is drawn at his real reach (talents included) and the arcs are longer */   // 0.12.26: a wider slashing wave whips round him while he spins, so the reach reads
+      if(h.whirl){ctx.save();const sp=h.whirl.E?(h.whirl.t/h.whirl.E)*Math.PI*2:g.t*16,WR=h.whirl.r||26,WD=(h.whirl.depth||7)/7;   /* 0.12.499: the wave is drawn at his real reach (talents included) and the arcs are longer */   // 0.12.26: a wider slashing wave whips round him while he spins, so the reach reads
         ctx.globalCompositeOperation='lighter';
         for(let i=0;i<3;i++){const a0=sp+i*2.09;ctx.lineCap='round';
           ctx.strokeStyle='rgba(200,220,255,.30)';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(h.x+lx,G-11,WR-i*2,(7-i*.5)*WD,0,a0,a0+1.6);ctx.stroke();
@@ -1428,7 +1435,7 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!
         else if(P.ty==='bone'){ctx.fillStyle='#e8e0d0';ctx.fillRect(-1.5,-.3,3,.6);ctx.fillRect(-.8,-1,.4,2);ctx.fillRect(.4,-1,.4,2);}
         else{ctx.fillStyle=goreC('#d06a70');ctx.fillRect(-1.2,-1,2.4,2);ctx.fillStyle=goreC('#8a2030');ctx.fillRect(-1.2,.4,2.4,.6);ctx.fillStyle='#b8c8d8';ctx.fillRect(-1.2,-1,1,.5);}
         ctx.restore();}continue;}
-    if(f.k==='ring'){ctx.strokeStyle=f.c;ctx.globalAlpha=1-k;ctx.beginPath();ctx.ellipse(Math.round(f.x),Math.round(f.y),f.r*(.3+k),f.r*(.3+k)*(f.round?.9:.45),0,0,7);ctx.stroke();ctx.globalAlpha=1;}
+    if(f.k==='ring'){ctx.strokeStyle=f.c;ctx.globalAlpha=1-k;ctx.beginPath();ctx.ellipse(Math.round(f.x),Math.round(f.y),Math.max(0,f.r*(.3+k)),Math.max(0,f.r*(.3+k)*(f.round?.9:.45)),0,0,7);ctx.stroke();ctx.globalAlpha=1;}
     if(f.k==='slash'){const al=Math.max(0,1-k*1.6);for(let i=0;i<14;i++){const a2=-1.2+i*.18;const r=13+k*3;ctx.fillStyle=`rgba(240,232,214,${al*(i<3||i>11?.5:1)})`;ctx.fillRect(Math.round(f.x-6+Math.cos(a2)*r),Math.round(f.y+Math.sin(a2)*r*.9),2,i>3&&i<10?2:1);}}
     if(f.k==='spark'){ctx.fillStyle=f.c;for(let i=0;i<4;i++){const a=i*1.57+.7;ctx.fillRect(Math.round(f.x+Math.cos(a)*k*8),Math.round(f.y+Math.sin(a)*k*8),1,1);}}
     if(f.k==='beam'){ctx.fillStyle=f.c;ctx.globalAlpha=1-k;ctx.fillRect(Math.round(f.x)-2,0,5,Math.round(f.y));ctx.fillStyle='#fff';ctx.fillRect(Math.round(f.x),0,1,Math.round(f.y));ctx.globalAlpha=1;}
@@ -1732,7 +1739,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.804</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.805</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;

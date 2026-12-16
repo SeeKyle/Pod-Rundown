@@ -1718,7 +1718,7 @@ const ABIL_DESC={
   rapid:'One Nocked, Two in Hand · 55 energy · 5.5s. She rapid-fires 3 arrows within 1 second, each at the same or a different target (-5 accuracy). These can\'t crit, but any crit she lands at any time halves what\'s left of this cooldown.',
   blowgun:'Blow_Gun · 50 energy · 4.5s. A dart that hits for 1d4 on its own plus poison (1 stack guaranteed, 75% for a 2nd, 50% for a 3rd) on the living. Undead are immune to the poison, but hitting one halves what\'s left of the cooldown.',
   poultice:'Poultice · 45 energy · 18s. When he\'s under 60% health he slaps a herbal poultice on: heals himself 4% of max HP every second for 6s.',
-  whirl:'Whirl_Wind · 55 energy · 15.5s. Spins with his axe for up to 5.75s at half speed, trailing a wide slashing wave: every second it hits everything within about 89px for 1d4 and makes it bleed (10 over 3s). He can break it off early to escape, but usually spins it out.',
+  whirl:'Whirl_Wind · 55 energy · 15.5s. Spins with his axe for up to 5.75s at half speed, trailing a wide slashing wave: each full spin (one a second) hits everything within about 89px for 1d4 and makes it bleed (10 over 3s). He can break it off early to escape, but usually spins it out.',
   chop:'Ground_Chop · 50 energy · 10s. A huge overhead chop into the ground: a shockwave 120px ahead for 2d6 that shoves and stuns for 0.8s.',
   leap:'Hatchet_Leap · 55 energy · 18s. Leaps onto an enemy up to 180px away and slams down for 1d10 to everything around the landing, cracking the ground. Everything hit is stunned: 1.2s right under him, down to 0.4s at the edge.',
   rage:'Timber_Rage · 50 energy · 24s. Under half health: +30% damage, +20% attack speed, 25% less damage taken and 5% lifesteal for 6s.',
@@ -3774,10 +3774,10 @@ class Game{
     /* Grave_Bite: a bite out of the zombie in front of him; heals him (eating, not healing) */
     /* 0.12.504 (Kyle) Grave_Bite: grabs a zombie up to 75px away and drags it in to his mouth over 0.5s; the bite and the feed land inside that 0.5s */
     if(h.gbite){const B=h.gbite,tg=B.tg,k=Math.min(1,(this.t-B.t0)/B.T);h.pauseT=Math.max(h.pauseT||0,.05);h.moving=false;h.rT=0;
-      if(tg&&!tg.dead){const dir=Math.sign(tg.x-hx)||(h.face||1);h.face=dir;const spot=hx+dir*8;tg.x=B.x0+(spot-B.x0)*k;tg.stun=Math.max(tg.stun||0,.15);
+      if(tg&&!tg.dead){const dir=Math.sign(tg.x-hx)||(h.face||1);h.face=dir;const spot=hx+dir*8;tg.x=B.x0+(spot-B.x0)*k;tg.stun=Math.max(tg.stun||0,.15);{const tgy=(tg.gy!=null?tg.gy:this.G);this.fx.push({k:'gbpull',x0:tg.x,y0:tgy-20,x1:hx+dir*3,y1:gy-24,t:0,life:.05,raw:1,a:k});}   /* 0.12.805 (Kyle): Grave_Bite drags them in on a glowing red life-drain tether */
         if(!B.bit&&k>=.7){B.bit=1;h.animM=.3;const hp0=tg.hp;this.hitEnemy(tg,this.rollDice(B.GB.dice)+((h&&h.flatMelee)||0),h,{sure:1,kb:0});if(B.GB.stun&&!tg.dead)tg.stun=Math.max(tg.stun||0,B.GB.stun);const dealt=Math.max(0,hp0-Math.max(0,tg.hp));
           const b0=h.hp;h.hp=Math.min(h.max,h.hp+dealt*B.GB.ls);if(h.hp-b0>=1)this.text(hx+6,gy-48,'+'+Math.round(h.hp-b0),'#c58cff');
-          this.fx.push({k:'spark',x:tg.x,y:(tg.gy!=null?tg.gy:this.G)-24,t:0,c:'#8a1a22'});this.fx.push({k:'spark',x:tg.x,y:(tg.gy!=null?tg.gy:this.G)-18,t:0,c:'#c0202c'});}}
+          this.fx.push({k:'spark',x:tg.x,y:(tg.gy!=null?tg.gy:this.G)-24,t:0,c:'#8a1a22'});this.fx.push({k:'spark',x:tg.x,y:(tg.gy!=null?tg.gy:this.G)-18,t:0,c:'#c0202c'});{const tgy=(tg.gy!=null?tg.gy:this.G);for(let i=0;i<9;i++)this.fx.push({k:'gborb',x0:tg.x+(this.rng()-.5)*10,y0:tgy-22+(this.rng()-.5)*12,x1:hx,y1:gy-24,t:0,life:.4+i*.05,raw:1,d:i*.05,w:(this.rng()-.5)*14});this.fx.push({k:'ring',x:hx,y:gy-24,r:9,t:0,c:'#ff2a3a'});}}}   /* 0.12.805: blood orbs stream back into Bub */
       if(k>=1||!tg||tg.dead){h.gbite=null;}return;}
     const GB=A('gravebite');if(GB&&T.gravebite<=0&&en>=GB.en){const tg=live.filter(e=>!e.boss&&!e.fly&&Math.abs(e.x-hx)<=GB.range*1.6&&Math.abs((e.gy!=null?e.gy:this.G)-gy)<14).sort((a,b)=>Math.abs(a.x-hx)-Math.abs(b.x-hx))[0];
       if(tg){h.en-=GB.en;T.gravebite=cd(GB);this.abilXp(h,GB);h.face=tg.x>hx?1:-1;h.animM=.5;h.gbite={tg,GB,t0:this.t,T:GB.pull||.5,x0:tg.x,bit:0};this.text(hx,gy-56,'GRAVE BITE!','#ff6a8a');
@@ -4348,7 +4348,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     /* Tesla rods */
     if(h.rods&&h.rods.length){const sc=this.scroll||0,TS=ROBOT_SKILL.tesla;for(const R of h.rods){R.t+=dt;R.x-=sc*dt;R.k+=dt;if(R.k>=TS.every){R.k-=TS.every;const hx=this.heroX(h),lo=Math.min(hx,R.x),hi=Math.max(hx,R.x),hy=h.gy||this.G;
         for(const e of this.enemies){if(e.dead)continue;const u=(e.x-hx)/((R.x-hx)||1),ly=hy+(R.gy-hy)*Math.max(0,Math.min(1,u));if(e.x<lo-3||e.x>hi+3||(!e.fly&&Math.abs((e.gy!=null?e.gy:this.G)-ly)>TS.w))continue;this.hitEnemy(e,this.rollDice(TS.dice)*(h.atk/h.base.atk),h,{sure:1,magic:1,quiet:1});}}
-        this.fx.push({k:'tesla',x0:this.heroX(h),y0:(h.gy||this.G)-16-(h.leapH||0),x1:R.x,y1:R.gy-14,t:0,life:dt*1.5,raw:1});}
+        this.fx.push({k:'tesla',x0:this.heroX(h),y0:(h.gy||this.G)-16-(h.leapH||0),x1:R.x,y1:R.gy-14,t:0,life:dt*1.5,raw:1,ball0:1});}
       h.rods=h.rods.filter(R=>R.t<R.T&&R.x>-10);}
     /* Hull_Slam dash and the knocked-back zombie */
     if(h.slam){const S=h.slam;S.t+=dt;const u=Math.min(1,S.t/S.T);const nx=S.x0+(S.x1-S.x0)*u;h.x+=nx-this.heroX(h);h.pauseT=Math.max(h.pauseT||0,.05);h.moving=false;if(this.rng()<dt*30)this.fx.push({k:'gwave',x:this.heroX(h)+S.dir*6,gy:h.gy||this.G,t:0,life:.35,raw:1,dir:S.dir});
@@ -5584,7 +5584,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(h.whirl){const W=h.whirl;W.t+=dt;W.tick+=dt;
         const inReach=this.enemies.some(e=>!e.dead&&!e.fly&&Math.abs(e.x-h.x)<=WH.r+(e.boss?e.w:0));W.idle=inReach?0:(W.idle||0)+dt;
         if((h.plan&&h.plan.intent==='retreat'&&h.hp/h.max<.3)||W.idle>1.5){h.whirl=null;return;}   /* breaks off early */
-        if(W.tick>=WH.every){W.tick-=WH.every;this.disturb(h.x,h.gy||this.G,WH.r);for(const e of this.enemies){if(e.dead||e.fly)continue;if(Math.abs(e.x-h.x)<=WH.r+(e.boss?e.w:0)&&(e.boss||Math.abs((e.gy!=null?e.gy:this.G)-h.gy)<=WH.depth)){this.hitEnemy(e,(this.rollDice(WH.dice)+flat)*mul,h,{kb:.6});if(!e.dead&&WH.bleed)this.addBleed(e,WH.bleed.dmg*(1+(WH.bleedX||0)),WH.bleed.dur);}}this.ffArea(h,h.x,h.gy,WH.r,WH.depth,(this.rollDice(WH.dice)+flat)*mul);this.ev('whoosh',{});}
+        if(W.tick>=WH.every){W.tick-=WH.every;W.E=WH.every;   /* 0.12.805 (Kyle): one hit per full spin, landing on the spin's first frame (the spin animation is timed to the tick) */this.disturb(h.x,h.gy||this.G,WH.r);for(const e of this.enemies){if(e.dead||e.fly)continue;if(Math.abs(e.x-h.x)<=WH.r+(e.boss?e.w:0)&&(e.boss||Math.abs((e.gy!=null?e.gy:this.G)-h.gy)<=WH.depth)){this.hitEnemy(e,(this.rollDice(WH.dice)+flat)*mul,h,{kb:.6});if(!e.dead&&WH.bleed)this.addBleed(e,WH.bleed.dmg*(1+(WH.bleedX||0)),WH.bleed.dur);}}this.ffArea(h,h.x,h.gy,WH.r,WH.depth,(this.rollDice(WH.dice)+flat)*mul);this.ev('whoosh',{});}
         if(W.t>=WH.dur)h.whirl=null;return;}
       if(h.leap){const P=h.leap;P.t+=dt;const k=Math.min(1,P.t/LP.dur);h.x=P.x0+(P.x1-P.x0)*k;h.leapH=Math.sin(Math.PI*k)*22;h.pauseT=Math.max(h.pauseT||0,.05);
         if(k>=1){h.leap=null;h.leapH=0;this.shake=Math.max(this.shake||0,.35);this.fx.push({k:'ring',x:h.x,y:this.G-4,r:LP.r*1.6,t:0,c:'#c8a060'});this.ev('thorns',{});
@@ -5607,7 +5607,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       // IF under half health AND Timber_Rage is ready THEN get angry
       if(RG&&h.rgT<=0&&en>=RG.en&&this.enemies.some(e=>!e.dead&&Math.abs(e.x-h.x)<120)&&spendEnergy(h,RG.en,RG)){h.rgT=RG.cd*(1-(h.cdr||0));h.rageT=RG.dur;h.rage0=RG.dur;if(RG.heal0)this.healHero(h,h.max*RG.heal0,false,h);h.rageAnim=.7;addMood(h,{range:RG.slide||4},RG.dur,'rage');this.ev('shout',{});}
       // IF 2+ enemies are around me AND Whirl_Wind is ready THEN spin
-      if(WH&&h.whT<=0&&(this.enemies.filter(e=>!e.dead&&!e.fly&&Math.abs(e.x-h.x)<=WH.r&&Math.abs((e.gy!=null?e.gy:this.G)-h.gy)<=WH.depth).length>=2||close.some(e=>e.boss||e.bossForm||e.nem||e.max>=60))&&en>=WH.en&&spendEnergy(h,WH.en,WH)){h.whT=WH.cd*(1-(h.cdr||0));h.whirl={t:0,tick:WH.every*.7,r:WH.r,depth:WH.depth};this.ev('whoosh',{});return;}
+      if(WH&&h.whT<=0&&(this.enemies.filter(e=>!e.dead&&!e.fly&&Math.abs(e.x-h.x)<=WH.r&&Math.abs((e.gy!=null?e.gy:this.G)-h.gy)<=WH.depth).length>=2||close.some(e=>e.boss||e.bossForm||e.nem||e.max>=60))&&en>=WH.en&&spendEnergy(h,WH.en,WH)){h.whT=WH.cd*(1-(h.cdr||0));h.whirl={t:0,tick:0,E:WH.every,r:WH.r,depth:WH.depth};this.ev('whoosh',{});return;}
       // IF an enemy is in my lane a little ahead (inside the shockwave) AND Ground_Chop is ready THEN chop
       const ahead=this.enemies.filter(e=>!e.dead&&!e.fly&&e.x-h.x>0&&e.x-h.x<=CP.dist&&Math.abs((e.gy!=null?e.gy:this.G)-h.gy)<=CP.depth);
       if(CP&&h.cpT<=0&&ahead.length&&en>=CP.en&&spendEnergy(h,CP.en,CP)){h.cpT=CP.cd*(1-(h.cdr||0));h.chopping=CP.cast;h.chopT0=CP.cast;h.face=1;return;}
