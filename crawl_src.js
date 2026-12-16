@@ -151,7 +151,7 @@ const ORDER={melee:0,blade:.5,duo:1,gunner:1.5,ranged:2,caster:3};
 const T7_TIERS=[0,5,10,15,20,25,30],T7_BAR=35,T7_STAT=[5,15,20,30,35],T7_STATV=5;   /* 0.12.799 (Kyle): mastery bar to 35, a 7th talent tier at 30 and one more +5 stat; the ultimate moves to 35 so it stays last */
 const ROBOT_SKILL={
   emp:{id:'emp',name:'EMP_Strike',icon:'⚡',en:40,cd:35,r:100,dice:[3,6],stun:1},
-  tesla:{id:'tesla',name:'Tesla_Beacon',icon:'🗼',en:25,cd:5,charge:15,range:167,dur:8,every:1.5,dice:[2,4],w:6},
+  tesla:{id:'tesla',name:'Tesla_Beacon',icon:'🗼',en:25,cd:5,charge:15,range:167,dur:20,every:1.5,dice:[2,4],w:6},
   smoke:{id:'smoke',name:'Smoke_Screen',icon:'🌫️'},
   hullslam:{id:'hullslam',name:'Hull_Slam',icon:'💥',en:50,cd:25,dist:25,T:.5,vit:.5,kb:25,stun:1,dice2:[2,4]},
   drone:{id:'drone',name:'Battle_Drone',icon:'🛸',passive:1},
@@ -1695,7 +1695,7 @@ const ABIL_DESC={
   surge:'Arc_Surge · 55 energy · 40s · 15s. Overcharges the Targeted Lazer into a thick, blood-red beam: 3d6+1 to each zombie it sweeps over, a 25 px blast at the tip that sweeps 210 px instead of 150, every lazer hit sets them on fire, and the lazer recharges 25% faster. He leans 3 toward Shooter while it lasts.',
   flamer:'Flamethrower (his close-range attack) · he pours fire for as long as he likes: 3d3 to everything in the cone every 3.6s, burning 25 fuel a second from a 100-fuel canister (the blue-grey bar under his energy). Empty, it takes 7s to reload. Every 2% attack speed makes it tick 1% faster.',
   emp:'EMP_Strike · 40 energy · 35s. Fires a blue EMP missile high over the fight onto a car. The car\'s alarm dies, and lightning jumps from it to every zombie within 300 px: 3d6 each and a 1s stun.',
-  tesla:'Tesla_Beacon · 25 energy · 5s · 1 charge (15s recharge that starts when its rod ends). Shoots a lightning rod up to 500 px out. For 8s a crackling beam runs from him to the rod: 2d4 to everything in it every 1.5s. Long-Life_Rods full points gives a 2nd charge, so he can put 2 rods up 5s apart (each hits for 2/3 while both are up).',
+  tesla:'Tesla_Beacon · 25 energy · 5s · 1 charge (15s recharge that starts when its rod ends). Shoots a lightning rod up to 500 px out. For 20s a crackling beam runs from him to the rod: 2d4 to everything in it every 1.5s. Long-Life_Rods full points gives a 2nd charge, so he can put 2 rods up 5s apart (each hits for 2/3 while both are up).',
   hullslam:'Hull_Slam · 50 energy · 25s. Dashes up to 75 px behind a green energy wave and rams the first zombie for half his Vitality. It flies back 75 px; if it hits another zombie or an obstacle on the way, both are stunned 1s and take 2d4.',
   drone:'Battle_Drone (passive) · a drone hovers just over and behind him all stage and fires like the Engineer\'s turrets. It can\'t be hit, and keeps fighting over his body if he goes down.',
   medbay:'Medical_Bay_Upgrade · 35 energy · 20s. He injects a hurt ally (not a machine) with a serum: 50% of their max life healed over 10s, 20% less damage taken, and 20% faster attacks and movement. While this is picked he also counts as a Medic for team roles.',
@@ -8525,7 +8525,7 @@ function t7Txt(k,id,cur){const D=TREE7[k];const n=t7Node(k,id);if(!n)return '';c
   w18:()=>`Superior_Hull: each active ability he uses, and each time a passive kicks in, gives a stack of Enhanced_Armor (+2 armor a stack for 10s; a new stack refreshes the timer). Up to ${s(2)} stacks.`+F('Nano-Tech_Repair_Bots give 2 stacks instead of 1.'),
   u_emp1:()=>`EMP_Strike's zaps hit ${s(10,'%')} harder.`+F('EMP_Strike\'s zap reaches 25% further.'),
   u_emp2:()=>`EMP_Strike stuns ${treeSer(.5,x=>'+'+x+'s',R)} longer.`,
-  u_tes1:()=>`Tesla rods last +${s(1,'s')} longer (base 8s).`+F('A 2nd beacon charge: he can put 2 rods up, 5s apart (each one hits for 2/3 while both are up).'),
+  u_tes1:()=>`Tesla rods last +${s(1,'s')} longer (base 20s).`+F('A 2nd beacon charge: he can put 2 rods up, 5s apart (each one hits for 2/3 while both are up).'),
   u_tes2:()=>`Each beacon charge comes back ${s(1,'s')} sooner (base 15s after its rod ends).`,
   u_smk1:()=>`Smoke_Screen is ${s(10,'%')} wider.`+F('The smoke hangs 3s longer.'),
   u_smk2:()=>`Zombies in the smoke choke for ${s(1)} damage a second.`,
