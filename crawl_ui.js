@@ -920,7 +920,7 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!
       else if((h.casting>0||h.animC>0||(h.animR>0&&mov))&&h.key==='druid'){if(mov&&U.walkfire){A=U.walkfire;f=Math.floor(g.t*8)%A.n;}else if(h.casting>0||h.animC>0){A=U.ranged;f=1;}else{A=rTilt(h,U);f=Math.min(A.n-1,Math.floor((1-h.animR/(h.animRT||.5))*A.n));}}   /* 0.12.609 (Kyle): on the move she walks with the staff held out (walk-and-cast row) instead of sliding in her cast pose */   // staff raised, tip glowing
       else if(h.volley>0&&U.ranged){A=U.ranged;f=Math.min(2,Math.floor((1-h.volley/(h.volleyT0||.6))*3));}   // draws and looses high
       else if(h.blowing>0&&U.blowgun){A=U.blowgun;f=Math.min(A.n-1,Math.floor((1-h.blowing/(h.blowT0||.7))*A.n));}
-      else if(h.whirl&&U.spin){A=U.spin;const E=h.whirl.E;f=E?Math.floor(((h.whirl.t%E)/E)*A.n)%A.n:Math.floor(g.t*16)%A.n;}   /* 0.12.805 (Kyle): one full spin per damage tick */
+      else if(h.whirl&&U.spin){A=U.spin;const E=h.whirl.E;f=E?(Math.floor(((h.whirl.t%E)/E)*A.n)+2)%A.n:Math.floor(g.t*16)%A.n;}   /* 0.12.805 (Kyle): one full spin per damage tick */
       else if(h.leap&&U.leap){A=U.leap;const k=h.leap.t/.6;f=Math.min(A.n-1,k<.18?0:k<.82?2:3);}   /* 0.12.302 (Kyle): one clean jump: crouch, fly, slam (the spin-blur frame read like a double jump) */
       else if(h.rolling&&U.roll){A=U.roll;f=Math.min(A.n-1,Math.floor(h.rolling.t/.6*A.n));}
       else if(h.chopping>0&&U.chop){A=U.chop;f=Math.min(A.n-1,Math.floor((1-h.chopping/(h.chopT0||.5))*A.n));}
@@ -1743,7 +1743,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.810</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.811</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
