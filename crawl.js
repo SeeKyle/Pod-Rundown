@@ -1354,7 +1354,7 @@ const CHAR={
   /* 0.12.331 (Kyle) SeeKyle: Kyle himself. Gamer, line cook, dad of Leon and Leif, Magic player, beatboxer. A support/hybrid hero:
      a pistol and a hatchet, his boys on call (Wolf Out!!!), a meetup flare for the whole pod (Everyone, Come Together), a sizzling skillet
      from the line (Order_Up!), his beatboxing (Drop_the_Beat, 0.12.596), and the Heart_Warrior_Dad passive. */
-  seekyle:{name:'K-Swiss',role:'Hatchet + Pistol',flatHp:0,stamina:8,   /* 0.12.596: 8 (was 6): went down the most in the hero sims */hpPerStamina:7,armorPts:3.5,dodge:.04,kbRes:.35,
+  seekyle:{name:'K-Swiss',role:'Hatchet + Pistol',flatHp:0,stamina:8,   /* 0.12.596: 8 (was 6): went down the most in the hero sims */hpPerStamina:7,armorPts:4,dodge:.04,kbRes:.35,
     melee:{dice:[1,7],every:2.13,reach:18,kb:18,hitAt:.3},
     ranged:{dice:[1,5],flat:1,every:.32,range:200,clip:7,reload:4.75,pellets:1,anim:.18}   /* 0.12.394 (Kyle): can fire every 0.2s, 7-round clip, 3s reload */,
     acc:15,walkPenalty:10,crit:.08,critMul:1.8,luck:16,xp:0,run:1.9,turn:.22,enMax:100,enRegen:4.8,
@@ -1403,7 +1403,7 @@ const CHAR={
       //   Each stack takes 3% of the target's armor and gives that same armor to him; it's a debuff and a buff in one, so when the stacks run out
       //   (or the target dies) he loses it again. He can be robbing up to 3 targets at once (a 4th pushes out the one closest to running out).
       {id:'robbery',name:'Robbery',passive:1,steal:.06,keep:.5,max:5,dur:18,targets:3}   /* 0.12.506 (Kyle): each stack takes 6% of the target's armor, he keeps half (3%) */]},
-  shoshi:{name:'Shoshi',role:'Pistol Whip + Automatic_Pistol',flatHp:0,stamina:8.5,hpPerStamina:7,armorPts:4.5,dodge:.07,kbRes:.25,
+  shoshi:{name:'Shoshi',role:'Pistol Whip + Automatic_Pistol',flatHp:0,stamina:8.5,hpPerStamina:7,armorPts:5,dodge:.07,kbRes:.25,
     melee:{dice:[1,1],every:99,reach:0,kb:0,hitAt:.1},   // 0.12.110 (Kyle): no melee at all; up close he just keeps shooting
     ranged:{dice:[1,4],flat:0,every:.1,range:230,clip:20,reload:4.15,pellets:1,anim:.12,burst:1,burstGap:.45,tapAcc:15,sprayAcc:-6},   /* 0.12.110 (Kyle): TAP = single aimed shots (+15 acc, ~2/s); UNLOAD = full auto (-6 acc) on a big target or one mauling a hurt ally */   // 0.12.110 (Kyle): auto-switch Glock, 20-round mag (0.12.111, was 33), ~12 rounds/s. Aimed taps normally; he UNLOADS on a big or dangerous target
     acc:16,walkPenalty:8,crit:.08,critMul:1.75,luck:18,xp:0,run:2,turn:.2,enMax:100,enRegen:4.6,
@@ -1474,7 +1474,7 @@ const CHAR={
   //   Dice-Boys_Banner: IF 2+ friends are within 300px of him and a fight is on (3+ zombies on screen) THEN he plants a waving neon DICE BOYS banner: for 8s friends within
   //     300px of it hit 10% harder and get +1 energy a second; if all three heroes are by it everyone shouts DICE BOYS! (+5% crit for the 8s). 40 energy, 25s.
   //   Perfect_Attendance (passive): never misses game night: once a stage, a hit that would drop him leaves him at 1 HP and untouchable for 2s.
-  cheez:{name:'Cheez',role:'Beam Katana + Ranged N/A',flatHp:0,stamina:7.5,hpPerStamina:7,armorPts:4.5,dodge:.07,kbRes:.3,
+  cheez:{name:'Cheez',role:'Beam Katana + Ranged N/A',flatHp:0,stamina:7.5,hpPerStamina:7,armorPts:5,dodge:.07,kbRes:.3,
     melee:{dice:[1,8],flat:1,every:1.12,reach:21,kb:16,hitAt:.15},   /* 0.12.238 (Kyle): longer beam blade, reach 21 (was 18) */
     acc:14,walkPenalty:4,crit:.1,critMul:1.9,luck:15,xp:0,run:2,turn:.2,enMax:100,enRegen:5,
     abilities:[
@@ -1493,7 +1493,7 @@ const CHAR={
       {id:'nails',name:'Nail_Strip',en:50,cd:17.5,range:100,dice:[1,4],bleed:[6,3],T:.7,field:5,slow:.3},   /* 0.12.211 (Kyle) */
       {id:'chutz',name:'Chutzpah',en:50,cd:21.5,r:116.7,   /* 0.12.413 (Kyle): 350px reach (was 300) */dur:3,dr:.3,per:.1,max:5},   /* 0.12.220 (Kyle) */
       {id:'friend',name:'Power_of_Friendship',en:55,cd:29.5,dur:6,dmg:.3,spd:.3,ally:.1,r:100}]},
-  soldier:{name:'Soldier',role:'Rifle Butt + Machine_Gun',flatHp:0,stamina:11.5,hpPerStamina:7,armorPts:9.5,dodge:.05,kbRes:.4,
+  soldier:{name:'Soldier',role:'Rifle Butt + Machine_Gun',flatHp:0,stamina:11.5,hpPerStamina:7,armorPts:10,dodge:.05,kbRes:.4,
     melee:{dice:[1,6],every:.95,reach:15,kb:24,hitAt:.15},   // rifle-butt
     ranged:{dice:[1,2],flat:1,every:.12,range:240,clip:15,reload:5.55,pellets:1,anim:.15,burst:1,burstGap:.5,tapAcc:-3,sprayAcc:-15},   // 0.12.202 (Kyle) machine gun, hip-fired: 15-round mag, a round every 0.15s when he lets rip (big target or one on a hurt friend), otherwise slower taps; 1d2+1; 7s reload. Wild from the hip: much less accurate than Covering_Fire
     acc:17,walkPenalty:8,crit:.1,critMul:1.8,luck:16,xp:0,run:2,turn:.2,enMax:100,enRegen:4.6,
@@ -1510,7 +1510,7 @@ const CHAR={
       {id:'ammodrop',name:'Ammo_Drop',en:50,cd:17,dur:8,r:30,reload:.5,dmg:.15}]},
   // 0.12.66 (Kyle) JP: big orange hoodie, dark jeans, Kar98 + a real sword and a homemade wooden shield. A good guy who loves picking on people,
   //   games all day and smokes a lot of weed (not a drinker). Plays sword-fight with his kids. Mixes jokey and sensible.
-  jp:{name:'JP',role:'Sword & Board + Kar98',flatHp:0,stamina:8,hpPerStamina:7,armorPts:5.5,dodge:.05,kbRes:.35,
+  jp:{name:'JP',role:'Sword & Board + Kar98',flatHp:0,stamina:8,hpPerStamina:7,armorPts:6,dodge:.05,kbRes:.35,
     melee:{dice:[3,3],every:1.25,reach:18,kb:18,hitAt:.15}   /* 0.12.341 (Kyle): sword 3d3 */,                    // sword: medium speed, low-medium damage
     ranged:{dice:[2,8],flat:0,every:5,range:290,   /* 0.12.791 (Kyle): a rifle shot every 5s */   /* 0.12.460 (Kyle): 3.25s between shots */   /* 0.12.394 (Kyle): Kar98 2d8+1 (the +1 is the everyone-gets-it basic bonus), a shot every 1.25s (was 2.25s) */clip:1,reload:3.7,pellets:1,quietReload:1,aimT:.25},   // 0.12.163 (Kyle): Kar98 1d8+4 with a 0.25s aim wind-up before the shot (was 4d4-2, no wind-up); 2.25s; he doesn't call out reloads
     acc:20,walkPenalty:12,crit:.12,critMul:2,luck:18,xp:0,run:2,turn:.22,enMax:100,enRegen:4.6,
@@ -1835,7 +1835,7 @@ const inspTitle=x=>{const I=inspE(x);return I?(PLAYER_ICON[I.o]||'')+' '+I.o+': 
 //   damage, accuracy, crit chance, knockback). Speed, timing, range and energy stay the same so she keeps up and can use her brick.
 // 0.12.6 Tide_Warrior: a quick, sturdy sword fighter (Claude's starting numbers until Kyle fills his sheet). He swings a
 //   2-hit combo (Attack 1, Attack 2) standing still and a running slash when he's on the move. No gun, no abilities yet.
-CHAR.chibi={name:'Tide_Warrior',role:'Sword + Ranged N/A',combo:1,flatHp:0,stamina:8,hpPerStamina:7,armorPts:6.5,dodge:.06,kbRes:.30,
+CHAR.chibi={name:'Tide_Warrior',role:'Sword + Ranged N/A',combo:1,flatHp:0,stamina:8,hpPerStamina:7,armorPts:7,dodge:.06,kbRes:.30,
   melee:{dice:[2,5],every:1.24,reach:28,kb:15,hitAt:.18},   /* 0.12.461 (Kyle): a bit more reach for the bigger sword */   /* 0.12.58 (Kyle): too strong: 2d6/1.1s -> 2d5/1.2s (about -20% damage) */
   // Kunai throw (built from his Attack 1 wind-up + Run+Attack throwing arm): a light 1d4 poke at range while he closes in
   ranged:null,   /* 0.12.457 (Kyle): the kunai toss is gone, he's melee only */
@@ -1857,7 +1857,7 @@ CHAR.chibi={name:'Tide_Warrior',role:'Sword + Ranged N/A',combo:1,flatHp:0,stami
     {id:'shout',name:'War Cry',en:45,cd:8.5,range:200,dur:7,dmg:.25,spd:.25}]};
 // 0.12.7 Yumi_Archer: a patient longbow marksman (Claude's starting numbers; no abilities yet). His arrow leaves from the
 //   arrow's tip in his draw pose, at the moment of release in his Ranged animation (0.55s into a 0.8s draw). No reloading.
-CHAR.archer={name:'Yumi_Archer',role:'Bow Strike + Longbow',flatHp:0,stamina:14.5,hpPerStamina:7,armorPts:9.5,dodge:.04,kbRes:.25,
+CHAR.archer={name:'Yumi_Archer',role:'Bow Strike + Longbow',flatHp:0,stamina:14.5,hpPerStamina:7,armorPts:10,dodge:.04,kbRes:.25,
   melee:{dice:[1,10],flat:1,every:.86,reach:22,kb:18,hitAt:.2},   /* 0.12.495 (Kyle) balance: bow strike 1d10+1 (was 1d8) */
   ranged:{dice:[2,6],flat:2,every:.91,range:280,acc:5,   /* 0.12.791 (Kyle): +5 accuracy on bow shots */   /* 0.12.499 (Kyle) balance: longbow 2d6+2 (0.12.496: 1d12+1, before that 1d10) */clip:0,reload:0,pellets:1,anim:.8,releaseAt:.55},
   acc:22,walkPenalty:15,crit:.12,critMul:2,luck:18,xp:0,run:2,turn:.25,enMax:100,enRegen:4.6,
@@ -1917,7 +1917,7 @@ CHAR.painter={name:'The_Painter',role:'Paintbrush + Paint Flick',flatHp:0,stamin
     {id:'wetcanvas',name:'Wet_Canvas',passive:1,slow:.15,slowT:2,drip:0}]};   // module pick: her paint flicks leave zombies sticky   // 0.12.619 (Kyle): her hits can fling off a droplet that becomes a little paint slime; it inches to her nearest paint summon and merges in: heals it a little and pumps it up (+15% damage and attack speed for 5s)
 
 
-CHAR.druid={name:'Druid',role:'Staff + Nature Bolts',flatHp:0,stamina:6,hpPerStamina:7,armorPts:2.5,dodge:.05,kbRes:.2,
+CHAR.druid={name:'Druid',role:'Staff + Nature Bolts',flatHp:0,stamina:6,hpPerStamina:7,armorPts:3,dodge:.05,kbRes:.2,
   melee:{dice:[1,4],every:1.81,reach:26,kb:10,hitAt:.2,claw:1},   // 0.12.15 (Kyle): she swipes her hand and a glowing green spirit claw lunges off it into the target
   ranged:{dice:[1,6],flat:0,every:2.17,range:220,clip:0,reload:0,pellets:1,anim:.5,releaseAt:.3},   /* 0.12.58: released as the staff swing reaches its full thrust (frame 3), from the staff head */
   acc:16,walkPenalty:8,crit:.08,critMul:1.75,luck:20,xp:0,run:2,turn:.22,enMax:100,enRegen:4.6,
@@ -1937,7 +1937,7 @@ CHAR.druid={name:'Druid',role:'Staff + Nature Bolts',flatHp:0,stamina:6,hpPerSta
     {id:'resurge',name:'Verdant_Resurgence',passive:1,heal:.3,dur:2,icd:25},   // 0.12.24 (Kyle): no longer once per stage, 25s internal cooldown
     {id:'cyclone',name:'Cyclone',en:55,cd:20.5,ahead:150,near:100,dist:215,dur:5,dice:[1,3],every:.5,pullR:40,pull:16,inR:12,depth:6,spd:20,wander:28,cast:.55}]};
 // 0.12.11 Lumber_Jack (Claude's starting numbers): a burly axeman with a hunting bow. Sturdy, hits hard up close.
-CHAR.lumberjack={name:'Lumber_Jack',role:'Axe + Bow',combo:0,flatHp:4,   /* 0.12.413 (Kyle): +5 HP */stamina:9,hpPerStamina:7,armorPts:5.5,dodge:.03,kbRes:.45,
+CHAR.lumberjack={name:'Lumber_Jack',role:'Axe + Bow',combo:0,flatHp:4,   /* 0.12.413 (Kyle): +5 HP */stamina:9,hpPerStamina:7,armorPts:6,dodge:.03,kbRes:.45,
   melee:{dice:[1,12],every:1.2,reach:26.4,kb:28,hitAt:.2},   /* 0.12.302 (Kyle): +20% reach */   /* 0.12.58 (Kyle): a little weak: 1d10/1.3s -> 1d12/1.2s (about +25%) */
   ranged:{dice:[1,6],flat:0,every:2.2,range:200,clip:0,reload:0,pellets:1,anim:.7,releaseAt:.45},
   acc:14,walkPenalty:10,crit:.10,critMul:1.9,luck:16,xp:0,run:2.5,turn:.25,enMax:100,enRegen:4.6,
@@ -1976,7 +1976,7 @@ CHAR.bub={name:'Bub',role:'Arm Swing + Pistol',combo:0,flatHp:4,stamina:10,hpPer
     {id:'undying',name:'Undying_Appetite',passive:true,ch:.35,heal:.12,eat:2,rot:10,hp:.3}]};
 /* 0.12.489 (Kyle) BROOD_BOT: a robot on tank treads that builds spider-bots. Machine + Handler. Melee: a claw arm; ranged: a rivet gun.
    Spider-bots skitter at the nearest zombie, bite it, and blow up when they're destroyed or their battery runs out. */
-CHAR.broodbot={name:'Brood_Bot',role:'Claw Arm + Rivet Gun',combo:0,flatHp:0,stamina:9,hpPerStamina:7,armorPts:5.5,dodge:.02,kbRes:.6,
+CHAR.broodbot={name:'Brood_Bot',role:'Claw Arm + Rivet Gun',combo:0,flatHp:0,stamina:9,hpPerStamina:7,armorPts:6,dodge:.02,kbRes:.6,
   melee:{dice:[1,8],every:1.33,reach:20,kb:20,hitAt:.25},
   ranged:{dice:[1,4],flat:1,every:.89,range:200,clip:8,reload:2.25,pellets:1},
   acc:12,walkPenalty:8,crit:.06,critMul:1.8,luck:10,xp:0,run:1,turn:.3,enMax:100,enRegen:4.6,
@@ -2063,7 +2063,7 @@ CHAR.eng={name:'Engineer',role:'Wrench + Grenade_Launcher',combo:0,flatHp:0,stam
 // 0.12.21 Void_Cultist (Kyle): an original hooded cultist (crimson robe, navy hood, bone mask with one burning eye, curved ritual
 //   dagger). Void bolts at range, dagger up close. Abilities: a summoned tentacle that can't move but lashes far, a self-bleeding
 //   team buff, a curse that jumps on death, a fear chant, and a passive that feeds on nearby deaths.
-CHAR.cultist={name:'Void_Cultist',role:'Dagger + Void Bolts',combo:0,flatHp:0,stamina:7,hpPerStamina:7,armorPts:2.5,dodge:.06,kbRes:.15,
+CHAR.cultist={name:'Void_Cultist',role:'Dagger + Void Bolts',combo:0,flatHp:0,stamina:7,hpPerStamina:7,armorPts:3,dodge:.06,kbRes:.15,
   melee:{dice:[1,6],every:1.49,reach:18,kb:8,hitAt:.2},
   ranged:{dice:[1,4],flat:0,every:1.01,range:210,clip:0,reload:0,pellets:1,anim:.34,releaseAt:.18},   // 0.12.22 (Kyle): weak void bolts, fired about twice as fast as other ranged heroes
   acc:14,walkPenalty:8,crit:.1,critMul:1.8,luck:18,xp:0,run:1.8,turn:.22,enMax:100,enRegen:4.6,
@@ -8403,7 +8403,7 @@ function abFilter6(k,H,C){if(TREE7[k]&&C&&H){const ok=t7Kit(k,H);return Object.a
   if((C.abilities||[]).every(a=>ok.has(a.id)))return C;return Object.assign({},C,{abilities:(C.abilities||[]).filter(a=>ok.has(a.id))});}
 function tree6(k){return !!TREE6[k];}
 function tree6Open(H){const m=H.mast||0;let c=0;for(let i=0;i<TREE6_COL.length;i++)if(m>=TREE6_COL[i])c=i+1;return c;}   // columns open
-function tree6StatAdd(k,H){if(TREE7[k]&&H)return t7StatAdd(k,H);const D=TREE6[k];const o={};if(!D||!H)return o;const m=H.mast||0;const all=0;for(const n of STATS6)o[n]=all;   /* 0.12.818 (Kyle): bar points no longer add stats (the +5 stat picks do); each point gives +3 max life and +2 max energy instead */   /* 0.12.568 (Kyle): every bar point gives +0.2 to all six stats */
+function tree6StatAdd(k,H){if(TREE7[k]&&H)return t7StatAdd(k,H);const D=TREE6[k];const o={};if(!D||!H)return o;const m=H.mast||0;const all=Math.floor(m/5);for(const n of STATS6)o[n]=all;   /* 0.12.820 (Kyle): every 5 bar points +1 to all 8 stats (plus the +5 stat picks, and +3 life / +2 energy a point) */   /* 0.12.568 (Kyle): every bar point gives +0.2 to all six stats */
   const open=tree6Open(H);for(const [c,st0] of Object.entries(H.mod6||{})){const st=st0==='AGI'?'DEX':st0;if(+c<=open&&STATS6.includes(st))o[st]=(o[st]||0)+TREE6_MOD;}return o;}
 function tree6Why(k,H,tr,mast){const T=TREES[k][0];let sp=mast;for(const [id,r] of Object.entries(tr)){const n=treeNode(k,id);if(!n||r<0)return 'unknown talent';if(r>n.max)return 'already maxed';sp+=r;}
   if(mast<0||mast>TREE6_BAR)return 'the mastery bar is full';if(sp>treePts(H))return 'no free points (2 per level)';
@@ -8539,7 +8539,7 @@ function t7Why(k,H,tr,mast){const D=TREE7[k];let sp=mast;for(const [id,r] of Obj
   return '';}
 function t7UpOpenM(k,H,sk,mast){const D=TREE7[k];for(const S of D.skills.concat([D.ult]))if((H.ab6||{})[S.at]===sk&&mast>=S.at)return true;return false;}
 function t7Kit(k,H){const D=TREE7[k];const ok=new Set(D.start);const tr=H.tree||{};if(k==='robot'&&(tr.w4||0))ok.add('directive');for(const t of D.talents)if(t[6]&&t[6].unlock&&(tr[t[0]]||0)>0)ok.add(t[6].unlock);for(const S of D.skills){const v=t7Pick(k,H,S.at);if(v)ok.add(v);}const u=t7Ult(k,H);if(u)ok.add(u);return ok;}
-function t7StatAdd(k,H){const o={};const m=H.mast||0;const all=0;for(const n of STATS6)o[n]=all;   /* 0.12.818 (Kyle): bar points no longer add stats (the +5 stat picks do); each point gives +3 max life and +2 max energy instead */for(const [at,st0] of Object.entries(H.mod6||{})){const st=st0==='AGI'?'DEX':st0;if(T7_STAT.includes(+at)&&m>=+at&&STATS6.includes(st))o[st]=(o[st]||0)+T7_STATV;}return o;}
+function t7StatAdd(k,H){const o={};const m=H.mast||0;const all=Math.floor(m/5);for(const n of STATS6)o[n]=all;   /* 0.12.820 (Kyle): every 5 bar points +1 to all 8 stats (plus the +5 stat picks, and +3 life / +2 energy a point) */for(const [at,st0] of Object.entries(H.mod6||{})){const st=st0==='AGI'?'DEX':st0;if(T7_STAT.includes(+at)&&m>=+at&&STATS6.includes(st))o[st]=(o[st]||0)+T7_STATV;}return o;}
 function t7Perk(H){const D=H&&TREE7[H.tk];return D&&H.perk7&&(H.mast||0)>=D.perk&&QUIRK6_POOL.includes(H.perk7)?H.perk7:null;}
 /* the hero's numbers at the start of a run (all in one place, read by the fight code as h.t7r(id)) */
 function t7Recalc(g,h,H,m){const tr=Object.assign({},H.tree||{});h.t7=tr;h.t7r=id=>tr[id]||0;const D=TREE7[h.key];
@@ -8761,12 +8761,12 @@ function ccImgRetry(){const im=this,n=(im._rt||0)+1;if(n>4||!im.src)return;im._r
   setTimeout(()=>{try{im.src=base+(base.includes('?')?'&':'?')+'rt='+n;}catch(e){}},[800,2500,6000,12000][n-1]);}
 const Image=function(w,h){const im=w!=null?new window.Image(w,h):new window.Image();im.addEventListener('error',ccImgRetry);return im;};
 {const P=CanvasRenderingContext2D.prototype;if(!P._ccSafe){P._ccSafe=1;const D=P.drawImage;P.drawImage=function(im){if(im&&im instanceof window.HTMLImageElement&&!(im.complete&&im.naturalWidth))return;return D.apply(this,arguments);};}}
-const IMG=new Image();IMG.src='crawl.png?v=1797443696';const BGI=new Image();BGI.src='crawl_bg.png?v=1797443696';
-const SP=ATLAS.sprites,BGA=ATLAS.bg,RES=ATLAS.res||1;const UNITS=ATLAS.units||{};const UIMG=new Image();UIMG.src='crawl_units.png?v=1797443696';const RAIN={f:{fw:5,fh:18,n:1,ax:2,ay:17,x:0,y:0,img:'rain'},s:{fw:5,fh:11,n:1,ax:2,ay:10,x:8,y:7,img:'rain'}};
+const IMG=new Image();IMG.src='crawl.png?v=1797443871';const BGI=new Image();BGI.src='crawl_bg.png?v=1797443871';
+const SP=ATLAS.sprites,BGA=ATLAS.bg,RES=ATLAS.res||1;const UNITS=ATLAS.units||{};const UIMG=new Image();UIMG.src='crawl_units.png?v=1797443871';const RAIN={f:{fw:5,fh:18,n:1,ax:2,ay:17,x:0,y:0,img:'rain'},s:{fw:5,fh:11,n:1,ax:2,ay:10,x:8,y:7,img:'rain'}};
 const CAMPF={fw:34,fh:40,ax:17,ay:37,y:0,img:'camp'};
-const XIMG={cityob:new Image(),cars:new Image(),cultist:new Image(),tentacle:new Image(),robot:new Image(),obst:new Image(),lumberjack:new Image(),camp:new Image(),druid:new Image(),tornado:new Image(),vine:new Image(),thorn:new Image(),rain:new Image(),flannel:new Image(),alchemist:new Image(),boom:new Image(),pal:new Image(),chibi:new Image(),wave:new Image(),archer:new Image(),falconer:new Image(),falcon:new Image(),painter:new Image(),gambler:new Image(),snappy:new Image(),pslime:new Image()};XIMG.archer.src='crawl_archer.png?v=1797443696';XIMG.falconer.src='crawl_falconer.png?v=1797443696';XIMG.falcon.src='crawl_falcon.png?v=1797443696';XIMG.painter.src='crawl_painter.png?v=1797443696';XIMG.gambler.src='crawl_gambler.png?v=1797443696';XIMG.snappy.src='crawl_snappy.png?v=1797443696';XIMG.pslime.src='crawl_pslime.png?v=1797443696';XIMG.wave.src='crawl_wave.png?v=1797443696';XIMG.chibi.src='crawl_chibi.png?v=1797443696';XIMG.druidbear=new Image();XIMG.druidbear.src='crawl_druidbear.png?v=1797443696';XIMG.flannel.src='crawl_flannel.png?v=1797443696';XIMG.alchemist.src='crawl_alch.png?v=1797443696';XIMG.jp=new Image();XIMG.jp.src='crawl_jp.png?v=1797443696';XIMG.eng=new Image();XIMG.eng.src='crawl_eng.png?v=1797443696';XIMG.shoshi=new Image();XIMG.shoshi.src='crawl_shoshi.png?v=1797443696';XIMG.teeg=new Image();XIMG.teeg.src='crawl_teeg.png?v=1797443696';XIMG.seekyle=new Image();XIMG.seekyle.src='crawl_seekyle.png?v=1797443696';XIMG.kids=new Image();XIMG.kids.src='crawl_kids.png?v=1797443696';XIMG.gear=new Image();XIMG.gear.src='crawl_gear.png?v=1797443696';XIMG.portals=new Image();XIMG.portals.src='crawl_portals.png?v=1797443696';XIMG.skel=new Image();XIMG.skel.src='crawl_skel.png?v=1797443696';XIMG.knight=new Image();XIMG.knight.src='crawl_knight.png?v=1797443696';XIMG.strike=new Image();XIMG.strike.src='crawl_strike.png?v=1797443696';XIMG.soldier=new Image();XIMG.soldier.src='crawl_soldier.png?v=1797443696';XIMG.bghood=new Image();XIMG.bghood.src='crawl_bg_hood.png?v=1797443696';XIMG.milcars=new Image();XIMG.milcars.src='crawl_milcars.png?v=1797443696';XIMG.bgqz=new Image();XIMG.bgqz.src='crawl_bg_qz.png?v=1797443696';XIMG.qz=new Image();XIMG.qz.src='crawl_qz.png?v=1797443696';XIMG.bloater=new Image();XIMG.hazmat=new Image();XIMG.hazmat.src='crawl_hazmat.png?v=1797443696';XIMG.bloater.src='crawl_bloater.png?v=1797443696';XIMG.screamer=new Image();XIMG.screamer.src='crawl_screamer.png?v=1797443696';XIMG.tengu=new Image();XIMG.tengu.src='crawl_tengu.png?v=1797443696';XIMG.flame=new Image();XIMG.flame.src='crawl_flame.png?v=1797443696';XIMG.rain.src='crawl_rain.png?v=1797443696';XIMG.druid.src='crawl_druid.png?v=1797443696';XIMG.camp.src='crawl_campfire.png?v=1797443696';XIMG.lumberjack.src='crawl_lumberjack.png?v=1797443696';XIMG.tornado.src='crawl_fx_tornado.png?v=1797443696';XIMG.broodbot=new Image();XIMG.broodbot.src='crawl_broodbot.png?v=1797443696';XIMG.bub=new Image();XIMG.bub.src='crawl_bub.png?v=1797443696';XIMG.vine.src='crawl_fx_vine.png?v=1797443696';XIMG.thorn.src='crawl_fx_thorn.png?v=1797443696';
+const XIMG={cityob:new Image(),cars:new Image(),cultist:new Image(),tentacle:new Image(),robot:new Image(),obst:new Image(),lumberjack:new Image(),camp:new Image(),druid:new Image(),tornado:new Image(),vine:new Image(),thorn:new Image(),rain:new Image(),flannel:new Image(),alchemist:new Image(),boom:new Image(),pal:new Image(),chibi:new Image(),wave:new Image(),archer:new Image(),falconer:new Image(),falcon:new Image(),painter:new Image(),gambler:new Image(),snappy:new Image(),pslime:new Image()};XIMG.archer.src='crawl_archer.png?v=1797443871';XIMG.falconer.src='crawl_falconer.png?v=1797443871';XIMG.falcon.src='crawl_falcon.png?v=1797443871';XIMG.painter.src='crawl_painter.png?v=1797443871';XIMG.gambler.src='crawl_gambler.png?v=1797443871';XIMG.snappy.src='crawl_snappy.png?v=1797443871';XIMG.pslime.src='crawl_pslime.png?v=1797443871';XIMG.wave.src='crawl_wave.png?v=1797443871';XIMG.chibi.src='crawl_chibi.png?v=1797443871';XIMG.druidbear=new Image();XIMG.druidbear.src='crawl_druidbear.png?v=1797443871';XIMG.flannel.src='crawl_flannel.png?v=1797443871';XIMG.alchemist.src='crawl_alch.png?v=1797443871';XIMG.jp=new Image();XIMG.jp.src='crawl_jp.png?v=1797443871';XIMG.eng=new Image();XIMG.eng.src='crawl_eng.png?v=1797443871';XIMG.shoshi=new Image();XIMG.shoshi.src='crawl_shoshi.png?v=1797443871';XIMG.teeg=new Image();XIMG.teeg.src='crawl_teeg.png?v=1797443871';XIMG.seekyle=new Image();XIMG.seekyle.src='crawl_seekyle.png?v=1797443871';XIMG.kids=new Image();XIMG.kids.src='crawl_kids.png?v=1797443871';XIMG.gear=new Image();XIMG.gear.src='crawl_gear.png?v=1797443871';XIMG.portals=new Image();XIMG.portals.src='crawl_portals.png?v=1797443871';XIMG.skel=new Image();XIMG.skel.src='crawl_skel.png?v=1797443871';XIMG.knight=new Image();XIMG.knight.src='crawl_knight.png?v=1797443871';XIMG.strike=new Image();XIMG.strike.src='crawl_strike.png?v=1797443871';XIMG.soldier=new Image();XIMG.soldier.src='crawl_soldier.png?v=1797443871';XIMG.bghood=new Image();XIMG.bghood.src='crawl_bg_hood.png?v=1797443871';XIMG.milcars=new Image();XIMG.milcars.src='crawl_milcars.png?v=1797443871';XIMG.bgqz=new Image();XIMG.bgqz.src='crawl_bg_qz.png?v=1797443871';XIMG.qz=new Image();XIMG.qz.src='crawl_qz.png?v=1797443871';XIMG.bloater=new Image();XIMG.hazmat=new Image();XIMG.hazmat.src='crawl_hazmat.png?v=1797443871';XIMG.bloater.src='crawl_bloater.png?v=1797443871';XIMG.screamer=new Image();XIMG.screamer.src='crawl_screamer.png?v=1797443871';XIMG.tengu=new Image();XIMG.tengu.src='crawl_tengu.png?v=1797443871';XIMG.flame=new Image();XIMG.flame.src='crawl_flame.png?v=1797443871';XIMG.rain.src='crawl_rain.png?v=1797443871';XIMG.druid.src='crawl_druid.png?v=1797443871';XIMG.camp.src='crawl_campfire.png?v=1797443871';XIMG.lumberjack.src='crawl_lumberjack.png?v=1797443871';XIMG.tornado.src='crawl_fx_tornado.png?v=1797443871';XIMG.broodbot=new Image();XIMG.broodbot.src='crawl_broodbot.png?v=1797443871';XIMG.bub=new Image();XIMG.bub.src='crawl_bub.png?v=1797443871';XIMG.vine.src='crawl_fx_vine.png?v=1797443871';XIMG.thorn.src='crawl_fx_thorn.png?v=1797443871';
 const TORN={fw:96,fh:96,n:16,ax:48,ay:90,x:0,y:0,img:'tornado',art:1},VINE={fw:260,fh:116,n:7,ax:130,ay:110,x:0,y:0,img:'vine',art:1};
-const THORNS=[[0,35,53],[37,67,79],[106,36,82],[144,87,74]].map(([x,w,h])=>({fw:w,fh:h,n:1,ax:w/2,ay:81,x,y:82-h,img:'thorn',art:1}));XIMG.pal.src='crawl_pal.png?v=1797443696';XIMG.axe=new Image();XIMG.axe.src='crawl_axe.png?v=1797443696';XIMG.kidbat=new Image();XIMG.kidbat.src='crawl_kidbat.png?v=1797443696';XIMG.fxp=new Image();XIMG.fxp.src='crawl_fxpack.png?v=1797443696';XIMG.nest=new Image();XIMG.nest.src='crawl_mgnest.png?v=1797443696';XIMG.dog=new Image();XIMG.dog.src='crawl_dog.png?v=1797443696';XIMG.bat=new Image();XIMG.bat.src='crawl_bat.png?v=1797443696';XIMG.edward=new Image();XIMG.edward.src='crawl_edward.png?v=1797443696';XIMG.cheez=new Image();XIMG.cheez.src='crawl_cheez.png?v=1797443696';XIMG.chumboom=new Image();XIMG.chumboom.src='crawl_chumboom.png?v=1797443696';XIMG.cheezhorse=new Image();XIMG.cheezhorse.src='crawl_cheezhorse.png?v=1797443696';XIMG.obst.src='crawl_obst.png?v=1797443696';XIMG.cityob.src='crawl_cityob.png?v=1797443696';XIMG.cars.src='crawl_cars.png?v=1797443696';XIMG.robot.src='crawl_robot.png?v=1797443696';XIMG.cultist.src='crawl_cultist.png?v=1797443696';XIMG.tentacle.src='crawl_tentacle.png?v=1797443696';XIMG.boom.src='crawl_boom.png?v=1797443696';XIMG.firearrow=new Image();XIMG.firearrow.src='crawl_firearrow.png?v=1797443696';
+const THORNS=[[0,35,53],[37,67,79],[106,36,82],[144,87,74]].map(([x,w,h])=>({fw:w,fh:h,n:1,ax:w/2,ay:81,x,y:82-h,img:'thorn',art:1}));XIMG.pal.src='crawl_pal.png?v=1797443871';XIMG.axe=new Image();XIMG.axe.src='crawl_axe.png?v=1797443871';XIMG.kidbat=new Image();XIMG.kidbat.src='crawl_kidbat.png?v=1797443871';XIMG.fxp=new Image();XIMG.fxp.src='crawl_fxpack.png?v=1797443871';XIMG.nest=new Image();XIMG.nest.src='crawl_mgnest.png?v=1797443871';XIMG.dog=new Image();XIMG.dog.src='crawl_dog.png?v=1797443871';XIMG.bat=new Image();XIMG.bat.src='crawl_bat.png?v=1797443871';XIMG.edward=new Image();XIMG.edward.src='crawl_edward.png?v=1797443871';XIMG.cheez=new Image();XIMG.cheez.src='crawl_cheez.png?v=1797443871';XIMG.chumboom=new Image();XIMG.chumboom.src='crawl_chumboom.png?v=1797443871';XIMG.cheezhorse=new Image();XIMG.cheezhorse.src='crawl_cheezhorse.png?v=1797443871';XIMG.obst.src='crawl_obst.png?v=1797443871';XIMG.cityob.src='crawl_cityob.png?v=1797443871';XIMG.cars.src='crawl_cars.png?v=1797443871';XIMG.robot.src='crawl_robot.png?v=1797443871';XIMG.cultist.src='crawl_cultist.png?v=1797443871';XIMG.tentacle.src='crawl_tentacle.png?v=1797443871';XIMG.boom.src='crawl_boom.png?v=1797443871';XIMG.firearrow=new Image();XIMG.firearrow.src='crawl_firearrow.png?v=1797443871';
 const WAVE={fw:110,fh:68,n:1,ax:48,ay:63,x:0,y:0,img:'wave'};   // Wave Dash energy wave (3 flickering frames)
 const BOOM={fw:128,fh:131,n:15,ax:64,ay:128,x:0,y:0,img:'boom',art:1};   // explosion frames from Kyle's sheet (15 frames, half size)
 const ART_SCALE=21/152;   // full-detail character art drawn at the in-game size Kyle liked (his 152px-tall art = 21 world px)
@@ -8801,7 +8801,7 @@ function musicStop(){try{if(BGM)BGM.pause();}catch(e){}}
 /* 0.12.310 recorded clips (Tee_Grizzle): decoded once, played through the same AudioContext as the synth sounds */
 const SAMP={teeg1:{src:'crawl_teeg1',off:.34},teeg2:{src:'crawl_teeg2',off:0},teeg3:{src:'crawl_teeg3',off:0},jp1:{src:'crawl_jp1',off:0},kidhowl:{src:'crawl_kidhowl',off:0},leiftag:{src:'crawl_leiftag',off:0},beat1:{src:'crawl_beat1',off:0},beat2:{src:'crawl_beat2',off:0},beat3:{src:'crawl_beat3',off:0},beat4:{src:'crawl_beat4',off:0}};   /* 0.12.660: Kyle's own beatboxing for Drop_the_Beat */   /* 0.12.394: the boys' howl, Leif's "tag!" */   /* 0.12.380: Tee's Pistol_Play line, JP's No_Scope line */
 function sampLoad(k){const S=SAMP[k];if(!S||S.buf||S.loading||!AC)return;S.loading=1;const ext=(new Audio()).canPlayType('audio/ogg; codecs="vorbis"')?'.ogg':'.mp3';
-  fetch(S.src+ext+'?v=1797443696').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b,d=>{S.buf=d;},()=>{})).catch(()=>{});}
+  fetch(S.src+ext+'?v=1797443871').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b,d=>{S.buf=d;},()=>{})).catch(()=>{});}
 function sampPlay(k,off,vol,soft){const S=SAMP[k];if(!S)return;if(!S.buf){sampLoad(k);return;}const src=AC.createBufferSource(),g=AC.createGain();src.buffer=S.buf;g.gain.value=vol==null?.55:vol;
   if(soft){const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=soft;lp.Q.value=.5;src.playbackRate.value=.94+Math.random()*.1;src.connect(lp);lp.connect(g);}else src.connect(g);g.connect(AC.destination);src.start(0,off==null?S.off:off);return src;}   /* 0.12.329 (Kyle: a bit less annoying): Tee's clips play softer, muffled (low-pass) and with a little pitch wobble */
 function sfx(k,o){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;
@@ -10510,7 +10510,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.819</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.820</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -10943,7 +10943,7 @@ function showKennelBook(run){let ov=document.getElementById('cc-kbook');if(ov)ov
   ov.querySelectorAll('[data-kpick]').forEach(b=>b.onclick=()=>{const [i,c,n]=b.dataset.kpick.split('|');const D=dogPrefs(run)[+i];D[c]=D[c]===n?null:n;try{persist();}catch(e){}const sc=ov.querySelector('.kb-box').scrollTop;showKennelBook(run);const nb=document.querySelector('#cc-kbook .kb-box');if(nb)nb.scrollTop=sc;});
   ov.querySelectorAll('[data-dogskin]').forEach(cv=>{const A=(UNITS[cv.dataset.dogskin]||{}).idle;if(!A)return;const draw=()=>{const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,124,68);x.drawImage(XIMG.dog,A.x,A.y,A.fw,A.fh,0,0,124,68);};if(XIMG.dog.complete)draw();else XIMG.dog.addEventListener('load',draw,{once:true});});}
 const DEN_BLANK=document.createElement('canvas');DEN_BLANK.width=DEN_BLANK.height=1;const DEN_BAR_Y=77;   /* 0.12.648: feet lower than this (in the den picture) stand in front of the bar */
-const DENBG=new Image();DENBG.src='crawl_denbg.png?v=1797443696';const DENFG=new Image();DENFG.src='crawl_denfg.png?v=1797443696';   /* 0.12.546 (Kyle): the Hideout den */
+const DENBG=new Image();DENBG.src='crawl_denbg.png?v=1797443871';const DENFG=new Image();DENFG.src='crawl_denfg.png?v=1797443871';   /* 0.12.546 (Kyle): the Hideout den */
 function denScene(host,run,picks,givers,onPick){const keys=picks.map(p=>p[0]);const W=171,H=96,top=CFG.H-H;host.style.position='relative';const c=document.createElement('canvas');c.className='cc-fire';c.style.display='block';c.width=W*RES;c.height=H*RES;host.appendChild(c);
   const x=c.getContext('2d');let g;try{const r2=newRun(keys.slice(),null);r2.stage=run.stage;r2.prestige=run.prestige||0;g=new Game({run:r2,slot:null,demo:true,W});}catch(e){c.remove();return;}
   g.enemies=[];g.obst=[];g.mines=[];g.bomblets=[];g.crates=[];g.loot=[];g.proj=[];g.fx=[];g.texts=[];g.pets=[];g.bgImg=DENBG;
@@ -11295,7 +11295,7 @@ function showTree(k){const s=SLOT(),L=s&&s.heroes[k];if(!L)return;L.tk=k;treeIni
 /* 0.12.338 (Kyle) GEAR screen: 3 slots per hero (Weapon / Armor / Trinket), a stash, free swaps. Tap anything to see it in full
    (no hover needed). Spare parts raise an item a quality tier (Rusted -> plain -> Fine -> Masterwork); scrapping gives parts back. */
 function gearIcon(it,sz){const D=gearDef(it);if(!D)return '';sz=sz||32;const k=sz/32;const R=GEAR_RAR[D.r];
-  return `<span style="display:inline-block;width:${sz}px;height:${sz}px;background:url(crawl_gear.png?v=1797443696) ${-(D.id%16)*sz}px ${-Math.floor(D.id/16)*sz}px/${512*k}px auto;image-rendering:pixelated;filter:drop-shadow(0 0 3px ${R.c}aa)${it.q===0?' sepia(.7) saturate(.6)':''}"></span>`;}
+  return `<span style="display:inline-block;width:${sz}px;height:${sz}px;background:url(crawl_gear.png?v=1797443871) ${-(D.id%16)*sz}px ${-Math.floor(D.id/16)*sz}px/${512*k}px auto;image-rendering:pixelated;filter:drop-shadow(0 0 3px ${R.c}aa)${it.q===0?' sepia(.7) saturate(.6)':''}"></span>`;}
 function showGear(k0){const s=SLOT();if(!s)return;const run=s.run;const team=(run&&run.team)||[k0];let k=k0;let sel=null,filt='all';gearSlot(s);
   let ov=document.getElementById('cc-gear');if(ov)ov.remove();ov=document.createElement('div');ov.id='cc-gear';
   ov.style.cssText='position:fixed;inset:0;z-index:9000;background:radial-gradient(ellipse at 50% 20%,rgba(40,30,70,.6),rgba(4,2,8,.96));overflow:hidden';   /* 0.12.501 (Kyle): full screen and scrollable, close in the top-right (works on the flipped screen too) */
