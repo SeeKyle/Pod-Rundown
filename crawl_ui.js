@@ -1729,7 +1729,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.798</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.799</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -2419,7 +2419,7 @@ function showTree7(k,L,ov){tree6Css();const D=TREE7[k];let sel=null;ov.style.bac
         ${why?`<div style="font-size:11px;color:#ff9ab8;margin-top:3px">⚠ ${esc(why)}</div>`:''}</div>
         <div style="display:flex;flex-direction:column;gap:4px"><button class="cc-btn go" data-add ${rk<N.max&&!why?'':'disabled'} style="min-width:46px;font-size:16px">+</button><button class="cc-btn" data-rm ${cr?'':'disabled'} style="min-width:46px;font-size:16px">−</button></div></div>`;}
     const sx=(ov.querySelector('.t6sc')||{}).scrollLeft||0;
-    const lbl=[0,5,10,15,20,25,30].map(q=>`<span class="gdnum${m>=q?' on':''}" style="left:${X(q)}">${q}</span>`).join('')+[5,10,15,20,25,30].map(q=>`<div class="t6tick" style="left:${X(q)}"></div>`).join('');
+    const lbl=[0,5,10,15,20,25,30,35].map(q=>`<span class="gdnum${m>=q?' on':''}" style="left:${X(q)}">${q}</span>`).join('')+[5,10,15,20,25,30].map(q=>`<div class="t6tick" style="left:${X(q)}"></div>`).join('');
     ov.innerHTML=`<div class="tsc gd" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;color:#e8dff5;display:flex;flex-direction:column">
       <div class="gdhead">
         <div class="gdplate" style="flex:1;min-width:0;text-align:left"><b style="font-size:${sm?14:17}px">${esc(nm)}</b> <span class="gdsub">Mastery ${m}/${T7_BAR} · LV ${L.lvl||1}</span></div>
