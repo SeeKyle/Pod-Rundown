@@ -1726,7 +1726,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.789</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.790</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -2019,7 +2019,7 @@ function heroAbilHTML(k,L,C){const DG=heroDmgG(k);const abTag=A=>A.passive?'':` 
   const seen=new Set(ab.map(x=>x[1]));const v6=(TREE6[k]?tree6Unlocks(k,L):[]).filter(x=>!seen.has(x[1])&&seen.add(x[1]));
   return `<div class="cc-chips">${ab.map(x=>chip(x,'#7fd0ff')).join('')}${v6.map(x=>chip(x,x[0]==='👑'?'#ffd23f':x[0]==='⭐'?'#7ad8ff':'#a6ff2e')).join('')}${dk.map(x=>chip(x,'#c8a0ff')).join('')||(L.insp?'':'<span class="cc-sub" style="font-size:11px;margin:0">No inspiration</span>')}</div>${L.insp?`<div class="cc-sub" style="font-size:11px;margin:6px 0 0;opacity:.8">✨ ${esc(inspTitle(L.insp))}${inspText(L.insp)?': '+esc(inspText(L.insp)):''}</div>`:''}`;}
 function sheetHero(k,mode){let h=null;try{const s0=SLOT();let s=s0;if(mode){s=JSON.parse(JSON.stringify(s0));const H=s.heroes&&s.heroes[k];if(H){H.tree={};}if(mode==='bare'&&s.gear&&s.gear.eq)s.gear.eq[k]={};}
-  const run=JSON.parse(JSON.stringify(s.run||newRun([k],s)));run.team=[k];run.inspV=1;if(!run.heroes||!run.heroes[k]){const r2=newRun([k],s);run.heroes=Object.assign({},run.heroes,r2.heroes);}const g=new Game({run,slot:s,demo:false});h=g.heroes[0];}catch(e){}return h;}
+  const run=JSON.parse(JSON.stringify(s.run||newRun([k],s)));const tm=(s0.run&&s0.run.team||[]).filter(x=>x);run.team=tm.includes(k)?tm.slice():[k];run.inspV=1;if(!run.heroes||!run.heroes[k]){const r2=newRun([k],s);run.heroes=Object.assign({},run.heroes,r2.heroes);}const g=new Game({run,slot:s,demo:false});h=g.heroes.find(x=>x.key===k)||g.heroes[0];}catch(e){}return h;}   /* 0.12.790 fix (Kyle): build the sheet with his real team, so team role bonuses (Defender armor etc.) count */
 /* 0.12.789 (Kyle): every bonus is split into the stat, Talents, Gear and Other, even when one is 0.
    Talents = what changes when his talent points are taken out, Gear = what changes when his gear is taken off, Other = roles, inspiration, moods and the rest. */
 function sheetCombat(k,L,h){
@@ -2056,7 +2056,7 @@ function sheetCombat(k,L,h){
   else{plain('🗡️','Swing',C.melee&&C.melee.flame?'flamethrower':na);plain('⏱️','Swings every',na);plain('📏','Swing reach',na);}
   if(C.ranged&&C.ranged.dice){const R0=C0.ranged||C.ranged,mg=h.abMagic&&DG.rM;
     line('🏹','Shot '+(C.ranged.pellets>1?C.ranged.pellets+'× ':'')+dc(C.ranged.dice),q=>(MC(q).ranged.flat||0)+((q.fl6&&(mg?q.fl6.magic:q.fl6.ranged))||0),(R0.flat||0)+statFlat(BO,DG.r,DG.rM)-(mg?T3b('INT'):T3b('DEX')),q=>[[mg?SN(q,'INT'):SN(q,'DEX'),mg?TT3(q,'INT'):TT3(q,'DEX')]],x=>Math.round(x));
-    line('⏱️','Shoots every',q=>MC(q).ranged.every/(q.rangedSpd||1),R0.every||C.ranged.every,q=>[],x=>r2(x)+'s');
+    if(C.ranged.every)line('⏱️','Shoots every',q=>MC(q).ranged.every/(q.rangedSpd||1),R0.every||C.ranged.every,q=>[],x=>r2(x)+'s');else plain('⏱️','Shoots every',C.ranged.reload?'see reload':na);
     if(C.ranged.clip)line('🔋','Magazine',q=>MC(q).ranged.clip||0,R0.clip||0,null,x=>Math.round(x)+' shots');
     if(C.ranged.reload)line('🔄','Reload',q=>MC(q).ranged.reload/(q.rangedSpd||1),R0.reload||C.ranged.reload,q=>[],x=>r2(x)+'s');else plain('🔄','Reload',na);
     line('📏','Range',q=>(MC(q).ranged.range||0)*(q.roleRange||1),R0.range||0,null,x=>Math.round(x));}

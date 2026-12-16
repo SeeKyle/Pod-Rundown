@@ -2966,7 +2966,7 @@ class Game{
         h.kbOut=1+.0035*T('STR');h.stagOut=1+.0035*T('STR');h.pCritMulM=.03*T3('STR');
         h.meleeSpd*=1+.005*dl('DEX');h.rangedSpd*=1+.005*dl('DEX');h.mvMul+=.005*dl('DEX');h.pCrit=.005*T3('DEX');h.pCritMulR=.03*T3('DEX');h.pCritMul=0;h.dexGain=dl('DEX');
         h.acc+=2*d3('FOC');   /* accuracy: his starting accuracy already counts his starting Focus */h.enRegenB+=.05*dl('FOC')+.07*dl('SPI');h.cdr=Math.max(0,Math.min(.5,(h.cdr||0)+.0025*T('FOC')));h.focHit=.005*T3('FOC');
-        h.enMaxB+=3*dl('INT');h.mCritMul=.03*T3('INT');h.mCrit=.005*T3('INT')+(this.roles&&this.roles.arcane&&!h.pet&&rolesOf(h.key).includes('arcane')?this.roles.arcane.t.cr/100:0);
+        h.enMaxB+=3*dl('INT');h.mCritMul=(h.mCritMul||0)+.03*T3('INT');   /* 0.12.790 fix: keep the Arcane role's crit damage */h.mCrit=.005*T3('INT')+(this.roles&&this.roles.arcane&&!h.pet&&rolesOf(h.key).includes('arcane')?this.roles.arcane.t.cr/100:0);
         h.ailRes=Math.max(0,Math.min(.4,.015*T3('SPI')));h.ailShort=0;h.healOut=1+.01*T('SPI');h.revSpi=Math.max(0,.01*T('SPI'));h.revSpd=1;
         h.luck+=2.5*d(5);
         {const DG=heroDmgG(h.key);const BO={};STATS6.forEach((n,i)=>BO[n]=B[i]);h.fl6={melee:statFlat(BO,DG.m,false)+d3('STR'),ranged:(DG.rM?statFlat(BO,DG.r,true)+d3('INT'):statFlat(BO,DG.r,false)+d3('DEX')),abil:statFlat(BO,DG.a,false)+d3('STR'),magic:statFlat(BO,DG.dt==='m'?DG.a:'C',true)+d3('INT')};}h.abMagic=heroDmgG(h.key).dt==='m';}
