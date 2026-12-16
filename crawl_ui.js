@@ -1773,7 +1773,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.835</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.836</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -1920,7 +1920,7 @@ function stat6Chips(k,L){const SS=heroStats(k,L,null),B=SS.base,T6=SS.tot,C=CHAR
   const BI={};STATS6.forEach((n,i)=>BI[n]=B[i]);const dl=n=>(T6[n]||0)-BI[n],d3=n=>Math.floor((T6[n]||0)/3)-Math.floor(BI[n]/3);   /* 0.12.777: his starting numbers already make room for his starting stats; every point from there adds what it says */
   const cr=C.crit||.05,cm=C.critMul||1.75;
   const T=n=>Math.max(0,T6[n]||0),T3=n=>Math.floor(T(n)/3);   /* 0.12.786 (Kyle): shows what his whole stat gives him, point for point */
-  const W={VIT:`${LIFE_BASE[k]!=null?`${LIFE_BASE[k]} starting life + ${10*T('VIT')} = ${LIFE_BASE[k]+10*T('VIT')} max HP`:`+${10*T('VIT')} max HP`}, ${r2(.25*T('VIT'))} HP/s, +${r2(.75*T('VIT'))}% healing received`,
+  const W={VIT:`${LIFE_BASE[k]?`${LIFE_BASE[k]} starting life + ${10*T('VIT')} = ${LIFE_BASE[k]+10*T('VIT')} max HP`:`${10*T('VIT')} max HP`}, ${r2(.25*T('VIT'))} HP/s, +${r2(.75*T('VIT'))}% healing received`,
     END:`knockbacks, staggers and slows on you ${r2(Math.min(75,.5*T('END')))}% weaker, armor +${T3('END')}% better`,
     STR:`staggers and knockbacks +${r2(.5*T('STR'))}%, +${T3('STR')} melee physical damage, +${3*T3('STR')}% melee crit damage`,
     DEX:`+${r2(.5*T('DEX'))}% move and attack speed, +${T3('DEX')} ranged physical damage, +${T3('DEX')}% physical crit chance, +${3*T3('DEX')}% ranged crit damage, +${Math.max(0,Math.floor(T('DEX')/5)-Math.floor((BI.DEX||0)/5))} armor`,
