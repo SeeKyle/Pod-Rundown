@@ -563,7 +563,7 @@ Object.assign(SK7,{
   so_clay:{name:'Claymore',icon:'💣',en:45,cd:50,kind:'line',len:70,w:16,dice:[4,6],kb:40,n:2,c:'#ff8a3a',txt:'Claymore · 45 energy · 50s. A mine fires down his lane: 4d6 to every zombie in the next 70px.'},
   so_medkit:{name:'Field_Medkit',icon:'🩹',en:45,cd:26,kind:'buff',team:1,r:120,heal:.15,T:1,low:.65,n:9,c:'#7dff9a',txt:'Field_Medkit · 45 energy · 26s. Allies near him heal 15% of max life.'},
   so_flare:{name:'Flare',icon:'🎆',en:35,cd:18,kind:'mark',T:8,amp:.25,range:260,c:'#ff4a4a',txt:'Flare · 35 energy · 18s. He lights up the toughest zombie: 25% more damage taken for 8s.'},
-  so_mortar:{name:'Mortar',icon:'💥',en:50,cd:44,kind:'zone',r:50,T:4,every:1,dice:[2,6],range:260,n:3,c:'#ff8a3a',txt:'Mortar · 50 energy · 44s. Shells walk over the thickest pack: 2d6 every 1s within 50px for 4s.'},
+  so_mortar:{name:'Mortar',icon:'💥',en:50,cd:34,kind:'zone',r:50,T:4,every:1,dice:[2,6],range:260,n:3,c:'#ff8a3a',txt:'Mortar · 50 energy · 34s. Shells walk over the thickest pack: 2d6 every 1s within 50px for 4s.'},
   so_mg:{name:'Deployable_MG',icon:'🔫',en:50,cd:28,kind:'summon',T:12,every:.25,dice:[1,4],range:200,count:1,n:2,c:'#ffd23f',txt:'Deployable_MG · 50 energy · 28s. He sets up a gun that fires 1d4 every 0.25s for 12s.'},
   so_stim:{name:'Stim_Shot',icon:'💉',en:40,cd:24,kind:'buff',st:{sp:.3,mv:.2},T:8,n:3,c:'#7dff9a',txt:'Stim_Shot · 40 energy · 24s. +30% attack speed and +20% move speed for 8s.'},
   so_air:{name:'Airstrike',icon:'✈️',ult:1,cd:45,kind:'line',len:300,w:22,dice:[6,6],n:3,c:'#ff6a3a',txt:'Airstrike · ult · 45s. A jet strafes his whole lane: 6d6 to every zombie in the next 300px.'},
@@ -1494,12 +1494,12 @@ const CHAR={
       {id:'chutz',name:'Chutzpah',en:50,cd:21.5,r:116.7,   /* 0.12.413 (Kyle): 350px reach (was 300) */dur:3,dr:.3,per:.1,max:5},   /* 0.12.220 (Kyle) */
       {id:'friend',name:'Power_of_Friendship',en:55,cd:29.5,dur:6,dmg:.3,spd:.3,ally:.1,r:100}]},
   soldier:{name:'Soldier',role:'Rifle Butt + Machine_Gun',flatHp:0,stamina:11.5,hpPerStamina:7,armorPts:10,dodge:.05,kbRes:.4,
-    melee:{dice:[1,6],every:1.4,reach:15,kb:24,hitAt:.15},   // rifle-butt
-    ranged:{dice:[1,2],flat:1,every:.2,range:240,clip:15,reload:10,pellets:1,anim:.15,burst:1,burstGap:1.1,tapAcc:-3,sprayAcc:-15},   // 0.12.202 (Kyle) machine gun, hip-fired: 15-round mag, a round every 0.15s when he lets rip (big target or one on a hurt friend), otherwise slower taps; 1d2+1; 7s reload. Wild from the hip: much less accurate than Covering_Fire
+    melee:{dice:[1,6],every:1.1,reach:15,kb:24,hitAt:.15},   // rifle-butt
+    ranged:{dice:[1,2],flat:1,every:.16,range:240,clip:15,reload:8,pellets:1,anim:.15,burst:1,burstGap:.8,tapAcc:-3,sprayAcc:-15},   // 0.12.202 (Kyle) machine gun, hip-fired: 15-round mag, a round every 0.15s when he lets rip (big target or one on a hurt friend), otherwise slower taps; 1d2+1; 7s reload. Wild from the hip: much less accurate than Covering_Fire
     acc:17,walkPenalty:8,crit:.1,critMul:1.8,luck:16,xp:0,run:2,turn:.2,enMax:100,enRegen:4.6,
     abilities:[
       {id:'hardened',name:'Battle_Hardened',passive:1,under:.5,dr:.15,reload:.25},
-      {id:'frag',name:'Frag_Grenade',en:50,cd:28,min:40,max:130,r:30,dice:[4,6],stun:1.5,fuse:.5,fly:.6},
+      {id:'frag',name:'Frag_Grenade',en:50,cd:20,min:40,max:130,r:30,dice:[4,6],stun:1.5,fuse:.5,fly:.6},
       // 0.12.199 Smoke_Grenade: lobs a smoke canister (the pack's smoke cloud) 20-110 out: a 60-wide cloud for 6s. Zombies inside miss half their swings
       //   and move 25% slower; heroes inside are harder to hit. 40 energy, 16s.
       {id:'smokegren',name:'Smoke_Grenade',en:50,cd:14,min:0,max:100,r:30,dur:6.75,   /* 0.12.201 (Kyle): +0.75s */miss:.5,slow:.25,throw:.65,sprite:1,stealth:.3,rev:.25},   /* 0.12.199 (Kyle): up to 300 screen px; allies inside are unseen and revive 25% faster */
@@ -1658,7 +1658,7 @@ const ABIL_DESC={
   ammodrop:'Ammo_Drop · 50 energy · 17s. Drops an ammo crate for 8s: allies within 90px reload 50% faster and their shots hit 15% harder, and each ally who steps onto it gets one free full magazine (once per crate). Shooters nearby go grab it when they\'re low.',
   smokegren:'Smoke_Grenade · 50 energy · 14s. Lobs smoke up to 300px out, first choice onto a downed ally: a 180px cloud for 6.75s. Allies inside are unseen and revive 25% faster, getting up with +15% HP. Zombies inside miss half their swings and move 25% slower.',
   suppress:'Covering_Fire · 50 energy · 15s. Shoulders the gun and fires 9 aimed rounds (1d4+1, +18 accuracy) down one lane over 1.8s, picking off the zombies closest to his friends first. Every zombie hit is slowed 40% for 2s. Used when a lane fills up or something fast is coming.',
-  frag:'Frag_Grenade · 50 energy · 28s. Lobs it 120-390px onto 3+ bunched zombies (or 2 with a big one). After a 0.5s tick: 4d6 in a 90px blast (60% at the edge) and a 1.5s stun. Never where an ally would be caught.',
+  frag:'Frag_Grenade · 50 energy · 20s. Lobs it 120-390px onto 3+ bunched zombies (or 2 with a big one). After a 0.5s tick: 4d6 in a 90px blast (60% at the edge) and a 1.5s stun. Never where an ally would be caught.',
   attend:'Perfect_Attendance (passive) · never misses game night: once a stage, a hit that would drop him leaves him at 25% life and untouchable for 3s, and everyone within 300px of him hits 15% harder for 6s. Each stage cleared with nobody going down: +2% team damage next stage (max +6%).',
   iai:'Iaijutsu · 45 energy · 12s. Half damage, half movement. A quick draw-slash throws a cyan wave down his lane (fast, about 420px): 2d8 to everything it passes, the first a guaranteed crit. While it\'s out he can reactivate ONCE to blink to wherever the wave is. Used on 2+ lined up or a Screamer, archer or Nemesis; when he\'s hurt and mobbed he throws it backward and rides it out. He blinks to finish a priority target, save a friend in trouble at the wave, escape a mob, or take free ground.',
   sake:'Sake_Break · 50 energy · 13.5s. A swig of neon sake: 10s of Drunken_Style: +25% attack speed and +15% dodge, but he takes 15% more damage (sloppy drunk guard) and hiccups now and then. Used with 3+ zombies close or a big one near. SHARE: once per swig he can pass the bottle to a friend within 150px: they get half the effect for 6s, and his remaining cooldown is halved and 20 energy comes back. Share with a friend standing in his Dice-Boys_Banner and it\'s even better: they get the FULL effect for the full 10s, and 75% of his remaining cooldown is wiped and 30 energy comes back.',
