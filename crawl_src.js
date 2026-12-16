@@ -614,7 +614,7 @@ Object.assign(TREE7,{
     talents:[
       ["kn3",0,"Hard_Charge","🐎",3,"",{"ab":"charge","add":{"dist":10}},"Crimson_Charge runs +{10}px further."],
       ["kn1",0,"Crimson_Steel","🗡️",5,"",{"m":{"meleeDmg":6}},"Sword hits +{6}% damage.",[{"ab":"bash","face":2},"Sword and board: Shield_Bash dice +2 sides."]],
-      ["kn2",0,"Tower_Shield","🛡️",5,"",{"ab":"oath","add":{"under":0.02},"m":{"armor":0.5}},"Blood_Oath kicks in +{2}% sooner (at more life), and the big shield gives +{0.5} armor."],
+      ["kn2",0,"Tower_Shield","🛡️",5,"",{"ab":"oath","add":{"under":0.02},"m":{"armor":1}},"Blood_Oath kicks in +{2}% sooner (at more life), and the big shield gives +{1} armor."],
       ["kn4",1,"Shield_Wall","🧱",1,"",{"unlock":"wall"},"Unlocks Shield_Wall (he plants the shield and holds them off the friends behind him)."],
       ["kn6",1,"Blood_Pact","🩸",3,"",{"ab":"oath","add":{"heal":0.01}},"Blood_Oath kills heal +{1}% more."],
       ["kn5",1,"Heavy_Bash","🔨",3,"",{"ab":"bash","add":{"stun":0.25}},"Shield_Bash stuns +{0.25}s longer.",[{"ab":"bash","add":{"reach":8}},"Long arm: Shield_Bash reaches 8px further."]],
@@ -632,7 +632,7 @@ Object.assign(TREE7,{
       ["kn17",5,"Crater","💥",5,"kn14",{"ab":"kleap","add":{"max":15}},"Leap_Strike reaches +{45}px further.",[{"ab":"kleap","add":{"quake":1}},"Quake: everything the landing hits gets knocked back."]],
       ["kn21",6,"Bell_Ringer","🔔",3,"",{"ab":"bash","add":{"stun":0.25}},"Shield_Bash stuns +{0.25}s longer."],
       ["kn20",6,"Long_Charge","🐎",3,"",{"ab":"charge","add":{"dist":10}},"Crimson_Charge runs +{30}px further."],
-      ["kn19",6,"Blood_Plate","🩸",3,"",{"m":{"armor":0.5,"lifesteal":1}},"+{0.5} armor and +{1}% lifesteal."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
+      ["kn19",6,"Blood_Plate","🩸",3,"",{"m":{"armor":1,"lifesteal":1}},"+{1} armor and +{1}% lifesteal."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['kn_chal','kn_cleave','kn_banner']},{at:25,opts:['kn_bulwark','kn_exec','kn_quake']}],ult:{at:35,opts:['kn_crusade','kn_avatar']},
     ups:{kn_chal:[['u_knc1','Stubborn','🛡️',5,{sk:'kn_chal',add:{T:.5}},'Challenge lasts +{0.5}s.',[{sk:'kn_chal',add:{'st.ar':3}},'Iron pride: +3 more armor.']],['u_knc2','Iron_Will','🪨',3,{sk:'kn_chal',add:{dr:.05}},'Challenge blocks {5}% more.']],
       kn_cleave:[['u_knl1','Wide_Swing','⚔️',5,{sk:'kn_cleave',add:{r:4}},'Cleave +{4}px wider.',[{sk:'kn_cleave',add:{stun:.4}},'Rattled: everything it hits is stunned 0.4s.']],['u_knl2','Heavy_Blade','🗡️',3,{sk:'kn_cleave',add:{hits:.15}},'Cleave hits {15}% harder.']],
@@ -776,7 +776,7 @@ Object.assign(TREE7,{
   falconer:{start:['talon','dive','pbolt'],   /* 0.12.748 rebuilt the Warhound way: every talent works his crossbow, Talon or his bolts */
     talents:[
       ["fa1",0,"Heavy_Bolts","🏹",5,"",{"m":{"rangedDmg":5,"kb":2}},"Crossbow +{5}% damage, and bolts shove +{2} harder.",[{"ab":"_ranged","face":2},"Broadheads: crossbow dice +2 sides."]],
-      ["fa3",0,"Leather_Bracer","🧤",3,"",{"ab":"dive","add":{"range":10},"m":{"armor":0.5}},"Talon_Dive reaches +{30}px further, and the bracer gives +{0.5} armor."],
+      ["fa3",0,"Leather_Bracer","🧤",3,"",{"ab":"dive","add":{"range":10},"m":{"armor":1}},"Talon_Dive reaches +{30}px further, and the bracer gives +{1} armor."],
       ["fa2",0,"Sharp_Talons","🦅",5,"",{"ab":"talon","add":{"mark":0.02}},"Talon's mark makes zombies take +{2}% more.",[{"ab":"talon","add":{"bleed":2}},"Rending talons: Talon's bleed is 2 stronger."]],
       ["fa4",1,"Long_Bolt","➡️",3,"",{"ab":"pbolt","add":{"pierce":1}},"Piercing_Bolt goes through +{1} more zombie.",[{"ab":"pbolt","add":{"ram":1}},"Slam: Piercing_Bolt drives its first target into the zombie behind it (within 75px), stunning both for 1s."]],
       ["fa5",1,"Deep_Dive","⬇️",5,"",{"ab":"talon","add":{"ch":0.02}},"+{2}% chance a basic attack sends Talon out.",[{"ab":"talon","add":{"win":1}},"Long hunt: each swoop strike lasts 1s longer."]],
@@ -842,7 +842,7 @@ Object.assign(TREE7,{
   painter:{start:['paintally','snappy','muse'],   /* 0.12.753 rebuilt the Warhound way: every talent works her flicks, Living_Portrait, Snappy!, Muse or Wet_Canvas */
     talents:[
       ["pa1",0,"Bold_Strokes","🖌️",5,"",{"m":{"rangedDmg":5,"critMul":3}},"Paint shots +{5}% damage, and their crits hit +{3}% harder.",[{"ab":"_ranged","face":2},"Thick paint: flick dice +2 sides."]],
-      ["pa3",0,"Smock","👕",3,"",{"ab":"splash","mul":{"r":0.06},"m":{"armor":0.5}},"Color_Splash {6}% wider, and the smock gives +{0.5} armor."],
+      ["pa3",0,"Smock","👕",3,"",{"ab":"splash","mul":{"r":0.06},"m":{"armor":1}},"Color_Splash {6}% wider, and the smock gives +{1} armor."],
       ["pa2",0,"Long_Portrait","🖼️",5,"",{"ab":"paintally","add":{"mirror":0.02}},"Living_Portrait copies +{2}% more of the target.",[{"ab":"paintally","add":{"slow":0.1}},"Tacky: Living_Portrait slows 10% more."]],
       ["pa6",1,"Big_Snappy","🐊",5,"",{"ab":"snappy","add":{"hp":4}},"Snappy! +{4} life.",[{"ab":"snappy","add":{"heal":0.1}},"Touch-up: recasting heals Snappy! 10% more."]],
       ["pa4",1,"Wet_Canvas","💧",1,"",{"unlock":"wetcanvas"},"Unlocks Wet_Canvas (her flicks leave zombies sticky)."],
@@ -920,7 +920,7 @@ Object.assign(TREE7,{
   flannel:{start:['aimed','trip','elite'],   /* 0.12.735 rebuilt the Warhound way: every talent works his own kit */
     talents:[
       ["fl1",0,"Big_Iron","🔫",5,"",{"m":{"rangedDmg":5,"crit":1}},"Rifle +{5}% damage and +{1}% crit.",[{"ab":"_ranged","face":2},"Big iron: rifle dice +2 sides."]],
-      ["fl3",0,"Flannel_Layers","🧥",3,"",{"ab":"trip","add":{"kb":5},"m":{"armor":0.5}},"Proximity_Bomb shoves +{5} harder, and the layers give +{0.5} armor."],
+      ["fl3",0,"Flannel_Layers","🧥",3,"",{"ab":"trip","add":{"kb":5},"m":{"armor":1}},"Proximity_Bomb shoves +{5} harder, and the layers give +{1} armor."],
       ["fl2",0,"Crowbar","🪛",5,"",{"m":{"meleeDmg":4,"move":2}},"Crowbar hits +{4}% harder and +{2}% move speed."],
       ["fl4",1,"Set_Camp","⛺",1,"",{"unlock":"camp"},"Unlocks Set_Camp (a campfire that makes friends COZY)."],
       ["fl5",1,"Steady_Shot","🎯",5,"",{"ab":"aimed","add":{"critAdd":0.02}},"Aimed Shot +{2}% crit.",[{"ab":"aimed","add":{"critMul":0.5}},"Dead center: Aimed Shot crits hit +0.5x harder."]],
@@ -954,7 +954,7 @@ Object.assign(TREE7,{
     talents:[
       ["al1",0,"Strong_Brew","🧪",5,"",{"ab":"flask","add":{"pw":0.08}},"Volatile_Flask hits {8}% harder.",[{"ab":"flask","mul":{"r":0.2}},"Big batch: Volatile_Flask splashes 20% wider."]],
       ["al2",0,"Cheap_Mist","🌫️",5,"",{"ab":"panacea","mul":{"en":-0.06}},"Panacea_Mist costs {6}% less energy.",[{"ab":"panacea","mul":{"cd":-0.15}},"Quick mist: Panacea_Mist comes back 15% sooner."]],
-      ["al3",0,"Embalmed","⚰️",3,"",{"ab":"catalyst","add":{"pcd":0.01},"m":{"armor":0.5}},"Catalyst comes up +{1}% more often, and his embalmed hide gives +{0.5} armor."],
+      ["al3",0,"Embalmed","⚰️",3,"",{"ab":"catalyst","add":{"pcd":0.01},"m":{"armor":1}},"Catalyst comes up +{1}% more often, and his embalmed hide gives +{1} armor."],
       ["al5",1,"Healing_Mist","💚",5,"",{"ab":"panacea","add":{"r":4}},"Panacea_Mist reaches +{12}px wider.",[{"ab":"panacea","add":{"refresh":10}},"Breath of life: everyone in the mist also gets 10 energy."]],
       ["al6",1,"Rapid_Brew","⚗️",1,"",{"unlock":"brew"},"Unlocks Rapid_Brew."],
       ["al4",1,"Quick_Mix","⚡",5,"",{"ab":"flask","mul":{"cd":-0.05}},"Volatile_Flask comes back {5}% sooner.",[{"ab":"_ranged","face":2},"Bigger bottles: her basic flask dice +2 sides."]],
@@ -987,7 +987,7 @@ Object.assign(TREE7,{
     talents:[
       ["cu2",0,"More_Tentacles","🦑",3,"",{"ab":"tentacle","add":{"cap":1}},"+{1} tentacle at once."],
       ["cu1",0,"Void_Bolts","🔮",5,"",{"m":{"rangedDmg":5,"lifesteal":1}},"Void bolts +{5}% damage and +{1}% lifesteal.",[{"ab":"_ranged","face":2},"Deep void: bolt dice +2 sides."]],
-      ["cu3",0,"Dark_Robes","🥋",3,"",{"ab":"syphon","add":{"dur":0.5},"m":{"armor":0.5}},"Life_Tether lasts +{0.5}s longer, and the robes give +{0.5} armor."],
+      ["cu3",0,"Dark_Robes","🥋",3,"",{"ab":"syphon","add":{"dur":0.5},"m":{"armor":1}},"Life_Tether lasts +{0.5}s longer, and the robes give +{1} armor."],
       ["cu6",1,"Profane_Restoration","🩸",1,"",{"unlock":"profane"},"Unlocks Profane_Restoration."],
       ["cu5",1,"Thick_Tentacles","🐙",5,"",{"ab":"tentacle","add":{"hp":3}},"Tentacles +{3} life.",[{"ab":"tentacle","add":{"grip":1}},"Death grip: a tentacle wraps up what it hits, holding it 0.6s (once every 3s per zombie)."]],
       ["cu4",1,"Deep_Tether","🔗",5,"",{"ab":"syphon","add":{"pct":0.005}},"Life_Tether drains +{0.5}% more.",[{"ab":"syphon","add":{"dur":1}},"Long leash: Life_Tether lasts 1s longer."]],
@@ -1019,7 +1019,7 @@ Object.assign(TREE7,{
   shoshi:{start:['trial','reboot','online'],   /* 0.12.734 rebuilt the Warhound way: every talent works his own kit (no melee talents: he never hits up close) */
     talents:[
       ["sh3",0,"Ticket_Queue","🎫",3,"",{"ab":"trial","add":{"energy":1}},"Tech_Support gives +{1} more energy.",[{"ab":"trial","add":{"heal":0.03}},"Patch notes: Tech_Support also heals each ally 3%."]],
-      ["sh2",0,"Laptop_Bag","💼",5,"",{"ab":"online","add":{"auraR":8},"m":{"armor":0.5}},"Always_Online's aura reaches +{24}px further, and the laptop bag soaks hits: +{0.5} armor."],
+      ["sh2",0,"Laptop_Bag","💼",3,"",{"ab":"online","add":{"auraR":13},"m":{"armor":1}},"Always_Online's aura reaches +{39}px further, and the laptop bag soaks hits: +{1} armor."],
       ["sh1",0,"Auto_Pistol","🔫",5,"",{"m":{"rangedDmg":5,"rangedSpd":2}},"Pistol +{5}% damage and fires +{2}% faster."],
       ["sh4",1,"Ctrl_Z","⏪",1,"",{"unlock":"undo"},"Unlocks Ctrl_Z (undoes the last few seconds of damage on an ally)."],
       ["sh5",1,"Clean_Boot","🔄",5,"",{"ab":"reboot","add":{"under":0.02}},"Turn_It_Off_And_On_Again picks up friends under +{2}% more life.",[{"ab":"reboot","add":{"n":2}},"Hard reset: it refreshes 2 cooldowns."]],
@@ -1051,7 +1051,7 @@ Object.assign(TREE7,{
     nudge:NUDGE7(['Up_Close','👊','he hangs at the front with the pistol'],['Remote','💻','more of a Shooter: he hangs back'],['Hotfix','🐂','more Reckless: he pushes in'],['Careful','🧱','more Careful: he hangs back with the team']),perk:20},
   bub:{start:['fanhammer','gravebite','undying'],   /* 0.12.754 rebuilt the Warhound way: every talent works his pistol, arm swings, Fan_The_Hammer, Grave_Bite, Undying_Appetite, Ode_To_Joy or Bucket_Of_Scraps */
     talents:[
-      ["bu3",0,"Grave_Dirt","🪦",3,"",{"ab":"undying","add":{"heal":0.005},"m":{"armor":0.5}},"Undying_Appetite heals +{0.5}% more, and the grave dirt gives +{0.5} armor."],
+      ["bu3",0,"Grave_Dirt","🪦",3,"",{"ab":"undying","add":{"heal":0.005},"m":{"armor":1}},"Undying_Appetite heals +{0.5}% more, and the grave dirt gives +{1} armor."],
       ["bu1",0,"Rusty_Pistol","🔫",5,"",{"m":{"rangedDmg":5,"dodge":1}},"Pistol +{5}% damage and +{1}% dodge.",[{"ab":"_ranged","face":2},"Hot loads: pistol dice +2 sides."]],
       ["bu2",0,"Big_Bite","🦷",5,"",{"ab":"gravebite","add":{"ls":0.05}},"Grave_Bite heals {5}% more.",[{"ab":"gravebite","face":2},"Gnashers: Grave_Bite dice +2 sides."]],
       ["bu5",1,"Deep_Bite","🩸",5,"",{"ab":"gravebite","face":1},"Grave_Bite dice +{1} side.",[{"ab":"gravebite","add":{"stun":1}},"Lockjaw: Grave_Bite stuns what it bites for 1s."]],
@@ -6787,7 +6787,7 @@ const Save={
   pinHash(p,pin){return String(strHash('crypt:'+p+':'+pin+':pod'));},
 };
 const SAVE_EPOCH=2;   // 0.12.1: runs reset when the roster was cut to two heroes   // bump only for a change so big that runs in progress can't be carried over (hero levels still stay)
-const T7_REV={robot:815,seekyle:815,lumberjack:815,eng:815,teeg:815,broodbot:815,jp:815,edward:815,cheez:815,druid:815,chibi:815,knight:815,soldier:815,archer:815,shoshi:815,flannel:815,falconer:815,gambler:815,painter:815,alchemist:815,cultist:815,bub:815};   /* 0.12.798 (Kyle) talent pass: every tree changed, so everyone gets their points back once */   /* 0.12.707: bump a hero here when his tree is rebuilt */
+const T7_REV={robot:815,seekyle:815,lumberjack:815,eng:815,teeg:815,broodbot:815,jp:815,edward:815,cheez:815,druid:815,chibi:815,knight:815,soldier:815,archer:815,shoshi:816,flannel:815,falconer:815,gambler:815,painter:815,alchemist:815,cultist:815,bub:815};   /* 0.12.798 (Kyle) talent pass: every tree changed, so everyone gets their points back once */   /* 0.12.707: bump a hero here when his tree is rebuilt */
 /* 0.12.740 (Kyle): every Exalted hero starts with a beat-up weapon and armor that fit them. Only fills empty slots, once per save. */
 const EXALT_START={cheez:[269,302],teeg:[287,260],chibi:[264,301]};   // Cheez: Knock-Off Iron Scimitar (his beam katana's sad cousin) + Chipped Work Gloves (the casino tech). Teeg: Duct-Taped Pocket Pistol (his quick-draw) + Cracked Leather Jacket. Chibi: Rusted-Through Iron Shortsword (a little sword) + Wobbly Wooden Buckler
 function exaltStart(slot){const G=gearSlot(slot);if(!G)return;G.exSt=G.exSt||{};for(const [k,R] of Object.entries(ROLE_OF)){if(!R.includes('exalted')||G.exSt[k])continue;const ids=EXALT_START[k];if(!ids)continue;G.exSt[k]=1;const E=gearOn(slot,k);if(!E.W)E.W=newGear(ids[0],null,1);if(!E.A)E.A=newGear(ids[1],null,1);}}
