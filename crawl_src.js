@@ -166,7 +166,8 @@ const TREE7={robot:{
     ['w7',2,'Directive_Uplink','📡',3,'w4'],['w8',2,'Fuel_Potency','🔥',3,''],['w9',2,'Overcharged_Coils','⚡',5,''],
     ['w10',3,'Burning_Earth','🌋',5,'w7'],['w11',3,'Napalm','🧯',5,''],['w12',3,'Defensive_Protocol','🛡️',5,''],
     ['w13',4,'Bombardier','💣',5,''],['w14',4,'Long_Range_Lens','🔭',3,''],['w15',4,'Deconstruction','🦠',3,'w12'],
-    ['w16',5,'Fuel_Efficiency','⛽',5,''],['w17',5,'Pneumatic_Drive','🦿',5,''],['w18',5,'Superior_Hull','🔩',5,'w15']],
+    ['w16',5,'Fuel_Efficiency','⛽',5,''],['w17',5,'Pneumatic_Drive','🦿',5,''],['w18',5,'Superior_Hull','🔩',5,'w15'],
+    ['w19',6,'Heat_Sink','🌡️',3,''],['w20',6,'Extra_Payload','🚀',1,''],['w21',6,'Nanite_Swarm','🦠',5,'']],   /* 0.12.801 (Kyle): Warhound's 7th tier, all on his starting kit */
   skills:[{at:10,opts:['emp','tesla','smoke']},{at:25,opts:['hullslam','drone','medbay']}],
   ult:{at:35,opts:['aerial','overdrive']},
   ups:{
@@ -4312,7 +4313,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     const C=[];for(const o of this.alive())if(o!==h&&isMech(o)&&Math.abs(this.heroX(o)-hx)<=R&&!(o.tuneT>0))C.push(o);for(const b of this.blds||[])if(b.hp>0&&(b.k==='turret'||b.k==='tower'||b.k==='mgnest')&&Math.abs(b.x-hx)<=R&&!(b.tuneT>0))C.push(b);
     if(check)return C.length>0&&foes>=3;const T=C.sort((a,b)=>(b.k==='turret'?1:0)-(a.k==='turret'?1:0))[0];if(!T)return false;const B=t.boost/100;T.tuneT=7;T.tuneB=B;
     if(T.key){tbuff(T,{sp:B},7);T.tuneR=1+B;}const tx=T.key?this.heroX(T):T.x,ty=(T.gy||this.G)-14;this.fx.push({k:'tesla',x0:hx,y0:(h.gy||this.G)-14,x1:tx,y1:ty,t:0,life:.3,raw:1});this.fx.push({k:'ring',x:tx,y:ty,r:12,t:0,c:'#ffd25a'});this.text(tx,ty-30,'TUNED UP','#ffd25a');return true;}
-  r7MS(h,MS,air){const r=h.t7r||(()=>0);const o=Object.assign({},MS);o.r=MS.r*(1+.1*r('w1'));o.spread=MS.spread*(1-.2*r('w2'));o.dice=[MS.dice[0]+(r('w1')>=5?1:0)+(r('w13')>=5?1:0),MS.dice[1]];if(air)o.n=(MS.n||3)+r('u_aer3');return o;}
+  r7MS(h,MS,air){const r=h.t7r||(()=>0);const o=Object.assign({},MS);o.r=MS.r*(1+.1*r('w1'));o.spread=MS.spread*(1-.2*r('w2'));o.dice=[MS.dice[0]+(r('w1')>=5?1:0)+(r('w13')>=5?1:0),MS.dice[1]];o.n=(MS.n||3)+r('w20')+(air?r('u_aer3'):0);return o;}
   r7Stack(h,n){if(!h.t7r||!h.t7r('w18'))return;const mx=2*h.t7r('w18');const old=h.eaN||0;h.eaN=Math.min(mx,old+(n||1));h.eaT=10;h.armorPts+=(h.eaN-old)*2;if(h.eaN>old)this.text(this.heroX(h),(h.gy||this.G)-50,'ARMOR x'+h.eaN,'#9ad0ff');}
   r7Land(M){const h=M.src;if(!h||!h.t7r)return;const r=h.t7r;if(r('w10')&&this.rng()<.1*r('w10')){this.pools=this.pools||[];const R=M.A.r;this.pools.push({x0:M.x-R,x1:M.x+R,gy:M.tgy,dz:6,t:3,fire:3,seed:Math.random()*99,safe:1,src:h,be:1});}}
   r7Napalm(h){const r=h.t7r('w11');if(!r)return;this.pools=this.pools||[];const hx=this.heroX(h),dir=h.face||1,gy=h.gy!=null?h.gy:this.G;   /* 0.12.681 (Kyle): every 3rd flamethrower stream spews oil out ahead in a couple of long puddles; the flames light them */
@@ -4940,8 +4941,8 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       // Nano-Tech_Repair_Bots in progress: stopped, 5%/s; IF I get swarmed (2+ on me) and I'm not desperate THEN cut it short
       /* 0.12.328 passive Nano-Tech: runs on its own and never stops him */
       if(h.nano){const N=h.nano;N.t+=dt;this._mech=1;this.healHero(h,h.max*(NB.per+.01*r7('w5'))*dt,true,h);this._mech=0;if(this.rng()<dt*10)this.fx.push({k:'spark',x:this.heroX(h)+(this.rng()-.5)*14,gy:(h.gy||this.G)-this.rng()*20,t:0,life:.35,raw:1});
-        if(N.t>=NB.dur){h.nano=null;Comms.bubble(this,h,Comms.pick(['REPAIRS: COMPLETE.','HULL: RESTORED.','SYSTEMS: NOMINAL.']));}}
-      if(NB&&h.nbT<=0&&!h.nano&&h.alive&&h.hp/h.max<(h.cap&&h.cap.rb_titan||r7('w15')>=3?.55:NB.under)){h.nbT=NB.cd*(1-(h.cdr||0));h.nano={t:0};this.r7Stack(h,r7('w18')>=5?2:1);this.ev('zap',{});this.text(this.heroX(h),(h.gy||this.G)-60,'NANITES','#7fe0ff');Comms.bubble(this,h,Comms.pick(['DEPLOYING REPAIR SWARM.','DAMAGE DETECTED. REPAIRING.','NANITES: ENGAGE.']));}
+        if(N.t>=NB.dur+.5*r7('w21')){h.nano=null;Comms.bubble(this,h,Comms.pick(['REPAIRS: COMPLETE.','HULL: RESTORED.','SYSTEMS: NOMINAL.']));}}
+      if(NB&&h.nbT<=0&&!h.nano&&h.alive&&h.hp/h.max<(h.cap&&h.cap.rb_titan||r7('w15')>=3?.55:NB.under)){h.nbT=NB.cd*(1-(h.cdr||0))*(r7('w21')>=5?.8:1);h.nano={t:0};this.r7Stack(h,r7('w18')>=5?2:1);this.ev('zap',{});this.text(this.heroX(h),(h.gy||this.G)-60,'NANITES','#7fe0ff');Comms.bubble(this,h,Comms.pick(['DEPLOYING REPAIR SWARM.','DAMAGE DETECTED. REPAIRING.','NANITES: ENGAGE.']));}
       // Arc_Surge: IF the lazer is burning (or 3+ enemies are in lazer range) THEN overcharge it
       if(SU&&h.suT<=0&&!(h.surgeT>0)&&en>=SU.en&&LZ&&(h.lz&&h.lz.t>=LZ.charge*.5||live.filter(e=>Math.abs(e.x-hx)<=LZ.max).length>=3)&&spendEnergy(h,SU.en,SU)){
         h.suT=SU.cd*(1-(h.cdr||0));h.surgeT=SU.dur+r7('w9');addMood(h,{range:SU.slide},SU.dur+r7('w9'),'surge');this.r7Stack(h);this.ev('zap',{});this.fx.push({k:'ring',x:h.x,y:(h.gy||this.G)-24,r:18,t:0,c:'#49c8ff'});
@@ -8361,6 +8362,9 @@ function t7Txt(k,id,cur){const D=TREE7[k];const n=t7Node(k,id);if(!n)return '';c
   w14:()=>`Targeted_Laser sweeps +${s(20)} px further.`+F('The laser beam is two lanes deep, so it burns the lane behind its target too.'),
   w15:()=>`While Nano-Tech_Repair_Bots run, they also tear zombies apart: every zombie within 150 px loses ${s(2,'%')} of its max life a second.`+F('Nano-Tech_Repair_Bots kick in under 55% life (was 40%).'),
   w16:()=>`Fuel_Efficiency: the flamethrower burns ${s(2)} less fuel a second (base 25).`,
+  w19:()=>`Heat_Sink: the flamethrower and Targeted_Laser deal +${s(3,'%')} damage, and he gets +${s(5)} max energy.`,
+  w20:()=>`Extra_Payload: Missile_Barrage fires +1 missile.`,
+  w21:()=>`Nanite_Swarm: Nano-Tech_Repair_Bots run +${s(.5,'s')} longer (base 5s).`+F('Nano-Tech_Repair_Bots come back 20% sooner.'),
   w17:()=>`Pneumatic_Drive: he moves ${s(15,'%')} faster.`,
   w18:()=>`Superior_Hull: each active ability he uses, and each time a passive kicks in, gives a stack of Enhanced_Armor (+2 armor a stack for 10s; a new stack refreshes the timer). Up to ${s(2)} stacks.`+F('Nano-Tech_Repair_Bots give 2 stacks instead of 1.'),
   u_emp1:()=>`EMP_Strike's zaps hit ${s(10,'%')} harder.`+F('EMP_Strike\'s zap reaches 25% further.'),
@@ -8403,7 +8407,7 @@ function t7Recalc(g,h,H,m){const tr=Object.assign({},H.tree||{});h.t7=tr;h.t7r=i
   for(const N of D.nudge){const v=(H.nud7||{})[N.at];if(v!=null&&(H.mast||0)>=N.at&&N.opts[v])addMood(h,N.opts[v][2],1e9,'module');}
   if(h.key!=='robot'){const r=h.t7r;h.sk7m={};h.t7build=0;h.t7heal=0;for(const t of D.talents)if(r(t[0])&&t[6]){if(!t[6].ab)t7Fx(h,m,t[6],r(t[0]));else if(t[6].m)t7Fx(h,m,{m:t[6].m},r(t[0]));}   /* 0.12.798: an ability talent can carry a small stat too (old armor talents) */for(const L of Object.values(D.ups))for(const u of L)if(r(u[0]))t7Fx(h,m,u[4],r(u[0]));for(const t of D.talents)if(t[8]&&r(t[0])>=t[4])t7Fx(h,m,t[8][0],1);for(const L of Object.values(D.ups))for(const u of L)if(u[6]&&r(u[0])>=u[3])t7Fx(h,m,u[6][0],1);   /* full-point bonuses */
     h.ults=(h.ults||[]).filter(u=>!(u.o&&u.o.sk7));const kit=t7Kit(h.key,H);for(const id of kit){if(!SK7[id])continue;const S=SK7[id],P=sk7P(h,id);h.ults.push({name:S.name,cd:P.cd,en:S.ult?0:P.en,ult:S.ult?1:0,o:{custom:'sk7_'+id,cd:P.cd,sk7:1}});}}   /* 0.12.694 generic tree-7 heroes */
-  if(h.key==='robot'){const r=h.t7r;if(r('w17'))m.move=(m.move||0)+15*r('w17');
+  if(h.key==='robot'){const r=h.t7r;if(r('w17'))m.move=(m.move||0)+15*r('w17');if(r('w19')){m.meleeDmg=(m.meleeDmg||0)+3*r('w19');m.rangedDmg=(m.rangedDmg||0)+3*r('w19');m.enMax=(m.enMax||0)+5*r('w19');}
     h.ults=(h.ults||[]).filter(u=>!(u.o&&u.o.r7));const kit=t7Kit('robot',H);
     for(const id of ['emp','tesla','hullslam','medbay','aerial','overdrive'])if(kit.has(id)){const S=ROBOT_SKILL[id];let cd=S.cd;if(id==='tesla')cd-=r('u_tes2');if(id==='aerial')cd*=1-.05*r('u_aer4');if(id==='overdrive')cd*=1-.1*r('u_ovd4');
       h.ults.push({name:S.name,cd,en:S.ult?0:S.en,ult:S.ult?1:0,o:{custom:id==='aerial'?'aerial':'r7_'+id,cd,r7:1}});}
