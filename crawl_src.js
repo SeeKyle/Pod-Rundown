@@ -2829,7 +2829,7 @@ const POT={heal:['Drink: heals {p}% of max HP','drink'],regen:['Drink: heals {p}
   holy:['Throw: holy water ({d}x damage to the undead)','throw'],boom:['Throw: a blasting jelly ({d}x damage) that knocks them back','throw'],stunf:['Throw: a thunder flask ({d}x damage) that stuns them 1s','throw'],web:['Throw: a sticky jar that roots everything in it for 1.5s','throw'],
   mist:['Team: everyone within 180px heals {p}% of max HP','team'],cheer:['Team: everyone within 180px gets +{p}% damage for 5s','team'],ward:['Team: everyone within 180px gets a shield worth {p}% of max HP for 5s','team']};
 function potTxt(U,m){const P=POT[U.e];if(!P)return '';const pw=U.pw*(m||1);return P[0].replace(/\{p\}/g,Math.round(pw)).replace(/\{d\}/g,Math.round(pw*10)/10)+` · every ${U.cd}s`;}
-function gearSV(x,v,m){const y=v*(m||1);return x==='enRegen'?Math.round(y*10)/10:Math.round(y);}   /* 0.12.831 (Kyle): gear stats round to whole numbers after quality (energy/s keeps one decimal) */
+function gearSV(x,v,m){const y=v*(m||1);return /Regen$/.test(x)?Math.round(y*20)/20:Math.round(y);}   /* 0.12.832 (Kyle): gear stats round to whole numbers after quality; energy/HP a second round to steps of 0.05 */
 function gearQ(it){return GEAR_Q[it&&it.q!=null?it.q:1];}
 function gearName(it){const D=gearDef(it);if(!D)return '?';const q=gearQ(it).n;return (q?q+' ':'')+D.n;}
 function newGear(id,rng,q){const D=GEAR_DB[id];rng=rng||Math.random;return {g:id,q:q!=null?q:1,ch:D.p.map(p=>p.lo+Math.floor(rng()*(p.hi-p.lo+1))),u:Math.floor(rng()*1e9)};}
