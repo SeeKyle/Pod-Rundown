@@ -731,7 +731,7 @@ Object.assign(SK7,{
   gb_jack:{name:'Blackjack',icon:'🂡',en:50,cd:20,kind:'blast',r:40,dice:[3,7],range:200,n:2,c:'#c64aff',txt:'Blackjack · 50 energy · 20s. 21 or bust: 3d7 to everything within 40px of the thickest pack.'},
   gb_777:{name:'Triple_Seven',icon:'🎰',ult:1,cd:75,kind:'zone',r:80,T:5,every:.35,dice:[2,7],range:240,n:3,c:'#ffd23f',txt:'Triple_Seven · ult · 75s. The jackpot hits the thickest pack: 2d7 every 0.35s within 80px for 5s.'},
   gb_vegas:{name:'Viva_Las_Vegas',icon:'🌃',ult:1,cd:70,kind:'buff',team:1,r:9999,st:{dm:.2,cr:10},T:12,n:3,c:'#ff4ad2',txt:'Viva_Las_Vegas · ult · 70s. The whole team gets +20% damage and +10% crit for 12s.'},
-  pa_doodle:{name:'Doodle_Bots',icon:'✏️',en:45,cd:24,kind:'summon',T:12,every:.6,dice:[1,4],range:180,count:2,n:2,c:'#ff8ad2',txt:'Doodle_Bots · 45 energy · 24s. She sketches two little helpers that fight for 12s, 1d4 every 0.6s each.'},
+  pa_doodle:{name:'Doodle_Bots',icon:'✏️',en:45,cd:24,kind:'summon',T:12,every:.6,dice:[1,4],range:180,count:2,n:2,c:'#ff8ad2',txt:'Doodle_Bots · 45 energy · 24s. She sketches two little robots that run in and punch zombies for 12s, 1d4 every 0.6s each.'},
   pa_mural:{name:'Mural',icon:'🖼️',en:45,cd:26,kind:'buff',team:1,r:9999,st:{dm:.15,ar:3},T:10,n:3,c:'#c58cff',txt:'Mural · 45 energy · 26s. An inspiring mural: the team gets +15% damage and +3 armor for 10s.'},
   pa_abstract:{name:'Abstract_Art',icon:'🎨',en:45,cd:20,kind:'zone',r:55,T:5,every:.5,dice:[1,6],slow:.3,range:220,n:2,c:'#ff4ad2',txt:'Abstract_Art · 45 energy · 20s. A splash of chaos: 1d6 every 0.5s and slowed 30% within 55px for 5s.'},
   pa_master:{name:'Masterpiece',icon:'🖌️',ult:1,cd:75,kind:'summon',T:15,every:.6,dice:[3,6],range:160,count:1,n:3,big:1,c:'#c58cff',txt:'Masterpiece · ult · 75s. She paints a living masterpiece that fights for 15s, 3d6 every 0.6s.'},
@@ -1909,7 +1909,7 @@ CHAR.painter={name:'The_Painter',role:'Paintbrush + Paint Flick',flatHp:0,stamin
   acc:18,walkPenalty:6,crit:.08,critMul:1.8,luck:18,xp:0,run:2,turn:.22,enMax:100,enRegen:4.8,
   abilities:[{id:'paintally',name:'Living_Portrait',en:50,cd:16,dur:9,mirror:.15,slow:.3,opus:0},
     {id:'snappy',name:'Sketch_Snappy!',en:50,cd:30,heal:.4,hp:24,   /* 0.12.652 (Kyle): less tanky (was 35) */dice:[2,4],every:1.5,reach:26,slow:.4},   // 0.12.617 (Kyle): paints Snappy, a three-headed snapping plant that bites, slows and soaks hits until it wilts   // paints a rainbow copy of a teammate that fights for 9s at 50% of their swing; it drips into a sticky puddle when it's done
-    {id:'splash',name:'Color_Splash',en:45,cd:8,dice:[2,6],r:55,slow:.25,slowT:2},   // a sweeping brush stroke: a wave of paint in front of her (magic) that slows
+    {id:'splash',name:'Color_Splash',en:45,cd:8,dice:[2,6],r:63,slow:.25,slowT:2},   // a sweeping brush stroke: a wave of paint in front of her (magic) that slows
     {id:'partillery',name:'Paint_Artillery',en:55,cd:18,r:55,dice:[2,4],slow:.2,drops:4,range:230},   // 0.12.620 (Kyle) an ability-slot pick: lobs a big paint block high in the air; it splats over a wide area and its droplets become paint slimes
     {id:'muse',name:'Muse',passive:1,ch:.15,icd:.6,dmg:[1,2],cap:6,heal:.05,   /* 0.12.652 (Kyle): slimes heal Snappy! 5% (was 12%) */buff:.15,buffT:5,life:10,spd:12},
     {id:'still',name:'Still_Life',en:50,cd:16,r:50,stun:1.3,dice:[1,4],range:210},   // 0.12.630 module pick: paints a frame around a pack that freezes it
@@ -4395,7 +4395,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       case 'line':{const dir=h.face||1;const hits=E.filter(e=>!e.fly&&(e.x-hx)*dir>-4&&(e.x-hx)*dir<=P.len&&Math.abs((e.gy!=null?e.gy:this.G)-gy)<(P.w||12));if(check)return hits.length>=(P.n||2);
         for(const e of hits){this.hitEnemy(e,this.rollDice(P.dice)*atk*(P.hits||1),h,{sure:1,blast:1});if(P.kb&&!e.dead)e.kbv=Math.max(e.kbv||0,P.kb);if(P.stun&&!e.dead&&!e.boss)e.stun=Math.max(e.stun||0,P.stun);}
         for(let i=1;i<=4;i++)this.fx.push({k:'ring',x:hx+dir*P.len*i/4,y:gy-8,r:12,t:-i*.05,c:S.c||'#ffd23f'});break;}
-      case 'summon':{if(check)return near>=(P.n||2);this.sum7=this.sum7||[];for(let i=0;i<P.count;i++)this.sum7.push({off:(h.face||1)*(8+i*6)*(i%2?-1:1),dy:(i%3-1)*4,P,h,atk,t:0,sT:.2+i*.08,icon:S.icon,big:P.big});break;}
+      case 'summon':{if(check)return near>=(P.n||2);this.sum7=this.sum7||[];for(let i=0;i<P.count;i++)this.sum7.push({id,off:(h.face||1)*(8+i*6)*(i%2?-1:1),dy:(i%3-1)*4,P,h,atk,t:0,sT:.2+i*.08,icon:SUM_LOOK[id]||S.icon,big:P.big,mel:SUM_MELEE.has(id),fly:SUM_FLY.has(id),x:hx+(h.face||1)*(8+i*6)*(i%2?-1:1),gy:gy+(i%3-1)*4});this.fx.push({k:'poof',x:hx+(h.face||1)*8,gy,t:0,c:S.c||'#fff'});break;}
       case 'revive':{const D=this.heroes.find(o=>!o.alive&&!o.pet&&!o.dog&&o.downed);if(check)return !!D;this.revive(D);D.hp=Math.max(D.hp,D.max*P.pct);if(P.teamHeal)for(const o of this.alive())if(!o.pet&&o!==D)this.healHero(o,o.max*P.teamHeal,false,h);this.text(this.heroX(D),(D.gy||this.G)-56,'BACK UP!','#7dff9a');break;}
       default:return false;}
     this.text(hx,gy-56,S.name.replace(/_/g,' ').toUpperCase()+'!',S.c||'#ffd23f');this.ev('zap',{});return true;}
@@ -4403,9 +4403,16 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     if(this.zones7&&this.zones7.length){for(const Z of this.zones7){Z.t+=dt;Z.tick-=dt;const P=Z.P;if(Z.tick<=0){Z.tick+=P.every||.5;for(const e of this.enemies){if(e.dead||Math.abs(e.x-Z.x)>P.r||Math.abs((e.gy!=null?e.gy:this.G)-Z.gy)>P.r*.6)continue;
           if(P.dice)this.hitEnemy(e,this.rollDice(P.dice)*Z.atk*(P.hits||1),Z.h,{sure:1,quiet:1});if(e.dead)continue;if(P.slow){e.slow=Math.max(e.slow||0,P.slow);e.slowT=Math.max(e.slowT||0,(P.every||.5)+.2);}if(P.blind)e.smokeT=Math.max(e.smokeT||0,(P.every||.5)+.2);if(P.stun&&!e.boss)e.stun=Math.max(e.stun||0,P.stun);}}}
       this.zones7=this.zones7.filter(Z=>Z.t<Z.P.T);}
-    if(this.sum7&&this.sum7.length){for(const U of this.sum7){U.t+=dt;U.sT-=dt;const P=U.P;const hx=U.h.alive?this.heroX(U.h):(U.lx||0);U.lx=hx;U.x=Math.max(4,Math.min(this.W-4,hx+U.off));U.gy=(U.h.gy||this.G)+U.dy;
+    if(this.sum7&&this.sum7.length){for(const U of this.sum7){U.t+=dt;U.sT-=dt;const P=U.P;const hx=U.h.alive?this.heroX(U.h):(U.lx||0);U.lx=hx;
+        if(U.mel){   /* 0.12.809 (Kyle): fighters run in and hit in melee instead of standing by the hero */
+          const T=(U.tg&&!U.tg.dead&&Math.abs(U.tg.x-hx)<(P.range||120)*1.4)?U.tg:this.enemies.filter(e=>!e.dead&&!e.fly&&e.x<this.W&&Math.abs(e.x-hx)<=(P.range||120)*1.2).sort((a,b)=>Math.abs(a.x-U.x)-Math.abs(b.x-U.x))[0];U.tg=T||null;
+          const tx=T?T.x-(T.x>=U.x?6:-6):hx+U.off,ty=T?(T.gy!=null?T.gy:this.G):(U.h.gy||this.G)+U.dy;const sp=(U.big?50:62)*dt;U.face=tx>=U.x?1:-1;
+          if(Math.abs(tx-U.x)>1){U.x+=Math.sign(tx-U.x)*Math.min(sp,Math.abs(tx-U.x));U.walk=(U.walk||0)+dt;}U.gy=(U.gy||ty)+Math.sign(ty-(U.gy||ty))*Math.min(Math.abs(ty-(U.gy||ty)),30*dt);U.x=Math.max(4,Math.min(this.W-4,U.x));
+          if(U.sT<=0){if(T&&Math.abs(T.x-U.x)<=9+(U.big?4:0)&&Math.abs(ty-U.gy)<6){U.sT=P.every;U.hitT=.18;const d=this.rollDice(P.dice)*U.atk*(P.hits||1);this.hitEnemy(T,d,U.h,{sure:1,quiet:P.every<.5?1:0});this.fx.push({k:'spark',x:T.x,y:(T.gy!=null?T.gy:this.G)-10,t:0,c:P.c||'#fff'});}else U.sT=.1;}
+          if(U.hitT>0)U.hitT-=dt;continue;}
+        U.x=Math.max(4,Math.min(this.W-4,hx+U.off));U.gy=(U.h.gy||this.G)+U.dy;
         if(U.sT<=0){const T=this.enemies.filter(e=>!e.dead&&e.x<this.W&&Math.abs(e.x-U.x)<=(P.range||180)).sort((a,b)=>Math.abs(a.x-U.x)-Math.abs(b.x-U.x))[0];
-          if(T){U.sT=P.every;this.pfx({s:'proj',p:'tracer',x:U.x,y:U.gy-10,x0:U.x,y0:U.gy-10,x1:T.x,y1:(T.gy!=null?T.gy:this.G)-8,arc:0,life:.08,c:P.c||'#9affd0'});this.hitEnemy(T,this.rollDice(P.dice)*U.atk*(P.hits||1),U.h,{sure:1,quiet:1});}else U.sT=.3;}}
+          if(T){U.sT=P.every;this.pfx({s:'proj',p:'tracer',x:U.x,y:U.gy-10,x0:U.x,y0:U.gy-10,x1:T.x,y1:(T.gy!=null?T.gy:this.G)-8,arc:0,life:.08,c:P.c||'#9affd0'});this.hitEnemy(T,this.rollDice(P.dice)*U.atk*(P.hits||1),U.h,{sure:1,quiet:P.every<.5?1:0});U.hitT=.12;}else U.sT=.3;}if(U.hitT>0)U.hitT-=dt;}
       this.sum7=this.sum7.filter(U=>U.t<U.P.T);}
     for(const o of this.heroes){const M=o.sk7Hot;if(!M)continue;M.t+=dt;if(o.alive)this.healHero(o,o.max*M.heal/M.T*dt,true,M.src);if(M.t>=M.T)o.sk7Hot=null;}}
   r7Cust(h,k,check){const r=h.t7r||(()=>0),hx=this.heroX(h),gy=h.gy||this.G,E=this.enemies.filter(e=>!e.dead&&e.x<this.W+4);
@@ -7358,6 +7365,10 @@ function dayAdd(run,clear){run.day=Math.round(((run.day||0)+(clear?1:.25))*100)/
    a failed one a quarter). The Camp Kitchen halves the food. What can't be covered makes them hungrier and thirstier; spare food and water
    left over afterwards brings them back up a tier at a time. Machines run on spare parts instead (unchanged). */
 const r2d=x=>Math.round(x*100)/100;
+/* 0.12.809 (Kyle): what each tree-7 summon looks like, and which ones run in and fight up close */
+const SUM_LOOK={pa_doodle:'🤖',ed_crew:'👷',bb_burst:'🕷️',bu_buddies:'💀',cu_spawn:'👾',fa_flock:'🐦',fa_call:'🦅',dr_wolf:'🐺',lj_bear:'🐻',fl_dog:'🐕',al_homun:'🧟',bb_golem:'🗿',en_drones:'🛸',sh_drone:'🛸',en_sentry:'🔫',bb_turret:'🔩',so_mg:'🔫'};
+const SUM_MELEE=new Set(['pa_doodle','bb_burst','bu_buddies','cu_spawn','dr_wolf','lj_bear','fl_dog','al_homun','bb_golem']);
+const SUM_FLY=new Set(['fa_flock','fa_call','en_drones','sh_drone']);
 const DASH={en:30,cd:15,dist:200/3,T:.75};   /* 0.12.808 (Kyle): 200px on screen = 67 world units */
 function mealDay(s,run){const log=[];if(run.mealAt==null){run.mealAt=run.day||0;return log;}const dd=r2d((run.day||0)-run.mealAt);if(!(dd>0))return log;run.mealAt=run.day||0;
   const away=missAwaySet(run);const eat=run.team.filter(k=>!MECH_KEYS.has(k)&&run.heroes[k]&&!run.heroes[k].dead&&!away.has(k));if(!eat.length)return log;
