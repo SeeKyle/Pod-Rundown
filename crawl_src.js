@@ -151,7 +151,7 @@ const ORDER={melee:0,blade:.5,duo:1,gunner:1.5,ranged:2,caster:3};
 const T7_TIERS=[0,5,10,15,20,25,30],T7_BAR=35,T7_STAT=[5,15,20,30,35],T7_STATV=5;   /* 0.12.799 (Kyle): mastery bar to 35, a 7th talent tier at 30 and one more +5 stat; the ultimate moves to 35 so it stays last */
 const ROBOT_SKILL={
   emp:{id:'emp',name:'EMP_Strike',icon:'⚡',en:40,cd:35,r:100,dice:[3,6],stun:1},
-  tesla:{id:'tesla',name:'Tesla_Beacon',icon:'🗼',en:25,cd:5,charge:25,range:167,dur:8,every:1.5,dice:[2,4],w:6},
+  tesla:{id:'tesla',name:'Tesla_Beacon',icon:'🗼',en:25,cd:5,charge:15,range:167,dur:8,every:1.5,dice:[2,4],w:6},
   smoke:{id:'smoke',name:'Smoke_Screen',icon:'🌫️'},
   hullslam:{id:'hullslam',name:'Hull_Slam',icon:'💥',en:50,cd:25,dist:25,T:.5,vit:.5,kb:25,stun:1,dice2:[2,4]},
   drone:{id:'drone',name:'Battle_Drone',icon:'🛸',passive:1},
@@ -1695,7 +1695,7 @@ const ABIL_DESC={
   surge:'Arc_Surge · 55 energy · 40s · 15s. Overcharges the Targeted Lazer into a thick, blood-red beam: 3d6+1 to each zombie it sweeps over, a 25 px blast at the tip that sweeps 210 px instead of 150, every lazer hit sets them on fire, and the lazer recharges 25% faster. He leans 3 toward Shooter while it lasts.',
   flamer:'Flamethrower (his close-range attack) · he pours fire for as long as he likes: 3d3 to everything in the cone every 3.6s, burning 25 fuel a second from a 100-fuel canister (the blue-grey bar under his energy). Empty, it takes 7s to reload. Every 2% attack speed makes it tick 1% faster.',
   emp:'EMP_Strike · 40 energy · 35s. Fires a blue EMP missile high over the fight onto a car. The car\'s alarm dies, and lightning jumps from it to every zombie within 300 px: 3d6 each and a 1s stun.',
-  tesla:'Tesla_Beacon · 25 energy · 5s · 1 charge (25s recharge). Shoots a lightning rod up to 500 px out. For 8s a crackling beam runs from him to the rod: 2d4 to everything in it every 1.5s. Long-Life_Rods full points gives a 2nd charge, so he can put 2 rods up 5s apart (each hits for 2/3 while both are up).',
+  tesla:'Tesla_Beacon · 25 energy · 5s · 1 charge (15s recharge that starts when its rod ends). Shoots a lightning rod up to 500 px out. For 8s a crackling beam runs from him to the rod: 2d4 to everything in it every 1.5s. Long-Life_Rods full points gives a 2nd charge, so he can put 2 rods up 5s apart (each hits for 2/3 while both are up).',
   hullslam:'Hull_Slam · 50 energy · 25s. Dashes up to 75 px behind a green energy wave and rams the first zombie for half his Vitality. It flies back 75 px; if it hits another zombie or an obstacle on the way, both are stunned 1s and take 2d4.',
   drone:'Battle_Drone (passive) · a drone hovers just over and behind him all stage and fires like the Engineer\'s turrets. It can\'t be hit, and keeps fighting over his body if he goes down.',
   medbay:'Medical_Bay_Upgrade · 35 energy · 20s. He injects a hurt ally (not a machine) with a serum: 50% of their max life healed over 10s, 20% less damage taken, and 20% faster attacks and movement. While this is picked he also counts as a Medic for team roles.',
@@ -4379,7 +4379,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     if(h.rods&&h.rods.length){const sc=this.scroll||0,TS=ROBOT_SKILL.tesla;for(const R of h.rods){R.t+=dt;R.x-=sc*dt;R.k+=dt;if(R.k>=TS.every){R.k-=TS.every;const hx=this.heroX(h),lo=Math.min(hx,R.x),hi=Math.max(hx,R.x),hy=h.gy||this.G;
         for(const e of this.enemies){if(e.dead)continue;const u=(e.x-hx)/((R.x-hx)||1),ly=hy+(R.gy-hy)*Math.max(0,Math.min(1,u));if(e.x<lo-3||e.x>hi+3||(!e.fly&&Math.abs((e.gy!=null?e.gy:this.G)-ly)>TS.w))continue;this.hitEnemy(e,this.rollDice(TS.dice)*(h.atk/h.base.atk)*(h.rods.length>1?2/3:1),h,{sure:1,magic:1,quiet:1});   /* 0.12.823 (Kyle): with 2 rods up each hits for 2/3 */}}
         this.fx.push({k:'tesla',x0:this.heroX(h),y0:(h.gy||this.G)-16-(h.leapH||0),x1:R.x,y1:R.gy-14,t:0,life:dt*1.5,raw:1,ball0:1});}
-      h.rods=h.rods.filter(R=>R.t<R.T&&R.x>-10);}
+      h.rods=h.rods.filter(R=>{const keep=R.t<R.T&&R.x>-10;if(!keep&&h.tesCh&&R.ci!=null&&h.tesCh[R.ci]>1e8)h.tesCh[R.ci]=Math.max(1,(TS.charge||15)-(h.t7r?h.t7r('u_tes2'):0));return keep;});}
     /* Hull_Slam dash and the knocked-back zombie */
     if(h.slam){const S=h.slam;S.t+=dt;const u=Math.min(1,S.t/S.T);const nx=S.x0+(S.x1-S.x0)*u;h.x+=nx-this.heroX(h);h.pauseT=Math.max(h.pauseT||0,.05);h.moving=false;if(this.rng()<dt*30)this.fx.push({k:'gwave',x:this.heroX(h)+S.dir*6,gy:h.gy||this.G,t:0,life:.35,raw:1,dir:S.dir});
       if(!S.hit){const e=this.enemies.find(e=>!e.dead&&!e.fly&&Math.abs(e.x-this.heroX(h))<10&&Math.sign(e.x-this.heroX(h)||S.dir)===S.dir&&Math.abs((e.gy!=null?e.gy:this.G)-(h.gy||this.G))<8);
@@ -4449,7 +4449,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         onLand:()=>{car.alarmT=0;car.alarmN=0;car.alarmed=false;this.fx.push({k:'ring',x:car.x,y:cg-10,r:R,t:0,c:'#49c8ff'});this.ev('zap',{});for(const e of this.enemies){if(e.dead||Math.abs(e.x-car.x)>R)continue;this.fx.push({k:'tesla',x0:car.x,y0:cg-12,x1:e.x,y1:(e.gy!=null?e.gy:this.G)-10,t:0,life:.25,raw:1});this.hitEnemy(e,this.rollDice(S.dice)*(1+.1*r('u_emp1'))*(h.atk/h.base.atk),h,{sure:1,magic:1});if(!e.dead&&!e.boss)e.stun=Math.max(e.stun||0,S.stun+.5*r('u_emp2'));}}});
       this.text(hx,gy-56,'EMP STRIKE!','#49c8ff');this.r7Stack(h);return true;}
     if(k==='r7_tesla'){const S=ROBOT_SKILL.tesla,mx=r('u_tes1')>=5?2:1;if(!h.tesCh||h.tesCh.length!==mx)h.tesCh=new Array(mx).fill(0);const ci=h.tesCh.findIndex(v=>v<=0);if(ci<0||(h.rods||[]).length>=mx){return false;}const ahead=E.filter(e=>!e.fly&&Math.abs(e.x-hx)<=S.range&&e.x>8);if(check)return ahead.length>=2;
-      const far=ahead.sort((a,b)=>Math.abs(b.x-hx)-Math.abs(a.x-hx))[0];const x=Math.max(8,Math.min(this.W-6,far.x+Math.sign(far.x-hx||1)*8));(h.rods=h.rods||[]).push({x,gy:far.gy!=null?far.gy:this.G,t:0,T:S.dur+r('u_tes1'),k:0});h.tesCh[ci]=Math.max(1,(S.charge||25)-r('u_tes2'));   /* 0.12.824 (Kyle): each beacon charge has its own 25s recharge */
+      const far=ahead.sort((a,b)=>Math.abs(b.x-hx)-Math.abs(a.x-hx))[0];const x=Math.max(8,Math.min(this.W-6,far.x+Math.sign(far.x-hx||1)*8));(h.rods=h.rods||[]).push({x,gy:far.gy!=null?far.gy:this.G,t:0,T:S.dur+r('u_tes1'),k:0,ci});h.tesCh[ci]=1e9;   /* 0.12.825 (Kyle): the charge is spent while its rod stands; its 15s recharge starts when the rod is gone */
       this.text(hx,gy-56,'TESLA BEACON','#9ad8ff');this.ev('zap',{});this.r7Stack(h);return true;}
     if(k==='r7_hullslam'){const S=ROBOT_SKILL.hullslam;const dist=S.dist+25/3*r('u_hul2');const dir=h.face||1;const T=E.find(e=>!e.fly&&(e.x-hx)*dir>4&&(e.x-hx)*dir<dist+6&&Math.abs((e.gy!=null?e.gy:this.G)-gy)<8);if(check)return !!T&&!h.slam;
       const vit=(heroStats('robot',this.slot&&this.slot.heroes.robot,null).tot||{}).VIT||12;h.slam={t:0,T:S.T,x0:hx,x1:Math.max(6,Math.min(this.W-6,hx+dir*dist)),dir,dmg:vit*(S.vit+.1*r('u_hul1'))*(h.atk/h.base.atk),kb:S.kb+25/3*r('u_hul2'),stun:r('u_hul1')>=5?2:S.stun};
@@ -8526,7 +8526,7 @@ function t7Txt(k,id,cur){const D=TREE7[k];const n=t7Node(k,id);if(!n)return '';c
   u_emp1:()=>`EMP_Strike's zaps hit ${s(10,'%')} harder.`+F('EMP_Strike\'s zap reaches 25% further.'),
   u_emp2:()=>`EMP_Strike stuns ${treeSer(.5,x=>'+'+x+'s',R)} longer.`,
   u_tes1:()=>`Tesla rods last +${s(1,'s')} longer (base 8s).`+F('A 2nd beacon charge: he can put 2 rods up, 5s apart (each one hits for 2/3 while both are up).'),
-  u_tes2:()=>`Each beacon charge comes back ${s(1,'s')} sooner (base 25s).`,
+  u_tes2:()=>`Each beacon charge comes back ${s(1,'s')} sooner (base 15s after its rod ends).`,
   u_smk1:()=>`Smoke_Screen is ${s(10,'%')} wider.`+F('The smoke hangs 3s longer.'),
   u_smk2:()=>`Zombies in the smoke choke for ${s(1)} damage a second.`,
   u_hul1:()=>`Hull_Slam hits for +${s(10,'%')} more of his Vitality (base 50%).`+F('Both stuns from Hull_Slam last 2s.'),
