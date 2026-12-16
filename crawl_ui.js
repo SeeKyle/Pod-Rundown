@@ -1729,7 +1729,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.797</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.798</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -2409,13 +2409,13 @@ function showTree7(k,L,ov){tree6Css();const D=TREE7[k];let sel=null;ov.style.bac
     {const u=(L.ab6||{})[D.ult.at];h+=`<div class="t7stem" style="left:${X(D.ult.at)};top:${Y(0)}px;height:${rowH*4}px"></div>`;ups(u,D.ult.at,[0,1,3,4]);h+=`<div class="t7n" style="left:${X(D.ult.at)};top:${Y(2)}px"><div class="tt mod ult ${u?'set':''} ${m>=D.ult.at?'':'lockm'}" data-ult="1" title="Ultimate">${u?SKN(u).icon:m>=D.ult.at?'ULT':'🔒'}</div></div><div class="t7lab" style="left:${X(D.ult.at)};top:${Y(2)+rowH*.5}px">${u?esc(SKN(u).name.replace(/_/g,' ')):'ultimate'}</div>`;}
     /* chains: a line between linked talents */
     let lines='';for(const t of D.talents){if(!t[5])continue;const a=D.talents.find(q=>q[0]===t[5]);const ra=D.talents.filter(q=>q[1]===a[1]).indexOf(a),rb=D.talents.filter(q=>q[1]===t[1]).indexOf(t);const on=(tr[a[0]]||0)>0;
-      lines+=`<line x1="${T7_TIERS[a[1]]/T7_BAR*100}%" y1="${Y(ra)}" x2="${T7_TIERS[t[1]]/T7_BAR*100}%" y2="${Y(rb)}" stroke="${on?'#e8b850':'#6b5438'}" stroke-width="3"/>`;}
+      lines+=`<line x1="${T7_TIERS[a[1]]/T7_BAR*100}%" y1="${Y(ra)}" x2="${T7_TIERS[t[1]]/T7_BAR*100}%" y2="${Y(rb)}" stroke="${t[9]&&t[9].xor?(on?'#ffb347':'#8a5a2a'):(on?'#e8b850':'#6b5438')}" stroke-width="3"${t[9]&&t[9].xor?' stroke-dasharray="6 4"':''}/>`;}
     const N=sel&&t7Node(k,sel);let info=`<div class="cc-sub" style="font-size:11.5px;text-align:center;padding:4px">Tap a talent or socket to read it.</div>`;
-    if(N){const rk=tr[N.id]||0,why=rk>=N.max?'':treeCanWhy(k,L,N.id),cr=treeCanRemove(k,L,N.id);const req=N.req&&t7Node(k,N.req);
+    if(N){const rk=tr[N.id]||0,why=rk>=N.max?'':treeCanWhy(k,L,N.id),cr=treeCanRemove(k,L,N.id);const req=N.req&&t7Node(k,N.req);const xo=N.xor&&t7Node(k,N.xor);
       info=`<div style="display:flex;gap:10px;align-items:flex-start"><div style="font-size:30px;line-height:1">${N.icon}</div><div style="flex:1;min-width:0">
         <div style="font-weight:800;color:#e8dff5">${esc(N.name.replace(/_/g,' '))} <span style="font:700 11px monospace;color:#9d8fb0">Rank ${rk}/${N.max}</span> <span class="cc-sub" style="font-size:10.5px">${N.up?SKN(N.up).name.replace(/_/g,' ')+' upgrade':'Tier '+(N.tier+1)}</span></div>
         <div style="font-size:12.5px;line-height:1.4;margin-top:2px">${treeHL(t7Txt(k,N.id,rk||1))}</div>
-        ${req?`<div style="font-size:11px;color:#c9b8e0;margin-top:3px">➜ Needs: ${req.icon} ${esc(req.name.replace(/_/g,' '))} ${(tr[req.id]||0)?'✓':'(1 point)'}</div>`:''}
+        ${req?`<div style="font-size:11px;color:#c9b8e0;margin-top:3px">➜ Needs: ${req.icon} ${esc(req.name.replace(/_/g,' '))} ${(tr[req.id]||0)?'✓':'(1 point)'}</div>`:''}${xo?`<div style="font-size:11px;color:#ffb347;margin-top:3px">⑂ Fork: pick this or ${xo.icon} ${esc(xo.name.replace(/_/g,' '))}, not both.</div>`:''}
         ${why?`<div style="font-size:11px;color:#ff9ab8;margin-top:3px">⚠ ${esc(why)}</div>`:''}</div>
         <div style="display:flex;flex-direction:column;gap:4px"><button class="cc-btn go" data-add ${rk<N.max&&!why?'':'disabled'} style="min-width:46px;font-size:16px">+</button><button class="cc-btn" data-rm ${cr?'':'disabled'} style="min-width:46px;font-size:16px">−</button></div></div>`;}
     const sx=(ov.querySelector('.t6sc')||{}).scrollLeft||0;
