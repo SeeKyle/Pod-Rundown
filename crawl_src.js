@@ -1520,7 +1520,7 @@ const CHAR={
 };
 /* 0.12.390 (Kyle): +1 damage on every hero's basic ranged and melee attack, +2 on the much slower ones (2s or more between attacks).
    Stacks with gear/talent flat bonuses. */
-for(const k in CHAR){const C=CHAR[k],add=A_=>(A_.every||1)>=2&&!(k==='teeg'&&A_===C.ranged)?2:1;   /* Tee's pistol fires 3 bullets an attack, so +1 a bullet */if(C.ranged&&!C.ranged.keepFlat)C.ranged.flat=(C.ranged.flat||0)+add(C.ranged);if(C.melee)C.melee.flat=(C.melee.flat||0)+add(C.melee);}
+if(0)for(const k in CHAR){const C=CHAR[k],add=A_=>(A_.every||1)>=2&&!(k==='teeg'&&A_===C.ranged)?2:1;   /* Tee's pistol fires 3 bullets an attack, so +1 a bullet */if(C.ranged&&!C.ranged.keepFlat)C.ranged.flat=(C.ranged.flat||0)+add(C.ranged);if(C.melee)C.melee.flat=(C.melee.flat||0)+add(C.melee);}
 
 // ---- 0.12.580 Player Inspirations (Kyle): one inspiration per PLAYER instead of one per deck (there were 38 decks and growing).
 //   Each player gives a bigger bundle themed on how they play across all their decks. Two heroes in the same party can't share one.
@@ -2865,7 +2865,11 @@ function planKeep(g,u,oldP,newP){const P=oldP||u.lockedPlan;if(!P||!(u.planLock>
   const MD={seekyle:[3,10],edward:[3,10],jp:[3,10],druid:[3,8],alchemist:[3,6],cultist:[3,6],
   teeg:[3,4],knight:[3,4],cheez:[3,4],soldier:[3,4],flannel:[3,4],chibi:[3,4],archer:[3,4],falconer:[3,4],gambler:[3,4],painter:[3,4],lumberjack:[3,4],bub:[3,4],broodbot:[3,4],eng:[3,4]};
   for(const k in RD)if(CHAR[k]&&CHAR[k].ranged&&CHAR[k].ranged.dice)CHAR[k].ranged.dice=RD[k].slice();
-  for(const k in MD)if(CHAR[k]&&CHAR[k].melee&&CHAR[k].melee.dice&&!CHAR[k].melee.flame)CHAR[k].melee.dice=MD[k].slice();}
+  for(const k in MD)if(CHAR[k]&&CHAR[k].melee&&CHAR[k].melee.dice&&!CHAR[k].melee.flame)CHAR[k].melee.dice=MD[k].slice();
+  /* 0.12.793 (Kyle): no flat bonus on any hero's basic attack; damage is the dice plus his stat bonus (and talents/gear) */
+  for(const k of new Set(Object.keys(RD).concat(Object.keys(MD)))){const C=CHAR[k];if(C.melee)C.melee.flat=0;if(C.ranged)C.ranged.flat=0;}
+  /* Warhound (Kyle): one step weaker than his rate would give, since both attacks hit many times: flamethrower 2d4 a spray, lazer 3d10 a tick */
+  {const W=CHAR.robot;if(W){if(W.melee){W.melee.dice=[2,4];W.melee.flat=0;}const L=W.ranged&&W.ranged.lazer;if(L){L.dice=[3,10];L.flat=0;L.diceS=[3,10];L.flatS=1;}if(W.ranged)W.ranged.flat=0;}}}
 class Game{
   constructor(opt){
     this.W=opt.W||CFG.W;this.H=CFG.H;this.G=CFG.GROUND;
@@ -2981,7 +2985,7 @@ class Game{
         h.ailRes=Math.max(0,Math.min(.4,.03*T3('SPI')));h.ailShort=0;h.healOut=1+.015*T('SPI');h.revSpi=Math.max(0,.015*T('SPI'));h.revSpd=1;
         h.luck+=2.5*d(5);
         {const ELa=((h.base.char&&h.base.char.abilities)||[]).find(a=>a.id==='elite');if(ELa){if(ELa.ownAcc)h.acc+=ELa.ownAcc;if(ELa.critBleed)h.critBleedR=1;}}   /* 0.12.791 Elite_Hunters */
-        {const DG=heroDmgG(h.key);const BO={};STATS6.forEach((n,i)=>BO[n]=B[i]);h.fl6={melee:statFlat(BO,DG.m,false)+d3('STR'),ranged:(DG.rM?statFlat(BO,DG.r,true)+d3('INT'):statFlat(BO,DG.r,false)+d3('DEX')+((h.base.char.ranged&&h.base.char.ranged.dex2)?T3('DEX'):0)),abil:statFlat(BO,DG.a,false)+d3('STR'),magic:statFlat(BO,DG.dt==='m'?DG.a:'C',true)+d3('INT')};}h.abMagic=heroDmgG(h.key).dt==='m';}
+        h.fl6={melee:T3('STR'),ranged:(heroDmgG(h.key).rM?T3('INT'):T3('DEX')+((h.base.char.ranged&&h.base.char.ranged.dex2)?T3('DEX'):0)),abil:T3('STR'),magic:T3('INT')};h.abMagic=heroDmgG(h.key).dt==='m';}   /* 0.12.793 (Kyle): stat damage is just +1 per 3 of the stat, no hidden base */
       else if(h.pet&&!(h.kbRes>0))h.kbRes=Math.min(.95,KB_PER_VIT*statEff((h.base&&h.base.stamina)||5));   /* pets: knockback resist from their own toughness */
       if(h.hp!=null)h.hp=Math.min(h.max,pct*h.max);}
   }
@@ -4366,7 +4370,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     this.fx.push({k:'flame',x:x0,gy,dir,len:FL.len,w0:FL.w0,w1:FL.w1,t:0,life:FL.dur,raw:1,src:h});this.ev('whoosh',{});
     const RL=FL.len*1.2;const inCone=(x,y)=>{const d=(x-x0)*dir;if(d<-2||d>RL)return false;return Math.abs(y-gy)<=FL.w0+(FL.w1-FL.w0)*Math.max(0,d)/RL;};   /* 0.12.456 (Kyle): the hit area reaches as far as the drawn burst */
     for(const e of this.enemies){if(e.dead||e.fly)continue;const ey=e.gy!=null?e.gy:this.G;if(!(inCone(e.x,ey)||(e.boss&&Math.abs(e.x-x0)<FL.len+e.w&&Math.sign(e.x-x0)===dir)))continue;
-      const d1=this.hitEnemy(e,this.rollDice([1,4])*mul,h,{sure:1,quiet:1})||0,d2=e.dead?0:(this.hitEnemy(e,this.rollDice([1,4])*mul,h,{sure:1,fire:1,quiet:1})||0);if(!e.dead){const tot=2*(d1+d2),T=10;e.fb={T,tick:0,src:h,mul:1,per:tot/(T/.25)};}}   /* 0.12.456 (Kyle): 1d4 + 1d4 fire (both can crit), then a burn worth twice that over 10s */
+      const d1=this.hitEnemy(e,this.rollDice((h.base&&h.base.char&&h.base.char.melee&&h.base.char.melee.flame&&h.base.char.melee.dice)||[1,4])*mul,h,{sure:1,quiet:1})||0,d2=e.dead?0:(this.hitEnemy(e,this.rollDice([1,4])*mul,h,{sure:1,fire:1,quiet:1})||0);if(!e.dead){const tot=2*(d1+d2),T=10;e.fb={T,tick:0,src:h,mul:1,per:tot/(T/.25)};}}   /* 0.12.456 (Kyle): 1d4 + 1d4 fire (both can crit), then a burn worth twice that over 10s */
     if(this.hardcore)for(const o of this.alive()){if(o===h||o.pet&&o.owner===h)continue;if(inCone(this.heroX(o),o.gy||this.G)){this.hurtHero(o,this.rollDice([2,4]),null);const S=this.st8(h);S.ff=(S.ff||0)+1;}}}
   dropLost(){const off=x=>x==null||x<14||x>this.W+8;
     for(const h of this.alive()){let lost=false;const S=h.search,D=h.defuse,P=h.plan;

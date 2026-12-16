@@ -1726,7 +1726,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.792</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.793</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -1882,9 +1882,9 @@ function stat6Chips(k,L){const SS=heroStats(k,L,null),B=SS.base,T6=SS.tot,C=CHAR
     LCK:`${r1((C.luck||0)+2.5*(T6.LCK-BI.LCK))} Luck`};
   if(L&&L._sheet){const r1b=x=>Math.round(x*10)/10;return STAT_ORD.map(n=>{const up=r1b((T6[n]||0)-BI[n]);return `<div class="cs-row"><div class="cs-st"><b>${esc(STAT_NAME6[n])}</b><span class="cs-v">${BI[n]}${up?` <span class="cs-up">(+${up})</span>`:''}</span></div><div class="cs-tip">${statTipH(n)}</div><div class="cs-now"><b>Gives him:</b> ${esc(W[n])}</div></div>`;}).join('');}   /* 0.12.783 Character sheet */
   return `<div class="cc-chips" style="margin-top:4px">${STAT_ORD.map(n=>`<span class="cc-chip" style="cursor:help;border-color:#c890ff" data-tiph="${esc('<div class="tt-h">'+STAT_NAME6[n]+' '+r1(T6[n])+' (started at '+BI[n]+', +'+r1(T6[n]-BI[n])+' from mastery, modules and gear)</div><div class="tt-b">'+esc(STAT6_TIP[n])+'</div><div class="tt-b"><b>Right now:</b> '+esc(W[n])+'</div>')}"><b>${SL(n)}</b> ${r1(T6[n])}</span>`).join('')}</div>`;}
-function stat6Row(k){if(!STAT_BASE[k])return '';const B=heroStats(k,null,null).base;const D=heroDmgG(k);const C=CHAR[k]||{};const S={};STATS6.forEach((n,i)=>S[n]=B[i]);
-  const g=[];if(C.melee)g.push(`🗡️ swing +${statFlat(S,D.m,false)}`);if(C.ranged)g.push(`🏹 shot +${statFlat(S,D.r,D.rM)}${D.rM?' (magic)':''}`);g.push(`✨ abilities +${statFlat(S,D.a,D.dt==='m')} (${D.dt==='m'?'magic':'physical'})`);
-  return `<div class="cc-st6">${STAT_ORD.map(n=>`<span title="${esc(STAT6_TIP[n])}"><b>${SL(n)}</b> ${S[n]}</span>`).join('')}</div><div class="cc-grd" title="Each attack rolls its dice, then adds his starting damage bonus shown here. On top of that: +1 for every 3 Strength (melee physical), Dexterity (ranged physical) or Wisdom (magic) he reaches, counted off his total (12 to 15 is the next +1).">${g.join(' · ')}</div>`;}
+function stat6Row(k){if(!STAT_BASE[k])return '';const B=heroStats(k,null,null).base;const D=heroDmgG(k);const C=CHAR[k]||{};const S={};STATS6.forEach((n,i)=>S[n]=B[i]);const f3=n=>Math.floor(S[n]/3);
+  const g=[];if(C.melee)g.push(`🗡️ swing +${f3('STR')}`);if(C.ranged)g.push(`🏹 shot +${D.rM?f3('INT'):f3('DEX')}`);
+  return `<div class="cc-st6">${STAT_ORD.map(n=>`<span title="${esc(STAT6_TIP[n])}"><b>${SL(n)}</b> ${S[n]}</span>`).join('')}</div><div class="cc-grd" title="Each attack rolls its dice, then adds +1 for every 3 points of its stat: Strength for swings, Dexterity for shots (Wisdom for magic).">${g.join(' · ')}</div>`;}
 const ROLE={melee:'Melee',ranged:'Ranged',caster:'Caster',duo:'Duo',gunner:'Rifle + Melee',blade:'Sword'};
 /* 0.12.170 (Kyle): a save keeps one team for good. The party is picked once, when the save is made; later runs restart with that same team. */
 function restartSameTeam(s,team){for(const k of team){const H=s.heroes[k];if(H){H.lvl=1;H.xp=0;H.pts={};H.tal=[];H.offer=null;H.tree={};H.treeV=5;H.tk=k;}}const wasU=!!(s.run&&s.run.uncensored);s.run=newRun(team,s);const M=s.lastModes||{};s.run.hardcore=!!M.hardcore;s.run.dnd=!!M.dnd;s.run.uncensored=wasU;if(s.run.dnd)s.run.rolls=rollPersonas(team);s.runs++;persist();showCamp();}
@@ -2050,12 +2050,14 @@ function sheetCombat(k,L,h){
   line('🧱','Knockback, stagger and slows on you',q=>1-(q.endRes||0),1,q=>[[SN(q,'END'),-(q.endRes||0)]],pc);
   const MC=q=>(q.base&&q.base.char)||C;
   if(C.melee&&!C.melee.flame){const M0=C0.melee||C.melee;
-    line('🗡️','Swing '+dc(C.melee.dice),q=>(MC(q).melee.flat||0)+((q.fl6&&q.fl6.melee)||0),(M0.flat||0)+statFlat(BO,DG.m,false)-T3b('STR'),q=>[[SN(q,'STR'),TT3(q,'STR')]],x=>Math.round(x));
+    line('🗡️','Swing '+dc(C.melee.dice),q=>(MC(q).melee.flat||0)+((q.fl6&&q.fl6.melee)||0),(M0.flat||0),q=>[[SN(q,'STR'),TT3(q,'STR')]],x=>Math.round(x));
+    {const D=C.melee.dice,b=(C.melee.flat||0)+((h.fl6&&h.fl6.melee)||0);plain('🎲','Swing damage',`${D[0]+b}-${D[0]*D[1]+b}`);}
     line('⏱️','Swings every',q=>MC(q).melee.every/(q.meleeSpd||1),M0.every||C.melee.every,q=>[],x=>r2(x)+'s');
     line('📏','Swing reach',q=>MC(q).melee.reach||0,M0.reach||0,null,x=>Math.round(x));}
   else{plain('🗡️','Swing',C.melee&&C.melee.flame?'flamethrower':na);plain('⏱️','Swings every',na);plain('📏','Swing reach',na);}
   if(C.ranged&&C.ranged.dice){const R0=C0.ranged||C.ranged,mg=h.abMagic&&DG.rM;
-    line('🏹','Shot '+(C.ranged.pellets>1?C.ranged.pellets+'× ':'')+dc(C.ranged.dice),q=>(MC(q).ranged.flat||0)+((q.fl6&&(mg?q.fl6.magic:q.fl6.ranged))||0),(R0.flat||0)+statFlat(BO,DG.r,DG.rM)-(mg?T3b('INT'):T3b('DEX')),q=>[[mg?SN(q,'INT'):SN(q,'DEX'),mg?TT3(q,'INT'):TT3(q,'DEX')]],x=>Math.round(x));
+    line('🏹','Shot '+(C.ranged.pellets>1?C.ranged.pellets+'× ':'')+dc(C.ranged.dice),q=>(MC(q).ranged.flat||0)+((q.fl6&&(mg?q.fl6.magic:q.fl6.ranged))||0),(R0.flat||0),q=>[[mg?SN(q,'INT'):SN(q,'DEX'),mg?TT3(q,'INT'):TT3(q,'DEX')*((MC(q).ranged&&MC(q).ranged.dex2)?2:1)]],x=>Math.round(x));
+    {const D=C.ranged.dice,b=(C.ranged.flat||0)+((h.fl6&&(mg?h.fl6.magic:h.fl6.ranged))||0);plain('🎲','Shot damage',`${D[0]+b}-${D[0]*D[1]+b}`+(C.ranged.pellets>1?` ×${C.ranged.pellets}`:''));}
     if(C.ranged.every)line('⏱️','Shoots every',q=>MC(q).ranged.every/(q.rangedSpd||1),R0.every||C.ranged.every,q=>[],x=>r2(x)+'s');else plain('⏱️','Shoots every',C.ranged.reload?'see reload':na);
     if(C.ranged.clip)line('🔋','Magazine',q=>MC(q).ranged.clip||0,R0.clip||0,null,x=>Math.round(x)+' shots');
     if(C.ranged.reload)line('🔄','Reload',q=>MC(q).ranged.reload/(q.rangedSpd||1),R0.reload||C.ranged.reload,q=>[],x=>r2(x)+'s');else plain('🔄','Reload',na);
