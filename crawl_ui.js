@@ -1773,7 +1773,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.834</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.835</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -2152,7 +2152,7 @@ function sheetCombat(k,L,h){
   line('💥','<span class="cs-ico" data-ico="Magic">✨</span> crit damage',q=>(q.critMul||1.75)+(q.mCritMul||0),cm0,q=>[[SN(q,'INT'),q.mCritMul||0]],x=>'x'+r2(x));
   line('🏃','Move speed',q=>q.mvMul||1,1-.005*Tb('DEX'),q=>[[SN(q,'DEX'),.005*TT(q,'DEX')]],pc);
   line('⚡','Max energy',q=>q.enMaxB||100,100-3*Tb('INT'),q=>[[SN(q,'INT'),3*TT(q,'INT')]],x=>Math.round(x));
-  line('🔋','Energy a second',q=>q.enRegenB||4.85,4.85-.035*Tb('FOC')-.05*Tb('SPI'),q=>[[SN(q,'FOC'),.035*TT(q,'FOC')],[SN(q,'SPI'),.05*TT(q,'SPI')]],r2);
+  line('🔋','Energy a second',q=>q.enRegenB||2.5,2.5-.035*Tb('FOC')-.05*Tb('SPI'),q=>[[SN(q,'FOC'),.035*TT(q,'FOC')],[SN(q,'SPI'),.05*TT(q,'SPI')]],r2);
   line('⏳','Cooldowns shorter',q=>q.cdr||0,0,q=>[[SN(q,'FOC'),.005*TT(q,'FOC')]],pc);
   line('💚','Healing received',q=>q.healIn||1,1,q=>[[SN(q,'VIT'),.0075*TT(q,'VIT')]],pc);
   line('🤝','Healing given',q=>q.healOut||1,1,q=>[[SN(q,'SPI'),.015*TT(q,'SPI')]],pc);
