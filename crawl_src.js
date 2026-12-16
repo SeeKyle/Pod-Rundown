@@ -151,7 +151,7 @@ const ORDER={melee:0,blade:.5,duo:1,gunner:1.5,ranged:2,caster:3};
 const T7_TIERS=[0,5,10,15,20,25,30],T7_BAR=35,T7_STAT=[5,15,20,30,35],T7_STATV=5;   /* 0.12.799 (Kyle): mastery bar to 35, a 7th talent tier at 30 and one more +5 stat; the ultimate moves to 35 so it stays last */
 const ROBOT_SKILL={
   emp:{id:'emp',name:'EMP_Strike',icon:'⚡',en:40,cd:35,r:100,dice:[3,6],stun:1},
-  tesla:{id:'tesla',name:'Tesla_Beacon',icon:'🗼',en:25,cd:50,range:167,dur:7,every:.5,dice:[2,4],w:6},
+  tesla:{id:'tesla',name:'Tesla_Beacon',icon:'🗼',en:25,cd:5,range:167,dur:8,every:1.5,dice:[2,4],w:6},
   smoke:{id:'smoke',name:'Smoke_Screen',icon:'🌫️'},
   hullslam:{id:'hullslam',name:'Hull_Slam',icon:'💥',en:50,cd:25,dist:25,T:.5,vit:.5,kb:25,stun:1,dice2:[2,4]},
   drone:{id:'drone',name:'Battle_Drone',icon:'🛸',passive:1},
@@ -1695,7 +1695,7 @@ const ABIL_DESC={
   surge:'Arc_Surge · 55 energy · 40s · 15s. Overcharges the Targeted Lazer into a thick, blood-red beam: 3d6+1 to each zombie it sweeps over, a 25 px blast at the tip that sweeps 210 px instead of 150, every lazer hit sets them on fire, and the lazer recharges 25% faster. He leans 3 toward Shooter while it lasts.',
   flamer:'Flamethrower (his close-range attack) · he pours fire for as long as he likes: 3d3 to everything in the cone every 3.6s, burning 25 fuel a second from a 100-fuel canister (the blue-grey bar under his energy). Empty, it takes 7s to reload. Every 2% attack speed makes it tick 1% faster.',
   emp:'EMP_Strike · 40 energy · 35s. Fires a blue EMP missile high over the fight onto a car. The car\'s alarm dies, and lightning jumps from it to every zombie within 300 px: 3d6 each and a 1s stun.',
-  tesla:'Tesla_Beacon · 25 energy · 50s. Shoots a lightning rod up to 500 px out. For 7s a crackling beam runs from him to the rod: 2d4 to everything in it every 0.5s.',
+  tesla:'Tesla_Beacon · 25 energy · 5s. Shoots a lightning rod up to 500 px out. For 8s a crackling beam runs from him to the rod: 2d4 to everything in it every 1.5s. One rod at a time (Long-Life_Rods full points: two, each hitting for 2/3 while both are up).',
   hullslam:'Hull_Slam · 50 energy · 25s. Dashes up to 75 px behind a green energy wave and rams the first zombie for half his Vitality. It flies back 75 px; if it hits another zombie or an obstacle on the way, both are stunned 1s and take 2d4.',
   drone:'Battle_Drone (passive) · a drone hovers just over and behind him all stage and fires like the Engineer\'s turrets. It can\'t be hit, and keeps fighting over his body if he goes down.',
   medbay:'Medical_Bay_Upgrade · 35 energy · 20s. He injects a hurt ally (not a machine) with a serum: 50% of their max life healed over 10s, 20% less damage taken, and 20% faster attacks and movement. While this is picked he also counts as a Medic for team roles.',
@@ -4376,7 +4376,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     for(const e of this.enemies){if(e.dead||!(e.beT>0)||e.beSrc!==h)continue;e.beT-=dt;e.beK=(e.beK||0)+dt;if(e.beK>=.5){e.beK-=.5;this.hitEnemy(e,e.max*.015,h,{sure:1,raw:1,quiet:1,dot:1,fire:1});}}
     /* Tesla rods */
     if(h.rods&&h.rods.length){const sc=this.scroll||0,TS=ROBOT_SKILL.tesla;for(const R of h.rods){R.t+=dt;R.x-=sc*dt;R.k+=dt;if(R.k>=TS.every){R.k-=TS.every;const hx=this.heroX(h),lo=Math.min(hx,R.x),hi=Math.max(hx,R.x),hy=h.gy||this.G;
-        for(const e of this.enemies){if(e.dead)continue;const u=(e.x-hx)/((R.x-hx)||1),ly=hy+(R.gy-hy)*Math.max(0,Math.min(1,u));if(e.x<lo-3||e.x>hi+3||(!e.fly&&Math.abs((e.gy!=null?e.gy:this.G)-ly)>TS.w))continue;this.hitEnemy(e,this.rollDice(TS.dice)*(h.atk/h.base.atk),h,{sure:1,magic:1,quiet:1});}}
+        for(const e of this.enemies){if(e.dead)continue;const u=(e.x-hx)/((R.x-hx)||1),ly=hy+(R.gy-hy)*Math.max(0,Math.min(1,u));if(e.x<lo-3||e.x>hi+3||(!e.fly&&Math.abs((e.gy!=null?e.gy:this.G)-ly)>TS.w))continue;this.hitEnemy(e,this.rollDice(TS.dice)*(h.atk/h.base.atk)*(h.rods.length>1?2/3:1),h,{sure:1,magic:1,quiet:1});   /* 0.12.823 (Kyle): with 2 rods up each hits for 2/3 */}}
         this.fx.push({k:'tesla',x0:this.heroX(h),y0:(h.gy||this.G)-16-(h.leapH||0),x1:R.x,y1:R.gy-14,t:0,life:dt*1.5,raw:1,ball0:1});}
       h.rods=h.rods.filter(R=>R.t<R.T&&R.x>-10);}
     /* Hull_Slam dash and the knocked-back zombie */
@@ -8524,8 +8524,8 @@ function t7Txt(k,id,cur){const D=TREE7[k];const n=t7Node(k,id);if(!n)return '';c
   w18:()=>`Superior_Hull: each active ability he uses, and each time a passive kicks in, gives a stack of Enhanced_Armor (+2 armor a stack for 10s; a new stack refreshes the timer). Up to ${s(2)} stacks.`+F('Nano-Tech_Repair_Bots give 2 stacks instead of 1.'),
   u_emp1:()=>`EMP_Strike's zaps hit ${s(10,'%')} harder.`+F('EMP_Strike\'s zap reaches 25% further.'),
   u_emp2:()=>`EMP_Strike stuns ${treeSer(.5,x=>'+'+x+'s',R)} longer.`,
-  u_tes1:()=>`Tesla rods last +${s(1,'s')} longer (base 7s).`+F('He can keep 2 rods up at once.'),
-  u_tes2:()=>`Tesla_Beacon's cooldown is ${s(1,'s')} shorter (base 10s).`,
+  u_tes1:()=>`Tesla rods last +${s(1,'s')} longer (base 8s).`+F('He can keep 2 rods up at once (each one hits for 2/3 while both are up).'),
+  u_tes2:()=>`Tesla_Beacon's cooldown is ${treeSer(.5,x=>x+'s',R)} shorter (base 5s).`,
   u_smk1:()=>`Smoke_Screen is ${s(10,'%')} wider.`+F('The smoke hangs 3s longer.'),
   u_smk2:()=>`Zombies in the smoke choke for ${s(1)} damage a second.`,
   u_hul1:()=>`Hull_Slam hits for +${s(10,'%')} more of his Vitality (base 50%).`+F('Both stuns from Hull_Slam last 2s.'),
@@ -8564,7 +8564,7 @@ function t7Recalc(g,h,H,m){const tr=Object.assign({},H.tree||{});h.t7=tr;h.t7r=i
     h.ults=(h.ults||[]).filter(u=>!(u.o&&u.o.sk7));const kit=t7Kit(h.key,H);for(const id of kit){if(!SK7[id])continue;const S=SK7[id],P=sk7P(h,id);h.ults.push({name:S.name,cd:P.cd,en:S.ult?0:P.en,ult:S.ult?1:0,o:{custom:'sk7_'+id,cd:P.cd,sk7:1}});}}   /* 0.12.694 generic tree-7 heroes */
   if(h.key==='robot'){const r=h.t7r;if(r('w22'))m.move=(m.move||0)+12*r('w22');
     h.ults=(h.ults||[]).filter(u=>!(u.o&&u.o.r7));const kit=t7Kit('robot',H);
-    for(const id of ['emp','tesla','hullslam','medbay','aerial','overdrive'])if(kit.has(id)){const S=ROBOT_SKILL[id];let cd=S.cd;if(id==='tesla')cd-=r('u_tes2');if(id==='aerial')cd*=1-.05*r('u_aer4');if(id==='overdrive')cd*=1-.1*r('u_ovd4');
+    for(const id of ['emp','tesla','hullslam','medbay','aerial','overdrive'])if(kit.has(id)){const S=ROBOT_SKILL[id];let cd=S.cd;if(id==='tesla')cd-=.5*r('u_tes2');if(id==='aerial')cd*=1-.05*r('u_aer4');if(id==='overdrive')cd*=1-.1*r('u_ovd4');
       h.ults.push({name:S.name,cd,en:S.ult?0:S.en,ult:S.ult?1:0,o:{custom:id==='aerial'?'aerial':'r7_'+id,cd,r7:1}});}
     h.drone7=kit.has('drone');}}
 
