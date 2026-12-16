@@ -58,7 +58,7 @@ const CFG={
               leap:{basic:1,swing:1,minD:34,range:150,dur:1.05,past:18,every:3.4,wide:1,wide2:1.15,arc:46}},
     // 0.12.206 (Kyle) Giant_Bat: a big flier (bigger than a real bat next to a person). It circles above a hero with a small up/down bob
     //   (no dodge chance: shots simply have to connect with it), then swoops down and strikes for 1d3 and climbs back up. From stage 2.
-    bat:{hitbox:0.82,dmgF:1,score:1,undead:0,hp:15,   /* 0.12.597 (Kyle): +20% (was 10) */   /* 0.12.339 (Kyle): 10 HP, come in threes */dmgDie:3,spd:34,atk:2.0,fly:1,reach:10,armorPts:1,kbRes:.2,name:'Giant_Bat',noLoot:0,
+    bat:{hitbox:0.82,dmgF:1,score:1,undead:0,hp:20,noHpAdd:1,   /* 0.12.840 (Kyle): a flat 20 life before stage scaling (no +25, no x0.75; they were 30) */   /* 0.12.597 (Kyle): +20% (was 10) */   /* 0.12.339 (Kyle): 10 HP, come in threes */dmgDie:3,spd:34,atk:2.0,fly:1,reach:10,armorPts:1,kbRes:.2,name:'Giant_Bat',noLoot:0,
               itemChance:.03,goldChance:.22,goldAmt:[3,7],xp:3,pts:14,cost:1.6,animAtk:.4,hitAt:.2},
     // Kyle's werewolf, the first fast enemy: zombie stats except 30 HP (0.12.3, was 40) and fast; hunts the back-line heroes first
     werewolf:{lungeBleed:[20,8],hitbox:0.8,dmgN:2,score:4,hp:70,   /* 0.12.597 (Kyle): +20% (was 55) */   /* 0.12.388 (Kyle) */ dmgDie:4,spd:54,atk:1.2,reach:17.3,   /* 0.12.201 (Kyle): faster, a little more reach */armorPts:9,   /* 0.12.65: a bit sturdier and meaner (was 30 HP, 1d6, 3 armor) */kbRes:.35,
@@ -77,7 +77,7 @@ const CFG={
               itemChance:.06,goldChance:.4,goldAmt:[4,9],stack:true,xp:6,pts:35,cost:3.5,animAtk:.9,hitAt:.45,skins:['bloater']},
     /* 0.12.839 (Kyle) Mind_Worm: a small purple gut parasite the Bloater throws on the ground. 15 life (Alpha's: 20; Alpha and Promoted worms crawl faster).
        It crawls to the nearest hero; within 30 px it hops on and takes over his body for 3s (Mind Resist can shake it off). Tiny and hard to hit: 10% of shots land at 25 accuracy. */
-    worm:{score:1,scale:1,aimScale:1,hp:15,dmgDie:1,spd:10,atk:9,reach:6,armorPts:0,kbRes:0,name:'Mind_Worm',fps:8,itemChance:0,goldChance:0,goldAmt:[1,1],xp:1,pts:5,cost:0,animAtk:.3,hitAt:.15,corpseLife:.5,noLoot:1},
+    worm:{score:1,scale:1,aimScale:1,hp:20,dmgDie:1,spd:10,atk:9,reach:6,armorPts:0,kbRes:0,name:'Mind_Worm',fps:8,itemChance:0,goldChance:0,goldAmt:[1,1],xp:1,pts:5,cost:0,animAtk:.3,hitAt:.15,corpseLife:.5,noLoot:1},
     /* 0.12.402 (Kyle) Hazmat_Zombie (art: a free hazmat-suit sheet, bloodied up). The only zombie immune to poison.
        NEEDLE: every 10-15s, IF another plain zombie is within 140 THEN he walks to it and sticks it; it flashes green for 1.75s and rises a 1-star Promoted (he moves on right away).
        CONTAINMENT BREACH: when he dies his suit splits: a green gas cloud (30 px) for 5s that hurts heroes standing in it. */
@@ -3092,7 +3092,7 @@ class Game{
      grows bigger and tougher, glows red and wears a name tag. 0.12.688 (Kyle): it promotes only once, no star rank-ups.
      IF it's still alive when the stage ends THEN it remembers you: it comes back in a later stage, one rank higher.
      Killing one pays out bonus gold and XP. */
-  nemesis(e,h){if(e.bossForm)return;   /* 0.12.304: an Alpha doesn't get promoted (it would balloon to 5x HP) */const run=this.run;run.nemeses=run.nemeses||[];const N=e.nem;if(N&&N.rank>=1){if(h&&h.key)N.kills.push(h.key);return;}   /* 0.12.688 (Kyle): promotes once */
+  nemesis(e,h){if(e.bossForm||e.type==='bat'||e.type==='worm')return;   /* 0.12.840 (Kyle): bats (and worms) can't be promoted */   /* 0.12.304: an Alpha doesn't get promoted (it would balloon to 5x HP) */const run=this.run;run.nemeses=run.nemeses||[];const N=e.nem;if(N&&N.rank>=1){if(h&&h.key)N.kills.push(h.key);return;}   /* 0.12.688 (Kyle): promotes once */
     if(!N){const F=['Rotgut','Gnasher','Mulch','Grimjaw','Stitches','Bonesaw','Sludge','Gristle','Moldy Mike','Chompers','Big Sheila','Toejam','Wormtooth','Hollowgut','Larry'],
         T=['the Hungry','Ankle-Biter','the Unkillable','Hero-Eater','the Persistent','of the Gutter','the Smelly','Kneecapper','the Patient','Two-Bites'];
       const used=new Set(run.nemeses.map(n=>n.name));let name;for(let i=0;i<20;i++){name=F[Math.floor(this.rng()*F.length)]+' '+T[Math.floor(this.rng()*T.length)];if(!used.has(name))break;}
@@ -3117,7 +3117,7 @@ class Game{
     const R=(this.run.nemeses||[]).find(n=>n.id===N.id);if(R){R.rank=N.rank;R.kills=N.kills.slice();R.stage=this.st.n;R.traits=(N.traits||[]).slice();R.col=N.col;R.size=N.size;}
     this.text(e.x,(e.gy||this.G)-48,N.name.toUpperCase()+(N.rank>1?' · RANK '+'I'.repeat(N.rank):' RISES'),'#ff4a3a');this.shake=Math.max(this.shake||0,.3);
     for(const o of this.alive())if(Math.random()<.5)Comms.bubble(this,o,Comms.pick(N.rank>1?['It\'s getting stronger!','Not HIM again!',N.name.split(' ')[0]+' is back for more!']:['That one\'s got a name now...','We\'ve made an enemy.','Watch out for that one!']));}
-  spawnNemesis(n){const e=this.spawnEnemy(n.type||'zombie',{x:this.W+12});e.nem={id:n.id,name:n.name,rank:0,kills:(n.kills||[]).slice(),traits:[]};const r=1;e.nem.col=n.col;e.nem.size=n.size;for(const t of (n.traits||[])){e.nem.traits.push(t);if(t==='bulwark'){e.armorPts=(e.armorPts||0)+8;e.nemKb=.7;}}
+  spawnNemesis(n){const e=this.spawnEnemy(n.type&&n.type!=='bat'&&n.type!=='worm'?n.type:'zombie',{x:this.W+12});e.nem={id:n.id,name:n.name,rank:0,kills:(n.kills||[]).slice(),traits:[]};const r=1;e.nem.col=n.col;e.nem.size=n.size;for(const t of (n.traits||[])){e.nem.traits.push(t);if(t==='bulwark'){e.armorPts=(e.armorPts||0)+8;e.nemKb=.7;}}
     for(let i=0;i<r;i++)this.nemRank(e,null);this.ev('nemesis',{name:n.name,rank:e.nem.rank,back:1});return e;}
   spawnBounty(q){const B=BOUNTY[q.tgt]||BOUNTY.rookery,d=q.d,N=bountySize(B,d),pack={qid:q.id,n:N};const col=QDIFF[d].c;
     for(let i=0;i<N;i++){const e=this.spawnEnemy(B.type,{x:this.W+20+i*16+this.rng()*8});const m=[1,1,1,2,2.5,3][d]*(B.hp||1);e.hp=e.max=Math.round(e.max*m);const dm=[1,1,1,1.2,1.35,1.5][d];e.dmg*=dm;e.dmgMul*=dm;e.armorPts=Math.round((e.armorPts||0)*(B.armor||1)*(1+.1*(d-2))*10)/10;
@@ -3127,7 +3127,7 @@ class Game{
   spawnEnemy(type,opt,noStage){
     const E=CFG.enemies[type];const st0=this.st;const elite=false;
     let st=st0;if(UNLOCK_ORDER.includes(type)&&!this.demo&&!(type==='werewolf'&&(this.wxK==='fullmoon'||this.wxK==='bloodmoon'))){const n=st0.n||1;const U=this.run?runUnlocks(this.run)[type]:null;const k=noStage||U==null?0:Math.max(0,n-U);const f=stageHpM(k+1)/stageHpM(n);st=Object.assign({},st0,{hpMul:st0.hpMul*f,n:k+1});}   /* 0.12.306 (Kyle): specialty zombies get no +3%/stage until unlocked, then scale from the unlock stage; Alphas never stage-scale */   /* 0.12.87 (Kyle): no elite zombies for now (was 7% +1% a stage) */
-    const hp=Math.max(1,Math.round((E.hp+ZOMBIE_HP_ADD)*st.hpMul*ENEMY_HP))*(elite?2.6:1);   /* 0.12.652 (Kyle): every zombie +5 max life before stage scaling */   /* 0.12.103: zombies trimmed with hero damage so fights take as long as before */
+    const hp=Math.max(1,Math.round((E.noHpAdd?E.hp:(E.hp+ZOMBIE_HP_ADD)*ENEMY_HP)*st.hpMul))*(elite?2.6:1);   /* 0.12.652 (Kyle): every zombie +5 max life before stage scaling */   /* 0.12.103: zombies trimmed with hero damage so fights take as long as before */
     const e={type,E,stFlat:this.demo?0:STAGE_FLAT(st0.n),x:this.W+10+this.rng()*20,y:E.fly?this.G-100+this.rng()*30:this.G,hp,max:hp,dmg:(E.dmg||(E.dmgDie/2+.5)*(1+ZDIE_ADD))*st.dmgMul*(elite?1.5:1),dmgMul:st.dmgMul*(elite?1.5:1),skin:E.skins?E.skins[Math.floor(this.rng()*E.skins.length)]:type,atkT:this.rng()*.5,
       walkT:this.rng(),anim:0,animT:0,slow:0,slowT:0,stun:0,burn:0,burnT:0,shred:0,elite,armorPts:(E.armorPts||0),fly:!!E.fly,ranged:!!E.ranged,acc:E.acc||0,hitFlash:0,phase:this.rng()*6,target:null};
     if(opt)Object.assign(e,opt);e.elite=false;if(this.evm&&!this.demo){if(this.evm.zdmg!==1){e.dmg*=this.evm.zdmg;e.dmgMul*=this.evm.zdmg;}if(this.evm.zspd!==1){e.E=Object.create(e.E);e.E.spd*=this.evm.zspd;}}   /* 0.12.325 events */   /* 0.12.142 (Kyle): no elites at all (the leftover elite:'roll' made every wave zombie secretly elite); only promoted Nemeses are different */
@@ -6013,7 +6013,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     this.ev('gutthrow',{});}
   tossWorm(e,t){const sc=(e.E.scale||.88)/.88,dir=e.face||-1,x0=e.x+dir*10*sc,hx=t&&t.alive?this.heroX(t):e.x+dir*80,d=Math.abs(hx-x0),tx=x0+Math.sign(hx-x0||dir)*Math.min(90,Math.max(30,d*.4)),gy0=e.gy!=null?e.gy:this.G,gy1=(t&&t.gy)||gy0,T=.55+Math.abs(tx-x0)/260;
     (this.lobs=this.lobs||[]).push({worm:1,x0,x1:tx,gy0,gy1,x:x0,gy:gy0,h0:44*sc,h:44*sc,H:26*sc,T,t:0,spin:0,src:e,L:e.E.lob,big:e.bossForm?1.25:1,dmgMul:1,flat:0});this.ev('gutthrow',{});this.text(e.x,gy0-50*sc,'*SQUELCH*','#b070e0');}
-  wormLand(B){const s0=B.src,alpha=!!(s0&&s0.bossForm),fast=alpha||!!(s0&&s0.nem);const w=this.spawnEnemy('worm',{x:B.x,gy:B.gy,y:this.G},true);w.hp=w.max=alpha?20:15;w.armorPts=0;w.dmg=0;if(fast){w.E=Object.create(w.E);w.E.spd=12;}w.big=alpha?1.25:1;w.spawnT=.45;
+  wormLand(B){const s0=B.src,alpha=!!(s0&&s0.bossForm),fast=alpha||!!(s0&&s0.nem);const w=this.spawnEnemy('worm',{x:B.x,gy:B.gy,y:this.G},true);w.hp=w.max=alpha?25:s0&&s0.nem?22:20;   /* 0.12.840 (Kyle): 20, Promoted 22, Alpha 25 */w.armorPts=0;w.dmg=0;if(fast){w.E=Object.create(w.E);w.E.spd=12;}w.big=alpha?1.25:1;w.spawnT=.45;
     for(const h of this.heroes)if(h.alive&&!(h.mcT>0)&&!h.pet){h.thinkT=Math.min(h.thinkT==null?1:h.thinkT,.15+this.rng()*.35);h.planLock=0;}   /* someone yells WORM!: everyone rethinks their target right away */
     {const c=this.heroes.find(h=>h.alive&&!h.pet&&!(h.mcT>0));if(c&&this.rng()<.35)Comms.bubble(this,c,Comms.pick(['WORM!','Shoot the worm!','Gross, a worm! Get it!','Don\'t let it touch you!']),true);}
     let li=0,bd=1e9;LANES.forEach((y,i)=>{if(Math.abs(y-B.gy)<bd){bd=Math.abs(y-B.gy);li=i;}});w.laneI=li;this.goreFx(B.x,B.gy,.45,1,4);this.ev('gutpop',{});}
