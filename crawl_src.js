@@ -988,7 +988,7 @@ Object.assign(TREE7,{
       al_philo:[['u_alx1','Eternal','🕐',5,{sk:'al_philo',add:{T:1}},'Philosophers_Stone lasts +{1}s.',[{sk:'al_philo',add:{dr:.15}},'Hardened: the team also takes 15% less damage.']],['u_alx2','True_Stone','💎',5,{sk:'al_philo',add:{hot:.04}},'Philosophers_Stone heals {4}% more.'],['u_alx3','Pure_Gold','💰',3,{sk:'al_philo',add:{'st.dm':.03}},'Philosophers_Stone gives +{3}% more damage.'],['u_alx4','Quick_Stone','♻️',3,{sk:'al_philo',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
       al_toxic:[['u_alt1','Long_Rain','🕐',5,{sk:'al_toxic',add:{T:.5}},'Toxic_Rain falls +{0.5}s longer.',[{sk:'al_toxic',add:{stun:.2}},'Choking: every tick stuns 0.2s.']],['u_alt2','Acid_Rain','☔',5,{sk:'al_toxic',add:{hits:.06}},'Toxic_Rain hits {6}% harder.'],['u_alt3','Wide_Cloud','☁️',3,{sk:'al_toxic',add:{r:8}},'Toxic_Rain +{8}px wider.'],['u_alt4','Quick_Cloud','♻️',3,{sk:'al_toxic',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
     nudge:NUDGE7(['Bonker','🍾','more of a Slasher: she bonks up close'],['Lobber','🧪','more of a Shooter: she hangs back and throws'],['Mad','🐂','more Reckless: she pushes in'],['Careful_Chemist','🧱','more Careful: she keeps her distance']),perk:20},
-  cultist:{start:['syphon','tentacle','blade'],   /* 0.12.754 rebuilt the Warhound way: every talent works his void bolts, dagger, Life_Tether, tentacles, Ritual_Blade, Profane_Restoration or Call_of_Cthulhu */
+  cultist:{start:['syphon','tentacle','pact'],   /* 0.12.754 rebuilt the Warhound way: every talent works his void bolts, dagger, Life_Tether, tentacles, Ritual_Blade, Profane_Restoration or Call_of_Cthulhu */
     talents:[
       ["cu2",0,"More_Tentacles","🦑",3,"",{"ab":"tentacle","add":{"cap":1}},"+{1} tentacle at once."],
       ["cu1",0,"Void_Bolts","🔮",5,"",{"m":{"rangedDmg":5,"lifesteal":1}},"Void bolts +{5}% damage and +{1}% lifesteal.",[{"ab":"_ranged","face":2},"Deep void: bolt dice +2 sides."]],
@@ -1003,7 +1003,7 @@ Object.assign(TREE7,{
       ["cu15",3,"Eldritch_Bolts","🌀",3,"cu9",{"fl":{"ab":"profane","k":"chain","n":1,"d":[1,10],"range":80,"slow":0.3,"c":"#8a4aff"}},"Void bolts arc out: they jump through 1 + {1} zombies within 240px for 1d10 each.",[{},"Full points: the bolts slow them 30% for 2s."]],
       ["cu10",3,"Call_of_Cthulhu","🐙",1,"",{"unlock":"cthulhu"},"Unlocks Call_of_Cthulhu."],
       ["cu11",4,"Reaching_Hunger","🩸",5,"",{"ab":"profane","add":{"range":10}},"Profane_Restoration reaches +{30}px further."],
-      ["cu18",4,"Shadow_Step","👣",5,"",{"m":{"dodge":2}},"+{2}% dodge."],
+      ["cu18",4,"Watchful_Pact","🦇",5,"",{"ab":"pact","add":{"dur":1}},"Ritual_Pact's Demonic_Eye lasts +{1}s longer."],
       ["cu13",4,"Great_Old_One","👁️",3,"cu10",{"ab":"cthulhu","add":{"size":0.1}},"Cthulhu is {10}% bigger."],
       ["cu17",5,"Madness","🌀",5,"",{"m":{"crit":1,"critMul":4}},"+{1}% crit and crits +{4}% harder."],
       ["cu12",5,"Blood_Rite","🩸",5,"",{"ab":"profane","add":{"drain":0.0025}},"Profane_Restoration drains +{0.25}% more a tick.",[{"ab":"profane","add":{"range":30}},"Far reach: Profane_Restoration reaches 30px further."]],
@@ -1020,7 +1020,7 @@ Object.assign(TREE7,{
       cu_spawn:[['u_cus1','Long_Spawn','🕐',5,{sk:'cu_spawn',add:{T:1}},'Void_Spawn stay +{1}s longer.',[{sk:'cu_spawn',add:{count:1}},'Brood: a third thing crawls out.']],['u_cus2','Hungry','👁️',3,{sk:'cu_spawn',add:{hits:.15}},'Void_Spawn hit {15}% harder.']],
       cu_eclipse:[['u_cue1','Long_Night','🌑',5,{sk:'cu_eclipse',add:{T:.5}},'Eclipse lasts +{0.5}s.',[{sk:'cu_eclipse',add:{stun:.2}},'Total dark: every tick stuns 0.2s.']],['u_cue2','Dark_Sun','☀️',5,{sk:'cu_eclipse',add:{hits:.06}},'Eclipse hits {6}% harder.'],['u_cue3','Wide_Shadow','🌘',3,{sk:'cu_eclipse',add:{r:8}},'Eclipse +{8}px wider.'],['u_cue4','Quick_Dark','♻️',3,{sk:'cu_eclipse',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
       cu_ascend:[['u_cua1','Long_Ascent','🕐',5,{sk:'cu_ascend',add:{T:1}},'Ascension lasts +{1}s.',[{sk:'cu_ascend',add:{undying:1}},'Undying god: he can\'t drop below 1 life while it lasts.']],['u_cua2','Godhood','🌌',5,{sk:'cu_ascend',add:{'st.dm':.04}},'Ascension gives +{4}% more damage.'],['u_cua3','Elder_Power','🩸',3,{sk:'cu_ascend',add:{'st.ls':2}},'Ascension gives +{2}% more lifesteal.'],['u_cua4','Quick_Rite','♻️',3,{sk:'cu_ascend',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
-    nudge:NUDGE7(['Blade_Rite','🗡️','more of a Slasher: he gets close with the dagger'],['Distant_Rite','🔮','more of a Shooter: he hangs back with void bolts'],['Zealot','🐂','more Reckless: he pushes in'],['Patient_Cult','🧱','more Careful: he waits it out']),perk:20},
+    nudge:NUDGE7(['Close_Rite','🕯️','more of a Slasher: he presses in close'],['Distant_Rite','🔮','more of a Shooter: he hangs back with void bolts'],['Zealot','🐂','more Reckless: he pushes in'],['Patient_Cult','🧱','more Careful: he waits it out']),perk:20},
   shoshi:{start:['trial','reboot','online'],   /* 0.12.734 rebuilt the Warhound way: every talent works his own kit (no melee talents: he never hits up close) */
     talents:[
       ["sh3",0,"Ticket_Queue","🎫",3,"",{"ab":"trial","add":{"energy":1}},"Tech_Support gives +{1} more energy.",[{"ab":"trial","add":{"heal":0.03}},"Patch notes: Tech_Support also heals each ally 3%."]],
@@ -1698,7 +1698,7 @@ const ABIL_DESC={
   tentacle:'Spawn_Tentacle · {LIFE:.1:15} life · 16s. Raises a tentacle anywhere within 400px, right in the middle of the biggest pack. It can\'t move, lashes 1d8+2 out to its reach, heals off what it hits, and withers 5% a second.',
   cthulhu:'Call_of_Cthulhu · {LIFE:.15:10} life · 29s. His tentacles burst back up 200px in front of him and a wave of terror rolls out: 2s of fear and 25% slower. For 10s every tentacle is 25% bigger and lashes 25% faster, and Spawn_Tentacle comes back twice as fast.',
   harvest:'Ritual_Harvest (passive) · built into his dagger: every dagger kill takes 1.5s off Spawn_Tentacle\'s cooldown.',
-  blade:'Ritual_Blade (passive) · his poisoned ritual dagger: a hit that lands has a 25% chance to add a poison stack, every dagger swing refreshes the poison already on the target, and every dagger kill takes 1.5s off Spawn_Tentacle\'s cooldown.',
+  pact:'Ritual_Pact (passive) · 25% of his max life · 20s. When a zombie dies within 500px of him, he can pay 25% of his max life (only if he stays above 40%) and a Demonic_Eye bursts out of the corpse: a bat-winged eyeball that flies up where bats fly and hunts for 15s, burning the nearest zombie with a purple eye-beam every 1.25s for 1d8+2 damage (it hits bats too). Nothing can hit it.',
   clone:'Shadow_Clone · 50 energy · 22s. A see-through copy of him steps out for 5s and runs at a different zombie (one bothering an ally first). It swings for 40% damage and pulls the zombies it hits. While it\'s near him it soaks 35% of the blows aimed at him.',
   momentum:'Momentum · Passive. Every sword hit within 5s of the last one gives +6% attack speed, stacking up to +30%. Stop swinging for 5s and it resets.',
   pin:'Pinning_Shot · 50 energy · 7.5s. An arrow that nails the biggest threat to the ground for 2.5s and marks it for 6s: marked enemies take 25% more damage from everyone.',
@@ -2098,7 +2098,7 @@ CHAR.cultist={name:'Void_Cultist',role:'Dagger + Void Bolts',combo:0,flatHp:0,st
     {id:'cthulhu',name:'Call_of_Cthulhu',en:0,hpCost:.15,hpFlat:10,cd:29,dur:10,size:.25,spd:.25,fear:2,slow:.25,r:45,move:67,cast:.85},
     // 0.12.152 (Kyle) Ritual_Blade (passive): Poisoned_Blade and Ritual_Harvest in one. A dagger hit that lands has a 25% chance to add
     //   1 poison stack; EVERY dagger swing refreshes the poison on its target; a dagger hit that KILLS takes 1.5s off Spawn_Tentacle's cooldown.
-    {id:'blade',name:'Ritual_Blade',passive:1,ch:.25,n:1,cut:1.5}]};
+    {id:'pact',name:'Ritual_Pact',passive:1,r:167,cost:.25,icd:20,dur:15,every:1.25,dice:[1,8],flat:2,range:120}]};
 const PAL_FRAC=1/3;
 // which cooldown timer each ability uses, so the planner can see what is ready
 /* 0.12.98 RULE for every ability now and later (Kyle): set its cooldown as  A.cd*(1-(h.cdr||0))  (internal cooldowns too: this.t+A.icd*(1-(h.cdr||0))).
@@ -3274,6 +3274,7 @@ class Game{
     for(const o of this.enemies){if(o===e||o.dead)continue;const oy=o.gy!=null?o.gy:this.G;if(Math.abs(o.x-x)<=40+(o.boss?o.w||0:0)&&(o.boss||o.fly||Math.abs(oy-(e.gy!=null?e.gy:this.G))<=14)){this.hitEnemy(o,dmg,S,{nocrit:1});if(!o.dead)this.addCold(o,1,S);}}}
   kill(e,src){
     if(e&&(e.mcPup||e.mcProxy))return;
+    if(e&&e.type!=='worm')this.pactCheck(e);
     if(e.frozenT>0&&!e._shat){e._shat=1;this.shatter(e,src);}   /* 0.12.818: a zombie that dies frozen shatters */
     if(e.plague&&e.poison>0&&!e._plagued){e._plagued=1;const nx=this.enemies.filter(o=>!o.dead&&o!==e&&!(o.E&&o.E.poisonImm)&&Math.abs(o.x-e.x)<120).sort((a,b)=>Math.abs(a.x-e.x)-Math.abs(b.x-e.x))[0];if(nx&&this.addPoison(nx,e.poison)){nx.plague=1;this.text(nx.x,(nx.y||nx.gy||this.G)-56,'PLAGUE','#7dff6a');}}   /* 0.12.767 Poison_Darts full points: a poisoned zombie's stacks jump to the nearest one when it dies */
     if(src&&src.key==='painter'&&e.slowT>0&&!e.fly){const WC=((src.base&&src.base.char&&src.base.char.abilities)||[]).find(x=>x.id==='wetcanvas');if(WC&&WC.drip)this.paintSlimes(src,e.x,e.gy!=null?e.gy:this.G,1);}   /* 0.12.753 Drip full bonus */
@@ -4533,7 +4534,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       const gw=pos.goTo&&pos.goTo.ob?OBST[pos.goTo.ob.k]:null;const oldP=h.plan;h.plan={tgt:pk&&pk.tgt,why:pos.reviveD?'helping '+Comms.name(pos.reviveD)+' up':pos.intent==='disarm'?'shutting off the car alarm':pos.intent==='portal'?(pos.goTo&&pos.goTo.block?(pos.goTo.portal.kind==='trail'?'blocking the trail':'boarding it up'):'checking the '+(pos.goTo&&pos.goTo.portal.kind||'trail')):pos.intent==='search'?'searching the '+(/^car_/.test(pos.goTo.ob.k)?'wreck':'debris'):pos.intent==='herb'?'bringing supplies to '+Comms.name(pos.goTo):pos.intent==='guard'?'guarding '+Comms.name(pos.goTo):pos.intent==='orbit'?(h.dog?'guarding ':'circling ')+Comms.name(h.owner):pos.intent==='hunker'?'taking cover':pos.intent==='crate'?'grabbing a mag from the ammo crate':pos.intent==='defuse'?'defusing a mine':pos.intent==='sneak'?'eyeing '+Comms.name(pos.goTo)+'\'s pockets':(pk?pk.why:''),lane:pos.reviveLane!=null?pos.reviveLane:lane,...pos};
       {const K=planKeep(this,h,oldP,h.plan);if(K)h.plan=K;else if(planSig(oldP)!==planSig(h.plan)){h.planLock=this.t+planCommit(h);h.lockedPlan=h.plan;}}   /* 0.12.337 (Kyle): a new plan sticks for 2-5s (On Track slider) so units stop flip-flopping */
       if(pos.intent==='hold'&&trait(h,'pace')<.45&&Math.random()<(1-trait(h,'pace'))*.5)h.pauseT=.4+1.6*(1-trait(h,'pace'));}}finally{this.mcOut(_mcS);}}   // slow-and-steady units stop to think
-    this.mcStep(dt);this.buildStep(dt,al);   /* 0.12.424 foundations */
+    this.mcStep(dt);this.eyeStep(dt);this.buildStep(dt,al);   /* 0.12.424 foundations */
     this.potStep(dt,al);this.flaskStep(dt);   /* 0.12.427 potions */
     for(const d of this.pets||[]){if(!d.taunt||!d.alive)continue;d.tnT=(d.tnT||2)-dt;if(d.tnT>0)continue;const near=this.enemies.filter(e=>!e.dead&&!e.boss&&!e.fly&&Math.abs(e.x-d.x)<70&&!(e.tauntT>0));if(!near.length){d.tnT=.5;continue;}
       d.tnT=8;for(const e of near){e.tauntT=3;e.tauntBy=d;e.target=d;}this.text(d.x,(d.gy||this.G)-22,'WOOF!','#ffd27a');this.fx.push({k:'ring',x:d.x,y:(d.gy||this.G)-6,r:70,t:0,c:'#ffb45a'});}   /* 0.12.446 (Kyle) English Mastiff: a booming bark every 8s, zombies within 70 go for it for 3s */
@@ -6017,6 +6018,28 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     const x0=e.x+dir*12*sc,tx=(t&&t.alive?this.heroX(t):e.x+dir*60)+(this.rng()-.5)*6,gy1=(t&&t.gy)||this.G,T=L.T0+Math.abs(tx-x0)/L.v;
     (this.lobs=this.lobs||[]).push({x0,x1:tx,gy0:e.gy!=null?e.gy:this.G,gy1,x:x0,gy:e.gy!=null?e.gy:this.G,h0:L.h0*sc,h:L.h0*sc,H:L.H*sc,T,t:0,spin:0,src:e,L,dmgMul:e.dmgMul||1,big:e.bossForm?1.5:1,flat:e.dmgFlat||0});
     this.ev('gutthrow',{});}
+  /* 0.12.848 (Kyle) Ritual_Pact (Cultist passive): a zombie dies within 500px (167 world) of him -> he may pay 25% of his max life
+     to have a Demonic_Eye burst out of the corpse (20s internal cooldown). He only pays it if he'd stay above 40% life.
+     Demonic_Eye: a bat-winged eyeball that rises to bat height and hunts for 15s, firing a purple eye-beam every 1.25s (1d8+2)
+     at the nearest zombie in 120 (bats included). It can't be hit. */
+  pactCheck(e){if(!e||e.pet||this.demo)return;const gy=e.gy!=null?e.gy:this.G;
+    for(const h of this.heroes){if(h.key!=='cultist'||!h.alive||h.downed||h.mcT>0)continue;const PA=((h.base&&h.base.char&&h.base.char.abilities)||[]).find(a=>a.id==='pact');if(!PA)continue;
+      if((h.pactAt||0)>this.t||Math.abs(this.heroX(h)-e.x)>PA.r)continue;if((h.hp-h.max*PA.cost)/h.max<.4)continue;
+      if(!this.payLife(h,PA.cost,PA))continue;h.pactAt=this.t+PA.icd;
+      (this.dEyes=this.dEyes||[]).push({x:e.x,gy,y:gy,y0:gy,t:0,dur:PA.dur,owner:h,A:PA,atkT:PA.every*.5,face:1,orb:this.rng()*6,alt:56+this.rng()*14,beamT:0});
+      this.text(e.x,gy-40,'RITUAL PACT','#c0102a');this.goreFx(e.x,gy,.5,1,6);this.ev('gutpop',{});if(this.rng()<.5)Comms.bubble(this,h,Comms.pick(['Rise, little watcher.','Open your eye.','A gift from below!','The pact is sealed.']),true);break;}}
+  eyeStep(dt){const E=this.dEyes;if(!E||!E.length)return;const sc=this.scroll||0;
+    for(const D of E){D.t+=dt;D.x-=sc*dt;if(D.beamT>0)D.beamT-=dt;const A=D.A,h=D.owner;
+      const live=this.enemies.filter(o=>!o.dead&&!o.mcPup&&o.x>-10&&o.x<this.W+10);
+      const tg=live.sort((a,b)=>Math.abs(a.x-D.x)-Math.abs(b.x-D.x))[0];
+      const rise=Math.min(1,D.t/.6);D.orb+=dt*2.4;
+      const hx=tg?tg.x-(tg.x>=D.x?28:-28):(h&&h.alive?this.heroX(h)+20:D.x),tgy=tg?(tg.gy!=null?tg.gy:this.G):D.gy;
+      D.x+=Math.max(-55*dt,Math.min(55*dt,hx+Math.cos(D.orb)*12-D.x));D.gy+=Math.max(-20*dt,Math.min(20*dt,tgy-D.gy));
+      D.y=D.gy-(D.alt+Math.sin(D.orb*2)*5)*rise;if(tg)D.face=tg.x>=D.x?1:-1;
+      D.atkT+=dt;if(tg&&D.t>.6&&D.atkT>=A.every){const ty=tg.fly?tg.y:this.G+((tg.gy!=null?tg.gy:this.G)-4-this.G)*2;if(Math.hypot(tg.x-D.x,(ty-D.y)*.5)<=A.range){D.atkT=0;D.beamT=.18;D.bx=tg.x;D.by=ty;
+        this.hitEnemy(tg,this.rollDice(A.dice)+(A.flat||0),h&&h.alive?h:null,{sure:1,quiet:1,summon:1,eyeB:1});}}}
+    for(const D of E)if(D.t>=D.dur&&!D.gone){D.gone=1;this.pfx({s:'nova',x:D.x,y:D.gy,r:14,life:.4,c:'#a01030'});}
+    this.dEyes=E.filter(D=>!D.gone);}
   tossWorm(e,t){const sc=(e.E.scale||.88)/.88,dir=e.face||-1,x0=e.x+dir*10*sc,hx=t&&t.alive?this.heroX(t):e.x+dir*80,d=Math.abs(hx-x0),tx=x0+Math.sign(hx-x0||dir)*Math.min(90,Math.max(30,d*.4)),gy0=e.gy!=null?e.gy:this.G,gy1=(t&&t.gy)||gy0,T=.55+Math.abs(tx-x0)/260;
     (this.lobs=this.lobs||[]).push({worm:1,x0,x1:tx,gy0,gy1,x:x0,gy:gy0,h0:44*sc,h:44*sc,H:26*sc,T,t:0,spin:0,src:e,L:e.E.lob,big:e.bossForm?1.25:1,dmgMul:1,flat:0});this.ev('gutthrow',{});this.text(e.x,gy0-50*sc,'*SQUELCH*','#b070e0');}
   wormLand(B){const s0=B.src,alpha=!!(s0&&s0.bossForm),fast=alpha||!!(s0&&s0.nem);const w=this.spawnEnemy('worm',{x:B.x,gy:B.gy,y:this.G},true);w.hp=w.max=alpha?25:s0&&s0.nem?22:20;   /* 0.12.840 (Kyle): 20, Promoted 22, Alpha 25 */w.armorPts=0;w.dmg=0;if(fast){w.E=Object.create(w.E);w.E.spd=12;}w.big=alpha?1.25:1;w.spawnT=.45;
@@ -7717,7 +7740,7 @@ const TREE_SPEC={
    TB('Survival','🪖',[TN('Grit','💪',TA('grit',{dur:.1})),TN('Steady Aim','🫴',TA('aimed',{cast:-.06}))],[TN('Survivor','⛑️',TA('grit',{cd:-.08})),TN('Hollow Rounds','✴️',TD('aimed',{critAdd:.03}))],'mod:nails',[TN('Iron Will','🧱',TD('grit',{dr:.04})),TN('Big Game','🦌',TD('aimed',{critMul:.2}))],['cap:5:fl_hollow','cap:10:fl_last']),
    TB('Trapper','🪤',[TN('Quick Trap','⚡',TA('trip',{cd:-.06})),TN('Steady Hands','🤲',TS({mod:{acc:1}}))],[TN('Better Fuse','⏱️',TS({mod:{rangedDmg:4}})),TN('Pack Mule','🎒',TS({mod:{enRegen:.3}}))],'mod:boom',[TN('Shrapnel','🔩',TS({mod:{crit:2}})),TN('Demo Pro','🎆',TA('trip',{en:-.1}))],['cap:10:fl_demo'])],
  cultist:[TB('Tentacle','🐙',[TN('Grasping Dark','🐙',TD('tentacle',{hp:3})),TN('Quick Summon','⚡',TA('tentacle',{cd:-.05}))],[TN('Barbed Arms','🩸',TF('tentacle',1)),TN('Long Reach','📏',TA('tentacle',{reach:.1}))],'mod:arms',[TN('Hungry Dark','🦑',TD('tentacle',{steal:.05})),TN('Old Ones','👁️',TA('cthulhu',{cd:-.08}))],['cap:5:cu_arms','cap:10:cu_elder']),
-   TB('Blood','🩸',[TN('Deep Syphon','🩸',TD('syphon',{dps:.5})),TN('Ritual Cut','🔪',TD('blade',{ch:.03}))],[TN('Blood Feast','🍷',TD('syphon',{heal:.1})),TN('Cheap Rites','💉',TA('profane',{drain:-.08}))],'mod:thirst',[TN('Long Drain','⏳',TA('syphon',{dur:.1})),TN('Vital Flow','❤️',TS({hpPct:4}))],['cap:5:cu_priest','cap:10:cu_leech']),
+   TB('Blood','🩸',[TN('Deep Syphon','🩸',TD('syphon',{dps:.5})),TN('Pact Eye','🦇',TD('pact',{dur:1}))],[TN('Blood Feast','🍷',TD('syphon',{heal:.1})),TN('Cheap Rites','💉',TA('profane',{drain:-.08}))],'mod:thirst',[TN('Long Drain','⏳',TA('syphon',{dur:.1})),TN('Vital Flow','❤️',TS({hpPct:4}))],['cap:5:cu_priest','cap:10:cu_leech']),
    TB('Profane','🕯️',[TN('Dark Communion','🕯️',TD('profane',{heal:.1}),'Profane_Restoration heals +0.1x more of what it drains per rank'),TN('Thin Blood','💉',TA('profane',{drain:-.05}))],[TN('Long Vigil','⏳',TA('profane',{dur:.1})),TN('Quick Rites','💨',TA('profane',{cd:-.06}))],
      TN('Unholy Grace','✨',{ab:'profane',add:{heal:.5}},'Profane_Restoration heals 2x what he drains (was 1.5x)'),[TN('Black Ward','🛡️',TD('profane',{dr:.05}),'Allies in the beam take 5% less damage per rank'),TN('Fevered Hands','🔥',TD('profane',{spd:.05}),'Allies in the beam attack 5% faster per rank')],
      [TN('Martyr','🩸',{ab:'profane',mul:{cd:-.35,dur:.4},add:{heal:.5,dr:.1}},'CAPSTONE: Profane_Restoration lasts 40% longer, comes back 35% sooner, heals 0.5x more and the ally takes another 10% less damage'),
@@ -8281,7 +8304,7 @@ const MILD6={
  teeg:['Smoke_Em','💨',{line:[140,3,6],bleed:[6,3],mv:.25,dur:4,cd:40,vis:[['streak','#ffe0a0'],['flash','#fff0a0']]}]};
 const START6={flannel:['aimed','trip','elite'],soldier:['frag','suppress','hardened'],lumberjack:['whirl','chop','rhythm'],druid:['mend','thorns','resurge'],
   cheez:['iai','sake','host'],   /* 0.12.680 (Kyle): Cheez opens with Iaijutsu, Sake_Break and Dice-Boys_Banner; Perfect_Attendance moved into a module pick */edward:['toolbox','nails','loyal'],knight:['charge','bash','oath'],robot:['missiles','surge','nano'],jp:['noscope','trash','baked'],
-  chibi:['dash','clone','momentum'],   /* 0.12.680 (Kyle): opens with Wave_Dash and Shadow_Clone; War Cry moved into the tree */archer:['rapid','pin','wind'],painter:['paintally','snappy','muse'],gambler:['slots','coinflip','streak'],falconer:['talon','dive','pbolt'],alchemist:['flask','panacea','catalyst'],cultist:['syphon','tentacle','blade'],eng:['build','satchel','plating'],
+  chibi:['dash','clone','momentum'],   /* 0.12.680 (Kyle): opens with Wave_Dash and Shadow_Clone; War Cry moved into the tree */archer:['rapid','pin','wind'],painter:['paintally','snappy','muse'],gambler:['slots','coinflip','streak'],falconer:['talon','dive','pbolt'],alchemist:['flask','panacea','catalyst'],cultist:['syphon','tentacle','pact'],eng:['build','satchel','plating'],
   shoshi:['trial','reboot','online'],seekyle:['wolfout','beatbox','heartdad'],teeg:['thechop','noeffort','robbery'],broodbot:['spiderbot','detonate','scrapper'],bub:['fanhammer','gravebite','undying']};   /* 0.12.612: moved up so the tree builder can see each hero's starting kit */
 function tree6Auto(k){const O=TREES[k];if(!O||O.length<2)return;
   /* 0.12.612 (Kyle): talents for an ability the hero doesn't START with can't sit before column 4 (the first ability slot opens at 13), so the opening columns are about his opening kit */
