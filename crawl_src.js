@@ -1347,9 +1347,12 @@ const WX_BIOME={grave:{fog:8},hood:{wind:4,fullmoon:2},city:{rain:6,fog:-4}};   
 function wxHash(str){let h=2166136261>>>0;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h/4294967296;}
 function wxMix(str){let h=Math.floor(wxHash(str)*4294967296)>>>0;h^=h>>>16;h=Math.imul(h,0x85ebca6b)>>>0;h^=h>>>13;h=Math.imul(h,0xc2b2ae35)>>>0;h^=h>>>16;return (h>>>0)/4294967296;}
 function weatherFor(run,n,biome){if(run&&run.wxForce)return run.wxForce;{const id=run&&n===run.stage?scoutWx(run):null;if(id)return SCOUT[id].wx;}if(!run||!(n>=2))return 'clear';if(run.wxSeed==null)run.wxSeed=Math.floor(Math.random()*1e9);
-  const B=WX_BIOME[biome]||{};const ks=Object.keys(WEATHER).filter(k=>!(WEATHER[k].min>n));const ws=ks.map(k=>Math.max(0,WEATHER[k].w+(B[k]||0)));const T=ws.reduce((a,b)=>a+b,0);
-  const re=(run.wxRe&&run.wxRe[n])||0;if(re){const ci=ks.indexOf('clear');if(ci>=0){const T0=T;ws[ci]+=HUNKER.clear;}}const T2=ws.reduce((a,b)=>a+b,0);   /* 0.12.806: Hunker Down re-rolls it, a little more often clear */
-  let r=(re?wxMix(run.wxSeed+':'+n+':'+(run.prestige||0)+':h'+re):wxHash(run.wxSeed+':'+n+':'+(run.prestige||0)))*T2;   /* 0.12.841 fix: each Hunker Down was hashing almost the same number (only the last digit changed), so the weather never moved; re-rolls now get a fully mixed roll */for(let i=0;i<ks.length;i++){r-=ws[i];if(r<0)return ks[i];}return 'clear';}
+  return wxRoll(run,n,biome,(run.wxRe&&run.wxRe[n])||0);}
+/* 0.12.842 (Kyle): Hunker Down always lands on DIFFERENT weather than the night you were looking at (that one is taken out of the roll), still a little more often clear */
+function wxRoll(run,n,biome,re){const B=WX_BIOME[biome]||{};const ks=Object.keys(WEATHER).filter(k=>!(WEATHER[k].min>n));const ws=ks.map(k=>Math.max(0,WEATHER[k].w+(B[k]||0)));
+  let prev=null;if(re){prev=wxRoll(run,n,biome,re-1);const ci=ks.indexOf('clear');if(ci>=0)ws[ci]+=HUNKER.clear;const pi=ks.indexOf(prev);if(pi>=0)ws[pi]=0;}const T2=ws.reduce((a,b)=>a+b,0);
+  if(!(T2>0))return prev==='clear'?(ks.find(k=>k!=='clear')||'clear'):'clear';
+  let r=(re?wxMix(run.wxSeed+':'+n+':'+(run.prestige||0)+':h'+re):wxHash(run.wxSeed+':'+n+':'+(run.prestige||0)))*T2;for(let i=0;i<ks.length;i++){r-=ws[i];if(r<0)return ks[i];}return ks.filter((k,i)=>ws[i]>0).pop()||'clear';}
 const WX_KIND={bullet:.35,buck:.3,shell:.3,arrow:1,yarrow:1,kunai:.85,dart:.9,flask:1.2,nade:1.1,void:.6,orb:.6,shard:.7,frost:.7,zap:.5,brick:.9,nail:.5};
 const TENGU_PER_STAGE=n=>n<6?0:Math.min(3,1+Math.floor((n-6)/5));   // 0.12.522 (Kyle) Karasu-Tengu: 1 from stage 6, 2 from 11, 3 from 16
 const WOLVES_PER_STAGE=n=>n<2?0:Math.min(8,2+Math.floor((n-2)*.5));   // 0.12.84 (Kyle): no werewolves on stage 1; 2 on stage 2, one more every 2 stages, max 8   // 0.12.65 (Kyle: too weak / too few): 3 on stage 1, one more about every 2 stages   // 0.12.13 (Kyle): 2 on stage 1, then one more about every 2-3 stages (2,2,2,3,3,4,4,4,5...)
