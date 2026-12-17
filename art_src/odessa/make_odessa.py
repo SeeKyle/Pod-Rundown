@@ -7,10 +7,10 @@ MAP={
  (36,34,52):(54,26,66),(58,63,94):(92,46,112),(27,36,71):(70,32,88),(20,18,29):(24,12,30),  # robe / hair shades -> deep purples
  (6,6,8):(10,6,12),
  (189,106,98):(112,64,46),(233,181,163):(150,96,66),(186,117,106):(120,70,50),(125,56,51):(80,42,30),  # skin -> deep brown
- (240,181,65):(222,212,186),(207,117,43):(168,36,56),(255,137,51):(206,58,74),   # sash gold -> bone, orange -> crimson beads
+ (240,181,65):(222,212,186),(207,117,43):(52,150,70),(255,137,51):(120,226,110),   # sash gold -> bone, orange -> crimson beads
  (47,87,83):(74,44,28),   # green scabbard -> dark wood
- (173,47,69):(214,204,178),(171,81,48):(150,40,60),  # red hilt wrap -> bone wrap; brown accents -> crimson
- (59,32,39):(40,20,30),(179,185,209):(196,200,214),(227,230,255):(236,240,255),
+ (173,47,69):(214,204,178),(171,81,48):(60,140,64),  # red hilt wrap -> bone wrap; brown accents -> crimson
+ (59,32,39):(40,20,30),(179,185,209):(168,206,178),(227,230,255):(214,255,224),
 }
 def head_rows(im,x0,w):
     # rows of the head: from the top of the figure down to where the robe starts widening (first row with robe-mid pixels)
@@ -39,7 +39,7 @@ def proc(path,out):
                 p=op[x,y]
                 if p[:3] in ((171,81,48),(125,56,51)) and p[3]>0:
                     # eye: teal glint
-                    px[x,y]=(80,230,200,255)
+                    px[x,y]=(120,255,110,255)
                     for dy in (2,):
                         q=op[x,y+dy] if y+dy<H else (0,0,0,0)
                         if q[:3] in ((233,181,163),(189,106,98)):px[x,y+dy]=(236,232,220,255)
