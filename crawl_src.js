@@ -1695,8 +1695,8 @@ const ABIL_DESC={
   plating:'Field_Plating (passive) · stay next to an ally for 3s and he straps a plate kit on them: +25% armor and +15% knockback resistance until they take 3 hits. When it\'s calm he walks over to allies who don\'t have one yet (he backs off if it gets hot).',
   syphon:'Life_Tether · 40 energy · 8s. A beam of life between him and someone for 3s. On a zombie it is purple: every half second it rips out 5% of its max HP (0.6% on bosses and Alphas) and he heals half of it. On a friend under 60% (while he is above 50%) it is green: every half second it heals them 5% of their max HP, costing him half of that from his own life; it also cleans off bleeds and poison and stops if he drops under 35%. Magic.',
   profane:'Profane_Restoration · his own life · 18s · 4s. The opposite of Syphon_Life: a sickly green-and-gold beam from his chest into an ally up to 330px away. Every half second he bleeds 2.5% of his max life and the ally heals double that. While the beam holds they take 15% less damage and attack 20% faster, and the first pulse washes off bleed and poison. He stops at 30% life.',
-  tentacle:'Spawn_Tentacle · 8% of his life · 16s. Raises a tentacle anywhere within 400px, right in the middle of the biggest pack. It can\'t move, lashes 1d8+2 out to its reach, heals off what it hits, and withers 5% a second.',
-  cthulhu:'Call_of_Cthulhu · 15% of his life · 29s. His tentacles burst back up 200px in front of him and a wave of terror rolls out: 2s of fear and 25% slower. For 10s every tentacle is 25% bigger and lashes 25% faster, and Spawn_Tentacle comes back twice as fast.',
+  tentacle:'Spawn_Tentacle · {LIFE:.1:15} life · 16s. Raises a tentacle anywhere within 400px, right in the middle of the biggest pack. It can\'t move, lashes 1d8+2 out to its reach, heals off what it hits, and withers 5% a second.',
+  cthulhu:'Call_of_Cthulhu · {LIFE:.15:10} life · 29s. His tentacles burst back up 200px in front of him and a wave of terror rolls out: 2s of fear and 25% slower. For 10s every tentacle is 25% bigger and lashes 25% faster, and Spawn_Tentacle comes back twice as fast.',
   harvest:'Ritual_Harvest (passive) · built into his dagger: every dagger kill takes 1.5s off Spawn_Tentacle\'s cooldown.',
   blade:'Ritual_Blade (passive) · his poisoned ritual dagger: a hit that lands has a 25% chance to add a poison stack, every dagger swing refreshes the poison already on the target, and every dagger kill takes 1.5s off Spawn_Tentacle\'s cooldown.',
   clone:'Shadow_Clone · 50 energy · 22s. A see-through copy of him steps out for 5s and runs at a different zombie (one bothering an ally first). It swings for 40% damage and pulls the zombies it hits. While it\'s near him it soaks 35% of the blows aimed at him.',
@@ -2091,11 +2091,11 @@ CHAR.cultist={name:'Void_Cultist',role:'Dagger + Void Bolts',combo:0,flatHp:0,st
     //   IF an ally within 330px is under 60% life AND I'm over 50% THEN mend them.
     {id:'profane',name:'Profane_Restoration',en:0,cd:18,dur:4,range:110,tick:.5,drain:.025,heal:2,dr:.15,spd:.2,stop:.3,want:'far'},
     // Spawn_Tentacle (8% of max life, keeps the old tentacle): placed anywhere within 400 screen px (133 world), in the middle of the biggest pack.
-    {id:'tentacle',name:'Spawn_Tentacle',en:0,cap:3,hpCost:.08,cd:18,cast:.75,life:999,decay:.05,hp:15,steal:.2,reach:35,depth:10,every:2.6,dice:[1,8],flat:2,kb:20,range:133},   // 0.12.101 (Kyle): 10s (0.12.96 was 9s), 1d6+2; wither unchanged
+    {id:'tentacle',name:'Spawn_Tentacle',en:0,cap:3,hpCost:.1,hpFlat:15,cd:18,cast:.75,life:999,decay:.05,hp:15,steal:.2,reach:35,depth:10,every:2.6,dice:[1,8],flat:2,kb:20,range:133},   // 0.12.101 (Kyle): 10s (0.12.96 was 9s), 1d6+2; wither unchanged
     // Call_of_Cthulhu (15% of max life): 10s: Spawn_Tentacle's CD runs twice as fast, every tentacle is 25% bigger (reach too) and attacks 25% faster.
     //   On cast his tentacles burrow and re-emerge 200 screen px (67 world) in front of him, and a fear pulse goes out from him and from every tentacle:
     //   2s of fear and -25% move speed. IF 2+ tentacles are up OR 4+ zombies are coming, AND I can afford it THEN call. 30s CD.
-    {id:'cthulhu',name:'Call_of_Cthulhu',en:0,hpCost:.15,cd:29,dur:10,size:.25,spd:.25,fear:2,slow:.25,r:45,move:67,cast:.85},
+    {id:'cthulhu',name:'Call_of_Cthulhu',en:0,hpCost:.15,hpFlat:10,cd:29,dur:10,size:.25,spd:.25,fear:2,slow:.25,r:45,move:67,cast:.85},
     // 0.12.152 (Kyle) Ritual_Blade (passive): Poisoned_Blade and Ritual_Harvest in one. A dagger hit that lands has a 25% chance to add
     //   1 poison stack; EVERY dagger swing refreshes the poison on its target; a dagger hit that KILLS takes 1.5s off Spawn_Tentacle's cooldown.
     {id:'blade',name:'Ritual_Blade',passive:1,ch:.25,n:1,cut:1.5}]};
@@ -4349,7 +4349,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     o.perch=null;o.perchSt=null;o.perchFl=null;o.climbT=0;if(fall&&o.leapH>4&&o.alive){this.text(o.x,(o.gy||this.G)-30,'FALL','#ffb070');}o.leapH=0;b.occ[i]=null;}
   unperchAll(b){if(b.k!=='tower')return;for(let i=0;i<3;i++)this.unperch(b,i,true);}
   /* 0.12.70 Void_Cultist: pay life for an ability (never below 25%) */
-  payLife(h,c,A){if(towerBlocks(h,A))return false;if(h.hp-h.max*c<h.max*.25)return false;h.hp-=h.max*c;if(A)this.abilXp(h,A);this.text(h.x+4,this.G-52,'-'+Math.round(h.max*c),'#c0102a');this.fx.push({k:'ring',x:h.x,y:(h.gy||this.G)-8,r:10,t:0,c:'#c0102a'});unstealth(h);return true;}
+  payLife(h,c,A){if(towerBlocks(h,A))return false;const amt=h.max*c+((A&&A.hpFlat)||0);   /* 0.12.846 (Kyle): % of max life + a flat amount */if(h.hp-amt<h.max*.25)return false;h.hp-=amt;if(A)this.abilXp(h,A);this.text(h.x+4,this.G-52,'-'+Math.round(amt),'#c0102a');this.fx.push({k:'ring',x:h.x,y:(h.gy||this.G)-8,r:10,t:0,c:'#c0102a'});unstealth(h);return true;}
   /* 0.12.67 Warhound: one Missile_Barrage-strength missile at T (used by the barrage and by Tactical_Retreat) */
   /* ===== 0.12.680 (Kyle) Warhound rebuild: fuel flamethrower, new talents and module skills ===== */
   basicEn(h,every,spd,k){if(h&&h.key==='falconer'&&h.falc&&h.falc.away&&h.falc.swoop&&h.falc.win>=0&&!(h.falc.flur>0)){const F=h.falc,TA=((h.base&&h.base.char&&h.base.char.abilities)||[]).find(a=>a.id==='talon');if(TA&&(TA.win||3)+(F.ext||0)<Math.max(5,TA.win||3)&&this.rng()<(TA.ch||0)){F.ext=(F.ext||0)+1;this.text(this.heroX(h),(h.gy||this.G)-58,'GO, TALON! +1s','#c8d0e0');}}   /* 0.12.736 (Kyle): a lucky shot mid-strike adds 1s, up to 5s */
@@ -5323,7 +5323,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       for(const [A,k] of [[SY,'syT'],[TN,'tnT'],[CT,'ctT']])if(A){if(h[k]==null)h[k]=A.cd*.25;if(h[k]>0)h[k]-=dt*(k==='tnT'&&h.cthT>0?2:1);}
       if(h.cthT>0)h.cthT-=dt;
       if(h.summonT>0){h.summonT-=dt;h.pauseT=Math.max(h.pauseT||0,.05);return;}
-      const live=this.enemies.filter(e=>!e.dead&&e.x<this.W+4),hx=this.heroX(h),hp=h.hp/h.max,afford=A=>A&&hp-A.hpCost>=.35;
+      const live=this.enemies.filter(e=>!e.dead&&e.x<this.W+4),hx=this.heroX(h),hp=h.hp/h.max,afford=A=>A&&(h.hp-h.max*A.hpCost-(A.hpFlat||0))/h.max>=.35;
       // Syphon_Life in progress: stand and drain
       if(h.syph){const S=h.syph,T=S.tg;S.t+=dt;S.acc+=dt;h.pauseT=Math.max(h.pauseT||0,.05);h.moving=false;if(T)h.face=T.x>=h.x?1:-1;
         if(T&&T.dead&&!S.paid){S.paid=1;this.healHero(h,h.max*.05,true,h);h.en=Math.min(h.enMax||100,(h.en||0)+(SY.en||0)/2);h.syT=(h.syT||0)/2;this.text(hx,(h.gy||this.G)-56,'DRAINED DRY','#c070ff');}   /* 0.12.400 (Kyle): a kill under the beam: +5% life, half the energy back, half the cooldown gone */
@@ -6042,7 +6042,8 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     for(const o of this.heroes)if(o!==h&&o.alive)o.plan=null;return true;}
   mcEnd(h,why){if(!h.mcPup&&!(h.mcT>0))return;h.mcT=0;const P=h.mcPup;h.mcPup=null;if(P){P.dead=true;this.enemies=this.enemies.filter(e=>e!==P);}h.plan=null;h.lockedPlan=null;h.planLock=0;
     for(const o of this.heroes)if(o.plan&&o.plan.tgt===P)o.plan=null;const gy=h.gy||this.G,hx=this.heroX(h);this.text(hx,gy-62,why==='down'?'WORM DIED':'SHOOK IT OFF','#c8a0ff');this.goreFx(hx,gy,.4,1,4);this.ev('gutpop',{});}
-  mcStep(dt){for(const h of this.heroes){if(!h.mcPup&&!(h.mcT>0))continue;if(!h.alive||h.downed){this.mcEnd(h,'down');continue;}
+  mcStep(dt){if(!this._lmS&&this.slot&&this.slot.heroes){this._lmS=1;for(const h of this.heroes){const L=this.slot.heroes[h.key];if(L&&h.base&&h.max>0)L.lastMax=Math.round(h.max);}}   /* 0.12.846 remember max life for life-cost tooltips */
+    for(const h of this.heroes){if(!h.mcPup&&!(h.mcT>0))continue;if(!h.alive||h.downed){this.mcEnd(h,'down');continue;}
       const P=h.mcPup;if(P){const d=P.hp0-P.hp;if(d>.01){P.hp0=P.hp;this.hurtHero(h,d,null);}if(!h.alive||h.downed){this.mcEnd(h,'down');continue;}P.x=this.heroX(h);P.gy=h.gy||this.G;P.hp=P.hp0=h.hp;P.max=h.max;P.dead=false;P.stun=0;P.kbv=0;P.slow=0;}
       h.mcT-=dt;if(h.mcT<=0)this.mcEnd(h,'time');}}
   mcAl(al){const M=this.heroes.filter(h=>h.alive&&h.mcT>0);return M.length?al.concat(M):al;}
@@ -7639,7 +7640,7 @@ for(const [k,C] of Object.entries(CHAR)){const cut=(a,did)=>{if(!a||a.passive||!
 /* 0.12.844 (Kyle): JP's No_Scope and Trawl_Line cost exactly 50 energy each (pinned after every energy pass) */
 {for(const a of CHAR.jp.abilities||[])if(a.id==='noscope'||a.id==='trash'){const old=a.en;a.en=50;if(typeof ABIL_DESC[a.id]==='string')ABIL_DESC[a.id]=ABIL_DESC[a.id].replace(new RegExp('\\b'+old+' energy'),'50 energy');}}
 /* 0.12.845 (Kyle): every ability that used to be free (no energy, no life cost) costs 25: Toke_Break, Fan_The_Hammer, Tactical_Retreat. Set after the old energy passes; any future "all abilities" energy change goes AFTER this and applies to these too. */
-{const pin=(a,id)=>{if(!a)return;const old=a.en;a.en=25;if(typeof ABIL_DESC[id]==='string')ABIL_DESC[id]=ABIL_DESC[id].replace(new RegExp('\\b'+old+' energy'),'25 energy');};pin(CHAR.jp.abilities.find(a=>a.id==='toke'),'toke');pin(CHAR.bub.abilities.find(a=>a.id==='fanhammer'),'fanhammer');{const D=CHAR.robot.abilities.find(a=>a.id==='directive');if(D&&D.retreat){D.retreat.en=25;if(typeof ABIL_DESC.directive==='string')ABIL_DESC.directive=ABIL_DESC.directive.replace(/TACTICAL_RETREAT \(\d+ energy/,'TACTICAL_RETREAT (25 energy');}}}
+{const pin=(a,id)=>{if(!a)return;const old=a.en;a.en=25;if(typeof ABIL_DESC[id]==='string')ABIL_DESC[id]=ABIL_DESC[id].replace(new RegExp('\\b'+old+' energy'),'25 energy');};pin(CHAR.jp.abilities.find(a=>a.id==='toke'),'toke');{const S=CHAR.cultist.abilities.find(a=>a.id==='syphon');if(S){const old=S.en;S.en=80;if(typeof ABIL_DESC.syphon==='string')ABIL_DESC.syphon=ABIL_DESC.syphon.replace(/^Life_Tether · \d+ energy/,'Life_Tether · 80 energy');}}   /* 0.12.846 (Kyle): Life_Tether 80 energy */pin(CHAR.bub.abilities.find(a=>a.id==='fanhammer'),'fanhammer');{const D=CHAR.robot.abilities.find(a=>a.id==='directive');if(D&&D.retreat){D.retreat.en=25;if(typeof ABIL_DESC.directive==='string')ABIL_DESC.directive=ABIL_DESC.directive.replace(/TACTICAL_RETREAT \(\d+ energy/,'TACTICAL_RETREAT (25 energy');}}}
 {const sk=CHAR.cheez.abilities.find(a=>a.id==='sake');if(sk&&ABIL_DESC.sake)ABIL_DESC.sake=ABIL_DESC.sake.replace(/\d+ energy comes back(?![\s\S]*\d+ energy comes back)/,Math.round(sk.en*.75)+' energy comes back').replace(/\d+ energy comes back/,Math.round(sk.en*.5)+' energy comes back');}
 for(const C of Object.values(CHAR))for(const a of C.abilities||[])if(a.en>0&&typeof ABIL_DESC[a.id]==='string')ABIL_DESC[a.id]=ABIL_DESC[a.id].replace(/· \d+ energy/,'· '+a.en+' energy');   /* 0.12.423: tooltip cost headers always match the real cost */
 /* ======================================================================= 0.12.311 (Kyle) TALENT TREES
@@ -7778,7 +7779,9 @@ function capNerf(k,tal){const [t,L,b]=tal.split(':');if(t!=='cap')return tal;con
   N.txt=txt.replace(/\u0000(\d+)\u0000/g,(m,i)=>swaps[+i]);HCAP[k][L][nb]=N;return 'cap:'+L+':'+nb;}
 /* 0.12.423 (Kyle): ability tooltips show the hero's own numbers after his talents (15% + a 5% talent shows 20%) */
 const SEC_F=['cd','dur','T','stun','root','fuse','life','window','every','cast','slowT','markT','shieldT','high','soberAfter'];const PX_F=['r','range','rx','reach','depth'];
-function abilDesc(k,H,id){const base=ABIL_DESC[id];if(typeof base!=='string'||!H)return base;let C1;try{C1=talChar(k,H);}catch(e){return base;}const C0=CHAR[k];if(!C1||C1===C0)return base;
+/* 0.12.846 (Kyle): life costs show only the total for this hero (from his max life in his last fight); before his first fight it reads as % + flat */
+function lifeTok(str,H){if(typeof str!=='string'||str.indexOf('{LIFE:')<0)return str;return str.replace(/\{LIFE:([\d.]+):(\d+)\}/g,(m,p,f)=>H&&H.lastMax>0?String(Math.round(H.lastMax*(+p)+(+f))):Math.round(+p*100)+'% of his max +'+f);}
+function abilDesc(k,H,id){const base=lifeTok(ABIL_DESC[id],H);if(typeof base!=='string'||!H)return base;let C1;try{C1=talChar(k,H);}catch(e){return base;}const C0=CHAR[k];if(!C1||C1===C0)return base;
   const A0=(C0.abilities||[]).find(a=>a.id===id),A1=(C1.abilities||[]).find(a=>a.id===id);if(!A0||!A1)return base;let txt=base,hit=0;
   const fm=(v,d)=>String(Math.round(v*Math.pow(10,d))/Math.pow(10,d));
   const sw=[];const sub=(from,to)=>{if(from===to)return;const i=txt.indexOf(from);if(i<0)return;txt=txt.slice(0,i)+'\u0001'+sw.length+'\u0001'+txt.slice(i+from.length);sw.push(to);hit++;};
