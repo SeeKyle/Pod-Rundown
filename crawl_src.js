@@ -1531,7 +1531,7 @@ const CHAR={
     abilities:[
       // Toke_Break: 2s, he can keep walking but does nothing else, then he's HIGH for 30s and patched up 6%. No energy, 22s.
       //   IF I'm not high (or nearly down) AND nothing is within 45px THEN spark one up.
-      {id:'toke',name:'Toke_Break',en:0,cd:26.5,dur:2,high:30,heal:.06},
+      {id:'toke',name:'Toke_Break',en:25,cd:26.5,dur:2,high:30,heal:.06},
       // Protect_the_Familia: IF an ally is under 55% with a zombie on them (or under 35%) within ~660px THEN rush to them, immune while rushing;
       //   on arrival we both get a shield worth 50% of my max HP for 5s. 0.12.93 (Kyle): Shield_Bash is baked in: he shoves the ally 75px toward
       //   the friend furthest left AND bashes the closest zombie 75px the other way for 2d4 (1s stun). 50 energy, 20s.
@@ -1635,7 +1635,7 @@ const ABIL_DESC={
   botclock:'Overclock · 45 energy · 21.5s. Pushes the brood past the limits for 6s: spider-bots move and bite 50% faster and take 30% less damage, and Brood_Bot itself attacks 20% faster.',
   wireweb:'Wire_Web · 45 energy · 14.5s. Fires a net of steel wire at the thickest crowd within 480px: every zombie within 90px of it is slowed 40% for 3s.',
   scrapper:'Scrap_Recycler (passive) · whenever one of its spider-bots is destroyed or blows up, Brood_Bot salvages the scrap: it repairs 4% of its max HP and gets 6 energy. (Repairs work on machines; healing doesn\'t.)',
-  fanhammer:'Fan_The_Hammer · 2 charges, one comes back every 10.5s. Bub fans the hammer: up to 7 rounds from his magazine over 1.5s, sprayed in a cone at the zombies in front of him. Every round is a normal pistol shot (2d3, legs get maimed) (bats in the air too), each 1d6+2.',
+  fanhammer:'Fan_The_Hammer · 25 energy · 2 charges, one comes back every 10.5s. Bub fans the hammer: up to 7 rounds from his magazine over 1.5s, sprayed in a cone at the zombies in front of him. Every round is a normal pistol shot (2d3, legs get maimed) (bats in the air too), each 1d6+2.',
   gravebite:'Grave_Bite · 45 energy · 11s. Grabs a zombie up to 120px away and drags it in to his mouth over 0.5s (it can\'t act while he hauls it), then takes a bite out of it before the half second is up: 2d8, and he heals 40% of the damage (that\'s eating, not healing, so it works on the undead).',
   ofrenda:'Ode_To_Joy · 50 energy · 22s. Sets down his old tape player blasting Beethoven, the way Dr. Logan taught him. For 8s everyone within 165px heals 2% of their max HP a second and gets 4 energy a second. (Bub is undead: the healing does nothing for him, but he gets the energy.)',
   undying:'Undying_Appetite (passive) · the dead don\'t stay down, and they\'re always hungry. When Bub kills a zombie, 35% of the time its body stays down; when it goes quiet and he\'s hurt, he shambles over, kneels and eats it for 2s, healing 12% of his max HP (bodies rot away after 10s). And once a stage, a hit that would put him down leaves him standing at 30% HP instead.',
@@ -1714,10 +1714,10 @@ const ABIL_DESC={
   medbay:'Medical_Bay_Upgrade · 35 energy · 20s. He injects a hurt ally (not a machine) with a serum: 50% of their max life healed over 10s, 20% less damage taken, and 20% faster attacks and movement. While this is picked he also counts as a Medic for team roles.',
   aerial:'Aerial_Assault (ultimate) · no energy · 45s. He flies up for 20s: ground zombies can\'t touch him, his lazer reaches 50% further, and Arc_Surge and Missile_Barrage come back twice as fast.',
   overdrive:'Maximum_Overdrive (ultimate) · no energy · 40s. For 15s he redlines: up to +100% attack and move speed, +50% cooldown speed and +5 energy a second, holding strong for 10s and then fading fast over the last 5s. When it ends he is stunned for 5s.',
-  directive:'Primary_Directive · one skill, two choices, one shared cooldown. TACTICAL_RETREAT (free, 53.5s): when he drops under 30% he jetpacks in a big arc back to the rear; a blue shield caps every hit at 5 in the air and he fires about 3 missiles on the way. CARPET_BOMB (45 energy, 40s): jetpacks FORWARD 350 to 600px (never a short hop) over the horde and drops 6 missiles onto whatever is under him (same shield). Either one lands with a GROUND SMASH: 2d6 to everything within 135px, knocked hard away from him. Using either puts both on cooldown. He bombs on 4+ zombies (or a boss) ahead while over 45%, and saves it to bail out when he\'s low.',
+  directive:'Primary_Directive · one skill, two choices, one shared cooldown. TACTICAL_RETREAT (25 energy, 53.5s): when he drops under 30% he jetpacks in a big arc back to the rear; a blue shield caps every hit at 5 in the air and he fires about 3 missiles on the way. CARPET_BOMB (45 energy, 40s): jetpacks FORWARD 350 to 600px (never a short hop) over the horde and drops 6 missiles onto whatever is under him (same shield). Either one lands with a GROUND SMASH: 2d6 to everything within 135px, knocked hard away from him. Using either puts both on cooldown. He bombs on 4+ zombies (or a boss) ahead while over 45%, and saves it to bail out when he\'s low.',
   missiles:'Missile_Barrage · 60 energy · 55s. The pod on his back pops open and lobs 2 missiles high over the fight onto a group, spread wide; each one 2d4 in a small blast.',
   smoke:'Smoke_Screen · 50 energy · 21.5s. Lobs smoke between a hurt ally and the zombies on them: a 180px cloud for 6s. Zombies inside move 30% slower and miss half their attacks. Allies inside dodge 25% of hits and are STEALTHED (zombies lose track of them) until 5s after they step out or attack.',
-  toke:'Toke_Break · no energy · 26.5s · 2s. He sparks up a big one and keeps walking but does nothing else while he smokes; then he\'s HIGH for 30s (see Wake_n_Bake) and feels 6% better.',
+  toke:'Toke_Break · 25 energy · 26.5s · 2s. He sparks up a big one and keeps walking but does nothing else while he smokes; then he\'s HIGH for 30s (see Wake_n_Bake) and feels 6% better.',
   familia:'Protect_the_Familia · 60 energy · 24s (starts after the dash). When a friend within 660px drops under 55% with a zombie near (or under 35%), he dashes in front of them, untouchable and setting off nothing. Both get a shield worth 50% of his max HP for 5s and the friend is shoved 75px back. A zombie right beside him is bashed: 2d4, a 1s stun, sent flying into its friends (1d4 each).',
   noscope:'No_Scope · 50 energy · 16.5s. The gamer in him: a hip-fired Kar98 flick that punches through up to 3 zombies in a line for 3d6 each, with +15% crit. Used when 2+ zombies line up in front of him, on one big one, or right after a Kar98 shot to finish off a lone zombie it would likely kill.',
   trash:'Trawl_Line · 50 energy · 13s. He drags a weighted net line across the lane in front of him: up to 6 zombies within 150px ahead take 2d4 and get dragged into a tight bunch on his lane about 40px in front of him, slowed 20% for 2s. All lined up for a No_Scope: casting it instantly takes 10s off No_Scope\'s cooldown, and when the haul lands he fires No_Scope right away if it\'s off cooldown. He uses it when 3+ zombies are ahead of him, or 2 that are spread out. While HIGH it comes back 25% sooner.',
@@ -2027,7 +2027,7 @@ CHAR.robot={name:'Warhound',role:'Flamethrower + Targeted Lazer',combo:0,flatHp:
     //   and land slowly. While flying: every hit is capped at 5 damage (blue shield) and I fire ~3 single missiles at random enemies. 40s ICD.
     // 0.12.245 (Kyle) PRIMARY_DIRECTIVE: one skill, two choices that share one cooldown: Tactical_Retreat (free, under 30%: back) or Carpet_Bomb (45 energy: forward). Using either one puts both on cooldown (retreat 40s, bomb 30s).
     {id:'directive',name:'Primary_Directive',en:0,cd:40,
-     retreat:{id:'retreat',name:'Tactical_Retreat',en:0,cd:53.5,under:.3,icd:53.5,T:2.6,H:38,shots:3,cap:5,x1:100/3},
+     retreat:{id:'retreat',name:'Tactical_Retreat',en:25,cd:53.5,under:.3,icd:53.5,T:2.6,H:38,shots:3,cap:5,x1:100/3},
     // 0.12.236 (Kyle) Carpet_Bomb (active, the other jetpack mode): IF 4+ zombies (or a boss) are 40-390px ahead of me AND I'm over 45% THEN I jetpack FORWARD
     //   ~360px and let loose 9 missiles (triple the retreat's 3) onto whatever is under my flight path. Same blue shield in the air. 45 energy, 30s.
     // Both modes (0.12.236): when I land, a GROUND SMASH: 2d6 to everything within 135px and a big knockback away from me on either side.
@@ -2956,7 +2956,7 @@ function planKeep(g,u,oldP,newP){const P=oldP||u.lockedPlan;if(!P||!(u.planLock>
 /* 0.12.807 (Kyle) Bub's pistol: a Smith & Wesson Model 59. 2d3 a shot, a shot every 2s, 14-round magazine, 9s reload.
    Shots that land in the bottom third of a zombie (its legs) maim it: 40% slower for 3s (half on Alphas). */
 {const B=CHAR.bub;if(B&&B.ranged){Object.assign(B.ranged,{dice:[2,3],flat:0,every:1.1,clip:14,reload:4.5,maim:{slow:.4,T:3}});}
- const F=B&&(B.abilities||[]).find(a=>a.id==='fanhammer');if(F)Object.assign(F,{en:0,cd:10.5,stacks:2,shots:7,over:1.5,cone:1,flat:0});}
+ const F=B&&(B.abilities||[]).find(a=>a.id==='fanhammer');if(F)Object.assign(F,{en:25,cd:10.5,stacks:2,shots:7,over:1.5,cone:1,flat:0});}
 /* 0.12.795 (Kyle) ABILITY DICE. Formula: budget = 2 x cooldown (capped at 40s; ultimates use their full cooldown x1.5), x area
    (single 1, small 0.8, medium 0.6, big/line/cone 0.45-0.6), x control (light 0.85, a stun/root of 1s+ 0.6), x0.8 for burns,
    split over the hits a zombie takes (zones count half their ticks, summons spread over 3 targets), then the nearest die.
@@ -3587,7 +3587,7 @@ class Game{
        else if(h.plan&&h.plan.reviveD&&Math.random()<.05+.45*pl){h.revDecide={D:h.plan.reviveD,until:this.t+1.5,go:false};h.plan=null;h.thinkT=0;}}}
     /* 0.12.56: heavy hits shove heroes back a little (boss hits and anything over 15% of max HP); knockback resistance and The Mountain cut it */
     if(from&&from.E&&h.key&&(from.boss||amt>=h.max*.15)){const v=(from.boss?48:24)*(1-Math.min(.95,h.kbRes||0));if(v>1){h.kbv=Math.max(h.kbv||0,v);h.kbDir=(from.x>=this.heroX(h))?-1:1;}}
-    if(h.key==='robot'&&h.alive&&h.hp>0&&h.hp/h.max<.3&&!h.jet&&!(h.pdT>0)&&(h.base.char.abilities||[]).some(a=>a.id==='directive'))this.startJet(h);
+    if(h.key==='robot'&&h.alive&&h.hp>0&&h.hp/h.max<.3&&!h.jet&&!(h.pdT>0)&&(h.base.char.abilities||[]).some(a=>a.id==='directive')){const R=((h.base.char.abilities||[]).find(a=>a.id==='directive')||{}).retreat;if(!R||spendEnergy(h,R.en||0,R))this.startJet(h);}   /* 0.12.845 (Kyle): Tactical_Retreat costs 25 energy */
     h.hitFlash=.12;this.text(h.x+4,this.G-52,Math.round(amt),'#ff5a5a');if(h.key&&!this.demo)this.st8(h).taken+=amt;
     {const PL=h.base&&h.base.char&&(h.base.char.abilities||[]).find(a=>a.id==='plating');if(PL){h.plStacks=(h.plStacks||0)+1;   // Reactive_Plating
       if(h.plStacks>=PL.stacks&&!(h.plCd>this.t)){h.plStacks=0;h.plCd=this.t+PL.cd;h.shield=Math.max(h.shield||0,h.max*PL.shield);h.shieldT=PL.shieldT;this.shake=Math.max(this.shake||0,.3);
@@ -5562,7 +5562,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
           this.text(hx,gy-56,'TRAWL!','#7fd6ff');
           if(Math.random()<.6)Comms.bubble(this,h,Comms.pick(['Get in the net!','Big haul today, boys!','Reel \'em in, line \'em up!','Fish in a barrel!']),true);return;}}
       // Toke_Break
-      if(TK&&h.tkT<=0&&!(h.highT>3)&&!this.enemies.some(e=>!e.dead&&Math.abs(e.x-h.x)<32)){h.tkT=TK.cd*(1-(h.cdr||0));this.abilXp(h,TK);h.smoking={t:0};if(Math.random()<.7)Comms.bubble(this,h,Comms.pick(['Hold up, smoke break.','Pause the game, I gotta hit this.','One sec, one sec...','Medicinal. Totally medicinal.']));return;}}
+      if(TK&&h.tkT<=0&&!(h.highT>3)&&(h.en||0)>=(TK.en||0)&&!this.enemies.some(e=>!e.dead&&Math.abs(e.x-h.x)<32)&&spendEnergy(h,TK.en||0,TK)){h.tkT=TK.cd*(1-(h.cdr||0));   /* 0.12.845 (Kyle): 25 energy (was free) */h.smoking={t:0};if(Math.random()<.7)Comms.bubble(this,h,Comms.pick(['Hold up, smoke break.','Pause the game, I gotta hit this.','One sec, one sec...','Medicinal. Totally medicinal.']));return;}}
     // ---- Call Companion (Flannel_Man)
     /* 0.12.490: the Loyal Companion / Road_Warrior return timer moved to palBackStep (it runs every frame, so she's back right on time) */
     const PB=(C.abilities||[]).find(a=>a.id==='pal');if(PB){if(h.palT==null)h.palT=(PB?PB.cd:0)*.15;if(h.palT>0)h.palT-=dt;}
@@ -7638,6 +7638,8 @@ for(const [k,C] of Object.entries(CHAR)){const cut=(a,did)=>{if(!a||a.passive||!
   for(const a of C.abilities||[]){cut(a);for(const sub of ['carpet','retreat','tower','barrier','car','tow'])if(a[sub]&&typeof a[sub]==='object')cut(a[sub],a.id);}}
 /* 0.12.844 (Kyle): JP's No_Scope and Trawl_Line cost exactly 50 energy each (pinned after every energy pass) */
 {for(const a of CHAR.jp.abilities||[])if(a.id==='noscope'||a.id==='trash'){const old=a.en;a.en=50;if(typeof ABIL_DESC[a.id]==='string')ABIL_DESC[a.id]=ABIL_DESC[a.id].replace(new RegExp('\\b'+old+' energy'),'50 energy');}}
+/* 0.12.845 (Kyle): every ability that used to be free (no energy, no life cost) costs 25: Toke_Break, Fan_The_Hammer, Tactical_Retreat. Set after the old energy passes; any future "all abilities" energy change goes AFTER this and applies to these too. */
+{const pin=(a,id)=>{if(!a)return;const old=a.en;a.en=25;if(typeof ABIL_DESC[id]==='string')ABIL_DESC[id]=ABIL_DESC[id].replace(new RegExp('\\b'+old+' energy'),'25 energy');};pin(CHAR.jp.abilities.find(a=>a.id==='toke'),'toke');pin(CHAR.bub.abilities.find(a=>a.id==='fanhammer'),'fanhammer');{const D=CHAR.robot.abilities.find(a=>a.id==='directive');if(D&&D.retreat){D.retreat.en=25;if(typeof ABIL_DESC.directive==='string')ABIL_DESC.directive=ABIL_DESC.directive.replace(/TACTICAL_RETREAT \(\d+ energy/,'TACTICAL_RETREAT (25 energy');}}}
 {const sk=CHAR.cheez.abilities.find(a=>a.id==='sake');if(sk&&ABIL_DESC.sake)ABIL_DESC.sake=ABIL_DESC.sake.replace(/\d+ energy comes back(?![\s\S]*\d+ energy comes back)/,Math.round(sk.en*.75)+' energy comes back').replace(/\d+ energy comes back/,Math.round(sk.en*.5)+' energy comes back');}
 for(const C of Object.values(CHAR))for(const a of C.abilities||[])if(a.en>0&&typeof ABIL_DESC[a.id]==='string')ABIL_DESC[a.id]=ABIL_DESC[a.id].replace(/· \d+ energy/,'· '+a.en+' energy');   /* 0.12.423: tooltip cost headers always match the real cost */
 /* ======================================================================= 0.12.311 (Kyle) TALENT TREES
