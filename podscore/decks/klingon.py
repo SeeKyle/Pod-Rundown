@@ -49,7 +49,6 @@ TAGS = {
  "Glittering Massif": T('tapped R/W typed dual; cycling', land(1, C, 'T', typed=1, flex=1)),
  "Umbral Expanse": T('tapped W/B typed dual; cycling', land(1, C, 'T', typed=1, flex=1)),
  "Eclipsed Steppe": T('W/B typed dual, untapped with two basics', land(1, C, 0.7, typed=1)),
- "Shattered Landscape": T('colorless; sacrifice for a basic; cycling', land(1, C, flex=1)),
  "Vault of Champions": T('W/B, untapped in multiplayer', land(1, C)),
 }
 
@@ -58,7 +57,7 @@ _SRC = {'zurgo': ["Mardu Siegebreaker", "Duke Ulder Ravengard", "Kargan Warleade
                   "Echoing Assault", "Primaris Eliminator", "Harper Recruiter", "Ultramarines Honour Guard", "Ogre Battledriver",
                   "Nahiri, Heir of the Ancients", "Infantry Shield", "Phlage, Titan of Fire's Fury", "Merciless Executioner", "Greven, Predator Captain",
                   "Zurgo, Thunder's Decree", "Herald of Dromoka", "Fleshbag Marauder", "Thunderwolf Cavalry", "Arcane Signet", "Sol Ring",
-                  "Battlefield Forge", "Nomad Outpost", "Path of Ancestry", "Smoldering Marsh", "Blood Crypt", "Marsh Flats", "Bloodstained Mire"],
+                  "Battlefield Forge", "Ash Barrens", "Nomad Outpost", "Path of Ancestry", "Smoldering Marsh", "Blood Crypt", "Marsh Flats", "Bloodstained Mire"],
         'casino': ["Professional Face-Breaker"], 'eddie_narset': ["Combat Celebrant"], 'family': ["Mind Stone", "Path to Exile"],
         'mathas': ["Talisman of Conviction", "Talisman of Hierarchy", "Talisman of Indulgence", "Night's Whisper", "Foreboding Ruins", "Furycalm Snarl", "Shineshadow Snarl"],
         'eddie_vivi': ["Disrupt Decorum"], 'eddie_splinter': ["Vindicate"], 'depala': ["Return to Dust", "Clifftop Retreat", "Command Tower", "Rogue's Passage"],
