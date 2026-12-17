@@ -7636,6 +7636,8 @@ for(const [k,C] of Object.entries(CHAR)){const up=(a,did)=>{if(!a||a.passive||!(
 for(const [k,C] of Object.entries(CHAR)){const cut=(a,did)=>{if(!a||a.passive||!(a.en>=10)||(k==='cultist'&&a.id==='syphon'))return;const old=a.en,nw=Math.max(5,old-5);if(nw===old)return;   /* 0.12.424 (Kyle): 5 less each, not 10% */a.en=nw;did=did||a.id;
     if(ABIL_DESC[did]&&typeof ABIL_DESC[did]==='string')ABIL_DESC[did]=ABIL_DESC[did].replace(new RegExp('\\b'+old+' energy'),nw+' energy');};
   for(const a of C.abilities||[]){cut(a);for(const sub of ['carpet','retreat','tower','barrier','car','tow'])if(a[sub]&&typeof a[sub]==='object')cut(a[sub],a.id);}}
+/* 0.12.844 (Kyle): JP's No_Scope and Trawl_Line cost exactly 50 energy each (pinned after every energy pass) */
+{for(const a of CHAR.jp.abilities||[])if(a.id==='noscope'||a.id==='trash'){const old=a.en;a.en=50;if(typeof ABIL_DESC[a.id]==='string')ABIL_DESC[a.id]=ABIL_DESC[a.id].replace(new RegExp('\\b'+old+' energy'),'50 energy');}}
 {const sk=CHAR.cheez.abilities.find(a=>a.id==='sake');if(sk&&ABIL_DESC.sake)ABIL_DESC.sake=ABIL_DESC.sake.replace(/\d+ energy comes back(?![\s\S]*\d+ energy comes back)/,Math.round(sk.en*.75)+' energy comes back').replace(/\d+ energy comes back/,Math.round(sk.en*.5)+' energy comes back');}
 for(const C of Object.values(CHAR))for(const a of C.abilities||[])if(a.en>0&&typeof ABIL_DESC[a.id]==='string')ABIL_DESC[a.id]=ABIL_DESC[a.id].replace(/· \d+ energy/,'· '+a.en+' energy');   /* 0.12.423: tooltip cost headers always match the real cost */
 /* ======================================================================= 0.12.311 (Kyle) TALENT TREES
