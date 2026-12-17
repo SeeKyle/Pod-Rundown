@@ -47,6 +47,7 @@ TAGS = {
  "Valorous Stance": T('instant: indestructible, or destroy a toughness 4+ creature', answer(2, 'destroy', inst=1, cond=0.7), survive(2, prot1=1, inst=1)),
  "Canyon Slough": T('tapped B/R typed dual; cycling', land(1, C, 'T', typed=1, flex=1)),
  "Unclaimed Territory": T('colorless, or any color for Warrior creature spells (name Warrior)', land(1, C)),
+ "Glittering Massif": T('tapped R/W typed dual; cycling', land(1, C, 'T', typed=1, flex=1)),
  "Umbral Expanse": T('tapped W/B typed dual; cycling', land(1, C, 'T', typed=1, flex=1)),
  "Eclipsed Steppe": T('W/B typed dual, untapped with two basics', land(1, C, 0.7, typed=1)),
  "Vault of Champions": T('W/B, untapped in multiplayer', land(1, C)),
