@@ -1538,11 +1538,11 @@ const CHAR={
       {id:'familia',name:'Protect_the_Familia',en:60,cd:24,range:220,spd:120,shield:.5,shieldT:5,push:25,under:.55,bashDice:[2,4],bashPush:25,bashStun:1},
       // 0.12.93 No_Scope (replaces Shield_Bash): the gamer in him. A hip-fired Kar98 flick that punches through up to 3 zombies in a line
       //   for 3d6 each (+15% crit). IF 2+ zombies are lined up in front of me within 290px (or a big one) THEN no-scope it. 35 energy, 15s.
-      {id:'noscope',name:'No_Scope',en:50,cd:24,dice:[3,6],pierce:3,range:290,crit:.15},   // 0.12.94: toned down (was 4d6, 30 energy, 10s)
+      {id:'noscope',name:'No_Scope',en:50,cd:15,dice:[3,6],pierce:3,range:290,crit:.15},   // 0.12.94: toned down (was 4d6, 30 energy, 10s)
       // 0.12.454 (Kyle) Trawl_Line (replaces Trash_Talk; the id stays 'trash'): he drags a weighted net line across the lane in front of him.
       //   Every zombie it catches (up to 6) within 150px ahead takes 2d4 and is dragged into a tight bunch on his lane ~40px in front of him,
       //   slowed 20% for 2s: lined up for a No_Scope. IF 3+ zombies are ahead within reach (or 2 spread out) THEN trawl. 30 energy, 12s.
-      {id:'trash',name:'Trawl_Line',en:50,cd:22.5,len:150,max:6,dice:[2,4],flat:0,dmgMul:1,drag:1,slow:.2,stun:0,bleed:0},
+      {id:'trash',name:'Trawl_Line',en:50,cd:20,len:150,max:6,dice:[2,4],flat:0,dmgMul:1,drag:1,slow:.2,stun:0,bleed:0},
       // Wake_n_Bake (passive): HIGH = Trawl_Line back 25% sooner (0.12.454), +10% dodge, 10% less damage taken, +1 energy/s, +10% sword speed. Sober (not high for 10s+) =
       //   -6 accuracy, -10% move and attack speed, and he gets grumpy.
       {id:'baked',name:'Wake_n_Bake',passive:1,dodge:.2,dr:.2,en:1,   /* 0.12.151 (Kyle): +1 energy a second (was 2) */mspd:.2,slide:4,soberAfter:10,acc:-6,slow:.1}]},   // 0.12.79: high bonuses doubled + slides 4 toward slasher
@@ -1720,7 +1720,7 @@ const ABIL_DESC={
   toke:'Toke_Break · no energy · 26.5s · 2s. He sparks up a big one and keeps walking but does nothing else while he smokes; then he\'s HIGH for 30s (see Wake_n_Bake) and feels 6% better.',
   familia:'Protect_the_Familia · 60 energy · 24s (starts after the dash). When a friend within 660px drops under 55% with a zombie near (or under 35%), he dashes in front of them, untouchable and setting off nothing. Both get a shield worth 50% of his max HP for 5s and the friend is shoved 75px back. A zombie right beside him is bashed: 2d4, a 1s stun, sent flying into its friends (1d4 each).',
   noscope:'No_Scope · 50 energy · 16.5s. The gamer in him: a hip-fired Kar98 flick that punches through up to 3 zombies in a line for 3d6 each, with +15% crit. Used when 2+ zombies line up in front of him, on one big one, or right after a Kar98 shot to finish off a lone zombie it would likely kill.',
-  trash:'Trawl_Line · 50 energy · 13s. He drags a weighted net line across the lane in front of him: up to 6 zombies within 150px ahead take 2d4 and get dragged into a tight bunch on his lane about 40px in front of him, slowed 20% for 2s. All lined up for a No_Scope: it takes 3s off No_Scope\'s cooldown, and if that makes it ready he fires it right after. He uses it when 3+ zombies are ahead of him, or 2 that are spread out. While HIGH it comes back 25% sooner.',
+  trash:'Trawl_Line · 50 energy · 13s. He drags a weighted net line across the lane in front of him: up to 6 zombies within 150px ahead take 2d4 and get dragged into a tight bunch on his lane about 40px in front of him, slowed 20% for 2s. All lined up for a No_Scope: casting it instantly takes 10s off No_Scope\'s cooldown, and when the haul lands he fires No_Scope right away if it\'s off cooldown. He uses it when 3+ zombies are ahead of him, or 2 that are spread out. While HIGH it comes back 25% sooner.',
   baked:'Wake_n_Bake · Passive. While HIGH: Trawl_Line comes back 25% sooner, +20% dodge, 20% less damage taken, +1 energy a second, +20% sword speed, and he leans 4 toward Slasher. Sober for 10s+: -6 accuracy and 10% slower moving and attacking. Sword & Board (built in): 20% to BLOCK a hit outright with the shield.',
   aimed:'Aimed Shot · 75 energy · 12s · 3s aim with a laser sight. Always a headshot for rifle damage + 75% of his Dexterity, +5% crit, 2.5x crit damage, pierces. If the shot kills, what\'s left of its cooldown is halved.',
   trip:'Proximity_Bomb · 55 energy · 8s. Goes off when a zombie comes within 40px in its lane (20px a lane up or down). OVERHAND: thrown 300-450px, blows on impact for 2d8. UNDERHAND: rolls 150px ahead and arms in a moment for 2d12 and a wider blast (1d8 if tripped early). A bomb left behind off screen halves the rest of the cooldown.',
@@ -3405,7 +3405,7 @@ class Game{
     if(W.t>=CAST+HAUL){const TT=W.TT,mul=(h.atk/h.base.atk)*(h.meleeDmg||1);
       for(const c of W.caught){const e=c.e;e.trawled=0;if(e.dead)continue;if(e.laneI!=null&&h.laneI!=null)e.laneI=h.laneI;
         this.hitEnemy(e,(this.rollDice(TT.dice)+(TT.flat||0))*mul*(TT.dmgMul||1),h,{sure:1});if(e.dead)continue;e.slow=Math.max(e.slow||0,TT.slow);e.slowT=Math.max(e.slowT||0,2);if(TT.stun)e.stun=Math.max(e.stun||0,TT.stun);if(TT.bleed)this.addBleed(e,TT.bleed,4);}
-      if(h.bsT>0)h.bsT=Math.max(0,h.bsT-3);if(h.bsT>0&&h.bsT<1)h.bsT=Math.min(h.bsT,.35);   // the haul is lined up: No_Scope 3s sooner, right away if it was nearly ready
+      h.nsNow=1;   // 0.12.843 (Kyle): the haul is lined up: he tries a No_Scope at once if it's off cooldown
       this.fx.push({k:'puff',x:W.bx,y:W.gy-4,t:0,life:.5,s:1.2});h.trawl=null;}}
   mountStep(h,dt){if(!h.mountOn||!h.alive)return;h.trT=(h.trT||0)-dt;if(h.trT>0||!h.moving)return;const hx=this.heroX(h),f=h.face||1;
     for(const e of this.enemies){if(e.dead||e.boss||e.fly||e.bossForm)continue;const d=(e.x-hx)*f;if(d<0||d>16)continue;if(Math.abs((e.gy!=null?e.gy:this.G)-(h.gy||this.G))>12)continue;if((e.trampT||0)>this.t)continue;
@@ -5540,11 +5540,12 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         const o=dn[0]||this.alive().filter(a=>a!==h&&!a.pet&&!a.perch&&Math.abs(this.heroX(a)-h.x)<=FM.range&&(a.hp/a.max<.35||(a.hp/a.max<FM.under&&this.enemies.some(e=>!e.dead&&Math.abs(e.x-this.heroX(a))<30)))).sort((p,q)=>p.hp/p.max-q.hp/q.max)[0];
         if(o&&spendEnergy(h,FM.en,FM)){h.fmT=999;h.rush={ally:o,t:0};h.rushT=1;h.laneI=o.laneI!=null?o.laneI:h.laneI;this.ev('dash',{});Comms.bubble(this,h,Comms.pick(['FAMILIA!','Hold on, I\'m coming!','HEY! That\'s my people!']),true);return;}}
       // No_Scope (0.12.93): IF 2+ zombies lined up ahead within range (or one big one, or 0.12.164 a lone one his last shot left nearly dead) THEN flick a piercing Kar98 shot through up to 3
-      if(BS&&h.bsT<=0&&(h.en||0)>=BS.en){const line=this.enemies.filter(e=>!e.dead&&!e.fly&&e.x>h.x&&e.x-h.x<=BS.range).sort((p,q)=>p.x-q.x).slice(0,BS.pierce);
+      const nsNow=h.nsNow;h.nsNow=0;   /* 0.12.843 a Trawl_Line haul just landed: try a No_Scope right now */
+      if(BS&&h.bsT<=0&&!h.trawl&&(h.en||0)>=BS.en){const line=this.enemies.filter(e=>!e.dead&&!e.fly&&e.x>h.x&&e.x-h.x<=BS.range).sort((p,q)=>p.x-q.x).slice(0,BS.pierce);
         const mul=(h.atk/h.base.atk)*(h.rangedDmg||1),avg=((BS.dice[0]*(BS.dice[1]+1))/2+(h.flatRanged||0))*mul;
         /* 0.12.164 (Kyle): follow-up finisher. IF I just fired my Kar98 (within ~1s) AND a lone zombie is left ahead with HP a No_Scope would very likely finish THEN flick it right away */
         const finish=line.length===1&&!line[0].boss&&h.rT<1&&!(h.aimHold>0)&&line[0].hp<=avg*1.1&&line[0].hp>3;
-        if((line.length>=2||finish||(line[0]&&(line[0].boss||(line[0].E&&line[0].E.big))))&&spendEnergy(h,BS.en,BS)){h.bsT=BS.cd*(1-(h.cdr||0));h.animR=.3;h.face=1;this.ev('jpns',{});this.ev('gun',{rifle:1,soft:1});   /* 0.12.380 (Kyle): JP's voice clip right as he No Scopes; 0.12.381: with a muffled rifle crack under it */
+        if((line.length>=2||finish||(nsNow&&line.length>=1)||(line[0]&&(line[0].boss||(line[0].E&&line[0].E.big))))&&spendEnergy(h,BS.en,BS)){h.bsT=BS.cd*(1-(h.cdr||0));h.animR=.3;h.face=1;this.ev('jpns',{});this.ev('gun',{rifle:1,soft:1});   /* 0.12.380 (Kyle): JP's voice clip right as he No Scopes; 0.12.381: with a muffled rifle crack under it */
           
           for(const e of line){let dmg=(this.rollDice(BS.dice)+(h.flatRanged||0))*(h.atk/h.base.atk)*(h.rangedDmg||1);if(Math.random()<(h.crit||0)+BS.crit){dmg*=h.critMul||2;this.text(e.x,e.y-30,'NO SCOPE!','#ffd23f');}this.hitEnemy(e,dmg,h,{kb:.4});if(e.dead&&BS.killEn>0){h.en=Math.min(h.enMax||100,(h.en||0)+BS.killEn);this.text(h.x,(h.gy||this.G)-46,'+'+BS.killEn+' EN','#7ad0ff');}}   /* 0.12.713 Gamer_Reflex full bonus */
           {const L=line[line.length-1],gy=h.gy!=null?h.gy:this.G,ty=L.gy!=null?L.gy:this.G;this.fx.push({k:'nstrace',x1:h.x+(h.face<0?-7:7),x2:L.x,y:gy-9-(h.leapH||0)*1.2*UNIT_SCALE,y2:ty-9,t:0,c:'#ffd23f'});   /* 0.12.327: from up a tower it's a diagonal shot down */}   /* 0.12.155 (Kyle): a hip-fire: from JP's hip to the last zombie's middle */this.ev('shot',{});
@@ -5553,6 +5554,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(TT&&h.ttT<=0&&(h.en||0)>=TT.en+(FM&&h.fmT<=3?FM.en*.5:0)){   /* 0.12.581: keeps some energy back for Protect_the_Familia */const f=h.face||1,hx=h.x,gy=h.gy!=null?h.gy:this.G;const ahead=this.enemies.filter(e=>!e.dead&&!e.fly&&!e.boss&&(e.x-hx)*f>8&&(e.x-hx)*f<=TT.len).sort((p,q)=>Math.abs(p.x-hx)-Math.abs(q.x-hx)).slice(0,TT.max);
         const spread=ahead.length>=2&&(Math.max(...ahead.map(e=>e.x))-Math.min(...ahead.map(e=>e.x))>40||new Set(ahead.map(e=>e.laneI)).size>1);
         if((ahead.length>=3||spread)&&spendEnergy(h,TT.en,TT)){h.ttT=TT.cd*(1-(h.cdr||0))*(h.highT>0?.75:1);   /* Wake_n_Bake: fishing high, he's back on the line 25% sooner */
+          if(BS&&h.bsT>0)h.bsT=Math.max(0,h.bsT-10);   /* 0.12.843 (Kyle): Trawl_Line instantly takes 10s off No_Scope's cooldown */
           h.animM=.45;h.animT=0;const bx=hx+f*40;
           /* 0.12.458 (Kyle): a real cast. The rod flicks, the weighted net flies out to the far end, then he hauls it back and every zombie caught
              in it is dragged along with the net into the bunch (no teleporting). The hit, slow, stun and bleed land when the net reaches him. */
