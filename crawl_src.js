@@ -140,7 +140,7 @@ const STYLE={
   robot:{atk:'gunner',proj:'gat',reach:22,range:160,hp:1,dmg:1},   // 0.12.17 Moss_Mech: arc blade + gatling arm   // 0.12.11 Lumber_Jack: axe + bow
   druid:{atk:'gunner',proj:'leaf',reach:18,range:220,hp:1,dmg:1},   // 0.12.9 Druid: nature caster and healer
   archer:{atk:'gunner',proj:'yarrow',reach:22,range:280,hp:1,dmg:1},painter:{atk:'gunner',proj:'paint',reach:18,range:220,hp:1,dmg:1},gambler:{atk:'gunner',proj:'coin',reach:18,range:225,hp:1,dmg:1},falconer:{atk:'gunner',proj:'yarrow',reach:20,range:260,hp:1,dmg:1},   // 0.12.7 Yumi_Archer: longbow + bow strike
-  chibi:{atk:'blade',proj:'kunai',reach:28,range:0,hp:1,dmg:1},   // 0.12.6 Tide_Warrior: sword only
+  chibi:{atk:'blade',proj:'kunai',reach:28,range:0,hp:1,dmg:1},odessa:{atk:'blade',proj:'kunai',reach:26,range:0,hp:1,dmg:1},   // 0.12.6 Tide_Warrior: sword only
   flannel_pal:{atk:'gunner',proj:'bullet',reach:16,range:250,hp:1,dmg:1},
   dog:{atk:'blade',proj:'bullet',reach:14,range:0,hp:1,dmg:1},   /* 0.12.44 Guard Dog (camp Kennel) */   // Flannel_Man's companion (summoned, not picked)   // 0.12.3 Flannel_Man: rifle + crowbar, one body
   joel:{atk:'duo',a:'arrow',b:'melee',reach:28,range:210,hp:1.05,dmg:.9,companion:1},
@@ -548,6 +548,15 @@ Object.assign(TREE7,{
 
 /* 0.12.696 (Kyle) talent trees batch 3: Tide_Warrior, Crimson_Knight, Soldier, Lumber_Jack */
 Object.assign(SK7,{
+  od_phase:{name:'Hex_Step',icon:'👣',passive:1,kind:'passive',cut:5,hits:0,w:12,c:'#7dff6a',txt:'Hex_Step (passive) · her Dash comes back 5s sooner and becomes an attack too: she also dashes straight through packs, and every zombie she passes takes her basic sword hit.'},
+  od_mist:{name:'Grave_Mist',icon:'🌫️',en:40,cd:20,kind:'zone',r:45,T:5,every:.5,dice:[1,4],slow:.4,range:160,n:2,c:'#7dff6a',txt:'Grave_Mist · 40 energy · 20s. Green grave mist rolls over a pack: slowed 40% and 1d4 every 0.5s within 45px for 5s.'},
+  od_wither:{name:'Withering_Hex',icon:'🥀',en:40,cd:18,kind:'mark',T:8,amp:.3,range:220,c:'#9a40ff',txt:'Withering_Hex · 40 energy · 18s. The toughest zombie in range withers: it takes 30% more damage for 8s.'},
+  od_ward:{name:'Bone_Ward',icon:'🦴',en:40,cd:22,kind:'buff',st:{ar:4,ls:6},dr:.25,T:6,n:2,c:'#e8dcc0',txt:'Bone_Ward · 40 energy · 22s. Her charms rattle: 25% less damage, +4 armor and +6% lifesteal for 6s.'},
+  od_burst:{name:'Grave_Burst',icon:'💥',en:50,cd:40,kind:'blast',r:50,dice:[4,6],stun:1,range:200,n:3,c:'#7dff6a',txt:'Grave_Burst · 50 energy · 40s. The ground under a pack splits with grasping hands: 4d6 within 50px and a 1s stun.'},
+  od_hymn:{name:'Candle_Hymn',icon:'🎶',en:45,cd:26,kind:'buff',team:1,r:9999,st:{dm:.15,ls:5},T:8,n:3,c:'#c8a0ff',txt:'Candle_Hymn · 45 energy · 26s. She sings the old song: the team gets +15% damage and +5% lifesteal for 8s.'},
+  od_dead:{name:'Restless_Dead',icon:'⚰️',en:50,cd:28,kind:'summon',T:12,every:.7,dice:[2,6],range:160,count:2,n:2,c:'#7dff6a',txt:'Restless_Dead · 50 energy · 28s. Two restless dead claw up from the ground for 12s, 2d6 every 0.7s each.'},
+  od_night:{name:'Night_of_Candles',icon:'🌙',ult:1,cd:45,kind:'zone',r:100,T:10,every:2,dice:[2,6],slow:.3,range:260,n:3,c:'#9a40ff',txt:'Night_of_Candles · ult · 45s. A field of hex candles flares over the thickest pack: 2d6 every 2s within 100px and slowed 30% for 10s.'},
+  od_queen:{name:'Grave_Queen',icon:'👑',ult:1,cd:45,kind:'buff',st:{dm:.5,ls:10},dr:.2,T:15,n:3,c:'#7dff6a',txt:'Grave_Queen · ult · 45s. For 15s she wears the crown of bone: +50% damage, 10% lifesteal and 20% less damage taken.'},
   tw_riptide:{name:'Riptide',icon:'🌊',en:40,cd:18,kind:'zone',r:45,T:5,every:.5,dice:[1,4],slow:.5,range:160,n:2,c:'#4ab8ff',txt:'Riptide · 40 energy · 18s. A riptide grabs a pack: slowed 50% and 1d4 every 0.5s for 5s.'},
   tw_spray:{name:'Sea_Spray',icon:'💦',en:45,cd:16,kind:'line',len:110,w:14,dice:[2,6],n:2,c:'#7fd0ff',txt:'Sea_Spray · 45 energy · 16s. A slash of seawater down his lane: 2d6 to every zombie in the next 110px.'},
   tw_guard:{name:'Tidal_Guard',icon:'🐚',en:40,cd:20,kind:'buff',st:{ar:4},dr:.35,T:5,range:70,n:2,c:'#4ab8ff',txt:'Tidal_Guard · 40 energy · 20s. Water wraps him: 35% less damage and +4 armor for 5s.'},
@@ -582,6 +591,38 @@ Object.assign(SK7,{
   lj_paul:{name:'Paul_Bunyan',icon:'🪓',ult:1,cd:45,kind:'buff',st:{dm:.5,sp:.2,ar:8},T:15,n:3,c:'#e8183a',txt:'Paul_Bunyan · ult · 45s. He grows huge for 15s: +50% damage, +20% attack speed, +8 armor.'}});
 Object.assign(ROBOT_SKILL,SK7);
 Object.assign(TREE7,{
+  odessa:{start:['bind','command','candles','rhystic'],   /* 0.12.849 Odessa_Graves: every talent works her blade, thralls, Command, Candle_Circle or Rhystic_Slash */
+    talents:[
+      ["od1",0,"Hex_Edge","🗡️",5,"",{"m":{"meleeDmg":5,"lifesteal":1}},"Her blade +{5}% damage and +{1}% lifesteal.",[{"ab":"rhystic","add":{"flat":3}},"Sharpened hex: Rhystic_Slash hits +3."]],
+      ["od2",0,"Strong_Thread","🧵",3,"",{"ab":"bind","add":{"leash":5}},"Her thralls can roam +{5}px further from her."],
+      ["od3",0,"Bone_Charms","🦴",3,"",{"m":{"armor":1}},"+{1} armor."],
+      ["od4",1,"Long_Binding","⏳",5,"",{"ab":"bind","add":{"dur":2}},"Thralls last +{2}s.",[{"ab":"bind","add":{"max":1}},"A third soul: she can keep 3 thralls."]],
+      ["od5",1,"Long_Wick","🕯️",3,"",{"ab":"candles","add":{"dur":1}},"Candle_Circle burns +{1}s longer."],
+      ["od6",1,"Wide_Circle","⭕",5,"",{"ab":"candles","add":{"r":3}},"Candle_Circle +{3}px wider.",[{"ab":"candles","add":{"slow":0.1}},"Heavy air: zombies inside are 10% slower again."]],
+      ["od7",2,"Grave_Claws","💀",5,"",{"ab":"bind","add":{"flat":1}},"Thralls hit +{1} harder.",[{"ab":"bind","add":{"every":-0.2}},"Frenzied dead: thralls attack 0.2s faster."]],
+      ["od8",2,"Deep_Hex","🔮",3,"",{"ab":"rhystic","add":{"markT":0.5}},"Hex marks last +{0.5}s."],
+      ["od9",2,"Long_Wave","🌊",5,"",{"ab":"rhystic","add":{"len":6}},"Rhystic_Slash's wave travels +{6}px further.",[{"ab":"rhystic","add":{"w":4}},"A taller wave: it reaches 4px further into the lanes beside her."]],
+      ["od10",3,"Candle_Feast","🍷",5,"od6",{"ab":"candles","add":{"thrDmg":0.05}},"Thralls in the circle hit {5}% harder.",[{"ab":"candles","add":{"allySp":0.07}},"The old power: friends inside attack 15% faster (was 8%)."]],
+      ["od11",3,"Bursting_Hex","💥",5,"od8",{"ab":"rhystic","add":{"boomR":3}},"Hex blasts +{3}px wider.",[{"ab":"rhystic","add":{"en2":5}},"Soul tithe: every burst gives her 10 energy (was 5)."],{"xor":"od12"}],
+      ["od12",3,"Quick_Hex","♻️",3,"od8",{"ab":"rhystic","mul":{"cd":-0.06}},"Rhystic_Slash comes back {6}% sooner.",null,{"xor":"od11"}],
+      ["od13",4,"Restless_Feet","🦶",3,"",{"ab":"bind","add":{"spd":2}},"Thralls move +{2} faster."],
+      ["od14",4,"Old_Ways","📿",3,"",{"m":{"enMax":5}},"+{5} max energy."],
+      ["od15",4,"Firm_Command","☝️",3,"",{"ab":"command","add":{"hold":0.5}},"Command holds an order +{0.5}s longer before she switches.",[{"ab":"bind","add":{"reach":4}},"Long arms: thralls reach 4px further."]],
+      ["od16",5,"Cheap_Wax","🕯️",5,"",{"ab":"candles","mul":{"en":-0.06}},"Candle_Circle costs {6}% less energy.",[{"ab":"candles","mul":{"cd":-0.2}},"Always lit: it comes back 20% sooner."]],
+      ["od17",5,"Grave_Fury","😤",5,"",{"ab":"candles","add":{"thrSpd":0.05}},"Thralls in the circle are {5}% faster.",[{"ab":"candles","add":{"thrDmg":0.15}},"Feeding frenzy: thralls in the circle hit 15% harder again."]],
+      ["od18",5,"Graves_Edge","⚔️",5,"",{"m":{"crit":1,"critMul":4}},"+{1}% crit and crits +{4}% harder."],
+      ["od19",6,"Soul_Tax","🩸",3,"",{"ab":"rhystic","mul":{"en":-0.06}},"Rhystic_Slash costs {6}% less energy."],
+      ["od20",6,"Spirit_Ward","🛡️",1,"",{"m":{"dodge":2}},"+{2}% dodge."]],
+    skills:[{at:10,opts:['od_phase','od_mist','od_wither']},{at:25,opts:['od_burst','od_hymn','od_dead']}],ult:{at:35,opts:['od_night','od_queen']},
+    ups:{od_mist:[['u_odm1','Thick_Mist','🌫️',5,{sk:'od_mist',add:{T:.5}},'Grave_Mist lasts +{0.5}s.',[{sk:'od_mist',add:{stun:.2}},'Choking mist: every tick holds them 0.2s.']],['u_odm2','Bitter_Mist','☠️',3,{sk:'od_mist',add:{hits:.15}},'Grave_Mist hits {15}% harder.']],
+      od_wither:[['u_odw1','Long_Wither','⏳',5,{sk:'od_wither',add:{T:1}},'Withering_Hex lasts +{1}s.',[{sk:'od_wither',add:{'team.ls':4}},'Life for the circle: while it lasts the team has +4% lifesteal.']],['u_odw2','Rot','🥀',3,{sk:'od_wither',add:{amp:.05}},'Withering_Hex +{5}% more damage taken.']],
+      od_phase:[['u_odp1','Quick_Step','💨',5,{sk:'od_phase',add:{cut:.5}},'Dash comes back {0.5}s sooner again.',[{sk:'od_phase',add:{hits:.25}},'Cutting step: her dash hits 25% harder.']],['u_odp2','Wide_Step','↔️',3,{sk:'od_phase',add:{w:2}},'Her dash catches zombies {2}px further into the lanes beside her.']],
+      od_burst:[['u_odg1','Wide_Burst','💥',5,{sk:'od_burst',add:{r:6}},'Grave_Burst +{6}px wider.',[{sk:'od_burst',add:{stun:.5}},'The ground shakes: it stuns 0.5s longer.']],['u_odg2','Heavy_Earth','🪨',3,{sk:'od_burst',add:{hits:.15}},'Grave_Burst hits {15}% harder.']],
+      od_hymn:[['u_odh1','Long_Hymn','⏳',5,{sk:'od_hymn',add:{T:1}},'Candle_Hymn lasts +{1}s.',[{sk:'od_hymn',add:{'st.sp':.1}},'Drum and song: the team also gets +10% attack speed.']],['u_odh2','Loud_Hymn','🎶',3,{sk:'od_hymn',add:{'st.dm':.03}},'Candle_Hymn gives +{3}% more damage.']],
+      od_dead:[['u_odd1','Long_Rest','⏳',5,{sk:'od_dead',add:{T:1}},'Restless_Dead stay +{1}s longer.',[{sk:'od_dead',add:{count:1}},'One more grave: a third one claws out.']],['u_odd2','Grave_Bite','🦷',3,{sk:'od_dead',add:{hits:.15}},'Restless_Dead hit {15}% harder.']],
+      od_night:[['u_odn1','Long_Night','🌙',5,{sk:'od_night',add:{T:.5}},'Night_of_Candles lasts +{0.5}s.',[{sk:'od_night',add:{stun:.2}},'Dread: every tick stuns 0.2s.']],['u_odn2','Hot_Wax','🔥',5,{sk:'od_night',add:{hits:.06}},'Night_of_Candles hits {6}% harder.'],['u_odn3','Wide_Night','🌘',3,{sk:'od_night',add:{r:8}},'Night_of_Candles +{8}px wider.'],['u_odn4','Quick_Night','♻️',3,{sk:'od_night',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
+      od_queen:[['u_odq1','Long_Reign','👑',5,{sk:'od_queen',add:{T:1}},'Grave_Queen lasts +{1}s.',[{sk:'od_queen',add:{undying:1}},'Not yet: she can\'t drop below 1 life while it lasts.']],['u_odq2','Crown_of_Bone','💀',5,{sk:'od_queen',add:{'st.dm':.04}},'Grave_Queen gives +{4}% more damage.'],['u_odq3','Blood_Crown','🩸',3,{sk:'od_queen',add:{'st.ls':2}},'Grave_Queen gives +{2}% more lifesteal.'],['u_odq4','Quick_Crown','♻️',3,{sk:'od_queen',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
+    nudge:NUDGE7(['Blade_First','🗡️','more of a Slasher: she leads with the sword'],['Shepherd','🧵','more distance: she lets the thralls go first'],['Bold_Rite','🐂','more Reckless: she pushes into packs'],['Watchful','🧱','more Careful: she keeps her circle tight']),perk:20},
   chibi:{start:['dash','clone','momentum'],   /* 0.12.717 rebuilt the Warhound way: every talent works his own kit */
     talents:[
       ["tw3",0,"Sea_Legs","🦵",3,"",{"m":{"dodge":1,"move":2}},"+{1}% dodge and +{2}% move speed."],
@@ -1118,7 +1159,7 @@ for(const [k,D] of Object.entries(TREE7)){if(k==='robot')continue;for(const [sk,
   const fb=S.ult?[{sk,add:{cdm:-.1}},S.name+' cooldown 10% shorter.']:S.kind==='zone'?[{sk,add:{T:2}},'It lingers 2s longer.']:S.kind==='summon'?[{sk,add:{count:1}},'1 more shows up.']:S.kind==='buff'?[{sk,add:{T:2}},'It lasts 2s longer.']:S.kind==='mark'?[{sk,add:{amp:.1}},'Marked zombies take 10% more.']:S.kind==='line'?[{sk,add:{len:40}},'It reaches 40px further.']:S.kind==='blast'?[{sk,add:{stun:.5}},'It stuns 0.5s longer.']:S.kind==='revive'?[{sk,add:{pct:.1}},'They come back with 10% more life.']:null;
   if(fb)u[6]=fb;}}
 
-const ROLE_OF={seekyle:['medic','support'],teeg:['ranger','exalted'],archer:['ranger','survivor'],painter:['arcane','handler'],gambler:['arcane','demolition'],falconer:['ranger','handler'],edward:['builder','familia'],knight:['defender','berserker'],robot:['defender','demolition'],cheez:['exalted','familia'],soldier:['defender','survivor'],chibi:['bruiser','exalted'],jp:['support','familia'],druid:['medic','arcane'],flannel:['survivor','handler'],alchemist:['medic','demolition'],cultist:['arcane','support'],eng:['builder','tech'],shoshi:['tech','builder'],lumberjack:['bruiser','berserker'],bub:['bruiser','berserker'],broodbot:['tech','handler']};   /* 0.12.684 (Kyle): 2 tags a hero, every role on 3+ heroes; Undead is Bub's own trait now */
+const ROLE_OF={seekyle:['medic','support'],teeg:['ranger','exalted'],archer:['ranger','survivor'],painter:['arcane','handler'],gambler:['arcane','demolition'],falconer:['ranger','handler'],edward:['builder','familia'],knight:['defender','berserker'],robot:['defender','demolition'],cheez:['exalted','familia'],soldier:['defender','survivor'],chibi:['bruiser','exalted'],odessa:['exalted','handler'],jp:['support','familia'],druid:['medic','arcane'],flannel:['survivor','handler'],alchemist:['medic','demolition'],cultist:['arcane','support'],eng:['builder','tech'],shoshi:['tech','builder'],lumberjack:['bruiser','berserker'],bub:['bruiser','berserker'],broodbot:['tech','handler']};   /* 0.12.684 (Kyle): 2 tags a hero, every role on 3+ heroes; Undead is Bub's own trait now */
 /* 0.12.684 (Kyle) ROLES rework: each role gives a small bonus to the WHOLE team and a bigger one only to the heroes who have it. Both grow with how many share it (1/2/3). */
 const ROLES={defender:{name:'Defender',icon:'🛡️',c:'#4a8aff',tiers:[{armor:2,dr:10},{armor:3,dr:15},{armor:4,dr:20}],txt:t=>`Team: +${t.armor} armor. Defenders: ${t.dr}% less damage, and zombies near them would rather hit them`},
   bruiser:{name:'Bruiser',icon:'👊',c:'#ff7a4a',tiers:[{atk:2,ls:6},{atk:3,ls:9},{atk:4,ls:12}],txt:t=>`Team: melee hits +${t.atk} damage. Bruisers: ${t.ls}% melee lifesteal, and every 4th melee hit staggers`},
@@ -1155,7 +1196,7 @@ function demoScale(C,m){const C2=Object.assign({},C,{abilities:(C.abilities||[])
 function rolesOf(k){const b=ROLE_OF[k]||[];if(k==='robot'){try{const S0=typeof SLOT==='function'?SLOT():null,H=S0&&S0.heroes&&S0.heroes.robot;if(H&&TREE7.robot&&t7Kit('robot',H).has('medbay')&&!b.includes('medic'))return b.concat(['medic']);}catch(e){}}return b;}   /* 0.12.680 (Kyle): Medical_Bay_Upgrade adds a Medic tag */
 function teamRoles(keys){const n={};for(const k of keys)for(const r of rolesOf(k))n[r]=(n[r]||0)+1;const out={};for(const [r,c] of Object.entries(n))out[r]={n:c,t:ROLES[r].tiers[Math.min(3,c)-1]};return out;}
 const BUILD_BASE=10;   /* 0.12.684 (Kyle): 10% a second base (was 7%) */   /* 0.12.424 (Kyle): every worker adds 7% a second to a foundation, plus the team's Builder bonus */
-const MOVE={seekyle:16,teeg:15,cheez:17,edward:16,knight:15,soldier:16,shoshi:17,eng:15,jp:16,dog:24,cultist:15,robot:14,lumberjack:18,bub:14,broodbot:13,druid:16,archer:17,painter:17,gambler:16,falconer:16,chibi:20,flannel:15,flannel_pal:15,alchemist:16,grim:24,vile:26,felothar:18,thing:20,kykar:26,depala:22,kotis:34,dragons:30,mathas:28,turtle:22,marina:26,korvold:26,thranduil:32,joel:28,robots:22,blood:30,mech:24,weather:24};
+const MOVE={seekyle:16,teeg:15,cheez:17,edward:16,knight:15,soldier:16,shoshi:17,eng:15,jp:16,dog:24,cultist:15,robot:14,lumberjack:18,bub:14,broodbot:13,druid:16,archer:17,painter:17,gambler:16,falconer:16,chibi:20,odessa:18,flannel:15,flannel_pal:15,alchemist:16,grim:24,vile:26,felothar:18,thing:20,kykar:26,depala:22,kotis:34,dragons:30,mathas:28,turtle:22,marina:26,korvold:26,thranduil:32,joel:28,robots:22,blood:30,mech:24,weather:24};
 
 // how each hero's Summon spell behaves when recast (easy to retune per hero)
 // ---- signature abilities: every hero comes with one, on its own cooldown (not a spell slot). fn(game, hero, atk)
@@ -1698,7 +1739,7 @@ const ABIL_DESC={
   tentacle:'Spawn_Tentacle · {LIFE:.1:15} life · 16s. Raises a tentacle anywhere within 400px, right in the middle of the biggest pack. It can\'t move, lashes 1d8+2 out to its reach, heals off what it hits, and withers 5% a second.',
   cthulhu:'Call_of_Cthulhu · {LIFE:.15:10} life · 29s. His tentacles burst back up 200px in front of him and a wave of terror rolls out: 2s of fear and 25% slower. For 10s every tentacle is 25% bigger and lashes 25% faster, and Spawn_Tentacle comes back twice as fast.',
   harvest:'Ritual_Harvest (passive) · built into his dagger: every dagger kill takes 1.5s off Spawn_Tentacle\'s cooldown.',
-  pact:'Ritual_Pact (passive) · 25% of his max life · 20s. When a zombie dies within 500px of him, he can pay 25% of his max life (only if he stays above 40%) and a Demonic_Eye bursts out of the corpse: a bat-winged eyeball that flies up where bats fly and hunts for 15s, burning the nearest zombie with a purple eye-beam every 1.25s for 1d8+2 damage (it hits bats too). Nothing can hit it.',
+  bind:'Grave_Bind (passive) · when Odessa kills a normal zombie, she binds its spirit: it rises as a Hexbound thrall on her side, tied to her by a green spirit thread. Up to 2 at once, 30s each. Thralls claw for 1d6+1 every 1.2s and can\'t stray more than 180px from her: the thread drags them back.',command:'Command (her ranged slot) · no cooldown. She points her thralls at one target and holds the order until it dies or leaves her reach, so they don\'t dither between targets. She switches only after holding it 3s, and only to something clearly closer.',candles:'Candle_Circle · 40 energy · 22s · 10s. She sets a ring of hex candles on the ground (165px wide). Everyone inside feels it: friends attack 8% faster, zombies are 15% slower, and her thralls most of all: +35% damage, attack speed and move speed.',rhystic:'Rhystic_Slash · 40 energy · 10s. A heavy slash that sends a hex wave 270px forward: 2d8+2 to every zombie in its path and a hex mark for 4s. A marked zombie that dies bursts in a hex blast (2d6 to zombies within 105px) and gives her 5 energy back.',pact:'Ritual_Pact (passive) · 25% of his max life · 20s. When a zombie dies within 500px of him, he can pay 25% of his max life (only if he stays above 40%) and a Demonic_Eye bursts out of the corpse: a bat-winged eyeball that flies up where bats fly and hunts for 15s, burning the nearest zombie with a purple eye-beam every 1.25s for 1d8+2 damage (it hits bats too). Nothing can hit it.',
   clone:'Shadow_Clone · 50 energy · 22s. A see-through copy of him steps out for 5s and runs at a different zombie (one bothering an ally first). It swings for 40% damage and pulls the zombies it hits. While it\'s near him it soaks 35% of the blows aimed at him.',
   momentum:'Momentum · Passive. Every sword hit within 5s of the last one gives +6% attack speed, stacking up to +30%. Stop swinging for 5s and it resets.',
   pin:'Pinning_Shot · 50 energy · 7.5s. An arrow that nails the biggest threat to the ground for 2.5s and marks it for 6s: marked enemies take 25% more damage from everyone.',
@@ -1759,6 +1800,7 @@ const BEHAVIOR={
   lumberjack:'Big, stubborn brawler. Wades into the thick of it with his axe and goes for the biggest enemy, holding a grudge against whatever hit him. Shoots his hunting bow while he closes in, spins into crowds, leaps onto targets, chops the ground to stun, gets angry when he\'s hurt, and rolls out of trouble. Loud and rowdy, he draws zombies in and trips car alarms. He never hides behind anything.',
   druid:'Selfless healer. Hangs back near her friends and watches their health more than the enemies: patches up whoever is hurt worst, wraps allies in healing vines, and pokes at range with nature bolts. When enemies bunch up she drops thorns on them or sends a tornado down the lane. Light-footed and quiet. Her nerves are middling, so a boss or a fallen friend can rattle her for a moment. She tucks in behind rocks and logs when the horde gets thick.',
   archer:'Patient longbow marksman. Stays well back in his own lane, moves slowly and plants his feet for clean, accurate shots at the biggest threat. Backs up what his allies are fighting, sticks to his plan and doesn\'t waste energy. If something gets in close he cracks it with his bow. Steady and nearly silent: the best one to send searching a wreck. He shoots from behind cover whenever there\'s some nearby.',gambler:'Hooded card-sharp in a long trenchcoat with a pack full of tricks. Hangs back, flicks lucky coins that burst with magic, and pulls a little slot machine out of his coat to blow up whole packs, if the reels like him. Lives for the next big win.',painter:'A beret-wearing street artist with a brush as tall as she is. Hangs back, flicks paint at the dead, sweeps rainbows across a crowd, paints copies of her friends that jump off the canvas to fight, and paints Snappy!, a snapping plant that holds the front line.',falconer:'Hooded scavenger with a crossbow and a falcon named Talon. Keeps to the middle distance, picks the targets for his bird to dive on, and pins whole lines of zombies with heavy bolts.',
+  odessa:'Calm and deliberate. Fights up close with her sword, raises the zombies she cuts down, and keeps her bound dead on a tight thread. She picks a target and sticks with it.',
   chibi:'Bold little front-liner. Charges in with his sword and fights up close, alternating a two-hit combo when he plants his feet and a running slash when he\'s on the move. Watches the enemies more than his friends, hops lanes to find a fight and picks his own targets. Stubborn about whoever hit him last, and loves to show off after a kill. Light on his feet and fairly steady. He never takes cover; he\'d rather be in their faces.',
   eng:'Practical fixer. Builds ONE watchtower well up the road and stacks it to three floors (Medical, Ammo, Spotter in whatever order the fight needs), mans it or lets the shooters climb it, bolts turrets on its corners and on wrecks. Hangs a little behind the front, works with his hands: puts up a watchtower behind the team and builds it up, drops a concrete barrier in front of a crowd, bolts turrets onto wrecks and keeps it all patched together. Halving the tower cooldown whenever one of his towers scrolls off behind the team keeps them coming. Bashes anything close with a heavy wrench and lobs grenades into the crowd with his Grenade_Launcher (from the lookout, they come down hard and bounce further). Patient, very techy, a bit quiet; holds his satchel until the moment is right.',
   jp:'Loud, lovable menace. A good guy who picks on everybody, games all day and smokes even more. Kar98 at range, sword and a homemade wooden shield up close, and the first one in when family is in trouble. Keep him high or he gets grumpy.',
@@ -1870,6 +1912,24 @@ CHAR.chibi={name:'Tide_Warrior',role:'Sword + Ranged N/A',combo:1,flatHp:0,stami
     {id:'shout',name:'War Cry',en:45,cd:8.5,range:200,dur:7,dmg:.25,spd:.25}]};
 // 0.12.7 Yumi_Archer: a patient longbow marksman (Claude's starting numbers; no abilities yet). His arrow leaves from the
 //   arrow's tip in his draw pose, at the moment of release in his Ranged animation (0.55s into a 0.8s draw). No reloading.
+/* 0.12.849 (Kyle) Odessa_Graves: a hex-blade swordswoman (purple robe, bone charms, green spirit magic). Melee only: no ranged basic.
+   Her "ranged slot" is Command: she points her Hexbound thralls at one target (no cooldown), and sticks with it so they don't dither. */
+CHAR.odessa={name:'Odessa_Graves',role:'Sword + Hexbound thralls',combo:1,flatHp:0,stamina:8,hpPerStamina:7,armorPts:7,dodge:.06,kbRes:.25,
+  melee:{dice:[2,8],every:.55,reach:26,kb:12,hitAt:.18},
+  ranged:null,
+  acc:10,walkPenalty:4,crit:.10,critMul:1.75,luck:15,xp:0,run:2,turn:.18,enMax:100,enRegen:4.6,
+  abilities:[
+    // Grave_Bind (passive): a normal zombie she kills rises as a Hexbound thrall, tied to her by a green spirit thread. Up to 2 at once,
+    //   30s each. They can't stray more than 60px (180 screen px) from her: the thread drags them back.
+    {id:'bind',name:'Grave_Bind',passive:1,max:2,dur:30,leash:60,dice:[1,6],flat:1,every:1.2,reach:12,spd:20},
+    // Command (her "ranged" slot, no cooldown): she sends the thralls at one target and holds that order until it dies or leaves her reach.
+    {id:'command',name:'Command',passive:1,hold:3},
+    // Candle_Circle: a ring of hex candles on the ground for 10s. Everyone inside feels it: friends attack 8% faster, zombies are 15% slower,
+    //   and her thralls most of all: +35% damage, attack speed and move speed.
+    {id:'candles',name:'Candle_Circle',en:40,cd:22,dur:10,r:55,thrDmg:.35,thrSpd:.35,allySp:.08,slow:.15},
+    // Rhystic_Slash: a heavy slash that sends a hex wave 270 screen px forward: 2d8+2 to everything in its path and a 4s hex mark.
+    //   A marked zombie that dies bursts in a hex blast (2d6 to zombies within 105 screen px) and gives her 5 energy back.
+    {id:'rhystic',name:'Rhystic_Slash',en:40,cd:10,dice:[2,8],flat:2,len:90,w:10,markT:4,boomR:35,boomDice:[2,6],en2:5}]};
 CHAR.archer={name:'Yumi_Archer',role:'Bow Strike + Longbow',flatHp:0,stamina:14.5,hpPerStamina:7,armorPts:10,dodge:.04,kbRes:.25,
   melee:{dice:[1,10],flat:1,every:1.35,reach:22,kb:18,hitAt:.2},   /* 0.12.495 (Kyle) balance: bow strike 1d10+1 (was 1d8) */
   ranged:{dice:[2,4],flat:0,every:.25,range:280,acc:5,   /* 0.12.833 (Kyle): 1 arrow, 0.25s draw, 0.75s reload; one die size down (was 2d6+2) */   /* 0.12.791 (Kyle): +5 accuracy on bow shots */   /* 0.12.499 (Kyle) balance: longbow 2d6+2 (0.12.496: 1d12+1, before that 1d10) */clip:1,reload:.75,pellets:1,anim:.35,releaseAt:.25},
@@ -2114,7 +2174,7 @@ var TREE_SHAPES=[null,
 const XP_MUL=.8/3;   /* 0.12.395 (Kyle): all XP gains cut to about a third */ //   /* 0.12.250 (Kyle): every way of earning XP (kills, support, Nemeses, Lessons Learned, run levels) is 20% lower */
 const FF={xp:[0,.1,.15,.2,.25,.3],gold:[0,.2,.25,.3,.35,.4],keep:[0,0,0,0,0,0],dmg:[0,1,2,3,4,5],dr:[0,.03,.06,.09,.12,.15]};   /* 0.12.486 (Kyle): Fall Forward also cuts damage taken 3/6/9/12/15% */const FF_MAX=5;   /* 0.12.456 (Kyle) Fall Forward reworked: up to 5 stacks, only +damage, +XP and +gold piles (no score cushion) */   /* 0.12.394 (Kyle): + flat damage on every basic attack (melee and ranged) while carrying stacks: +1/+2/+3 (a % would be nothing on early 1d6 hits) */
 const ffT=(run,k)=>run&&run.ff?FF[k][Math.min(FF_MAX,run.ff)]:0;
-const CD_KEY={wolfout:'woT',together:'ctgT',orderup:'fmlT',beatbox:'vcT',vibecode:'vbT',   /* 0.12.596: K-Swiss's cooldowns were missing here */directive:'pdT',undo:'unT',reboot:'rbT',trial:'frT',dad:'ddT',syphon:'syT',profane:'prT',cthulhu:'ctT',nano:'nbT',tentacle:'tnT',pact:'paT',hex:'hxT',dread:'drT',clone:'clT',pin:'piT',surge:'suT',gatling:'gaT',missiles:'msT',smoke:'smT',grit:'grT',poultice:'poT',aimed:'abT',trip:'tbT',pal:'palT',camp:'caT',dash:'daT',shout:'shT',rapid:'raT',blowgun:'bgT',rain:'arT',mend:'mdT',bloom:'blT',thorns:'thT',cyclone:'cyT',
+const CD_KEY={wolfout:'woT',together:'ctgT',orderup:'fmlT',beatbox:'vcT',vibecode:'vbT',   /* 0.12.596: K-Swiss's cooldowns were missing here */directive:'pdT',undo:'unT',reboot:'rbT',trial:'frT',dad:'ddT',syphon:'syT',profane:'prT',cthulhu:'ctT',nano:'nbT',tentacle:'tnT',pact:'paT',candles:'cnT',rhystic:'rhT',hex:'hxT',dread:'drT',clone:'clT',pin:'piT',surge:'suT',gatling:'gaT',missiles:'msT',smoke:'smT',grit:'grT',poultice:'poT',aimed:'abT',trip:'tbT',pal:'palT',camp:'caT',dash:'daT',shout:'shT',rapid:'raT',blowgun:'bgT',rain:'arT',mend:'mdT',bloom:'blT',thorns:'thT',cyclone:'cyT',
   whirl:'whT',chop:'cpT',leap:'lpT',rage:'trgT',roll:'rlT',brick:'brT',bottle:'boT'};
 const CLOSE_AB=new Set(['dread','clone','surge','grit','dash','whirl','chop','leap','rage','trip']),FAR_AB=new Set(['syphon','cthulhu','tentacle','hex','pin','gatling','missiles','smoke','aimed','rain','rapid','blowgun','thorns','cyclone','brick']);
 function abilityPlan(h){const C=h.base&&h.base.char;if(!C||!C.abilities||!C.abilities.length)return {};let close=0,far=0,farRange=0,ready=0;
@@ -2145,17 +2205,17 @@ const STATS6=['VIT','STR','DEX','FOC','INT','LCK','SPI','END'];   /* 0.12.677 (K
 let SHEET_NOROLE=0;   /* 0.12.791: the Character Sheet sets this for a moment to see what his team roles add */
 const STAT_LBL={VIT:'VIT',STR:'STR',DEX:'DEX',FOC:'FOC',INT:'WIS',LCK:'LCK',SPI:'FTH',END:'END'},STAT_NAME6={VIT:'Vitality',STR:'Strength',DEX:'Dexterity',FOC:'Focus',INT:'Wisdom',LCK:'Luck',SPI:'Faith',END:'Endurance'};
 /* 0.12.776 (Kyle) starting Vitality re-done (rangers and casters lower; starting HP itself is unchanged) and Endurance added */
-const VIT_BASE={knight:7,lumberjack:6,robot:6,bub:6,broodbot:6,teeg:6,seekyle:6,cheez:6,chibi:6,eng:6,soldier:8,archer:10,falconer:7,jp:6,flannel:7,edward:6,shoshi:6,alchemist:6,druid:6,gambler:6,painter:6,cultist:6};   /* 0.12.782 (Kyle): nobody starts under 6 Vitality */   /* 0.12.777 (Kyle): max HP = starting life (5-15) + 10 per Vitality */
-const LIFE_BASE={seekyle:0,teeg:0,archer:0,painter:0,gambler:0,falconer:0,edward:0,knight:0,robot:0,cheez:0,soldier:0,chibi:0,jp:0,druid:0,flannel:0,alchemist:0,cultist:0,eng:0,shoshi:0,lumberjack:0,bub:0,broodbot:0};   /* 0.12.836 (Kyle): no starting life; HP is 10 per Vitality plus other bonuses */
-const START_STATS={seekyle:[6,4,5,10,10,9,15,4],teeg:[6,8,13,9,4,13,4,6],archer:[6,4,15,11,4,8,4,11],painter:[4,4,8,15,11,8,9,4],gambler:[4,8,7,12,11,9,6,6],falconer:[4,4,15,15,4,9,6,6],edward:[7,9,7,8,8,10,8,6],knight:[13,13,8,4,4,4,6,11],robot:[8,10,7,11,4,4,6,13],cheez:[8,13,9,4,4,13,8,4],soldier:[13,6,11,5,4,6,6,12],chibi:[10,15,11,4,4,8,4,7],jp:[6,7,7,11,6,10,12,4],druid:[6,4,4,11,15,6,13,4],flannel:[6,5,15,8,4,8,6,11],alchemist:[6,8,6,11,11,4,11,6],cultist:[7,4,4,12,13,8,11,4],eng:[4,5,8,13,15,8,4,6],shoshi:[4,4,11,13,13,8,4,6],lumberjack:[11,15,10,4,4,4,4,11],bub:[13,15,10,4,4,5,4,8],broodbot:[4,4,13,13,11,8,6,4]};   /* 0.12.835 (Kyle): starting stats = role A + role B + hero nudge. Each role gives +6 to its two key stats, +4 to the next two, +2 to the other four; each hero then gets +3/+3/+1 on the stats its own kit leans on. Order: VIT STR DEX FOC INT(Wisdom) LCK SPI(Faith) END */
+const VIT_BASE={knight:7,lumberjack:6,robot:6,bub:6,broodbot:6,teeg:6,seekyle:6,cheez:6,chibi:6,odessa:6,eng:6,soldier:8,archer:10,falconer:7,jp:6,flannel:7,edward:6,shoshi:6,alchemist:6,druid:6,gambler:6,painter:6,cultist:6};   /* 0.12.782 (Kyle): nobody starts under 6 Vitality */   /* 0.12.777 (Kyle): max HP = starting life (5-15) + 10 per Vitality */
+const LIFE_BASE={seekyle:0,teeg:0,archer:0,painter:0,gambler:0,falconer:0,edward:0,knight:0,robot:0,cheez:0,soldier:0,chibi:0,odessa:0,jp:0,druid:0,flannel:0,alchemist:0,cultist:0,eng:0,shoshi:0,lumberjack:0,bub:0,broodbot:0};   /* 0.12.836 (Kyle): no starting life; HP is 10 per Vitality plus other bonuses */
+const START_STATS={seekyle:[6,4,5,10,10,9,15,4],teeg:[6,8,13,9,4,13,4,6],archer:[6,4,15,11,4,8,4,11],painter:[4,4,8,15,11,8,9,4],gambler:[4,8,7,12,11,9,6,6],falconer:[4,4,15,15,4,9,6,6],edward:[7,9,7,8,8,10,8,6],knight:[13,13,8,4,4,4,6,11],robot:[8,10,7,11,4,4,6,13],cheez:[8,13,9,4,4,13,8,4],soldier:[13,6,11,5,4,6,6,12],chibi:[10,15,11,4,4,8,4,7],odessa:[10,13,11,4,6,6,8,6],jp:[6,7,7,11,6,10,12,4],druid:[6,4,4,11,15,6,13,4],flannel:[6,5,15,8,4,8,6,11],alchemist:[6,8,6,11,11,4,11,6],cultist:[7,4,4,12,13,8,11,4],eng:[4,5,8,13,15,8,4,6],shoshi:[4,4,11,13,13,8,4,6],lumberjack:[11,15,10,4,4,4,4,11],bub:[13,15,10,4,4,5,4,8],broodbot:[4,4,13,13,11,8,6,4]};   /* 0.12.835 (Kyle): starting stats = role A + role B + hero nudge. Each role gives +6 to its two key stats, +4 to the next two, +2 to the other four; each hero then gets +3/+3/+1 on the stats its own kit leans on. Order: VIT STR DEX FOC INT(Wisdom) LCK SPI(Faith) END */
    /* 0.12.780 (Kyle): starting life 5 ranged/support, 10 melee, 15 tanks */
-const END_BASE={knight:10,lumberjack:9,robot:9,bub:8,broodbot:8,teeg:7,seekyle:7,eng:7,soldier:7,edward:7,flannel:7,jp:7,cheez:6,chibi:6,archer:5,falconer:5,shoshi:5,alchemist:4,druid:5,gambler:4,painter:4,cultist:5};
+const END_BASE={knight:10,lumberjack:9,robot:9,bub:8,broodbot:8,teeg:7,seekyle:7,eng:7,soldier:7,edward:7,flannel:7,jp:7,cheez:6,chibi:6,odessa:6,archer:5,falconer:5,shoshi:5,alchemist:4,druid:5,gambler:4,painter:4,cultist:5};
 const SPI_BASE={druid:9,shoshi:8,seekyle:8,alchemist:8,cultist:9,painter:8,jp:7,knight:7,lumberjack:7};   // everyone else starts at 6
 for(const k of Object.keys(CHAR)){const C=CHAR[k];if(!C)continue;if(C.melee&&C.melee.flat)C.melee.flat=0;if(C.ranged&&C.ranged.flat&&!C.ranged.keepFlat)C.ranged.flat=0;}   /* 0.12.572 (Kyle): plain dice; the + comes from stats */
 /* 0.12.754 (Kyle): +1 to every basic attack at base, +2 for the slow ones (2.5s or more between attacks, counting reloads) */
 const BASIC_BONUS={};for(const k of Object.keys(CHAR)){const C=CHAR[k];if(!C)continue;for(const [w,A] of [['melee',C.melee],['ranged',C.ranged]]){if(!A||!A.dice||(A.every||1)>=20)continue;const ev=A.every||1,eff=A.clip===1?Math.max(ev,A.reload||0):A.clip>1?ev+Math.max(0,(A.reload||0)-ev)/A.clip:ev;const b=eff>=2.5&&!(A.burst>1)?2:1;   /* burst guns (Tee's 3-round Drako) get +1 a bullet */A.flat=(A.flat||0)+b;BASIC_BONUS[k+'.'+w]=[b,Math.round(eff*100)/100];}}
 const STAT_BASE={seekyle:[6,7,9,8,6,9],teeg:[10,8,9,7,3,7],shoshi:[9,3,6,9,10,8],knight:[12,11,4,6,3,6],cheez:[8,8,11,8,4,7],edward:[8,7,6,8,5,8],soldier:[12,7,6,9,3,7],
-  jp:[8,5,7,12,6,9],alchemist:[5,2,6,8,13,11],flannel:[10,6,5,12,2,8],chibi:[8,7,12,5,7,7],archer:[15,6,9,13,3,8],painter:[8,4,10,11,13,10],gambler:[8,4,9,10,14,16],falconer:[11,6,12,12,5,10],druid:[6,2,5,8,14,9],lumberjack:[9,13,6,6,2,7],
+  jp:[8,5,7,12,6,9],alchemist:[5,2,6,8,13,11],flannel:[10,6,5,12,2,8],chibi:[8,7,12,5,7,7],odessa:[8,7,11,6,7,8],archer:[15,6,9,13,3,8],painter:[8,4,10,11,13,10],gambler:[8,4,9,10,14,16],falconer:[11,6,12,12,5,10],druid:[6,2,5,8,14,9],lumberjack:[9,13,6,6,2,7],
   bub:[10,9,6,7,6,6],broodbot:[9,9,4,8,6,4],robot:[11,10,4,7,5,4],eng:[10,6,5,9,9,6],cultist:[7,3,7,6,14,8]};
 /* 0.12.572 (Kyle) DICE + STAT DAMAGE: every attack rolls its plain dice, then adds a flat bonus from stats.
    Physical bonus = STR / P, magic bonus = INT / P (0.12.773: VIT and FOC no longer count half), where P = how many points buy +1 at that attack's grade
@@ -2169,7 +2229,7 @@ function statFlat(S,grade,magic){const P=GRADE_PTS[grade]||14;const pts=magic?st
 const HERO_GRADES={seekyle:{melee:{STR:'B',DEX:'C'},ranged:{DEX:'C',FOC:'C'},abil:{STR:'B',INT:'D'},dt:'p'},teeg:{melee:{STR:'C',DEX:'C'},ranged:{DEX:'B',FOC:'C'},abil:{DEX:'B',STR:'D'},dt:'p'},
   shoshi:{melee:{STR:'D'},ranged:{FOC:'C'},abil:{INT:'A'},dt:'m'},knight:{melee:{STR:'A'},ranged:{},abil:{STR:'B',VIT:'D'},dt:'p'},cheez:{melee:{DEX:'A',STR:'C'},ranged:{},abil:{DEX:'B',STR:'C'},dt:'p'},
   edward:{melee:{STR:'C'},ranged:{FOC:'B'},abil:{FOC:'B',STR:'D'},dt:'p'},soldier:{melee:{STR:'C'},ranged:{FOC:'B',DEX:'C'},abil:{FOC:'B'},dt:'p'},jp:{melee:{STR:'C'},ranged:{FOC:'A'},abil:{FOC:'B',INT:'D'},dt:'p'},
-  alchemist:{melee:{STR:'E'},ranged:{INT:'B'},abil:{INT:'A'},dt:'m'},flannel:{melee:{STR:'B'},ranged:{FOC:'B',DEX:'C'},abil:{FOC:'C',LCK:'D'},dt:'p'},chibi:{melee:{DEX:'A',STR:'C'},ranged:{},abil:{DEX:'B',INT:'C'},dt:'p'},
+  alchemist:{melee:{STR:'E'},ranged:{INT:'B'},abil:{INT:'A'},dt:'m'},flannel:{melee:{STR:'B'},ranged:{FOC:'B',DEX:'C'},abil:{FOC:'C',LCK:'D'},dt:'p'},chibi:{melee:{DEX:'A',STR:'C'},ranged:{},abil:{DEX:'B',INT:'C'},dt:'p'},odessa:{melee:{DEX:'A',STR:'C'},ranged:{},abil:{SPI:'B',INT:'C'},dt:'p'},
   archer:{melee:{STR:'C'},ranged:{FOC:'A',DEX:'C'},abil:{FOC:'B',DEX:'C'},dt:'p'},painter:{melee:{STR:'D'},ranged:{INT:'B'},abil:{INT:'A',FOC:'C'},dt:'m'},gambler:{melee:{STR:'D'},ranged:{INT:'B'},abil:{INT:'A',FOC:'C'},dt:'m'},falconer:{melee:{STR:'C'},ranged:{DEX:'A',FOC:'C'},abil:{FOC:'B',DEX:'C'},dt:'p'},druid:{melee:{STR:'E'},ranged:{INT:'B'},abil:{INT:'S'},dt:'m'},lumberjack:{melee:{STR:'S'},ranged:{DEX:'C',FOC:'D'},abil:{STR:'A'},dt:'p'},
   bub:{melee:{STR:'B'},ranged:{FOC:'C'},abil:{STR:'C',INT:'C'},dt:'p'},broodbot:{melee:{STR:'B'},ranged:{FOC:'C'},abil:{FOC:'C',INT:'C'},dt:'p'},robot:{melee:{STR:'B'},ranged:{FOC:'B'},abil:{FOC:'B',STR:'C'},dt:'p'},
   eng:{melee:{STR:'C'},ranged:{FOC:'B'},abil:{INT:'B',FOC:'C'},dt:'p'},cultist:{melee:{STR:'D'},ranged:{INT:'C'},abil:{INT:'S'},dt:'m'}};
@@ -2238,7 +2298,7 @@ const PERSONA={
  lumberjack:{aggr:7,aware:4,pace:6,lane:5,self:6,range:9,plan:5,energy:4,size:8,exec:4,grudge:8,pack:4,flair:6,talk:7,listen:1,perc:2,tech:2,nerve:4,noise:8,cover:1},   // Lumber_Jack: big, angry, goes for the big ones
  druid:{aggr:2,aware:9,pace:4,lane:3,self:0,range:2,plan:4,energy:4,size:5,exec:6,grudge:2,pack:6,flair:3,talk:6,listen:8,perc:7,tech:0,nerve:5,noise:1,cover:6},   // Druid: selfless healer
  archer:{aggr:2,aware:5,pace:3,lane:3,self:3,range:0,plan:2,energy:7,size:7,exec:9,grudge:4,pack:7,flair:2,talk:2,listen:7,perc:8,tech:1,nerve:2,noise:1,cover:7},painter:{aggr:3,aware:6,pace:6,lane:4,self:4,range:2,plan:6,energy:8,size:3,exec:5,grudge:2,pack:8,flair:9,talk:7,listen:6,perc:6,tech:4,nerve:3,noise:5,cover:5},gambler:{aggr:5,aware:6,pace:5,lane:5,self:6,range:2,plan:3,energy:9,size:4,exec:4,grudge:3,pack:6,flair:10,talk:9,listen:4,perc:5,tech:3,nerve:8,noise:7,cover:4},falconer:{aggr:4,aware:7,pace:4,lane:4,self:4,range:1,plan:6,energy:6,size:6,exec:8,grudge:4,pack:5,flair:4,talk:3,listen:6,perc:9,tech:3,nerve:3,noise:2,cover:7},   // Yumi_Archer: patient marksman
- chibi:{aggr:8,aware:5,pace:7,lane:6,self:5,range:9,plan:7,energy:4,size:6,exec:7,grudge:5,pack:3,flair:4,talk:3,listen:7,perc:5,tech:2,nerve:2,noise:2,cover:2},   // 0.12.419 Tide_Warrior: a quiet, disciplined ronin front-liner
+ chibi:{aggr:8,aware:5,pace:7,lane:6,self:5,range:9,plan:7,energy:4,size:6,exec:7,grudge:5,pack:3,flair:4,talk:3,listen:7,perc:5,tech:2,nerve:2,noise:2,cover:2},odessa:{aggr:7,aware:7,pace:5,lane:5,self:4,range:8,plan:8,energy:5,size:6,exec:7,grudge:6,pack:6,flair:6,talk:4,listen:6,perc:7,tech:2,nerve:2,noise:2,cover:3},   // 0.12.419 Tide_Warrior: a quiet, disciplined ronin front-liner
  dog:{aggr:7,aware:9,pace:7,lane:6,self:1,range:10,plan:3,energy:5,size:3,exec:5,grudge:9,pack:1,flair:3,talk:6,listen:9,perc:9,tech:0,nerve:3,noise:4,cover:0},   // Guard Dog: loyal, alert, bites what comes near his people
  flannel_pal:{aggr:1,aware:9,pace:4,lane:2,self:5,range:1,plan:3,energy:6,size:2,exec:6,grudge:3,pack:2,flair:0,talk:3,listen:10,perc:7,tech:4,nerve:9,noise:2,cover:9},   // the companion (timid): hangs back, keeps her distance, picks off small ones next to him
  eng:{aggr:4,aware:6,pace:4,lane:4,self:4,range:4,plan:7,energy:5,size:6,exec:8,grudge:3,pack:6,flair:3,talk:4,listen:7,perc:7,tech:10,nerve:6,noise:5,cover:6},   // 0.12.75 Engineer: Shooter/Slasher 4 (6 toward shooter), very techy
@@ -2601,8 +2661,8 @@ function dogPrefs(run){if(!run)return [{},{}];let d=run.dogPick;if(!Array.isArra
 const DOG_LARGE=[{skin:'dog_stbern',name:'Saint_Bernard',about:'A big gentle rescue dog with a barrel of healing drink under its chin. Stays close to the team, and every 6s it shares a drink that heals a hurt ally 8% of their life.',mood:{aggr:-2,listen:3,pack:-3,nerve:-2,self:-2},bite:-.1,hits:2,medic:1},   // a big gentle rescue dog: stays close, carries a healing drink
   {skin:'dog_mastiff',name:'English_Mastiff',about:"A giant, drooly wall of a dog. Plants itself in front of the team, takes a beating and lets out a booming bark that makes nearby zombies go for it instead of your heroes.",mood:{aggr:-1,pace:-3,nerve:-3,listen:2,cover:2},bite:-.15,dodge:-.05,hitsX:2,taunt:1,sz:1.3},   /* 0.12.446 (Kyle): the tank: 9 hits, a taunting bark */
   {skin:'dog_corso',name:'Cane_Corso',about:'An Italian guardian mastiff with a spiked collar. Fearless, bites hard, lands big crits and shrugs off a quarter of the hits it takes.',mood:{aggr:3,nerve:-3,listen:1},bite:.15,hits:1,crit:.25,critMul:1.5,nudge:.25}];   /* 0.12.435 (Kyle): 25% crit at 1.5x, 25% to shrug off a hit */                                     // a guardian mastiff that hits hard and lands crits                     // fearless, hits hard, a bit slower
-const CALL_COLOR={broodbot:'#ffc83a',bub:'#ff8ad8',seekyle:'#a46bff',teeg:'#e8b04a',cheez:'#3af0ff',edward:'#f0b429',knight:'#6ee07a',soldier:'#9fb06a',shoshi:'#b38cff',eng:'#ffcc33',jp:'#ff9a3c',dog:'#d8a060',cultist:'#b05cff',robot:'#4de0d0',flannel:'#f2c94c',alchemist:'#7dd87a',flannel_pal:'#ff6b6b',chibi:'#5ab4ff',archer:'#ff9f43',painter:'#ff7ad8',gambler:'#ffd23a',falconer:'#c8a46a',druid:'#7ee081',lumberjack:'#c79bff'};
-const NICK={broodbot:'Brood',bub:'Bub',seekyle:'K-Swiss',teeg:'Tee',cheez:'Cheez',edward:'Edward',knight:'Knight',soldier:'Soldier',shoshi:'Shoshi',eng:'Engineer',dog:'Dog',cultist:'Cultist',robot:'Hound',flannel:'Flannel',alchemist:'Alchemist',flannel_pal:'Companion',chibi:'Tide',archer:'Yumi',painter:'Painter',gambler:'Gambler',falconer:'Falconer',druid:'Druid',lumberjack:'Jack'};
+const CALL_COLOR={broodbot:'#ffc83a',bub:'#ff8ad8',seekyle:'#a46bff',teeg:'#e8b04a',cheez:'#3af0ff',edward:'#f0b429',knight:'#6ee07a',soldier:'#9fb06a',shoshi:'#b38cff',eng:'#ffcc33',jp:'#ff9a3c',dog:'#d8a060',cultist:'#b05cff',robot:'#4de0d0',flannel:'#f2c94c',alchemist:'#7dd87a',flannel_pal:'#ff6b6b',chibi:'#5ab4ff',odessa:'#8fff5a',archer:'#ff9f43',painter:'#ff7ad8',gambler:'#ffd23a',falconer:'#c8a46a',druid:'#7ee081',lumberjack:'#c79bff'};
+const NICK={broodbot:'Brood',bub:'Bub',seekyle:'K-Swiss',teeg:'Tee',cheez:'Cheez',edward:'Edward',knight:'Knight',soldier:'Soldier',shoshi:'Shoshi',eng:'Engineer',dog:'Dog',cultist:'Cultist',robot:'Hound',flannel:'Flannel',alchemist:'Alchemist',flannel_pal:'Companion',chibi:'Tide',odessa:'Odessa',archer:'Yumi',painter:'Painter',gambler:'Gambler',falconer:'Falconer',druid:'Druid',lumberjack:'Jack'};
 const FOE_NICK={zombie:['the zombie','that zombie','the shambler','the rotter','the dead one'],werewolf:['the wolf','the werewolf','the dog','the furball','the beast'],tengu:['the crow','the tengu','the bird','the crow guy','the one with wings']};
 const LANE_NAME=['top','upper','middle','lower','bottom'];
 const CALLS={
@@ -2702,6 +2762,7 @@ const PG_DISS={_:['Walk it off. Oh wait, you can\'t.','Rest in pieces!','Your mo
  lumberjack:['TIMBER!','Chopped and dropped.','You\'re kindling now.','I\'ve split tougher logs.','Splinters!','That\'s firewood season.'],
  druid:['Return to the soil.','Nature always wins.','Fertilizer.','The trees thank you for your donation.','Photosynthesize THIS.','Back to the earth, friend.'],
  robot:['TARGET NEUTRALIZED.','EXECUTING: YOU.','ERROR: ZOMBIE NOT FOUND.','BEEP. BOOP. BYE.','RECYCLING ORGANIC WASTE.','THREAT LEVEL: PATHETIC.'],
+ odessa:['Rest now. Then rise.','The thread holds.','Your bones answer to me.','Stay in the candlelight.','One more for the circle.','Mm. That one had spirit.'],
  chibi:['Too slow!','Wave goodbye!','Hi-yah!','Ninja\'d!','You didn\'t even see me.','That was a warm-up.'],
  archer:['Bullseye.','Pinned.','Quiet. Clean. Done.','My arrow found you first.','One less.','The wind told me where you\'d be.'],gambler:['Cash out.','House wins.','Read you like a deck.','Bad beat, pal.','Lucky me.','You folded.'],painter:['Masterpiece.','You needed more color.','Happy little accident.','Signed and framed.','Wet paint!','That one goes in the gallery.'],falconer:['Talon, take him.','Bolted.','The bird gets the eyes.','Clean shot.','Down you go.','She saw you before I did.'],
  
@@ -2946,7 +3007,7 @@ function planKeep(g,u,oldP,newP){const P=oldP||u.lockedPlan;if(!P||!(u.planLock>
 {const RD={seekyle:[3,4],teeg:[3,4],shoshi:[3,4],edward:[3,4],soldier:[3,4],falconer:[3,4],gambler:[3,4],painter:[3,4],broodbot:[3,4],
   archer:[3,6],cultist:[3,6],druid:[3,8],lumberjack:[3,10],jp:[3,12],alchemist:[3,12],flannel:[3,12],eng:[3,12]};
   const MD={seekyle:[3,10],edward:[3,10],jp:[3,10],druid:[3,8],alchemist:[3,6],cultist:[3,6],
-  teeg:[3,4],knight:[3,4],cheez:[3,4],soldier:[3,4],flannel:[3,4],chibi:[3,4],archer:[3,4],falconer:[3,4],gambler:[3,4],painter:[3,4],lumberjack:[3,4],bub:[3,4],broodbot:[3,4],eng:[3,4]};
+  teeg:[3,4],knight:[3,4],cheez:[3,4],soldier:[3,4],flannel:[3,4],chibi:[3,4],odessa:[3,4],archer:[3,4],falconer:[3,4],gambler:[3,4],painter:[3,4],lumberjack:[3,4],bub:[3,4],broodbot:[3,4],eng:[3,4]};
   for(const k in RD)if(CHAR[k]&&CHAR[k].ranged&&CHAR[k].ranged.dice)CHAR[k].ranged.dice=RD[k].slice();
   for(const k in MD)if(CHAR[k]&&CHAR[k].melee&&CHAR[k].melee.dice&&!CHAR[k].melee.flame)CHAR[k].melee.dice=MD[k].slice();
   /* 0.12.793 (Kyle): no flat bonus on any hero's basic attack; damage is the dice plus his stat bonus (and talents/gear) */
@@ -3274,6 +3335,7 @@ class Game{
     for(const o of this.enemies){if(o===e||o.dead)continue;const oy=o.gy!=null?o.gy:this.G;if(Math.abs(o.x-x)<=40+(o.boss?o.w||0:0)&&(o.boss||o.fly||Math.abs(oy-(e.gy!=null?e.gy:this.G))<=14)){this.hitEnemy(o,dmg,S,{nocrit:1});if(!o.dead)this.addCold(o,1,S);}}}
   kill(e,src){
     if(e&&(e.mcPup||e.mcProxy))return;
+    if(e&&e.rhyT>this.t)this.rhyBoom(e);if(src&&src.key==='odessa')this.odBind(src,e);   /* 0.12.849 Odessa: hex marks burst, her kills rise */
     if(e&&e.type!=='worm')this.pactCheck(e);
     if(e.frozenT>0&&!e._shat){e._shat=1;this.shatter(e,src);}   /* 0.12.818: a zombie that dies frozen shatters */
     if(e.plague&&e.poison>0&&!e._plagued){e._plagued=1;const nx=this.enemies.filter(o=>!o.dead&&o!==e&&!(o.E&&o.E.poisonImm)&&Math.abs(o.x-e.x)<120).sort((a,b)=>Math.abs(a.x-e.x)-Math.abs(b.x-e.x))[0];if(nx&&this.addPoison(nx,e.poison)){nx.plague=1;this.text(nx.x,(nx.y||nx.gy||this.G)-56,'PLAGUE','#7dff6a');}}   /* 0.12.767 Poison_Darts full points: a poisoned zombie's stacks jump to the nearest one when it dies */
@@ -4053,7 +4115,7 @@ class Game{
     const TB2=A('twinbolt');if(TB2&&T.twinbolt<=0&&(h.en||0)>=TB2.en){const ts=live.filter(e=>Math.abs(e.x-hx)<TB2.range).sort((a,b)=>Math.abs(a.x-hx)-Math.abs(b.x-hx)).slice(0,Math.round(TB2.n||2));
       if(ts.length>=2){h.en-=TB2.en;T.twinbolt=TB2.cd*(1-(h.cdr||0));this.abilXp(h,TB2);h.boltT=.5;h.face=ts[0].x>hx?1:-1;this.text(hx,gy-56,'TWIN BOLTS!','#e8c890');
         ts.forEach((t,i)=>setTimeoutSafe(this,.2+i*.12,()=>{if(!h.alive||t.dead)return;this.shoot(h,t,'yarrow',this.rollDice(TB2.dice)*am+((h.flatRanged)||0),{pierce:1});this.ev('gun',{});}));}}}
-  potStep(dt,al){if(this.demo)return;for(const h of al)if(h.key==='alchemist')this.alchStep(h,dt);for(const h of this.heroes)if(h.key==='falconer')this.falcStep(h,dt);for(const h of this.heroes)if(h.key==='painter')this.paintStep(h,dt);for(const h of this.heroes)if(h.key==='gambler')this.gambStep(h,dt);for(const h of this.heroes)if(h.key==='bub')this.bubStep(h,dt);this.ofrStep(dt);for(const h of this.heroes)if(h.key==='broodbot')this.bbStep(h,dt);this.sbotStep(dt);for(const h of this.heroes)if(h.key==='flannel')this.palBackStep(h,dt);for(const h of al)if(h.mountOn)this.mountStep(h,dt);for(const h of al)if(h.trawl)this.trawlStep(h,dt);for(const h of al)if(h.fx6&&h.fx6.dragnet&&!h.dragNet)this.dragNetTry(h);for(const h of this.heroes)if(h.dragNet)this.dragNetStep(h,dt);
+  potStep(dt,al){if(this.demo)return;for(const h of al)if(h.key==='alchemist')this.alchStep(h,dt);for(const h of this.heroes)if(h.key==='falconer')this.falcStep(h,dt);for(const h of this.heroes)if(h.key==='painter')this.paintStep(h,dt);for(const h of this.heroes)if(h.key==='gambler')this.gambStep(h,dt);for(const h of this.heroes)if(h.key==='bub')this.bubStep(h,dt);for(const h of this.heroes)if(h.key==='odessa')this.odStep(h,dt);this.odWorld(dt);this.ofrStep(dt);for(const h of this.heroes)if(h.key==='broodbot')this.bbStep(h,dt);this.sbotStep(dt);for(const h of this.heroes)if(h.key==='flannel')this.palBackStep(h,dt);for(const h of al)if(h.mountOn)this.mountStep(h,dt);for(const h of al)if(h.trawl)this.trawlStep(h,dt);for(const h of al)if(h.fx6&&h.fx6.dragnet&&!h.dragNet)this.dragNetTry(h);for(const h of this.heroes)if(h.dragNet)this.dragNetStep(h,dt);
     if(this.nestQ&&this.nestQ.length&&!this.exiting){this.nestQ=this.nestQ.filter(q=>{if(this.t<q.t)return true;const pool=this.alive().filter(o=>!o.pet&&!o.dog&&!o.nestKit);if(!pool.length)return true;const o=pool[Math.floor(this.rng()*pool.length)];o.nestKit=q.tier;
       this.text(this.heroX(o),(o.gy||this.G)-56,'+ MG NEST KIT','#d8c08a');Comms.bubble(this,o,Comms.pick(['Got another nest kit.','Nest kit, on me.','I\'ll set the next gun.']));return false;});}   // 5s after it's gone, a random hero carries a fresh kit
 this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.horseFx=this.horseFx.filter(R=>R.t<4);for(const h of al){if(!h.pots||!h.pots.length||h.pet||!h.alive)continue;
@@ -4952,7 +5014,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     for(const h of this.heroes)if(h.potRegen&&h.alive){const R=h.potRegen;R.T-=dt;if(fleshy(h))h.hp=Math.min(h.max,h.hp+R.per*dt);if(R.T<=0)h.potRegen=null;}
     /* 0.12.684 (Kyle) Exalted: alone (no ally within 350px) their weapon and armor stats and proc strength are multiplied; on after 0.5s alone, off 1s after someone walks up */
     if(this.roles&&this.roles.exalted&&!this.demo){for(const h of this.heroes){if(h.pet||h.dog||!h.exMul)continue;
-        if(!h.alive){exOff(h);h.exAl=0;continue;}const hx=this.heroX(h);const alone=!this.heroes.some(o=>o!==h&&o.alive&&!o.pet&&!o.dog&&Math.abs(this.heroX(o)-hx)<EX_R);
+        if(!h.alive){exOff(h);h.exAl=0;continue;}const hx=this.heroX(h);const alone=!this.heroes.some(o=>o!==h&&o.alive&&!o.pet&&!o.dog&&!o.owner&&!o.summon&&Math.abs(this.heroX(o)-hx)<EX_R);   /* 0.12.849 (Kyle): only real heroes break Exalted; companions, summons and minions never do */
         h.exAl=alone?(h.exAl||0)+dt:0;h.exNo=alone?0:(h.exNo||0)+dt;
         if(!h.exOn&&h.exAl>=.5){h.exOn=1;const G=h.gsWA||{},k=h.exMul-1;tbuff(h,{ar:(G.armor||0)*k,cr:(G.crit||0)/100*k,ac:(G.acc||0)*k,dm:(G.dmgPct||0)/100*k,mv:(G.move||0)/100*k},1e9);h.exB=h.tb[h.tb.length-1];h.exX={dg:(G.dodge||0)/100*k,kb:(G.kbRes||0)/100*k,en:(G.enRegen||0)*k};h.dodge=(h.dodge||0)+h.exX.dg;h.kbRes=(h.kbRes||0)+h.exX.kb;h.enRegenB=(h.enRegenB||0)+h.exX.en;   /* 0.12.740: weapon and armor only, and dodge, knockback resist and energy regen count too */if(this.rng()<.3)this.text(hx,(h.gy||this.G)-58,'LONE WOLF','#ffd86a');}
         else if(h.exOn&&h.exNo>=1)exOff(h);}}
@@ -5780,11 +5842,14 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     const down=this.heroes.filter(o=>!o.pet&&!o.alive&&o.downed&&!(o.revT>0&&false)).map(o=>({o,dx:o.x-hx})).filter(q=>Math.abs(q.dx)>=30&&Math.abs(q.dx)<=140).sort((a,b)=>Math.abs(a.dx)-Math.abs(b.dx))[0];
     if(down){const lo=Math.min(hx,down.o.x),hi=Math.max(hx,down.o.x);const pack=this.enemies.filter(e=>!e.dead&&!e.fly&&e.x>lo+4&&e.x<hi-4).length;if(pack>=2&&h.hp>h.max*.3){to=hx+Math.sign(down.dx)*Math.min(D.dist,Math.abs(down.dx)-6);why='rescue';}}
     if(to==null&&h.hp<h.max*.35&&near.length>=2){const cx=near.reduce((a,e)=>a+e.x,0)/near.length;const dir=cx>=hx?-1:1;to=hx+dir*D.dist;why='escape';}
+    if(to==null&&h.odPhase&&h.hp>h.max*.4){for(const dir of [h.face||1,-(h.face||1)]){const n=this.enemies.filter(e=>!e.dead&&!e.fly&&(e.x-hx)*dir>4&&(e.x-hx)*dir<D.dist&&Math.abs((e.gy!=null?e.gy:this.G)-gy)<12).length;if(n>=2){to=hx+dir*D.dist;why='strike';break;}}}   /* 0.12.849 Hex_Step: Odessa dashes THROUGH packs too */
     if(to==null)return false;to=Math.max(6,Math.min(W-6,to));if(Math.abs(to-hx)<15)return false;
-    if(!spendEnergy(h,D.en))return false;h.dashCd2=this.t+D.cd*(1-Math.min(.5,h.cdr||0));h.dash2={t:0,T:D.T,x0:hx,x1:to,why};h.face=to>hx?1:-1;h.moving=true;h.invulnT=Math.max(h.invulnT||0,D.T);
+    if(!spendEnergy(h,D.en))return false;h.dashCd2=this.t+Math.max(2,D.cd-(h.odPhase?sk7P(h,'od_phase').cut:0))*(1-Math.min(.5,h.cdr||0));h.dash2={t:0,T:D.T,x0:hx,x1:to,why,px:hx,hitS:h.odPhase?new Set():null};h.face=to>hx?1:-1;h.moving=true;h.invulnT=Math.max(h.invulnT||0,D.T);
     this.text(this.heroX(h),gy-56,'DASH!','#9ae6ff');this.fx.push({k:'ring',x:this.heroX(h),y:gy-6,r:10,t:0,c:'#9ae6ff'});this.ev('whoosh',{});
     if(this.rng()<.35)Comms.bubble(this,h,Comms.pick(why==='rescue'?['Coming for you!','Hang on!','Make a hole!']:['Nope!','Falling back!','Too hot!']),true);return true;}
-  dash2Step(h,dt){const P=h.dash2;P.t+=dt;const k=Math.min(1,P.t/P.T),e=1-Math.pow(1-k,2);h.x=P.x0+(P.x1-P.x0)*e;h.moving=true;h.walkT=(h.walkT||0)+dt*3;h.kbv=0;h.stun=0;h.invulnT=Math.max(h.invulnT||0,.05);h.pauseT=0;
+  dash2Step(h,dt){const P=h.dash2;P.t+=dt;const k=Math.min(1,P.t/P.T),e=1-Math.pow(1-k,2);h.x=P.x0+(P.x1-P.x0)*e;
+    if(P.hitS){h.animT=Math.max(h.animT||0,.12);h.anim6=1;const S=sk7P(h,'od_phase'),C=h.base.char,lo=Math.min(P.px,h.x)-3,hi=Math.max(P.px,h.x)+3,gy=h.gy||this.G;P.px=h.x;   /* Hex_Step: every zombie she passes takes her sword hit */
+      for(const z of this.enemies){if(z.dead||z.fly||z.mcPup||P.hitS.has(z))continue;if(z.x>=lo&&z.x<=hi&&Math.abs((z.gy!=null?z.gy:this.G)-gy)<=(S.w||12)){P.hitS.add(z);const d=(this.rollDice(C.melee.dice)+(h.flatMelee||0))*(h.atk/(h.base.atk||1))*(h.meleeDmg||1)*(1+(S.hits||0));this.hitEnemy(z,d,h,{kb:4});}}}h.moving=true;h.walkT=(h.walkT||0)+dt*3;h.kbv=0;h.stun=0;h.invulnT=Math.max(h.invulnT||0,.05);h.pauseT=0;
     if(h.key==='robot'&&h.t7r&&h.t7r('w22')>=5){const hx=this.heroX(h),gy=h.gy||this.G;for(const e of this.enemies)if(!e.dead&&!e.fly&&Math.abs(e.x-hx)<10&&Math.abs((e.gy!=null?e.gy:this.G)-gy)<10&&!(e._abT>this.t)){e._abT=this.t+1;this.addBleed(e,6*(h.atk/h.base.atk),3);this.pfx({s:'status',st:'burn',src:e,x:e.x,life:3});}if(this.rng()<.6)this.fx.push({k:'spark',x:hx-(h.face||1)*6,y:gy-4,t:0,c:'#ff7a2a'});}   /* 0.12.813 Afterburners full points: a fire trail */
     if(!(P.ft>this.t)){P.ft=this.t+.06;this.fx.push({k:'dashghost',x:this.heroX(h),gy:h.gy||this.G,face:h.face,key:h.key,t:0,life:.3,raw:1});}
     if(k>=1){h.dash2=null;h.invulnT=Math.max(h.invulnT||0,.1);}}
@@ -6022,6 +6087,68 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
      to have a Demonic_Eye burst out of the corpse (20s internal cooldown). He only pays it if he'd stay above 40% life.
      Demonic_Eye: a bat-winged eyeball that rises to bat height and hunts for 15s, firing a purple eye-beam every 1.25s (1d8+2)
      at the nearest zombie in 120 (bats included). It can't be hit. */
+  /* ===== 0.12.849 (Kyle) Odessa_Graves ===== */
+  odAb(h,id){return ((h.base&&h.base.char&&h.base.char.abilities)||[]).find(a=>a.id===id);}
+  odNormal(e){return e&&e.type==='zombie'&&!e.boss&&!e.bossForm&&!e.nem&&!e.fly&&!e.elite&&!e.pet;}
+  // Grave_Bind: her kill on a normal zombie raises it as a thrall
+  odBind(h,e){const B=this.odAb(h,'bind');if(!B||!h.alive||h.downed||!this.odNormal(e))return;this.thralls=this.thralls||[];
+    if(this.thralls.filter(T=>T.owner===h).length>=B.max)return;const gy=e.gy!=null?e.gy:this.G;
+    this.thralls.push({x:e.x,gy,owner:h,A:B,t:0,dur:B.dur,atkT:0,face:h.face||1,walkT:0,animT:0,skin:e.skin||null,rise:.6,id:(this.thrN=(this.thrN||0)+1)});
+    this.text(e.x,gy-40,'BOUND','#7dff6a');this.pfx({s:'motes',x:e.x,y:gy,life:.7,c:'#7dff6a'});this.ev('gutpop',{});
+    if(this.rng()<.3)Comms.bubble(this,h,Comms.pick(['Rise. You fight for me now.','The thread holds you.','Get up. We are not done.','Your bones answer to me.']),true);}
+  // Command: the thralls' shared target. Sticky: she keeps the order for at least C.hold seconds unless it dies or leaves her reach.
+  odFocus(h){const B=this.odAb(h,'bind'),C=this.odAb(h,'command');if(!B)return null;const hx=this.heroX(h),reach=B.leash+24;
+    const ok=e=>e&&!e.dead&&!e.fly&&!e.mcPup&&e.x>-6&&e.x<this.W+6&&Math.abs(e.x-hx)<=reach;
+    const F=h.odFoc;if(ok(F)&&(this.t-(h.odFocT||0)<(C?C.hold:3)||!ok(h.plan&&h.plan.tgt)||h.plan.tgt===F))return F;
+    if(ok(F)){const P=h.plan&&h.plan.tgt;if(ok(P)&&Math.abs(P.x-hx)+8<Math.abs(F.x-hx)){h.odFoc=P;h.odFocT=this.t;return P;}return F;}
+    const P=h.plan&&h.plan.tgt;let N=ok(P)?P:null;
+    if(!N){let bd=1e9;for(const e of this.enemies)if(ok(e)){const d=Math.abs(e.x-hx)+(e.boss||e.bossForm?-20:0);if(d<bd){bd=d;N=e;}}}
+    h.odFoc=N;h.odFocT=this.t;return N;}
+  odStep(h,dt){if(!h.alive||h.downed)return;const hx=this.heroX(h),gy=h.gy||this.G;
+    const CN=this.odAb(h,'candles'),RS=this.odAb(h,'rhystic');if(h.cnT>0)h.cnT-=dt;if(h.rhT>0)h.rhT-=dt;if(h.mcT>0)return;
+    const live=this.enemies.filter(e=>!e.dead&&!e.mcPup&&e.x>-6&&e.x<this.W+6);
+    // Rhystic_Slash: IF 2+ zombies are in the wave's path (or an Alpha/boss) THEN slash
+    if(RS&&!(h.rhT>0)&&(h.en||0)>=RS.en){const dir=h.face||1;const path=e=>!e.fly&&(e.x-hx)*dir>=-4&&(e.x-hx)*dir<=RS.len&&Math.abs((e.gy!=null?e.gy:this.G)-gy)<=RS.w+4;
+      let best=0,bd=0;for(const d of [1,-1]){const n=live.filter(e=>!e.fly&&(e.x-hx)*d>=-4&&(e.x-hx)*d<=RS.len&&Math.abs((e.gy!=null?e.gy:this.G)-gy)<=RS.w+4);const sc=n.length+(n.some(e=>e.boss||e.bossForm)?2:0);if(sc>best){best=sc;bd=d;}}
+      if(best>=2&&spendEnergy(h,RS.en,RS)){h.rhT=RS.cd*(1-(h.cdr||0));h.face=bd;h.animT=.32;h.pauseT=Math.max(h.pauseT||0,.25);
+        (this.rwaves=this.rwaves||[]).push({x:hx+bd*6,x0:hx+bd*6,gy,dir:bd,A:RS,owner:h,hit:new Set(),t:0});this.text(hx,gy-56,'RHYSTIC SLASH','#b070ff');this.ev('whoosh',{});return;}}
+    // Candle_Circle: IF a thrall is up AND zombies are close THEN light the ring between her and the thralls
+    const mine=(this.thralls||[]).filter(T=>T.owner===h);
+    if(CN&&!(h.cnT>0)&&(h.en||0)>=CN.en&&mine.length&&live.some(e=>!e.fly&&Math.abs(e.x-hx)<100)&&spendEnergy(h,CN.en,CN)){h.cnT=CN.cd*(1-(h.cdr||0));
+      const cx=(hx*2+mine.reduce((a,T)=>a+T.x,0))/(2+mine.length),cgy=(gy*2+mine.reduce((a,T)=>a+T.gy,0))/(2+mine.length);
+      (this.candles=this.candles||[]).push({x:cx,gy:cgy,t:0,dur:CN.dur,r:CN.r,A:CN,owner:h});this.text(cx,cgy-40,'CANDLE CIRCLE','#c8a0ff');this.ev('ok',{});
+      if(this.rng()<.3)Comms.bubble(this,h,Comms.pick(['Stay in the light.','The candles are lit.','Circle up!','Feel that? That is the old power.']),true);}}
+  inCandle(x,gy,owner){for(const C of this.candles||[])if((!owner||C.owner===owner)&&Math.hypot((x-C.x)/C.r,(gy-C.gy)/(C.r*.35))<=1)return C;return null;}
+  odWorld(dt){const sc=this.scroll||0;
+    // candle rings: everyone inside feels them
+    if(this.candles&&this.candles.length){for(const C of this.candles){C.t+=dt;C.x-=sc*dt;const A=C.A;
+        for(const o of this.alive())if(!o.pet&&this.inCandle(this.heroX(o),o.gy||this.G,C.owner))tbuff(o,{sp:A.allySp},.3);
+        for(const e of this.enemies)if(!e.dead&&!e.mcPup&&!e.fly&&this.inCandle(e.x,e.gy!=null?e.gy:this.G,C.owner)){e.slow=Math.max(e.slow||0,A.slow);e.slowT=Math.max(e.slowT||0,.3);}}
+      this.candles=this.candles.filter(C=>C.t<C.dur);}
+    // Rhystic_Slash waves
+    if(this.rwaves&&this.rwaves.length){for(const W of this.rwaves){W.t+=dt;W.x+=W.dir*300*dt-sc*dt;const A=W.A,h=W.owner;
+        for(const e of this.enemies){if(e.dead||e.mcPup||e.fly||W.hit.has(e))continue;if(Math.abs(e.x-W.x)<=8&&Math.abs((e.gy!=null?e.gy:this.G)-W.gy)<=A.w){W.hit.add(e);
+          e.rhyT=this.t+A.markT;e.rhyBy=h;e.rhyA=A;this.hitEnemy(e,this.rollDice(A.dice)+(A.flat||0),h&&h.alive?h:null,{sure:1,kb:6});}}}
+      this.rwaves=this.rwaves.filter(W=>Math.abs(W.x-W.x0)<W.A.len&&W.x>-10&&W.x<this.W+10);}
+    // thralls
+    if(this.thralls&&this.thralls.length){for(const T of this.thralls){const h=T.owner,A=T.A;T.t+=dt;T.x-=sc*dt;if(T.rise>0){T.rise-=dt;continue;}if(T.animT>0)T.animT-=dt;
+        if(!h||!h.alive||h.downed){T.t=T.dur;continue;}const hx=this.heroX(h),hgy=h.gy||this.G;const C=this.inCandle(T.x,T.gy,h);const bm=C?1+C.A.thrSpd:1,dm=C?1+C.A.thrDmg:1;
+        let F=this.odFocus(h);if(F&&Math.abs(F.x-hx)>A.leash+24)F=null;
+        const idx=this.thralls.filter(o=>o.owner===h).indexOf(T);
+        let tx,tgy;if(F){tx=F.x-(F.x>=T.x?1:-1)*(6+idx*4);tgy=(F.gy!=null?F.gy:this.G)+(idx?3:-3);}else{tx=hx-(h.face||1)*(14+idx*10);tgy=hgy+(idx?4:-4);}
+        tx=Math.max(hx-A.leash,Math.min(hx+A.leash,tx));   // the thread: never more than the leash away
+        const v=A.spd*bm*dt,dx=tx-T.x,dz=tgy-T.gy;if(Math.abs(T.x-hx)>A.leash){T.x+=Math.sign(hx-T.x)*Math.min(Math.abs(T.x-hx)-A.leash,A.spd*3*dt);}   // yanked back
+        T.moving=Math.abs(dx)>1.5;if(T.moving)T.x+=Math.sign(dx)*Math.min(Math.abs(dx),v);if(Math.abs(dz)>.5)T.gy+=Math.sign(dz)*Math.min(Math.abs(dz),10*dt);if(T.moving)T.walkT+=dt;
+        if(F)T.face=F.x>=T.x?1:-1;else if(T.moving)T.face=dx>0?1:-1;
+        T.atkT+=dt*bm;if(F&&Math.abs(F.x-T.x)<=A.reach&&Math.abs((F.gy!=null?F.gy:this.G)-T.gy)<=8&&T.atkT>=A.every){T.atkT=0;T.animT=.3;
+          this.hitEnemy(F,(this.rollDice(A.dice)+(A.flat||0))*dm,h,{sure:1,quiet:1,summon:1,thrall:1});}}
+      for(const T of this.thralls)if(T.t>=T.dur&&!T.gone){T.gone=1;this.text(T.x,T.gy-30,'thread snaps','#7dff6a');this.pfx({s:'motes',x:T.x,y:T.gy,life:.6,c:'#5a3a6a'});}
+      this.thralls=this.thralls.filter(T=>!T.gone);}}
+  // a hex-marked zombie dies: it bursts, and she gets energy back
+  rhyBoom(e){const A=e.rhyA,h=e.rhyBy;if(!A||e._rhyB)return;e._rhyB=1;const gy=e.gy!=null?e.gy:this.G;
+    this.pfx({s:'nova',x:e.x,y:gy,r:A.boomR,life:.45,c:'#9a40ff'});this.pfx({s:'motes',x:e.x,y:gy,life:.6,c:'#7dff6a'});this.ev('boom',{});
+    for(const o of this.enemies)if(!o.dead&&o!==e&&!o.mcPup&&Math.abs(o.x-e.x)<=A.boomR&&Math.abs((o.gy!=null?o.gy:this.G)-gy)<=A.boomR*.5)this.hitEnemy(o,this.rollDice(A.boomDice),h&&h.alive?h:null,{sure:1,quiet:1,kb:8});
+    if(h&&h.alive){h.en=Math.min(h.enMax||100,(h.en||0)+(A.en2||0));this.text(this.heroX(h),(h.gy||this.G)-46,'+'+(A.en2||0)+' EN','#7ad0ff');}}
   pactCheck(e){if(!e||e.pet||this.demo)return;const gy=e.gy!=null?e.gy:this.G;
     for(const h of this.heroes){if(h.key!=='cultist'||!h.alive||h.downed||h.mcT>0)continue;const PA=((h.base&&h.base.char&&h.base.char.abilities)||[]).find(a=>a.id==='pact');if(!PA)continue;
       if((h.pactAt||0)>this.t||Math.abs(this.heroX(h)-e.x)>PA.r)continue;if((h.hp-h.max*PA.cost)/h.max<.4)continue;
@@ -6905,7 +7032,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
 function setTimeoutSafe(g,t,fn){(g.timers=g.timers||[]).push({t,fn});}
 const BIGP={};
 // where shots leave each hero (px ahead of the hero's x, px above the ground), matched to the strike frame
-const MUZZLE={broodbot:[11,10],bub:[23,30],seekyle:[16,16],teeg:[16,16],edward:[18,16],knight:[12,16],soldier:[18,16],shoshi:[13,16],eng:[12,14],jp:[13,14],cultist:[10,11],robot:[13,17],lumberjack:[12,15],druid:[14,16],chibi:[10,15],archer:[17,16],painter:[18,14],gambler:[16,14],falconer:[16,16],flannel:[11,14],alchemist:[12,15],flannel_pal:[9,13],vile:[3,30],thing:[14,30],kykar:[15,46],dragons:[18,38],mathas:[17,33],marina:[11,25],thranduil:[12,34],joel:[11,33],robots:[18,33],blood:[13,46],mech:[20,30],weather:[14,47]};
+const MUZZLE={broodbot:[11,10],bub:[23,30],seekyle:[16,16],teeg:[16,16],edward:[18,16],knight:[12,16],soldier:[18,16],shoshi:[13,16],eng:[12,14],jp:[13,14],cultist:[10,11],robot:[13,17],lumberjack:[12,15],druid:[14,16],chibi:[10,15],odessa:[11,15],archer:[17,16],painter:[18,14],gambler:[16,14],falconer:[16,16],flannel:[11,14],alchemist:[12,15],flannel_pal:[9,13],vile:[3,30],thing:[14,30],kykar:[15,46],dragons:[18,38],mathas:[17,33],marina:[11,25],thranduil:[12,34],joel:[11,33],robots:[18,33],blood:[13,46],mech:[20,30],weather:[14,47]};
 const ARC={kunai:16,dart:6};   // how high each kind is tossed above a straight line (ruler units): kunai lobbed, dart a slight drop
 const PSPD={coin:230,card:260,void:165,gat:420,buck:380,leaf:190,dart:330,kunai:200,yarrow:230,bullet:420,arrow:200,quarrel:215,bolt:150,orb:135,fire:150,shard:160,zap:170,wisp:120,plasma:180,blood:140,shell:160,frost:145,brick:190};   // px/s   // ranged shots don't shove, except the thrown brick (a little)
 const PCOL={coin:'#ffd23a',card:'#ffffff',void:'#b05cff',gat:'#ffd27a',buck:'#ffe0a0',skull:'#7dff9a',hex:'#c050ff',bolt:'#ffb040',orb:'#c050ff',arrow:'#e8e0c8',quarrel:'#e8e0c8',fire:'#ff8a1f',shard:'#6ff0ff',zap:'#bfefff',wisp:'#7dff9a',plasma:'#3ff0ff',blood:'#ff2a3a',shell:'#ffd23f',frost:'#9ae6ff',brick:'#c0603a'};
@@ -6939,7 +7066,7 @@ const Save={
   pinHash(p,pin){return String(strHash('crypt:'+p+':'+pin+':pod'));},
 };
 const SAVE_EPOCH=2;   // 0.12.1: runs reset when the roster was cut to two heroes   // bump only for a change so big that runs in progress can't be carried over (hero levels still stay)
-const T7_REV={robot:815,seekyle:815,lumberjack:815,eng:815,teeg:815,broodbot:815,jp:815,edward:815,cheez:815,druid:818,chibi:815,knight:815,soldier:815,archer:815,shoshi:816,flannel:815,falconer:815,gambler:815,painter:815,alchemist:815,cultist:815,bub:815};   /* 0.12.798 (Kyle) talent pass: every tree changed, so everyone gets their points back once */   /* 0.12.707: bump a hero here when his tree is rebuilt */
+const T7_REV={robot:815,seekyle:815,lumberjack:815,eng:815,teeg:815,broodbot:815,jp:815,edward:815,cheez:815,druid:818,chibi:815,odessa:849,knight:815,soldier:815,archer:815,shoshi:816,flannel:815,falconer:815,gambler:815,painter:815,alchemist:815,cultist:815,bub:815};   /* 0.12.798 (Kyle) talent pass: every tree changed, so everyone gets their points back once */   /* 0.12.707: bump a hero here when his tree is rebuilt */
 /* 0.12.740 (Kyle): every Exalted hero starts with a beat-up weapon and armor that fit them. Only fills empty slots, once per save. */
 const EXALT_START={cheez:[269,302],teeg:[287,260],chibi:[264,301]};   // Cheez: Knock-Off Iron Scimitar (his beam katana's sad cousin) + Chipped Work Gloves (the casino tech). Teeg: Duct-Taped Pocket Pistol (his quick-draw) + Cracked Leather Jacket. Chibi: Rusted-Through Iron Shortsword (a little sword) + Wobbly Wooden Buckler
 function exaltStart(slot){const G=gearSlot(slot);if(!G)return;G.exSt=G.exSt||{};for(const [k,R] of Object.entries(ROLE_OF)){if(!R.includes('exalted')||G.exSt[k])continue;const ids=EXALT_START[k];if(!ids)continue;G.exSt[k]=1;const E=gearOn(slot,k);if(!E.W)E.W=newGear(ids[0],null,1);if(!E.A)E.A=newGear(ids[1],null,1);}}
@@ -6992,7 +7119,7 @@ const ZOMBIE_HP_ADD=25;   /* 0.12.836 (Kyle): every enemy +15 more base life (wa
 /* 0.12.676: Painter, Gambler and Falconer -14%, Bub -10% (they ran away with early stages) */
 function tuneAt(T,lv){const q=Math.max(0,Math.min(1,(lv-5)/30))*(T.length-1),i=Math.min(T.length-2,Math.floor(q));return T[i]+(T[i+1]-T[i])*(q-i);}   /* values at hero level 5 .. 35, evenly spaced */
 const HERO_TUNE={};   /* 0.12.833 (Kyle): no hidden damage multipliers; heroes are balanced with the numbers you can see (cooldowns, reloads, fire rates) */   /* 0.12.828 (Kyle): early-game target = Offense 2.0 + Hybrid (Handler, Berserker) 1.5 + Defense/Utility 1.0 per role tag; tuned by sim (starting kit) */   /* 0.12.679 (Kyle): the 5 newest heroes brought down into the same range as the 5 first heroes (sim, early/mid/late) */
-const HERO_DMG={broodbot:.5,bub:.54,seekyle:.55,teeg:.62,cheez:.6,edward:.6,knight:.6,soldier:.62,shoshi:.95,jp:.48,chibi:.58,archer:.64,painter:.41,gambler:.43,falconer:.4,flannel:.72,alchemist:.5,druid:.50,eng:.37,lumberjack:.61,robot:.46,cultist:.36};
+const HERO_DMG={broodbot:.5,bub:.54,seekyle:.55,teeg:.62,cheez:.6,edward:.6,knight:.6,soldier:.62,shoshi:.95,jp:.48,chibi:.58,odessa:.58,archer:.64,painter:.41,gambler:.43,falconer:.4,flannel:.72,alchemist:.5,druid:.50,eng:.37,lumberjack:.61,robot:.46,cultist:.36};
 const TOOLSHED=[0,.25,.5,.75];   /* 0.12.721 (Kyle): Tool Shed parts-find bonus per tier */
 const CAMP_UPG={
   water:{name:'Water Station',icon:'🚰',tiers:[100,175,250],txt:t=>['1 water each time you get back.','1 water each time you get back, and a 50% chance one thirsty unit gets a free drink.','Both of those, and clean water: each water lowers Thirst by 2 tiers instead of 1.'][t-1]}   /* 0.12.688 (Kyle): Rain Barrels + Water Filtration + Water Purifier in one */,
@@ -7546,7 +7673,7 @@ const r2d=x=>Math.round(x*100)/100;
 const SUM_LOOK={pa_doodle:'🤖',ed_crew:'👷',bb_burst:'🕷️',bu_buddies:'💀',cu_spawn:'👾',fa_flock:'🐦',fa_call:'🦅',dr_wolf:'🐺',lj_bear:'🐻',fl_dog:'🐕',al_homun:'🧟',bb_golem:'🗿',en_drones:'🛸',sh_drone:'🛸',en_sentry:'🔫',bb_turret:'🔩',so_mg:'🔫'};
 const SUM_MELEE=new Set(['pa_doodle','bb_burst','bu_buddies','cu_spawn','dr_wolf','lj_bear','fl_dog','al_homun','bb_golem']);
 const SUM_FLY=new Set(['fa_flock','fa_call','en_drones','sh_drone']);
-const DASH={en:30,cd:15,dist:200/3,T:.75};   /* 0.12.808 (Kyle): 200px on screen = 67 world units */
+const DASH={en:30,cd:20,dist:200/3,T:.75};   /* 0.12.849 (Kyle): everyone's Dash 20s (was 15s) */   /* 0.12.808 (Kyle): 200px on screen = 67 world units */
 function mealDay(s,run){const log=[];if(run.mealAt==null){run.mealAt=run.day||0;return log;}const dd=r2d((run.day||0)-run.mealAt);if(!(dd>0))return log;run.mealAt=run.day||0;
   const away=missAwaySet(run);const eat=run.team.filter(k=>!MECH_KEYS.has(k)&&run.heroes[k]&&!run.heroes[k].dead&&!away.has(k));if(!eat.length)return log;
   const fc=upgT(run,'kitchen')?.5:1;const nF=r2d(eat.length*dd*fc),nW=r2d(eat.length*dd);const gF=Math.min(run.food||0,nF),gW=Math.min(run.water||0,nW);
@@ -8055,7 +8182,7 @@ function ultTxt(o){if(o.lethal)return 'pays 10% of his life for a 12s frenzy: +7
    is the old tier 7 capstone, and tier 7 is that tree's own ultimate. [name, icon, def]
    def: {o:effects} = an active (25s, 15 energy; the Void_Cultist pays nothing), {pas:stats} = a passive, {custom:'key'} = a hand-built one. */
 /* 0.12.496 (Kyle) balance tiers by card total (off+def+utl): 18+ = 0.75, 11-14 = 1.25, 10 or less = 1.35. Tier-5 talent actives' cooldowns follow it too. */
-const BAL_F={cheez:.75,chibi:.863,jp:.863,edward:.75,cultist:.949,shoshi:.949,seekyle:.663,alchemist:.698,robot:.75,lumberjack:.863,broodbot:.863,druid:.949,soldier:1.163,flannel:1.25,eng:1.104,archer:1.708,painter:1.0,falconer:1.0,gambler:1.0};   /* 0.12.499: x1.15 bottom 8 (x1.265 bottom 4), x0.93 top 4 (x0.8835 top 2) */
+const BAL_F={cheez:.75,chibi:.863,odessa:.863,jp:.863,edward:.75,cultist:.949,shoshi:.949,seekyle:.663,alchemist:.698,robot:.75,lumberjack:.863,broodbot:.863,druid:.949,soldier:1.163,flannel:1.25,eng:1.104,archer:1.708,painter:1.0,falconer:1.0,gambler:1.0};   /* 0.12.499: x1.15 bottom 8 (x1.265 bottom 4), x0.93 top 4 (x0.8835 top 2) */
 const TIER5={
  broodbot:[['Hatchery','🥚',{pas:{mod:{cdr:6,luck:4}}}],['Shrapnel_Burst','🎆',{o:{aoe:[50,3,6],kb:10}}],['Tesla_Coil','⚡',{o:{aoe:[60,2,6],stun:1}}]],   /* 0.12.489 */
  bub:[['Six_Shooter_Salute','🎆',{o:{aoe:[45,3,6],kb:10}}],['Bone_Crunch','🦴',{pas:{mod:{lifesteal:5,meleeDmg:6}}}],['Salute_The_Captain','🫡',{o:{mvTeam:.25,spTeam:.15,dur:6}}]],   /* 0.12.488 */
@@ -8304,7 +8431,7 @@ const MILD6={
  teeg:['Smoke_Em','💨',{line:[140,3,6],bleed:[6,3],mv:.25,dur:4,cd:40,vis:[['streak','#ffe0a0'],['flash','#fff0a0']]}]};
 const START6={flannel:['aimed','trip','elite'],soldier:['frag','suppress','hardened'],lumberjack:['whirl','chop','rhythm'],druid:['mend','thorns','resurge'],
   cheez:['iai','sake','host'],   /* 0.12.680 (Kyle): Cheez opens with Iaijutsu, Sake_Break and Dice-Boys_Banner; Perfect_Attendance moved into a module pick */edward:['toolbox','nails','loyal'],knight:['charge','bash','oath'],robot:['missiles','surge','nano'],jp:['noscope','trash','baked'],
-  chibi:['dash','clone','momentum'],   /* 0.12.680 (Kyle): opens with Wave_Dash and Shadow_Clone; War Cry moved into the tree */archer:['rapid','pin','wind'],painter:['paintally','snappy','muse'],gambler:['slots','coinflip','streak'],falconer:['talon','dive','pbolt'],alchemist:['flask','panacea','catalyst'],cultist:['syphon','tentacle','pact'],eng:['build','satchel','plating'],
+  odessa:['bind','command','candles','rhystic'],chibi:['dash','clone','momentum'],   /* 0.12.680 (Kyle): opens with Wave_Dash and Shadow_Clone; War Cry moved into the tree */archer:['rapid','pin','wind'],painter:['paintally','snappy','muse'],gambler:['slots','coinflip','streak'],falconer:['talon','dive','pbolt'],alchemist:['flask','panacea','catalyst'],cultist:['syphon','tentacle','pact'],eng:['build','satchel','plating'],
   shoshi:['trial','reboot','online'],seekyle:['wolfout','beatbox','heartdad'],teeg:['thechop','noeffort','robbery'],broodbot:['spiderbot','detonate','scrapper'],bub:['fanhammer','gravebite','undying']};   /* 0.12.612: moved up so the tree builder can see each hero's starting kit */
 function tree6Auto(k){const O=TREES[k];if(!O||O.length<2)return;
   /* 0.12.612 (Kyle): talents for an ability the hero doesn't START with can't sit before column 4 (the first ability slot opens at 13), so the opening columns are about his opening kit */
@@ -8655,7 +8782,7 @@ function t7Perk(H){const D=H&&TREE7[H.tk];return D&&H.perk7&&(H.mast||0)>=D.perk
 function t7Recalc(g,h,H,m){const tr=Object.assign({},H.tree||{});h.t7=tr;h.t7r=id=>tr[id]||0;const D=TREE7[h.key];
   for(const N of D.nudge){const v=(H.nud7||{})[N.at];if(v!=null&&(H.mast||0)>=N.at&&N.opts[v])addMood(h,N.opts[v][2],1e9,'module');}
   if(h.key!=='robot'){const r=h.t7r;h.sk7m={};h.t7build=0;h.t7heal=0;for(const t of D.talents)if(r(t[0])&&t[6]){if(!t[6].ab)t7Fx(h,m,t[6],r(t[0]));else if(t[6].m)t7Fx(h,m,{m:t[6].m},r(t[0]));}   /* 0.12.798: an ability talent can carry a small stat too (old armor talents) */for(const L of Object.values(D.ups))for(const u of L)if(r(u[0]))t7Fx(h,m,u[4],r(u[0]));for(const t of D.talents)if(t[8]&&r(t[0])>=t[4])t7Fx(h,m,t[8][0],1);for(const L of Object.values(D.ups))for(const u of L)if(u[6]&&r(u[0])>=u[3])t7Fx(h,m,u[6][0],1);   /* full-point bonuses */
-    h.ults=(h.ults||[]).filter(u=>!(u.o&&u.o.sk7));const kit=t7Kit(h.key,H);for(const id of kit){if(!SK7[id])continue;const S=SK7[id],P=sk7P(h,id);h.ults.push({name:S.name,cd:P.cd,en:S.ult?0:P.en,ult:S.ult?1:0,o:{custom:'sk7_'+id,cd:P.cd,sk7:1}});}}   /* 0.12.694 generic tree-7 heroes */
+    h.ults=(h.ults||[]).filter(u=>!(u.o&&u.o.sk7));const kit=t7Kit(h.key,H);h.odPhase=0;for(const id of kit){if(!SK7[id])continue;if(SK7[id].passive){if(id==='od_phase')h.odPhase=1;continue;}const S=SK7[id],P=sk7P(h,id);h.ults.push({name:S.name,cd:P.cd,en:S.ult?0:P.en,ult:S.ult?1:0,o:{custom:'sk7_'+id,cd:P.cd,sk7:1}});}}   /* 0.12.694 generic tree-7 heroes */
   if(h.key==='robot'){const r=h.t7r;if(r('w22'))m.move=(m.move||0)+12*r('w22');
     h.ults=(h.ults||[]).filter(u=>!(u.o&&u.o.r7));const kit=t7Kit('robot',H);
     for(const id of ['emp','tesla','hullslam','medbay','aerial','overdrive'])if(kit.has(id)){const S=ROBOT_SKILL[id];let cd=S.cd;if(id==='aerial')cd*=1-.05*r('u_aer4');if(id==='overdrive')cd*=1-.1*r('u_ovd4');
