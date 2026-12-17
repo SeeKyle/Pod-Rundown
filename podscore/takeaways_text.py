@@ -628,3 +628,6 @@ TEXTS.update(_KZ)
 # 0.12.710: Kyle's Yidris Chaos
 from takeaways_yidris import T as _YD
 TEXTS.update(_YD)
+# 0.12.850: Kyle's Klingon Fury
+from takeaways_klingon import T as _KF
+TEXTS.update(_KF)

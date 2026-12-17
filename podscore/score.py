@@ -6,7 +6,7 @@ from math import comb
 from plan_tags import tags as plan_tags, RULES as PLAN_RULES, CT as CT_, PLAN_STAT, groups as syn_groups
 PT = json.load(open('/home/claude/podscore2/pt.json'))
 
-DECKS = ['grim', 'thing', 'mathas', 'marina', 'mech', 'kotis', 'joel', 'turtle', 'kykar', 'weather', 'blood', 'dragons', 'korvold', 'felothar', 'thranduil', 'vile', 'depala', 'mothman', 'casino', 'scare', 'modular', 'family', 'spider', 'zurgo', 'eddie_vivi', 'eddie_bruce', 'eddie_cloud', 'eddie_kasla', 'eddie_splinter', 'eddie_miles', 'eddie_narset', 'robots2', 'kenzie_trostani', 'kenzie_thalia', 'kenzie_bumble', 'yidris']
+DECKS = ['grim', 'thing', 'mathas', 'marina', 'mech', 'kotis', 'joel', 'turtle', 'kykar', 'weather', 'blood', 'dragons', 'korvold', 'felothar', 'thranduil', 'vile', 'depala', 'mothman', 'casino', 'scare', 'modular', 'family', 'spider', 'klingon', 'eddie_vivi', 'eddie_bruce', 'eddie_cloud', 'eddie_kasla', 'eddie_splinter', 'eddie_miles', 'eddie_narset', 'robots2', 'kenzie_trostani', 'kenzie_thalia', 'kenzie_bumble', 'yidris']
 BASICS = {'Plains', 'Island', 'Swamp', 'Mountain', 'Forest', 'Snow-Covered Plains', 'Snow-Covered Island', 'Snow-Covered Swamp', 'Snow-Covered Mountain', 'Snow-Covered Forest'}
 STAT_NAME = {'mana': 'Mana', 'cards': 'Cards', 'consistency': 'Consistency', 'threats': 'Threats',
              'finish': 'Finish', 'reach': 'Reach', 'interaction': 'Interaction', 'survival': 'Survival',

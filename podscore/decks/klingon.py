@@ -1,0 +1,84 @@
+from formulas import *
+import importlib
+C = 3
+META = {'file': 'Klingon_Fury', 'deck': 'Klingon Fury', 'icon': '🗡️', 'owner': 'Kyle', 'colors': 3, 'cmdr': ['Worf, Defiant Commander'], 'secret': [], 'archetype': 'Warrior Battlefront Tokens', 'board': 12, 'creatures': 7}
+# 0.12.850 Klingon Fury precon upgraded with Thunder's Decree (20 swaps). Kyle leans Warriors-matter, not Klingon:
+# every precon payoff reads "Klingon or Warrior". Battlefront X = opponents attacked; the deck swings at all three,
+# so X is scored as about 2.5. Zurgo is now in the 99 (not the commander), so 'sacrifice at end step' copies
+# mostly leave again: those copy cards keep their attack-turn damage only.
+TAGS = {
+ "Worf, Defiant Commander": T('ETB hasty 2/1 Warrior; battlefront: exile X off the top each attack and play them through next turn',
+    wide(2, 5), draw(2.5, 5, eng=1, src='S'), body(3, 4)),
+ "Chancellor Gorkon": T('5/3 vigilance; when it dies, exile up to two creatures', tall(5, 5), answer(5, 'exile', hits='2', cond=0.6)),
+ "Curzon Dax, Bound by Blood": T('Klingon/Warrior deaths ping each opponent 1 (end-step tokens count); dies: drop a 3-drop from hand',
+    tall(4, 4), drain(3, 4), survive(4, comeback=1)),
+ "Gagh Slinger": T('Klingon/Warrior spells cost 1 less; each one entering pings each opponent', ramp(1, 3, boost=True), drain(4, 3)),
+ "Galvanizing Tenor": T('menace; battlefront: goad up to X creatures each attack', tall(4, 4), evasive(4, 'menace'), politics(4, goadx=1, eng=1)),
+ "Gnarling Targ": T('trample; whenever you attack, Klingons and Warriors +2/+0 and trample', tall(4, 5), board(2, 8, 5), gives_ev(8, 'trample', 5, eng=1)),
+ "Imperial Hullbreachers": T('squad fliers with battle cry', wide(4, 5), evasive(2, 'fly'), board(1, 8, 3)),
+ "Indelicate Healer": T('team lifelink whenever a Klingon or Warrior enters', survive(3, life=6), body(3, 3)),
+ "Kang, Suspicious Captain": T('goads an opposing creature (and himself); goaded attacks put counters on your creature',
+    tall(4, 4), politics(4, goad1=1), board(1, 3, 4)),
+ "Koloth, Tribble Hunter": T('each player gets two goaded 1/1 Tribbles every end step (theirs must attack someone else)',
+    wide(2, 4, eng=1), politics(4, goadx=1, eng=1)),
+ "Kor, Cause of Vengeance": T('each attack: sacrifice a creature (a token that dies anyway) to draw and give Klingons/Warriors +2/+2',
+    draw(1, 4, eng=1), board(2, 8, 4), tall(4, 4)),
+ "Korok, Liberated Rage": T('attacks: whole team +X/+X', board(2.5, 8, 4, cond=0.8), body(2, 2)),
+ "Kurn, Son of Mogh": T('deathtouch; attacks: draw X, lose X', draw(2, 3, eng=1), body(2, 3)),
+ "Martok, Hero of the Empire": T('every attack: +1/+1 counters on up to X creatures (they stay)', board(1, 6, 3), body(2, 2)),
+ "Professional Face-Breaker": None,
+ "Qo'noS Quartermaster": T('menace; attacks add a mana of any color for the turn', ramp(1, 2, color=2, kind='E'), evasive(2, 'menace')),
+ "Herald's Horn": T('Warriors cost 1 less; upkeep: Warrior on top goes to hand', ramp(1, 3, boost=True), draw(0.5, 3, eng=1)),
+ "K't'inga-Class Battle Cruiser": T('ETB/attack: two Warriors fly; station 5/5 flier', gives_ev(6, 'fly', 3, eng=1, cond=0.6), tall(5, 3, cond=0.6), evasive(5, 'fly')),
+ "The Beacon of Kahless": T('any color; battlefront: X mana of one color after attacking', ramp(1.5, 3, color=2)),
+ "The Sword of Kahless": T('+2/+2; each attack: put a Klingon/Warrior from the top five onto the battlefield',
+    pump(2, 4, equip=2), cheat(3, 0, 4, eng=1, odds=0.8)),
+ "Own the Day": T('untap attackers and an extra combat (about 3 mana after attacking all three)', finish('Extra Combat', 12, 3)),
+ "Painful Truths": T('draw 3, lose 3', draw(3, 3)),
+ "Rite of Oblivion": T('sacrifice a permanent (a token): exile any nonland permanent; flashback',
+    answer(2, 'exile', hits='any', cond=0.9, kinds='caep'), second_life('flashback', answer(4, 'exile', hits='any', kinds='caep'))),
+ "Ruinous Ultimatum": T('destroy every nonland permanent your opponents control', answer(7, wipe=1, oneside=1, kinds='caep'), swing('L', 7, what='one-sided board wipe')),
+ "The Promise of Kahless": T('sacrifice a Warrior: every other Klingon/Warrior in the graveyard comes back', survive(5, mass=1, part='Recover')),
+ "Glory to the Empire!": T('three hasty 2/1 Warriors; team has melee (+3/+3 when attacking all three)', wide(6, 6), board(3, 10, 6)),
+ "Rite of Ascension": T('battlefront: a tapped attacking 2/1 Warrior per opponent attacked, every attack', wide(6, 4, eng=1)),
+ "Sins of the Father": T('saga: each opponent sacrifices a nontoken creature; a 2/1 Warrior per opponent; exile a graveyard and drain',
+    answer(5, 'edict', hits='2'), wide(6, 5), drain(3, 5, cond=0.6)),
+ "Warleader's Call": T('team +1/+1; each creature entering pings each opponent', board(1, 10, 3), drain(4, 3)),
+ "Valorous Stance": T('instant: indestructible, or destroy a toughness 4+ creature', answer(2, 'destroy', inst=1, cond=0.7), survive(2, prot1=1, inst=1)),
+ "Canyon Slough": T('tapped B/R typed dual; cycling', land(1, C, 'T', typed=1, flex=1)),
+ "Glittering Massif": T('tapped R/W typed dual; cycling', land(1, C, 'T', typed=1, flex=1)),
+ "Umbral Expanse": T('tapped W/B typed dual; cycling', land(1, C, 'T', typed=1, flex=1)),
+ "Eclipsed Steppe": T('W/B typed dual, untapped with two basics', land(1, C, 0.7, typed=1)),
+ "Shattered Landscape": T('colorless; sacrifice for a basic; cycling', land(1, C, flex=1)),
+ "Vault of Champions": T('W/B, untapped in multiplayer', land(1, C)),
+}
+
+# cards already tagged in other decks: copy those tags
+_SRC = {'zurgo': ["Mardu Siegebreaker", "Duke Ulder Ravengard", "Kargan Warleader", "Crippling Fear", "Raiders' Spoils", "Redoubled Stormsinger",
+                  "Echoing Assault", "Primaris Eliminator", "Harper Recruiter", "Ultramarines Honour Guard", "Ogre Battledriver",
+                  "Nahiri, Heir of the Ancients", "Infantry Shield", "Phlage, Titan of Fire's Fury", "Merciless Executioner", "Greven, Predator Captain",
+                  "Zurgo, Thunder's Decree", "Herald of Dromoka", "Fleshbag Marauder", "Thunderwolf Cavalry", "Arcane Signet", "Sol Ring",
+                  "Battlefield Forge", "Nomad Outpost", "Path of Ancestry", "Smoldering Marsh", "Blood Crypt", "Marsh Flats", "Bloodstained Mire"],
+        'casino': ["Professional Face-Breaker"], 'eddie_narset': ["Combat Celebrant"], 'family': ["Mind Stone", "Path to Exile"],
+        'mathas': ["Talisman of Conviction", "Talisman of Hierarchy", "Talisman of Indulgence", "Night's Whisper", "Foreboding Ruins", "Furycalm Snarl", "Shineshadow Snarl"],
+        'eddie_vivi': ["Disrupt Decorum"], 'eddie_splinter': ["Vindicate"], 'depala': ["Return to Dust", "Clifftop Retreat", "Command Tower", "Rogue's Passage"],
+        'mech': ["Dragonskull Summit"], 'thing': ["Exotic Orchard", "Radiant Summit"], 'grim': ["Isolated Chapel"]}
+for _d, _names in _SRC.items():
+    _m = importlib.import_module(_d)
+    for _n in _names:
+        TAGS[_n] = _m.TAGS[_n]
+for _n in ["Exotic Orchard", "Radiant Summit", "Isolated Chapel", "Clifftop Retreat", "Command Tower", "Dragonskull Summit", "Foreboding Ruins", "Furycalm Snarl", "Shineshadow Snarl"]:
+    _e = TAGS[_n][1][0]['entry']
+    fix_land(TAGS, _n, C, _e)
+
+# Zurgo is in the 99 here: the copy makers' tokens leave at end of turn unless he is out
+for _n, _k in [("Mardu Siegebreaker", 0.8), ("Duke Ulder Ravengard", 0.85), ("Redoubled Stormsinger", 0.8), ("Infantry Shield", 0.8), ("Echoing Assault", 0.85)]:
+    _note, _ents = TAGS[_n]
+    TAGS[_n] = (_note.replace(' (Warriors stay)', '').replace(' (Warrior copies stay)', '').replace(' (Warriors stay)', '') + ' (temporary unless Zurgo is out)',
+                [dict(e, pts=round(e['pts'] * _k, 3)) if e['kind'] == 'wide' else e for e in _ents])
+_note, _ents = TAGS["Zurgo, Thunder's Decree"]
+TAGS["Zurgo, Thunder's Decree"] = ('mobilize 2; while he is out, Warrior tokens dodge end-step sacrifices (copies and mobilize tokens stay)',
+    _ents + wide(3, 3, eng=1, label='Threat: Wide: keeps Siegebreaker/Duke/Shield/Stormsinger copies (MV:3)')[:0])
+
+# commander engine: Worf's battlefront card flow is always there from the command zone
+META['cmd_engine'] = {"Worf, Defiant Commander": ['draw']}
