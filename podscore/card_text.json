@@ -2447,5 +2447,6 @@
  "Glittering Massif": "Glittering Massif\nLand — Mountain Plains\n({T}: Add {R} or {W}.)\nThis land enters tapped.\nCycling {2} ({2}, Discard this card: Draw a card.)",
  "Shattered Landscape": "Shattered Landscape\nLand\n{T}: Add {C}.\n{T}, Sacrifice this land: Search your library for a basic Mountain, Plains, or Swamp card, put it onto the battlefield tapped, then shuffle.\nCycling {R}{W}{B} ({R}{W}{B}, Discard this card: Draw a card.)",
  "Umbral Expanse": "Umbral Expanse\nLand — Plains Swamp\n({T}: Add {W} or {B}.)\nThis land enters tapped.\nCycling {2} ({2}, Discard this card: Draw a card.)",
- "Vault of Champions": "Vault of Champions\nLand\nThis land enters tapped unless you have two or more opponents.\n{T}: Add {W} or {B}."
+ "Vault of Champions": "Vault of Champions\nLand\nThis land enters tapped unless you have two or more opponents.\n{T}: Add {W} or {B}.",
+ "Unclaimed Territory": "Unclaimed Territory\nLand\nAs this land enters, choose a creature type.\n{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type."
 }
