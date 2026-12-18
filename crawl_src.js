@@ -3373,7 +3373,7 @@ class Game{
     if(e&&e.rhyT>this.t)this.rhyBoom(e);if(src&&src.key==='odessa')this.odBind(src,e);   /* 0.12.849 Odessa: hex marks burst, her kills rise */
     if(e&&e.type!=='worm')this.pactCheck(e);
     if(e.frozenT>0&&!e._shat){e._shat=1;this.shatter(e,src);}   /* 0.12.818: a zombie that dies frozen shatters */
-    if(e.plague&&e.poison>0&&!e._plagued){e._plagued=1;const nx=this.enemies.filter(o=>!o.dead&&o!==e&&!(o.E&&o.E.poisonImm)&&Math.abs(o.x-e.x)<120).sort((a,b)=>Math.abs(a.x-e.x)-Math.abs(b.x-e.x))[0];if(nx&&this.addPoison(nx,e.poison)){nx.plague=1;this.text(nx.x,(nx.y||nx.gy||this.G)-56,'PLAGUE','#7dff6a');}}   /* 0.12.767 Poison_Darts full points: a poisoned zombie's stacks jump to the nearest one when it dies */
+    if(e.plague&&e.poison>0&&!e._plagued){e._plagued=1;const nx=this.enemies.filter(o=>!o.dead&&o!==e&&!(o.E&&o.E.poisonImm)&&Math.abs(o.x-e.x)<120).sort((a,b)=>Math.abs(a.x-e.x)-Math.abs(b.x-e.x))[0];if(nx&&this.addPoison(nx,e.poison,e.poisonBy?[...e.poisonBy.keys()][0]:null)){nx.plague=1;this.text(nx.x,(nx.y||nx.gy||this.G)-56,'PLAGUE','#7dff6a');}}   /* 0.12.767 Poison_Darts full points: a poisoned zombie's stacks jump to the nearest one when it dies */
     if(src&&src.key==='painter'&&e.slowT>0&&!e.fly){const WC=((src.base&&src.base.char&&src.base.char.abilities)||[]).find(x=>x.id==='wetcanvas');if(WC&&WC.drip)this.paintSlimes(src,e.x,e.gy!=null?e.gy:this.G,1);}   /* 0.12.753 Drip full bonus */
     if(src&&src.key==='falconer'&&e.markT>0){const KE=((src.base&&src.base.char&&src.base.char.abilities)||[]).find(x=>x.id==='keen');if(KE&&KE.pass){const n=this.enemies.filter(o=>o!==e&&!o.dead&&Math.abs(o.x-e.x)<60).sort((a,b)=>Math.abs(a.x-e.x)-Math.abs(b.x-e.x))[0];if(n){n.markT=Math.max(n.markT||0,e.markT);n.markAmp=Math.max(n.markAmp||0,e.markAmp||.12);this.pfx({s:'status',st:'mark',src:n,x:n.x,life:n.markT,c:'#ff3040'});}}}   /* 0.12.748 Apex full bonus: the mark jumps to the next zombie */
     if(src&&src.key&&src.key!=='teeg'&&CHAR[src.key]&&!src.pet&&!this.demo)Comms.hype(this,src,e);
@@ -3593,7 +3593,7 @@ class Game{
       if(o.line){const T0=near(400).sort((a,b)=>Math.abs(a.x-hx)-Math.abs(b.x-hx))[0];const dir=T0?Math.sign(T0.x-hx)||1:(h.face||1);tg=this.enemies.filter(e=>!e.dead&&Math.sign(e.x-hx)===dir&&Math.abs(e.x-hx)<=o.line[0]);
         this.fx.push({k:'ring',x:hx+dir*o.line[0]/2,y:gy-10,r:o.line[0]/2,t:0,c:'#ffe27a'});}
       const dice=o.aoe||o.line;for(const e of tg){if(e.dead)continue;let dm=0;for(let k=0;k<dice[1];k++)dm+=1+Math.floor(this.rng()*dice[2]);this.hitEnemy(e,dm,h,{sure:1});if(e.dead)continue;
-        if(o.stun&&!e.boss)e.stun=Math.max(e.stun||0,o.stun);if(o.slow){e.slow=Math.max(e.slow||0,o.slow[0]);e.slowT=Math.max(e.slowT||0,o.slow[1]);}if(o.kb&&!e.boss)e.x+=Math.sign(e.x-hx||1)*o.kb;if(o.poison)this.addPoison(e,o.poison);
+        if(o.stun&&!e.boss)e.stun=Math.max(e.stun||0,o.stun);if(o.slow){e.slow=Math.max(e.slow||0,o.slow[0]);e.slowT=Math.max(e.slowT||0,o.slow[1]);}if(o.kb&&!e.boss)e.x+=Math.sign(e.x-hx||1)*o.kb;if(o.poison)this.addPoison(e,o.poison,h);
         /* 0.12.500 (Kyle) ultimate extras */if(o.bleed)this.addBleed(e,o.bleed[0],o.bleed[1]);if(o.mark){e.markT=Math.max(e.markT||0,o.mark[1]);e.markAmp=Math.max(e.markAmp||0,o.mark[0]);}
         if(o.fear&&!e.boss){e.retreatT=Math.max(e.retreatT||0,o.fear);e.fearT=o.fear;}if(o.pull&&!e.boss)e.x+=Math.sign(hx-e.x)*Math.min(o.pull,Math.abs(e.x-hx)*.8);
         if(o.execute&&!e.boss&&!e.nem&&e.hp<=e.max*o.execute){this.hitEnemy(e,e.hp+99,h,{sure:1,raw:1});this.text(e.x,(e.gy||gy)-30,'EXECUTED','#ff5a5a');}}
@@ -4184,7 +4184,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
   airNear(x,y,r,first){const L=this.enemies.filter(e=>!e.dead&&e.fly&&Math.hypot(e.x-x,this.flyY(e)-y)<=r);if(first&&!first.dead&&!L.includes(first))L.unshift(first);return L;}
   ppoolStep(dt){const P=this.ppools;if(!P||!P.length)return;const sc=this.scroll||0;   /* 0.12.875 (Kyle): her flask's poison pool: 3s, each second every zombie in it has a 50% chance at a poison stack */
     for(const q of P){q.t+=dt;q.x-=sc*dt;q.tk+=dt;if(q.tk>=1){q.tk-=1;q.n++;this.fx.push({k:'vapor',x:q.x,gy:q.gy,r:q.r,t:0,life:1.05,big:1});
-        for(const e of this.enemies)if(!e.dead&&!e.fly&&Math.abs(e.x-q.x)<q.r&&Math.abs((e.gy!=null?e.gy:this.G)-q.gy)<14&&this.rng()<q.ch)this.addPoison(e,1);}
+        for(const e of this.enemies)if(!e.dead&&!e.fly&&Math.abs(e.x-q.x)<q.r&&Math.abs((e.gy!=null?e.gy:this.G)-q.gy)<14&&this.rng()<q.ch)this.addPoison(e,1,q.src);}
       if(q.n>=3)q.done=1;}
     this.ppools=P.filter(q=>!q.done);}
   flaskStep(dt){this.ppoolStep(dt);const F=this.flasks;if(!F||!F.length)return;const sc=this.scroll||0;for(const f of F){f.t+=dt;f.x0-=sc*dt;f.x1-=sc*dt;if(!f.done&&f.t<f.T){const k=f.t/f.T,ax=f.x0+(f.x1-f.x0)*k,ay=f.gy0+(f.gy1-f.gy0)*k-16*(1-k)-(f.arc?f.arc*4:40)*k*(1-k),AF=this.airFoe(ax,ay);if(AF){f.x1=ax;f.air=ay;f.airE=AF;f.t=f.T;}}if(f.t<f.T||f.done)continue;f.done=1;const h=f.src,a=(h&&h.atk)||10,O={sure:1,nocrit:1,_gp:1};
@@ -4195,7 +4195,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
         else if(f.e==='frost'){this.pfx({s:'burst',x:f.x1,y:by,gy:bg,life:.6,c:'#e8f8ff',n:12});this.pfx({s:'bloom',x:f.x1,y:by,r:f.r||22,life:.7,c:'#9ad8ff'});}
         else if(f.e==='stunf'){for(let i=0;i<4;i++)this.pfx({s:'flash',x:f.x1+(this.rng()-.5)*(f.r||22),y:by-this.rng()*8,life:.25+i*.06,c:'#fff070'});this.pfx({s:'bloom',x:f.x1,y:by,r:f.r||22,life:.5,c:'#f0e040'});this.ev('zap',{});}}if(f.e==='boom'||f.e==='fire')this.ev('boom',{});
       if(f.e==='poisonB'&&f.basic&&f.air==null)(this.ppools=this.ppools||[]).push({x:f.x1,gy:f.gy1,r:f.r||20,t:0,tk:0,n:0,ch:.5,src:h});   /* 0.12.875 (Kyle): a ground burst leaves a small poison pool for 3s */
-      for(const e of hit){if(f.e==='poisonB'){this.hitEnemy(e,f.dmg,h&&h.alive?h:null,{ranged:1});if(!e.dead){if(f.basic&&f.air!=null){for(let i=0;i<3;i++)if(this.rng()<.5)this.addPoison(e,1);}else if(!f.basic&&this.rng()<.5)this.addPoison(e,1);}continue;}   /* 0.12.875 (Kyle): an air burst gives each flier 3 separate 50% chances at a stack; a ground burst poisons through its pool */   /* basic flask: the whole little splash takes the hit and a poison stack */
+      for(const e of hit){if(f.e==='poisonB'){this.hitEnemy(e,f.dmg,h&&h.alive?h:null,{ranged:1});if(!e.dead){if(f.basic&&f.air!=null){for(let i=0;i<3;i++)if(this.rng()<.5)this.addPoison(e,1,h);}else if(!f.basic&&this.rng()<.5)this.addPoison(e,1,h);}continue;}   /* 0.12.875 (Kyle): an air burst gives each flier 3 separate 50% chances at a stack; a ground burst poisons through its pool */   /* basic flask: the whole little splash takes the hit and a poison stack */
         if(f.pw)this.hitEnemy(e,a*f.pw,h,O);if(e.dead)continue;
         if(f.e==='fire')this.addBleed(e,a*.9,3);else if(f.e==='acid')this.addBleed(e,a*.8,5);else if(f.e==='frost'){e.slow=Math.max(e.slow||0,.5);e.slowT=Math.max(e.slowT||0,3);this.addCold(e,3,h);}   /* 0.12.818 frost flasks stack Cold */
         else if(f.e==='boom'){const res=(e.E&&e.E.kbRes)||0;e.kbv=Math.max(e.kbv||0,70*(1-res));e.kbDir=e.x>=f.x1?1:-1;}else if(f.e==='stunf')e.stun=Math.max(e.stun||0,e.bossForm?.3:1);else if(f.e==='web')e.rootT=Math.max(e.rootT||0,e.bossForm?.5:1.5);}}
@@ -4788,8 +4788,8 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(e.burnT>0){const wet=this.wxK==='rain';e.burnT-=dt*(wet?1.6:1);e.hp-=e.burn*dt*(e.E&&e.E.fireImmune?.25:1)*(wet?.6:1);   /* 0.12.236 Firemen take 25% from burns */if(e.hp<=0){this.kill(e,null);continue;}}
       if(e.dwT>0){e.dwT-=dt;e.dwTick=(e.dwTick||0)+dt;if(e.dwTick>=1||e.dwT<=0){const share=e.dwT<=0?e.dwD:e.dwD/(Math.ceil(e.dwT)+1);e.dwTick=0;e.dwD-=share;if(share>=.5)this.hitEnemy(e,share,e.dwSrc,{nocrit:1,sure:1,raw:1,dw:1});if(e.dead)continue;}if(e.dwT<=0){e.dwD=0;e.dwSrc=null;}}   /* 0.12.396 Deep Wounds bleed */
       if(e.poisonT>0){e.poisonT-=dt;e.poisonTick=(e.poisonTick||0)+dt;
-        if(e.poisonTick>=POISON.tick){e.poisonTick-=POISON.tick;const d=e.max*POISON.pct*e.poison;e.hp-=d;this.text(e.x+4,e.y-38,Math.round(d),'#7dff6a');if(e.hp<=0){this.kill(e,null);continue;}}
-        if(e.poisonT<=0){e.poison=0;e.poisonTick=0;}}
+        if(e.poisonTick>=POISON.tick){e.poisonTick-=POISON.tick;const d=e.max*POISON.pct*e.poison;e.hp-=d;if(e.poisonBy){let tot=0;for(const v of e.poisonBy.values())tot+=v;for(const [o,v] of e.poisonBy)this.dotDmg(o,d*v/Math.max(1,tot),e,'poison');}this.text(e.x+4,e.y-38,Math.round(d),'#7dff6a');if(e.hp<=0){this.kill(e,null);continue;}}
+        if(e.poisonT<=0){e.poison=0;e.poisonTick=0;e.poisonBy=null;}}
       if((e.bleedT>0||e.bleeds)&&e.E&&e.E.noBleed){e.bleedT=0;e.bleeds=null;e.bleedDps=0;e.bleeds=null;}   /* 0.12.183 Skeleton_Archer: no blood, no bleed */
       if(e.bleedT>0||e.bleeds){e.hp-=this.bleedStep(e,dt)*dt;if(e.hp<=0){this.kill(e,null);continue;}}   // nail bleed from Trip Bomb (ignores armor)
       if(e.E&&e.E.ccHalf){if(e.slowT>0)e.slowT-=dt;if(e.stun>0)e.stun-=dt;if(e.rootT>0)e.rootT-=dt;if(e.fearT>0)e.fearT-=dt;if(e.dazeT>0)e.dazeT-=dt;}   /* 0.12.201 (Kyle) Fireman: slows, stuns, roots, dazes run out twice as fast */
@@ -4929,7 +4929,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         while(W.n<N&&W.t>=A.dur*W.n/N){const x=W.x0+W.n*A.step;W.n++;this.fx.push({k:'thorn',x:x+(this.rng()*4-2),gy:W.gy+(this.rng()*2-1),v:Math.floor(this.rng()*4),t:0,life:1,raw:1});
           this.ffArea(W.src,x,W.gy,A.step*.75,A.depth,(this.rollDice(A.dice)+W.flat)*W.mul,W);
           for(const e of this.enemies){if(e.dead||e.fly||W.hit.has(e))continue;if(Math.abs(e.x-x)<=A.step*.75+(e.boss?e.w:0)&&(e.boss||Math.abs((e.gy!=null?e.gy:this.G)-W.gy)<=A.depth)){W.hit.add(e);
-            this.hitEnemy(e,(this.rollDice(A.dice)+W.flat)*W.mul,W.src&&W.src.alive?W.src:null,{});if(!e.dead){this.addBleed(e,A.bleed.dmg,A.bleed.dur);if(A.poisonCh&&this.rng()<A.poisonCh)this.addPoison(e,1);}}}}
+            this.hitEnemy(e,(this.rollDice(A.dice)+W.flat)*W.mul,W.src&&W.src.alive?W.src:null,{});if(!e.dead){this.addBleed(e,A.bleed.dmg,A.bleed.dur);if(A.poisonCh&&this.rng()<A.poisonCh)this.addPoison(e,1,W.src);}}}}
         if(W.n>=N)W.done=1;}
       this.thornWaves=this.thornWaves.filter(W=>!W.done);}
     if(this.groves&&this.groves.length)this.groveStep(dt,scroll);   /* 0.12.821 Tranquility circle */
@@ -5010,8 +5010,8 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
           if(p.opt&&p.opt.ram&&!p.ramDone)this.boltRam(p,e);
           if(p.aimedBy&&e.dead&&p.aimedBy.abT>0){p.aimedBy.abT*=p.aimedReset?0:.5;p.aimedBy=null;}   /* 0.12.735 Clean kill full bonus resets it */   /* 0.12.63 (Kyle): an Aimed Shot kill halves what's left of its cooldown */
           if(p.blowBy&&isUndead(e)&&p.blowBy.bgT>0){p.blowBy.bgT*=.5;p.blowBy=null;}   /* Blow_Gun into a poison-immune target: remaining cooldown halved */
-          if(p.poison&&!e.dead){let n=p.dart2?2:1;for(const ch of p.poison)if(this.rng()<ch+(p.dart2?.15:0))n++;   /* 0.12.791 Long_Darts full points */this.addPoison(e,n);if(p.plague)e.plague=1;}
-          if(p.kind==='kunai'&&!e.dead&&this.rng()<.5)this.addPoison(e,1);   /* 0.12.63 (Kyle): kunai have a 50% chance to add/refresh a poison stack */
+          if(p.poison&&!e.dead){let n=p.dart2?2:1;for(const ch of p.poison)if(this.rng()<ch+(p.dart2?.15:0))n++;   /* 0.12.791 Long_Darts full points */this.addPoison(e,n,p.src);if(p.plague)e.plague=1;}
+          if(p.kind==='kunai'&&!e.dead&&this.rng()<.5)this.addPoison(e,1,p.src);   /* 0.12.63 (Kyle): kunai have a 50% chance to add/refresh a poison stack */
           if(p.stunCh&&!e.dead&&this.rng()<p.stunCh){e.stun=Math.max(e.stun||0,p.stunT*(e.boss?.3:1));this.text(e.x,e.y-(e.fly?20:48),'STUNNED','#ffffff');}
           this.fx.push({k:'spark',x:p.x,y:p.y,t:0,c:PCOL[p.kind]||'#fff'});
           if(p.pierce>0)p.pierce--;else{p.dead=true;break;}}
@@ -5509,7 +5509,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         const K=Math.min(100,C.melee.kb+(h.kbAdd||0));const RY=(C.abilities||[]).find(a=>a.id==='rhythm');const fell=RY?this.rhythmTick(h,RY):0;   /* 0.12.69 Feller's_Rhythm */
         const dealt=this.hitEnemy(mt,roll*(fell?1+RY.bonus:1),h,{});if(dealt>0&&h.key==='teeg')this.robHit(h,mt,1);if(dealt&&!mt.dead&&!mt.boss&&C.melee.stunCh&&this.rng()<C.melee.stunCh){mt.stun=Math.max(mt.stun||0,C.melee.stun);this.text(mt.x,mt.y-30,'CLANG','#d8dce8');}
         {const RH=(C.abilities||[]).find(a=>a.id==='blade'&&a.cut);if(RH&&dealt&&mt.dead&&h.tnT>0){h.tnT=Math.max(0,h.tnT-RH.cut);this.text(h.x,this.G-58,'-'+RH.cut+'s','#b070ff');}}   /* 0.12.97 Ritual_Harvest */
-        {const PBd=(C.abilities||[]).find(a=>a.id==='blade');if(PBd&&!mt.dead){if(mt.poison>0)mt.poisonT=POISON.dur;if(dealt&&this.rng()<PBd.ch*(h.lethalT>0?2:1))this.addPoison(mt,PBd.n*(h.lethalT>0?2:1));}}   /* 0.12.70 Poisoned_Blade */if(fell){if(!mt.dead){if(!mt.boss)mt.stun=Math.max(mt.stun||0,RY.stun);}this.text(mt.x,mt.y-34,'TIMBER!','#ffc860');this.shake=Math.max(this.shake||0,.12);const d=mt.x>=h.x?1:-1;if(RY.fall&&dealt>0)for(const o of this.enemies){if(o===mt||o.dead||o.fly)continue;const dx=(o.x-mt.x)*d;if(dx>0&&dx<=40&&Math.abs((o.gy!=null?o.gy:this.G)-(mt.gy!=null?mt.gy:this.G))<10)this.hitEnemy(o,dealt*RY.fall,h,{kb:.5});}   /* 0.12.707 Lumber_Lungs full points: the zombie topples */   /* 0.12.561 a felling blow: big swing arc */
+        {const PBd=(C.abilities||[]).find(a=>a.id==='blade');if(PBd&&!mt.dead){if(mt.poison>0)mt.poisonT=POISON.dur;if(dealt&&this.rng()<PBd.ch*(h.lethalT>0?2:1))this.addPoison(mt,PBd.n*(h.lethalT>0?2:1),h);}}   /* 0.12.70 Poisoned_Blade */if(fell){if(!mt.dead){if(!mt.boss)mt.stun=Math.max(mt.stun||0,RY.stun);}this.text(mt.x,mt.y-34,'TIMBER!','#ffc860');this.shake=Math.max(this.shake||0,.12);const d=mt.x>=h.x?1:-1;if(RY.fall&&dealt>0)for(const o of this.enemies){if(o===mt||o.dead||o.fly)continue;const dx=(o.x-mt.x)*d;if(dx>0&&dx<=40&&Math.abs((o.gy!=null?o.gy:this.G)-(mt.gy!=null?mt.gy:this.G))<10)this.hitEnemy(o,dealt*RY.fall,h,{kb:.5});}   /* 0.12.707 Lumber_Lungs full points: the zombie topples */   /* 0.12.561 a felling blow: big swing arc */
           this.pfx({s:'slash2',x:mt.x,y:(mt.gy!=null?mt.gy:this.G)-12,dir:mt.x>=h.x?1:-1,life:.3,c:'#ffc860'});this.pfx({s:'wave',x:mt.x,y:mt.gy!=null?mt.gy:this.G,r:16,dir:mt.x>=h.x?1:-1,life:.4,c:'#c8a070'});}
         {const MO=(C.abilities||[]).find(a=>a.id==='momentum');if(MO){h.mom=this.t-(h.momT||0)<=MO.window?Math.min(MO.max,(h.mom||0)+1):1;h.momT=this.t;h.momPer=MO.per;h.momWin=MO.window;}}   // Momentum
         h._mt=mt;   /* 0.12.107: the Shadow_Clone no longer mirrors his hits from behind him; it peels off and swings on its own (stepClones) */   // knockback, Kyle's scale: 0-100, 100 = about a 40px shove
@@ -6018,8 +6018,10 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       for(const e of this.enemies){if(e.dead||e.fly||e._tripHit===T)continue;const dx=Math.abs(e.x-T.x),dz=Math.abs((e.gy!=null?e.gy:this.G)-T.gy);
         if((dx/SW.r)**2+(dz/SW.depth)**2>1)continue;const dealt=this.hitEnemy(e,base*mul*.5,h&&h.alive?h:null,{blast:1});
         if(dealt&&!e.dead){const res=e.boss?.9:((e.E&&e.E.kbRes)||0);e.kbv=Math.max(e.kbv||0,A.kb*SW.kbMul/100*40*8*(1-res));e.kbDir=e.x>=T.x?1:-1;}}}}
-  addPoison(e,n){if(!e||e.dead||n<=0)return 0;if(e.E&&e.E.poisonImm){this.text(e.x,e.y-(e.boss?100:44),'IMMUNE','#9aa');return 0;}
+  addPoison(e,n,src){if(!e||e.dead||n<=0)return 0;if(e.E&&e.E.poisonImm){this.text(e.x,e.y-(e.boss?100:44),'IMMUNE','#9aa');return 0;}
+    {let o=src||CUR_ACTOR||null,k=0;while(o&&o.owner&&!o.base&&k++<4)o=o.owner;if(o&&o.base){e.poisonBy=e.poisonBy||new Map();e.poisonBy.set(o,(e.poisonBy.get(o)||0)+n);}}   /* 0.12.883: remember who put each stack on, so poison damage counts for them */
     e.poison=(e.poison||0)+n;e.poisonT=POISON.dur;if(e.poisonTick==null)e.poisonTick=0;this.text(e.x,e.y-(e.boss?100:46),'POISON x'+e.poison,'#7dff6a');return n;}
+  dotDmg(src,d,e,kind){if(src&&!this.demo&&d>0){const S=this.st8&&this.st8(src);if(S&&S.dmg!=null)S.dmg+=d;}}   /* 0.12.883: poison ticks credit the hero who applied them (sims hook this too) */
   rollDice([n,d]){let r=0;for(let i=0;i<n;i++)r+=1+Math.floor(this.rng()*d);return r;}
   // 0.12.2 test move for the energy sliders (until real abilities come back): a Power Attack costs 30 energy and hits x1.8
   powerMul(u){if(this.demo||!Brain.energyCall(u))return 1;if(!spendEnergy(u,30)){u.burst=0;return 1;}if(u.burst>0)u.burst--;
