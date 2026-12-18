@@ -1823,7 +1823,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.898</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.899</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -2012,10 +2012,68 @@ function showTeam(){
   roleFilter(P);   /* 0.12.464 */
   P.querySelectorAll('[data-por]').forEach(e=>{try{e.replaceWith(portrait(e.dataset.por));}catch(err){console.warn('portrait',e.dataset.por,err);}});   /* 0.12.428: one bad portrait can't break the pick screen */
   // Inspiration: player first, then that player's decks (each option shows its bonus). Saved per hero on this save slot.
-  const upd=()=>{P.querySelectorAll('.cc-hero').forEach(b=>{const i=pick.indexOf(b.dataset.k);b.setAttribute('aria-pressed',i>=0);b.querySelector('.ord').textContent=i>=0?i+1:'';});
+  /* 0.12.899 (Kyle): fighting-game style character select. Face boxes for the whole roster, one big hero sheet with arrows, 3 party slots with Random, and Random team. */
+  let view=mine[0]&&mine[0].key;const G0=P.querySelector('.cc-heroes');P.classList.add('cc-selmode');
+  const CS=document.createElement('div');CS.className='cc-csel';
+  CS.innerHTML=`<div class="cs-slots">${[0,1,2].map(i=>`<div class="cs-slot" data-slot="${i}"><button class="cs-sf" data-sv="${i}"></button><button class="cs-x" data-sx="${i}" title="Remove">✕</button><button class="cs-r" data-rnd="${i}" title="Random hero for this slot">🎲</button></div>`).join('')}<button class="cs-rall" data-rall title="Random team">🎲 Random team</button></div>
+    <div class="cs-faces">${mine.map(h=>`<button class="cs-face" data-f="${h.key}" title="${esc(h.name)}"><span data-fpor="${h.key}"></span><i></i></button>`).join('')}</div>
+    <div class="cs-view"><button class="cs-ar" data-ar="-1" aria-label="Previous hero">◀</button><div class="cs-card"></div><button class="cs-ar" data-ar="1" aria-label="Next hero">▶</button></div>
+    <div class="cs-tog-row"><button class="cs-tog" data-tog></button></div>`;
+  G0.parentNode.insertBefore(CS,G0.previousElementSibling&&G0.previousElementSibling.classList.contains('cc-rfilt')?G0.previousElementSibling:G0);
+  CS.querySelectorAll('[data-fpor]').forEach(e=>{try{e.replaceWith(portrait(e.dataset.fpor));}catch(err){}});
+  {const rf0=P.querySelector('.cc-rfilt');if(rf0)CS.insertBefore(rf0,CS.querySelector('.cs-faces'));}
+  const hwOf=k=>{const b=G0.querySelector(`.cc-hero[data-k="${k}"]`);return b&&b.closest('.cc-hw');};
+  const shown=()=>mine.map(h=>h.key).filter(k=>{const w=hwOf(k);return !w||w.style.display!=='none';});
+  const setView=k=>{view=k;const cardBox=CS.querySelector('.cs-card');const w=hwOf(k);if(w&&w.parentNode!==cardBox){[...cardBox.children].forEach(c=>G0.appendChild(c));cardBox.appendChild(w);}selSync();
+    const f=CS.querySelector(`[data-f="${k}"]`);if(f&&f.scrollIntoView)try{f.scrollIntoView({block:'nearest',inline:'nearest'});}catch(e){}};
+  function selSync(){CS.querySelectorAll('[data-f]').forEach(f=>{const k=f.dataset.f,i=pick.indexOf(k);f.classList.toggle('in',i>=0);f.classList.toggle('on',k===view);f.querySelector('i').textContent=i>=0?i+1:'';
+      const w=hwOf(k);f.style.display=(w&&w.style.display==='none'&&k!==view)?'none':'';});
+    [0,1,2].forEach(i=>{const k=pick[i],sv=CS.querySelector(`[data-sv="${i}"]`);sv.innerHTML='';if(k){const c=portrait(k);sv.appendChild(c);sv.title=heroDef(k).name;}else{sv.textContent='＋';sv.title='Empty slot';}CS.querySelector(`[data-sx="${i}"]`).style.visibility=k?'':'hidden';});
+    const t=CS.querySelector('[data-tog]');const i=pick.indexOf(view);t.textContent=i>=0?'✕ REMOVE FROM PARTY':(pick.length>=3?'PARTY FULL (remove someone first)':'＋ ADD TO PARTY');t.disabled=i<0&&pick.length>=3;t.classList.toggle('in',i>=0);}
+  const pool=()=>mine.map(h=>h.key).filter(k=>!pick.includes(k));const rnd=a=>a[Math.floor(Math.random()*a.length)];
+  CS.querySelectorAll('[data-f]').forEach(f=>f.onclick=()=>setView(f.dataset.f));
+  CS.querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>{const L=shown();if(!L.length)return;let i=L.indexOf(view);i=(i<0?0:i+ +b.dataset.ar+L.length)%L.length;setView(L[i]);});
+  CS.querySelector('[data-tog]').onclick=()=>{const i=pick.indexOf(view);if(i>=0)pick.splice(i,1);else if(pick.length<3)pick.push(view);upd();};
+  CS.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{const k=pick[+b.dataset.sv];if(k)setView(k);});
+  CS.querySelectorAll('[data-sx]').forEach(b=>b.onclick=()=>{const i=+b.dataset.sx;if(pick[i]){pick.splice(i,1);upd();}});
+  CS.querySelectorAll('[data-rnd]').forEach(b=>b.onclick=()=>{const i=+b.dataset.rnd,p=pool();if(!p.length)return;const k=rnd(p);if(i<pick.length)pick[i]=k;else pick.push(k);upd();setView(k);});
+  CS.querySelector('[data-rall]').onclick=()=>{pick.length=0;const p=mine.map(h=>h.key);for(let n=0;n<3&&p.length;n++){const k=p.splice(Math.floor(Math.random()*p.length),1)[0];pick.push(k);}upd();setView(pick[0]);};
+  {const rf=P.querySelector('.cc-rfilt');if(rf)rf.addEventListener('click',()=>setTimeout(()=>{const L=shown();if(L.length&&!L.includes(view))setView(L[0]);else selSync();},0));}
+  if(!document.getElementById('cc-csel-css')){const st=document.createElement('style');st.id='cc-csel-css';st.textContent=`
+.cc-selmode .cc-heroes{display:none}
+.cc-csel{margin:4px 0 8px}
+.cs-slots{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.cs-slot{position:relative;width:62px;height:62px}
+.cs-sf{width:62px;height:62px;border:2px dashed #3a2850;border-radius:10px;background:#120a18;color:#6b5a80;font-size:22px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0;cursor:pointer}
+.cs-sf canvas,.cs-sf img{width:56px!important;height:56px!important;object-fit:contain;image-rendering:pixelated}
+.cs-slot .cs-x{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:1px solid #ff5c7a;background:#2a0f18;color:#ff8aa0;font-size:11px;line-height:16px;padding:0;cursor:pointer}
+.cs-slot .cs-r{position:absolute;bottom:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:1px solid #a6ff2e;background:#16220a;font-size:12px;line-height:18px;padding:0;cursor:pointer}
+.cs-rall{margin-left:auto;background:#16220a;border:1px solid #a6ff2e;color:#d8ffb0;border-radius:14px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.cs-view{display:flex;align-items:center;gap:6px}
+.cs-card{flex:1;min-width:0}
+.cs-card .cc-hw,.cs-card .cc-hero{width:100%;box-sizing:border-box;display:block}
+.cs-card .cc-hero{max-width:460px;margin:0 auto}
+.cs-card .cc-hero .cc-por{width:120px!important;height:120px!important;object-fit:contain;image-rendering:pixelated;margin-right:10px}
+.cs-card .cc-hero .cc-mach{width:120px}
+.cs-card .cc-hero .nm{font-size:17px}
+.cs-card .cc-hero .nm .tx{white-space:normal;overflow:visible;font-size:inherit!important}
+.cs-ar{flex:0 0 auto;width:34px;height:64px;border-radius:10px;border:1px solid #3a2850;background:#1a1024;color:#e8dcff;font-size:18px;cursor:pointer}
+.cs-tog-row{text-align:center;margin:8px 0}
+.cs-tog{background:#16220a;border:2px solid #a6ff2e;color:#d8ffb0;border-radius:10px;padding:8px 18px;font-weight:700;font-size:13px;cursor:pointer}
+.cs-tog.in{background:#2a0f18;border-color:#ff5c7a;color:#ffb0c0}.cs-tog:disabled{opacity:.5;cursor:default}
+.cs-faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin:4px 0 10px}
+.cs-face{position:relative;aspect-ratio:1;border:2px solid #2a1838;border-radius:8px;background:#120a18;padding:2px;overflow:hidden;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.cs-face canvas,.cs-face img{width:100%!important;height:100%!important;object-fit:contain;image-rendering:pixelated}
+.cs-face.on{border-color:#ffd23f;transform:scale(1.12);z-index:2;box-shadow:0 0 10px #ffd23f88}
+.cs-face.in{border-color:#a6ff2e;box-shadow:0 0 10px #a6ff2e99}
+.cs-face.in.on{border-color:#a6ff2e}
+.cs-face i{position:absolute;top:1px;left:4px;font-style:normal;font-family:var(--px,monospace);font-size:11px;color:#a6ff2e;text-shadow:0 0 3px #000}
+`;document.head.appendChild(st);}
+  const upd=()=>{selSync();P.querySelectorAll('.cc-hero').forEach(b=>{const i=pick.indexOf(b.dataset.k);b.setAttribute('aria-pressed',i>=0);b.querySelector('.ord').textContent=i>=0?i+1:'';});
     {const rb=P.querySelector('[data-roles]');if(rb)rb.innerHTML=roleBar(pick,true);}
     const g=P.querySelector('[data-go]');g.disabled=!pick.length;delete g.dataset.sure;g.textContent=`START RUN (${pick.length}/${s.partySize||2})`;};
   P.querySelectorAll('.cc-hero').forEach(b=>b.onclick=()=>{const k=b.dataset.k,i=pick.indexOf(k);if(i>=0)pick.splice(i,1);else if(pick.length<(s.partySize||3))pick.push(k);upd();});
+  setView(view);
   P.querySelector('[data-back]').onclick=showSlots;
   P.querySelector('[data-go]').onclick=()=>{const g0=P.querySelector('[data-go]');const noI=[];   /* 0.12.804: no Inspirations any more */   /* 0.12.342 (Kyle): are-you-sure if a hero has no Inspiration */
     if(noI.length&&!g0.dataset.sure){g0.dataset.sure=1;g0.textContent='No Inspiration for '+noI.map(k=>heroDef(k).name).join(', ')+'. Start anyway? ▶';return;}
