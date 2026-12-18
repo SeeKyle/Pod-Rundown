@@ -1578,8 +1578,9 @@ function fmtAbil(txt){txt=String(txt||'');let meta=[],body=txt;const P=txt.split
   const S=body.split(/(?<=[.!?])\s+(?=[A-Z(])/).filter(Boolean);
   return roleKw((meta.length?`<div class="tt-m">${meta.map(esc).join(' · ')}</div>`:'')+S.map(s=>`<div class="tt-l">${dmgRng(esc(s))}</div>`).join(''));}
 /* 0.12.797 (Kyle): damage shows as a range ("6-12 damage"); the dice behind it show on hover or tap. "Xd every Ns" reads "per tick", and the tick tells you how often. */
-function dmgRng(t){return String(t).replace(/(\d+)d(\d+)(?:\+(\d+))?(\s+every\s+(\d*\.?\d+)s)?/g,(m,a,b,f,ev,sec)=>{a=+a;b=+b;f=+(f||0);const lo=a+f,hi=a*b+f,fm=a+'d'+b+(f?'+'+f:'');
-  const n=`<span class="dmg-n" title="${fm}" data-ico="${fm}">${lo===hi?lo:lo+'-'+hi}</span>`;return ev?`${n} per <span class="dmg-n" title="every ${sec}s" data-ico="every ${sec}s">tick</span>`:n;});}
+function dmgRng(t){const dot=/\b(burn|burns|burning|tick|ticks|poison|bleed|bleeds|flame|flames|flamethrower|beam|stream|aura|drain|drains|mist|cloud|pool|fumes|smoke)\b/i.test(String(t));   /* 0.12.892 (Kyle): attacks read "per attack (every Ns)"; only damage over time reads "per tick" */
+  return String(t).replace(/(\d+)d(\d+)(?:\+(\d+))?(\s+every\s+(\d*\.?\d+)s)?/g,(m,a,b,f,ev,sec)=>{a=+a;b=+b;f=+(f||0);const lo=a+f,hi=a*b+f,fm=a+'d'+b+(f?'+'+f:'');
+  const n=`<span class="dmg-n" title="${fm}" data-ico="${fm}">${lo===hi?lo:lo+'-'+hi}</span>`;return ev?(dot?`${n} per <span class="dmg-n" title="every ${sec}s" data-ico="every ${sec}s">tick</span>`:`${n} per attack (every ${sec}s)`):n;});}
 function howTip(k,insp){const D=heroDef(k)||{name:k},C=CHAR[k]||{};const p=personaOf({key:k,insp});
   return `<div class="tt-h">${esc(D.name)}</div><div class="tt-r">${esc(C.role||'')} · ${esc(personaTitle({key:k,insp}))}</div><div class="tt-b">${esc(BEHAVIOR[k]||D.blurb||'')}</div>`+
     `<div class="tt-s">${SLIDERS.map(([sk,l,r])=>{const v=p[sk]??5,s=Math.abs(v-5)/5;   // 0.12.24: the harder it leans, the brighter and bolder that side's word
@@ -1823,7 +1824,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.890</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.892</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
