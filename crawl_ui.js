@@ -1823,7 +1823,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.901</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.902</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -2024,8 +2024,7 @@ function showTeam(){
   {const rf0=P.querySelector('.cc-rfilt');if(rf0)CS.insertBefore(rf0,CS.querySelector('.cs-faces'));}
   const hwOf=k=>{const b=G0.querySelector(`.cc-hero[data-k="${k}"]`);return b&&b.closest('.cc-hw');};
   const shown=()=>mine.map(h=>h.key).filter(k=>{const w=hwOf(k);return !w||w.style.display!=='none';});
-  const setView=k=>{view=k;const cardBox=CS.querySelector('.cs-card');const w=hwOf(k);if(w&&w.parentNode!==cardBox){[...cardBox.children].forEach(c=>G0.appendChild(c));cardBox.appendChild(w);}selSync();
-    const f=CS.querySelector(`[data-f="${k}"]`);if(f&&f.scrollIntoView)try{f.scrollIntoView({block:'nearest',inline:'nearest'});}catch(e){}};
+  const setView=k=>{const SA=[];for(let e=CS;e;e=e.parentElement)SA.push([e,e.scrollTop]);const ws=window.scrollY;view=k;const cardBox=CS.querySelector('.cs-card');const w=hwOf(k);if(w&&w.parentNode!==cardBox){[...cardBox.children].forEach(c=>G0.appendChild(c));cardBox.appendChild(w);}selSync();for(const [e,t] of SA)if(e.scrollTop!==t)e.scrollTop=t;if(window.scrollY!==ws)window.scrollTo(window.scrollX,ws);};   /* 0.12.902 (Kyle): never scroll the screen on a click here */
   function selSync(){CS.querySelectorAll('[data-f]').forEach(f=>{const k=f.dataset.f,i=pick.indexOf(k);f.classList.toggle('in',i>=0);f.classList.toggle('on',k===view);f.querySelector('i').textContent=i>=0?i+1:'';
       const w=hwOf(k);f.style.display=(w&&w.style.display==='none'&&k!==view)?'none':'';});
     [0,1,2].forEach(i=>{const k=pick[i],sv=CS.querySelector(`[data-sv="${i}"]`);sv.innerHTML='';if(k){const c=portrait(k);sv.appendChild(c);sv.title=heroDef(k).name;}else{sv.textContent='＋';sv.title='Empty slot';}CS.querySelector(`[data-sx="${i}"]`).style.visibility=k?'':'hidden';});
