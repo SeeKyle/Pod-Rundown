@@ -191,44 +191,43 @@ const TREE7={robot:{
    (add/mul), sk = a tree skill's numbers per rank, unlock = adds one of his old abilities to the kit. {n} in the text = n per rank. */
 const SK7={
   /* Tee_Grizzle */
-  tg_smoke:{name:'Smoke_Bomb',icon:'💨',en:40,cd:20,kind:'zone',r:40,T:4,every:.5,dice:[1,2],blind:1,slow:.3,range:120,n:2,c:'#b8b8c8',txt:'Smoke_Bomb · 40 energy · 20s. He pops smoke on the closest pack: zombies in it are blinded (they miss a lot) and slowed 30% for 4s.'},
+  tg_smoke:{name:'Smoke_Bomb',icon:'💨',en:40,cd:20,kind:'zone',r:40,T:4,every:.5,dice:[1,10],blind:1,slow:.3,range:120,n:2,c:'#b8b8c8',txt:'Smoke_Bomb · 40 energy · 20s. He pops smoke on the closest pack: zombies in it are blinded (they miss a lot), slowed 30% and choke for 1d10 every 0.5s for 4s.'},
   tg_molly:{name:'Molotov',icon:'🍾',en:45,cd:18,kind:'zone',r:35,T:6,every:.5,dice:[1,4],burn:1,range:200,n:2,c:'#ff8a3a',txt:'Molotov · 45 energy · 18s. A fire pool on the thickest pack: 1d4 every 0.5s for 6s to everything standing in it.'},
   tg_snitch:{name:'Snitch',icon:'🐀',en:35,cd:16,kind:'mark',T:8,amp:.25,range:230,c:'#ffd23f',txt:'Snitch · 35 energy · 16s. He rats out the toughest zombie in range: it takes 25% more damage from everyone for 8s.'},
-  tg_driveby:{name:'Drive_By',icon:'🚗',en:50,cd:22,kind:'line',len:120,w:14,dice:[2,6],hits:1,n:2,c:'#ffd23f',txt:'Drive_By · 50 energy · 22s. A burst sprays down his lane: every zombie in the next 120px takes 2d6.'},
+  tg_driveby:{name:'Drive_By',icon:'🚗',en:50,cd:22,kind:'line',len:120,w:14,dice:[4,12],hits:1,n:2,c:'#ffd23f',txt:'Drive_By · 50 energy · 22s. A burst sprays down his lane: every zombie in the next 120px takes 4d12.'},
   tg_shield:{name:'Human_Shield',icon:'🧍',en:45,cd:24,kind:'buff',st:{ar:6},dr:.4,T:5,range:60,n:2,c:'#c8a8ff',txt:'Human_Shield · 45 energy · 24s. He grabs a zombie and hides behind it: 40% less damage taken and +6 armor for 5s.'},
   tg_streak:{name:'Hot_Streak',icon:'🔥',en:40,cd:25,kind:'buff',st:{sp:.25,cr:5},T:8,range:180,n:3,c:'#ff6a3a',txt:'Hot_Streak · 40 energy · 25s. He gets in the zone: +25% attack speed and +5% crit for 8s.'},
-  tg_spray:{name:'Spray_and_Pray',icon:'🔥',ult:1,cd:45,kind:'zone',r:70,T:10,every:.25,dice:[1,6],range:260,n:3,c:'#ffd23f',txt:'Spray_and_Pray · ult · 45s. He goes full auto on the thickest pack: 1d6 every 0.25s to everything within 70px for 10s.'},
+  tg_spray:{name:'Spray_and_Pray',icon:'🔥',ult:1,cd:45,kind:'zone',r:70,T:10,every:.25,dice:[2,6],range:260,n:3,c:'#ffd23f',txt:'Spray_and_Pray · ult · 45s. He goes full auto on the thickest pack: 2d6 every 0.25s to everything within 70px for 10s.'},
   tg_last:{name:'Last_Stand',icon:'💀',ult:1,cd:45,kind:'buff',st:{sp:.5,dm:.2},T:15,undying:1,range:200,n:3,c:'#ff3a5a',txt:'Last_Stand · ult · 45s. For 15s: +50% attack speed, +20% damage, and he can\'t drop below 1 life.'},
   /* Engineer */
-  en_sentry:{name:'Sentry_Gun',icon:'🔫',en:45,cd:22,kind:'summon',T:15,every:.5,dice:[1,4],range:180,count:1,n:2,c:'#9affd0',txt:'Sentry_Gun · 45 energy · 22s. He drops a little auto-turret that shoots 1d4 every 0.5s for 15s.'},
-  en_coil:{name:'Tesla_Coil',icon:'⚡',en:45,cd:20,kind:'zone',r:45,T:8,every:1,dice:[1,6],stun:.3,range:160,n:2,c:'#7fd0ff',txt:'Tesla_Coil · 45 energy · 20s. A coil zaps everything within 45px for 1d6 every second for 8s.'},
+  en_sentry:{name:'Sentry_Gun',icon:'🔫',en:45,cd:22,kind:'summon',T:15,every:.5,dice:[1,8],range:180,count:1,n:2,c:'#9affd0',txt:'Sentry_Gun · 45 energy · 22s. He drops a little auto-turret that shoots 1d8 every 0.5s for 15s.'},
+  en_coil:{name:'Tesla_Coil',icon:'⚡',en:45,cd:20,kind:'zone',r:45,T:8,every:1,dice:[1,10],stun:.3,range:160,n:2,c:'#7fd0ff',txt:'Tesla_Coil · 45 energy · 20s. A coil zaps everything within 45px for 1d10 every second for 8s.'},
   en_barr:{name:'Barricade_Kit',icon:'🧱',en:40,cd:24,kind:'buff',team:1,r:120,st:{ar:4},dr:.2,T:8,range:100,n:3,c:'#c8a060',txt:'Barricade_Kit · 40 energy · 24s. He throws up cover: the team near him gets +4 armor and 20% less damage for 8s.'},
   en_mech:{name:'Mech_Suit',icon:'🦾',en:55,cd:30,kind:'buff',st:{ar:8,dm:.3,sp:.15},T:10,range:120,n:3,c:'#9ad8ff',txt:'Mech_Suit · 55 energy · 30s. He hops in a suit for 10s: +8 armor, +30% damage, +15% attack speed.'},
   en_drones:{name:'Drone_Swarm',icon:'🛸',en:50,cd:28,kind:'summon',T:15,every:.6,dice:[1,3],range:200,count:3,n:2,c:'#9affd0',txt:'Drone_Swarm · 50 energy · 28s. Three drones fly out and shoot 1d3 every 0.6s each for 15s.'},
-  en_mines:{name:'Landmine_Belt',icon:'💣',en:45,cd:20,kind:'line',len:90,w:14,dice:[3,6],kb:40,n:2,c:'#ff8a3a',txt:'Landmine_Belt · 45 energy · 20s. A row of mines goes off down his lane: 3d6 to everything in the next 90px.'},
+  en_mines:{name:'Landmine_Belt',icon:'💣',en:45,cd:20,kind:'line',len:90,w:14,dice:[3,12],kb:40,n:2,c:'#ff8a3a',txt:'Landmine_Belt · 45 energy · 20s. A row of mines goes off down his lane: 3d12 to everything in the next 90px.'},
   en_fort:{name:'Fortress',icon:'🏰',ult:1,cd:45,kind:'buff',team:1,r:9999,st:{ar:6,dm:.2},dr:.25,T:15,range:200,n:3,c:'#ffd27a',txt:'Fortress · ult · 45s. The whole team digs in for 15s: +6 armor, +20% damage, 25% less damage taken.'},
-  en_orbit:{name:'Orbital_Laser',icon:'🛰️',ult:1,cd:45,kind:'zone',r:70,T:10,every:.3,dice:[2,6],burn:1,range:260,n:3,c:'#ff3a5a',txt:'Orbital_Laser · ult · 45s. A beam from the sky burns the thickest pack for 10s: 2d6 every 0.3s within 70px.'},
+  en_orbit:{name:'Orbital_Laser',icon:'🛰️',ult:1,cd:45,kind:'zone',r:70,T:10,every:.3,dice:[2,8],burn:1,range:260,n:3,c:'#ff3a5a',txt:'Orbital_Laser · ult · 45s. A beam from the sky burns the thickest pack for 10s: 2d8 every 0.3s within 70px.'},
   /* K-Swiss */
   ks_battle:{name:'Beatbox_Battle',icon:'🎤',en:40,cd:22,kind:'buff',st:{ar:5},dr:.3,T:5,range:80,n:3,c:'#c58cff',txt:'Beatbox_Battle · 40 energy · 22s. He steps up and battles them: 30% less damage taken and +5 armor for 5s.'},
   ks_snack:{name:'Midnight_Snack',icon:'🌮',en:45,cd:30,kind:'buff',team:1,r:9999,heal:.15,st:{dm:.1},T:10,low:.7,n:4,c:'#7dff9a',txt:'Midnight_Snack · 45 energy · 30s. Snacks for everyone: the team heals 15% of max life and gets +10% damage for 10s.'},
-  ks_boys:{name:'Leon_&_Leif',icon:'👦',en:45,cd:24,kind:'zone',r:50,T:5,every:.5,dice:[1,2],slow:.4,range:200,n:3,c:'#7fd0ff',txt:'Leon_&_Leif · 45 energy · 24s. His boys pelt a pack with sticky balls: slowed 40% and 1d2 every 0.5s for 5s.'},
+  ks_boys:{name:'Leon_&_Leif',icon:'👦',en:45,cd:24,kind:'zone',r:50,T:5,every:.5,dice:[1,6],slow:.4,range:200,n:3,c:'#7fd0ff',txt:'Leon_&_Leif · 45 energy · 24s. His boys pelt a pack with sticky balls: slowed 40% and 1d6 every 0.5s for 5s.'},
   ks_night:{name:'Game_Night',icon:'🎲',en:50,cd:35,kind:'buff',team:1,r:9999,st:{sp:.2,cr:5},T:10,n:3,c:'#ffd23f',txt:'Game_Night · 50 energy · 35s. Everyone pulls up a chair: the team gets +20% attack speed and +5% crit for 10s.'},
   ks_cmdr:{name:'Commander_Damage',icon:'⚔️',en:45,cd:25,kind:'mark',T:8,amp:.4,range:250,c:'#ff6a3a',txt:'Commander_Damage · 45 energy · 25s. He calls out the biggest threat: it takes 40% more damage from everyone for 8s.'},
   ks_rally:{name:'Rally_Cry',icon:'📣',en:55,cd:40,kind:'revive',pct:.3,c:'#7dff9a',txt:'Rally_Cry · 55 energy · 40s. He yells a downed ally back on their feet with 30% life.'},
-  ks_dice:{name:'Dice_Boys_Assemble',icon:'🎲',ult:1,cd:45,kind:'summon',T:15,every:.5,dice:[2,4],range:220,count:4,n:3,c:'#ff4ad2',txt:'Dice_Boys_Assemble · ult · 45s. The pod shows up: 4 friends fight beside him for 15s, 2d4 every 0.5s each.'},
+  ks_dice:{name:'Dice_Boys_Assemble',icon:'🎲',ult:1,cd:45,kind:'summon',T:15,every:.5,dice:[2,6],range:220,count:4,n:3,c:'#ff4ad2',txt:'Dice_Boys_Assemble · ult · 45s. The pod shows up: 4 friends fight beside him for 15s, 2d6 every 0.5s each.'},
   ks_dad:{name:'Dad_Mode',icon:'🧔',ult:1,cd:45,kind:'buff',team:1,r:9999,hot:.5,dr:.2,T:15,low:.6,n:3,c:'#f2eee6',txt:'Dad_Mode · ult · 45s. Full dad mode for 15s: the whole team heals 50% of max life over the time and takes 20% less damage.'},
   /* Brood_Bot */
-  bb_turret:{name:'Scrap_Turret',icon:'🔩',en:45,cd:22,kind:'summon',T:12,every:.4,dice:[1,4],range:170,count:1,n:2,c:'#9affd0',txt:'Scrap_Turret · 45 energy · 22s. He welds scrap into a turret: 1d4 every 0.4s for 12s.'},
+  bb_turret:{name:'Scrap_Turret',icon:'🔩',en:45,cd:22,kind:'summon',T:12,every:.4,dice:[1,8],range:170,count:1,n:2,c:'#9affd0',txt:'Scrap_Turret · 45 energy · 22s. He welds scrap into a turret: 1d8 every 0.4s for 12s.'},
   bb_leech:{name:'Leech_Bot',icon:'🪱',en:40,cd:20,kind:'buff',hot:.25,st:{ls:5},T:8,range:120,n:2,c:'#7dff9a',txt:'Leech_Bot · 40 energy · 20s. A leech drone plugs into him: heals 25% of max life over 8s and +5% lifesteal.'},
-  bb_burst:{name:'Broodling_Burst',icon:'🕷️',en:50,cd:26,kind:'summon',T:6,every:.4,dice:[1,3],range:140,count:6,n:3,c:'#c0ff7a',txt:'Broodling_Burst · 50 energy · 26s. Six broodlings swarm out for 6s, biting 1d3 every 0.4s each.'},
-  bb_arcnet:{name:'Arc_Net',icon:'🕸️',en:45,cd:20,kind:'zone',r:45,T:6,every:.5,dice:[1,4],slow:.4,stun:.2,range:180,n:2,c:'#7fd0ff',txt:'Arc_Net · 45 energy · 20s. An electric web: slowed 40% and zapped 1d4 every 0.5s for 6s.'},
-  bb_golem:{name:'Junk_Golem',icon:'🗿',en:55,cd:32,kind:'summon',T:15,every:1,dice:[2,6],range:120,count:1,n:3,big:1,c:'#c8a060',txt:'Junk_Golem · 55 energy · 32s. A scrap golem stomps in for 15s, slamming 2d6 every second.'},
+  bb_burst:{name:'Broodling_Burst',icon:'🕷️',en:50,cd:26,kind:'summon',T:6,every:.4,dice:[1,2],range:140,count:6,n:3,c:'#c0ff7a',txt:'Broodling_Burst · 50 energy · 26s. Six broodlings swarm out for 6s, biting 1d2 every 0.4s each.'},
+  bb_arcnet:{name:'Arc_Net',icon:'🕸️',en:45,cd:20,kind:'zone',r:45,T:6,every:.5,dice:[1,6],slow:.4,stun:.2,range:180,n:2,c:'#7fd0ff',txt:'Arc_Net · 45 energy · 20s. An electric web: slowed 40% and zapped 1d6 every 0.5s for 6s.'},
+  bb_golem:{name:'Junk_Golem',icon:'🗿',en:55,cd:32,kind:'summon',T:15,every:1,dice:[2,12],range:120,count:1,n:3,big:1,c:'#c8a060',txt:'Junk_Golem · 55 energy · 32s. A scrap golem stomps in for 15s, slamming 2d12 every second.'},
   bb_shell:{name:'Carapace',icon:'🐚',en:45,cd:24,kind:'buff',st:{ar:6},dr:.35,T:6,range:80,n:3,c:'#c0ff7a',txt:'Carapace · 45 energy · 24s. His brood piles on him as armor: 35% less damage taken and +6 armor for 6s.'},
-  bb_infest:{name:'Infestation',icon:'🕷️',ult:1,cd:45,kind:'summon',T:15,every:.4,dice:[1,4],range:200,count:10,n:3,c:'#c0ff7a',txt:'Infestation · ult · 45s. Ten spider bots pour out for 15s, 1d4 every 0.4s each.'},
-  bb_boom:{name:'Self_Destruct_Protocol',icon:'💥',ult:1,cd:45,kind:'blast',r:80,dice:[6,6],stun:1,range:200,n:3,c:'#ff6a3a',txt:'Self_Destruct_Protocol · ult · 45s. Every bot he has leaps and blows at once: 6d6 to everything within 80px of the thickest pack, stunned 1s.'}};
+  bb_infest:{name:'Infestation',icon:'🕷️',ult:1,cd:45,kind:'summon',T:15,every:.4,dice:[1,3],range:200,count:10,n:3,c:'#c0ff7a',txt:'Infestation · ult · 45s. Ten spider bots pour out for 15s, 1d3 every 0.4s each.'},
+  bb_boom:{name:'Self_Destruct_Protocol',icon:'💥',ult:1,cd:45,kind:'blast',r:80,dice:[8,12],stun:1,range:200,n:3,c:'#ff6a3a',txt:'Self_Destruct_Protocol · ult · 45s. Every bot he has leaps and blows at once: 8d12 to everything within 80px of the thickest pack, stunned 1s.'}};
 Object.assign(ROBOT_SKILL,SK7);
 const UP=(sk,id,name,icon,max,add,d)=>[id,name,icon,max,{sk,add},d];
-const UPS7=(o)=>o;
 Object.assign(TREE7,{
   teeg:{start:['thechop','noeffort','robbery'],   /* 0.12.711 rebuilt the Warhound way: every talent works his own kit */
     talents:[
@@ -283,9 +282,9 @@ Object.assign(TREE7,{
       ["en10",4,"Overdrive","⚙️",5,"en11",{"ab":"repair","add":{"bld":0.05}},"Overclock boosts his buildings +{5}% more."],
       ["en19",5,"Union_Rules","📋",3,"",{"m":{"enMax":5,"cdr":2}},"+{5} max energy and {2}% shorter cooldowns."],
       ["en18",5,"Master_Builder","🏗️",5,"",{"ab":"build","path":"tower","add":{"r":6}},"Tower auras reach +{6}px further.",[{"ab":"build","path":"tower","add":{"acc":6}},"SPOTTER towers give 6 more accuracy."]],
-      ["en13",5,"Life_Tether","🔗",1,"",{"unlock":"syphon"},"Unlocks Life_Tether (a beam of life to a zombie or a friend)."],
+      ["en13",5,"Belt_Fed","🔫",3,"",{"ab":"attach","path":"tow","add":{"burst":1}},"Mounted turrets fire +{1} more round each burst."],
       ["en21",6,"Quick_Plates","🛡️",3,"",{"ab":"plating","mul":{"T":-0.08}},"Friends standing by him get their Field_Plating {8}% sooner."],
-      ["en17",6,"Long_Tether","📏",5,"",{"ab":"syphon","add":{"pct":0.005}},"Life_Tether drains and heals +{0.5}% more a tick. (needs Life Tether)"],
+      ["en17",6,"Wide_Spread","💥",5,"",{"ab":"_ranged","path":"gl","mul":{"r":0.04}},"Grenade blasts are {4}% bigger."],
       ["en20",6,"Quick_Mount","🔩",3,"",{"ab":"attach","mul":{"cd":-0.06}},"Attach_Turret recharges {6}% faster."]],   /* 0.12.799 (Kyle): a 7th tier of talents at 35 mastery */
     skills:[{at:10,opts:['en_sentry','en_coil','en_barr']},{at:25,opts:['en_mech','en_drones','en_mines']}],ult:{at:35,opts:['en_fort','en_orbit']},
     ups:{en_sentry:[['u_ens1','Belt_Feed','🔗',5,{sk:'en_sentry',add:{T:1}},'Sentry_Gun runs +{1}s longer.',[{sk:'en_sentry',add:{count:1}},'He drops two sentries.']],['u_ens2','Hot_Barrel','🔥',3,{sk:'en_sentry',add:{every:-.05}},'The sentry fires {0.05}s faster.']],
@@ -371,46 +370,38 @@ Object.assign(TREE7,{
 Object.assign(SK7,{
   jp_drag:{name:'Drag_Net',icon:'🪝',en:50,cd:30,kind:'revive',pct:.2,c:'#7fd0ff',txt:'Drag_Net · 50 energy · 30s. He hooks a downed ally with the trawl line, reels them in and gets them back up with 20% life.'},
   jp_hotbox:{name:'Hotbox',icon:'🌫️',en:40,cd:20,kind:'zone',r:45,T:5,every:.5,blind:1,slow:.3,range:160,n:2,c:'#8ae03a',txt:'Hotbox · 40 energy · 20s. A thick cloud on the closest pack: zombies in it are blinded and slowed 30% for 5s.'},
-  jp_flash:{name:'Flashbang',icon:'💥',en:45,cd:18,kind:'blast',r:40,dice:[1,4],stun:1.5,range:180,n:2,c:'#ffffff',txt:'Flashbang · 45 energy · 18s. 1d4 and a 1.5s stun to everything within 40px of the thickest pack.'},
+  jp_flash:{name:'Flashbang',icon:'💥',en:45,cd:18,kind:'blast',r:40,dice:[2,12],stun:1.5,range:180,n:2,c:'#ffffff',txt:'Flashbang · 45 energy · 18s. 2d12 and a 1.5s stun to everything within 40px of the thickest pack.'},
   jp_wall:{name:'Shield_Wall',icon:'🛡️',en:50,cd:28,kind:'buff',team:1,r:120,st:{ar:4},dr:.25,T:6,n:3,c:'#9ad8ff',txt:'Shield_Wall · 50 energy · 28s. He plants the board: the team near him gets +4 armor and 25% less damage for 6s.'},
   jp_spot:{name:'Spotter',icon:'🔭',en:40,cd:20,kind:'mark',T:8,amp:.3,range:290,c:'#ffd23f',txt:'Spotter · 40 energy · 20s. He spots the biggest threat through the scope: it takes 30% more damage for 8s.'},
-  jp_volley:{name:'Kar_Volley',icon:'🎯',en:50,cd:22,kind:'line',len:260,w:10,dice:[4,8],n:2,c:'#ffd23f',txt:'Kar_Volley · 50 energy · 22s. A round that punches down his whole lane: 4d8 to every zombie in the next 260px.'},
-  jp_arty:{name:'Artillery_Strike',icon:'💣',ult:1,cd:45,kind:'zone',r:70,T:10,every:.5,dice:[2,8],stun:.2,range:290,n:3,c:'#ff8a3a',txt:'Artillery_Strike · ult · 45s. He calls in shells on the thickest pack: 2d8 every 0.5s within 70px for 10s.'},
-  jp_raid:{name:'Vibe_Raiders',icon:'⚔️',ult:1,cd:45,kind:'summon',T:15,every:.6,dice:[2,4],range:200,count:4,n:3,c:'#c64aff',txt:'Vibe_Raiders · ult · 45s. His guild logs on: 4 raiders fight beside him for 15s, 2d4 every 0.6s each.'},
-  ed_staple:{name:'Staple_Spray',icon:'📌',en:45,cd:18,kind:'line',len:120,w:14,dice:[2,4],n:2,c:'#c8c8c8',txt:'Staple_Spray · 45 energy · 18s. He fans the nail gun down his lane: 2d4 to every zombie in the next 120px.'},
+  jp_volley:{name:'Kar_Volley',icon:'🎯',en:50,cd:22,kind:'line',len:260,w:10,dice:[3,12],n:2,c:'#ffd23f',txt:'Kar_Volley · 50 energy · 22s. A round that punches down his whole lane: 3d12 to every zombie in the next 260px.'},
+  jp_arty:{name:'Artillery_Strike',icon:'💣',ult:1,cd:45,kind:'zone',r:70,T:10,every:.5,dice:[3,10],stun:.2,range:290,n:3,c:'#ff8a3a',txt:'Artillery_Strike · ult · 45s. He calls in shells on the thickest pack: 3d10 every 0.5s within 70px for 10s.'},
+  jp_raid:{name:'Vibe_Raiders',icon:'⚔️',ult:1,cd:45,kind:'summon',T:15,every:.6,dice:[2,8],range:200,count:4,n:3,c:'#c64aff',txt:'Vibe_Raiders · ult · 45s. His guild logs on: 4 raiders fight beside him for 15s, 2d8 every 0.6s each.'},
+  ed_staple:{name:'Staple_Spray',icon:'📌',en:45,cd:18,kind:'line',len:120,w:14,dice:[3,12],n:2,c:'#c8c8c8',txt:'Staple_Spray · 45 energy · 18s. He fans the nail gun down his lane: 3d12 to every zombie in the next 120px.'},
   ed_scaff:{name:'Scaffolding',icon:'🏗️',en:45,cd:26,kind:'buff',team:1,r:120,st:{ar:4},dr:.15,T:8,n:3,c:'#c8a060',txt:'Scaffolding · 45 energy · 26s. Quick cover for the crew: +4 armor and 15% less damage for 8s.'},
   ed_tape:{name:'Duct_Tape',icon:'🩹',en:40,cd:22,kind:'buff',heal:.2,st:{ar:3},T:6,low:.55,n:9,c:'#c8c8c8',txt:'Duct_Tape · 40 energy · 22s. He tapes himself up: heals 20% of max life and +3 armor for 6s.'},
   ed_power:{name:'Power_Up',icon:'⚡',en:50,cd:28,kind:'buff',st:{dm:.3,sp:.2},T:8,n:3,c:'#ffd23f',txt:'Power_Up · 50 energy · 28s. Anime power-up: +30% damage and +20% attack speed for 8s.'},
-  ed_drill:{name:'Power_Drill',icon:'🔩',en:50,cd:20,kind:'blast',r:30,dice:[4,6],stun:.5,range:60,n:2,c:'#ff8a3a',txt:'Power_Drill · 50 energy · 20s. He drills into the pack in front of him: 4d6 within 30px and a short stun.'},
-  ed_crew:{name:'Work_Crew',icon:'👷',en:50,cd:30,kind:'summon',T:12,every:.6,dice:[1,6],range:160,count:2,n:2,c:'#ffd27a',txt:'Work_Crew · 50 energy · 30s. Two buddies show up with nail guns for 12s, 1d6 every 0.6s each.'},
+  ed_drill:{name:'Power_Drill',icon:'🔩',en:50,cd:20,kind:'blast',r:30,dice:[3,12],stun:.5,range:60,n:2,c:'#ff8a3a',txt:'Power_Drill · 50 energy · 20s. He drills into the pack in front of him: 3d12 within 30px and a short stun.'},
+  ed_crew:{name:'Work_Crew',icon:'👷',en:50,cd:30,kind:'summon',T:12,every:.6,dice:[1,8],range:160,count:2,n:2,c:'#ffd27a',txt:'Work_Crew · 50 energy · 30s. Two buddies show up with nail guns for 12s, 1d8 every 0.6s each.'},
   ed_final:{name:'Final_Form',icon:'🌟',ult:1,cd:45,kind:'buff',st:{dm:.5,sp:.3,ar:6},T:15,n:3,c:'#ffd23f',txt:'Final_Form · ult · 45s. His final form: +50% damage, +30% attack speed, +6 armor for 15s.'},
-  ed_storm:{name:'Nail_Storm',icon:'🌪️',ult:1,cd:45,kind:'zone',r:60,T:10,every:.25,dice:[1,4],range:200,n:3,c:'#c8c8c8',txt:'Nail_Storm · ult · 45s. Nails rain on the thickest pack: 1d4 every 0.25s within 60px for 10s.'},
-  cz_step:{name:'Flash_Step',icon:'⚡',en:45,cd:16,kind:'line',len:140,w:12,dice:[2,8],n:2,c:'#c64aff',txt:'Flash_Step · 45 energy · 16s. A blur down his lane: 2d8 to every zombie in the next 140px.'},
+  ed_storm:{name:'Nail_Storm',icon:'🌪️',ult:1,cd:45,kind:'zone',r:60,T:10,every:.25,dice:[2,6],range:200,n:3,c:'#c8c8c8',txt:'Nail_Storm · ult · 45s. Nails rain on the thickest pack: 2d6 every 0.25s within 60px for 10s.'},
+  cz_step:{name:'Flash_Step',icon:'⚡',en:45,cd:16,kind:'line',len:140,w:12,dice:[3,12],n:2,c:'#c64aff',txt:'Flash_Step · 45 energy · 16s. A blur down his lane: 3d12 to every zombie in the next 140px.'},
   cz_jackpot:{name:'Jackpot',icon:'🎰',en:45,cd:26,kind:'buff',team:1,r:9999,st:{cr:8},T:8,n:3,c:'#ffd23f',txt:'Jackpot · 45 energy · 26s. The whole team gets +8% crit for 8s.'},
   cz_parry:{name:'Parry_Stance',icon:'🗡️',en:40,cd:20,kind:'buff',st:{ar:4},dr:.4,T:4,range:60,n:2,c:'#9ad8ff',txt:'Parry_Stance · 40 energy · 20s. He sets his blade: 40% less damage taken and +4 armor for 4s.'},
-  cz_slots:{name:'Slot_Machine',icon:'🎲',en:50,cd:22,kind:'blast',r:40,dice:[3,8],range:150,n:2,c:'#ff4ad2',txt:'Slot_Machine · 50 energy · 22s. He pulls the lever: 3d8 to everything within 40px of the thickest pack.'},
+  cz_slots:{name:'Slot_Machine',icon:'🎲',en:50,cd:22,kind:'blast',r:40,dice:[4,12],range:150,n:2,c:'#ff4ad2',txt:'Slot_Machine · 50 energy · 22s. He pulls the lever: 4d12 to everything within 40px of the thickest pack.'},
   cz_duel:{name:'Honor_Duel',icon:'⚔️',en:45,cd:24,kind:'mark',T:6,amp:.5,range:160,c:'#ff6a3a',txt:'Honor_Duel · 45 energy · 24s. He calls out the toughest zombie: it takes 50% more damage for 6s.'},
   cz_bento:{name:'Bento_Box',icon:'🍱',en:45,cd:30,kind:'buff',team:1,r:9999,heal:.15,st:{dm:.1},T:8,low:.7,n:4,c:'#7dff9a',txt:'Bento_Box · 45 energy · 30s. Lunch for the team: heals 15% of max life and +10% damage for 8s.'},
-  cz_cuts:{name:'Thousand_Cuts',icon:'🌸',ult:1,cd:45,kind:'zone',r:60,T:4,every:.2,dice:[1,8],range:150,n:3,c:'#ff4ad2',txt:'Thousand_Cuts · ult · 45s. Petals and blades: 1d8 every 0.2s within 60px of the thickest pack for 4s.'},
+  cz_cuts:{name:'Thousand_Cuts',icon:'🌸',ult:1,cd:45,kind:'zone',r:60,T:4,every:.2,dice:[2,8],range:150,n:3,c:'#ff4ad2',txt:'Thousand_Cuts · ult · 45s. Petals and blades: 2d8 every 0.2s within 60px of the thickest pack for 4s.'},
   cz_house:{name:'House_Always_Wins',icon:'🃏',ult:1,cd:45,kind:'mark',all:1,T:15,amp:.25,team:{cr:10},c:'#ffd23f',txt:'House_Always_Wins · ult · 45s. Every zombie on screen takes 25% more damage for 15s, and the team gets +10% crit.'},
-  dr_roots:{name:'Entangling_Roots',icon:'🌿',en:40,cd:18,kind:'zone',r:40,T:5,every:.5,dice:[1,3],slow:.6,stun:.3,range:200,n:2,c:'#5adc5a',txt:'Entangling_Roots · 40 energy · 18s. Roots grab a pack: slowed 60%, held in place, and 1d3 every 0.5s for 5s.'},
+  dr_roots:{name:'Entangling_Roots',icon:'🌿',en:40,cd:18,kind:'zone',r:40,T:5,every:.5,dice:[1,6],slow:.6,stun:.3,range:200,n:2,c:'#5adc5a',txt:'Entangling_Roots · 40 energy · 18s. Roots grab a pack: slowed 60%, held in place, and 1d6 every 0.5s for 5s.'},
   dr_grove:{name:'Healing_Grove',icon:'🌳',en:45,cd:24,kind:'buff',team:1,r:150,hot:.25,T:8,low:.7,n:9,c:'#7dff9a',txt:'Healing_Grove · 45 energy · 24s. Everyone near him heals 25% of max life over 8s.'},
   dr_bark:{name:'Barkskin',icon:'🪵',en:40,cd:22,kind:'buff',team:1,r:100,st:{ar:4},dr:.2,T:6,n:3,c:'#c8a060',txt:'Barkskin · 40 energy · 22s. Bark grows over the team near him: +4 armor and 20% less damage for 6s.'},
   dr_swarm:{name:'Insect_Swarm',icon:'🐝',en:45,cd:20,kind:'zone',r:50,T:6,every:.5,dice:[1,4],slow:.2,range:200,n:2,c:'#ffd23f',txt:'Insect_Swarm · 45 energy · 20s. A swarm chews a pack: 1d4 every 0.5s and slowed 20% for 6s.'},
-  dr_wolf:{name:'Spirit_Wolf',icon:'🐺',en:50,cd:28,kind:'summon',T:15,every:.8,dice:[2,6],range:120,count:1,n:2,big:1,c:'#9ad8ff',txt:'Spirit_Wolf · 50 energy · 28s. A spirit wolf fights for 15s, biting 2d6 every 0.8s.'},
+  dr_wolf:{name:'Spirit_Wolf',icon:'🐺',en:50,cd:28,kind:'summon',T:15,every:.8,dice:[2,8],range:120,count:1,n:2,big:1,c:'#9ad8ff',txt:'Spirit_Wolf · 50 energy · 28s. A spirit wolf fights for 15s, biting 2d8 every 0.8s.'},
   dr_wild:{name:'Wild_Growth',icon:'🌱',en:50,cd:26,kind:'buff',team:1,r:9999,heal:.2,T:1,low:.6,n:9,c:'#7dff9a',txt:'Wild_Growth · 50 energy · 26s. The whole team heals 20% of max life at once.'},
   dr_tranq:{name:'Tranquility',icon:'🍃',ult:1,cd:45,kind:'grove',r:70,heal:.04,armor:3,root:.15,rootT:1.5,T:15,low:.6,n:9,c:'#7dff9a',txt:'Tranquility · ult · 45s. She calls up a huge circle of the wild (420px across) where most of her friends are standing, for 15s. Friends in it heal 4% of max life a second and get +3 armor. Zombies in it have a 15% chance each second to be rooted for 1.5s. Friends like to stay in it. The cooldown starts when the circle fades.'},   /* 0.12.821 (Kyle): Tranquility is a healing circle now */
   dr_bear:{name:'Guardian_of_the_Grove',icon:'🐻',ult:1,cd:40,kind:'bear',range:160,r:50,taunt:3,dice:[2,6],every:1,slow:.2,armor:6,share:.25,endx:2,c:'#46e6aa',txt:'Guardian_of_the_Grove · ult · 40s. She charges the thickest pack (2d6 and a knock-up to everything she runs through), roars (zombies within 150px come at her for 3s) and becomes the painted bear: bonus life equal to 2x her Endurance, +6 armor, a claw swipe every 1s for 2d6 that slows 20%. Her swipes heal every other friend within 150px for 25% of the damage. She stays a bear until she drops to 25% life (she backs off and turns back) or the team badly needs her heals. The cooldown starts when she turns back.'},
-  dr_wrath:{name:'Natures_Wrath',icon:'⛈️',ult:1,cd:45,kind:'zone',r:80,T:10,every:.4,dice:[2,6],stun:.2,range:220,n:3,c:'#7fd0ff',txt:'Natures_Wrath · ult · 45s. A storm on the thickest pack: 2d6 every 0.4s within 80px for 10s.'}});
+  dr_wrath:{name:'Natures_Wrath',icon:'⛈️',ult:1,cd:45,kind:'zone',r:80,T:10,every:.4,dice:[2,10],stun:.2,range:220,n:3,c:'#7fd0ff',txt:'Natures_Wrath · ult · 45s. A storm on the thickest pack: 2d10 every 0.4s within 80px for 10s.'}});
 Object.assign(ROBOT_SKILL,SK7);
-function upsStd(map){const o={};for(const [sk,nm] of Object.entries(map)){const S=SK7[sk];const P=sk.split('_')[0];if(S.ult){o[sk]=[UP(sk,'u_'+sk+'1',nm[0],'🕐',5,{T:S.kind==='zone'?.5:1},S.name+' lasts +{'+(S.kind==='zone'?0.5:1)+'}s.'),
-    UP(sk,'u_'+sk+'2',nm[1],'📈',5,S.kind==='zone'||S.kind==='summon'||S.kind==='blast'||S.kind==='line'?{hits:.06}:S.kind==='mark'?{amp:.03}:S.dr?{dr:.03}:{hot:.04},S.kind==='zone'||S.kind==='summon'||S.kind==='blast'||S.kind==='line'?S.name+' hits {6}% harder.':S.kind==='mark'?S.name+' +{3}% more damage taken.':S.dr?S.name+' blocks {3}% more.':S.name+' heals +{4}% more.'),
-    UP(sk,'u_'+sk+'3',nm[2],'⭐',3,S.kind==='zone'?{r:6}:S.kind==='summon'?{count:.34}:S.st?{'st.dm':.05}:{T:1},S.kind==='zone'?S.name+' +{6}px wider.':S.kind==='summon'?'At 3/3 one more shows up.':S.st?S.name+' +{5}% more damage.':S.name+' lasts +{1}s more.'),
-    UP(sk,'u_'+sk+'4',nm[3],'♻️',3,{cdm:-.05},S.name+' cooldown {5}% shorter.')];}
-  else o[sk]=[UP(sk,'u_'+sk+'1',nm[0],'🕐',5,S.kind==='line'?{len:12}:S.kind==='blast'?{r:4}:S.kind==='revive'?{pct:.04}:{T:S.kind==='zone'?.5:1},S.kind==='line'?S.name+' reaches +{12}px further.':S.kind==='blast'?S.name+' +{4}px wider.':S.kind==='revive'?S.name+' brings them back with +{4}% more life.':S.name+' lasts +{'+(S.kind==='zone'?0.5:1)+'}s.'),
-    UP(sk,'u_'+sk+'2',nm[1],'📈',3,S.kind==='zone'?(S.slow?{slow:.1}:{r:6}):S.kind==='mark'?{amp:.05}:S.kind==='revive'?{cdm:-.08}:S.kind==='summon'?{hits:.15}:S.kind==='line'||S.kind==='blast'?{hits:.2}:S.dr?{dr:.05}:S.hot?{hot:.05}:S.heal?{heal:.04}:{'st.dm':.05},
-      S.kind==='zone'?(S.slow?S.name+' slows {10}% more.':S.name+' +{6}px wider.'):S.kind==='mark'?S.name+' +{5}% more damage taken.':S.kind==='revive'?S.name+' cooldown {8}% shorter.':S.kind==='summon'||S.kind==='line'||S.kind==='blast'?S.name+' hits {'+(S.kind==='summon'?15:20)+'}% harder.':S.dr?S.name+' blocks {5}% more.':S.hot?S.name+' heals +{5}% more.':S.heal?S.name+' heals +{4}% more.':S.name+' +{5}% more damage.')];}
-  return o;}
 var SNAP_PCT={VIT:.8,STR:3.5,DEX:3,FOC:1.5,INT:1.25,LCK:1.25,SPI:1.25,END:2};   /* 0.12.879 (Kyle): how much of each of her stats Snappy! gets, tuned so he ends up a medium tank/attacker */
 const NUDGE7=(a,b,c,d)=>[{at:10,opts:[[a[0],a[1],{range:3},a[2]],[b[0],b[1],{range:-3},b[2]]]},{at:25,opts:[[c[0],c[1],{aggr:3},c[2]],[d[0],d[1],{aggr:-3},d[2]]]}],
   NUDGE7S=(sl,a,b,c,d)=>{const N=NUDGE7(a,b,c,d);N[0].opts[0][2]={[sl]:3};N[0].opts[1][2]={[sl]:-3};return N;};   /* 0.12.875 (Kyle): heroes who only fight one way get a different first pair (another behavior slider), not Slasher/Shooter */
@@ -559,37 +550,37 @@ Object.assign(SK7,{
   od_dead:{name:'Restless_Dead',icon:'⚰️',en:50,cd:28,kind:'summon',T:12,every:.7,dice:[2,6],range:160,count:2,n:2,c:'#7dff6a',txt:'Restless_Dead · 50 energy · 28s. Two restless dead claw up from the ground for 12s, 2d6 every 0.7s each.'},
   od_night:{name:'Night_of_Candles',icon:'🌙',ult:1,cd:45,kind:'zone',r:100,T:10,every:2,dice:[2,6],slow:.3,range:260,n:3,c:'#9a40ff',txt:'Night_of_Candles · ult · 45s. A field of hex candles flares over the thickest pack: 2d6 every 2s within 100px and slowed 30% for 10s.'},
   od_queen:{name:'Grave_Queen',icon:'👑',ult:1,cd:45,kind:'buff',st:{dm:.5,ls:10},dr:.2,T:15,n:3,c:'#7dff6a',txt:'Grave_Queen · ult · 45s. For 15s she wears the crown of bone: +50% damage, 10% lifesteal and 20% less damage taken.'},
-  tw_riptide:{name:'Riptide',icon:'🌊',en:40,cd:18,kind:'zone',r:45,T:5,every:.5,dice:[1,4],slow:.5,range:160,n:2,c:'#4ab8ff',txt:'Riptide · 40 energy · 18s. A riptide grabs a pack: slowed 50% and 1d4 every 0.5s for 5s.'},
-  tw_spray:{name:'Sea_Spray',icon:'💦',en:45,cd:16,kind:'line',len:110,w:14,dice:[2,6],n:2,c:'#7fd0ff',txt:'Sea_Spray · 45 energy · 16s. A slash of seawater down his lane: 2d6 to every zombie in the next 110px.'},
+  tw_riptide:{name:'Riptide',icon:'🌊',en:40,cd:18,kind:'zone',r:45,T:5,every:.5,dice:[1,6],slow:.5,range:160,n:2,c:'#4ab8ff',txt:'Riptide · 40 energy · 18s. A riptide grabs a pack: slowed 50% and 1d6 every 0.5s for 5s.'},
+  tw_spray:{name:'Sea_Spray',icon:'💦',en:45,cd:16,kind:'line',len:110,w:14,dice:[3,12],n:2,c:'#7fd0ff',txt:'Sea_Spray · 45 energy · 16s. A slash of seawater down his lane: 3d12 to every zombie in the next 110px.'},
   tw_guard:{name:'Tidal_Guard',icon:'🐚',en:40,cd:20,kind:'buff',st:{ar:4},dr:.35,T:5,range:70,n:2,c:'#4ab8ff',txt:'Tidal_Guard · 40 energy · 20s. Water wraps him: 35% less damage and +4 armor for 5s.'},
-  tw_mael:{name:'Maelstrom',icon:'🌀',en:50,cd:22,kind:'blast',r:45,dice:[3,6],stun:.8,range:120,n:2,c:'#4ab8ff',txt:'Maelstrom · 50 energy · 22s. A whirlpool bursts under a pack: 3d6 within 45px and a short stun.'},
-  tw_crash:{name:'Crashing_Wave',icon:'🌊',en:50,cd:22,kind:'line',len:160,w:16,dice:[3,6],kb:60,n:2,c:'#7fd0ff',txt:'Crashing_Wave · 50 energy · 22s. A wave rolls down his lane: 3d6 and a big knockback to every zombie in the next 160px.'},
+  tw_mael:{name:'Maelstrom',icon:'🌀',en:50,cd:22,kind:'blast',r:45,dice:[3,12],stun:.8,range:120,n:2,c:'#4ab8ff',txt:'Maelstrom · 50 energy · 22s. A whirlpool bursts under a pack: 3d12 within 45px and a short stun.'},
+  tw_crash:{name:'Crashing_Wave',icon:'🌊',en:50,cd:22,kind:'line',len:160,w:16,dice:[3,12],kb:60,n:2,c:'#7fd0ff',txt:'Crashing_Wave · 50 energy · 22s. A wave rolls down his lane: 3d12 and a big knockback to every zombie in the next 160px.'},
   tw_flow:{name:'Flow_State',icon:'💧',en:45,cd:24,kind:'buff',st:{sp:.3,mv:.2},T:8,n:3,c:'#7fd0ff',txt:'Flow_State · 45 energy · 24s. +30% attack speed and +20% move speed for 8s.'},
-  tw_tsunami:{name:'Tsunami',icon:'🌊',ult:1,cd:45,kind:'zone',r:90,T:4,every:.3,dice:[2,6],slow:.5,range:220,n:3,c:'#4ab8ff',txt:'Tsunami · ult · 45s. A huge wave buries the thickest pack: 2d6 every 0.3s within 90px and slowed 50% for 4s.'},
-  tw_kraken:{name:'Kraken',icon:'🦑',ult:1,cd:45,kind:'summon',T:15,every:.8,dice:[3,6],range:140,count:1,n:3,big:1,c:'#c64aff',txt:'Kraken · ult · 45s. A kraken rises beside him for 15s, slamming 3d6 every 0.8s.'},
+  tw_tsunami:{name:'Tsunami',icon:'🌊',ult:1,cd:45,kind:'zone',r:90,T:4,every:.3,dice:[2,12],slow:.5,range:220,n:3,c:'#4ab8ff',txt:'Tsunami · ult · 45s. A huge wave buries the thickest pack: 2d12 every 0.3s within 90px and slowed 50% for 4s.'},
+  tw_kraken:{name:'Kraken',icon:'🦑',ult:1,cd:45,kind:'summon',T:15,every:.8,dice:[6,12],range:140,count:1,n:3,big:1,c:'#c64aff',txt:'Kraken · ult · 45s. A kraken rises beside him for 15s, slamming 6d12 every 0.8s.'},
   kn_chal:{name:'Challenge',icon:'🛡️',en:40,cd:20,kind:'buff',st:{ar:6},dr:.3,T:5,range:70,n:2,c:'#e8183a',txt:'Challenge · 40 energy · 20s. He dares them to try: 30% less damage and +6 armor for 5s.'},
-  kn_cleave:{name:'Cleave',icon:'⚔️',en:45,cd:14,kind:'blast',r:30,dice:[3,6],range:40,n:2,c:'#ff6a3a',txt:'Cleave · 45 energy · 14s. A wide swing: 3d6 to everything within 30px in front of him.'},
+  kn_cleave:{name:'Cleave',icon:'⚔️',en:45,cd:14,kind:'blast',r:30,dice:[3,10],range:40,n:2,c:'#ff6a3a',txt:'Cleave · 45 energy · 14s. A wide swing: 3d10 to everything within 30px in front of him.'},
   kn_banner:{name:'Crimson_Banner',icon:'🚩',en:45,cd:26,kind:'buff',team:1,r:9999,st:{dm:.15,ar:2},T:8,n:3,c:'#e8183a',txt:'Crimson_Banner · 45 energy · 26s. The team gets +15% damage and +2 armor for 8s.'},
   kn_bulwark:{name:'Bulwark',icon:'🏰',en:50,cd:28,kind:'buff',team:1,r:100,dr:.3,T:5,n:3,c:'#9ad8ff',txt:'Bulwark · 50 energy · 28s. Allies near him take 30% less damage for 5s.'},
   kn_exec:{name:'Execute',icon:'🩸',en:40,cd:18,kind:'mark',T:4,amp:.5,range:60,c:'#e8183a',txt:'Execute · 40 energy · 18s. He marks the zombie in front of him for death: 50% more damage taken for 4s.'},
-  kn_quake:{name:'Shield_Quake',icon:'💥',en:50,cd:22,kind:'blast',r:50,dice:[2,6],stun:1.2,range:60,n:2,c:'#ffd23f',txt:'Shield_Quake · 50 energy · 22s. He slams his shield down: 2d6 within 50px and a 1.2s stun.'},
+  kn_quake:{name:'Shield_Quake',icon:'💥',en:50,cd:22,kind:'blast',r:50,dice:[2,10],stun:1.2,range:60,n:2,c:'#ffd23f',txt:'Shield_Quake · 50 energy · 22s. He slams his shield down: 2d10 within 50px and a 1.2s stun.'},
   kn_crusade:{name:'Crusade',icon:'✝️',ult:1,cd:45,kind:'buff',team:1,r:9999,st:{dm:.25,sp:.15},hot:.3,T:15,n:3,c:'#ffd23f',txt:'Crusade · ult · 45s. The team gets +25% damage and +15% attack speed for 15s and heals 30% of max life over it.'},
   kn_avatar:{name:'Blood_Avatar',icon:'🩸',ult:1,cd:45,kind:'buff',st:{dm:.4,ls:10},dr:.3,T:15,n:3,c:'#e8183a',txt:'Blood_Avatar · ult · 45s. For 15s: +40% damage, 10% lifesteal and 30% less damage taken.'},
-  so_clay:{name:'Claymore',icon:'💣',en:45,cd:50,kind:'line',len:70,w:16,dice:[4,6],kb:40,n:2,c:'#ff8a3a',txt:'Claymore · 45 energy · 50s. A mine fires down his lane: 4d6 to every zombie in the next 70px.'},
+  so_clay:{name:'Claymore',icon:'💣',en:45,cd:50,kind:'line',len:70,w:16,dice:[3,12],kb:40,n:2,c:'#ff8a3a',txt:'Claymore · 45 energy · 50s. A mine fires down his lane: 3d12 to every zombie in the next 70px.'},
   so_medkit:{name:'Field_Medkit',icon:'🩹',en:45,cd:26,kind:'buff',team:1,r:120,heal:.15,T:1,low:.65,n:9,c:'#7dff9a',txt:'Field_Medkit · 45 energy · 26s. Allies near him heal 15% of max life.'},
   so_flare:{name:'Flare',icon:'🎆',en:35,cd:18,kind:'mark',T:8,amp:.25,range:260,c:'#ff4a4a',txt:'Flare · 35 energy · 18s. He lights up the toughest zombie: 25% more damage taken for 8s.'},
-  so_mortar:{name:'Mortar',icon:'💥',en:50,cd:34,kind:'zone',r:50,T:4,every:1,dice:[2,6],range:260,n:3,c:'#ff8a3a',txt:'Mortar · 50 energy · 34s. Shells walk over the thickest pack: 2d6 every 1s within 50px for 4s.'},
-  so_mg:{name:'Deployable_MG',icon:'🔫',en:50,cd:28,kind:'summon',T:12,every:.25,dice:[1,4],range:200,count:1,n:2,c:'#ffd23f',txt:'Deployable_MG · 50 energy · 28s. He sets up a gun that fires 1d4 every 0.25s for 12s.'},
+  so_mortar:{name:'Mortar',icon:'💥',en:50,cd:34,kind:'zone',r:50,T:4,every:1,dice:[1,8],range:260,n:3,c:'#ff8a3a',txt:'Mortar · 50 energy · 34s. Shells walk over the thickest pack: 1d8 every 1s within 50px for 4s.'},
+  so_mg:{name:'Deployable_MG',icon:'🔫',en:50,cd:28,kind:'summon',T:12,every:.25,dice:[1,6],range:200,count:1,n:2,c:'#ffd23f',txt:'Deployable_MG · 50 energy · 28s. He sets up a gun that fires 1d6 every 0.25s for 12s.'},
   so_stim:{name:'Stim_Shot',icon:'💉',en:40,cd:24,kind:'buff',st:{sp:.3,mv:.2},T:8,n:3,c:'#7dff9a',txt:'Stim_Shot · 40 energy · 24s. +30% attack speed and +20% move speed for 8s.'},
-  so_air:{name:'Airstrike',icon:'✈️',ult:1,cd:45,kind:'line',len:300,w:22,dice:[6,6],n:3,c:'#ff6a3a',txt:'Airstrike · ult · 45s. A jet strafes his whole lane: 6d6 to every zombie in the next 300px.'},
-  so_team:{name:'Fireteam',icon:'🪖',ult:1,cd:45,kind:'summon',T:15,every:.5,dice:[1,6],range:220,count:3,n:3,c:'#8ae03a',txt:'Fireteam · ult · 45s. Three soldiers move up with him for 15s, 1d6 every 0.5s each.'},
-  lj_log:{name:'Log_Roll',icon:'🪵',en:45,cd:18,kind:'line',len:130,w:16,dice:[2,8],kb:50,n:2,c:'#c8a060',txt:'Log_Roll · 45 energy · 18s. He rolls a log down his lane: 2d8 and a knockback to every zombie in the next 130px.'},
+  so_air:{name:'Airstrike',icon:'✈️',ult:1,cd:45,kind:'line',len:300,w:22,dice:[10,12],n:3,c:'#ff6a3a',txt:'Airstrike · ult · 45s. A jet strafes his whole lane: 10d12 to every zombie in the next 300px.'},
+  so_team:{name:'Fireteam',icon:'🪖',ult:1,cd:45,kind:'summon',T:15,every:.5,dice:[2,8],range:220,count:3,n:3,c:'#8ae03a',txt:'Fireteam · ult · 45s. Three soldiers move up with him for 15s, 2d8 every 0.5s each.'},
+  lj_log:{name:'Log_Roll',icon:'🪵',en:45,cd:18,kind:'line',len:130,w:16,dice:[3,12],kb:50,n:2,c:'#c8a060',txt:'Log_Roll · 45 energy · 18s. He rolls a log down his lane: 3d12 and a knockback to every zombie in the next 130px.'},
   lj_tar:{name:'Pine_Tar',icon:'🌲',en:40,cd:22,kind:'buff',st:{ls:8,ar:3},T:8,n:2,c:'#5adc5a',txt:'Pine_Tar · 40 energy · 22s. +8% lifesteal and +3 armor for 8s.'},
-  lj_timber:{name:'Timber!',icon:'🌲',en:50,cd:20,kind:'blast',r:50,dice:[3,8],stun:1,range:80,n:2,c:'#c8a060',txt:'Timber! · 50 energy · 20s. He drops a tree on a pack: 3d8 within 50px and a 1s stun.'},
+  lj_timber:{name:'Timber!',icon:'🌲',en:50,cd:20,kind:'blast',r:50,dice:[2,10],stun:1,range:80,n:2,c:'#c8a060',txt:'Timber! · 50 energy · 20s. He drops a tree on a pack: 2d10 within 50px and a 1s stun.'},
   lj_flannel:{name:'Flannel_Up',icon:'🧥',en:40,cd:22,kind:'buff',st:{ar:6},dr:.3,T:6,n:2,c:'#e8183a',txt:'Flannel_Up · 40 energy · 22s. 30% less damage and +6 armor for 6s.'},
   lj_sap:{name:'Sap_Trap',icon:'🍯',en:40,cd:18,kind:'zone',r:45,T:6,every:.5,slow:.6,range:160,n:2,c:'#ffb020',txt:'Sap_Trap · 40 energy · 18s. A puddle of sap slows a pack 60% for 6s.'},
-  lj_bear:{name:'Bear_Buddy',icon:'🐻',en:55,cd:30,kind:'summon',T:15,every:1,dice:[2,8],range:120,count:1,n:2,big:1,c:'#c8a060',txt:'Bear_Buddy · 55 energy · 30s. His bear buddy fights for 15s, mauling 2d8 every second.'},
-  lj_forest:{name:'Angry_Forest',icon:'🌳',ult:1,cd:45,kind:'zone',r:90,T:10,every:.5,dice:[2,6],stun:.2,range:220,n:3,c:'#5adc5a',txt:'Angry_Forest · ult · 45s. The trees fight back: 2d6 every 0.5s within 90px of the thickest pack for 10s.'},
+  lj_bear:{name:'Bear_Buddy',icon:'🐻',en:55,cd:30,kind:'summon',T:15,every:1,dice:[2,10],range:120,count:1,n:2,big:1,c:'#c8a060',txt:'Bear_Buddy · 55 energy · 30s. His bear buddy fights for 15s, mauling 2d10 every second.'},
+  lj_forest:{name:'Angry_Forest',icon:'🌳',ult:1,cd:45,kind:'zone',r:90,T:10,every:.5,dice:[2,12],stun:.2,range:220,n:3,c:'#5adc5a',txt:'Angry_Forest · ult · 45s. The trees fight back: 2d12 every 0.5s within 90px of the thickest pack for 10s.'},
   lj_paul:{name:'Paul_Bunyan',icon:'🪓',ult:1,cd:45,kind:'buff',st:{dm:.5,sp:.2,ar:8},T:15,n:3,c:'#e8183a',txt:'Paul_Bunyan · ult · 45s. He grows huge for 15s: +50% damage, +20% attack speed, +8 armor.'}});
 Object.assign(ROBOT_SKILL,SK7);
 Object.assign(TREE7,{
@@ -760,29 +751,29 @@ Object.assign(TREE7,{
 
 /* 0.12.697 (Kyle) talent trees batch 4: Yumi_Archer, Falconer, The_Gambler, The_Painter. Their old module-pick abilities stay as skill choices. */
 Object.assign(SK7,{
-  ar_volley:{name:'Volley',icon:'🏹',en:45,cd:16,kind:'zone',r:50,T:3,every:.3,dice:[1,6],range:280,n:3,c:'#8ae03a',txt:'Volley · 45 energy · 16s. Arrows rain on the thickest pack: 1d6 every 0.3s within 50px for 3s.'},
+  ar_volley:{name:'Volley',icon:'🏹',en:45,cd:16,kind:'zone',r:50,T:3,every:.3,dice:[1,4],range:280,n:3,c:'#8ae03a',txt:'Volley · 45 energy · 16s. Arrows rain on the thickest pack: 1d4 every 0.3s within 50px for 3s.'},
   ar_step:{name:'Back_Step',icon:'💨',en:35,cd:18,kind:'buff',st:{mv:.3},dr:.2,T:4,range:60,n:2,c:'#7fd0ff',txt:'Back_Step · 35 energy · 18s. She slips away: +30% move speed and 20% less damage for 4s.'},
   ar_mark:{name:'Hunters_Mark',icon:'🎯',en:35,cd:18,kind:'mark',T:8,amp:.3,range:300,c:'#ffd23f',txt:'Hunters_Mark · 35 energy · 18s. The toughest zombie in range takes 30% more damage for 8s.'},
-  ar_heart:{name:'Heart_Seeker',icon:'💘',en:50,cd:22,kind:'line',len:300,w:8,dice:[4,8],n:2,c:'#ff4a6a',txt:'Heart_Seeker · 50 energy · 22s. One arrow through her whole lane: 4d8 to every zombie in the next 300px.'},
+  ar_heart:{name:'Heart_Seeker',icon:'💘',en:50,cd:22,kind:'line',len:300,w:8,dice:[3,12],n:2,c:'#ff4a6a',txt:'Heart_Seeker · 50 energy · 22s. One arrow through her whole lane: 3d12 to every zombie in the next 300px.'},
   ar_spirit:{name:'Spirit_Arrows',icon:'✨',en:45,cd:24,kind:'buff',st:{sp:.3,cr:8},T:8,n:3,c:'#c58cff',txt:'Spirit_Arrows · 45 energy · 24s. +30% attack speed and +8% crit for 8s.'},
-  ar_storm:{name:'Arrow_Storm',icon:'🌧️',en:50,cd:24,kind:'zone',r:60,T:5,every:.3,dice:[1,6],range:280,n:3,c:'#8ae03a',txt:'Arrow_Storm · 50 energy · 24s. 1d6 every 0.3s within 60px of the thickest pack for 5s.'},
-  ar_thousand:{name:'Thousand_Arrows',icon:'🌌',ult:1,cd:45,kind:'zone',r:100,T:10,every:.2,dice:[1,6],range:320,n:3,c:'#8ae03a',txt:'Thousand_Arrows · ult · 45s. The sky goes dark with arrows: 1d6 every 0.2s within 100px for 10s.'},
-  ar_dragon:{name:'Dragon_Arrow',icon:'🐉',ult:1,cd:45,kind:'line',len:340,w:24,dice:[8,6],n:3,c:'#ff6a3a',txt:'Dragon_Arrow · ult · 45s. A dragon-shaped arrow tears down her lane: 8d6 to every zombie in the next 340px.'},
-  fa_call:{name:'Falcon_Call',icon:'🦅',en:45,cd:22,kind:'summon',T:12,every:.7,dice:[2,4],range:220,count:1,n:2,c:'#c8a060',txt:'Falcon_Call · 45 energy · 22s. A second falcon joins Talon for 12s, diving for 2d4 every 0.7s.'},
+  ar_storm:{name:'Arrow_Storm',icon:'🌧️',en:50,cd:24,kind:'zone',r:60,T:5,every:.3,dice:[1,4],range:280,n:3,c:'#8ae03a',txt:'Arrow_Storm · 50 energy · 24s. 1d4 every 0.3s within 60px of the thickest pack for 5s.'},
+  ar_thousand:{name:'Thousand_Arrows',icon:'🌌',ult:1,cd:45,kind:'zone',r:100,T:10,every:.2,dice:[2,8],range:320,n:3,c:'#8ae03a',txt:'Thousand_Arrows · ult · 45s. The sky goes dark with arrows: 2d8 every 0.2s within 100px for 10s.'},
+  ar_dragon:{name:'Dragon_Arrow',icon:'🐉',ult:1,cd:45,kind:'line',len:340,w:24,dice:[10,12],n:3,c:'#ff6a3a',txt:'Dragon_Arrow · ult · 45s. A dragon-shaped arrow tears down her lane: 10d12 to every zombie in the next 340px.'},
+  fa_call:{name:'Falcon_Call',icon:'🦅',en:45,cd:22,kind:'summon',T:12,every:.7,dice:[2,6],range:220,count:1,n:2,c:'#c8a060',txt:'Falcon_Call · 45 energy · 22s. A second falcon joins Talon for 12s, diving for 2d6 every 0.7s.'},
   fa_hunt:{name:'Hunting_Party',icon:'🎯',en:40,cd:20,kind:'mark',T:8,amp:.3,range:260,c:'#ffd23f',txt:'Hunting_Party · 40 energy · 20s. The toughest zombie in range takes 30% more damage for 8s.'},
   fa_flock:{name:'Flock',icon:'🐦',en:50,cd:26,kind:'summon',T:8,every:.6,dice:[1,4],range:200,count:4,n:3,c:'#c8a060',txt:'Flock · 50 energy · 26s. Four hawks harry the pack for 8s, 1d4 every 0.6s each.'},
-  fa_trap:{name:'Bear_Trap',icon:'🪤',en:40,cd:18,kind:'zone',r:30,T:4,every:1,dice:[2,6],stun:1,range:200,n:2,c:'#c8c8c8',txt:'Bear_Trap · 40 energy · 18s. Traps snap on a pack: 2d6 and a 1s stun every second for 4s.'},
-  fa_sky:{name:'Sky_Hunters',icon:'🦅',ult:1,cd:45,kind:'summon',T:15,every:.5,dice:[2,4],range:240,count:6,n:3,c:'#c8a060',txt:'Sky_Hunters · ult · 45s. Six birds of prey hunt for 15s, 2d4 every 0.5s each.'},
-  fa_thunder:{name:'Thunderbird',icon:'⚡',ult:1,cd:45,kind:'zone',r:80,T:10,every:.4,dice:[2,6],stun:.2,range:260,n:3,c:'#7fd0ff',txt:'Thunderbird · ult · 45s. A storm bird circles the thickest pack: 2d6 every 0.4s within 80px for 10s.'},
-  gb_chips:{name:'Poker_Chips',icon:'🪙',en:45,cd:16,kind:'line',len:150,w:12,dice:[2,6],n:2,c:'#ffd23f',txt:'Poker_Chips · 45 energy · 16s. A spray of razor chips down his lane: 2d6 to every zombie in the next 150px.'},
+  fa_trap:{name:'Bear_Trap',icon:'🪤',en:40,cd:18,kind:'zone',r:30,T:4,every:1,dice:[1,12],stun:1,range:200,n:2,c:'#c8c8c8',txt:'Bear_Trap · 40 energy · 18s. Traps snap on a pack: 1d12 and a 1s stun every second for 4s.'},
+  fa_sky:{name:'Sky_Hunters',icon:'🦅',ult:1,cd:45,kind:'summon',T:15,every:.5,dice:[1,10],range:240,count:6,n:3,c:'#c8a060',txt:'Sky_Hunters · ult · 45s. Six birds of prey hunt for 15s, 1d10 every 0.5s each.'},
+  fa_thunder:{name:'Thunderbird',icon:'⚡',ult:1,cd:45,kind:'zone',r:80,T:10,every:.4,dice:[2,12],stun:.2,range:260,n:3,c:'#7fd0ff',txt:'Thunderbird · ult · 45s. A storm bird circles the thickest pack: 2d12 every 0.4s within 80px for 10s.'},
+  gb_chips:{name:'Poker_Chips',icon:'🪙',en:45,cd:16,kind:'line',len:150,w:12,dice:[3,12],n:2,c:'#ffd23f',txt:'Poker_Chips · 45 energy · 16s. A spray of razor chips down his lane: 3d12 to every zombie in the next 150px.'},
   gb_allin:{name:'All_In',icon:'🃏',en:45,cd:26,kind:'buff',st:{dm:.4,cr:10},T:8,n:3,c:'#ff4ad2',txt:'All_In · 45 energy · 26s. He pushes all his chips in: +40% damage and +10% crit for 8s.'},
-  gb_jack:{name:'Blackjack',icon:'🂡',en:50,cd:20,kind:'blast',r:40,dice:[3,7],range:200,n:2,c:'#c64aff',txt:'Blackjack · 50 energy · 20s. 21 or bust: 3d7 to everything within 40px of the thickest pack.'},
-  gb_777:{name:'Triple_Seven',icon:'🎰',ult:1,cd:45,kind:'zone',r:80,T:10,every:.35,dice:[2,7],range:240,n:3,c:'#ffd23f',txt:'Triple_Seven · ult · 45s. The jackpot hits the thickest pack: 2d7 every 0.35s within 80px for 10s.'},
+  gb_jack:{name:'Blackjack',icon:'🂡',en:50,cd:20,kind:'blast',r:40,dice:[4,12],range:200,n:2,c:'#c64aff',txt:'Blackjack · 50 energy · 20s. 21 or bust: 4d12 to everything within 40px of the thickest pack.'},
+  gb_777:{name:'Triple_Seven',icon:'🎰',ult:1,cd:45,kind:'zone',r:80,T:10,every:.35,dice:[2,12],range:240,n:3,c:'#ffd23f',txt:'Triple_Seven · ult · 45s. The jackpot hits the thickest pack: 2d12 every 0.35s within 80px for 10s.'},
   gb_vegas:{name:'Viva_Las_Vegas',icon:'🌃',ult:1,cd:45,kind:'buff',team:1,r:9999,st:{dm:.2,cr:10},T:15,n:3,c:'#ff4ad2',txt:'Viva_Las_Vegas · ult · 45s. The whole team gets +20% damage and +10% crit for 15s.'},
-  pa_doodle:{name:'Doodle_Bots',icon:'✏️',en:45,cd:24,kind:'summon',T:12,every:.6,dice:[1,4],range:180,count:2,n:2,c:'#ff8ad2',txt:'Doodle_Bots · 45 energy · 24s. She sketches two little robots that run in and punch zombies for 12s, 1d4 every 0.6s each.'},
+  pa_doodle:{name:'Doodle_Bots',icon:'✏️',en:45,cd:24,kind:'summon',T:12,every:.6,dice:[1,6],range:180,count:2,n:2,c:'#ff8ad2',txt:'Doodle_Bots · 45 energy · 24s. She sketches two little robots that run in and punch zombies for 12s, 1d6 every 0.6s each.'},
   pa_mural:{name:'Mural',icon:'🖼️',en:45,cd:26,kind:'buff',team:1,r:9999,st:{dm:.15,ar:3},T:10,n:3,c:'#c58cff',txt:'Mural · 45 energy · 26s. An inspiring mural: the team gets +15% damage and +3 armor for 10s.'},
   pa_abstract:{name:'Abstract_Art',icon:'🎨',en:45,cd:20,kind:'zone',r:55,T:5,every:.5,dice:[1,6],slow:.3,range:220,n:2,c:'#ff4ad2',txt:'Abstract_Art · 45 energy · 20s. A splash of chaos: 1d6 every 0.5s and slowed 30% within 55px for 5s.'},
-  pa_master:{name:'Masterpiece',icon:'🖌️',ult:1,cd:45,kind:'summon',T:20,every:.6,dice:[3,6],range:160,count:1,n:3,big:1,c:'#c58cff',txt:'Masterpiece · ult · 45s. She paints a living masterpiece that fights for 20s, 3d6 every 0.6s.'},
+  pa_master:{name:'Masterpiece',icon:'🖌️',ult:1,cd:45,kind:'summon',T:20,every:.6,dice:[4,12],range:160,count:1,n:3,big:1,c:'#c58cff',txt:'Masterpiece · ult · 45s. She paints a living masterpiece that fights for 20s, 4d12 every 0.6s.'},
   pa_gallery:{name:'Gallery_Night',icon:'🏛️',ult:1,cd:45,kind:'buff',team:1,r:9999,hot:.6,st:{dm:.2},T:15,low:.6,n:3,c:'#7dff9a',txt:'Gallery_Night · ult · 45s. The team heals 60% of max life over 15s and gets +20% damage.'}});
 Object.assign(ROBOT_SKILL,SK7);
 /* upgrades for skill picks that are the hero's own (older) abilities: they change that ability's numbers */
@@ -926,42 +917,42 @@ Object.assign(SK7,{
   fl_flare:{name:'Signal_Flare',icon:'🎆',en:35,cd:18,kind:'mark',T:8,amp:.25,range:280,c:'#ff4a4a',txt:'Signal_Flare · 35 energy · 18s. He lights up the toughest zombie: 25% more damage taken for 8s.'},
   fl_snare:{name:'Snare_Line',icon:'🪢',en:40,cd:18,kind:'zone',r:40,T:5,every:.5,slow:.6,stun:.2,range:180,n:2,c:'#c8a060',txt:'Snare_Line · 40 energy · 18s. Tripwires around a pack: slowed 60% and held for 5s.'},
   fl_jerky:{name:'Beef_Jerky',icon:'🥩',en:40,cd:24,kind:'buff',team:1,r:120,heal:.12,st:{dm:.08},T:8,low:.65,n:9,c:'#c8a060',txt:'Beef_Jerky · 40 energy · 24s. Snacks for the crew nearby: heals 12% of max life and +8% damage for 8s.'},
-  fl_double:{name:'Double_Tap',icon:'🎯',en:50,cd:20,kind:'line',len:280,w:8,dice:[4,8],n:2,c:'#ffd23f',txt:'Double_Tap · 50 energy · 20s. A rifle round that goes through his whole lane: 4d8 to every zombie in the next 280px.'},
+  fl_double:{name:'Double_Tap',icon:'🎯',en:50,cd:20,kind:'line',len:280,w:8,dice:[3,10],n:2,c:'#ffd23f',txt:'Double_Tap · 50 energy · 20s. A rifle round that goes through his whole lane: 3d10 to every zombie in the next 280px.'},
   fl_dug:{name:'Dug_In',icon:'⛺',en:45,cd:26,kind:'buff',team:1,r:100,st:{ar:4},dr:.2,T:8,n:3,c:'#8ae03a',txt:'Dug_In · 45 energy · 26s. The team near him digs in: +4 armor and 20% less damage for 8s.'},
-  fl_dog:{name:'Camp_Dog',icon:'🐕',en:50,cd:30,kind:'summon',T:15,every:.8,dice:[2,6],range:120,count:1,n:2,big:1,c:'#c8a060',txt:'Camp_Dog · 50 energy · 30s. A scrappy camp dog fights beside him for 15s, biting 2d6 every 0.8s.'},
+  fl_dog:{name:'Camp_Dog',icon:'🐕',en:50,cd:30,kind:'summon',T:15,every:.8,dice:[2,8],range:120,count:1,n:2,big:1,c:'#c8a060',txt:'Camp_Dog · 50 energy · 30s. A scrappy camp dog fights beside him for 15s, biting 2d8 every 0.8s.'},
   fl_last:{name:'Last_Man_Standing',icon:'🎖️',ult:1,cd:45,kind:'buff',st:{dm:.4,sp:.25},T:15,undying:1,n:3,c:'#ff6a3a',txt:'Last_Man_Standing · ult · 45s. For 15s: +40% damage, +25% attack speed, and he can\'t drop below 1 life.'},
-  fl_crew:{name:'Survivor_Crew',icon:'👥',ult:1,cd:45,kind:'summon',T:15,every:.6,dice:[2,4],range:220,count:3,n:3,c:'#8ae03a',txt:'Survivor_Crew · ult · 45s. Three survivors he saved show up for 15s, 2d4 every 0.6s each.'},
-  al_acid:{name:'Acid_Pool',icon:'🧪',en:45,cd:44,kind:'zone',r:45,T:6,every:1,dice:[1,4],slow:.2,range:200,n:2,c:'#8ae03a',txt:'Acid_Pool · 45 energy · 44s. A pool of acid: 1d4 every 1s and slowed 20% within 45px for 6s.'},
+  fl_crew:{name:'Survivor_Crew',icon:'👥',ult:1,cd:45,kind:'summon',T:15,every:.6,dice:[2,10],range:220,count:3,n:3,c:'#8ae03a',txt:'Survivor_Crew · ult · 45s. Three survivors he saved show up for 15s, 2d10 every 0.6s each.'},
+  al_acid:{name:'Acid_Pool',icon:'🧪',en:45,cd:44,kind:'zone',r:45,T:6,every:1,dice:[1,6],slow:.2,range:200,n:2,c:'#8ae03a',txt:'Acid_Pool · 45 energy · 44s. A pool of acid: 1d6 every 1s and slowed 20% within 45px for 6s.'},
   al_smell:{name:'Smelling_Salts',icon:'⚗️',en:50,cd:35,kind:'revive',pct:.25,c:'#7dff9a',txt:'Smelling_Salts · 50 energy · 35s. Gets a downed ally back up with 25% life.'},
   al_elixir:{name:'Elixir',icon:'🍷',en:45,cd:24,kind:'buff',team:1,r:120,hot:.2,st:{sp:.1},T:8,low:.7,n:9,c:'#7dff9a',txt:'Elixir · 45 energy · 24s. Allies nearby heal 20% of max life over 8s and get +10% attack speed.'},
   al_plague:{name:'Plague_Flask',icon:'☠️',en:50,cd:50,kind:'zone',r:55,T:6,every:1,dice:[1,6],range:200,n:3,c:'#5adc5a',txt:'Plague_Flask · 50 energy · 50s. A plague cloud: 1d6 every 1s within 55px for 6s.'},
-  al_bomb:{name:'Big_Bang',icon:'💥',en:50,cd:22,kind:'blast',r:50,dice:[4,6],stun:.6,range:200,n:3,c:'#ff8a3a',txt:'Big_Bang · 50 energy · 22s. A big flask goes off: 4d6 within 50px of the thickest pack.'},
-  al_homun:{name:'Homunculus',icon:'🧟',en:50,cd:30,kind:'summon',T:15,every:.8,dice:[2,6],range:120,count:1,n:2,big:1,c:'#8ae03a',txt:'Homunculus · 50 energy · 30s. A little flesh golem fights for 15s, 2d6 every 0.8s.'},
+  al_bomb:{name:'Big_Bang',icon:'💥',en:50,cd:22,kind:'blast',r:50,dice:[3,10],stun:.6,range:200,n:3,c:'#ff8a3a',txt:'Big_Bang · 50 energy · 22s. A big flask goes off: 3d10 within 50px of the thickest pack.'},
+  al_homun:{name:'Homunculus',icon:'🧟',en:50,cd:30,kind:'summon',T:15,every:.8,dice:[2,8],range:120,count:1,n:2,big:1,c:'#8ae03a',txt:'Homunculus · 50 energy · 30s. A little flesh golem fights for 15s, 2d8 every 0.8s.'},
   al_philo:{name:'Philosophers_Stone',icon:'💎',ult:1,cd:45,kind:'buff',team:1,r:9999,hot:.6,st:{dm:.2},T:15,low:.6,n:3,c:'#ff4a6a',txt:'Philosophers_Stone · ult · 45s. The team heals 60% of max life over 15s and gets +20% damage.'},
-  al_toxic:{name:'Toxic_Rain',icon:'☔',ult:1,cd:45,kind:'zone',r:90,T:10,every:1.2,dice:[2,6],slow:.3,range:240,n:3,c:'#5adc5a',txt:'Toxic_Rain · ult · 45s. Poison falls on the thickest pack: 2d6 every 1.2s within 90px and slowed 30% for 10s.'},
+  al_toxic:{name:'Toxic_Rain',icon:'☔',ult:1,cd:45,kind:'zone',r:90,T:10,every:1.2,dice:[2,10],slow:.3,range:240,n:3,c:'#5adc5a',txt:'Toxic_Rain · ult · 45s. Poison falls on the thickest pack: 2d10 every 1.2s within 90px and slowed 30% for 10s.'},
   cu_void:{name:'Void_Zone',icon:'🕳️',en:45,cd:42,kind:'zone',r:45,T:5,every:1,dice:[1,6],slow:.3,range:200,n:2,c:'#8a4aff',txt:'Void_Zone · 45 energy · 42s. A tear in reality: 1d6 every 1s and slowed 30% within 45px for 5s.'},
   cu_curse:{name:'Curse',icon:'🔮',en:40,cd:18,kind:'mark',T:8,amp:.3,range:220,c:'#c64aff',txt:'Curse · 40 energy · 18s. The toughest zombie in range takes 30% more damage for 8s.'},
   cu_ward:{name:'Dark_Ward',icon:'🛡️',en:40,cd:22,kind:'buff',st:{ar:4,ls:6},dr:.25,T:6,n:2,c:'#8a4aff',txt:'Dark_Ward · 40 energy · 22s. 25% less damage, +4 armor and +6% lifesteal for 6s.'},
-  cu_rift:{name:'Rift',icon:'🌀',en:50,cd:58,kind:'blast',r:50,dice:[4,6],stun:1,range:200,n:3,c:'#8a4aff',txt:'Rift · 50 energy · 58s. Reality snaps shut: 4d6 within 50px and a 1s stun.'},
+  cu_rift:{name:'Rift',icon:'🌀',en:50,cd:58,kind:'blast',r:50,dice:[2,10],stun:1,range:200,n:3,c:'#8a4aff',txt:'Rift · 50 energy · 58s. Reality snaps shut: 2d10 within 50px and a 1s stun.'},
   cu_mass:{name:'Dark_Mass',icon:'🕯️',en:45,cd:26,kind:'buff',team:1,r:9999,st:{dm:.15,ls:5},T:8,n:3,c:'#c64aff',txt:'Dark_Mass · 45 energy · 26s. The team gets +15% damage and +5% lifesteal for 8s.'},
-  cu_spawn:{name:'Void_Spawn',icon:'👁️',en:50,cd:28,kind:'summon',T:12,every:.7,dice:[2,6],range:160,count:2,n:2,c:'#8a4aff',txt:'Void_Spawn · 50 energy · 28s. Two void things crawl out for 12s, 2d6 every 0.7s each.'},
-  cu_eclipse:{name:'Eclipse',icon:'🌑',ult:1,cd:45,kind:'zone',r:100,T:10,every:2,dice:[2,6],slow:.3,range:260,n:3,c:'#8a4aff',txt:'Eclipse · ult · 45s. The sun goes out over the thickest pack: 2d6 every 2s within 100px and slowed 30% for 10s.'},
+  cu_spawn:{name:'Void_Spawn',icon:'👁️',en:50,cd:28,kind:'summon',T:12,every:.7,dice:[1,8],range:160,count:2,n:2,c:'#8a4aff',txt:'Void_Spawn · 50 energy · 28s. Two void things crawl out for 12s, 1d8 every 0.7s each.'},
+  cu_eclipse:{name:'Eclipse',icon:'🌑',ult:1,cd:45,kind:'zone',r:100,T:10,every:2,dice:[2,12],slow:.3,range:260,n:3,c:'#8a4aff',txt:'Eclipse · ult · 45s. The sun goes out over the thickest pack: 2d12 every 2s within 100px and slowed 30% for 10s.'},
   cu_ascend:{name:'Ascension',icon:'🌌',ult:1,cd:45,kind:'buff',st:{dm:.5,ls:10},dr:.2,T:15,n:3,c:'#c64aff',txt:'Ascension · ult · 45s. For 15s: +50% damage, 10% lifesteal and 20% less damage taken.'},
   sh_ping:{name:'Ping',icon:'📡',en:35,cd:16,kind:'mark',T:8,amp:.25,range:260,c:'#36e2ff',txt:'Ping · 35 energy · 16s. He pings the toughest zombie: 25% more damage taken for 8s.'},
   sh_firewall:{name:'Firewall',icon:'🧱',en:45,cd:24,kind:'buff',team:1,r:120,st:{ar:4},dr:.2,T:6,n:3,c:'#ff8a3a',txt:'Firewall · 45 energy · 24s. Allies nearby get +4 armor and 20% less damage for 6s.'},
   sh_patch:{name:'Hotfix',icon:'🩹',en:40,cd:22,kind:'buff',team:1,r:150,heal:.12,T:1,low:.6,n:9,c:'#7dff9a',txt:'Hotfix · 40 energy · 22s. Allies nearby heal 12% of max life.'},
   sh_ddos:{name:'DDoS',icon:'💻',en:50,cd:22,kind:'zone',r:50,T:5,every:.4,dice:[1,4],stun:.2,range:200,n:3,c:'#36e2ff',txt:'DDoS · 50 energy · 22s. Overloads a pack: 1d4 every 0.4s with short stuns within 50px for 5s.'},
-  sh_drone:{name:'Tracking_Drone',icon:'🛸',en:45,cd:26,kind:'summon',T:15,every:.5,dice:[1,4],range:200,count:1,n:2,c:'#36e2ff',txt:'Tracking_Drone · 45 energy · 26s. A drone shoots 1d4 every 0.5s for 15s.'},
+  sh_drone:{name:'Tracking_Drone',icon:'🛸',en:45,cd:26,kind:'summon',T:15,every:.5,dice:[1,10],range:200,count:1,n:2,c:'#36e2ff',txt:'Tracking_Drone · 45 energy · 26s. A drone shoots 1d10 every 0.5s for 15s.'},
   sh_ot:{name:'Overtime',icon:'⏰',en:45,cd:26,kind:'buff',team:1,r:9999,st:{sp:.15},T:8,n:3,c:'#ffd23f',txt:'Overtime · 45 energy · 26s. The whole team gets +15% attack speed for 8s.'},
   sh_root:{name:'Root_Access',icon:'🔓',ult:1,cd:45,kind:'mark',all:1,T:15,amp:.3,team:{sp:.15},c:'#36e2ff',txt:'Root_Access · ult · 45s. Every zombie on screen takes 30% more damage for 15s, and the team gets +15% attack speed.'},
   sh_cloud:{name:'Cloud_Backup',icon:'☁️',ult:1,cd:45,kind:'buff',team:1,r:9999,hot:.6,dr:.15,T:15,low:.6,n:3,c:'#7fd0ff',txt:'Cloud_Backup · ult · 45s. The team heals 60% of max life over 15s and takes 15% less damage.'},
-  bu_rot:{name:'Rot_Cloud',icon:'🤢',en:40,cd:18,kind:'zone',r:45,T:5,every:.5,dice:[1,4],slow:.2,range:160,n:2,c:'#8ae03a',txt:'Rot_Cloud · 40 energy · 18s. A stink cloud: 1d4 every 0.5s and slowed 20% within 45px for 5s.'},
+  bu_rot:{name:'Rot_Cloud',icon:'🤢',en:40,cd:18,kind:'zone',r:45,T:5,every:.5,dice:[1,6],slow:.2,range:160,n:2,c:'#8ae03a',txt:'Rot_Cloud · 40 energy · 18s. A stink cloud: 1d6 every 0.5s and slowed 20% within 45px for 5s.'},
   bu_bones:{name:'Bone_Armor',icon:'🦴',en:40,cd:22,kind:'buff',st:{ar:6},dr:.3,T:6,n:2,c:'#f2eee6',txt:'Bone_Armor · 40 energy · 22s. 30% less damage and +6 armor for 6s.'},
   bu_feast:{name:'Feast',icon:'🍖',en:40,cd:22,kind:'buff',heal:.15,st:{ls:8},T:6,low:.6,n:3,c:'#e8183a',txt:'Feast · 40 energy · 22s. He heals 15% of max life and gets +8% lifesteal for 6s.'},
-  bu_swing:{name:'Big_Swing',icon:'💪',en:50,cd:20,kind:'blast',r:35,dice:[4,6],stun:.8,range:50,n:2,c:'#ff6a3a',txt:'Big_Swing · 50 energy · 20s. A huge arm swing: 4d6 within 35px in front of him and a short stun.'},
+  bu_swing:{name:'Big_Swing',icon:'💪',en:50,cd:20,kind:'blast',r:35,dice:[3,12],stun:.8,range:50,n:2,c:'#ff6a3a',txt:'Big_Swing · 50 energy · 20s. A huge arm swing: 3d12 within 35px in front of him and a short stun.'},
   bu_buddies:{name:'Grave_Buddies',icon:'💀',en:50,cd:28,kind:'summon',T:12,every:.8,dice:[1,6],range:150,count:3,n:2,c:'#f2eee6',txt:'Grave_Buddies · 50 energy · 28s. Three skeleton pals climb out for 12s, 1d6 every 0.8s each.'},
-  bu_shots:{name:'Six_Shooter',icon:'🔫',en:45,cd:18,kind:'line',len:180,w:10,dice:[3,6],n:2,c:'#ffd23f',txt:'Six_Shooter · 45 energy · 18s. Six quick shots down his lane: 3d6 to every zombie in the next 180px.'},
-  bu_dia:{name:'Dia_de_los_Muertos',icon:'💀',ult:1,cd:45,kind:'summon',T:15,every:.5,dice:[2,6],range:200,count:5,n:3,c:'#ff8ad2',txt:'Dia_de_los_Muertos · ult · 45s. Five spirits dance with him for 15s, 2d6 every 0.5s each.'},
+  bu_shots:{name:'Six_Shooter',icon:'🔫',en:45,cd:18,kind:'line',len:180,w:10,dice:[3,12],n:2,c:'#ffd23f',txt:'Six_Shooter · 45 energy · 18s. Six quick shots down his lane: 3d12 to every zombie in the next 180px.'},
+  bu_dia:{name:'Dia_de_los_Muertos',icon:'💀',ult:1,cd:45,kind:'summon',T:15,every:.5,dice:[1,10],range:200,count:5,n:3,c:'#ff8ad2',txt:'Dia_de_los_Muertos · ult · 45s. Five spirits dance with him for 15s, 1d10 every 0.5s each.'},
   bu_undead:{name:'Truly_Undying',icon:'⚰️',ult:1,cd:45,kind:'buff',st:{dm:.4,ls:12},T:15,undying:1,n:3,c:'#8ae03a',txt:'Truly_Undying · ult · 45s. For 15s: +40% damage, 12% lifesteal, and he can\'t drop below 1 life.'}});
 Object.assign(ROBOT_SKILL,SK7);
 Object.assign(TREE7,{
@@ -1259,7 +1250,6 @@ function rollAimHeight(acc,rng){let r=rng()*100;for(const [p,lo,hi] of aimBands(
 //   70% within 0-4, 20% 5-8, 10% 9-14. Accuracy trims the wide bands the same way.
 function airBands(acc){const m=accTighten(acc);const p3=10*(1-m),p2=20*(1-m*.85);return [[100-p2-p3,0,4],[p2,5,8],[p3,9,14]];}
 function rollAirAim(acc,rng,centre){let r=rng()*100;for(const [p,lo,hi] of airBands(acc)){if(r<p)return centre+(rng()<.5?-1:1)*(lo+rng()*(hi-lo));r-=p;}return centre;}
-function rollLaneOffset(acc,rng){const m=accTighten(acc);const off2=10*(1-m),off1=30*(1-m),r=rng()*100;if(r<off2)return rng()<.5?-2:2;if(r<off2+off1)return rng()<.5?-1:1;return 0;}
 // hitboxes, ruler units: w = width, h = height above the feet
 const HITBOX={bat:{w:24,h:11},zombie:{w:16,h:46},werewolf:{w:24,h:29},bloater:{w:40,h:68},worm:{w:14,h:5}};   /* 0.12.413 (Kyle): werewolf 20% smaller, bats ~18% smaller */   // werewolf h is before his 0.77 draw scale (~28 tall walking)
 // 0.11: heroes have bodies too. Every non-boss unit has a hitbox about its own size (ruler units). Per-hero overrides go in HERO_HB.
@@ -1271,7 +1261,6 @@ function depthHalf(hb){return Math.max(1.5,hb.w*.12);}   // how much lane depth 
 //   its CHEST when far (40-tall target: close 5-125, medium 20-140, far 30-150). Shots bunch toward the bottom of the box.
 //   Width (top view, across the lanes): centred on the target, one target-width either side, bunched in the middle.
 //   A shot that misses keeps flying and hits whatever hitbox it passes through (friend of the target or not). pierce = extra bodies it can go through.
-const AIM_RANGE={close:40,far:170};   // px between shooter and target
 // ---- 0.12.2 Aim boxes (Kyle): every target has 3 stacked boxes, measured in ruler units above its feet (already at drawn size).
 //   A shot first rolls WHICH box it goes to (by the box %), then a random height inside that box.
 //   Accuracy: each 1 point slides 0.25% from TOP -> BOTTOM and 0.25% from BOTTOM -> MIDDLE (so 10 accuracy on a zombie:
@@ -1420,7 +1409,7 @@ const CHAR={
       // Wolf Out!!!: IF zombies are on screen (or an ally is hurt) THEN he calls his boys. Leif (4, red) and Leon (7, green) run in from the left
       //   yelling WOLF OUT!!! and howl. For 14s they can't be hurt or targeted. Leif tags zombies (35% slow for 3s, they take +15% damage for 4s);
       //   Leon, the heart warrior, sticks to whoever is hurt most and cheers: allies near him heal 2% a second. Then they run back off the left.
-      {id:'wolfout',name:'Wolf Out!!!',en:55,cd:25,dur:16,spd:35,   /* 0.12.833 (Kyle keeps the full 16s): Leif runs a bit slower between tags */tagSlow:.35,tagT:3,tagDice:[3,4],tagArmor:.25,tagArmorT:4,tagDmg:0,   /* 0.12.660 (Kyle): Leif's tag 3d4 (was 2d4); 0.12.662: knocks 20-30% of its armor off for 4s (2/3 as much on Alphas) */mark:.15,markT:7,heal:.02,r:30}   /* 0.12.833: a tagged zombie can't be tagged again for 10s (was 4s) */,
+      {id:'wolfout',name:'Wolf Out!!!',en:55,cd:25,dur:16,spd:35,   /* 0.12.833 (Kyle keeps the full 16s): Leif runs a bit slower between tags */tagSlow:.35,tagT:3,tagDice:[2,6],tagArmor:.25,tagArmorT:4,tagDmg:0,   /* 0.12.660 (Kyle): Leif's tag 3d4 (was 2d4); 0.12.662: knocks 20-30% of its armor off for 4s (2/3 as much on Alphas) */mark:.15,markT:7,heal:.02,r:30}   /* 0.12.833: a tagged zombie can't be tagged again for 10s (was 4s) */,
       // Everyone, Come Together: IF there's a fight THEN he fires a green flare that arcs onto a meetup spot 100-200 px from the left edge.
       //   A circle (about 300px across) holds for 7s (0.12.375; was 15s, then 9s) and pulls the team together. Every ally inside (max 3) gives everyone inside
       //   +15% cooldown speed, attack speed and reload speed: 15% / 30% / 45% (0.12.375, was 10/20/30). Cooldown 30s (was 32s).
@@ -1432,7 +1421,7 @@ const CHAR={
       // 0.12.596 (Kyle beatboxes; Vibe_Coding didn't feel like him) Drop_the_Beat: IF 2+ zombies are near him (or the team is in a fight) THEN he
       //   beatboxes for 6s while he keeps fighting. Every 0.5s a beat pulses out: zombies within 75 take 1d4 and build stagger, friends within 100
       //   swing and shoot 20% faster on the beat. Every 4th beat is a BASS DROP: 2d6, knocked back 12 and a big stagger hit.
-      {id:'beatbox',name:'Drop_the_Beat',en:45,cd:25,dur:6,every:1.1,r:75,ar:100,dice:[1,3],drop:4,dropDice:[2,3],   /* 0.12.660 (Kyle: too much damage for a support): pulses 1d3 (was 1d4); 0.12.661: bass drops 2d3 (was 2d6, then 2d4) */kb:12,spd:.2},
+      {id:'beatbox',name:'Drop_the_Beat',en:45,cd:25,dur:6,every:1.1,r:75,ar:100,dice:[1,2],drop:4,dropDice:[1,4],   /* 0.12.660 (Kyle: too much damage for a support): pulses 1d3 (was 1d4); 0.12.661: bass drops 2d3 (was 2d6, then 2d4) */kb:12,spd:.2},
       // 0.12.596 (Kyle) Vibe_Coding lives on as an ability-slot pick, simpler: he prompts Claude for 1.8s, blasts the zombies near him (2d6, 40% slow 2s), then
       //   40% Ship_It (team +25% attack speed 6s), 40% Debug (team heals 10%, slows and stuns shaken off), 20% it breaks: he's stuck fixing it for 1.5s.
       {id:'vibecode',name:'Vibe_Coding',en:45,cd:30,cast:1.8,r:60,ship:.25,shipT:6,heal:.1,bug:.2,stuck:1.5},
@@ -1452,10 +1441,10 @@ const CHAR={
       {id:'strapped',name:'Strapped',en:50,cd:7,dur:8,n:2,r:50,dmg:.2,spd:.25,rel:.3},
       // Hit_'Em_With_The_Chop: IF 3+ zombies are ahead OR a big one is THEN he shoulders a heat-sensor AR for 2.5s: full auto (about 7 a second, 1d6),
       //   every round locks onto the hottest target in range (the one with the most HP left), +20 accuracy. 45 energy, 16s.
-      {id:'thechop',name:"Hit_'Em_With_The_Chop",en:55,cd:11,dur:2.5,every:.1,dice:[1,6],flat:0,acc:20,range:260},
+      {id:'thechop',name:"Hit_'Em_With_The_Chop",en:55,cd:11,dur:2.5,every:.1,dice:[1,3],flat:0,acc:20,range:260},
       // Pistol_Play: IF a zombie gets right on him THEN he quick-draws a pistol and slide-dashes 200px backwards (from where he cast it) over 0.75s,
       //   firing 7 pistol rounds during the slide (1d4+2, -10 accuracy, +10% crit). 22 energy, 10s.   /* 0.12.493 (Kyle) rework */
-      {id:'pistolplay',name:'Pistol_Play',en:45,cd:4,shots:7,dur:.75,slide:200/3,dice:[1,4],flat:2,acc:-10,crit:.1,close:16},
+      {id:'pistolplay',name:'Pistol_Play',en:45,cd:4,shots:7,dur:.75,slide:200/3,dice:[1,4],flat:0,acc:-10,crit:.1,close:16},
       // 0.12.494 (Kyle) Robbery (passive, replaces First_Day_Out): every hit from his basic attack (Hatchet or Drako) or a bullet ability
       //   (No_Effort, the Chop, Pistol_Play) robs the target: a debuff that stacks to 5, lasts 18s and each new hit refreshes it and adds a stack.
       //   Each stack takes 3% of the target's armor and gives that same armor to him; it's a debuff and a buff in one, so when the stacks run out
@@ -1494,10 +1483,10 @@ const CHAR={
     abilities:[
       {id:'oath',name:'Blood_Oath',passive:1,heal:.03,under:.5,dmg:.15,regen:.2,regR:125/3},   /* 0.12.238: +0.20 HP/s per zombie within 125px */
       {id:'wall',name:'Shield_Wall',en:55,cd:16,dur:4,dr:.6,r:50},
-      {id:'charge',name:'Crimson_Charge',en:50,cd:10,min:25,max:90,dist:95,dice:[2,6],kb:40,spd:220},
-      {id:'kleap',name:'Leap_Strike',en:55,cd:11,min:30,max:110,dice:[3,6],flat:4,   /* 0.12.202 (Kyle): +4 damage, 13s (was 18s), used more often */splash:[1,6],stun:1,T:.6},
+      {id:'charge',name:'Crimson_Charge',en:50,cd:10,min:25,max:90,dist:95,dice:[2,12],kb:40,spd:220},
+      {id:'kleap',name:'Leap_Strike',en:55,cd:11,min:30,max:110,dice:[2,12],flat:0,   /* 0.12.202 (Kyle): +4 damage, 13s (was 18s), used more often */splash:[1,3],stun:1,T:.6},
       // 0.12.195 Shield_Bash: slams his shield into the zombie in front: 1d6 and a 1.5s stun (bosses 0.5s). It interrupts a Screamer's shriek and a Skeleton_Archer's draw. 23 energy, 8s.
-      {id:'bash',name:'Shield_Bash',en:45,cd:10,reach:20,dice:[1,6],stun:1.5}]},
+      {id:'bash',name:'Shield_Bash',en:45,cd:10,reach:20,dice:[2,8],stun:1.5}]},
   //   Piercing_Shot: IF 3+ zombies are lined up ahead in one lane THEN a heavy arrow goes through all of them (up to 5): 2d6 each. 35 energy, 10s.
   //   Tumble: IF a zombie gets right on her THEN she hops back about 45px and looses an arrow mid-air. 25 energy, 12s.
   //   Light_Feet (passive): +12% dodge and she moves quicker than most.
@@ -1537,7 +1526,7 @@ const CHAR={
     acc:14,walkPenalty:4,crit:.1,critMul:1.9,luck:15,xp:0,run:2,turn:.2,enMax:100,enRegen:5,
     abilities:[
       {id:'attend',name:'Perfect_Attendance',passive:1,hold:2,per:.03,max:.09},
-      {id:'iai',name:'Iaijutsu',en:45,cd:11.5,range:140,dice:[2,8],hold:.25,spd:200},   /* 0.12.236: a wave, 600px/s for ~420px, one blink to it */
+      {id:'iai',name:'Iaijutsu',en:45,cd:11.5,range:140,dice:[2,12],hold:.25,spd:200},   /* 0.12.236: a wave, 600px/s for ~420px, one blink to it */
       {id:'sake',name:'Sake_Break',en:50,cd:15,dur:10,share:6,vul:.15,   /* 0.12.240 (Kyle): 10s on himself, 10s cd; a share lasts 6s (10s to a friend in the banner) */spd:.25,dodge:.15,acc:10,hic:.15},
       {id:'errfix',name:'Error_Code_Fix',en:50,cd:26.5,heal:.2,r:150,stun:2,arm:6},
       {id:'host',name:'Dice-Boys_Banner',en:50,cd:25,dur:8,r:100,dmg:.15,crit:.07,regen:.5}   /* 0.12.243 (Kyle): +15% dmg (was 10%), +0.5 energy/s (was 1), +7% crit (was 5%); all live while you stand in it */]},
@@ -1547,8 +1536,8 @@ const CHAR={
     acc:16,walkPenalty:0,crit:.09,critMul:1.8,luck:16,xp:0,run:2,turn:.2,enMax:100,enRegen:5.5,   /* 0.12.221 (Kyle): no accuracy lost on the move with the nail gun */
     abilities:[
       {id:'loyal',name:'Loyal_to_a_Fault',passive:1,under:.3,share:.4,r:160,en:3},
-      {id:'toolbox',name:'Toolbox_Toss',en:50,cd:11.5,min:40,max:140,dice:[2,8],splash:[1,4],stun:1.2,throw:.6},
-      {id:'nails',name:'Nail_Strip',en:50,cd:11.5,range:100,dice:[1,4],bleed:[6,3],T:.7,field:5,slow:.3},   /* 0.12.211 (Kyle) */
+      {id:'toolbox',name:'Toolbox_Toss',en:50,cd:11.5,min:40,max:140,dice:[3,10],splash:[1,4],stun:1.2,throw:.6},
+      {id:'nails',name:'Nail_Strip',en:50,cd:11.5,range:100,dice:[1,6],bleed:[6,3],T:.7,field:5,slow:.3},   /* 0.12.211 (Kyle) */
       {id:'chutz',name:'Chutzpah',en:50,cd:21.5,r:116.7,   /* 0.12.413 (Kyle): 350px reach (was 300) */dur:3,dr:.3,per:.1,max:5},   /* 0.12.220 (Kyle) */
       {id:'friend',name:'Power_of_Friendship',en:55,cd:11,dur:6,dmg:.3,spd:.3,ally:.1,r:100}]},
   soldier:{name:'Soldier',role:'Rifle Butt + Machine_Gun',flatHp:0,stamina:11.5,hpPerStamina:7,armorPts:10,dodge:.05,kbRes:.4,
@@ -1557,12 +1546,12 @@ const CHAR={
     acc:17,walkPenalty:8,crit:.1,critMul:1.8,luck:16,xp:0,run:2,turn:.2,enMax:100,enRegen:4.6,
     abilities:[
       {id:'hardened',name:'Battle_Hardened',passive:1,under:.5,dr:.15,reload:.25},
-      {id:'frag',name:'Frag_Grenade',en:50,cd:17,min:40,max:130,r:30,dice:[4,6],stun:1.5,fuse:.5,fly:.6},
+      {id:'frag',name:'Frag_Grenade',en:50,cd:17,min:40,max:130,r:30,dice:[2,8],stun:1.5,fuse:.5,fly:.6},
       // 0.12.199 Smoke_Grenade: lobs a smoke canister (the pack's smoke cloud) 20-110 out: a 60-wide cloud for 6s. Zombies inside miss half their swings
       //   and move 25% slower; heroes inside are harder to hit. 40 energy, 16s.
       {id:'smokegren',name:'Smoke_Grenade',en:50,cd:14,min:0,max:100,r:30,dur:6.75,   /* 0.12.201 (Kyle): +0.75s */miss:.5,slow:.25,throw:.65,sprite:1,stealth:.3,rev:.25},   /* 0.12.199 (Kyle): up to 300 screen px; allies inside are unseen and revive 25% faster */
       // 0.12.199 Suppressing_Fire: plants and hoses one lane with his rifle (the pack's Shot_2 stance) for 1.6s: 10 rounds of 1d4, every zombie hit slowed 40% for 2s. 35 energy, 12s.
-      {id:'suppress',name:'Covering_Fire',en:50,cd:17,T:1.8,n:9,dice:[1,4],flat:1,acc:18,slow:.4,slowT:2,range:220},   /* 0.12.202 (Kyle): now shouldered and aimed (+18 accuracy), 9 rounds of 1d4+1, and he picks off the zombies closest to his friends in that lane first */
+      {id:'suppress',name:'Covering_Fire',en:50,cd:17,T:1.8,n:9,dice:[1,3],flat:0,acc:18,slow:.4,slowT:2,range:220},   /* 0.12.202 (Kyle): now shouldered and aimed (+18 accuracy), 9 rounds of 1d4+1, and he picks off the zombies closest to his friends in that lane first */
       // 0.12.200 Ammo_Drop: drops an ammo crate (his Recharge animation) for 8s. Allies within 30 reload 50% faster and their shots hit 15% harder;
       //   each ally who steps right onto it gets one free full magazine, once per crate. 35 energy, 20s.
       {id:'ammodrop',name:'Ammo_Drop',en:50,cd:10.5,dur:8,r:30,reload:.5,dmg:.15}]},
@@ -1580,14 +1569,14 @@ const CHAR={
       // Protect_the_Familia: IF an ally is under 55% with a zombie on them (or under 35%) within ~660px THEN rush to them, immune while rushing;
       //   on arrival we both get a shield worth 50% of my max HP for 5s. 0.12.93 (Kyle): Shield_Bash is baked in: he shoves the ally 75px toward
       //   the friend furthest left AND bashes the closest zombie 75px the other way for 2d4 (1s stun). 50 energy, 20s.
-      {id:'familia',name:'Protect_the_Familia',en:60,cd:24,range:220,spd:120,shield:.5,shieldT:5,push:25,under:.55,bashDice:[2,4],bashPush:25,bashStun:1},
+      {id:'familia',name:'Protect_the_Familia',en:60,cd:24,range:220,spd:120,shield:.5,shieldT:5,push:25,under:.55,bashDice:[2,10],bashPush:25,bashStun:1},
       // 0.12.93 No_Scope (replaces Shield_Bash): the gamer in him. A hip-fired Kar98 flick that punches through up to 3 zombies in a line
       //   for 3d6 each (+15% crit). IF 2+ zombies are lined up in front of me within 290px (or a big one) THEN no-scope it. 35 energy, 15s.
-      {id:'noscope',name:'No_Scope',en:50,cd:15,dice:[3,6],pierce:3,range:290,crit:.15},   // 0.12.94: toned down (was 4d6, 30 energy, 10s)
+      {id:'noscope',name:'No_Scope',en:50,cd:15,dice:[4,12],pierce:3,range:290,crit:.15},   // 0.12.94: toned down (was 4d6, 30 energy, 10s)
       // 0.12.454 (Kyle) Trawl_Line (replaces Trash_Talk; the id stays 'trash'): he drags a weighted net line across the lane in front of him.
       //   Every zombie it catches (up to 6) within 150px ahead takes 2d4 and is dragged into a tight bunch on his lane ~40px in front of him,
       //   slowed 20% for 2s: lined up for a No_Scope. IF 3+ zombies are ahead within reach (or 2 spread out) THEN trawl. 30 energy, 12s.
-      {id:'trash',name:'Trawl_Line',en:50,cd:20,len:150,max:6,dice:[2,4],flat:0,dmgMul:1,drag:1,slow:.2,stun:0,bleed:0},
+      {id:'trash',name:'Trawl_Line',en:50,cd:20,len:150,max:6,dice:[2,12],flat:0,dmgMul:1,drag:1,slow:.2,stun:0,bleed:0},
       // Wake_n_Bake (passive): HIGH = Trawl_Line back 25% sooner (0.12.454), +10% dodge, 10% less damage taken, +1 energy/s, +10% sword speed. Sober (not high for 10s+) =
       //   -6 accuracy, -10% move and attack speed, and he gets grumpy.
       {id:'baked',name:'Wake_n_Bake',passive:1,dodge:.2,dr:.2,en:1,   /* 0.12.151 (Kyle): +1 energy a second (was 2) */mspd:.2,slide:4,soberAfter:10,acc:-6,slow:.1}]},   // 0.12.79: high bonuses doubled + slides 4 toward slasher
@@ -1642,71 +1631,42 @@ const CHAR={
         hurl:{min:100,max:150,h:42,dur:.95,cast:.8,dmg:[[2,8],0],w1:15},lob:{dist:33,h:7,dur:.55,roll:16.7,rollSpd:26,settle:.5,cast:.4,early:[[1,8],0],live:[[2,12],0],   /* 0.12.796 (Kyle): dice by the ability formula (8s cooldown, medium blast, knockback; the armed bomb gets x1.5 for its setup time), no flat */liveBlast:{w0:30,w1:13.3},refund:2},
         place:{cast:2.4,off:1.7,dmg:[[6,4],2],w0:20,w1:8.3},kb:45,bleed:{chance:.5,dmg:12,dur:4},life:40}]},
 };
-/* 0.12.390 (Kyle): +1 damage on every hero's basic ranged and melee attack, +2 on the much slower ones (2s or more between attacks).
-   Stacks with gear/talent flat bonuses. */
-if(0)for(const k in CHAR){const C=CHAR[k],add=A_=>(A_.every||1)>=2&&!(k==='teeg'&&A_===C.ranged)?2:1;   /* Tee's pistol fires 3 bullets an attack, so +1 a bullet */if(C.ranged&&!C.ranged.keepFlat)C.ranged.flat=(C.ranged.flat||0)+add(C.ranged);if(C.melee)C.melee.flat=(C.melee.flat||0)+add(C.melee);}
 
-// ---- 0.12.580 Player Inspirations (Kyle): one inspiration per PLAYER instead of one per deck (there were 38 decks and growing).
-//   Each player gives a bigger bundle themed on how they play across all their decks. Two heroes in the same party can't share one.
-//   passives = INSP_PASSIVE ids, perks = PERKS ids, mod = stats, sl = personality slider nudges. Easy to retune here.
-const INSP={   /* from the Pod Rundown numbers: what each player's decks are best and worst at, compared with the whole pod.
-   0.12.592 (Kyle): every player gets the SAME amount: 3 named passives (from their own decks), 1 perk, +3/+2 core stats, 1 bonus, 1 chance effect, 1 signature trait */
- Kyle:{o:'Kyle',name:'The Mad Engine',why:'14 decks of big cheats, wheels, horror houses and gadgets: the pod\'s most mana and most cards drawn, a quick clock and plenty of control, but his decks fold the fastest when hit. His haunted houses spook whatever touches him, a dark omen lets the first blow pass through, he puts a bounty on the biggest thing out there, and every miss is luck banked for the big one',
-   passives:['haunt','bounty'],perks:['inevitable'],st:{INT:3,FOC:2},mod:{enMax:20},trait:{n:'Card Advantage',i:'🃏',d:'his abilities come back 8% faster',mod:{cdr:8}}},
- Cheez:{o:'Cheez',name:'Dragon\'s Hoard',why:'Dragons, vampires, thieves and Korvold: the pod\'s best reach by far and lots of threats, but few cards drawn and little control. He takes it from the air, drinks from what he bites, eats what he kills, pulls into his turtle shell when it goes bad, and his double luck finds the big hoard',
-   passives:['devour','vamp'],perks:['superlucky'],st:{DEX:3,LCK:2},mod:{rangedDmg:10},trait:{n:'On the Wing',i:'🪽',d:'8% faster on his feet',mod:{move:8}}},
- Leon:{o:'Leon',name:'Autobots, Roll Out',why:'Robots, elves, spiders and Zinnia\'s family: the most threats in the pod, steady and good at tying things down, but a slow clock and not much staying power. Webs things in place, guards whoever in the family is hurt worst, transforms when things get bad, and patches everyone up',
-   passives:['webs','transform'],perks:['medicine'],st:{FOC:3,LCK:2},mod:{acc:6},trait:{n:'Team Up',i:'🤝',d:'+5% damage for every other hero within 100px of him',teamup:.05}},
- Eddie:{o:'Eddie',name:'One Big Hero',why:'Voltron, extra combats, +1/+1 counters, Hulk and Final Fantasy: the pod\'s best staying power and very consistent, with few threats and little mana. One champion that keeps coming, grows with every kill, hits like a truck after a run-up and saves his pain up for a Limit Break',
-   passives:['onslaught','limit'],perks:['enlightened'],st:{STR:3,VIT:2},mod:{critMul:.25},trait:{n:'Heavy Hitter',i:'💫',d:'his hits build stagger 30% faster',stagMul:1.3}},
- Kenzie:{o:'Kenzie',name:'Choir of Gifts',why:'Angels, group hug and removal: the pod\'s most answers, staying power and control, with the least reach and mana. She keeps everyone alive and topped up, and now and then something just dies',
-   passives:['choir','deathtouch'],perks:['grouphug'],st:{VIT:3,FOC:2},mod:{armor:3},trait:{n:'Steady',i:'🪨',d:'25% harder to stagger',poiseMul:1.25}},
-};
-/* old saves stored a deck name: it now means that deck's player */
-const DECK_OWNER={'The Grim Throne':'Kyle','Felothar':'Kyle','Modular Beatdown':'Kyle','A Vile Smashing':'Kyle','Truly Fantastic':'Kyle','Dice Boys Casino':'Kyle','Tame Depala':'Kyle',"Life Swappin' Bounty Poppin'":'Kyle','The Last of Us':'Kyle','House on Haunted Hill':'Kyle','Mothman Cometh!':'Kyle','Ominous Weather':'Kyle','Build a Scare':'Kyle',"Thunder's Decree":'Kyle','Kykar, Zada & Feather':'Cheez','Double Dragons':'Cheez','Turtle Power':'Cheez','Korvold Eats Everything':'Cheez','Armed Robbery':'Cheez','Blood Suckers':'Cheez','Mechanized Mayhem':'Cheez','Family Matters':'Leon','Thranduil':'Leon','Primary Directive 2.0':'Leon','Cosmic Spider':'Leon','Vivi':'Eddie','Bruce Banner':'Eddie','Cloud':'Eddie','Kasla, the Broken Halo':'Eddie','Master Splinter':'Eddie','Miles Morales':'Eddie','Narset, Enlightened Master':'Eddie',"Trostani's Choir":'Kenzie','Gitrog & Gates':'Kenzie',"Bumbleflower's Gifts":'Kenzie','Let Chaos Reign':'Kyle'};
-/* what each old deck gave, so a hero moved off a taken player lands on the closest one left */
-const DECK_FX={'The Grim Throne':['haggler','inevitable'],'Felothar':['herbalist'],'Modular Beatdown':['resourceful'],'A Vile Smashing':['pickpocket'],'Truly Fantastic':['mountain'],'Dice Boys Casino':['bankroll','superlucky'],'Tame Depala':[],"Life Swappin' Bounty Poppin'":['bounty'],'The Last of Us':['scavenger'],'House on Haunted Hill':['haunt'],'Mothman Cometh!':['omen'],'Ominous Weather':['raincatch'],'Build a Scare':['medicine'],"Thunder's Decree":['onslaught'],'Kykar, Zada & Feather':[],'Double Dragons':['superlucky'],'Turtle Power':['shell'],'Korvold Eats Everything':['devour','looter'],'Armed Robbery':['pickpocket'],'Blood Suckers':['inevitable'],'Mechanized Mayhem':['scavenger'],'Family Matters':['bodyguard','medicine'],'Thranduil':['herbalist'],'Primary Directive 2.0':['resourceful'],'Cosmic Spider':['webs','sapper'],'Vivi':[],'Bruce Banner':['onslaught'],'Cloud':[],'Kasla, the Broken Halo':['haggler'],'Master Splinter':['forager'],'Miles Morales':['growth'],'Narset, Enlightened Master':[],"Trostani's Choir":['choir'],'Gitrog & Gates':['deathtouch'],"Bumbleflower's Gifts":['gifts'],'Let Chaos Reign':['onslaught','superlucky']};
-function inspPref(x){const own=inspK(x);const fx=DECK_FX[x]||[];const ps=Object.keys(INSP);const score=p=>(p===own?100:0)+fx.filter(f=>(INSP[p].passives||[]).includes(f)||(INSP[p].perks||[]).includes(f)).length*10;return ps.slice().sort((a,b)=>score(b)-score(a)||Math.random()-.5);}
-/* 0.12.586 (Kyle): saves from before Player Inspirations: give every party hero a player of his own, the closest to what he had, or a random free one */
-function inspFix(slot,team){if(!slot||!slot.heroes)return;const taken=new Set();for(const k of team){const H=slot.heroes[k];if(!H)continue;const was=H.insp;const pick=was?inspPref(was).find(p=>!taken.has(p)):Object.keys(INSP).filter(p=>!taken.has(p)).sort(()=>Math.random()-.5)[0];H.insp=pick||null;if(pick)taken.add(pick);}}
-const inspK=x=>!x?null:INSP[x]?x:(DECK_OWNER[x]||null);
-const inspE=x=>null;   /* 0.12.804 (Kyle): Player Inspirations are phased out completely. Every hero gets +3/+2 starting stats in their two best stats instead, and the team role bonuses went up. (Old data kept so old saves load.) */
-const PLAYER_ICON={Kyle:'🎩',Cheez:'🧀',Leon:'🪼',Eddie:'♠',Kenzie:'🌿'};
 // what each character is like in a fight (shown when you hover them on the party screen)
 // one line per ability for the party-screen hover boxes
 const ABIL_DESC={
-  spiderbot:'Spider_Bot · 45 energy · 6.5s. Brood_Bot builds a spider-bot in its back bay and launches it. Spider-bots skitter at the nearest zombie and bite it for 1d4 every 0.9s. Each one has 14 HP and an 18s battery; when it\'s destroyed or runs flat it blows up for 1d6 on everything within 66px. Up to 3 at once. (Handler makes them hit harder and take less.)',
-  detonate:'Chain_Detonation · 50 energy · 15s. Every spider-bot lights up red, rushes the nearest zombie and blows up: 2d6 to everything within 84px and a 0.6s stun.',
+  spiderbot:'Spider_Bot · 45 energy · 6.5s. Brood_Bot builds a spider-bot in its back bay and launches it. Spider-bots skitter at the nearest zombie and bite it for 1d3 every 0.9s. Each one has 14 HP and an 18s battery; when it\'s destroyed or runs flat it blows up for 1d6 on everything within 66px. Up to 3 at once. (Handler makes them hit harder and take less.)',
+  detonate:'Chain_Detonation · 50 energy · 15s. Every spider-bot lights up red, rushes the nearest zombie and blows up: 3d10 to everything within 84px and a 0.6s stun.',
   botclock:'Overclock · 45 energy · 21.5s. Pushes the brood past the limits for 6s: spider-bots move and bite 50% faster and take 30% less damage, and Brood_Bot itself attacks 20% faster.',
   wireweb:'Wire_Web · 45 energy · 14.5s. Fires a net of steel wire at the thickest crowd within 480px: every zombie within 90px of it is slowed 40% for 3s.',
   scrapper:'Scrap_Recycler (passive) · whenever one of its spider-bots is destroyed or blows up, Brood_Bot salvages the scrap: it repairs 4% of its max HP and gets 6 energy. (Repairs work on machines; healing doesn\'t.)',
-  fanhammer:'Fan_The_Hammer · 25 energy · 2 charges, one comes back every 10.5s. Bub fans the hammer: up to 7 rounds from his magazine over 1.5s, sprayed in a cone at the zombies in front of him. Every round is a normal pistol shot (2d3, legs get maimed) (bats in the air too), each 1d6+2.',
-  gravebite:'Grave_Bite · 45 energy · 11s. Grabs a zombie up to 120px away and drags it in to his mouth over 0.5s (it can\'t act while he hauls it), then takes a bite out of it before the half second is up: 2d8, and he heals 40% of the damage (that\'s eating, not healing, so it works on the undead).',
+  fanhammer:'Fan_The_Hammer · 25 energy · 2 charges, one comes back every 10.5s. Bub fans the hammer: up to 7 rounds from his magazine over 1.5s, sprayed in a cone at the zombies in front of him. Every round is a normal pistol shot (2d3, legs get maimed) (bats in the air too), each 1d6.',
+  gravebite:'Grave_Bite · 45 energy · 11s. Grabs a zombie up to 120px away and drags it in to his mouth over 0.5s (it can\'t act while he hauls it), then takes a bite out of it before the half second is up: 3d12, and he heals 40% of the damage (that\'s eating, not healing, so it works on the undead).',
   ofrenda:'Ode_To_Joy · 50 energy · 22s. Sets down his old tape player blasting Beethoven, the way Dr. Logan taught him. For 8s everyone within 165px heals 2% of their max HP a second and gets 4 energy a second. (Bub is undead: the healing does nothing for him, but he gets the energy.)',
   undying:'Undying_Appetite (passive) · the dead don\'t stay down, and they\'re always hungry. When Bub kills a zombie, 35% of the time its body stays down; when it goes quiet and he\'s hurt, he shambles over, kneels and eats it for 2s, healing 12% of his max HP (bodies rot away after 10s). And once a stage, a hit that would put him down leaves him standing at 30% HP instead.',
-  sugarskull:'Bucket_Of_Scraps · 45 energy · 18s. Lobs Dr. Logan\'s reward bucket 120-300px onto the thickest bunch of zombies (3+, or 2 with a big one). It splatters meat everywhere: 2d6 to everything within 60px, and every regular zombie caught is distracted (backs off after the scraps for 1.5s) and marked to take 12% more damage from everyone for 5s.',
+  sugarskull:'Bucket_Of_Scraps · 45 energy · 18s. Lobs Dr. Logan\'s reward bucket 120-300px onto the thickest bunch of zombies (3+, or 2 with a big one). It splatters meat everywhere: 3d10 to everything within 60px, and every regular zombie caught is distracted (backs off after the scraps for 1.5s) and marked to take 12% more damage from everyone for 5s.',
   drako:'Drako (basic attack) · a 3-round burst every 1.9s, 1d6+1 a round · 10 bursts a mag · 2.6s reload. Up close he swings a hatchet (1d8).',
   noeffort:'No_Effort · 60 energy · 15s. When zombies fill 2+ lanes he blinks to the top lane and sweeps down, firing two real rounds down every lane, 0.05s apart (10 a pass; each is his basic-attack damage +1, +1% crit, +20% crit damage, -5 accuracy, pierces 1, and rolls its own hit). Only a crit sends him sweeping back for another pass (up to 5).',
-  wolfout:'Wolf Out!!! · 55 energy · 90s. His boys run in from the left yelling WOLF OUT!!! and howl. For 16s they can\'t be hurt or targeted: Leif (4, red) tags zombies (3d4, a 35% slow for 3s, 20-30% of its armor knocked off (two-thirds as much on Alphas, a third on bosses) and +15% damage taken for 7s; each zombie can be tagged once every 7s) and Leon (7, green, the heart warrior) sticks to whoever is hurt most, healing allies near him 2% a second. Then they run home.',
+  wolfout:'Wolf Out!!! · 55 energy · 90s. His boys run in from the left yelling WOLF OUT!!! and howl. For 16s they can\'t be hurt or targeted: Leif (4, red) tags zombies (2d6, a 35% slow for 3s, 20-30% of its armor knocked off (two-thirds as much on Alphas, a third on bosses) and +15% damage taken for 7s; each zombie can be tagged once every 7s) and Leon (7, green, the heart warrior) sticks to whoever is hurt most, healing allies near him 2% a second. Then they run home.',
   together:'Everyone, Come Together · 50 energy · 45.5s. He fires a green flare that arcs onto a meetup spot 500px from the left edge. For 7s the circle pulls the team together; every ally inside, him included (max 3), gives everyone inside +12% cooldown speed, attack speed and reload speed (12% / 24% / 36%). Anyone NOT in the circle moves 50% faster (to get there).',
   orderup:'Family_Meal · 50 energy · 36s. When the team is hurting (2+ allies under 70% or one under 45%) he sets up a camp stove where he stands. For 10s it serves a hot plate every 1.5s to the most hurt ally within 180px: +5% max HP and +6 energy.',
   vibecode:'Vibe_Coding · 45 energy · 30s. He prompts Claude for 1.8s, blasts the zombies within 60 (2d6 and a 40% slow for 2s), then: 40% Ship_It (team +25% attack speed for 6s), 40% Debug (team heals 10% of their life, slows and stuns shaken off), 20% it breaks and he\'s stuck fixing it for 1.5s.',
-  beatbox:'Drop_the_Beat · 45 energy · 30s. He beatboxes for 6s and keeps fighting. Every 0.5s a beat pulses out: zombies within 75 take 1d3 and build stagger, and friends within 100 swing and shoot 20% faster on the beat. Every 4th beat is a BASS DROP: 2d3, knocked back 12 and a big stagger hit.',
+  beatbox:'Drop_the_Beat · 45 energy · 30s. He beatboxes for 6s and keeps fighting. Every 0.5s a beat pulses out: zombies within 75 take 1d2 and build stagger, and friends within 100 swing and shoot 20% faster on the beat. Every 4th beat is a BASS DROP: 1d4, knocked back 12 and a big stagger hit.',
   heartdad:'Heart_Warrior_Dad (passive) · when an ally within 180px drops under 35%, he goes full dad for 6s: +30% damage, +20% move speed, +15% attack speed, +4 armor, and that ally takes 25% less damage for 4s. 22.5s internal cooldown.',
   strapped:'Strapped · 50 energy · 20s. When ranged allies are near him and zombies are in range, he passes out extra iron: he and up to 2 nearby shooters get +20% ranged damage, +25% attack speed and 30% faster reloads for 8s.',
-  thechop:'Hit_\'Em_With_The_Chop · 40 energy · 16s. When 3+ zombies are ahead or a big one shows up, he shoulders a heat-sensor AR: 2.5s of full auto (about 7 rounds a second, 1d6 each, +20 accuracy), every round locking onto whatever has the most HP left.',
-  pistolplay:'Pistol_Play · 45 energy · 10s. When a zombie gets right on him, he quick-draws a pistol and slide-dashes 200px backwards from where he cast it, over 0.75s. During the slide he fires 7 pistol rounds (1d4+2, -10 accuracy, +10% crit).',
+  thechop:'Hit_\'Em_With_The_Chop · 40 energy · 16s. When 3+ zombies are ahead or a big one shows up, he shoulders a heat-sensor AR: 2.5s of full auto (about 7 rounds a second, 1d3 each, +20 accuracy), every round locking onto whatever has the most HP left.',
+  pistolplay:'Pistol_Play · 45 energy · 10s. When a zombie gets right on him, he quick-draws a pistol and slide-dashes 200px backwards from where he cast it, over 0.75s. During the slide he fires 7 pistol rounds (1d4, -10 accuracy, +10% crit).',
   robbery:'Robbery (passive) · every hit from his basic attack (Hatchet or Drako) or a bullet ability (No_Effort, Hit_\'Em_With_The_Chop, Pistol_Play) robs the target: a stacking debuff (up to 5 stacks, 18s, each hit refreshes it and adds a stack). Each stack takes 6% of the target\'s armor, and he keeps half of it (3% a stack) as armor of his own. When the debuff ends or the target dies, he gives it back. He can rob up to 3 targets at once.',
   autopistol:'Automatic_Pistol (basic attack) · 1d4 a round · 20-round mag · 3.25s reload. TAP: aimed single shots (+15 accuracy, about 2 a second). UNLOAD: full auto, about 12 a second (-6 accuracy), on big targets, on anything mauling a hurt ally, and now and then for fun. No melee: up close he keeps shooting.',
   snare:'Snare_Arrow · 26 energy · 12s. Pins one zombie in place for 2.5s (1d4) and slows anything right beside it 30% for 2s. Goes for fast ones (Screamers, werewolves) and anything closing on a hurt ally.',
   hmark:'Hunters_Mark · 21 energy · 15s. Marks one zombie for 6s: everyone hits it 25% harder.',
   static:'Static_Shield · 36 energy · 14s. Wraps an ally (or himself) within 180px in static for 6s: a shield worth 20% of their max HP, and anything that hits them is zapped for 1d4.',
   overcharge:'Overcharge · 26 energy · 12s. His next 3 sparks hit 50% harder and each jumps to a second zombie close by for half.',
-  bash:'Shield_Bash · 45 energy · 8s. Slams his shield into the zombie in front: 1d6 and a 1.5s stun (bosses 0.5s). Interrupts a Screamer\'s shriek or a Skeleton_Archer\'s draw.',
+  bash:'Shield_Bash · 45 energy · 8s. Slams his shield into the zombie in front: 2d8 and a 1.5s stun (bosses 0.5s). Interrupts a Screamer\'s shriek or a Skeleton_Archer\'s draw.',
   oath:'Blood_Oath (passive) · every kill heals him 3% of his max HP, below half HP he hits 15% harder, and he regenerates 0.20 HP a second for every zombie within 125px of him.',
   wall:'Shield_Wall · 55 energy · 16s. When 3+ zombies are on him, or 2+ are mauling an ally under 45% near him, he plants his shield for 4s: 60% less damage, no knockback, and every zombie within 150px is taunted onto him.',
-  charge:'Crimson_Charge · 50 energy · 12s. When 3+ zombies are lined up in one lane 75-270px ahead, he charges through the line (up to 285px): 2d6 to each and a big shove.',
-  kleap:'Leap_Strike · 55 energy · 13s. Leaps 90-330px onto a zombie mauling a hurt ally, a Nemesis or boss, or into a pack of 3+: 3d6+4 and a 1s stun to it, 1d6 to anything beside it.',
+  charge:'Crimson_Charge · 50 energy · 12s. When 3+ zombies are lined up in one lane 75-270px ahead, he charges through the line (up to 285px): 2d12 to each and a big shove.',
+  kleap:'Leap_Strike · 55 energy · 13s. Leaps 90-330px onto a zombie mauling a hurt ally, a Nemesis or boss, or into a pack of 3+: 2d12 and a 1s stun to it, 1d3 to anything beside it.',
   lightfeet:'Light_Feet (passive) · +12% dodge, and she moves quicker than most heroes.',
   pierce:'Piercing_Shot · 36 energy · 10s. When 3+ zombies are lined up ahead of her in one lane, she looses a heavy arrow that goes through all of them (up to 5): 2d6 each.',
   tumble:'Tumble · 26 energy · 12s. When a zombie gets right on her, she hops back about 135px and looses an arrow while she\'s in the air.',
@@ -1715,16 +1675,16 @@ const ABIL_DESC={
   thunder:'Thunderclap · 47 energy · 16s. When 3+ zombies are bunched 90-480px out, he charges for 0.9s and calls lightning down on them: 3d6 in a 180px-wide blast and a 1s stun (bosses 0.4s).',
   ammodrop:'Ammo_Drop · 50 energy · 17s. Drops an ammo crate for 8s: allies within 90px reload 50% faster and their shots hit 15% harder, and each ally who steps onto it gets one free full magazine (once per crate). Shooters nearby go grab it when they\'re low.',
   smokegren:'Smoke_Grenade · 50 energy · 14s. Lobs smoke up to 300px out, first choice onto a downed ally: a 180px cloud for 6.75s. Allies inside are unseen and revive 25% faster, getting up with +15% HP. Zombies inside miss half their swings and move 25% slower.',
-  suppress:'Covering_Fire · 50 energy · 15s. Shoulders the gun and fires 9 aimed rounds (1d4+1, +18 accuracy) down one lane over 1.8s, picking off the zombies closest to his friends first. Every zombie hit is slowed 40% for 2s. Used when a lane fills up or something fast is coming.',
-  frag:'Frag_Grenade · 50 energy · 20s. Lobs it 120-390px onto 3+ bunched zombies (or 2 with a big one). After a 0.5s tick: 4d6 in a 90px blast (60% at the edge) and a 1.5s stun. Never where an ally would be caught.',
+  suppress:'Covering_Fire · 50 energy · 15s. Shoulders the gun and fires 9 aimed rounds (1d3, +18 accuracy) down one lane over 1.8s, picking off the zombies closest to his friends first. Every zombie hit is slowed 40% for 2s. Used when a lane fills up or something fast is coming.',
+  frag:'Frag_Grenade · 50 energy · 20s. Lobs it 120-390px onto 3+ bunched zombies (or 2 with a big one). After a 0.5s tick: 2d8 in a 90px blast (60% at the edge) and a 1.5s stun. Never where an ally would be caught.',
   attend:'Perfect_Attendance (passive) · never misses game night: once a stage, a hit that would drop him leaves him at 25% life and untouchable for 3s, and everyone within 300px of him hits 15% harder for 6s. Each stage cleared with nobody going down: +2% team damage next stage (max +6%).',
-  iai:'Iaijutsu · 45 energy · 12s. Half damage, half movement. A quick draw-slash throws a cyan wave down his lane (fast, about 420px): 2d8 to everything it passes, the first a guaranteed crit. While it\'s out he can reactivate ONCE to blink to wherever the wave is. Used on 2+ lined up or a Screamer, archer or Nemesis; when he\'s hurt and mobbed he throws it backward and rides it out. He blinks to finish a priority target, save a friend in trouble at the wave, escape a mob, or take free ground.',
+  iai:'Iaijutsu · 45 energy · 12s. Half damage, half movement. A quick draw-slash throws a cyan wave down his lane (fast, about 420px): 2d12 to everything it passes, the first a guaranteed crit. While it\'s out he can reactivate ONCE to blink to wherever the wave is. Used on 2+ lined up or a Screamer, archer or Nemesis; when he\'s hurt and mobbed he throws it backward and rides it out. He blinks to finish a priority target, save a friend in trouble at the wave, escape a mob, or take free ground.',
   sake:'Sake_Break · 50 energy · 13.5s. A swig of neon sake: 10s of Drunken_Style: +25% attack speed and +15% dodge, but he takes 15% more damage (sloppy drunk guard) and hiccups now and then. Used with 3+ zombies close or a big one near. SHARE: once per swig he can pass the bottle to a friend within 150px: they get half the effect for 6s, and his remaining cooldown is halved and 20 energy comes back. Share with a friend standing in his Dice-Boys_Banner and it\'s even better: they get the FULL effect for the full 10s, and 75% of his remaining cooldown is wiped and 30 energy comes back.',
   errfix:'Error_Code_Fix · 50 energy · 26.5s. Casino tech mode. REBOOT a friend under 50% (or bleeding, slowed, stunned) within 450px: heal 20% of their max HP and clear it. No one to fix: OVERRIDE a Fireman or Nemesis within 540px: 2s stun and half armor for 6s.',
   host:'Dice-Boys_Banner · 50 energy · 33.5s. "Game night at my place!" Plants a waving neon DICE BOYS banner for 8s. Anyone standing within 300px of it hits 15% harder and gets +0.5 energy a second. While all three heroes are in it at once, everyone yells DICE BOYS! and gets +7% crit for as long as all three stay in. Friends know it\'s a good spot: they head over when they can, and the third one really wants to get there when the other two already are.',
   loyal:'Loyal_to_a_Fault (passive) · a friend within 480px under 30% HP: 40% of every hit they take lands on Edward instead, and every hit he takes for them gives him +3 energy (works two jobs, never runs out of gas).',
-  toolbox:'Toolbox_Toss · 50 energy · 13.5s. Heaves his toolbox 120-420px at the biggest threat (a Nemesis, boss or Fireman, whichever zombie has hurt his friends most, or the one on the most-hurt friend): 2d8 and a 1.2s stun, 1d4 to anything beside it.',
-  nails:'Nail_Strip · 50 energy · 13s. Dumps a whole strip of nails down one lane: every zombie in it up to 300px out takes 1d4 and bleeds, and the nails stay on the ground for 5s, slowing anything walking over them by 30%. Used on a lane with 3+ zombies coming, or a fast one.',
+  toolbox:'Toolbox_Toss · 50 energy · 13.5s. Heaves his toolbox 120-420px at the biggest threat (a Nemesis, boss or Fireman, whichever zombie has hurt his friends most, or the one on the most-hurt friend): 3d10 and a 1.2s stun, 1d4 to anything beside it.',
+  nails:'Nail_Strip · 50 energy · 13s. Dumps a whole strip of nails down one lane: every zombie in it up to 300px out takes 1d6 and bleeds, and the nails stay on the ground for 5s, slowing anything walking over them by 30%. Used on a lane with 3+ zombies coming, or a fast one.',
   chutz:'Chutzpah · 50 energy · 21.5s. He struts out and dares them: every zombie within 350px comes for him for 3s. Meanwhile he takes 30% less damage, and every hit he soaks adds +10% to his next nail or Toolbox_Toss (max +50%). Used when zombies are on his friends, or a friend under 40% is getting mauled.',
   friend:'Power_of_Friendship · 55 energy · 29.5s. He powers up, anime style, when: 2+ friends are under 60%, one is under 35%, 4+ zombies are on the team, a friend is down, a boss or Nemesis is within 600px, he\'s under 40% with 2+ on him, Chutzpah is pulling 3+ onto him, all three Dice Boys are in the banner, or a friend was just helped up: 6s of +30% damage and attack speed, and friends within 300px hit 10% harder.',
   hardened:'Battle_Hardened (passive) · below half HP: 15% less damage taken, 25% faster reloads. Every 15s he stashes a spare mag (max 2); a reload with one takes 3.5s instead of 7s.',
@@ -1736,17 +1696,17 @@ const ABIL_DESC={
   build:'Build · 45 energy · he sets down a FOUNDATION and anyone close can build it up (10% a second each, more with Builders on the team). WATCHTOWERS: single towers, up to 3 at once on one shared 13s cooldown. MEDICAL (allies near it heal 1% a second), AMMO (+15% ranged attack speed near it) or SPOTTER (+6 accuracy near it); whoever climbs up gets +25% range, and ground zombies can\'t reach them. A tower takes 4 zombie hits and stands 36s. HESCO cell: blocks its lane for zombies only (allies walk past) and stands 17s. A battery NOISE MAKER on top draws nearby zombies into its lane to chew on it.',
   repair:'Overclock · 45 energy · 16.5s. He cranks everything he\'s built for 6s: his turrets and MG nests fire 50% faster, everyone standing near one of his buildings gets +25% attack speed, and the HESCO noise makers blare twice as far. (Fixing things is now every Builder\'s hidden TINKER: when it\'s quiet they patch up hurt buildings and the Warhound by hand.)',
   attach:'Attach_Turret · 35 energy · 3 charges (one back every 11s). 2s to bolt a turret onto his tower (2 per floor, each only covers its own side, gets the floor\'s range bonus) or onto a wrecked car, the Warhound or the Brood_Bot (one each; it rides on its back for 30s, or until the robot goes down). Every turret fires a quick, wild 5-round burst every 2s, 1d3 a bullet. All turret damage is his.',
-  satchel:'Satchel_Charge · 50 energy · 16.5s. Tosses a satchel of explosives that never goes off on its own; he sets it off when it\'s worth it. The biggest blast in the game: 6d4 at the centre, falling off outward, and a huge shove.',
+  satchel:'Satchel_Charge · 50 energy · 16.5s. Tosses a satchel of explosives that never goes off on its own; he sets it off when it\'s worth it. The biggest blast in the game: 3d10 at the centre, falling off outward, and a huge shove.',
   plating:'Field_Plating (passive) · stay next to an ally for 3s and he straps a plate kit on them: +25% armor and +15% knockback resistance until they take 3 hits. When it\'s calm he walks over to allies who don\'t have one yet (he backs off if it gets hot).',
   syphon:'Life_Tether · 40 energy · 8s. A beam of life between him and someone for 3s. On a zombie it is purple: every half second it rips out 5% of its max HP (0.6% on bosses and Alphas) and he heals half of it. On a friend under 60% (while he is above 50%) it is green: he pours 4% of his max life a second into them and they heal 1.5x what he gives; it also cleans off bleeds and poison and stops if he drops under 35%. Magic.',
   profane:'Profane_Restoration · his own life · 18s · 4s. The opposite of Syphon_Life: a sickly green-and-gold beam from his chest into an ally up to 330px away. He bleeds 4% of his max life a second into the ally, who heals 1.5x that. While the beam holds they take 15% less damage and attack 20% faster, and the first pulse washes off bleed and poison. He stops at 30% life.',
-  tentacle:'Spawn_Tentacle · {LIFE:.1:15} life · 16s. Raises a tentacle anywhere within 400px, right in the middle of the biggest pack. It can\'t move, lashes 1d8+2 out to its reach, heals off what it hits, and withers 5% a second.',
+  tentacle:'Spawn_Tentacle · {LIFE:.1:15} life · 16s. Raises a tentacle anywhere within 400px, right in the middle of the biggest pack. It can\'t move, lashes 1d10 out to its reach, heals off what it hits, and withers 5% a second.',
   cthulhu:'Call_of_Cthulhu · {LIFE:.15:10} life · 29s. His tentacles burst back up 200px in front of him and a wave of terror rolls out: 2s of fear and 25% slower. For 10s every tentacle is 25% bigger and lashes 25% faster, and Spawn_Tentacle comes back twice as fast.',
   harvest:'Ritual_Harvest (passive) · built into his dagger: every dagger kill takes 1.5s off Spawn_Tentacle\'s cooldown.',
   bind:'Grave_Bind (passive) · when Odessa kills a normal zombie, she binds its spirit: it rises as a Hexbound thrall on her side, tied to her by a green spirit thread. Up to 2 at once, 30s each. Thralls claw for 2d3 every 1.2s (her magic damage bonus is included) and can\'t stray more than 180px from her: the thread drags them back.',command:'Command (her ranged slot) · every 5s. She gives her thralls an order: attack the closest zombie, or hunt the biggest threat (an Alpha or a promoted zombie). They hold it until the target dies or leaves her reach, and every order gives them a burst of +75% move speed that drains away over 2s.',candles:'Candle_Circle · 40 energy · 22s · 10s. She sets a ring of hex candles on the ground (165px wide). Everyone inside feels it: friends attack 8% faster, zombies are 15% slower, and her thralls most of all: +35% damage, attack speed and move speed.',rhystic:'Rhystic_Slash · 40 energy · 10s. A heavy slash that sends a hex wave 270px forward: 2d6+2 to every zombie in its path. A zombie with no poison gets a poison stack; a zombie that is already poisoned has every stack turned into Vile Poison. Vile Poison never wears off: each tick, every stack drains 5% of its max life (3% on Alphas and promoted zombies) and gives whoever put it on 1 energy (at most +3 energy a second from Vile Poison). A Vile zombie that dies inside her Candle_Circle bounces a poison stack to every zombie within 100px. Each hit also leaves a hex mark for 4s: a marked zombie that dies gives her 5 energy.',pact:'Ritual_Pact (passive) · 25% of his max life · 20s. When a zombie dies within 500px of him, he can pay 25% of his max life (only if he stays above 40%) and a Demonic_Eye bursts out of the corpse: a bat-winged eyeball that flies up where bats fly and hunts for 15s, burning the nearest zombie with a purple eye-beam every 1.25s for 1d8+2 damage (it hits bats too). Nothing can hit it.',
   clone:'Shadow_Clone · 50 energy · 22s. A see-through copy of him steps out for 5s and runs at a different zombie (one bothering an ally first). It swings for 40% damage and pulls the zombies it hits. While it\'s near him it soaks 35% of the blows aimed at him.',
   momentum:'Momentum · Passive. Every sword hit within 5s of the last one gives +6% attack speed, stacking up to +30%. Stop swinging for 5s and it resets.',
-  pin:'Pinning_Shot · 50 energy · 7.5s. An arrow that nails the biggest threat to the ground for 2.5s and marks it for 6s: marked enemies take 25% more damage from everyone.',
+  pin:'Pinning_Shot · 50 energy · 7.5s. An arrow (2d8) that nails the biggest threat to the ground for 2.5s and marks it for 6s: marked enemies take 25% more damage from everyone.',
   wind:'Wind_Reading · Passive. He reads the wind: shots at anything more than about 450px away get +15 accuracy and +0.5x crit damage.',
   resurge:'Verdant_Resurgence · Passive · 25s cooldown. When an ally would die, vines catch them: they stay up, can\'t be hurt for 2s and heal 30% of their max HP.',
   nano:'Nano-Tech_Repair_Bots (passive) · the moment he drops under 40%, a repair swarm deploys on its own: 5% of his max life back every second for 5s and 20% less damage taken, and he keeps moving and shooting the whole time. 40s internal cooldown.',
@@ -1760,12 +1720,12 @@ const ABIL_DESC={
   aerial:'Aerial_Assault (ultimate) · no energy · 45s. He flies up for 20s: ground zombies can\'t touch him, his lazer reaches 50% further, and Arc_Surge and Missile_Barrage come back twice as fast.',
   overdrive:'Maximum_Overdrive (ultimate) · no energy · 40s. For 15s he redlines: up to +100% attack and move speed, +50% cooldown speed and +5 energy a second, holding strong for 10s and then fading fast over the last 5s. When it ends he is stunned for 5s.',
   directive:'Primary_Directive · one skill, two choices, one shared cooldown. TACTICAL_RETREAT (25 energy, 53.5s): when he drops under 30% he jetpacks in a big arc back to the rear; a blue shield caps every hit at 5 in the air and he fires about 3 missiles on the way. CARPET_BOMB (45 energy, 40s): jetpacks FORWARD 350 to 600px (never a short hop) over the horde and drops 6 missiles onto whatever is under him (same shield). Either one lands with a GROUND SMASH: 2d6 to everything within 135px, knocked hard away from him. Using either puts both on cooldown. He bombs on 4+ zombies (or a boss) ahead while over 45%, and saves it to bail out when he\'s low.',
-  missiles:'Missile_Barrage · 60 energy · 55s. The pod on his back pops open and lobs 2 missiles high over the fight onto a group, spread wide; each one 2d4 in a small blast.',
+  missiles:'Missile_Barrage · 60 energy · 55s. The pod on his back pops open and lobs 2 missiles high over the fight onto a group, spread wide; each one 2d10 in a small blast.',
   smoke:'Smoke_Screen · 50 energy · 21.5s. Lobs smoke between a hurt ally and the zombies on them: a 180px cloud for 6s. Zombies inside move 30% slower and miss half their attacks. Allies inside dodge 25% of hits and are STEALTHED (zombies lose track of them) until 5s after they step out or attack.',
   toke:'Toke_Break · 25 energy · 26.5s · 2s. He sparks up a big one and keeps walking but does nothing else while he smokes; then he\'s HIGH for 30s (see Wake_n_Bake) and feels 6% better.',
-  familia:'Protect_the_Familia · 60 energy · 24s (starts after the dash). When a friend within 660px drops under 55% with a zombie near (or under 35%), he dashes in front of them, untouchable and setting off nothing. Both get a shield worth 50% of his max HP for 5s and the friend is shoved 75px back. A zombie right beside him is bashed: 2d4, a 1s stun, sent flying into its friends (1d4 each).',
-  noscope:'No_Scope · 50 energy · 16.5s. The gamer in him: a hip-fired Kar98 flick that punches through up to 3 zombies in a line for 3d6 each, with +15% crit. Used when 2+ zombies line up in front of him, on one big one, or right after a Kar98 shot to finish off a lone zombie it would likely kill.',
-  trash:'Trawl_Line · 50 energy · 13s. He drags a weighted net line across the lane in front of him: up to 6 zombies within 150px ahead take 2d4 and get dragged into a tight bunch on his lane about 40px in front of him, slowed 20% for 2s. All lined up for a No_Scope: casting it instantly takes 10s off No_Scope\'s cooldown, and when the haul lands he fires No_Scope right away if it\'s off cooldown. He uses it when 3+ zombies are ahead of him, or 2 that are spread out. While HIGH it comes back 25% sooner.',
+  familia:'Protect_the_Familia · 60 energy · 24s (starts after the dash). When a friend within 660px drops under 55% with a zombie near (or under 35%), he dashes in front of them, untouchable and setting off nothing. Both get a shield worth 50% of his max HP for 5s and the friend is shoved 75px back. A zombie right beside him is bashed: 2d10, a 1s stun, sent flying into its friends (1d4 each).',
+  noscope:'No_Scope · 50 energy · 16.5s. The gamer in him: a hip-fired Kar98 flick that punches through up to 3 zombies in a line for 4d12 each, with +15% crit. Used when 2+ zombies line up in front of him, on one big one, or right after a Kar98 shot to finish off a lone zombie it would likely kill.',
+  trash:'Trawl_Line · 50 energy · 13s. He drags a weighted net line across the lane in front of him: up to 6 zombies within 150px ahead take 2d12 and get dragged into a tight bunch on his lane about 40px in front of him, slowed 20% for 2s. All lined up for a No_Scope: casting it instantly takes 10s off No_Scope\'s cooldown, and when the haul lands he fires No_Scope right away if it\'s off cooldown. He uses it when 3+ zombies are ahead of him, or 2 that are spread out. While HIGH it comes back 25% sooner.',
   baked:'Wake_n_Bake · Passive. While HIGH: Trawl_Line comes back 25% sooner, +20% dodge, 20% less damage taken, +1 energy a second, +20% sword speed, and he leans 4 toward Slasher. Sober for 10s+: -6 accuracy and 10% slower moving and attacking. Sword & Board (built in): 20% to BLOCK a hit outright with the shield.',
   aimed:'Aimed Shot · 75 energy · 12s · 3s aim with a laser sight. Always a headshot for rifle damage + 75% of his Dexterity, +5% crit, 2.5x crit damage, pierces. If the shot kills, what\'s left of its cooldown is halved.',
   trip:'Proximity_Bomb · 55 energy · 8s. Goes off when a zombie comes within 40px in its lane (20px a lane up or down). OVERHAND: thrown 300-450px, blows on impact for 2d8. UNDERHAND: rolls 150px ahead and arms in a moment for 2d12 and a wider blast (1d8 if tripped early). A bomb left behind off screen halves the rest of the cooldown.',
@@ -1776,16 +1736,16 @@ const ABIL_DESC={
   shout:'War Cry · 45 energy · 8.5s. Every ally within 600px gets +25% damage and attack speed for 7s.',
   rain:'Arrow_Rain · 55 energy · 10s. 16 arrows rain down on the thickest group of enemies (1d6 each).',
   rapid:'One Nocked, Two in Hand · 55 energy · 5.5s. She rapid-fires 3 arrows within 1 second, each at the same or a different target (-5 accuracy). These can\'t crit, but any crit she lands at any time halves what\'s left of this cooldown.',
-  blowgun:'Blow_Gun · 50 energy · 4.5s. A dart that hits for 1d4 on its own plus poison (1 stack guaranteed, 75% for a 2nd, 50% for a 3rd) on the living. Undead are immune to the poison, but hitting one halves what\'s left of the cooldown.',
+  blowgun:'Blow_Gun · 50 energy · 4.5s. A dart that hits for 1d8 on its own plus poison (1 stack guaranteed, 75% for a 2nd, 50% for a 3rd) on the living. Undead are immune to the poison, but hitting one halves what\'s left of the cooldown.',
   poultice:'Poultice · 45 energy · 18s. When he\'s under 60% health he slaps a herbal poultice on: heals himself 4% of max HP every second for 6s.',
-  whirl:'Whirl_Wind · 55 energy · 15.5s. Spins with his axe for up to 5.75s at half speed, trailing a wide slashing wave: each full spin (one a second) hits everything within about 89px for 1d4 and makes it bleed (10 over 3s). He can break it off early to escape, but usually spins it out.',
-  chop:'Ground_Chop · 50 energy · 10s. A huge overhead chop into the ground: a shockwave 120px ahead for 2d6 that shoves and stuns for 0.8s.',
-  leap:'Hatchet_Leap · 55 energy · 18s. Leaps onto an enemy up to 180px away and slams down for 1d10 to everything around the landing, cracking the ground. Everything hit is stunned: 1.2s right under him, down to 0.4s at the edge.',
+  whirl:'Whirl_Wind · 55 energy · 15.5s. Spins with his axe for up to 5.75s at half speed, trailing a wide slashing wave: each full spin (one a second) hits everything within about 89px for 1d6 and makes it bleed (10 over 3s). He can break it off early to escape, but usually spins it out.',
+  chop:'Ground_Chop · 50 energy · 10s. A huge overhead chop into the ground: a shockwave 120px ahead for 2d10 that shoves and stuns for 0.8s.',
+  leap:'Hatchet_Leap · 55 energy · 18s. Leaps onto an enemy up to 180px away and slams down for 3d10 to everything around the landing, cracking the ground. Everything hit is stunned: 1.2s right under him, down to 0.4s at the edge.',
   rage:'Timber_Rage · 50 energy · 24s. Under half health: +30% damage, +20% attack speed, 25% less damage taken and 5% lifesteal for 6s.',
   rhythm:'Feller\'s_Rhythm (passive) · every 3rd attack in a row counts axe swings and bow shots alike (each within 5s of the last). If the 3rd is an axe swing it\'s a FELLING BLOW: +75% damage, a huge knockback and a 0.4s stagger. TIMBER! If it\'s an arrow it\'s a BLAZING ARROW: a big flaming arrow, +35% damage, that pierces up to 4 zombies in a line and sets each one burning.',
   mend:'Mend · 40 energy · 5s. Instantly heals the most-hurt ally for 10% of their max HP.',
   bloom:'Rejuvenating Bloom · 50 energy · 14s. Wraps an ally in a healing vine heart: 4% of max HP every second for 8s.',
-  thorns:'Thorn Wave · 55 energy · 16s. A wave of earth thorns erupts along the ground 400px down her lane: 2d6 to everything it bursts under, plus bleed (12 over 4s) and a 50% chance of a poison stack (undead are immune).',
+  thorns:'Thorn Wave · 55 energy · 16s. A wave of earth thorns erupts along the ground 400px down her lane: 3d10 to everything it bursts under, plus bleed (12 over 4s) and a 50% chance of a poison stack (undead are immune).',
   cyclone:'Cyclone · 55 energy · 20.5s. A slow tornado forms well ahead of her (about 450px out) and wanders there for 5s, slowly pulling nearby enemies toward it and dealing small steady damage (1d5 every 0.5s) to everything inside.'};
 const BEHAVIOR={
   broodbot:'⚙ MACHINE: healing, potions and healing magic do nothing for it; it gets repaired instead (its own scrap, and the Builders\' Tinker). A cheerful yellow robot on tank treads with a bay full of spider-bots on its back. Rolls along behind the front line, builds spider-bots and sends them skittering into the zombies, snares crowds in wire and blows its whole brood up when the swarm gets thick.',
@@ -1813,32 +1773,6 @@ const BEHAVIOR={
   joel:'Fast, restless pair. Always on the move: they hop lanes looking for better fights and change plans constantly. They lean into close fights, pile onto whatever their allies are hitting, and pick off the small ones. They burn energy as soon as they have it (lots of Power Attacks), shoot on the run (sloppy), forgive quickly and love to taunt after a kill.',
   mathas:'Patient sniper. Stays far back in its own lane, moves slowly and sticks to its plan. Watches the enemies, not its allies, and looks after itself first. Hunts the biggest enemy on screen on its own, plants its feet for clean shots and saves energy for a big burst. Never forgets who hit it. All business.',
 };
-const INSP_LABEL={acc:['Accuracy',''],crit:['Crit chance','%'],critMul:['Crit damage','x'],dodge:['Dodge','%'],armor:['Armor',' pts'],stamina:['Stamina',''],luck:['Luck',''],xp:['XP gain','%'],
-  kbRes:['Knockback resistance','%'],enMax:['Max energy',''],enRegen:['Energy regen','/s'],lifesteal:['Life steal','%'],move:['Move speed','%'],meleeDmg:['Melee damage','%'],rangedDmg:['Ranged damage','%'],
-  meleeSpd:['Melee speed','%'],rangedSpd:['Ranged speed','%'],kb:['Melee knockback',''],cdr:['Cooldown reduction','%']};
-const INSP_HELP={cdr:'Every ability comes back that much faster (cooldown reduction tops out at 50%).',acc:'How often you land hits. Shots: at 25 accuracy standing zombies take 5% head, 15% body, 10% legs and the rest fly over (bats only 10% connect); every 2 points over 25 slides 1% of shots toward a better box (head best, then body), under 25 the other way. Everything else (melee, magic, pets, summons) misses on its own: melee, physical abilities and pets 28%, magic and blasts 35%; Focus lands 0.5% more per 3 points over 6.',
-  crit:'Higher chance for any hit to be a critical hit.',critMul:'Critical hits deal more damage.',dodge:'Chance for an enemy hit to miss him completely.',
-  armor:'Takes less damage from every hit (each point = 2% less, up to 20 points).',stamina:'More max health (each Stamina = 5 HP).',luck:'Luck helps almost everything you find: more gear drops and better rarity, extra gold, supplies, search finds and herbs, safer trails and doors, fewer alarms, spotting traps, and defusing them (+0.4% a point over 15).',
-  xp:'Levels up faster.',kbRes:'Gets shoved around less by heavy hits.',enMax:'Can store more energy for abilities.',enRegen:'Energy refills faster, so abilities come back sooner.',
-  lifesteal:'Heals for part of the damage he deals.',move:'Walks and runs faster.',meleeDmg:'Melee hits deal more damage.',rangedDmg:'Ranged hits deal more damage.',
-  meleeSpd:'Swings his melee weapon more often.',rangedSpd:'Shoots and reloads faster.',kb:'Melee hits shove enemies back further.'};
-function stashText(S){return Object.entries(S).map(([k,v])=>`+${v} ${{gold:'gold',parts:'spare parts',food:'food',water:'water'}[k]}`).join(', ');}
-/* 0.12.632 (Kyle): inspirations trimmed and short: 2 passives, 1 perk, 1 signature, one stat line */
-const INSP_SHORT={haunt:'hits on him can spook the attacker away',bounty:'marks the biggest enemy (+25% damage taken); Alpha kills pay +5 gold',omen:'every 12s, one hit passes through him',
-  devour:'kills heal him 3% and give 4 energy',vamp:'heals 4% of the damage he deals',shell:'under 40% HP he shells up: 70% less damage for 3s',
-  webs:'15% of his hits web the target (60% slower, 2s)',transform:'under 50% HP he transforms: tougher and faster for 4s',bodyguard:'guards the most hurt ally, taking 30% of their hits',
-  onslaught:'after moving 1s, his next hit deals double',limit:'every 100 damage taken charges a triple-damage hit',growth:'+1% damage per kill, up to +15%',
-  choir:'every 6s, she and nearby allies heal 2%',deathtouch:'5% of her hits kill a normal zombie outright',gifts:'every 15s, the lowest-energy ally gets +15 energy'};
-const PERK_SHORT={inevitable:'every miss banks Luck and crit; his next crit cashes it in',superlucky:'his Luck counts double',medicine:'his heals are 30% stronger',enlightened:'abilities cost 15% less energy',grouphug:'heals she gives heal her for a quarter too'};
-function inspHelp(name){const I=inspE(name);if(!I)return [];const out=[];
-  for(const p of I.passives||[])if(INSP_PASSIVE[p])out.push('✦ '+INSP_PASSIVE[p][0]+': '+(INSP_SHORT[p]||INSP_PASSIVE[p][1]));
-  for(const p of I.perks||[])if(PERKS[p]){const P=PERKS[p];out.push(P[0]+' '+P[1]+': '+(PERK_SHORT[p]||P[2]));}
-  if(I.trait)out.push(`${I.trait.i} ${I.trait.n}: ${I.trait.d}`);
-  const sl=Object.entries(I.st||{}).map(([k,v])=>`+${v} ${k}`);for(const [k,v] of Object.entries(I.mod||{})){const [l,u]=INSP_LABEL[k]||[k,''];sl.push(`${v>0?'+':''}${v}${u} ${l.toLowerCase()}`);}
-  if(sl.length)out.push('📈 '+sl.join(' · '));
-  for(const p of I.procs||[])out.push(`💥 ${p.ch}% chance ${GEAR_TRIG[p.t]||p.t}: ${GEAR_EFF[p.e]||p.e}`);
-  for(const [k,v] of Object.entries(I.sl||{})){const S=SLIDERS.find(s=>s[0]===k);if(!S)continue;const side=v>0?S[2]:S[1];out.push(`${side} +${Math.abs(v)}`);}
-  return out;}
 // 0.12.27 (Kyle): more decks give one unique passive instead of a small stat; fewer give two things at once
 const INSP_PASSIVE={
   vamp:['Blood Sucker','his hits drink: he heals 4% of the damage he deals (Blood Suckers).'],
@@ -1866,30 +1800,9 @@ const INSP_PASSIVE={
  growth:['+1/+1 Counters','every kill puts a counter on him: +1% damage per counter, up to +15%. Counters clear at the start of each stage.'],
  mountain:['The Mountain','nothing moves him: +50% knockback resistance (up to 95%), so heavy hits, boss slams and blasts barely shove him, and boss hits deal 10% less to him.'],
 };
-/* 0.12.56 (Kyle): perks are a second, smaller bonus a deck can carry; each one shows up on 2 decks for now */
-const PERKS={
-  enlightened:['🧘','Enlightened','his abilities cost 15% less energy (Narset).'],
-  grouphug:['🫂','Group Hug','whenever she heals a friend she heals herself for a quarter of it too (Trostani).'],
- sapper:['🧨','Sapper','spots enemy mines far more easily and defuses them with better odds (+12%; everyone starts at 35%, up to 75% with everything stacked; a failure sets it off). Slow and Steady, Techy, Steady nerves, Optimal and Luck all help. Plants bombs and mines faster (-0.8s), and his own Trip Bomb (Flannel_Man) hits 25% harder. A defused mine is kept as a one-time item 75% of the time (40% for non-Sappers) and planted in front of zombies coming down his lane; otherwise it comes apart into spare parts.'],
- medicine:['🌿','Medicine Man','every heal he gives lands 30% stronger: healing spells, medkits, herbs, healing over time and his abilities\' heals. Allies he helps up come back with 35% HP instead of 25%.'],
- inevitable:['⏳','Inevitable','every time something he tries fails (a shot that hits nothing, an attack that\'s dodged, an empty search, a fumbled defuse) he gains +2 Luck and +1% crit chance, stacking up to 10 times. The next critical hit he lands cashes it all in and the stacks start over. Resets each stage.'],
- looter:['🎒','Lucky Looter','nothing goes to waste: food AND water drops from the enemies he kills both come about 50% more often (roughly one of each per 12 of his kills instead of one per 18).'],
- superlucky:['🍀','Super Lucky','everything his Luck does, it does twice as well: his Luck counts double for finds when searching, rare drops, defusing and planting, and anything else Luck touches (Inevitable stacks included).'],
-};
-function deckSkills(name){const I=inspE(name);if(!I)return [];const out=[];for(const p of I.passives||[])if(INSP_PASSIVE[p])out.push(['✦',INSP_PASSIVE[p][0],'Inspiration passive: '+INSP_PASSIVE[p][1]]);for(const p of I.perks||[])if(PERKS[p])out.push([PERKS[p][0],PERKS[p][1],'Inspiration perk: '+PERKS[p][2]]);return out;}
-const ipSet=u=>{const I=u&&inspE(u.insp);const r=(I&&I.passives||[]).slice();if(u&&u.quirk&&!r.includes(u.quirk))r.push(u.quirk);   /* 0.12.588 Quirk module */if(u&&u.key==='flannel'&&!r.includes('scavenger')&&(((u.base&&u.base.char)||CHAR.flannel).abilities||[]).some(a=>a.id==='elite'))r.push('scavenger');return r;};   /* 0.12.68: Elite_Survivors = Scavenger built in */
+const ipSet=u=>{const r=[];if(u&&u.quirk)r.push(u.quirk);   /* 0.12.588 Quirk module */if(u&&u.key==='flannel'&&!r.includes('scavenger')&&(((u.base&&u.base.char)||CHAR.flannel).abilities||[]).some(a=>a.id==='elite'))r.push('scavenger');return r;};   /* 0.12.68: Elite_Survivors = Scavenger built in */
 const hasIP=(u,p)=>ipSet(u).includes(p);
 const insP=u=>{const r=ipSet(u);return r.includes('scavenger')?'scavenger':r.includes('herbalist')?'herbalist':r[0];};   /* 0.12.580: the passive that decides what he searches */
-function inspText(name){const I=inspE(name);if(!I)return '';const out=[];for(const p of I.passives||[])if(INSP_PASSIVE[p])out.push('✦ '+INSP_PASSIVE[p][0]);
-  for(const p of I.perks||[])if(PERKS[p])out.push(PERKS[p][0]+' '+PERKS[p][1]);
-  for(const [k,v] of Object.entries(I.st||{}))out.push(`+${v} ${(typeof STAT_NAME6!=="undefined"&&STAT_NAME6[k])||k}`);
-  for(const p of I.procs||[])out.push(`💥 ${p.ch}% ${GEAR_TRIG[p.t]||p.t}: ${(GEAR_EFF[p.e]||p.e).split(' (')[0]}`);
-  if(I.trait)out.push(I.trait.i+' '+I.trait.n);
-  for(const [k,v] of Object.entries(I.mod||{})){const [l,u]=INSP_LABEL[k]||[k,''];out.push(`${v>0?'+':''}${v}${u} ${l}`);}
-  for(const [k,v] of Object.entries(I.sl||{})){const S=SLIDERS.find(s=>s[0]===k);if(S)out.push(`${v>0?S[2]:S[1]} +${Math.abs(v)}`);}
-  if(I.stash)out.push('🎒 Starts with '+stashText(I.stash));
-  return out.join(', ');}
-const inspTitle=x=>{const I=inspE(x);return I?(PLAYER_ICON[I.o]||'')+' '+I.o+': '+I.name:'';};
 // ---- 0.12.5 Flannel_Man's companion: about 1/3 of every stat of his that applies (health, armor, dodge, knockback resistance,
 //   damage, accuracy, crit chance, knockback). Speed, timing, range and energy stay the same so she keeps up and can use her brick.
 // 0.12.6 Tide_Warrior: a quick, sturdy sword fighter (Claude's starting numbers until Kyle fills his sheet). He swings a
@@ -1946,10 +1859,10 @@ CHAR.archer={name:'Yumi_Archer',role:'Bow Strike + Longbow',flatHp:0,stamina:14.
     //   range (about 70px wide, 2 lanes up and down). Each arrow hits what it lands on for 1d6 (+flat) and sticks in the ground.
     //   40 energy, 18s cooldown.
     {id:'rain',name:'Arrow_Rain',en:55,cd:15.5,cast:.35,count:16,over:1.4,fall:.35,spread:36,lanes:12,dice:[1,6],range:280,hitR:5},
-    {id:'blowgun',name:'Blow_Gun',en:50,cd:6.5,anim:.7,releaseAt:.42,dice:[1,3],extra:[.75,.5],range:220,base:[1,4]},   // 0.12.63 (Kyle): +1d4 hit damage on top of the poison; hitting a poison-immune target halves its remaining cooldown
+    {id:'blowgun',name:'Blow_Gun',en:50,cd:6.5,anim:.7,releaseAt:.42,dice:[1,8],extra:[.75,.5],range:220,base:[1,8]},   // 0.12.63 (Kyle): +1d4 hit damage on top of the poison; hitting a poison-immune target halves its remaining cooldown
     // 0.12.20 Pinning_Shot (root + mark, new): an arrow that nails the target to the ground for 2.5s and MARKS it for 6s: marked enemies
     //   take 25% more damage from everyone. IF the biggest (or fastest) enemy in range isn't marked yet. 25 energy, 12s.
-    {id:'pin',name:'Pinning_Shot',en:50,cd:12.5,root:2.5,mark:6,amp:.25,range:280,anim:.5,releaseAt:.3,dice:[1,8]},
+    {id:'pin',name:'Pinning_Shot',en:50,cd:12.5,root:2.5,mark:6,amp:.25,range:280,anim:.5,releaseAt:.3,dice:[2,8]},
     // 0.12.20 Wind_Reading (passive, new): shots at anything more than 150px (450 screen px) away get +15 accuracy and +0.5x crit damage.
     {id:'wind',name:'Wind_Reading',passive:1,far:150,acc:15,critMul:.5}]};
 // 0.12.9 Druid (Claude's starting numbers): a staff-wielding nature caster. Small nature bolts at range, a staff poke up close,
@@ -1962,8 +1875,8 @@ CHAR.falconer={name:'Falconer',role:'Crossbow + Falcon',flatHp:0,stamina:10,hpPe
   abilities:[{id:'talon',name:'Talon_the_Falcon',passive:1,dice:[2,4],dexLo:.35,dexHi:.5,cd:20,ch:.1,win:3,acc:8,killExt:0,   /* 0.12.736 (Kyle): he hovers overhead (+8 accuracy); a basic attack has a 10% chance to send him on a 3s swoop strike (a lucky strike skips the cooldown) (the 3s starts at the first hit), or Talon_Dive sends him right away; 12s cooldown after the strike ends */   /* 0.12.652 (Kyle): a real cooldown between dives (was 3.2s); Talon can't be hurt (no HP / respawn) */range:170,mark:.12,markT:4,bleed:4},   // his falcon: flies with him, dives a zombie every few seconds (marks it and makes it bleed); can be clawed down, comes back 18s later
     {id:'dive',name:'Talon_Dive',en:50,cd:14,n:3,dice:[2,5],dexLo:.35,dexHi:.5,stun:.5,range:200},   // Talon dives 3 zombies in a row, harder, each one stunned
     {id:'pbolt',name:'Piercing_Bolt',en:50,cd:14,dice:[3,3],range:260,pierce:3,kb:10,ram:0},
-    {id:'netbolt',name:'Net_Bolt',en:45,cd:23.5,r:36,root:1.6,dice:[1,6],range:240},   // 0.12.630 module pick: a weighted net that pins a pack in place
-    {id:'twinbolt',name:'Twin_Bolts',en:45,cd:14.5,dice:[2,5],range:260,n:2},   // module pick: two bolts at two different zombies
+    {id:'netbolt',name:'Net_Bolt',en:45,cd:23.5,r:36,root:1.6,dice:[2,10],range:240},   // 0.12.630 module pick: a weighted net that pins a pack in place
+    {id:'twinbolt',name:'Twin_Bolts',en:45,cd:14.5,dice:[2,8],range:260,n:2},   // module pick: two bolts at two different zombies
     {id:'hood',name:'Hooded_Strike',passive:1,slow:.25},   // module pick: Talon's dives also slow
     {id:'keen',name:'Keen_Eye',passive:1,amp:.15,pass:0}]};   // module pick: he hits marked zombies harder   // a heavy bolt down his lane that goes through everything in its path
 const GAMB_K=.27;   /* 0.12.628 balance: the Gambler's area blasts hit many zombies at once, so each hit is trimmed */
@@ -1973,12 +1886,12 @@ CHAR.gambler={name:'The_Gambler',role:'Lucky Coins + Slot Machine',flatHp:0,stam
   melee:{dice:[1,6],flat:1,every:.3,reach:20,kb:12,hitAt:.3},
   ranged:{dice:[1,8],flat:1,every:.4,range:225,clip:0,reload:0,pellets:1,anim:.5,releaseAt:.3},
   acc:18,walkPenalty:6,crit:.08,critMul:1.9,luck:24,xp:0,run:2,turn:.22,enMax:100,enRegen:4.8,
-  abilities:[{id:'slots',name:'One-Armed_Bandit',en:50,cd:16,r:68,dice:[2,6],range:210,freeSpin:0},   // pulls a slot machine out of his coat and tosses it at a pack; the reels decide the payout
-    {id:'coinflip',name:'Double_or_Nothing',en:45,cd:16,r:52,dice:[3,8],mul:2.2,range:230,heads:.5,ride:0},   // a giant coin flip: heads slams the pack for big magic damage, tails does nothing
+  abilities:[{id:'slots',name:'One-Armed_Bandit',en:50,cd:16,r:68,dice:[2,12],range:210,freeSpin:0},   // pulls a slot machine out of his coat and tosses it at a pack; the reels decide the payout
+    {id:'coinflip',name:'Double_or_Nothing',en:45,cd:16,r:52,dice:[1,10],mul:2.2,range:230,heads:.5,ride:0},   // a giant coin flip: heads slams the pack for big magic damage, tails does nothing
     {id:'streak',name:'Lucky_Streak',passive:1,max:5,dmg:.06,nudge:.006},   // every win stacks his magic damage; a bust or tails resets it
     {id:'ldice',name:'Loaded_Dice',en:45,cd:12,r:40,range:200,pip:1.6},
-    {id:'wheel',name:'Wheel_of_Fortune',en:50,cd:11.5,dur:6,r:70,dice:[2,6],green:.06},   // 0.12.630 module pick: spins a roulette wheel over his head: red buffs the team, black blasts around him, green does both
-    {id:'cards',name:'Fifty-Two_Pickup',en:45,cd:4,n:6,dice:[1,6],range:170},   // module pick: flings a fan of magic cards at up to 6 zombies
+    {id:'wheel',name:'Wheel_of_Fortune',en:50,cd:11.5,dur:6,r:70,dice:[1,6],green:.06},   // 0.12.630 module pick: spins a roulette wheel over his head: red buffs the team, black blasts around him, green does both
+    {id:'cards',name:'Fifty-Two_Pickup',en:45,cd:4,n:6,dice:[1,4],range:170},   // module pick: flings a fan of magic cards at up to 6 zombies
     {id:'houseedge',name:'House_Edge',passive:1,ch:.3,en:6,heal:0}]};   // module pick: while he's on a streak, his kills can pay back energy   // an ability-slot pick: two big dice that explode for their pips; doubles explode twice
 /* 0.12.616 (Kyle) the PAINTER: a summoner who paints allies to fight for her (free sprite sheet; her hurt and falling death are built from her idle) */
 CHAR.painter={name:'The_Painter',role:'Paintbrush + Paint Flick',flatHp:0,stamina:8,hpPerStamina:7,armorPts:4,dodge:.06,kbRes:.25,
@@ -1988,9 +1901,9 @@ CHAR.painter={name:'The_Painter',role:'Paintbrush + Paint Flick',flatHp:0,stamin
   abilities:[{id:'paintally',name:'Living_Portrait',en:50,cd:15,dur:9,mirror:.15,slow:.3,opus:0},
     {id:'snappy',name:'Sketch_Snappy!',en:50,cd:25,heal:.4,hp:10,   /* 0.12.652 (Kyle): less tanky (was 35) */dice:[2,6],flat:2,every:1.25,reach:26,slow:.4},   // 0.12.617 (Kyle): paints Snappy, a three-headed snapping plant that bites, slows and soaks hits until it wilts   // paints a rainbow copy of a teammate that fights for 9s at 50% of their swing; it drips into a sticky puddle when it's done
     {id:'splash',name:'Color_Splash',en:45,cd:8,dice:[2,6],r:63,slow:.25,slowT:2},   // a sweeping brush stroke: a wave of paint in front of her (magic) that slows
-    {id:'partillery',name:'Paint_Artillery',en:55,cd:18.5,r:55,dice:[2,4],slow:.2,drops:4,range:230},   // 0.12.620 (Kyle) an ability-slot pick: lobs a big paint block high in the air; it splats over a wide area and its droplets become paint slimes
+    {id:'partillery',name:'Paint_Artillery',en:55,cd:18.5,r:55,dice:[1,6],slow:.2,drops:4,range:230},   // 0.12.620 (Kyle) an ability-slot pick: lobs a big paint block high in the air; it splats over a wide area and its droplets become paint slimes
     {id:'muse',name:'Muse',passive:1,ch:.15,icd:.6,dmg:[1,2],cap:6,heal:0,   /* 0.12.867 (Kyle): a Blobby reaching Snappy! heals 1 + 1 per 5% paint left (heal = talent extra) */buff:.03,bper:.003,stk:10,buffT:5,spd:20,str:100,drain:.5,give:[10,20],ext:.1,extCap:6},
-    {id:'still',name:'Still_Life',en:50,cd:16,r:50,stun:1.3,dice:[1,4],range:210},   // 0.12.630 module pick: paints a frame around a pack that freezes it
+    {id:'still',name:'Still_Life',en:50,cd:16,r:50,stun:1.3,dice:[2,8],range:210},   // 0.12.630 module pick: paints a frame around a pack that freezes it
     {id:'wetcanvas',name:'Wet_Canvas',passive:1,slow:.15,slowT:2,drip:0}]};   // module pick: her paint flicks leave zombies sticky   // 0.12.619 (Kyle): her hits can fling off a droplet that becomes a little paint slime; it inches to her nearest paint summon and merges in: heals it a little and pumps it up (+15% damage and attack speed for 5s)
 
 
@@ -2006,7 +1919,7 @@ CHAR.druid={name:'Druid',role:'Staff + Nature Bolts',flatHp:0,stamina:6,hpPerSta
     {id:'bloom',name:'Rejuvenating Bloom',en:50,cd:14,pct:.04,tick:1,dur:8,under:.9},   /* 0.12.38 (Kyle): 5%/s -> 4%/s, 12s -> 14s */
     // Thorn Wave (Kyle): a wave of earth thorns erupts along the ground down her lane, one after another for 200px over 1.2s.
     //   Every enemy a thorn bursts under takes 2d6 (+flat) and bleeds (12 over 4s). 35 energy, 14s cooldown.
-    {id:'thorns',name:'Thorn Wave',en:55,cd:5.5,dice:[2,6],dist:133,dur:.8,poisonCh:.5,step:12,depth:6,bleed:{dmg:12,dur:4},cast:.55},
+    {id:'thorns',name:'Thorn Wave',en:55,cd:5.5,dice:[3,10],dist:133,dur:.8,poisonCh:.5,step:12,depth:6,bleed:{dmg:12,dur:4},cast:.55},
     // Cyclone (Kyle): a tornado that lasts 5s, wandering around sporadically in front of her. It slowly pulls nearby enemies
     //   (within 40px) toward it and deals small, steady damage to everything inside it (1d3 +flat every 0.5s). 40 energy, 18s cooldown.
     // 0.12.20 Verdant_Resurgence (passive, new): once per stage, when an ally would die, vines catch them instead: they stay up at 1 HP,
@@ -2022,12 +1935,12 @@ CHAR.lumberjack={name:'Lumber_Jack',role:'Axe + Bow',combo:0,flatHp:4,   /* 0.12
     // Whirl_Wind: spins with his axe for 2.4s, drifting forward; every 0.4s it hits everything around him (1d6 +flat, ~18px, 1 lane each way). 40 energy, 14s.
     // 0.12.26 (Kyle): up to 5s, 1d4 every second to everything in a wider 24px circle, each hit refreshes a bleed (6 over 3s), he moves at half speed while
     //   spinning, and he can break off early (IF he's badly hurt and wants out, OR nothing has been in reach for 1.5s) but usually spins it out.
-    {id:'whirl',name:'Whirl_Wind',en:55,cd:26.5,dur:5.75,every:1.15,r:29.5,depth:8,   /* 0.12.499 (Kyle): spins a little longer (was 5s) over a little more ground (r 26, depth 7) */dice:[1,4],bleed:{dmg:10,dur:3},   /* 0.12.302 (Kyle): ~78 area (was ~72), bleed 10 over 3s */want:'close',range:30},
+    {id:'whirl',name:'Whirl_Wind',en:55,cd:26.5,dur:5.75,every:1.15,r:29.5,depth:8,   /* 0.12.499 (Kyle): spins a little longer (was 5s) over a little more ground (r 26, depth 7) */dice:[1,6],bleed:{dmg:10,dur:3},   /* 0.12.302 (Kyle): ~78 area (was ~72), bleed 10 over 3s */want:'close',range:30},
     // Ground_Chop: a huge overhead chop into the ground: a shockwave 40px ahead (2d6 +flat), shoves and stuns 0.8s. 25 energy, 9s.
-    {id:'chop',name:'Ground_Chop',en:50,cd:21,cast:.55,dist:40,depth:6,dice:[2,6],stun:.8,kb:35,want:'close',range:40},
+    {id:'chop',name:'Ground_Chop',en:50,cd:21,cast:.55,dist:40,depth:6,dice:[2,10],stun:.8,kb:35,want:'close',range:40},
     // Hatchet_Leap: leaps onto an enemy up to 60px away and slams down (1d10 +flat to everything within 16px). 35 energy, 16s.
     // 0.12.69 (Kyle): the slam stuns: 1.2s right under him, down to 0.4s at the edge of the blast; a much bigger landing (cracked earth, dust, pebbles, a burst).
-    {id:'leap',name:'Hatchet_Leap',en:55,cd:21,dur:.6,range:60,min:24,r:16,dice:[1,10],want:'close',stun0:1.2,stun1:.4},
+    {id:'leap',name:'Hatchet_Leap',en:55,cd:21,dur:.6,range:60,min:24,r:16,dice:[3,10],want:'close',stun0:1.2,stun1:.4},
     // Timber_Rage: when he's under half health he gets angry: +30% damage, +20% attack speed, 25% less damage taken for 6s. 30 energy, 20s.
     {id:'rage',name:'Timber_Rage',en:50,cd:24,dur:8,grow:.25,reach:.2,slide:4,dmg:.3,spd:.2,dr:.25,under:.5,ls:.05,want:'close'},   /* 0.12.302: +5% lifesteal while raging */
     // 0.12.58 (Kyle: it never seemed to do anything) Log_Roll reworked: he kicks a log down his lane. It rolls 120px forward at 110px/s,
@@ -2045,10 +1958,10 @@ CHAR.bub={name:'Bub',role:'Arm Swing + Pistol',combo:0,flatHp:4,stamina:10,hpPer
   melee:{dice:[1,8],every:1.2,reach:18,kb:18,hitAt:.2},
   ranged:{dice:[1,6],flat:1,every:1.2,range:180,clip:6,reload:2.75,pellets:1},
   acc:13,walkPenalty:10,crit:.08,critMul:1.8,luck:14,xp:0,run:1/* 0.12.507 (Kyle): moves like the Warhound, a slow shamble that never breaks into a run */,turn:.25,enMax:100,enRegen:4.6,
-  abilities:[{id:'fanhammer',name:'Fan_The_Hammer',en:50,cd:10,shots:6,dice:[1,6],flat:2,range:180},
-    {id:'gravebite',name:'Grave_Bite',en:45,cd:10,dice:[2,8],ls:.4,range:25,pull:.5},   /* 0.12.504 (Kyle): reaches 75px and drags the zombie in over 0.5s */
+  abilities:[{id:'fanhammer',name:'Fan_The_Hammer',en:50,cd:10,shots:6,dice:[1,6],flat:0,range:180},
+    {id:'gravebite',name:'Grave_Bite',en:45,cd:10,dice:[3,12],ls:.4,range:25,pull:.5},   /* 0.12.504 (Kyle): reaches 75px and drags the zombie in over 0.5s */
     {id:'ofrenda',name:'Ode_To_Joy',en:50,cd:22,dur:8,r:55,heal:.02,en2:4},
-    {id:'sugarskull',name:'Bucket_Of_Scraps',en:45,cd:21,min:40,max:100,r:20,dice:[2,6],fear:1.5,mark:.12,markT:5,fly:.55},   /* 0.12.508: toned down (was 14s, 15% mark) */   /* 0.12.505 (Kyle) new active */
+    {id:'sugarskull',name:'Bucket_Of_Scraps',en:45,cd:21,min:40,max:100,r:20,dice:[3,10],fear:1.5,mark:.12,markT:5,fly:.55},   /* 0.12.508: toned down (was 14s, 15% mark) */   /* 0.12.505 (Kyle) new active */
     /* 0.12.505 (Kyle): Cannibalize + Back_From_The_Grave are one passive now */
     {id:'undying',name:'Undying_Appetite',passive:true,ch:.35,heal:.12,eat:2,rot:10,hp:.3}]};
 /* 0.12.489 (Kyle) BROOD_BOT: a robot on tank treads that builds spider-bots. Machine + Handler. Melee: a claw arm; ranged: a rivet gun.
@@ -2057,8 +1970,8 @@ CHAR.broodbot={name:'Brood_Bot',role:'Claw Arm + Rivet Gun',combo:0,flatHp:0,sta
   melee:{dice:[1,8],every:.4,reach:20,kb:20,hitAt:.25},
   ranged:{dice:[1,4],flat:1,every:.3,range:200,clip:8,reload:.75,pellets:1},
   acc:12,walkPenalty:8,crit:.06,critMul:1.8,luck:10,xp:0,run:1,turn:.3,enMax:100,enRegen:4.6,
-  abilities:[{id:'spiderbot',name:'Spider_Bot',en:45,cd:10,cap:3,hp:14,dice:[1,4],every:.35,life:18,boom:[1,6],r:22},
-    {id:'detonate',name:'Chain_Detonation',en:50,cd:10,dice:[2,6],r:28,stun:.6},
+  abilities:[{id:'spiderbot',name:'Spider_Bot',en:45,cd:10,cap:3,hp:14,dice:[1,3],every:.35,life:18,boom:[1,6],r:22},
+    {id:'detonate',name:'Chain_Detonation',en:50,cd:10,dice:[3,10],r:28,stun:.6},
     {id:'botclock',name:'Overclock',en:45,cd:21.5,dur:6,spd:.5,dr:.3},
     {id:'wireweb',name:'Wire_Web',en:45,cd:14.5,r:30,slow:.4,slowT:3,range:160},
     {id:'scrapper',name:'Scrap_Recycler',passive:true,rep:.04,en2:6}]};
@@ -2080,7 +1993,7 @@ CHAR.robot={name:'Warhound',role:'Flamethrower + Targeted Lazer',combo:0,flatHp:
     //   Shooter/Slasher -3 (toward shooter); lazer 3d4 per 0.25s, 25 px radius, sweeps 210 px, and lazer hits Burn.
     {id:'surge',name:'Arc_Surge',en:55,cd:25,dur:15,slide:-3,burn:2},
     // Missile_Barrage: IF 3+ enemies are bunched (or a boss is up) 40-260px out THEN 3 missiles arc onto them, 2d4 each. 45 energy, 15s.
-    {id:'missiles',name:'Missile_Barrage',en:60,cd:10,n:2,gap:.18,fly:.95,range:260,min:40,r:10.6,   /* 0.12.456 (Kyle): +18% blast radius */dice:[2,4],spread:60},   /* 0.12.680 (Kyle): missiles scatter much wider (Guided_Payload tightens them) */
+    {id:'missiles',name:'Missile_Barrage',en:60,cd:10,n:2,gap:.18,fly:.95,range:260,min:40,r:10.6,   /* 0.12.456 (Kyle): +18% blast radius */dice:[2,10],spread:60},   /* 0.12.680 (Kyle): missiles scatter much wider (Guided_Payload tightens them) */
     // Smoke_Screen: IF an ally under 50% has enemies on them (or I'm swarmed by 3+) THEN smoke the spot for 6s. Allies (not me) inside are
     //   stealthed until they basic-attack or use an ability; it lasts 5s after they leave the smoke, re-entering refreshes it.
     {id:'smoke',name:'Smoke_Screen',en:50,cd:21.5,dur:6,r:30,slow:.3,miss:.5,dodge:.25,under:.5,throw:.55,stealth:5},
@@ -2133,7 +2046,7 @@ CHAR.eng={name:'Engineer',role:'Wrench + Grenade_Launcher',combo:0,flatHp:0,stam
       tow:{range:165,burst:5,gap:.096,reload:1.616,dice:[1,3],hit:.35,wild:1}},
     // Satchel_Charge: tosses a satchel that never goes off by itself; he sets it off when it's worth it (3+ zombies on it, or something big).
     //   The biggest blast in the game: 6d4 at the centre, falling off to 30% at ~100 screen px, with a HEAVY shove.
-    {id:'satchel',name:'Satchel_Charge',en:50,cd:47,min:30,max:100,r:33,dice:[6,4],kb:95,fly:.8},
+    {id:'satchel',name:'Satchel_Charge',en:50,cd:47,min:30,max:100,r:33,dice:[3,10],kb:95,fly:.8},
     // Field_Plating (passive, the armor kit): staying within ~60 screen px of an ally for 3s straps a plate kit on them: +25% armor and
     //   +15% knockback resistance until they take 3 hits. One kit per ally at a time.
     {id:'plating',name:'Field_Plating',passive:1,r:20,T:3,armor:.25,kb:.15,hits:3}]};
@@ -2155,7 +2068,7 @@ CHAR.cultist={name:'Void_Cultist',role:'Dagger + Void Bolts',combo:0,flatHp:0,st
     //   IF an ally within 330px is under 60% life AND I'm over 50% THEN mend them.
     {id:'profane',name:'Profane_Restoration',en:0,cd:18,dur:4,range:110,tick:.5,drain:.025,heal:1.5,dr:.15,spd:.2,stop:.3,want:'far'},
     // Spawn_Tentacle (8% of max life, keeps the old tentacle): placed anywhere within 400 screen px (133 world), in the middle of the biggest pack.
-    {id:'tentacle',name:'Spawn_Tentacle',en:0,cap:3,hpCost:.1,hpFlat:15,cd:18,cast:.75,life:999,decay:.05,hp:15,steal:.2,reach:35,depth:10,every:2.6,dice:[1,8],flat:2,kb:20,range:133},   // 0.12.101 (Kyle): 10s (0.12.96 was 9s), 1d6+2; wither unchanged
+    {id:'tentacle',name:'Spawn_Tentacle',en:0,cap:3,hpCost:.1,hpFlat:15,cd:18,cast:.75,life:999,decay:.05,hp:15,steal:.2,reach:35,depth:10,every:2.6,dice:[1,10],flat:0,kb:20,range:133},   // 0.12.101 (Kyle): 10s (0.12.96 was 9s), 1d6+2; wither unchanged
     // Call_of_Cthulhu (15% of max life): 10s: Spawn_Tentacle's CD runs twice as fast, every tentacle is 25% bigger (reach too) and attacks 25% faster.
     //   On cast his tentacles burrow and re-emerge 200 screen px (67 world) in front of him, and a fear pulse goes out from him and from every tentacle:
     //   2s of fear and -25% move speed. IF 2+ tentacles are up OR 4+ zombies are coming, AND I can afford it THEN call. 30s CD.
@@ -2205,13 +2118,13 @@ CHAR.flannel_pal=(()=>{const C=CHAR.flannel,f=PAL_FRAC;return {name:'Traveling_C
    Soft caps like armor: each point up to 20 counts full, 21-40 half, 41+ a quarter.
    GRADES: see DICE + STAT DAMAGE below (0.12.572).
    PHYSICAL (weapons, bullets, arrows, blades, bombs, shrapnel, bleeds) scales off STR/DEX/FOC; MAGIC (fire, frost, lightning, poison, acid, holy, void, nature, ghosts) off INT. */
-const STATS6=['VIT','STR','DEX','FOC','INT','LCK','SPI','END'];   /* 0.12.677 (Kyle): Spirit added; 0.12.776: Endurance added (INT shows as Wisdom, SPI as Faith) */
+const STATS6=['VIT','STR','DEX','FOC','INT','LCK','SPI','END','PRE'];   /* 0.12.677 (Kyle): Spirit added; 0.12.776: Endurance added (INT shows as Wisdom, SPI as Faith) */
 let SHEET_NOROLE=0;   /* 0.12.791: the Character Sheet sets this for a moment to see what his team roles add */
-const STAT_LBL={VIT:'VIT',STR:'STR',DEX:'DEX',FOC:'FOC',INT:'WIS',LCK:'LCK',SPI:'FTH',END:'END'},STAT_NAME6={VIT:'Vitality',STR:'Strength',DEX:'Dexterity',FOC:'Focus',INT:'Wisdom',LCK:'Luck',SPI:'Faith',END:'Endurance'};
+const STAT_LBL={VIT:'VIT',STR:'STR',DEX:'DEX',FOC:'FOC',INT:'WIS',LCK:'LCK',SPI:'FTH',END:'END',PRE:'PRE'},STAT_NAME6={VIT:'Vitality',STR:'Strength',DEX:'Dexterity',FOC:'Focus',INT:'Wisdom',LCK:'Luck',SPI:'Faith',END:'Endurance',PRE:'Presence'};
 /* 0.12.776 (Kyle) starting Vitality re-done (rangers and casters lower; starting HP itself is unchanged) and Endurance added */
 const VIT_BASE={knight:7,lumberjack:6,robot:6,bub:6,broodbot:6,teeg:6,seekyle:6,cheez:6,chibi:6,odessa:6,eng:6,soldier:8,archer:10,falconer:7,jp:6,flannel:7,edward:6,shoshi:6,alchemist:6,druid:6,gambler:6,painter:6,cultist:6};   /* 0.12.782 (Kyle): nobody starts under 6 Vitality */   /* 0.12.777 (Kyle): max HP = starting life (5-15) + 10 per Vitality */
 const LIFE_BASE={seekyle:0,teeg:0,archer:0,painter:0,gambler:0,falconer:0,edward:0,knight:0,robot:0,cheez:0,soldier:0,chibi:0,odessa:0,jp:0,druid:0,flannel:0,alchemist:0,cultist:0,eng:0,shoshi:0,lumberjack:0,bub:0,broodbot:0};   /* 0.12.836 (Kyle): no starting life; HP is 10 per Vitality plus other bonuses */
-const START_STATS={seekyle:[6,4,5,10,10,9,15,4],teeg:[6,8,13,9,4,13,4,6],archer:[6,4,15,11,4,8,4,11],painter:[4,4,8,15,11,8,9,4],gambler:[4,8,7,12,11,9,6,6],falconer:[4,4,15,15,4,9,6,6],edward:[7,9,7,8,8,10,8,6],knight:[13,13,8,4,4,4,6,11],robot:[8,10,7,11,4,4,6,13],cheez:[8,13,9,4,4,13,8,4],soldier:[13,6,11,5,4,6,6,12],chibi:[10,15,11,4,4,8,4,7],odessa:[10,13,11,4,6,6,8,6],jp:[6,7,7,11,6,10,12,4],druid:[6,4,4,11,15,6,13,4],flannel:[6,5,15,8,4,8,6,11],alchemist:[6,8,6,11,11,4,11,6],cultist:[7,4,4,12,13,8,11,4],eng:[4,5,8,13,15,8,4,6],shoshi:[4,4,11,13,13,8,4,6],lumberjack:[11,15,10,4,4,4,4,11],bub:[13,15,10,4,4,5,4,8],broodbot:[4,4,13,13,11,8,6,4]};   /* 0.12.835 (Kyle): starting stats = role A + role B + hero nudge. Each role gives +6 to its two key stats, +4 to the next two, +2 to the other four; each hero then gets +3/+3/+1 on the stats its own kit leans on. Order: VIT STR DEX FOC INT(Wisdom) LCK SPI(Faith) END */
+const START_STATS={seekyle:[6,4,5,10,10,9,15,4,9],teeg:[6,8,13,9,4,13,4,6,9],archer:[6,4,15,11,4,8,4,11,4],painter:[4,4,8,15,11,8,9,4,6],gambler:[4,8,7,12,11,9,6,6,4],falconer:[4,4,15,15,4,9,6,6,6],edward:[7,9,7,8,8,10,8,6,6],knight:[13,13,8,4,4,4,6,11,11],robot:[8,10,7,11,4,4,6,13,8],cheez:[8,13,9,4,4,13,8,4,10],soldier:[13,6,11,5,4,6,6,12,8],chibi:[10,15,11,4,4,8,4,7,10],odessa:[10,13,11,4,6,6,8,6,13],jp:[6,7,7,11,6,10,12,4,13],druid:[6,4,4,11,15,6,13,4,4],flannel:[6,5,15,8,4,8,6,11,6],alchemist:[6,8,6,11,11,4,11,6,4],cultist:[7,4,4,12,13,8,11,4,8],eng:[4,5,8,13,15,8,4,6,4],shoshi:[4,4,11,13,13,8,4,6,4],lumberjack:[11,15,10,4,4,4,4,11,8],bub:[13,15,10,4,4,5,4,8,8],broodbot:[4,4,13,13,11,8,6,4,6]};   /* 0.12.835 (Kyle): starting stats = role A + role B + hero nudge. Each role gives +6 to its two key stats, +4 to the next two, +2 to the other four; each hero then gets +3/+3/+1 on the stats its own kit leans on. Order: VIT STR DEX FOC INT(Wisdom) LCK SPI(Faith) END PRE. 0.12.897 (Kyle): Presence added: each role gives Presence +6 (Defender, Exalted, Support), +4 (Familia, Handler, Berserker, Bruiser) or +2 (the rest), plus a small hero nudge (JP/Odessa +3, K-Swiss/Knight/Tee_Grizzle +1). */
    /* 0.12.780 (Kyle): starting life 5 ranged/support, 10 melee, 15 tanks */
 const END_BASE={knight:10,lumberjack:9,robot:9,bub:8,broodbot:8,teeg:7,seekyle:7,eng:7,soldier:7,edward:7,flannel:7,jp:7,cheez:6,chibi:6,odessa:6,archer:5,falconer:5,shoshi:5,alchemist:4,druid:5,gambler:4,painter:4,cultist:5};
 const SPI_BASE={druid:9,shoshi:8,seekyle:8,alchemist:8,cultist:9,painter:8,jp:7,knight:7,lumberjack:7};   // everyone else starts at 6
@@ -2238,8 +2151,8 @@ const HERO_GRADES={seekyle:{melee:{STR:'B',DEX:'C'},ranged:{DEX:'C',FOC:'C'},abi
   bub:{melee:{STR:'B'},ranged:{FOC:'C'},abil:{STR:'C',INT:'C'},dt:'p'},broodbot:{melee:{STR:'B'},ranged:{FOC:'C'},abil:{FOC:'C',INT:'C'},dt:'p'},robot:{melee:{STR:'B'},ranged:{FOC:'B'},abil:{FOC:'B',STR:'C'},dt:'p'},
   eng:{melee:{STR:'C'},ranged:{FOC:'B'},abil:{INT:'B',FOC:'C'},dt:'p'},cultist:{melee:{STR:'D'},ranged:{INT:'C'},abil:{INT:'S'},dt:'m'}};
 function statEff(t){t=Math.max(0,t);return Math.min(t,20)+.5*Math.min(Math.max(0,t-20),20)+.25*Math.max(0,t-40);}
-function heroStats(key,H,gear){const SS0=START_STATS[key];const B=SS0?SS0.slice():(STAT_BASE[key]||[8,6,6,8,4,6]).slice(0,6).concat([SPI_BASE[key]||6,END_BASE[key]||6]);if(!SS0&&VIT_BASE[key]!=null)B[0]=VIT_BASE[key];if(!SS0){const G=HERO_GRADES[key]||{},GO='SABCDE',sc={};for(const w of ['melee','ranged','abil'])for(const [n,g] of Object.entries(G[w]||{})){const v=GO.indexOf(g);if(v>=0&&n!=='LCK'&&(sc[n]==null||v<sc[n]))sc[n]=v;}const ix=Object.keys(sc).sort((x,y)=>sc[x]-sc[y]||STATS6.indexOf(x)-STATS6.indexOf(y)).map(n=>STATS6.indexOf(n)).filter(i=>i>=0);for(const i of [0,1,2,3,4,6,7].sort((x,y)=>B[y]-B[x]||x-y))if(ix.length<2&&!ix.includes(i))ix.push(i);B[ix[0]]+=3;B[ix[1]]+=2;}   /* 0.12.804 (Kyle): +3 and +2 starting points in his two main damage stats (his best graded ones), to make up for Inspirations going away */const o={};STATS6.forEach((n,i)=>o[n]=B[i]);
-  const add=x=>{if(x){for(const n of STATS6)if(x[n])o[n]+=x[n];if(x.AGI)o.DEX+=x.AGI;}};   /* 0.12.676: AGI is called DEX now (old saves still count) */if(H)add(H.statAdd);if(H){const I=inspE(H.insp);if(I)add(I.st);}   /* 0.12.580 player inspiration stats */if(H&&TREE6[key])add(tree6StatAdd(key,H));add(gear);return {base:B,tot:o};}
+function heroStats(key,H,gear){const SS0=START_STATS[key];const B=SS0?SS0.slice():(STAT_BASE[key]||[8,6,6,8,4,6]).slice(0,6).concat([SPI_BASE[key]||6,END_BASE[key]||6,4]);if(!SS0&&VIT_BASE[key]!=null)B[0]=VIT_BASE[key];if(!SS0){const G=HERO_GRADES[key]||{},GO='SABCDE',sc={};for(const w of ['melee','ranged','abil'])for(const [n,g] of Object.entries(G[w]||{})){const v=GO.indexOf(g);if(v>=0&&n!=='LCK'&&(sc[n]==null||v<sc[n]))sc[n]=v;}const ix=Object.keys(sc).sort((x,y)=>sc[x]-sc[y]||STATS6.indexOf(x)-STATS6.indexOf(y)).map(n=>STATS6.indexOf(n)).filter(i=>i>=0);for(const i of [0,1,2,3,4,6,7].sort((x,y)=>B[y]-B[x]||x-y))if(ix.length<2&&!ix.includes(i))ix.push(i);B[ix[0]]+=3;B[ix[1]]+=2;}   /* 0.12.804 (Kyle): +3 and +2 starting points in his two main damage stats (his best graded ones), to make up for Inspirations going away */const o={};STATS6.forEach((n,i)=>o[n]=B[i]);
+  const add=x=>{if(x){for(const n of STATS6)if(x[n])o[n]+=x[n];if(x.AGI)o.DEX+=x.AGI;}};   /* 0.12.676: AGI is called DEX now (old saves still count) */if(H)add(H.statAdd);   /* 0.12.580 player inspiration stats */if(H&&TREE6[key])add(tree6StatAdd(key,H));add(gear);return {base:B,tot:o};}
 function heroBase(key,lvl,teamSize){
   const C=CHAR[key];if(C){const lv=1;   /* 0.12.309 (Kyle): levels never raise damage by themselves. Hero damage only grows from talents, Lucky Dice and items */
     return {hp:C.flatHp+C.stamina*C.hpPerStamina,atk:10*lv*(1+.3*(3-teamSize)),stamina:C.stamina,flatHp:C.flatHp,dice:(C.ranged||C.melee).dice,aspd:1,crit:C.crit,critMul:C.critMul,
@@ -2322,7 +2235,6 @@ const TRAIT_WORDS={aggr:['Careful','Reckless'],aware:['Hunter','Guardian'],pace:
 let DND_ROLLS=null;function setRunModes(run){DND_ROLLS=run&&run.dnd&&run.rolls?run.rolls:null;}
 function rollPersonas(team){const out={};const keys=SLIDERS.map(s=>s[0]);for(const k of team){const r={};for(const s of keys)r[s]=Math.floor(Math.random()*6)+Math.floor(Math.random()*6);out[k]=r;}return out;}
 function personaOf(u){if(!u.persona){const key=u.key||u.type;const b=(u.key&&DND_ROLLS&&DND_ROLLS[key])||PERSONA[key]||PERSONA._default;u.persona={talk:5,listen:5,perc:5,tech:5,nerve:5,noise:5,cover:5,...b};
-  if(u.insp)for(const [k,d] of Object.entries((inspE(u.insp)||{}).sl||{})){const v=u.persona[k]+d;if(v>=0&&v<=10)u.persona[k]=v;}   // Kyle: a slide past 0 or 10 doesn't move at all
   if(!u.key){for(const k in u.persona)u.persona[k]=Math.max(0,Math.min(10,u.persona[k]+Math.round((Math.random()-.5)*2)));}   // monsters vary a little
   u.moods=[];}return u.persona;}
 function addMood(u,shift,secs,name){personaOf(u);u.moods.push({shift,t:secs,name});}
@@ -2408,7 +2320,8 @@ const Brain={
     const ux=isHero?g.heroX(u):u.x,maxSize=isHero?bb.maxE:bb.maxH;const weakAlly=friends.reduce((b,f)=>!b||f.hp/f.max<b.hp/b.max?f:b,null);
     let best=null,bs=-1e9,why='';
     for(const c of foes){const cx=c.owner?c.x:(c.key?g.heroX(c):c.x);const d=Math.abs(cx-ux);let sc=0,w=[];
-      if(!isHero&&c.key){const nz=trait(c,'noise');sc+=1.6*(nz-.5)*Math.max(0,1-d/160);if(nz>.7)w.push('heard them');}   /* 0.12.44 Light-Footed <-> Loud: enemies home in on loud heroes */
+      if(!isHero&&c.key){const nz=trait(c,'noise');sc+=1.6*(nz-.5)*Math.max(0,1-d/160);if(nz>.7)w.push('heard them');}
+      if(!isHero&&c.key&&c.st6&&c.st6.PRE){sc+=.1*c.st6.PRE*Math.max(0,1-d/160);if(c.st6.PRE>=12)w.push('drawn to them');}   /* 0.12.897 Presence: zombies within 160px are pulled toward you */   /* 0.12.44 Light-Footed <-> Loud: enemies home in on loud heroes */
       if(isHero&&c.type==='worm'){let dw=1e9;for(const o of friends.concat([u]))if(o&&o.key)dw=Math.min(dw,Math.abs(g.heroX(o)-c.x));sc+=4+7*Math.max(0,1-dw/150);w.push('WORM!');}   /* 0.12.839 Mind_Worms crawling at the team are a priority */
       // IF it is close THEN it's easier (enemy-focused units care most; slashers care even more)
       const near=Math.max(0,1-d/220);sc+=near*(.4+3.2*slash)*(.2+1.6*ef);
@@ -2557,8 +2470,8 @@ const Brain={
     /* 0.12.51 Sapper: IF a spotted mine is near AND nothing is around it THEN go defuse it (Techy units are keener) */
     if(!h.pet){const M=(g.mines||[]).find(M=>!M.owner&&M.armed&&M.spotted&&M.x>30&&Math.abs(M.x-g.heroX(h))<95&&!bb.E.some(e=>Math.abs(e.x-M.x)<35)&&!g.heroes.some(o=>o!==h&&o.alive&&o.defuse&&o.defuse.M===M));
       /* IF a spotted mine is near AND it's calm AND nobody else is on it THEN: a Sapper usually goes for it; anyone else only if their own odds look decent (bolder ones gamble more) */
-      if(M){if(!h.dfDecide||h.dfDecide.M!==M||g.t>h.dfDecide.until){const od=defuseOdds(h);h.dfDecide={M,until:g.t+2,go:Math.random()<(hasPerk(h,'sapper')?.85+.12*trait(h,'tech'):Math.max(0,od-.22)*1.3*(.45+.55*aggr))};}
-        if(h.dfDecide.go){if(!h.defuse||h.defuse.M!==M)h.defuse={M,need:(2.4-1.5*trait(h,'tech'))*(hasPerk(h,'sapper')?1:1.3)*(1+.3*(.5-trait(h,'pace')))};return {xoff:0,intent:'defuse',runMul:.45+1.4*pace,goTo:{mine:M},reviveLane:M.l};}}}
+      if(M){if(!h.dfDecide||h.dfDecide.M!==M||g.t>h.dfDecide.until){const od=defuseOdds(h);h.dfDecide={M,until:g.t+2,go:Math.random()<(Math.max(0,od-.22)*1.3*(.45+.55*aggr))};}
+        if(h.dfDecide.go){if(!h.defuse||h.defuse.M!==M)h.defuse={M,need:(2.4-1.5*trait(h,'tech'))*1.3*(1+.3*(.5-trait(h,'pace')))};return {xoff:0,intent:'defuse',runMul:.45+1.4*pace,goTo:{mine:M},reviveLane:M.l};}}}
     /* 0.12.45 thievery: IF I'm a Pickpocket AND truly Selfish (8+) AND nothing is in my face AND an ally nearby carries something good THEN I may sidle over and lift it.
        More Selfish = more likely; Light-Footed thieves try it more (they don't get caught as much); a Perceptive one spots what's worth taking. */
     if(hasIP(h,'pickpocket')&&selfish>=.75&&!h.pet&&!(bb.heat.get(h)||0)&&(h.thiefCd||0)<=g.t){const goods=o=>(o.defib&&!h.defib)||(o.medkit&&!h.medkit)||((o.kit||[]).length&&(h.kit||[]).length<2)||(o.herbs>0&&(h.herbs||0)<3);
@@ -2916,19 +2829,10 @@ const GEAR_EFF={shot:'fires a bonus shot (80% damage)',burn:'sets it on fire (90
 /* 0.12.560 (Kyle) which "Chance on ___" triggers each effect can pair with, so every proc makes sense (used when items are rolled). */
 const PROC_MAGIC=new Set(['burn','poison','chain','fireBreath','meteor','frostNova','cyclone','soul','smite','thunder','acid','slow','root','corpse']);   /* 0.12.564 magic item effects (the rest are physical) */
 const PROC_NEEDT=new Set(['shot','burn','bleed','poison','stun','slow','root','pierce','double','mark','kb','nade','blast','skeleton','chain','meteor','smite','thunder','acid']);
-const GT_HIT=['basicM','basicR','hit','crit','summon'],GT_OFF=[...GT_HIT,'kill','every5','cast','start'],GT_DEF=['taken','dodge','low'],GT_SUP=['healed','healOther','allyDown','low','every5','start'];
-const GEAR_FIT={shot:GT_HIT,double:['basicM','hit','crit'],pierce:['basicR','hit','crit'],
-  burn:[...GT_OFF,'taken'],bleed:[...GT_OFF,'taken'],poison:[...GT_OFF,'taken'],stun:[...GT_OFF,'taken'],slow:[...GT_OFF,'taken'],mark:[...GT_OFF,'taken'],root:[...GT_OFF,'taken'],kb:[...GT_HIT,'taken'],
-  nade:GT_OFF,blast:GT_OFF,chain:GT_OFF,skeleton:GT_OFF,fireBreath:GT_OFF,meteor:GT_OFF,spikes:GT_OFF,cyclone:GT_OFF,smite:GT_OFF,thunder:GT_OFF,acid:GT_OFF,
-  soul:['kill'],corpse:['kill'],frostNova:['taken','dodge','low','every5','cast'],blastSelf:['taken','dodge','low','every5','cast'],
-  reflect:['taken'],stunBack:['taken'],kbBack:['taken'],gold:['kill','crit'],shieldFriend:['healOther'],avenge:['allyDown','low'],
-  heal:[...GT_DEF,'every5','start','kill','cast','summon'],shield:[...GT_DEF,'every5','start','kill','cast'],armor:[...GT_DEF,'every5','start','cast'],block:[...GT_DEF,'every5','start','cast'],
-  healTeam:[...GT_SUP,'cast','kill','summon'],bloom:[...GT_SUP,'cast','kill'],banner:[...GT_SUP,'cast','kill','crit'],sanctuary:[...GT_SUP,'cast'],
-  sumHeal:['summon'],sumFrenzy:['summon'],haste:null,dmgbuff:null,move:null,energy:null,reload:['basicR','kill','dodge','cast','every5']};   /* null = any trigger */
+
 /* 0.12.631 (Kyle): when nothing is being hit (casting, every 5s, a kill...), an aimed proc picks a zombie in the thickest pack nearby; say so */
 const PROC_AIM=new Set(['cast','every5','start','kill','low','healed','healOther','allyDown']);
 function procTxt(p){const t=GEAR_EFF[p.e]||p.e;if(!PROC_AIM.has(p.t)||!PROC_NEEDT.has(p.e)||/thickest pack/.test(t))return t;return /\bit\b/.test(t)?t.replace(/\bit\b/,'a zombie in the thickest pack nearby'):t+' (on a zombie in the thickest pack nearby)';}
-function gearFits(t,e){const F=GEAR_FIT[e];return F===null||(F&&F.includes(t));}
 function gearDef(it){return it&&GEAR_DB[it.g];}
 /* 0.12.427 (Kyle) POTIONS: each one is a little ability of its own. The hero uses it by himself when it fits (drinks it, throws it at the thickest pack, or pops it for the team). */
 const POT={heal:['Drink: heals {p}% of max HP','drink'],regen:['Drink: heals {p}% of max HP over 8s','drink'],shield:['Drink: a shield worth {p}% of max HP for 6s','drink'],haste:['Drink: +{p}% attack speed for 6s','drink'],
@@ -3055,16 +2959,13 @@ function planKeep(g,u,oldP,newP){const P=oldP||u.lockedPlan;if(!P||!(u.planLock>
    split over the hits a zombie takes (zones count half their ticks, summons spread over 3 targets), then the nearest die.
    Base flat bonuses on abilities are gone too; stat scaling comes on top later. */
 {const dS=(x)=>x[0]+'d'+x[1],fixT=(t,o,n)=>typeof t==='string'&&o?t.split(dS(o)).join(dS(n)):t;
- const CH=[["seekyle","wolfout",{"tagDice":[2,6]}],["seekyle","beatbox",{"dice":[1,2],"dropDice":[1,4]}],["teeg","thechop",{"dice":[1,3]}],["teeg","pistolplay",{"dice":[1,4]}],["knight","charge",{"dice":[2,12]}],["knight","kleap",{"dice":[2,12],"splash":[1,3]}],["knight","bash",{"dice":[2,8]}],["cheez","iai",{"dice":[2,12]}],["edward","toolbox",{"dice":[3,10],"splash":[1,4]}],["edward","nails",{"dice":[1,6]}],["soldier","frag",{"dice":[2,8]}],["soldier","suppress",{"dice":[1,3]}],["jp","familia",{"bashDice":[2,10]}],["jp","noscope",{"dice":[4,12]}],["jp","trash",{"dice":[2,12]}],["archer","rain",{"dice":[1,6]}],["archer","blowgun",{"dice":[1,8],"base":[1,8]}],["archer","pin",{"dice":[2,8]}],["falconer","talon",{"dice":[3,12]}],["falconer","dive",{"dice":[2,6]}],["falconer","pbolt",{"dice":[3,10]}],["falconer","netbolt",{"dice":[2,10]}],["falconer","twinbolt",{"dice":[2,8]}],["gambler","slots",{"dice":[2,12]}],["gambler","coinflip",{"dice":[1,10]}],["gambler","wheel",{"dice":[1,6]}],["gambler","cards",{"dice":[1,4]}],["painter","snappy",{"dice":[1,10]}],["painter","splash",{"dice":[2,6]}],["painter","partillery",{"dice":[1,6]}],["painter","still",{"dice":[2,8]}],["druid","thorns",{"dice":[3,10]}],["druid","cyclone",{"dice":[1,5]}],["lumberjack","whirl",{"dice":[1,6]}],["lumberjack","chop",{"dice":[2,10]}],["lumberjack","leap",{"dice":[3,10]}],["bub","fanhammer",{"dice":[1,6]}],["bub","gravebite",{"dice":[3,12]}],["bub","sugarskull",{"dice":[3,10]}],["broodbot","spiderbot",{"dice":[1,3]}],["broodbot","detonate",{"dice":[3,10]}],["robot","missiles",{"dice":[2,10]}],["eng","satchel",{"dice":[3,10]}],["cultist","tentacle",{"dice":[1,10]}]];
- for(const [k,id,F] of CH){const A=CHAR[k]&&(CHAR[k].abilities||[]).find(a=>a.id===id);if(!A)continue;for(const f in F){const o=A[f];if(Array.isArray(o)&&o.length===2){ABIL_DESC[id]=fixT(ABIL_DESC[id],o,F[f]);A[f]=F[f].slice();}}if(A.flat){for(const f in F)if(typeof ABIL_DESC[id]==='string')ABIL_DESC[id]=ABIL_DESC[id].split(dS(F[f])+'+'+A.flat).join(dS(F[f]));A.flat=0;}}
- const SKD={"tg_smoke":[1,10],"tg_molly":[1,4],"tg_driveby":[4,12],"tg_spray":[2,6],"en_sentry":[1,8],"en_coil":[1,10],"en_drones":[1,3],"en_mines":[3,12],"en_orbit":[2,8],"ks_boys":[1,6],"ks_dice":[2,6],"bb_turret":[1,8],"bb_burst":[1,2],"bb_arcnet":[1,6],"bb_golem":[2,12],"bb_infest":[1,3],"bb_boom":[8,12],"jp_flash":[2,12],"jp_volley":[3,12],"jp_arty":[3,10],"jp_raid":[2,8],"ed_staple":[3,12],"ed_drill":[3,12],"ed_crew":[1,8],"ed_storm":[2,6],"cz_step":[3,12],"cz_slots":[4,12],"cz_cuts":[2,8],"dr_roots":[1,6],"dr_swarm":[1,4],"dr_wolf":[2,8],"dr_wrath":[2,10],"tw_riptide":[1,6],"tw_spray":[3,12],"tw_mael":[3,12],"tw_crash":[3,12],"tw_tsunami":[2,12],"tw_kraken":[6,12],"kn_cleave":[3,10],"kn_quake":[2,10],"so_clay":[3,12],"so_mortar":[1,8],"so_mg":[1,6],"so_air":[10,12],"so_team":[2,8],"lj_log":[3,12],"lj_timber":[2,10],"lj_bear":[2,10],"lj_forest":[2,12],"ar_volley":[1,4],"ar_heart":[3,12],"ar_storm":[1,4],"ar_thousand":[2,8],"ar_dragon":[10,12],"fa_call":[2,6],"fa_flock":[1,4],"fa_trap":[1,12],"fa_sky":[1,10],"fa_thunder":[2,12],"gb_chips":[3,12],"gb_jack":[4,12],"gb_777":[2,12],"pa_doodle":[1,6],"pa_abstract":[1,6],"pa_master":[4,12],"fl_double":[3,10],"fl_dog":[2,8],"fl_crew":[2,10],"al_acid":[1,6],"al_plague":[1,6],"al_bomb":[3,10],"al_homun":[2,8],"al_toxic":[2,10],"cu_void":[1,6],"cu_rift":[2,10],"cu_spawn":[1,8],"cu_eclipse":[2,12],"sh_ddos":[1,4],"sh_drone":[1,10],"bu_rot":[1,6],"bu_swing":[3,12],"bu_buddies":[1,6],"bu_shots":[3,12],"bu_dia":[1,10]};
- for(const id in SKD){const A=SK7[id];if(!A||!A.dice)continue;A.txt=fixT(A.txt,A.dice,SKD[id]);A.dice=SKD[id].slice();}
+ /* 0.12.897: the old per-ability dice tables (CH, SKD) are baked into the ability data above. */
  /* Traveling_Companion basic dice (Kyle's table: her crowbar and pistol both land 30+ a minute) */
  {const P=CHAR.flannel_pal;if(P){if(P.melee)P.melee.dice=[3,4];if(P.ranged){P.ranged.dice=[3,4];P.ranged.flat=0;}}}}
 class Game{
   constructor(opt){
     this.W=opt.W||CFG.W;this.H=CFG.H;this.G=CFG.GROUND;
-    this.rng=opt.rng||Math.random;this.demo=!!opt.demo;this.run=opt.run;this.slot=opt.slot;if(!this.demo&&this.run&&this.slot&&!this.run.inspV){inspFix(this.slot,this.run.team);this.run.inspV=1;}   /* 0.12.586: runs started before Player Inspirations */if(!this.demo)setRunModes(this.run);this.hardcore=!this.demo&&!!(this.run&&this.run.hardcore);
+    this.rng=opt.rng||Math.random;this.demo=!!opt.demo;this.run=opt.run;this.slot=opt.slot;if(!this.demo)setRunModes(this.run);this.hardcore=!this.demo&&!!(this.run&&this.run.hardcore);
     this.st=CFG.stage(this.run.stage,this.run.prestige);this.bgD=this.st.biome&&this.st.biome.id==='hood'?HOOD_START:0;   /* 0.12.387 */if(this.run&&(this.run.prestige||0)>0)prestigeUnlocks(this.run);if(this.run&&this.run.alphaKills==null)this.run.alphaKills=Object.keys(runUnlocks(this.run)).length;   /* 0.12.395: older runs count the Alphas they've unlocked */   /* 0.12.387: ★ runs (old saves too) have every special zombie unlocked */
     this.nemQ=[];   /* 0.12.238 (Kyle): promoted zombies never just show up; they only come from the promotion system (a zombie that downs a hero) */   /* 0.12.136: one returning Nemesis per stage, 40% of the way in */
     this.dist=0;this.t=0;this.events=[];this.enemies=[];this.proj=[];this.fx=[];this.texts=[];
@@ -3097,9 +2998,9 @@ class Game{
   }
   makeHero(key){
     const sv=this.run.heroes[key];const lvl=(this.slot&&this.slot.heroes[key]||{lvl:1}).lvl;
-    const insp=(this.slot&&this.slot.heroes[key]||{}).insp||null;const quirk=quirkOf(this.slot&&this.slot.heroes[key]);
+    const quirk=quirkOf(this.slot&&this.slot.heroes[key]);
     const TH=this.slot&&this.slot.heroes[key];if(TH){TH.tk=key;treeInit(TH);}const bse=heroBase(key,lvl,this.run.team.length);if(TH&&bse.char)bse.char=abFilter6(key,TH,talChar(key,TH));{const R0=teamRoles(this.run.team);if(R0.demolition&&rolesOf(key).includes('demolition')&&bse.char)bse.char=demoScale(bse.char,1+R0.demolition.t.r/100);}   /* 0.12.684 Demolition: bigger blasts */   /* 0.12.106 skill-mod talents */
-    return {key,insp,quirk,def:heroDef(key),style:STYLE[key],lvl,base:bse,spells:[],
+    return {key,quirk,def:heroDef(key),style:STYLE[key],lvl,base:bse,spells:[],
       items:sv.items.slice(),alive:true,x:0,atkT:Math.random()*.5,anim:0,animT:0,walkT:Math.random(),shield:0,shieldT:0,buffT:0,lowT:0,nearT:0,hitFlash:0,alt:0};
   }
   isMeleeHero(h){return h.style.atk==='melee'||h.style.atk==='duo'||h.style.atk==='blade';}
@@ -3117,11 +3018,6 @@ class Game{
       h.max=b.hp*hpM;h.atk=b.atk*atkM*T.dmg*(1+((this.run&&this.run.attendB&&this.run.team.includes('cheez'))?this.run.attendB:0));h.aspd=b.aspd*aspd;h.crit=Math.min(.6,crit);h.acc=b.acc||0;h.dr=Math.min(.45,dr);h.armor=h.dr;h.cdr=Math.min(.5,cdr);
       h.dodge=Math.min(.4,b.dodge+T.dodge);h.luck=luck;h.scoreM=1+score;h.pow=b.pow;h.reach=b.reach;
       h.critMul=b.critMul||1.75;h.armorPts=b.armorPts||0;h.kbRes=b.kbRes||0;h.enMaxB=100;h.enRegenB=2.5;h.xpBonus=0;   /* 0.12.835 (Kyle): starting energy regen 2.5/s */h.lifesteal=0;h.mvMul=1;h.meleeDmg=1;h.rangedDmg=1;h.meleeSpd=1;h.rangedSpd=1;h.kbAdd=0;h.flatRanged=this.run?ffT(this.run,'dmg'):0;h.flatMelee=this.run?ffT(this.run,'dmg'):0;
-      const I=inspE(h.insp)&&!this.heroes.slice(0,this.heroes.indexOf(h)).some(o=>inspK(o.insp)===inspK(h.insp))?inspE(h.insp):null;if(I){const m=Object.assign({},I.mod||{},(I.trait&&I.trait.mod)||{});   /* 0.12.580: one hero per player inspiration */
-        if(m.acc)h.acc+=m.acc;if(m.crit)h.crit+=m.crit/100;if(m.critMul)h.critMul+=m.critMul;if(m.dodge)h.dodge+=m.dodge/100;if(m.armor)h.armorPts+=m.armor;
-        if(m.stamina){const add=m.stamina*((b.char&&b.char.hpPerStamina)||HP_PER_STAMINA);h.max+=add;}if(m.luck)h.luck+=m.luck;if(m.xp)h.xpBonus+=m.xp/100;
-        if(m.kbRes)h.kbRes+=m.kbRes/100;if(m.enMax)h.enMaxB+=m.enMax;if(m.enRegen)h.enRegenB+=m.enRegen;if(m.lifesteal)h.lifesteal+=m.lifesteal/100;if(m.move)h.mvMul+=m.move/100;
-        if(m.meleeDmg)h.meleeDmg+=m.meleeDmg/100;if(m.rangedDmg)h.rangedDmg+=m.rangedDmg/100;if(m.meleeSpd)h.meleeSpd+=m.meleeSpd/100;if(m.rangedSpd)h.rangedSpd+=m.rangedSpd/100;if(m.kb)h.kbAdd+=m.kb;if(m.stagRes)h.stagRes=(h.stagRes||0)+m.stagRes/100;if(m.mendStaff)h.mendStaff=1;if(m.cdr)h.cdr=Math.min(.5,(h.cdr||0)+m.cdr/100);}
       {const H=this.slot&&this.slot.heroes&&this.slot.heroes[h.key];const P=(H&&H.pts)||{};   /* level-up stat points (chosen at camp) */
         {const tl=talPicks(H);h.ults=tl.filter(x=>x.startsWith('ul:')).map(x=>{const n=treeNode(H.tk,x.slice(3));const q=n&&n.parts.find(q=>q.ult||q.abil);return q&&(q.ult?Object.assign({cd:(q.ult.o&&q.ult.o.cd)||50,en:0,ult:1},q.ult):q.abil);}).filter(Boolean);h.pas=new Set(tl.filter(x=>x.startsWith('pa:')).map(x=>x.slice(3)));h.fx6={};const m={};let hpP=0,dmP=0;h.healBonus=0;h.revBonus=0;h.cap={};
           personaOf(h);h.moods=h.moods.filter(q=>q.name!=='module');if(H&&TREE7[h.key]&&H.treeV===9)t7Recalc(this,h,H,m);   /* 0.12.657 behavior modules re-applied fresh each recalc */
@@ -3132,11 +3028,11 @@ class Game{
             else if(t==='fx'){let rk=1;for(const [nid,r] of Object.entries(H.tree||{})){const nn=treeNode(h.key,nid);if(nn&&r&&nn.parts.some(q=>q.tal==='fx:'+a))rk=r;}h.fx6[a]=Math.min(3,rk);}
             else if(t==='cap'){const Cp=HCAP[h.key]&&HCAP[h.key][a]&&HCAP[h.key][a][b];h.cap[(Cp&&Cp.src)||b]=1;   /* 0.12.423: a toned-down row-6 copy keeps the original's switches */if(Cp&&Cp.also)for(const x of Cp.also)h.cap[x]=1;   /* 0.12.287 hero capstones can switch on the big generic tricks too */if(Cp&&Cp.stat){if(Cp.stat.heal)h.healBonus+=Cp.stat.heal/100;if(Cp.stat.hpPct)hpP+=Cp.stat.hpPct;if(Cp.stat.dmgPct)dmP+=Cp.stat.dmgPct;for(const [x,v] of Object.entries(Cp.stat.mod||{}))m[x]=(m[x]||0)+v;}}}
           {const LM=luckyStatMod(H);if(LM){hpP+=LM.hpPct;for(const [x,v] of Object.entries(LM.mod))m[x]=(m[x]||0)+v;}}   /* 0.12.286 Lucky Die stat rungs */
-          {const GS=gearStat(this.slot,h.key,h.key==='flannel'?['W','A','T']:null);h.gs6=GS;h.gsWA=gearStat(this.slot,h.key,['W','A'])||{};if(GS){hpP+=GS.hpPct||0;dmP+=GS.dmgPct||0;for(const x of ['acc','crit','dodge','armor','luck','kbRes','enRegen','move','xp','cdr'])if(GS[x])m[x]=(m[x]||0)+GS[x];}h.gp=gearProcs(this.slot,h.key,h.key==='flannel'?['W','A','T']:null);{const I=inspE(h.insp);const TR=(I&&I.trait)||{};h.stagMul=TR.stagMul||1;h.poiseMul=TR.poiseMul||1;h.teamup=TR.teamup||0;if(I)for(const p of I.procs||[])h.gp.push({t:p.t,e:p.e,ch:p.ch,it:{insp:1}});}   /* 0.12.580 inspiration procs ride the item-proc system */{const E=this.slot&&this.slot.gear&&this.slot.gear.eq&&this.slot.gear.eq[h.key];h.pots=[];if(E&&h.key!=='flannel')for(const sl of ['P','P2','P3']){const it=E[sl];const D=gearDef(it);if(D&&D.u)h.pots.push({U:D.u,m:gearQ(it).m,cd:4+h.pots.length*3,n:D.n});}}}   /* 0.12.338 gear, 0.12.427 potions */
+          {const GS=gearStat(this.slot,h.key,h.key==='flannel'?['W','A','T']:null);h.gs6=GS;h.gsWA=gearStat(this.slot,h.key,['W','A'])||{};if(GS){hpP+=GS.hpPct||0;dmP+=GS.dmgPct||0;for(const x of ['acc','crit','dodge','armor','luck','kbRes','enRegen','move','xp','cdr'])if(GS[x])m[x]=(m[x]||0)+GS[x];}h.gp=gearProcs(this.slot,h.key,h.key==='flannel'?['W','A','T']:null);h.stagMul=1;h.poiseMul=1;h.teamup=0;{const E=this.slot&&this.slot.gear&&this.slot.gear.eq&&this.slot.gear.eq[h.key];h.pots=[];if(E&&h.key!=='flannel')for(const sl of ['P','P2','P3']){const it=E[sl];const D=gearDef(it);if(D&&D.u)h.pots.push({U:D.u,m:gearQ(it).m,cd:4+h.pots.length*3,n:D.n});}}}   /* 0.12.338 gear, 0.12.427 potions */
           h.capF=Object.keys(h.cap).filter(x=>CAPFX[x]);
           h.pBleed=m.pBleed||0;h.pFlurry=m.pFlurry||0;h.pCritEn=m.pCritEn||0;h.pClear=m.pClear||0;h.pExec=m.pExec||0;h.pCraze=m.pCraze||0;h.pReck=m.pReck||0;   /* 0.12.396 WoW-style proc talents */
           if(h.cap.glass){dmP+=15;hpP-=10;}if(h.cap.bulwark){hpP+=20;m.armor=(m.armor||0)+2;}if(h.cap.over)m.cdr=(m.cdr||0)+20;if(h.cap.jugg){m.armor=(m.armor||0)+3;m.kbRes=(m.kbRes||0)+40;}
-          h.enCostM=(h.cap.over?.8:1)*(hasPerk(h,'enlightened')?.85:1);h.talDR=h.cap.jugg?.1:0;h.adrOn=0;h.pingOn=0;h.olAcc=0;if(h.key==='shoshi')h.revBonus=(h.revBonus||0)+.3;
+          h.enCostM=(h.cap.over?.8:1);h.talDR=h.cap.jugg?.1:0;h.adrOn=0;h.pingOn=0;h.olAcc=0;if(h.key==='shoshi')h.revBonus=(h.revBonus||0)+.3;
           if(hpP)h.max*=1+hpP/100;if(dmP)h.atk*=1+dmP/100;
           if(m.acc)h.acc+=m.acc;if(m.crit)h.crit+=m.crit/100;if(m.dodge)h.dodge+=m.dodge/100;if(m.armor)h.armorPts+=m.armor;if(m.luck)h.luck+=m.luck;
           if(m.kbRes)h.kbRes+=m.kbRes/100;if(m.enMax)h.enMaxB+=m.enMax;if(m.enRegen)h.enRegenB+=m.enRegen;if(m.move)h.mvMul+=m.move/100;
@@ -3161,7 +3057,7 @@ class Game{
         if(P.hp)h.max*=1+.04*P.hp;if(P.acc)h.acc+=2*P.acc;if(P.crit)h.crit+=.01*P.crit;if(P.luck)h.luck+=3*P.luck;if(P.armor)h.armorPts+=P.armor;
         if(h.focus){h.acc+=12;h.rangedSpd*=1.12;h.crit+=.05;h.meleeDmg*=.75;}if(h.crash){h.acc-=6;h.enRegenB=(h.enRegenB||5)-1;}   /* 0.12.467 Focus Pills / the crash after */
         if(h.courage){h.courageAcc=this.run&&upgT(this.run,'still')>=4?15:20;h.meleeDmg*=1.25;h.acc-=h.courageAcc;h.meleeSpd*=1.15;h.kbRes=Math.min(.95,(h.kbRes||0)+.25);}   /* 0.12.456 (Kyle) Liquid Courage is a drunken brawler's brew: +25% melee damage, +15% melee speed, 20% less damage taken, hard to knock over, -20 accuracy (Still IV: -15) */   /* 0.12.252 (Kyle): +20% dmg, +10% atk speed, -20% accuracy (and 10% less damage taken) */{const sv=this.run&&this.run.heroes&&this.run.heroes[h.key];const hu=(sv&&sv.hunger)||0,th=(sv&&sv.thirst)||0;h.hunger=hu;h.thirst=th;if(hu)h.acc-=HUNGER.acc[hu]*(1-(h.survCut||0));h.injOn=[];if(sv&&sv.inj&&!sv.numb)for(const x of sv.inj)if(INJURY[x.id]&&!h.injOn.includes(x.id)){injApply(h,x.id,1);h.injOn.push(x.id);}h.numb=!!(sv&&sv.numb&&sv.inj&&sv.inj.length);}   /* 0.12.296 injuries */   /* 0.12.72 hunger: shaky aim */   /* Liquid Courage */const gt=upgT(this.run,'gen');if(gt)h.enRegenB+=[0,.25,.5,.75,1][gt];const bt=upgT(this.run,'bench');if(bt){h.flatRanged=(h.flatRanged||0)+bt;h.flatMelee=(h.flatMelee||0)+bt;}const sh=upgT(this.run,'shrine');if(sh)h.luck+=[10,20][sh-1];}
-      if(hasIP(h,'mountain'))h.kbRes=Math.min(.95,(h.kbRes||0)+.5);h.luck+=2*(h.inevN||0);if(hasPerk(h,'superlucky'))h.luck*=2;   /* 0.12.56: The Mountain, Inevitable, Super Lucky */
+      if(hasIP(h,'mountain'))h.kbRes=Math.min(.95,(h.kbRes||0)+.5);   /* The Mountain */
       if(!h.pet&&STAT_BASE[h.key]){const H=this.slot&&this.slot.heroes&&this.slot.heroes[h.key];const SS=heroStats(h.key,H,null);h.st6=SS.tot;const B=SS.base,d=i=>statEff(SS.tot[STATS6[i]])-statEff(B[i]);   /* 0.12.564 six stats */
         /* 0.12.777 (Kyle) STATS v3: every point does exactly what the tooltip says. Each hero's own starting numbers (HP, HP a second, energy, speed,
            crit, accuracy, cooldowns, damage, etc.) were lowered to make room for the stats he starts with, so a fresh hero plays like before and
@@ -3261,7 +3157,6 @@ class Game{
   st8(h,own){if(!own&&h&&h.owner&&h.owner.key&&!h.dog)h=h.owner;   /* 0.12.68: companions/summons' numbers count for their owner; the Guard Dog keeps his own line */
     const k=(h&&h.key)||'?';this.stats=this.stats||{};return this.stats[k]||(this.stats[k]={dmg:0,heal:0,kills:0,downs:0,revives:0,searches:0,crits:0,heads:0,taken:0,biggest:0});}
   /* 0.12.56 Inevitable: IF something I try fails THEN +2 Luck and +1% crit (up to 10 stacks) until my next crit */
-  failAct(h){if(!h||!h.key||this.demo||!hasPerk(h,'inevitable')||(h.inevN||0)>=10)return;h.inevN=(h.inevN||0)+1;h.luck+=2*(hasPerk(h,'superlucky')?2:1);}
   inspTick(dt){for(const h of this.alive()){const ip=ipSet(h);if(!ip.includes('choir')&&!ip.includes('gifts'))continue;h.ipT=(h.ipT||0)+dt;h.ipT2=(h.ipT2||0)+dt;
       const near=this.alive().filter(o=>!o.pet&&Math.abs(this.heroX(o)-this.heroX(h))<50);
       if(ip.includes('choir')&&h.ipT>=6){h.ipT=0;for(const o of near)this.healHero(o,o.max*.02,true,h);this.fx.push({k:'spark',x:h.x,y:this.G-50,t:0,c:'#fff3b0'});}   /* Angelic Choir: every 6s, she and allies within ~150px regain 2% max HP */
@@ -3272,16 +3167,16 @@ class Game{
     if(src&&src.perch&&src.perch.roofP&&src.perch.st==='fight')amt*=1.15;else if(src&&src.perch&&src.perchDmg&&src.climbT>=1)amt*=1+src.perchDmg;
     if(src&&src.bnIn)amt*=1+src.bnIn.dmg;   /* 0.12.243 standing in the Dice-Boys_Banner */   /* 0.12.236 tower floors: top +15%, tier 2 +7.5% */   /* 0.12.124 (Kyle): shooting down from a storefront roof: +15% damage from the height */
     if(e.dead||amt<=0)return 0;opt=opt||{};if(opt.fire&&this.wxK==='rain')amt*=.6;   /* 0.12.523 Rainstorm: fire does 40% less */{let o=src,n=0;while(o&&o.owner&&!o.base&&n++<4)o=o.owner;if(src&&this.roles&&this.roles.handler&&amt>0&&(src.pet||src.dog||(src!==o&&src.owner)))amt*=1+this.roles.handler.t.pet/100;   /* 0.12.465 Handler tag */const M=!opt.raw&&o&&o.base&&HERO_DMG[o.key];if(opt.ranged&&!opt.magic&&o&&o.base&&!o.abMagic&&!opt.raw)amt*=1.3;   /* 0.12.676: shots miss more with the shoot boxes, so the ones that land hit 30% harder */if(M)amt*=M;if(o&&o.fl6&&!opt.raw&&!opt.quiet&&!opt.noFlat&&!opt.dot&&!opt._gp&&!opt._fx6&&amt>0){const nk=Object.keys(opt).filter(x=>x!=='fr').length;const mg=opt.magic||(o.abMagic&&!opt.ranged&&!opt.phys&&nk>0);amt+=(mg?o.fl6.magic:opt.ranged?o.fl6.ranged:opt.snapS?opt.snapS.flat:(nk===0||opt.phys)?o.fl6.melee:o.fl6.abil)*(opt.fr||1);}   /* 0.12.572 dice + stat flat bonus */if(o&&o.roleDmg&&o.base&&!opt.raw&&!opt.quiet&&!opt.dot&&!opt.ranged&&!opt.sure&&!opt.wave&&amt>0)amt+=o.roleDmg;   /* 0.12.424 Bruiser (0.12.456: melee hits only) */if(o&&o.hdT>0)amt*=1.3;if(e.wolfT>0)amt*=1.15;if(o&&o.evDmg&&!opt.raw)amt*=o.evDmg;if(o&&o.gDmgT>0)amt*=1.2;if(o&&o.base&&!opt.raw&&HERO_TUNE[o.key]){const TU=HERO_TUNE[o.key],lv=(this.slot&&this.slot.heroes[o.key]&&this.slot.heroes[o.key].lvl)||1;amt*=Array.isArray(TU)?tuneAt(TU,lv):TU;}}   /* 0.12.679: last-step tune per hero (covers the flat dice/stat bonus too) */   /* opt.raw (0.12.326 turrets): Kyle's exact numbers, still credited to the owner */   /* 0.12.103 (Kyle): every hero's damage tuned so a stage-1 hero averages about 300; healers and utility lower */if(opt.fire&&e.E&&e.E.fireImmune){amt*=.25;if(!opt.quiet&&this.rng()<.3)this.text(e.x,e.y-40,'resist','#9ab');}   /* 0.12.236 (Kyle): damage-type immunity now ignores 75% of the damage (debuff immunities stay 100%) */if(src&&src.key){e.lastHitBy=src;e.grudgeT=1+14*trait(e,'grudge');}
-    if(!opt.sure&&e.E&&e.E.dodge&&this.rng()<e.E.dodge){this.text(e.x,e.y-30,'miss','#9aa');this.failAct(src);return 0;}
+    if(!opt.sure&&e.E&&e.E.dodge&&this.rng()<e.E.dodge){this.text(e.x,e.y-30,'miss','#9aa');return 0;}
     /* 0.12.676 (Kyle) EVERYONE CAN MISS. Shots roll the shoot boxes (accuracy). Every other hit from a hero, pet or summon (melee swings,
        magic, blasts, Talon, Snappy!, dogs...) has a flat chance to miss (Kyle): melee swings, physical abilities and pets/summons 28%, magic and blasts 35%. Hit chance grows +1% a
        point over 6 of DEX (was AGI) for the melee side and FOC for the magic side (melee lands at most 97%, magic 95%). Bleeds, burns and other ticks never miss. */
     if(!opt.ranged&&!opt.dot&&!opt.tick&&!opt.raw&&!opt._gp&&!opt._fx6&&!opt.dw&&!opt.fr&&src&&!this.demo){   /* 0.12.763: a beam or stream's ticks never miss either */let o=src,nn=0;while(o&&o.owner&&!o.base&&nn++<4)o=o.owner;
       if(o&&o.base&&o.key){const nk=Object.keys(opt).length,mg=!(src!==o)&&!opt.phys&&(opt.magic||(o.abMagic&&nk>0)||opt.blast),dx=opt.snapS?opt.snapS.focHit:(o.focHit||0);   /* 0.12.774 (Kyle): Focus is the hit stat for swings and magic, +1% per 3 points over 6 */
         const land=mg?Math.min(.95,.65+dx):Math.min(.97,.72+dx);
-        if(this.rng()>land){if(!opt.quiet&&this.rng()<.5)this.text(e.x,(e.y||e.gy||this.G)-30,'miss','#9aa');this.failAct(src);return 0;}}}
+        if(this.rng()>land){if(!opt.quiet&&this.rng()<.5)this.text(e.x,(e.y||e.gy||this.G)-30,'miss','#9aa');return 0;}}}
     let crit=false;if(src&&((src.sureCrit&&opt.ranged)||(src.sureAny&&!opt.dot))&&!opt.nocrit){if(src.sureCrit&&opt.ranged)src.sureCrit=0;else src.sureAny=0;amt*=(opt.critMul||src.critMul||1.75);crit=true;this._hc=1;}   /* 0.12.565 Kneecapper: a sure crit */
-    else if(src&&!opt.nocrit&&this.rng()<src.crit+((opt.magic||(src.abMagic&&!opt.ranged&&!opt.phys&&Object.keys(opt).length>0))?src.mCrit||0:(opt.snapS?opt.snapS.pCrit:(src.pCrit||0)))+(opt.critAdd||0)+.01*(src.inevN||0)+(src.laughT>0?.05:0)+((src.pet||src.dog)&&src.owner&&src.owner.petCrit||0)){amt*=(opt.critMul||src.critMul||1.75)+((opt.magic||(src.abMagic&&!opt.ranged&&!opt.phys&&Object.keys(opt).length>0))?src.mCritMul||0:(opt.ranged?src.pCritMulR||0:opt.snapS?opt.snapS.pCritMulM:src.pCritMulM||0));crit=true;this._hc=1;   /* 0.12.774: DEX feeds physical crits, INT magic ones */if(src.raT>0&&src.key==='archer')src.raT*=.5;   /* One Nocked passive: any crit halves its remaining cooldown */if(src.inevN){src.luck-=2*src.inevN*(hasPerk(src,'superlucky')?2:1);src.inevN=0;}
+    else if(src&&!opt.nocrit&&this.rng()<src.crit+((opt.magic||(src.abMagic&&!opt.ranged&&!opt.phys&&Object.keys(opt).length>0))?src.mCrit||0:(opt.snapS?opt.snapS.pCrit:(src.pCrit||0)))+(opt.critAdd||0)+(src.laughT>0?.05:0)+((src.pet||src.dog)&&src.owner&&src.owner.petCrit||0)){amt*=(opt.critMul||src.critMul||1.75)+((opt.magic||(src.abMagic&&!opt.ranged&&!opt.phys&&Object.keys(opt).length>0))?src.mCritMul||0:(opt.ranged?src.pCritMulR||0:opt.snapS?opt.snapS.pCritMulM:src.pCritMulM||0));crit=true;this._hc=1;   /* 0.12.774: DEX feeds physical crits, INT magic ones */if(src.raT>0&&src.key==='archer')src.raT*=.5;   /* One Nocked passive: any crit halves its remaining cooldown */
       const HR=!opt.fromTent&&src.base&&src.base.char&&(src.base.char.abilities||[]).find(a=>a.id==='herald');if(HR){src.critRegenT=HR.critT;for(const T of this.tentacles||[])T.heraldT=HR.critT;}}   // Herald: his crits (not his tentacles') feed him and every tentacle he has out   // Herald: crits feed energy
     if(src&&src.base&&!this.demo){   /* 0.12.396 proc talents (Deep Wounds, Flurry, Ruthlessness, Clearcasting) */
       if(crit){if(src.pBleed>0&&!opt.dw){e.dwD=(e.dwD||0)+amt*src.pBleed/100;e.dwT=3;e.dwSrc=src;}if(src.pFlurry>0&&!(src.flurT>0)){src.flurT=3;tbuff(src,{sp:src.pFlurry/100},3);}if(src.pCritEn>0)src.en=Math.min(src.enMax||100,(src.en||0)+src.pCritEn);}
@@ -3411,7 +3306,7 @@ class Game{
            That's about one of each every ~18 kills per hero (0.12.94). Bosses and elites still drop extra. */
         const K=src&&!src.pet&&this.run.team&&this.run.team.includes(src.key)?src:null;
         if(K){const P=this.run.pity=this.run.pity||{},q=P[K.key]=P[K.key]||{food:0,water:0};const boost=((this.mods&&this.mods.supply)||1)*PK.s*(1+(K.luck||0)/170)*(1+[0,.25,.5][upgT(this.run,'forage')||0]);const kp=insP(K);   /* 0.12.104 Forager / Rain Catcher / Lucky Looter */
-          for(const kind of ['food','water']){const ch=Math.min(1,(.0085+.00105*q[kind])*boost*m*   /* 0.12.394 (Kyle): a little lower again (was 1% + 0.125% a miss) */   /* 0.12.344 (Kyle): halved again: 1% + 0.125% a miss (was 2% + 0.25%) */   /* 0.12.140 (Kyle: too much food and water): 1.2% + 0.15% a miss (was 2% + 0.3%) */((hasIP(K,'forager')&&kind==='food')||(hasIP(K,'raincatch')&&kind==='water')?2.5:hasPerk(K,'looter')?1.8:1));if(this.rng()<ch){q[kind]=0;this.loot.push({kind,x:e.x+(this.rng()*10-5),gy:e.gy,amt:1,t:0});}else q[kind]++;}}
+          for(const kind of ['food','water']){const ch=Math.min(1,(.0085+.00105*q[kind])*boost*m*   /* 0.12.394 (Kyle): a little lower again (was 1% + 0.125% a miss) */   /* 0.12.344 (Kyle): halved again: 1% + 0.125% a miss (was 2% + 0.25%) */   /* 0.12.140 (Kyle: too much food and water): 1.2% + 0.15% a miss (was 2% + 0.3%) */((hasIP(K,'forager')&&kind==='food')||(hasIP(K,'raincatch')&&kind==='water')?2.5:1));if(this.rng()<ch){q[kind]=0;this.loot.push({kind,x:e.x+(this.rng()*10-5),gy:e.gy,amt:1,t:0});}else q[kind]++;}}
         else if(m>1&&this.rng()<.0125*m)this.loot.push({kind:this.rng()<.5?'water':'food',x:e.x+(this.rng()*10-5),gy:e.gy,amt:1,t:0});
         if(this.rng()<.04*m*((this.mods&&this.mods.parts)||1)*PK.p*(1+TOOLSHED[(!this.demo&&this.run&&upgT(this.run,'yard'))||0]))this.loot.push({kind:'parts',x:e.x+(this.rng()*10-5),gy:e.gy,amt:1+(this.rng()<.5?1:0),t:0});}
       if(!this.demo&&(e.boss||e.elite)&&this.rng()<(e.boss?.25:.04))this.gainMed(e.x,(e.gy||this.G)-40);   /* 0.12.296 med supplies off elites and bosses */
@@ -3436,7 +3331,7 @@ class Game{
   abilXp(h,A){if(h&&!this.demo)this.castFx(h,A);if(!h||this.demo)return;const o=A.o||A;const sup=!!(o.heal||o.shield||o.cleanse||o.shieldTeam||o.energyTeam||o.spTeam||o.medic||SUP_ABIL.has(A.id||o.custom||''));this.supXp(h,sup?2:1);}   /* 0.12.720 (Kyle): +1 per ability, healing/buff ones +2 (was 3/5) */
   supXp(h,x){if(!h||!h.key||this.demo||!this.slot||!(x>0))return;x*=(1+ffT(this.run,'xp'));while(h&&h.owner&&!h.base)h=h.owner;   /* 0.12.456: the new XP amounts are exact (no hidden multiplier) */const H=h&&this.slot.heroes[h.key];if(!H)return;H.xp+=x;
     while(H.lvl<MAX_LVL&&H.xp>=needHeroXp(H.lvl)){H.xp-=needHeroXp(H.lvl);H.lvl++;this.ev('herolevel',{key:h.key,lvl:H.lvl});this.text(h.x,this.G-70,'LV '+H.lvl,'#7dff9a',true);}if(H.lvl>=MAX_LVL)H.xp=0;}
-  healHero(h,amt,quiet,by){if(!h||!h.alive||amt<=0||h.dog)return;if(by&&by.t7heal)amt*=1+by.t7heal;if(h.healIn)amt*=h.healIn;   /* 0.12.677 Spirit: more healing received */if(by&&by!==h&&by.healOut)amt*=by.healOut;   /* 0.12.774 Spirit: more healing given too */if(by&&by!==h&&by.alive&&hasPerk(by,'grouphug'))this.healHero(by,amt*.25,true,null);   /* 0.12.592 Group Hug */if(by&&by.fx6&&by.fx6.overgrowth&&h.hp/h.max<.5&&!(h._ogT>this.t)){h._ogT=this.t+4;h.shield=Math.max(h.shield||0,h.max*.03*by.fx6.overgrowth);h.shieldT=Math.max(h.shieldT||0,4);this.pfx({s:'bloom',x:this.heroX(h),y:h.gy||this.G,r:16,life:.6,c:'#7dff6a'});}   /* 0.12.581 Overgrowth */if(h.gp&&h.gp.length&&amt>=1)this.gearFire(h,'healed');if(by&&by!==h&&by.gp&&by.gp.length&&amt>=1)this.gearFire(by,'healOther',null,0,h);if(h.healTakenMul)amt*=h.healTakenMul;{const M0=by||this._healBy;amt*=1+(h.roleHealIn||0)+(M0&&M0.medHeal||0);}   /* 0.12.684 Medic: team heal received + Medics' heals */   /* 0.12.465 Medic tag */   /* 0.12.296 Deep Wound */if(h.hunger>0)amt*=1-HUNGER.heal[h.hunger];   /* 0.12.72: a starving body heals badly */if(!fleshy(h)&&!this._mech)return;   /* 0.12.58: herbs, medkits and healing magic do nothing for the Warhound */{const M=by||this._healBy;if(M&&M.healBonus)amt*=1+M.healBonus;if(M&&hasPerk(M,'medicine'))amt*=1.3;}/* 0.12.56 Medicine Man: heals he gives +30% */const before=h.hp;h.hp=Math.min(h.max,h.hp+amt);{const B=by||this._healBy||h;if(B&&B.key&&!this.demo){this.st8(B).heal+=h.hp-before;}}if(!quiet&&h.hp-before>=1)this.text(h.x,this.G-56,'+'+Math.round(h.hp-before),'#7dff9a');}
+  healHero(h,amt,quiet,by){if(!h||!h.alive||amt<=0||h.dog)return;if(by&&by.t7heal)amt*=1+by.t7heal;if(h.healIn)amt*=h.healIn;   /* 0.12.677 Spirit: more healing received */if(by&&by!==h&&by.healOut)amt*=by.healOut;   /* 0.12.774 Spirit: more healing given too */if(by&&by!==h&&by.st6&&by.st6.PRE)amt*=1+.005*by.st6.PRE;   /* 0.12.897 Presence: +0.5% healing given to others a point */if(by&&by.fx6&&by.fx6.overgrowth&&h.hp/h.max<.5&&!(h._ogT>this.t)){h._ogT=this.t+4;h.shield=Math.max(h.shield||0,h.max*.03*by.fx6.overgrowth);h.shieldT=Math.max(h.shieldT||0,4);this.pfx({s:'bloom',x:this.heroX(h),y:h.gy||this.G,r:16,life:.6,c:'#7dff6a'});}   /* 0.12.581 Overgrowth */if(h.gp&&h.gp.length&&amt>=1)this.gearFire(h,'healed');if(by&&by!==h&&by.gp&&by.gp.length&&amt>=1)this.gearFire(by,'healOther',null,0,h);if(h.healTakenMul)amt*=h.healTakenMul;{const M0=by||this._healBy;amt*=1+(h.roleHealIn||0)+(M0&&M0.medHeal||0);}   /* 0.12.684 Medic: team heal received + Medics' heals */   /* 0.12.465 Medic tag */   /* 0.12.296 Deep Wound */if(h.hunger>0)amt*=1-HUNGER.heal[h.hunger];   /* 0.12.72: a starving body heals badly */if(!fleshy(h)&&!this._mech)return;   /* 0.12.58: herbs, medkits and healing magic do nothing for the Warhound */{const M=by||this._healBy;if(M&&M.healBonus)amt*=1+M.healBonus;;}/* 0.12.56 Medicine Man: heals he gives +30% */const before=h.hp;h.hp=Math.min(h.max,h.hp+amt);{const B=by||this._healBy||h;if(B&&B.key&&!this.demo){this.st8(B).heal+=h.hp-before;}}if(!quiet&&h.hp-before>=1)this.text(h.x,this.G-56,'+'+Math.round(h.hp-before),'#7dff9a');}
   weakest(){const a=this.alive().filter(fleshy);return a.length?a.reduce((m,h)=>h.hp/h.max<m.hp/m.max?h:m,a[0]):null;}
   // hit visual: a spray of blood thrown away from the blow, drops falling to the ground and leaving a fading spatter
   splatter(u,amt,dir,crit){if(this.demo&&this.rng()<.5)return;const boss=!!u.boss;const gy=u.gy!=null&&!u.fly?u.gy:this.G;
@@ -4294,7 +4189,7 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
           if(e.x<b.x+9){e.x=Math.max(e.x,b.x+6);e.bwT=(e.bwT||0)+dt*(up?1:.5);if(e.bwT>=(e.E&&e.E.atk||1.2)){e.bwT=0;e.anim=1;e.animT=.3;if(true){b.hp-=1;b.hitT=.15;}this.text(b.x,b.gy-20,'-1','#ffb070');}}}}   /* 0.12.326 (Kyle): every zombie basic attack is one hit off the tower */
       else if(b.k!=='barrier'&&b.k!=='mgnest'&&b.k!=='turret'&&b.k!=='tower'&&Math.abs(e.x-b.x)<9&&Math.abs(ey-b.gy)<5){e.bwT=(e.bwT||0)+dt*.5;if(e.bwT>=(e.E&&e.E.atk||1.2)){e.bwT=0;b.hp-=e.dmg;b.hitT=.15;}}}}
   satchelBoom(S){S.boom=1;const A=S.A,h=S.owner;if(A.cluster){for(let i=0;i<A.cluster;i++){const bx=S.x+(i-(A.cluster-1)/2)*22+(this.rng()-.5)*8,bg=S.gy;setTimeoutSafe(this,.5+i*.08,()=>{this.pfx({s:'boom',x:bx,y:bg,r:14,life:.5});for(const e of this.enemies){if(e.dead||e.fly)continue;if(Math.abs(e.x-bx)<16&&Math.abs((e.gy!=null?e.gy:this.G)-bg)<10)this.hitEnemy(e,this.rollDice([1,6]),h,{sure:1,blast:1});}});}}   /* 0.12.708 Cluster_Charge full points */this.fx.push({k:'boom',x:S.x,gy:S.gy,t:0,life:1.3,raw:1,big:1},{k:'crack',x:S.x,gy:S.gy,t:0,life:4,raw:1,r:A.r*.8},{k:'slam',x:S.x,gy:S.gy,t:0,life:.9,raw:1,r:A.r,seed:Math.random()*99});this.ev('boom',{});this.shake=Math.max(this.shake||0,1);
-    const mul=h&&h.base?(h.atk/h.base.atk)*(h.rangedDmg||1)*(hasPerk(h,'sapper')?1.25:1):1;
+    const mul=h&&h.base?(h.atk/h.base.atk)*(h.rangedDmg||1):1;
     for(const e of this.enemies){if(e.dead)continue;const dx=Math.abs(e.x-S.x)-(e.boss?e.w*.4:0),dz=e.fly?0:Math.abs((e.gy!=null?e.gy:this.G)-S.gy);const d=Math.hypot(Math.max(0,dx),dz*1.6);if(d>A.r)continue;const f=1-.7*d/A.r;
       this.hitEnemy(e,(this.rollDice(A.dice)+((h&&h.flatRanged)||0))*mul*f,h&&h.alive?h:null,{sure:1,blast:1,bx:S.x});if(!e.dead&&!e.boss){const res=(e.E&&e.E.kbRes)||0;e.kbv=Math.max(e.kbv||0,A.kb/100*40*8*(1-res)*f);e.kbDir=e.x>=S.x?1:-1;e.stun=Math.max(e.stun||0,.5*f);}}
     if(this.hardcore)for(const o of this.alive()){const d=Math.abs(this.heroX(o)-S.x);if(d<A.r&&Math.abs((o.gy||this.G)-S.gy)<14)this.hurtHero(o,this.rollDice(A.dice)*(1-.7*d/A.r)*.8,null);}
@@ -5036,7 +4931,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         if(p.pierce>0){p.pierce--;p.tx=null;}else p.dead=true;}
       if(p.t>4)p.dead=true;}
     };{const N=[],M=new Map();for(const p of this.proj){if(p.mcBy&&p.mcBy.mcT>0){if(!M.has(p.mcBy))M.set(p.mcBy,[]);M.get(p.mcBy).push(p);}else N.push(p);}_PS(N);for(const [H,L] of M){const S=this.mcIn(H);try{_PS(L);}finally{this.mcOut(S);}}}   /* 0.12.839 a mind-controlled hero's shots hit his friends */
-    for(const p of this.proj)if(p.dead&&p.aimed&&p.foes==='enemies'&&p.src&&p.src.key&&!(p.hit&&p.hit.size)&&!p._fc){p._fc=1;this.failAct(p.src);}
+    for(const p of this.proj)if(p.dead&&p.aimed&&p.foes==='enemies'&&p.src&&p.src.key&&!(p.hit&&p.hit.size)&&!p._fc){p._fc=1;}
     this.proj=this.proj.filter(p=>!p.dead);
     // fx + text
     // 0.12.14 (Kyle): nothing lying on the ground slides along with the party: bodies, stuck arrows, thorns, scorch marks scroll with the ground
@@ -6005,7 +5900,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(GS.armor)pal.armorPts+=GS.armor;if(GS.kbRes)pal.kbRes+=GS.kbRes/100;if(GS.move)pal.mvMul+=GS.move/100;if(GS.cdr)pal.cdr=Math.min(.5,GS.cdr/100);if(GS.luck)pal.luck+=GS.luck;}pal.gp=gearProcs(this.slot,h.key,['W2']);}   /* 0.12.469 (Kyle): the Companion Weapon slot */
     this.pets.push(pal);this.fx.push({k:'poof',x:pal.x,y:this.G-20,t:0});}
   tripBoom(T){const A=T.A,h=T.owner,AIR=T.airY!=null;T.done=1;this.fx.push({k:'boom',x:T.x,gy:AIR?T.airY+8:T.gy,t:0,life:1.15,raw:1});this.ev('boom',{});this.shake=Math.max(this.shake||0,.55);
-    const base=this.rollDice(T.dice||[2,4])+(T.flat||0)+((h&&h.flatRanged)||0);const mul=(h&&h.base?(h.atk/h.base.atk)*(h.rangedDmg||1):1)*(h&&hasPerk(h,'sapper')?1.25:1);   /* 0.12.55: a Sapper's own bomb hits 25% harder */
+    const base=this.rollDice(T.dice||[2,4])+(T.flat||0)+((h&&h.flatRanged)||0);const mul=(h&&h.base?(h.atk/h.base.atk)*(h.rangedDmg||1):1);   /* 0.12.55: a Sapper's own bomb hits 25% harder */
     for(const e of this.enemies){if(e.dead||(!e.fly)===AIR)continue;const dx=AIR?Math.hypot(e.x-T.x,this.flyY(e)-T.airY):Math.abs(e.x-T.x),dz=AIR?0:Math.abs((e.gy!=null?e.gy:this.G)-T.gy);   /* 0.12.738: an air burst hits the fliers around it */
       // 0.12.64 (Kyle): blast covers its own lane wide and the lanes just above and below narrower
       const BW=T.blast||A.blast;const own=dz<=3.5,side=dz>3.5&&dz<=11.5;const lim=own?BW.w0:side?BW.w1:-1;if(dx>lim)continue;
@@ -6409,7 +6304,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         else if(bt){h.kit.splice(bi,1);h.herbCd=this.t+.6;bt.en=Math.min(bt.enMax||100,(bt.en||0)+30);this.fx.push({k:'ring',x:this.heroX(bt),y:this.G-14,r:10,t:0,c:'#ffe060'});if(bt!==h&&Math.random()<.5)Comms.bubble(this,h,'Catch, fresh battery!');}}
       if(!(h.herbs>0)||(h.herbCd||0)>this.t)continue;
       const tg=al.filter(o=>fleshy(o)&&o.hp/o.max<.9-.3*trait(h,'energy')&&!(o.herbT>0)&&Math.abs(this.heroX(o)-this.heroX(h))<=17&&Math.abs((o.gy||this.G)-(h.gy||this.G))<6).sort((p,q)=>p.hp/p.max-q.hp/q.max)[0];
-      if(tg){h.herbs--;h.herbCd=this.t+.6;tg.herbT=5;tg.herbSrc=h;tg.herbHps=tg.max*.2/5*(hasPerk(h,'medicine')?1.3:1)*(h.pas&&h.pas.has('herbspec')?1.4:1);this.fx.push({k:'mend',x:this.heroX(tg),gy:tg.gy||this.G,t:0,life:.7,raw:1});this.ev('heal',{});
+      if(tg){h.herbs--;h.herbCd=this.t+.6;tg.herbT=5;tg.herbSrc=h;tg.herbHps=tg.max*.2/5*(h.pas&&h.pas.has('herbspec')?1.4:1);this.fx.push({k:'mend',x:this.heroX(tg),gy:tg.gy||this.G,t:0,life:.7,raw:1});this.ev('heal',{});
         if(tg!==h&&Math.random()<.5)Comms.bubble(this,h,Comms.pick(['Here, chew this.','Herb for you!','Hold still.','This\'ll help.','Eat up!']));}}}
   /* 0.12.357 Ominous Trails / doors & windows: spawning, the pan roll, hero check/block work and the zombies they let out */
   stepPortals(dt,scroll){const bid=this.st.biome&&this.st.biome.id;const city=bid==='city'||bid==='hood'||bid==='qz';if(this.demo||!(bid==='grave'||city))return;const C=PORTAL_CFG;
@@ -6469,7 +6364,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     for(const M of this.mines){M.x-=scroll*dt;M.t+=dt;if(!M.armed)continue;
       if(M.fuse!=null){M.fuse-=dt;if(M.fuse<=0){M.fuse=null;this.mineBoom(M);}continue;}   /* 0.12.652 (Kyle): tripped, about to go */
       if(M.owner){if(M.t<M.arm)continue;if(bombTrig(this,M.x,M.gy,{w0:14,w1:9}))this.mineBoom(M);continue;}   /* 0.12.429 (Kyle): our planted mines trip from much farther (was 6.7 in-lane / 3.3 next lane) */   /* 0.12.64: same proximity zone as the Proximity_Bomb */
-      if(!M.spotted){M.chk-=dt;if(M.chk<=0){M.chk=1.25;   /* 0.12.191 (Kyle): checked every 1.25s (was 0.8s) */   /* 0.12.64 (Kyle): checked less often (0.5s -> 0.8s) and harder to spot */for(const h of al){const d=M.x-this.heroX(h);if(d<-10||d>85)continue;   /* 0.12.192 (Kyle): spotted from 85 world px out (was 75) */const sp=(hasPerk(h,'sapper')?.3:0)+trait(h,'perc');
+      if(!M.spotted){M.chk-=dt;if(M.chk<=0){M.chk=1.25;   /* 0.12.191 (Kyle): checked every 1.25s (was 0.8s) */   /* 0.12.64 (Kyle): checked less often (0.5s -> 0.8s) and harder to spot */for(const h of al){const d=M.x-this.heroX(h);if(d<-10||d>85)continue;   /* 0.12.192 (Kyle): spotted from 85 world px out (was 75) */const sp=trait(h,'perc');
           const far=Math.max(.15,1-Math.max(0,d-15)/85),lane=Math.abs((h.gy||this.G)-M.gy)>4?.55:1;   /* 0.12.429 (Kyle): out-of-sight things are harder to spot: chance falls off with distance, and in another lane it's about half */
           if(this.rng()<(.03+.031*sp+(Math.abs(d)<=15?.02:0)+.0008*Math.max(0,(h.luck||0)-10))*(M.shotgun?1.6:1)*far*lane){   /* 0.12.654 (Kyle): Luck helps spot traps too (+0.08% a check per point over 10) */M.spotted=true;M.avoid=this.rng()<.8;   /* 0.12.203 (Kyle): shotgun traps are easier to spot (x1.6); once seen, most of the time the team routes around its wire */   /* 0.12.194 (Kyle): +2% when it's right in front of them (15 world px; the trigger is 9) */   /* 0.12.193 (Kyle): 3% a check with no Perception, ~6% sharp-eyed, ~7% sharp-eyed with Sapper (+0.3 Perception) */   /* 0.12.189 (Kyle): harder to spot again, about 15 of 27 for a team with no perception (.11 -> .052; was .14 before 0.12.156) */M.by=h;this.fx.push({k:'ring',x:M.x,y:M.gy-3,t:0,r:8,c:'#ff4a3a'});Comms.bubble(this,h,Comms.pick(['Trap!','Mine, watch it!','Tripwire!','Careful, mine!']),true);for(const o of al)o.thinkT=Math.min(o.thinkT||1,.1);break;}}}}
       for(const h of al){if(h.leap||h.rush)continue;if(M.shotgun){const d=M.x-this.heroX(h);if(d<-6||d>SG_SENSE||Math.abs((h.gy||this.G)-M.gy)>11.5)continue;}else if(bombTrig(this,M.x,M.gy,M.spotted?{w0:9,w1:4.5}:TRAP_ZONE[M.cluster?'cluster':'rust'],[h])!==h)continue;   /* 0.12.651 (Kyle): enemy mines go off from further out (was 9 / 4.5) */   /* 0.12.203 (Kyle): the shotgun's wire covers its lane and the lanes either side, 125px out */   /* 0.12.156 (Kyle): a wider trigger zone (was 6.7 / 3.3) */   /* 0.12.64 (Kyle): 40px wide in its lane, 20px wide one lane up/down (defusers work from 27px out, safely outside it) */
@@ -6485,16 +6380,16 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(Math.abs(h.x+(h.dodgeX||0)-(M.x-DEFUSE_D))>1.6||Math.abs((h.gy||this.G)-M.gy)>3)continue;h.wanderX=0;   /* 0.12.156 fix: his idle sway kept him off the spot, so defusing never finished; he holds still while he works */   /* defuse from DEFUSE_D (12 px) out: clear of the 9 px trigger even with a 1.6 px wobble */h.pauseT=Math.max(h.pauseT||0,.05);h.x-=scroll*dt;h.moving=false;   /* tiny nudges toward the spot counted as 'moving' and froze his progress */
       h.search=h.search&&h.search.trap?h.search:{o:M,t:0,T:D.need,disarm:1,trap:1};h.search.t+=dt;
       if(h.search.t>=D.need){h.search=null;h.defuse=null;h.plan=null;h.thinkT=0;
-        if(this.rng()>defuseOdds(h)){this.mineBoom(M);Comms.bubble(this,h,Comms.pick(['Oh no.','Wrong wire!','Was it the red one?!','Uh oh.']),true);this.st8(h).fumbled=(this.st8(h).fumbled||0)+1;this.failAct(h);continue;}   /* failed: it goes off in his hands */
+        if(this.rng()>defuseOdds(h)){this.mineBoom(M);Comms.bubble(this,h,Comms.pick(['Oh no.','Wrong wire!','Was it the red one?!','Uh oh.']),true);this.st8(h).fumbled=(this.st8(h).fumbled||0)+1;continue;}   /* failed: it goes off in his hands */
         M.armed=false;this.st8(h).defused=(this.st8(h).defused||0)+1;this.supXp(h,2);   /* 0.12.151: defusing a trap gives a little XP */
-        if(this.rng()<(hasPerk(h,'sapper')?.75:.4)){h.mine=(h.mine||0)+1;this.fx.push({k:'herbget',x:h.x,y:(h.gy||this.G)-26,t:0,life:.9,raw:1,kit:'defib'});Comms.bubble(this,h,Comms.pick(['Disarmed. Mine now.','Got it. I\'ll save this for them.','Wire cut. Keeping it.']),true);}   /* 0.12.52 (Kyle): 75% he keeps the mine */
+        if(this.rng()<.4){h.mine=(h.mine||0)+1;this.fx.push({k:'herbget',x:h.x,y:(h.gy||this.G)-26,t:0,life:.9,raw:1,kit:'defib'});Comms.bubble(this,h,Comms.pick(['Disarmed. Mine now.','Got it. I\'ll save this for them.','Wire cut. Keeping it.']),true);}   /* 0.12.52 (Kyle): 75% he keeps the mine */
         else{this.gainParts(null,{x:M.x,lanes:[M.l]});Comms.bubble(this,h,Comms.pick(['Fell apart. Parts, at least.','Busted it. Spare parts.','Not usable, but salvageable.']),true);}}}   /* ...25% it comes apart into spare parts */
     // planting a defused mine in front of zombies coming down my lane
     for(const h of al){const P=h.planting;
       if(P){if(this.enemies.some(e=>!e.dead&&!e.fly&&Math.abs(e.x-this.heroX(h))<16&&Math.abs((e.gy!=null?e.gy:this.G)-(h.gy||this.G))<4)){h.planting=null;this.text(h.x,this.G-70,'interrupted','#9aa');continue;}
         P.t+=dt;h.pauseT=Math.max(h.pauseT||0,.1);if(P.t<P.T)continue;h.planting=null;h.mine--;h.mineCd=this.t+1;const gy=h.gy!=null?h.gy:this.G;const l=LANES.reduce((b,y,i)=>Math.abs(y-gy)<Math.abs(LANES[b]-gy)?i:b,0);
       /* 0.12.54 (Kyle): a planted mine is our own rust mine: 4d4, 60px blast, no stage bonus; its punch comes from who set it (Sapper +25%, Techy up to +30%, Optimal up to +10%, a little Luck) */
-      const mult=1+(hasPerk(h,'sapper')?.25:0)+.3*trait(h,'tech')+.1*trait(h,'exec')+.005*Math.max(0,(h.luck||0)-10);
+      const mult=1+.3*trait(h,'tech')+.1*trait(h,'exec')+.005*Math.max(0,(h.luck||0)-10);
       this.mines.push({x:P.x,l,gy:LANES[l],t:0,armed:true,spotted:true,chk:0,owner:h,mult,arm:.6});Comms.bubble(this,h,Comms.pick(['Mine down!','Step on this.','Present for you!']),true);continue;}
       /* IF I carry a mine AND zombies are coming down my lane (not in my face yet) THEN kneel and plant it in front of me */
       if(!(h.mine>0)||(h.mineCd||0)>this.t||h.search||h.setting)continue;const lane=this.enemies.filter(e=>!e.dead&&!e.fly&&!e.boss&&Math.abs((e.gy!=null?e.gy:this.G)-(h.gy||this.G))<4&&e.x-this.heroX(h)>40&&e.x-this.heroX(h)<190);
@@ -6699,7 +6594,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     if(!got&&o.k!=='car_ambulance'&&searchFit(h,o)==='weak'){const car=CONTAINER.test(o.k);
       if(car&&sp!=='scavenger'&&this.rng()<Math.min(.4,.14+.004*luck+.1*tech+.05*perc)){got=1;if(this.rng()<.6)this.gainParts(h,o);else this.gainSupply(h,o);}
       else if(!car&&sp!=='herbalist'&&(h.herbs||0)<1&&this.rng()<Math.min(.38,.12+.005*luck+.12*perc)){h.herbs=1;pop();got=1;Comms.bubble(this,h,pick(['Huh, an herb.','Is this one edible?','Found something green.']));}}
-    if(!got){this.failAct(h);this.fx.push({k:'poof',x:o.x,y:(LANES[o.lanes[0]])-10,t:0});Comms.bubble(this,h,pick(['Nothing.','Empty.','Just dirt.','Picked clean.']));}}
+    if(!got){this.fx.push({k:'poof',x:o.x,y:(LANES[o.lanes[0]])-10,t:0});Comms.bubble(this,h,pick(['Nothing.','Empty.','Just dirt.','Picked clean.']));}}
   gainParts(h,o){if(this.rng()>=(1/3)*(1+TOOLSHED[(this.run&&!this.demo&&upgT(this.run,'yard'))||0]))return;   /* 0.12.721 Tool Shed: more parts from breaking stuff down */   /* 0.12.456 (Kyle): half as often again */
     if(this.rng()<.35){this.stageMeds=(this.stageMeds||0)+1;this.text(o?o.x:h.x,(o?LANES[o.lanes[0]]:this.G)-30,'+1 MEDICINE','#ff9ad0');return;}   /* 0.12.467: sometimes it's a 💊 Medicine instead */   /* 0.12.394 (Kyle): spare parts come up a third less often everywhere */
 const n=1+(this.rng()<.5?1:0);this.stageParts=(this.stageParts||0)+n;this.text(o?o.x:h.x,(o?LANES[o.lanes[0]]:this.G)-30,'+'+n+' PARTS','#c8d0d8');if(h)Comms.bubble(this,h,Comms.pick(['Spare parts!','Useful bits.','Gears and wire!']));}
@@ -6869,7 +6764,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
       {const df=helpers.find(o=>o.defib);if(df){df.defib=0;this.fx.push({k:'ring',x:d.x,y:(d.gy||this.G)-10,t:0,r:16,c:'#9ad0ff'});this.fx.push({k:'arc',x:d.x,gy:d.gy||this.G,t:0,life:.4,dir:1,raw:1});this.ev('zap',{});Comms.bubble(this,df,Comms.pick(['Clear!','Shocking you awake!','Get up!']),true);this.st8(df).revives++;this.revive(d);continue;}}   /* 0.12.38 Defibrillator: one use, instant revive */
       if(helpers.length){d.revT=(d.revT||0)+dt*(inSmoke(this,d.x,d.gy)?1.25:1)*(()=>{const a=0,b=Math.max(0,...helpers.map(o=>o.revSpi||0))   /* 0.12.776: Faith speeds pick-ups only when he's the one helping */;return (1+a+b+(a>0&&b>0?.25*Math.min(a,b):0))*(1+Math.max(0,...helpers.map(o=>o.medRev||0)));})();   /* 0.12.679 Spirit: the downed hero's Spirit + the best helper's Spirit, and a little extra when both have it */   /* 0.12.199: 25% faster inside the Soldier's smoke */if(!d.revCall){d.revCall=1;Comms.say(this,helpers[0],'reviving',{ally:d});}}
       else{d.revT=Math.max(0,(d.revT||0)-dt*.5);if(d.revT<=0)d.revCall=0;}
-      if(d.revT>=need){if(helpers[0]){this.st8(helpers[0]).revives++;}this.revive(d,helpers.some(o=>hasPerk(o,'medicine')));}}}
+      if(d.revT>=need){if(helpers[0]){this.st8(helpers[0]).revives++;}this.revive(d,false);}}}
   revive(h,med){if(h.dog)return;   /* back up with 2 hits */
     const smk=inSmoke(this,h.x,h.gy);h.alive=true;h.downed=0;h.hp=Math.max(1,h.max*((med?.35:.25)+(smk?.15:0)));   /* 0.12.199 (Kyle): picked up inside the Soldier's smoke: +15% HP (40%, 50% with Medicine) */h.en=0;h.revT=0;h.revCall=0;h.riseT=.6;h.riseT0=.6;h.invulnT=2;h.upT=2;h.plan=null;h.thinkT=0;   /* 0.12.243 (Kyle): helped up = 2s untouchable, +20% move speed, and they scramble away from the zombies; all of it ends at 2s */h.bleedT=0;h.bleeds=null;h.hotT=0;
     this.fx.push({k:'ring',x:h.x,y:this.G-10,r:16,t:0,c:'#7dff9a'});this.ev('heal',{});this.text(h.x,this.G-56,'+'+Math.round(h.hp),'#7dff9a');
@@ -7112,9 +7007,9 @@ const PCOL={coin:'#ffd23a',card:'#ffffff',void:'#b05cff',gat:'#ffd27a',buck:'#ff
 // ======================================================================= RUN / PICKS (pure)
 /* 0.12.56: remember who is acting while an ability, proc or signature runs, so heals inside it count as theirs (Medicine Man) */
 for(const nm of ['cast','procs','basic','companion','callPal','sigArea','sigShot','sigMulti','sigChain','sigFront','sigMark','sigDrain']){const f=Game.prototype[nm];if(!f)continue;Game.prototype[nm]=function(h){const p=this._healBy;this._healBy=h&&h.key?h:p;try{return f.apply(this,arguments);}finally{this._healBy=p;}};}
-function newRun(team,slot){if(slot){{const seen={};for(const k of team){const H=slot.heroes&&slot.heroes[k];const p=H&&inspK(H.insp);if(!p)continue;if(seen[p])H.insp=null;else{seen[p]=1;H.insp=p;}}}   /* 0.12.580: one hero per player inspiration (the pick screen already stops doubles) */slot.gold=0;slot.parts=0;slot._stash=null;for(const k of team){const H=slot.heroes&&slot.heroes[k];if(slotHasIP(H,'bankroll'))slot.gold+=50;const St=H&&(inspE(H.insp)||{}).stash;if(St){slot.gold+=St.gold||0;slot.parts+=St.parts||0;slot._stash=slot._stash||{food:0,water:0};slot._stash.food+=St.food||0;slot._stash.water+=St.water||0;}}}   /* 0.12.41 (Kyle): every new run starts broke: gold and spare parts reset to 0 */
+function newRun(team,slot){if(slot){slot.gold=0;slot.parts=0;slot._stash=null;for(const k of team){const H=slot.heroes&&slot.heroes[k];if(slotHasIP(H,'bankroll'))slot.gold+=50;}}   /* 0.12.41 (Kyle): every new run starts broke: gold and spare parts reset to 0 */
   if(slot){slot.partySize=3;team=team.slice(0,3);}
-  const run={inspV:1,mealAt:0,team:team.slice(),stage:1,prestige:0,score:0,xp:0,lv:0,pending:0,rerolls:1,heroes:{},bag:[]};
+  const run={mealAt:0,team:team.slice(),stage:1,prestige:0,score:0,xp:0,lv:0,pending:0,rerolls:1,heroes:{},bag:[]};
   if(slot&&slot.medKeep){run.med=Object.assign({},slot.medKeep);delete slot.medKeep;}   /* 0.12.298 (Kyle): med supplies survive a lost run */
   if(slot&&slot._stash){run.food=slot._stash.food;run.water=slot._stash.water;delete slot._stash;}   /* deck starting stashes */
   run.food=(run.food||0)+START_SUPPLY.food;run.water=(run.water||0)+START_SUPPLY.water;if(slot)slot.parts=(slot.parts||0)+START_SUPPLY.parts;   /* 0.12.344 (Kyle): every new game starts with 5 food, 5 water, 5 spare parts (on top of any deck stash) */
@@ -7665,11 +7560,10 @@ function luckyStatMod(H){lkMigrate(H);const T=H&&H.ls;if(!T)return null;const o=
 
 /* 0.12.53 (Kyle): anyone can try to defuse a mine; a failure sets it off. Sapper makes it far safer, and fiddly-job traits help:
    Slow and Steady (biggest), Techy, Steady nerves, Optimal, and a little Luck. */
-function defuseOdds(h){const sap=hasPerk(h,'sapper');   /* 0.12.156 (Kyle): about 40% for anybody, up to ~65% with everything high and stacked (Sapper +12%, Techy, Slow and Steady, Calm, Optimal, Luck) */
-  let s=.35+(sap?.12:0)+.12*(trait(h,'tech')-.5)+.06*(.5-trait(h,'pace'))+.04*(.5-trait(h,'nerve'))+.04*(trait(h,'exec')-.5)+.004*((h.luck||15)-15);return Math.max(.25,Math.min(.75,s+(h.techOdds||0)));}   /* 0.12.654 (Kyle): 35% base, 75% cap with everything stacked; Luck +0.4% a point over 15 (was 0.2%) */
+function defuseOdds(h){   /* 0.12.156 (Kyle): about 40% for anybody, up to ~65% with everything high and stacked (Techy, Slow and Steady, Calm, Optimal, Luck) */
+  let s=.35+.12*(trait(h,'tech')-.5)+.06*(.5-trait(h,'pace'))+.04*(.5-trait(h,'nerve'))+.04*(trait(h,'exec')-.5)+.004*((h.luck||15)-15);return Math.max(.25,Math.min(.75,s+(h.techOdds||0)));}   /* 0.12.654 (Kyle): 35% base, 75% cap with everything stacked; Luck +0.4% a point over 15 (was 0.2%) */
 /* 0.12.55 (Kyle): planting any bomb or mine takes ~3s, shaved by: Sapper -0.8s, Techy up to -0.7s, Optimal up to -0.3s, Slow and Steady up to -0.3s, a little Luck (min 1.2s) */
-function plantTime(h){return Math.max(1.2,3-(hasPerk(h,'sapper')?.8:0)-.7*trait(h,'tech')-.3*trait(h,'exec')-.3*(1-trait(h,'pace'))-.005*Math.max(0,(h.luck||0)-10));}
-function hasPerk(u,p){const I=u&&inspE(u.insp);return !!(I&&(I.perks||[]).includes(p));}
+function plantTime(h){return Math.max(1.2,3-.7*trait(h,'tech')-.3*trait(h,'exec')-.3*(1-trait(h,'pace'))-.005*Math.max(0,(h.luck||0)-10));}
 for(const U of Object.values(CAMP_UPG))U.tiers=U.tiers.map(x=>x*2);   /* Wire Cutters only shortens the fix now, so it's cheaper (Kyle) */   /* 0.12.58 (Kyle): every camp upgrade costs twice the gold */
 function upgT(run,id){if(run&&run.upg&&run.upg.sandbag!=null){run.upg.mgnest=Math.max(run.upg.mgnest||0,run.upg.sandbag);delete run.upg.sandbag;}if(run&&run.upg&&(run.upg.rain!=null||run.upg.purifier!=null||run.upg.smoker!=null||run.upg.cutters!=null)){const U=run.upg;U.water=Math.max(U.water?Math.min(2,U.water):0,U.rain?1:0,U.purifier?3:0);if(!U.water)delete U.water;U.kitchen=Math.max(U.kitchen?2:0,U.smoker?1:0);if(!U.kitchen)delete U.kitchen;for(const k of ['rain','purifier','smoker','cutters'])delete U[k];}   /* 0.12.688: merged and retired buildings carry over */return (run&&run.upg&&run.upg[id])||0;}   /* 0.12.583: the old 'sandbag' save key is now 'mgnest' */
 /* 0.12.583 (Kyle) MG Nest tiers: hp, belt, reload (s), seconds between shots, damage dice, accuracy, kits a stage */
@@ -8290,11 +8184,11 @@ Object.assign(ABIL_DESC,{netbolt:'Net_Bolt · 45 energy · 14s. A weighted net b
   keen:'Keen_Eye · Passive. He hits marked zombies 15% harder.',
   still:'Still_Life · 50 energy · 16s. She paints a big frame around a pack: a flash of paint (1d4 magic damage) and everything inside freezes for 1.3s.',
   wetcanvas:'Wet_Canvas · Passive. Her paint flicks leave zombies sticky: 15% slower for 2s.',
-  wheel:'Wheel_of_Fortune · 50 energy · 20s. He spins a roulette wheel over his head. Red: the whole team hits 20% harder for 6s. Black: a magic blast all around him that slows. Green (rare): both, +20 energy for the team, and a streak win.',
+  wheel:'Wheel_of_Fortune · 50 energy · 20s. He spins a roulette wheel over his head. Red: the whole team hits 20% harder for 6s. Black: a magic blast (1d6) all around him that slows. Green (rare): both, +20 energy for the team, and a streak win.',
   cards:'Fifty-Two_Pickup · 45 energy · 8s. He flings a fan of magic playing cards at up to 6 zombies nearby (1d6 each).',
   houseedge:'House_Edge · Passive. While he\'s on a Lucky Streak, each of his kills has a 30% chance to pay back 6 energy.',
-  slots:'One-Armed_Bandit · 50 energy · 15s. He pulls a little slot machine out of his coat and tosses it into a pack. The lever drops, the three reels stop one by one, and the symbols decide the magic blast: three 7s is a JACKPOT (a huge blast, and the whole team gets energy), cherries heal the team, bells call down chained lightning that stuns, gold bars stun everything in the blast, and skulls are a BUST (a normal blast, but it bites him too). Two of a kind pays a smaller version. No match is a plain blast.',
-  coinflip:'Double_or_Nothing · 45 energy · 9s. He flips a giant coin at a pack. Heads: it slams down for a big magic blast. Tails: nothing happens, and half the energy comes back.',
+  slots:'One-Armed_Bandit · 50 energy · 15s. He pulls a little slot machine out of his coat and tosses it into a pack. The lever drops, the three reels stop one by one, and the symbols decide the magic blast (2d12): three 7s is a JACKPOT (a huge blast, and the whole team gets energy), cherries heal the team, bells call down chained lightning that stuns, gold bars stun everything in the blast, and skulls are a BUST (a normal blast, but it bites him too). Two of a kind pays a smaller version. No match is a plain blast.',
+  coinflip:'Double_or_Nothing · 45 energy · 9s. He flips a giant coin at a pack. Heads: it slams down for a big magic blast (1d10, x2.2). Tails: nothing happens, and half the energy comes back.',
   streak:'Lucky_Streak · Passive. Every win (a slot machine match, heads, doubles) adds a stack: +6% damage per stack, up to 5. A bust, tails or snake eyes loses the whole streak. His luck nudges the slot machine\'s last reel toward a match.',
   ldice:'Loaded_Dice · 45 energy · 12s. He throws two big dice into a pack. Each one explodes for its pips (magic); doubles explode twice, and snake eyes loses his streak.',
 talon:'Talon_the_Falcon · Passive. Talon hovers right over the Falconer: while he\'s up there the Falconer gets +8 accuracy. Each basic attack has a 10% chance to send Talon out on a swoop strike: he dives his target again and again (each swoop rolls 35-50% of the Falconer\'s Dexterity) for 3s, counted from the first hit. Every swoop marks the zombie (12% more damage for 4s) and makes it bleed. Another lucky shot during a strike adds 1s (up to 5s). No accuracy bonus while he\'s out. A lucky strike doesn\'t use Talon_Dive\'s cooldown. Talon is too quick to be hurt.',
@@ -8747,8 +8641,8 @@ const QUIRK6_AT=21,QUIRK6_COST=1;
 function quirkOf(H){if(H&&TREE7[H.tk])return t7Perk(H);return H&&H.treeV&&H.quirk&&(H.mast||0)>=QUIRK6_AT&&QUIRK6_POOL.includes(H.quirk)?H.quirk:null;}
 /* 0.12.589 (Kyle): the quirk picks are the survival / supply ones; the fighting ones belong to the Player Inspirations */
 const QUIRK6_POOL=['scavenger','herbalist','forager','raincatch','pickpocket','resourceful','haggler','bankroll','mountain'];   /* max 3 named passives per player, so Kyle's 4th (The Mountain) lives here */
-function quirkPool(H){const own=((inspE(H&&H.insp)||{}).passives)||[];return QUIRK6_POOL.filter(p=>!own.includes(p));}
-function slotHasIP(H,p){return !!H&&((((inspE(H.insp)||{}).passives)||[]).includes(p)||quirkOf(H)===p);}
+function quirkPool(H){return QUIRK6_POOL.slice();}
+function slotHasIP(H,p){return !!H&&quirkOf(H)===p;}
 function treeBranchPts(k,H,bi){const T=TREES[k];if(!T)return 0;return T[bi].nodes.reduce((a,n)=>a+((H.tree||{})[n.id]||0),0);}
 function treePts(H){const per=H&&H.tk&&TREE6[H.tk]?3:1;   /* 0.12.613 (Kyle): 3 points a level (147 at level 50) */return Math.min(TREE_MAXPTS*per,Math.max(0,((H.lvl||1)-1)*per));}
 /* returns '' when the tree is legal, otherwise the first reason it isn't */
@@ -8845,7 +8739,6 @@ function t7Node(k,id){const D=TREE7[k];if(!D)return null;for(const t of D.talent
   for(const [sk,L] of Object.entries(D.ups))for(const u of L)if(u[0]===id)return {id,name:u[1],icon:u[2],max:u[3],up:sk,t7:1,kind:'up',parts:[],fx:u[4],d:u[5],fb:u[6]};return null;}
 function t7Pick(k,H,at){const v=(H.ab6||{})[at];return v&&(H.mast||0)>=at?v:null;}
 function t7Ult(k,H){const D=TREE7[k];return t7Pick(k,H,D.ult.at);}
-function t7UpOpen(k,H,sk){const D=TREE7[k];for(const S of D.skills)if(t7Pick(k,H,S.at)===sk)return true;return t7Ult(k,H)===sk;}
 function t7Why(k,H,tr,mast){const D=TREE7[k];let sp=mast;for(const [id,r] of Object.entries(tr)){const n=t7Node(k,id);if(!n||r<0)return 'unknown talent';if(r>n.max)return 'already maxed';sp+=r;}
   if(mast<0||mast>T7_BAR)return 'the mastery bar is full';if(sp>treePts(H))return 'no free points (3 per level)';
   for(const [id,r] of Object.entries(tr)){if(!r)continue;const n=t7Node(k,id);if(n.up){if(!t7UpOpenM(k,H,n.up,mast))return `pick ${ROBOT_SKILL[n.up]?ROBOT_SKILL[n.up].name.replace(/_/g,' '):n.up} first`;continue;}
@@ -8947,9 +8840,11 @@ function t7Recalc(g,h,H,m){const tr=Object.assign({},H.tree||{});h.t7=tr;h.t7r=i
 
 
 /*__EVENTS__*/
-for(const C of Object.values(CHAR))for(const a of C.abilities||[])if(a.en>0&&typeof ABIL_DESC[a.id]==='string')ABIL_DESC[a.id]=ABIL_DESC[a.id].replace(/· \d+ energy/,'· '+a.en+' energy');   /* 0.12.656: run the cost-header sync again after every tooltip is in (the newest heroes' tooltips were added after the first pass and showed old costs) */
-const API={abilDesc,talChar,TREES,treeNode,treeWhy,treeInit,radioForecast,reticle,ABIL_DESC,HEADSHOT,isHead,inspHelp,PLAYER_ICON,BEHAVIOR,INSP,inspText,CHAR,AIM_BOXES,aimOdds,aimBoxesOf,hbOf,HERO_HITBOX,ENERGY,spendEnergy,faceToward,AIM_RANGE,accTighten,LANES,UNIT_SCALE,HITBOX,aimBands,airBands,rollAirAim,rollAimHeight,rollLaneOffset,armorReduction,HP_PER_STAMINA,migrateSlot,CFG,STYLE,Game,newRun,heroBase,heroDef,DATA,newSlot,needHeroXp};
-if(typeof module!=='undefined'&&module.exports){module.exports=API;}
+for(const C of Object.values(CHAR))for(const a of C.abilities||[])if(a.en>0&&typeof ABIL_DESC[a.id]==='string')ABIL_DESC[a.id]=ABIL_DESC[a.id].replace(/· \d+ energy/,'· '+a.en+' energy');
+for(const C of Object.values(CHAR))for(const a of C.abilities||[]){const t=ABIL_DESC[a.id];if(typeof t!=='string')continue;let u=t;   /* 0.12.896: tooltips always show the cooldown and dice the game really uses */
+  if(a.cd>0)u=u.replace(/^([^·]*·\s*\d+\s*energy\s*·\s*)\d+(?:\.\d+)?s/,'$1'+(Math.round(a.cd*10)/10)+'s');
+  if(Array.isArray(a.dice)&&!a.dexLo){const L=u.match(/\b\d+d\d+\b/g)||[];if(L.length===1&&L[0]!==a.dice[0]+'d'+a.dice[1])u=u.replace(L[0],a.dice[0]+'d'+a.dice[1]);}
+  ABIL_DESC[a.id]=u;}   /* 0.12.656: run the cost-header sync again after every tooltip is in (the newest heroes' tooltips were added after the first pass and showed old costs) */
 if(typeof document==='undefined')return;
 
 /*__CRAWLUI__*/
