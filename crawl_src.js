@@ -4922,13 +4922,13 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(p.kind==='brick'){if(p.sx==null){p.sx=p.x;p.sy=p.y;p.T=Math.max(.35,Math.abs(tx-p.x)/p.spd);}const u=Math.min(1,p.t/p.T);
         p.x=p.sx+(tx-p.sx)*u;p.y=p.sy+(ty-p.sy)*u-46*4*u*(1-u);p.rot=(p.rot||0)+dt*14;if(u>=1){p.x=tx;p.y=ty;}}
       else{const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy)||1;p.x+=dx/d*p.spd*dt;p.y+=dy/d*p.spd*dt;}
-      if(Math.abs(p.x-tx)<8&&Math.abs(p.y-ty)<(tg.boss?40:16)){
+      {const bk=p.kind==='brick'?1.2:1;if(Math.abs(p.x-tx)<8*bk&&Math.abs(p.y-ty)<(tg.boss?40:16)*bk){
         p.hit.add(tg);if(p.opt&&p.opt.ram&&!p.ramDone)this.boltRam(p,tg);const big=BIGP[p.kind]||0;const dmg=p.opt.onHit?p.opt.onHit(tg,p.dmg,0):this.hitEnemy(tg,p.dmg,p.src,{ranged:1,kb:big});if(dmg>0&&p.kind==='bullet'&&p.src&&p.src.key==='teeg')this.robHit(p.src,tg);
         if(p.splash)for(const o of this.enemies)if(o!==tg&&!o.dead&&Math.abs(o.x-tg.x)<p.splash)this.hitEnemy(o,p.dmg*.5,p.src,{ranged:1,nocrit:1});
         if(p.chill&&!tg.dead){tg.slow=Math.max(tg.slow,.25);tg.slowT=1.5;this.addCold(tg,1,p.src);}
         this.fx.push({k:'spark',x:p.x,y:p.y,t:0,c:PCOL[p.kind]||'#fff'});
         if(p.opt.chain&&!p.chained){const n=this.enemies.filter(e=>!e.dead&&!p.hit.has(e)).sort((a,b)=>Math.abs(a.x-tg.x)-Math.abs(b.x-tg.x))[0];if(n){p.chained=1;p.tx=n;continue;}}
-        if(p.pierce>0){p.pierce--;p.tx=null;}else p.dead=true;}
+        if(p.pierce>0){p.pierce--;p.tx=null;}else p.dead=true;}}   /* 0.12.906 (Kyle): bricks and bottles hit 1.2x easier */
       if(p.t>4)p.dead=true;}
     };{const N=[],M=new Map();for(const p of this.proj){if(p.mcBy&&p.mcBy.mcT>0){if(!M.has(p.mcBy))M.set(p.mcBy,[]);M.get(p.mcBy).push(p);}else N.push(p);}_PS(N);for(const [H,L] of M){const S=this.mcIn(H);try{_PS(L);}finally{this.mcOut(S);}}}   /* 0.12.839 a mind-controlled hero's shots hit his friends */
     for(const p of this.proj)if(p.dead&&p.aimed&&p.foes==='enemies'&&p.src&&p.src.key&&!(p.hit&&p.hit.size)&&!p._fc){p._fc=1;}
