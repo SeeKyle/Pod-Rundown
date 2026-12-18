@@ -1,0 +1,1 @@
+Unpublished work from 2026-12-18 (cleanup, Engineer talent fix, Machine badge, Pennywise Muster swap). Source files here replace crawl_src.js/crawl_ui.js and podscore2 deck data. See the Wed 2:01am scheduled task.
