@@ -1197,6 +1197,8 @@ function rolesOf(k){const b=ROLE_OF[k]||[];if(k==='robot'){try{const S0=typeof S
 function teamRoles(keys){const n={};for(const k of keys)for(const r of rolesOf(k))n[r]=(n[r]||0)+1;const out={};for(const [r,c] of Object.entries(n))out[r]={n:c,t:ROLES[r].tiers[Math.min(3,c)-1]};return out;}
 const BUILD_BASE=10;   /* 0.12.684 (Kyle): 10% a second base (was 7%) */   /* 0.12.424 (Kyle): every worker adds 7% a second to a foundation, plus the team's Builder bonus */
 const MOVE={seekyle:16,teeg:15,cheez:17,edward:16,knight:15,soldier:16,shoshi:17,eng:15,jp:16,dog:24,cultist:15,robot:14,lumberjack:18,bub:14,broodbot:13,druid:16,archer:17,painter:17,gambler:16,falconer:16,chibi:20,odessa:18,flannel:15,flannel_pal:15,alchemist:16,grim:24,vile:26,felothar:18,thing:20,kykar:26,depala:22,kotis:34,dragons:30,mathas:28,turtle:22,marina:26,korvold:26,thranduil:32,joel:28,robots:22,blood:30,mech:24,weather:24};
+/* 0.12.871 (Kyle): +5 move speed for every unit in the game (heroes, pets, every zombie type and every Alpha) */
+for(const k in MOVE)MOVE[k]+=5;for(const T of [CFG.enemies,CFG.bosses])for(const k in T)if(T[k]&&typeof T[k].spd==='number')T[k].spd+=5;
 
 // how each hero's Summon spell behaves when recast (easy to retune per hero)
 // ---- signature abilities: every hero comes with one, on its own cooldown (not a spell slot). fn(game, hero, atk)
@@ -1985,7 +1987,7 @@ CHAR.painter={name:'The_Painter',role:'Paintbrush + Paint Flick',flatHp:0,stamin
     {id:'snappy',name:'Sketch_Snappy!',en:50,cd:25,heal:.4,hp:10,   /* 0.12.652 (Kyle): less tanky (was 35) */dice:[2,3],every:1.25,reach:26,slow:.4},   // 0.12.617 (Kyle): paints Snappy, a three-headed snapping plant that bites, slows and soaks hits until it wilts   // paints a rainbow copy of a teammate that fights for 9s at 50% of their swing; it drips into a sticky puddle when it's done
     {id:'splash',name:'Color_Splash',en:45,cd:8,dice:[2,6],r:63,slow:.25,slowT:2},   // a sweeping brush stroke: a wave of paint in front of her (magic) that slows
     {id:'partillery',name:'Paint_Artillery',en:55,cd:18.5,r:55,dice:[2,4],slow:.2,drops:4,range:230},   // 0.12.620 (Kyle) an ability-slot pick: lobs a big paint block high in the air; it splats over a wide area and its droplets become paint slimes
-    {id:'muse',name:'Muse',passive:1,ch:.15,icd:.6,dmg:[1,2],cap:6,heal:0,   /* 0.12.867 (Kyle): a Blobby reaching Snappy! heals 1 + 1 per 5% paint left (heal = talent extra) */buff:.03,bper:.003,stk:10,buffT:5,spd:15,str:100,drain:.5,give:[10,20],ext:.1,extCap:6},
+    {id:'muse',name:'Muse',passive:1,ch:.15,icd:.6,dmg:[1,2],cap:6,heal:0,   /* 0.12.867 (Kyle): a Blobby reaching Snappy! heals 1 + 1 per 5% paint left (heal = talent extra) */buff:.03,bper:.003,stk:10,buffT:5,spd:20,str:100,drain:.5,give:[10,20],ext:.1,extCap:6},
     {id:'still',name:'Still_Life',en:50,cd:16,r:50,stun:1.3,dice:[1,4],range:210},   // 0.12.630 module pick: paints a frame around a pack that freezes it
     {id:'wetcanvas',name:'Wet_Canvas',passive:1,slow:.15,slowT:2,drip:0}]};   // module pick: her paint flicks leave zombies sticky   // 0.12.619 (Kyle): her hits can fling off a droplet that becomes a little paint slime; it inches to her nearest paint summon and merges in: heals it a little and pumps it up (+15% damage and attack speed for 5s)
 
@@ -3315,7 +3317,7 @@ class Game{
   robEnd(h,r){const L=h.robL||[];const i=L.indexOf(r);if(i>=0)L.splice(i,1);if(r.e){r.e.robN=0;r.e.robA=0;r.e.robT=0;}this.robSum(h);}
   robSum(h){h.robGain=(h.robL||[]).reduce((s,r)=>s+r.n*r.per*(r.keep!=null?r.keep:.5),0);h.robN=(h.robL||[]).length;}
   robStep(dt){for(const h of this.heroes)if(h.robL&&h.robL.length)for(const r of h.robL.slice()){r.t-=dt;if(r.e)r.e.robT=r.t;if(r.e&&r.e.dead&&!r.paid){r.paid=1;const RB=(h.base&&h.base.char&&h.base.char.abilities||[]).find(a=>a.id==='robbery');if(RB&&RB.killEn>0&&h.alive){const g=r.n*RB.killEn;h.en=Math.min(h.enMax||100,(h.en||0)+g);this.text(this.heroX(h),(h.gy||this.G)-44,'+'+Math.round(g)+' EN','#7ad0ff');}}   /* 0.12.711 Heavy_Pockets full bonus: robbed zombies pay out energy */if(r.t<=0||!r.e||r.e.dead)this.robEnd(h,r);}}
-  paintSlimes(o,x,gy,n,h0){const MU=((o.base&&o.base.char&&o.base.char.abilities)||[]).find(a=>a.id==='muse')||{spd:15,heal:0,buff:.03,bper:.003,stk:10,buffT:5,dmg:[1,4],str:100,drain:.5,give:[10,20],ext:.1,extCap:6};const have=(this.pslimes||[]).filter(q=>q.owner===o&&!q.done).length;n=Math.min(Math.round(n),(MU.cap||6)+3-have);for(let i=0;i<n;i++)(this.pslimes=this.pslimes||[]).push({owner:o,M:MU,x,gy,h:h0||6,vh:70+this.rng()*50,vx:(this.rng()-.5)*120,ph:'fly',t:0,col:Math.floor(this.rng()*5),face:1});}
+  paintSlimes(o,x,gy,n,h0){const MU=((o.base&&o.base.char&&o.base.char.abilities)||[]).find(a=>a.id==='muse')||{spd:20,heal:0,buff:.03,bper:.003,stk:10,buffT:5,dmg:[1,4],str:100,drain:.5,give:[10,20],ext:.1,extCap:6};const have=(this.pslimes||[]).filter(q=>q.owner===o&&!q.done).length;n=Math.min(Math.round(n),(MU.cap||6)+3-have);for(let i=0;i<n;i++)(this.pslimes=this.pslimes||[]).push({owner:o,M:MU,x,gy,h:h0||6,vh:70+this.rng()*50,vx:(this.rng()-.5)*120,ph:'fly',t:0,col:Math.floor(this.rng()*5),face:1});}
   /* 0.12.818 (Kyle) COLD: a shared mechanic any ice/snow move can use. addCold(e,n,src) stacks Cold on a zombie:
      each stack slows it 8% (up to 40%); at 6 stacks (12 for Alphas and bosses) it FREEZES solid (2s, Alphas/bosses 1s),
      tinted a dark icy blue, then gets 2.5s of thaw before Cold can build again. Stacks melt off one at a time after 3s
@@ -5232,7 +5234,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
           Comms.bubble(this,h,Comms.pick(['You want some? Come get some, putz!','Hey! Over here, schmucks!','Oy! Pick on someone your own size!','That all you got? My bubbe hits harder!','Come on then, you meshuggeneh corpses!']),true);return;}}
       /* Nail_Strip: IF a lane ahead (within 300px) has 3+ zombies coming, or a fast one (Screamer, werewolf), THEN spray that lane
          (Blind Aggression goes at 2; Preserve wants 4) */
-      if(NS&&h.nsT<=0&&(h.en||0)>=NS.en){let best=null,bn=0,fast=false;for(const L of [...new Set(live.map(lane))])for(const dir of [1,-1]){const inL=live.filter(e=>Math.abs(lane(e)-L)<7&&Math.sign(e.x-hx)===dir&&Math.abs(e.x-hx)<NS.range);const f=inL.some(e=>(e.E.spd||0)>=20);const sc=inL.length+(f?2:0);if(sc>bn){bn=sc;best={gy:L,dir};fast=f;}}
+      if(NS&&h.nsT<=0&&(h.en||0)>=NS.en){let best=null,bn=0,fast=false;for(const L of [...new Set(live.map(lane))])for(const dir of [1,-1]){const inL=live.filter(e=>Math.abs(lane(e)-L)<7&&Math.sign(e.x-hx)===dir&&Math.abs(e.x-hx)<NS.range);const f=inL.some(e=>(e.E.spd||0)>=25);const sc=inL.length+(f?2:0);if(sc>bn){bn=sc;best={gy:L,dir};fast=f;}}
         const need=T('aggr')>.8?2:T('energy')>.65?4:3;
         if(best&&bn>=need&&spendEnergy(h,NS.en,NS)){h.nsT=NS.cd*(1-(h.cdr||0));h.nstrip={t:0,T:NS.T,dir:best.dir};h.face=best.dir;h.abWhy='NAIL STRIP: '+(fast?'fast one coming':bn+' in a lane');h.abWhyT=this.t+3;
           const mul=(h.atk/h.base.atk)*h.rangedDmg;const x0=hx,x1=hx+best.dir*NS.range;
@@ -5286,7 +5288,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
             Comms.bubble(this,h,Comms.pick(['Smoke out!','Popping smoke!','Covering you!']),true);h.abWhy='SMOKE: '+why;h.abWhyT=this.t+3;
             setTimeoutSafe(this,.42,()=>{if(!h.alive)return;this.ev('whoosh',{});(this.nades=this.nades||[]).push({x0:h.x,x:h.x,x1:spot,gy0:h.gy||this.G,gy:sgy,t:0,T:SG.throw,A:SG,src:h});});return;}}
         if(SP&&h.spT<=0&&(h.en||0)>=SP.en&&!(h.throwT>0)){const FG2=(C2.abilities||[]).find(a=>a.id==='frag');const short=T('energy')>.6&&FG2&&(h.fgT||0)<3&&(h.en||0)-SP.en<FG2.en;
-          let best=null,bn=0,fast=false;for(const L of [...new Set(live.map(lane))]){for(const dir of [1,-1]){const inL=live.filter(e=>Math.abs(lane(e)-L)<7&&Math.sign(e.x-hx)===dir&&Math.abs(e.x-hx)<SP.range);const f=inL.some(e=>(e.E.spd||0)>=15);if(inL.length+(f?2:0)>bn){bn=inL.length+(f?2:0);best={gy:L,dir};fast=f;}}}
+          let best=null,bn=0,fast=false;for(const L of [...new Set(live.map(lane))]){for(const dir of [1,-1]){const inL=live.filter(e=>Math.abs(lane(e)-L)<7&&Math.sign(e.x-hx)===dir&&Math.abs(e.x-hx)<SP.range);const f=inL.some(e=>(e.E.spd||0)>=20);if(inL.length+(f?2:0)>bn){bn=inL.length+(f?2:0);best={gy:L,dir};fast=f;}}}
           const need=T('aggr')>.65?1:T('exec')>.7?3:2;   /* 0.12.413 (Kyle): uses Covering Fire more often (a zombie fewer needed) */
           if(best&&bn>=need&&!short&&spendEnergy(h,SP.en,SP)){h.spT=SP.cd*(1-(h.cdr||0));h.supp={t:0,T:SP.T,n:SP.n,fired:0,gy:best.gy,dir:best.dir};h.face=best.dir;Comms.bubble(this,h,Comms.pick(['Covering you!','Keep their heads down!','I got your back!','Covering fire!']),true);h.abWhy='SUPPRESS: '+(fast?'fast one coming':bn+' in a lane');h.abWhyT=this.t+3;return;}}}
       const FG=(C.abilities||[]).find(a=>a.id==='frag');if(FG){if(h.fgT==null)h.fgT=(FG?FG.cd:0)*.25;if(h.fgT>0)h.fgT-=dt;if(h.throwT>0){h.throwT-=dt;return;}
@@ -6727,7 +6729,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
         if(Math.abs(ddx)>6||Math.abs(hgy-q.gy)>3){const sp=31.5*dt;q.face=ddx>=0?1:-1;if(Math.abs(ddx)>6&&!(q.obDet!=null&&Math.abs(q.obDet-q.gy)>1))q.x+=Math.sign(ddx)*Math.min(Math.abs(ddx),sp);q.gy+=Math.sign(hgy-q.gy)*Math.min(Math.abs(hgy-q.gy),sp*.6);if(q.anim!=='hurt'&&q.anim!=='walk'){q.anim='walk';q.animT=0;}}
         else if(q.anim!=='hurt'){q.anim='idle';}continue;}
       const tgy=q.obDet!=null?q.obDet:(T.gy!=null?T.gy:this.G),dx=T.x-q.x;q.face=dx>=0?1:-1;
-      if(Math.abs(dx)>RB||Math.abs(tgy-q.gy)>3){const sp=31.5*dt*(1+(q.wis||0))*((q.SC&&q.SC.spd)||1);   /* 0.12.635 (Kyle): Snappy! moves 75% faster; 0.12.868: + her Wisdom % and her Dexterity's speed */if(Math.abs(dx)>RB&&!(q.obDet!=null&&Math.abs(q.obDet-q.gy)>1))q.x+=Math.sign(dx)*Math.min(Math.abs(dx)-RB+1,sp);q.gy+=Math.sign(tgy-q.gy)*Math.min(Math.abs(tgy-q.gy),sp*.6);if(q.anim!=='hurt'&&q.anim!=='walk'){q.anim='walk';q.animT=0;}}
+      if(Math.abs(dx)>RB||Math.abs(tgy-q.gy)>3){const sp=36.5*dt*(1+(q.wis||0))*((q.SC&&q.SC.spd)||1);   /* 0.12.635 (Kyle): Snappy! moves 75% faster; 0.12.868: + her Wisdom % and her Dexterity's speed */if(Math.abs(dx)>RB&&!(q.obDet!=null&&Math.abs(q.obDet-q.gy)>1))q.x+=Math.sign(dx)*Math.min(Math.abs(dx)-RB+1,sp);q.gy+=Math.sign(tgy-q.gy)*Math.min(Math.abs(tgy-q.gy),sp*.6);if(q.anim!=='hurt'&&q.anim!=='walk'){q.anim='walk';q.animT=0;}}
       else if(q.atkT<=0){q.atkT=SN.every/(q.buffT>0?1+(q.buff||0):1)/((q.SC&&q.SC.spd)||1)/(1+(q.wis||0));q.anim='atk';q.animT=0;q.hitDone=0;q.atkRow=this.rng()<.5?'attack1':'attack2';}
       else if(q.anim==='walk'){q.anim='idle';q.animT=0;}}
     this.snaps=this.snaps.filter(q=>!q.done);}
@@ -6737,7 +6739,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
         if(L.air!=null)for(const e of this.airNear(L.x1,L.air,PA.r,L.airE)){this.hitEnemy(e,this.rollDice(PA.dice)*am*(e===L.airE?1.3:1),o,{magic:1,blast:1,bx:L.x1});if(!e.dead){e.slow=Math.max(e.slow||0,PA.slow);e.slowT=Math.max(e.slowT||0,2);}}
         for(const e of L.air!=null?[]:this.enemies){if(e.dead||e.fly)continue;const dd=Math.hypot(e.x-L.x1,((e.gy!=null?e.gy:this.G)-L.gy1)*2);if(dd>PA.r)continue;this.hitEnemy(e,this.rollDice(PA.dice)*am*(dd<PA.r*.4?1.3:1),o,{magic:1,kb:8,blast:1,bx:L.x1});if(!e.dead){e.slow=Math.max(e.slow||0,PA.slow);e.slowT=Math.max(e.slowT||0,2);}}
         for(const c of ['#ff4a6a','#ffd23a','#4ad86a','#4aa8ff','#c04aff'])this.pfx({s:'bloom',x:L.x1+(this.rng()-.5)*30,y:L.air!=null?L.air:L.gy1,r:16+this.rng()*10,life:.8,c});this.shake=Math.max(this.shake||0,.25);this.ev('boom',{small:1});
-        const MU=((o.base&&o.base.char&&o.base.char.abilities)||[]).find(x=>x.id==='muse')||{spd:15,heal:0,buff:.03,bper:.003,stk:10,buffT:5,dmg:[1,4],str:100,drain:.5,give:[10,20],ext:.1,extCap:6};
+        const MU=((o.base&&o.base.char&&o.base.char.abilities)||[]).find(x=>x.id==='muse')||{spd:20,heal:0,buff:.03,bper:.003,stk:10,buffT:5,dmg:[1,4],str:100,drain:.5,give:[10,20],ext:.1,extCap:6};
         for(let i=0;i<Math.round(PA.drops||4);i++)(this.pslimes=this.pslimes||[]).push({owner:o,M:MU,x:L.x1,gy:L.gy1,h:L.air!=null?Math.max(6,L.gy1-L.air):6,vh:70+this.rng()*50,vx:(this.rng()-.5)*120,ph:'fly',t:0,col:Math.floor(this.rng()*5),face:1});}
       this.plobs=this.plobs.filter(L=>!L.done);}
     if(!this.pslimes||!this.pslimes.length)return;
@@ -6756,7 +6758,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
         const e=this.enemies.filter(z=>!z.dead&&!z.fly&&Math.abs(z.x-p.x)<130).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];
         if(!e){p.moving=0;continue;}const ex=e.x-p.x,ez=(e.gy!=null?e.gy:this.G)-p.gy;p.face=ex>=0?1:-1;
         if(Math.abs(ex)<34&&Math.abs(ez)<5){p.st='charge';p.t2=0;p.dtg=e;continue;}
-        const sp=(M.spd||15)*dt;   /* 0.12.869 (Kyle): Blobbies always move 15 */p.moving=1;p.x+=Math.sign(ex)*Math.min(Math.abs(ex),sp);p.gy+=Math.sign(ez)*Math.min(Math.abs(ez),sp*.7);continue;}
+        const sp=(M.spd||20)*dt;   /* 0.12.869 (Kyle): Blobbies always move 15 (0.12.871: 20, +5 like every unit) */p.moving=1;p.x+=Math.sign(ex)*Math.min(Math.abs(ex),sp);p.gy+=Math.sign(ez)*Math.min(Math.abs(ez),sp*.7);continue;}
       p.st=null;
       const tg=cand.sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];const dx=tg.x-p.x,dz=tg.gy-p.gy;p.face=dx>=0?1:-1;
       {const PC=['#ff4a6a','#ffd23a','#4ad86a','#4aa8ff','#c04aff'][p.col];p.gave=p.gave||[];   /* 0.12.862 (Kyle): passing a Living_Portrait gives it 10-20% of the slime's paint; every 10% is +1s for the portrait */
@@ -6769,7 +6771,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
         this.pfx({s:'bloom',x:q.x,y:q.gy,r:9,life:.45,c:PC});this.text(q.x,q.gy-30,'+'+hl+' PAINT x'+q.pst.length,'#ffd23a');continue;}}
       {const blk=this.enemies.find(z=>!z.dead&&!z.fly&&Math.sign(z.x-p.x)===Math.sign(dx)&&Math.abs(z.x-p.x)<26&&Math.abs(z.x-p.x)<Math.abs(dx)&&Math.abs((z.gy!=null?z.gy:this.G)-p.gy)<6);
         if(blk&&this.t>=(p.thruCd||0)){p.st='charge';p.t2=0;p.dtg=blk;p.thru=1;p.thruCd=this.t+1.2;continue;}}   /* a zombie in the way: lunge through it, toward the summon */
-      const sp=(M.spd||15)*dt;p.moving=1;   /* 0.12.869 (Kyle): Blobbies always move 15 */
+      const sp=(M.spd||20)*dt;p.moving=1;   /* 0.12.869 (Kyle): Blobbies always move 15 (0.12.871: 20) */
       p.x+=Math.sign(dx)*Math.min(Math.abs(dx),sp);p.gy+=Math.sign(dz)*Math.min(Math.abs(dz),sp*.7);}
     this.pslimes=this.pslimes.filter(p=>!p.done);}
   stepClones(dt,scroll){if(!this.clones||!this.clones.length)return;
