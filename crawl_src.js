@@ -6768,7 +6768,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
         this.pfx({s:'bloom',x:q.x,y:q.gy,r:9,life:.45,c:PC});this.text(q.x,q.gy-30,'+'+Math.max(1,Math.round(hl))+' PAINT','#ffd23a');continue;}}
       {const blk=this.enemies.find(z=>!z.dead&&!z.fly&&Math.sign(z.x-p.x)===Math.sign(dx)&&Math.abs(z.x-p.x)<26&&Math.abs(z.x-p.x)<Math.abs(dx)&&Math.abs((z.gy!=null?z.gy:this.G)-p.gy)<6);
         if(blk&&this.t>=(p.thruCd||0)){p.st='charge';p.t2=0;p.dtg=blk;p.thru=1;p.thruCd=this.t+1.2;continue;}}   /* a zombie in the way: lunge through it, toward the summon */
-      const inch=(.35+.65*Math.max(0,Math.sin(p.t*9)));const sp=(M.spd||14)*inch*dt;p.moving=1;
+      const inch=(.6+.4*Math.max(0,Math.sin(p.t*9)));const sp=(M.spd||14)*(M.chase||2)*inch*dt;p.moving=1;   /* 0.12.865 (Kyle): Blobbies hustle after Snappy! (twice their hop speed) so they catch the front line while the team walks */
       p.x+=Math.sign(dx)*Math.min(Math.abs(dx),sp);p.gy+=Math.sign(dz)*Math.min(Math.abs(dz),sp*.7);}
     this.pslimes=this.pslimes.filter(p=>!p.done);}
   stepClones(dt,scroll){if(!this.clones||!this.clones.length)return;
