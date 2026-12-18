@@ -2620,7 +2620,7 @@ const Brain={
     if(h.beat&&intent!=='retreat'){if(intent==='kite')xoff=Math.max(xoff,0);intent=intent==='kite'?'hold':intent;}   /* 0.12.596 K-Swiss stays in the mix while his beat plays (it only reaches so far) */
     // IF an ally is getting mobbed AND I'm selfless and ally-minded THEN move up to help
     const mobbed=bb.H.filter(o=>o!==h&&(bb.heat.get(o)||0)>=2&&o.hp/o.max<.6)[0];if(mobbed&&selfish<.5&&A>.4&&intent!=='retreat'){xoff+=14+40*(1-selfish*2);intent='cover';}
-    const runMul=.45+1.4*pace;
+    let runMul=.45+1.4*pace;
     if(near>=3)Brain.panic(g,h,'swarm');   /* Steady <-> Panicky: getting swarmed */
     /* 0.12.43 Pack Hunter <-> Lone Wolf also sets spacing: IF I'm a pack hunter THEN I drift in next to the nearest ally; IF a lone wolf THEN I keep room around me */
     {const pk=trait(h,'pack'),me=g.home(h)+xoff;const mates=bb.H.filter(o=>o!==h&&!o.pet);if(mates.length&&intent!=='retreat'){const m=mates.reduce((b,o)=>Math.abs(g.heroX(o)-me)<Math.abs(g.heroX(b)-me)?o:b,mates[0]);const dx=g.heroX(m)-me,d=Math.abs(dx);
@@ -2630,6 +2630,16 @@ const Brain={
       if(!h.cvDecide||g.t>h.cvDecide.until){const obs=(g.obst||[]).filter(o=>o.blk>0&&o.x<front-10&&Math.abs(o.x-me)<75&&o.x>g.heroX(h)-60).sort((p,q)=>Math.abs(p.x-me)-Math.abs(q.x-me));
         h.cvDecide={o:obs[0]||null,until:g.t+1.5+Math.random(),go:Math.random()<(cv-.55)/.45*(hp<.6?1:.7)};}
       const o=h.cvDecide.o;if(h.cvDecide.go&&o&&(g.obst||[]).includes(o)){const l=o.lanes[o.lanes.length-1],[a]=g.obSpan(o,l);return {xoff:a-5-g.home(h),intent:'hunker',runMul,reviveLane:l};}}}
+    /* 0.12.877 (Kyle) ZONE LEASH: reactions (charge, kite, cover, spacing...) only pull a hero so far from the zone he rolled: 1 zone for
+       On Track heroes up to 3 for New Plan ones. Every couple of seconds he has a chance to slip the leash for a bit (Aggressive and New Plan
+       heroes more often). Outside it, he jogs straight back. Revives, panic, pockets, searches and the other errands return earlier and never leash. */
+    h.leashOn=false;
+    if(h.zoneI!=null&&bb.E.length&&intent!=='retreat'){const zx=g.W*((h.zoneI+.5)/10+h.zoneJ)-(g.homeX||g.W*.58),pl=trait(h,'plan'),lw=trait(h,'pack'),nv=trait(h,'nerve'),pc=trait(h,'pace'),leash=g.W*(.08+.18*pl+.06*pc);   /* leash: On Track 1 zone .. New Plan 3; Fast and Furious a bit longer */
+      /* the chance to slip the leash for a few seconds comes from the sliders too: Aggressive, New Plan, Lone Wolf, Panicky and Selfish heroes roam more; Calculated, On Track, pack-minded, Steady and Selfless ones stay put */
+      const dz=Math.min(1,(danger||0)/3)*.5+(hp<.5?(.5-hp)*1.2:0)+(near>=3?.15:0);   /* getting into danger (zombies on me, low life, swarmed) is the biggest reason to slip the leash */
+      if(!h.leashDec||g.t>h.leashDec.until||(dz>.3&&!h.leashDec.free&&!h.leashDec.dz))h.leashDec={until:g.t+2+3*(1-pl)*Math.random()+Math.random(),dz:dz>.3,free:Math.random()<Math.min(.95,.04+.18*aggr+.12*pl+.1*lw+.08*nv+.08*selfish+dz)};
+      if(!h.leashDec.free){h.leashOn=true;xoff=Math.max(zx-leash,Math.min(zx+leash,xoff));
+        const cur=g.heroX(h)-g.home(h);if(Math.abs(cur-zx)>leash){runMul=Math.max(runMul,1.5+pace);if(intent==='hold')intent='regroup';}}}
     return {xoff:Math.max(-115,Math.min(95,xoff)),intent,runMul};},
   // energy: squanderers spend at every chance; preservers wait to unload several big hits in a row
   energyCall(u){const pres=trait(u,'energy');const en=u.en||0;if(u.burst>0)return true;
@@ -4637,7 +4647,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     // formation: everyone heads for their slot at their own pace; while marching, quicker heroes drift ahead and slow ones lag a little
     const avgMv=al.reduce((m,h)=>m+(MOVE[h.key]||26),0)/Math.max(1,al.length);
     al.forEach((h,i)=>{const mv=MOVE[h.key]||26;const drift=this.scroll?Math.max(-8,Math.min(10,(mv-avgMv)*.9)):0;let tx=this.exiting?this.W+60:(h.plan&&h.plan.goTo&&h.plan.goTo.crate?h.plan.goTo.crate.x:h.plan&&h.plan.reviveD&&!h.plan.reviveD.alive?h.plan.reviveD.x:h.plan&&h.plan.goTo&&h.plan.goTo.mine?h.plan.goTo.mine.x-DEFUSE_D:h.plan&&h.plan.goTo&&h.plan.goTo.ob?(()=>{const o=h.plan.goTo.ob;if(/search|disarm/.test(h.plan.intent))return this.searchSpot(o,h).x;const [a,b]=this.obSpan(o,o.lanes[0]);return h.x<(a+b)/2?a-6:b+6;})():h.plan&&h.plan.goTo&&h.plan.goTo.spot?h.plan.goTo.x:h.plan&&h.plan.goTo&&h.plan.goTo.isBanner?h.plan.goTo.x+((h.laneI||0)-1)*8:h.plan&&h.plan.goTo&&h.plan.goTo.alive?this.heroX(h.plan.goTo)+(h.plan.goTo.x<h.x?8:-8):this.home(h)+drift+(h.plan?(this._clear?Math.max(-6,h.plan.xoff):h.plan.xoff):0));tx=Math.max(8,Math.min(this.W-8,tx));   /* 0.12.58: with nothing near, nobody hangs far back (the march needs the party up front) */
-      if(!this.exiting&&trait(h,'range')>.55&&!(h.plan&&(h.plan.intent==='retreat'||h.plan.reviveD||h.plan.goTo))){const foe=this.enemies.filter(e=>!e.dead&&!e.boss&&!e.fly&&e.gy!=null&&Math.abs(e.gy-(h.gy||190))<4&&e.x>h.x&&e.x-h.x<90).reduce((b,e)=>!b||e.x<b.x?e:b,null);if(foe)tx=Math.max(tx,Math.min(this.home(h)+28,foe.x-12));}   // push forward into the fight
+      if(!this.exiting&&!h.leashOn&&trait(h,'range')>.55&&!(h.plan&&(h.plan.intent==='retreat'||h.plan.reviveD||h.plan.goTo))){const foe=this.enemies.filter(e=>!e.dead&&!e.boss&&!e.fly&&e.gy!=null&&Math.abs(e.gy-(h.gy||190))<4&&e.x>h.x&&e.x-h.x<90).reduce((b,e)=>!b||e.x<b.x?e:b,null);if(foe)tx=Math.max(tx,Math.min(this.home(h)+28,foe.x-12));}   // push forward into the fight
       if(h.bgo&&!this.exiting)tx=h.bgo.x+(h.bslot||0);if(h.mgGo&&!this.exiting)tx=h.mgGo.x-8;if(h.tinkGo!=null&&h.tink&&!this.exiting)tx=h.tinkGo;if(h.eatGo!=null&&h.eatC&&!this.exiting)tx=h.eatGo;   /* 0.12.488 Bub walks to his meal */   /* 0.12.424 walking over to a foundation */
       if(this.groves&&this.groves.length&&!this.exiting&&!h.pet&&h.grvWant&&!(h.plan&&(h.plan.reviveD||h.plan.goTo||/retreat|revive|search|disarm|defuse|portal/.test(h.plan.intent)))){const G=this.groves.find(G=>G.t<G.T);if(G){const m=G.r*.75;tx=Math.max(G.x-m,Math.min(G.x+m,tx));}}   /* 0.12.821: most friends like to stand in the Tranquility circle */
       h._tx=tx;const x0=h.x;const C=h.base.char;const rm=C?((h.plan&&/retreat|pocket|charge|kite|cover|regroup|gather|revive|herb|guard|search|disarm|portal|hunker|defuse/.test(h.plan.intent))||this.exiting?C.run:1):(h.plan?h.plan.runMul:1);h.running=C?rm>1:false;
