@@ -2478,6 +2478,20 @@ const Brain={
     if(!u.pet||!u.owner||!u.owner.alive)return null;if(u.hp/u.max<.3&&(g.bb.heat.get(u)||0))return null;
     if(u.orbPh==null)u.orbPh=Math.random()*6.28;const A=trait(u,'aware'),pace=trait(u,'pace');const ph=g.t*(.45+.5*pace)+u.orbPh;
     const R=16+18*(1-A);return {dx:Math.sin(ph)*R,dl:Math.round(Math.cos(ph)*1.2),ph};},
+  zoneWeights(g,h,T){const w=Array(10).fill(10),add=(i,v)=>{w[i]+=v;};const bb=g.bb;
+    /* range: Shooter tilts chance to the back zones, Slasher to the front (up to 8 points at the ends) */
+    for(let i=0;i<10;i++){const pos=(i-4.5)/4.5;add(i,8*(T.slash-.5)*2*pos+4*(T.aggr-.5)*2*pos);}   /* aggr: Blind Aggression tilts forward, Calculated back (up to 4) */
+    /* pack: Pack Hunters pull chance toward where the team stands, Lone Wolves push it away (up to 6 points) */
+    {const al=g.alive().filter(o=>o!==h&&!o.pet);if(al.length){const cx=al.reduce((a,o)=>a+g.heroX(o),0)/al.length,ci=Math.max(0,Math.min(9,Math.floor(cx/g.W*10))),pk=trait(h,'pack');
+      for(let i=0;i<10;i++){const d=Math.abs(i-ci);add(i,(1-2*pk)*6*Math.max(0,1-d/3));}}}
+    /* self: Selfless units pull chance toward the most hurt ally (up to 5) */
+    {const hu=g.alive().filter(o=>o!==h&&!o.pet&&o.hp<o.max*.6).sort((p,q)=>p.hp/p.max-q.hp/q.max)[0];if(hu){const ci=Math.max(0,Math.min(9,Math.floor(g.heroX(hu)/g.W*10)));for(let i=0;i<10;i++)add(i,5*(1-T.selfish)*Math.max(0,1-Math.abs(i-ci)/2));}}
+    /* aware: Enemy Awareness pulls chance toward the thickest pack (up to 4), Ally Awareness toward allies (pack above) */
+    {const c=Array(10).fill(0);for(const e of bb.E){const i=Math.max(0,Math.min(9,Math.floor(e.x/g.W*10)));c[i]++;}const mx=Math.max(...c);if(mx>0)for(let i=0;i<10;i++)add(i,4*(1-T.A)*c[i]/mx);}
+    /* nerve: Panicky units shy from the zones with the most zombies (up to 4) */
+    {const nv=trait(h,'nerve');if(nv>.5){const c=Array(10).fill(0);for(const e of bb.E){const i=Math.max(0,Math.min(9,Math.floor(e.x/g.W*10)));c[i]++;}const mx=Math.max(...c);if(mx>0)for(let i=0;i<10;i++)add(i,-8*(nv-.5)*c[i]/mx);}}
+    for(let i=0;i<10;i++)w[i]=Math.max(.5,w[i]);const tot=w.reduce((a,b)=>a+b,0);
+    return {w,tot,sig:g.push?1:0};},
   pickPosition(g,h,tgt){const bb=g.bb;const aggr=trait(h,'aggr'),slash=trait(h,'range'),pace=trait(h,'pace'),A=trait(h,'aware'),selfish=trait(h,'self');
     {const O=Brain.orbitOf(g,h);if(O)return {xoff:g.heroX(h.owner)+O.dx-g.home(h),intent:O.attack?'charge':'orbit',runMul:O.attack?2:.6+1.2*pace};}
     if(h.panicT>0){h.search=null;h.order=null;return {xoff:-95,intent:'retreat',runMul:2};}   /* panicking: running for it (drops any search, ignores orders) */
@@ -2493,10 +2507,14 @@ const Brain={
        front line (Slasher 10) 65%. Only where they LIKE to stand: every
        if/then below (charge, retreat, kite, pocket, cover...) still moves them freely. Out of a fight they keep the marching spots, so the
        screen can still move on. */
-    if(bb.E.length){const own=slash<.5?.25+.40*slash:.45+.50*(slash-.5),swarm=bb.E.length>=5;let f=swarm?own:slash<.5?own+.2:.70;   /* calm: everyone moves up a band (shooters to 45%, mid-range up with the front line at 70%) */
-      if(slash>.65&&bb.E.filter(e=>e.x<g.W*.5).length>=3)f=Math.min(f,.45);   /* front-liners drop back to 45% to help when 3+ zombies are in the back half */
-      xoff=g.W*f-(g.homeX||g.W*.58);}   /* 0.12.536 (Kyle) own spots: Shooter 0 = 25%, middle 5 = 45%, Slasher 10 = 70%. Everyone holds their own spot only while the team's swarmed (5+ zombies on screen); otherwise they move up a band. Front-liners fall back to help when zombies get into the back half */
-    else{xoff=(aggr-.5)*70+(slash-.5)*150;if(xoff>0)xoff*=.2;}
+    if(bb.E.length){   /* 0.12.876 (Kyle) HANGOUT ZONES: the screen is 10 zones (10% each). Each zone starts at a 10% chance; the sliders move bits of
+         those chances around, like accuracy moves a hit chance. When a unit thinks about where to be, it rolls a zone and holds it for a while
+         (On Track units longer, New Plan units re-roll sooner). Every if/then below (charge, retreat, kite, pocket, cover, revive...) still moves it freely. */
+      const Z=Brain.zoneWeights(g,h,{aggr,slash,A,selfish});
+      if(h.zoneI==null||g.t>=(h.zoneUntil||0)||h.zoneN!==Z.sig){let r=Math.random()*Z.tot,i=0;for(;i<9;i++){r-=Z.w[i];if(r<=0)break;}
+        h.zoneI=i;h.zoneJ=(Math.random()-.5)*.08;h.zoneN=Z.sig;h.zoneUntil=g.t+3+5*(1-trait(h,'plan'))+Math.random()*2;}
+      xoff=g.W*((h.zoneI+.5)/10+h.zoneJ)-(g.homeX||g.W*.58);}
+    else{h.zoneI=null;xoff=(aggr-.5)*70+(slash-.5)*150;if(xoff>0)xoff*=.2;}
     if(g.push){const hm=g.homeX||g.W*.58;xoff=Math.min(xoff+100,g.W*.9-hm);}   /* 0.12.537 PUSH: everyone's spot moves ~300px forward */   // Shooter (0) hangs well back, Slasher (10) stands well forward; no class rules
     const hp=h.hp/h.max,danger=bb.heat.get(h)||0;const near=bb.E.filter(e=>Math.abs(e.x-g.heroX(h))<45).length;
     // 0.12.11 (Kyle): plans account for ability cooldowns and distances. IF a close-range ability is ready (and affordable) THEN
