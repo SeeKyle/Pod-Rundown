@@ -1823,7 +1823,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.854</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.855</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -2498,7 +2498,7 @@ function showTree6(k,L,ov){const T=TREES[k][0],D=TREE6[k];let sel=null;ov.style.
     svg.innerHTML=h;};
   ov.onclick=e=>{if(e.target===ov)close();};ovHost().appendChild(ov);draw();}
 /* 0.12.680 (Kyle) the tree-7 screen: 6 talent tiers (3 each) every 5 points, module sockets under them, the ultimate stack at 30 */
-function showTree7(k,L,ov){tree6Css();const D=TREE7[k];let sel=null;ov.style.background='linear-gradient(180deg,#160b20,#07040b)';
+function showTree7(k,L,ov){tree6Css();const D=TREE7[k];let sel=null;t7PlanSync(k,L);let lockMsg='';const PL=T7_PRESET[k]||[];const locked=()=>{if(!L.plan7)return false;lockMsg=`The ${esc((PL[L.plan7-1]||{}).n||'preset').replace(/_/g,' ')} build is on. Switch to ${esc(L.planName||'Custom')} to change talents yourself.`;draw();return true;};ov.style.background='linear-gradient(180deg,#160b20,#07040b)';
   if(!document.getElementById('cc-tree7-css')){const st=document.createElement('style');st.id='cc-tree7-css';st.textContent=`
     #cc-tree .t7col{position:absolute;top:0;transform:translateX(-50%);width:66px;border-radius:8px;background:linear-gradient(180deg,#00000055,#00000077 85%,transparent);border:1px solid #2a1e14}
     #cc-tree .t7col.lock{background:linear-gradient(180deg,#00000099,#000000aa 85%,transparent)}
@@ -2522,7 +2522,7 @@ function showTree7(k,L,ov){tree6Css();const D=TREE7[k];let sel=null;ov.style.bac
     pk.style.cssText=`position:fixed;z-index:9100;left:50%;top:12%;transform:translateX(-50%);background:#1a0f24;border:2px solid ${col||'#7ad8ff'};border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:5px;box-shadow:0 0 30px #000;width:min(460px,92vw);max-height:76vh;overflow-y:auto`;
     const upsOf=v=>{const U=(D.ups||{})[v];if(!U||!U.length)return '';return `<div style="margin-top:4px;font-size:11px;opacity:.85">Upgrades: ${U.map(u=>`${u[2]} ${esc(String(u[1]).replace(/_/g,' '))} (${u[3]} pt${u[3]>1?'s':''})`).join(' · ')}</div>`;};
     pk.innerHTML=`<div style="font-weight:800;color:#e8dff5;text-align:center">${title}</div>`+(lockAt?`<div class="cc-sub" style="font-size:12px;text-align:center;color:#ffd27a">🔒 Unlocks at ${lockAt} mastery. Have a look and plan ahead.</div>`:'')+opts.map(o=>`<${lockAt?'div':'button'} class="cc-btn${cur===o.v?' go':''}" ${lockAt?'':`data-pk="${o.v}"`} style="text-align:left;font-size:12px;line-height:1.35;${lockAt?'cursor:default;opacity:.92':''}"><b>${o.icon} ${esc(String(o.name).replace(/_/g,' '))}</b><br><span style="opacity:.8;font-weight:400">${o.desc}</span>${upsOf(o.v)}</${lockAt?'div':'button'}>`).join('')+(lockAt?'':`<div class="cc-sub" style="font-size:11px;text-align:center">Swapping or clearing refunds the points in its upgrades.</div><button class="cc-btn" data-pk="__clear">Clear</button>`)+`<button class="cc-btn" data-pk="__x">Close</button>`;
-    pk.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const v=b.dataset.pk;pk.remove();if(v==='__x'||lockAt)return;onPick(v==='__clear'?null:v);persist();draw();});ov.appendChild(pk);};
+    pk.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const v=b.dataset.pk;pk.remove();if(v==='__x'||lockAt)return;if(locked())return;onPick(v==='__clear'?null:v);persist();draw();});ov.appendChild(pk);};
   const draw=()=>{const tr=L.tree||{},fr=talFree(L),m=L.mast||0;const nm=(CHAR[k]||{}).name||k;const OW=ov.clientWidth||window.innerWidth;const sm=OW<700;const SS=heroStats(k,L,null);
     const rowH=sm?56:64;ov.style.setProperty('--ts',(sm?40:46)+'px');const X=p=>(p/T7_BAR*100).toFixed(2)+'%';const Y=r=>r*rowH+rowH/2;const NR=7;
     const tile=(id,cls,icon,rk,max,can,extra)=>`<div class="tt ${cls} ${rk?'got':''} ${max&&rk>=max?'full':''} ${can&&fr?'can':''} ${(!rk&&!can)?'off':''} ${sel===id?'sel':''}" data-n="${id}" ${extra||''}>${icon}${max?`<span class="trk">${rk}/${max}</span>`:''}</div>`;
@@ -2539,7 +2539,7 @@ function showTree7(k,L,ov){tree6Css();const D=TREE7[k];let sel=null;ov.style.bac
     /* chains: a line between linked talents */
     let lines='';for(const t of D.talents){if(!t[5])continue;const a=D.talents.find(q=>q[0]===t[5]);const ra=D.talents.filter(q=>q[1]===a[1]).indexOf(a),rb=D.talents.filter(q=>q[1]===t[1]).indexOf(t);const on=(tr[a[0]]||0)>0;
       lines+=`<line x1="${T7_TIERS[a[1]]/T7_BAR*100}%" y1="${Y(ra)}" x2="${T7_TIERS[t[1]]/T7_BAR*100}%" y2="${Y(rb)}" stroke="${t[9]&&t[9].xor?(on?'#ffb347':'#8a5a2a'):(on?'#e8b850':'#6b5438')}" stroke-width="3"${t[9]&&t[9].xor?' stroke-dasharray="6 4"':''}/>`;}
-    const N=sel&&t7Node(k,sel);let info=`<div class="cc-sub" style="font-size:11.5px;text-align:center;padding:4px">Tap a talent or socket to read it.</div>`;
+    const N=sel&&!lockMsg&&t7Node(k,sel);let info=`<div class="cc-sub" style="font-size:11.5px;text-align:center;padding:4px">${lockMsg?`<span style="color:#ffd27a">🔒 ${lockMsg}</span>`:L.plan7?`<b style="color:#ffd27a">${esc(((PL[L.plan7-1]||{}).n||'').replace(/_/g,' '))}:</b> ${esc((PL[L.plan7-1]||{}).d||'')} Points are spent for you as you level. Tap a talent to read it.`:'Tap a talent or socket to read it.'}</div>`;lockMsg='';
     if(N){const rk=tr[N.id]||0,why=rk>=N.max?'':treeCanWhy(k,L,N.id),cr=treeCanRemove(k,L,N.id);const req=N.req&&t7Node(k,N.req);const xo=N.xor&&t7Node(k,N.xor);
       info=`<div style="display:flex;gap:10px;align-items:flex-start"><div style="font-size:30px;line-height:1">${N.icon}</div><div style="flex:1;min-width:0">
         <div style="font-weight:800;color:#e8dff5">${esc(N.name.replace(/_/g,' '))} <span style="font:700 11px monospace;color:#9d8fb0">Rank ${rk}/${N.max}</span> <span class="cc-sub" style="font-size:10.5px">${N.up?SKN(N.up).name.replace(/_/g,' ')+' upgrade':'Tier '+(N.tier+1)}</span></div>
@@ -2552,6 +2552,7 @@ function showTree7(k,L,ov){tree6Css();const D=TREE7[k];let sel=null;ov.style.bac
     ov.innerHTML=`<div class="tsc gd" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;color:#e8dff5;display:flex;flex-direction:column">
       <div class="gdhead">
         <div class="gdplate" style="flex:1;min-width:0;text-align:left"><b style="font-size:${sm?14:17}px">${esc(nm)}</b> <span class="gdsub">Mastery ${m}/${T7_BAR} · LV ${L.lvl||1}</span> <span class="gdsub" style="color:#7dff9a" title="Every mastery point: +3 max life and +2 max energy">+${3*m} life · +${2*m} energy</span></div>
+        <div class="gdplate" style="display:flex;gap:4px;align-items:center" title="${esc(L.plan7?((PL[L.plan7-1]||{}).d||''):'Your own build: spend the points however you like.')}"><select data-plan style="background:#1a0f24;color:#e8dff5;border:1px solid #7a5ad8;border-radius:6px;font:700 12px Georgia,serif;padding:3px 4px;max-width:160px">${[esc(L.planName||'Custom')].concat(PL.map(p=>esc(p.n.replace(/_/g,' '))+' (preset)')).map((t,i)=>`<option value="${i}"${(L.plan7||0)===i?' selected':''}>${t}</option>`).join('')}</select>${L.plan7?'':`<button class="cc-btn" data-pname title="Name your build" style="padding:2px 6px;font-size:12px">✏️</button>`}</div>
         <div class="gdplate gdpts">Points Available: <b>${fr}</b></div>
         <button class="cc-btn gdbtn" data-treset ${treeSpent(L)?'':'disabled'}>Undo Points</button>
         <button class="cc-btn go gdx" data-tclose title="Close">✕</button></div>
@@ -2568,7 +2569,7 @@ function showTree7(k,L,ov){tree6Css();const D=TREE7[k];let sel=null;ov.style.bac
     {const pc=ov.querySelector('.gdport');if(pc){try{const B=pc.getBoundingClientRect();pc.appendChild(idlePortrait(k,Math.max(40,Math.round(B.width-8)),Math.max(40,Math.round(B.height-6))));}catch(e){}}}
     {const sv0=ov.querySelector('.tsc'),fr0=ov.querySelector('.gdframe'),inf=ov.querySelector('.gdinfo'),hd=ov.querySelector('.gdhead');if(sv0&&fr0){fr0.style.zoom='';const room=sv0.clientHeight-(hd?hd.offsetHeight:0)-(inf?inf.offsetHeight:0)-6,h0=fr0.offsetHeight;if(h0>room&&room>100)fr0.style.zoom=String(Math.max(.5,room/h0));}}
     const scE=ov.querySelector('.t6sc');if(scE)scE.scrollLeft=sx;
-    ov.querySelectorAll('[data-n]').forEach(e=>{e.onclick=()=>{const id=e.dataset.n;if(sel===id){if(treeAdd(k,L,id)){sfx('level');persist();}}sel=id;draw();};e.oncontextmenu=ev=>{ev.preventDefault();sel=e.dataset.n;if(treeRemove(k,L,sel))persist();draw();};});
+    ov.querySelectorAll('[data-n]').forEach(e=>{e.onclick=()=>{const id=e.dataset.n;if(sel===id&&L.plan7){locked();return;}if(sel===id){if(treeAdd(k,L,id)){sfx('level');persist();}}sel=id;draw();};e.oncontextmenu=ev=>{ev.preventDefault();sel=e.dataset.n;if(locked())return;if(treeRemove(k,L,sel))persist();draw();};});
     const clearUps=sk=>{if(!sk||!D.ups[sk])return;for(const u of D.ups[sk])delete (L.tree||{})[u[0]];};
     ov.querySelectorAll('[data-sk]').forEach(e=>e.onclick=()=>{const at=+e.dataset.sk;const S=D.skills.find(q=>q.at===at);
       pickUp(`New skill (at ${at}): ${m<at?'the '+S.opts.length+' choices':'pick one of '+S.opts.length}`,S.opts.map(v=>({v,icon:SKN(v).icon,name:SKN(v).name,desc:treeHL(String(lifeTok(ABIL_DESC[v],L)||''))})),(L.ab6||{})[at],v=>{L.ab6=L.ab6||{};clearUps(L.ab6[at]);if(v)L.ab6[at]=v;else delete L.ab6[at];},null,m<at?at:0);});
@@ -2576,11 +2577,13 @@ function showTree7(k,L,ov){tree6Css();const D=TREE7[k];let sel=null;ov.style.bac
     ov.querySelectorAll('[data-nud]').forEach(e=>e.onclick=()=>{const at=+e.dataset.nud;const N=D.nudge.find(q=>q.at===at);pickUp(m<at?'Behavior: the choices':'Behavior: pick one',N.opts.map((o,i)=>({v:String(i),icon:o[1],name:o[0],desc:esc(o[3])})),String((L.nud7||{})[at]),v=>{L.nud7=L.nud7||{};if(v!=null)L.nud7[at]=+v;else delete L.nud7[at];},'#7ad8ff',m<at?at:0);});
     {const e=ov.querySelector('[data-perk]');if(e)e.onclick=()=>{pickUp(m<D.perk?'Perk: the choices':'Perk: pick one',quirkPool(L).map(p=>({v:p,icon:'✦',name:INSP_PASSIVE[p][0],desc:esc(INSP_PASSIVE[p][1]).slice(0,240)})),L.perk7,v=>{L.perk7=v||null;},'#d89ad8',m<D.perk?D.perk:0);};}
     ov.querySelectorAll('[data-st]').forEach(e=>e.onclick=()=>{const at=+e.dataset.st;if(m<at)return;pickUp(`+${T7_STATV} stat (at ${at})`,STAT_ORD.map(n=>({v:n,icon:'＋',name:STAT_NAME6[n],desc:esc(STAT6_TIP[n]||'')})),(L.mod6||{})[at],v=>{L.mod6=L.mod6||{};if(v)L.mod6[at]=v;else delete L.mod6[at];},'#a6d82e');});
-    ov.querySelectorAll('[data-bp]').forEach(bp=>bp.onclick=()=>{if(tree6Bar(k,L,1)){sfx('level');persist();}draw();});
-    ov.querySelectorAll('[data-bm]').forEach(bm=>bm.onclick=()=>{if(tree6Bar(k,L,-1))persist();draw();});
-    const ad=ov.querySelector('[data-add]');if(ad)ad.onclick=()=>{if(treeAdd(k,L,sel)){sfx('level');persist();}draw();};
-    const rm=ov.querySelector('[data-rm]');if(rm)rm.onclick=()=>{if(treeRemove(k,L,sel))persist();draw();};
-    ov.querySelector('[data-treset]').onclick=()=>{treeReset(L);persist();draw();};
+    ov.querySelectorAll('[data-bp]').forEach(bp=>bp.onclick=()=>{if(locked())return;if(tree6Bar(k,L,1)){sfx('level');persist();}draw();});
+    ov.querySelectorAll('[data-bm]').forEach(bm=>bm.onclick=()=>{if(locked())return;if(tree6Bar(k,L,-1))persist();draw();});
+    const ad=ov.querySelector('[data-add]');if(ad)ad.onclick=()=>{if(locked())return;if(treeAdd(k,L,sel)){sfx('level');persist();}draw();};
+    const rm=ov.querySelector('[data-rm]');if(rm)rm.onclick=()=>{if(locked())return;if(treeRemove(k,L,sel))persist();draw();};
+    ov.querySelector('[data-treset]').onclick=()=>{if(locked())return;treeReset(L);persist();draw();};
+    {const ps=ov.querySelector('[data-plan]');if(ps)ps.onchange=()=>{t7SetPlan(k,L,+ps.value);sel=null;sfx('level');persist();draw();};}
+    {const pn=ov.querySelector('[data-pname]');if(pn)pn.onclick=()=>{let v=null;try{v=prompt('Name your build',L.planName||'Custom');}catch(e){}if(v!=null){v=String(v).trim().slice(0,24);L.planName=v||null;persist();draw();}};}
     ov.querySelector('[data-tclose]').onclick=close;};
   ov.onclick=e=>{if(e.target===ov)close();};ovHost().appendChild(ov);draw();}
 function showTree(k){const s=SLOT(),L=s&&s.heroes[k];if(!L)return;L.tk=k;treeInit(L);const T=treeOf(k);if(!T)return;let ov=document.getElementById('cc-tree');if(ov)ov.remove();
@@ -2842,6 +2845,7 @@ function cdrTable(k,d){const I=inspE(d);const r=I&&I.mod&&I.mod.cdr;if(!r)return
   return `<div style="margin-top:6px;font-size:11px"><b>⏱ ${esc(heroDef(k).name)} with −${r}% cooldowns</b><table style="border-collapse:collapse;margin-top:3px">${rows.map(([n,v])=>`<tr><td style="padding:1px 10px 1px 0">${esc(n)}</td><td style="opacity:.6">${f(v)}</td><td style="padding:0 6px">→</td><td style="color:#a6ff2e"><b>${f(v*(1-Math.min(.5,r/100)))}</b></td></tr>`).join('')}</table></div>`;}
 function beginStage(){{const w=document.getElementById('cc-benchwin');if(w)w.remove();}
   const s=SLOT(),run=s.run;panel.hidden=true;CC.paused=false;
+  try{for(const k of run.team||[])t7PlanSync(k,s.heroes[k]);}catch(e){}   /* 0.12.855 talent presets spend new points before the stage */
   /* 0.12.73 (Kyle) Retry: snapshot everything at the start of the stage (heroes, HP, items, herbs, kit, buffs, gold, parts, supplies, run state) */
   if(run.retries==null)run.retries=1;try{const r2=Object.assign({},run);delete r2.snap;run.snap=JSON.stringify({run:r2,gold:s.gold||0,parts:s.parts||0,heroes:s.heroes,best:s.best});}catch(e){run.snap=null;}
   if(run.inStage===run.stage)run.retryStage=run.stage;run.inStage=run.stage;   /* 0.12.394: starting the same stage again (a loss, a restart, a quit or a refresh) means it's not a first try */
