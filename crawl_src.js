@@ -6508,7 +6508,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
   batAI(e,dt,scroll,al){if(!al.length){e.x-=scroll*dt;return;}let T=e.target;if(!T||!T.alive||this.rng()<dt*.05){const up=al.filter(o=>o.perch&&o.perch.k==='tower'&&o.perchSt==='on');T=e.target=up.length&&this.rng()<.7?up[Math.floor(this.rng()*up.length)]:al[Math.floor(this.rng()*al.length)];}   /* 0.12.326 (Kyle): fliers ignore the tower and go for whoever is up there */
     const tx=this.heroX(T),tgy=(T.gy||this.G)-(T.leapH||0)*1.2*UNIT_SCALE;e.gy=T.gy||this.G;e.atkT=(e.atkT||0)+dt;e.walkT+=dt;const sp=e.E.spd*(1-(e.slow||0));
     if(e.swoop){const S=e.swoop;S.t+=dt;const u=Math.min(1,S.t/S.T);const dip=Math.sin(Math.PI*u);e.x+=(tx+S.side*2-e.x)*Math.min(1,dt*6)-scroll*dt;e.y=S.y0+(tgy-(S.feint?34:20)-S.y0)*dip;e.face=tx<e.x?-1:1;
-      if(!S.hit&&!S.feint&&u>=.5){S.hit=1;if(Math.abs(e.x-tx)<14&&T.alive){const d=Math.max(1,Math.floor(zRoll(this,e)*e.dmgMul));this.hurtHero(T,d,e);}e.bites=(e.bites||0)+1;if(e.bites>=2){e.bites=0;e.restT=3.5;}}
+      if(!S.hit&&!S.feint&&u>=.5){S.hit=1;if(Math.abs(e.x-tx)<14&&T.alive){if(T.key&&!T.pet&&!T.dog&&this.batSwat(T,e))return;const d=Math.max(1,Math.floor(zRoll(this,e)*e.dmgMul));this.hurtHero(T,d,e);}e.bites=(e.bites||0)+1;if(e.bites>=2){e.bites=0;e.restT=3.5;}}
       if(u>=1)e.swoop=null;return;}
     if(e.alt==null){e.alt=52+this.rng()*22;e.orbR=24+this.rng()*18;}if(e.restT>0){e.restT-=dt;e.atkT=Math.min(e.atkT,e.E.atk-.2);}   /* 0.12.413 (Kyle): two bites, then back up */
     {const top=Math.max(30,this.G*.4);e.alt=Math.max(e.alt,(T.gy||this.G)-top-6);}e.orb=(e.orb||this.rng()*6)+dt*2.9;const ph=e.phase||0;const hx=tx+Math.cos(e.orb)*e.orbR,hy=tgy-e.alt-Math.sin(e.orb*2)*7;   /* 0.12.422 (Kyle): a bit lower, and they swoop-bob around while they hover */   // 0.12.302 (Kyle): circle HIGHER and wider, with a bob
@@ -6516,6 +6516,12 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     const dx=hx-e.x,dy=hy-e.y,L=Math.hypot(dx,dy)||1,st=Math.min(L,sp*dt);e.x+=dx/L*st-scroll*dt;e.y+=dy/L*st;e.face=dx<0?-1:1;
     {const bob=Math.sin(this.t*2.4+ph)*10+Math.sin(this.t*4.1+ph*1.7)*5-Math.abs(Math.sin(this.t*1.3+ph*2.3))*8,bx=Math.sin(this.t*1.9+ph*.7)*6;e.y+=bob-(e.lastBob!=null?e.lastBob:bob);e.x+=bx-(e.lastBx!=null?e.lastBx:bx);e.lastBob=bob;e.lastBx=bx;}   /* 0.12.422 (Kyle): idle swoop-bob, applied straight to the bat so it always shows */
     if(e.atkT>=e.E.atk&&Math.abs(e.x-tx)<40&&!(e.stun>0)){e.atkT=0;e.swoop={t:0,T:.75,y0:e.y,side:e.x>tx?1:-1};}}
+  /* 0.12.904 (Kyle): melee heroes can swing up at a diving bat. 25% + 1% per Presence (max 75%). A hit lands their normal melee damage; if it kills the bat, the bite never lands. */
+  batSwat(h,e){const C=h.base&&h.base.char;if(!C||!C.melee||C.melee.flame||!this.isMeleeHero(h)||h.stun>0||h.leap||h.whirl)return false;const PRE=(h.st6&&h.st6.PRE)||0;
+    if(this.rng()>=Math.min(.75,.25+.01*PRE))return false;const hx=this.heroX(h);h.face=e.x>=hx?1:-1;h.swingAnim=C.combo?'attack1':null;h.animM=.45;h.animT=0;
+    const roll=(this.rollDice(C.melee.dice)+(C.melee.flat||0)+(h.flatMelee||0)+((h.fl6&&h.fl6.melee)||0))*(h.meleeDmg||1);
+    this.fx.push({k:'arc',x:h.x,gy:(h.gy||this.G)-22,dir:h.face,t:0,life:.3,raw:1,big:1});this.hitEnemy(e,Math.max(1,Math.round(roll)),h);
+    if(e.dead){this.text(hx,(h.gy||this.G)-58,'SWAT!','#ffd23f');return true;}return false;}
   screamAI(e,dt,scroll,al){const SC=e.E.scream;if(e.scrCd>0)e.scrCd-=dt;
     if(e.scrT>0){e.x-=scroll*dt;e.scrT-=dt;e.moving=false;e.ringT=(e.ringT||0)-dt;if(e.ringT<=0&&!e.scrDone){e.ringT=.22;this.fx.push({k:'ring',x:e.x+e.face*3,y:(e.gy!=null?e.gy:this.G)-15,t:0,r:14,c:'#ff8a8a'});}
       if(!e.scrDone&&e.scrT<=SC.T*.5){e.scrDone=1;this.screamCall(e);}return true;}
