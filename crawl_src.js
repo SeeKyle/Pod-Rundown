@@ -1985,7 +1985,7 @@ CHAR.painter={name:'The_Painter',role:'Paintbrush + Paint Flick',flatHp:0,stamin
     {id:'snappy',name:'Sketch_Snappy!',en:50,cd:25,heal:.4,hp:24,   /* 0.12.652 (Kyle): less tanky (was 35) */dice:[2,4],every:1.4,reach:26,slow:.4},   // 0.12.617 (Kyle): paints Snappy, a three-headed snapping plant that bites, slows and soaks hits until it wilts   // paints a rainbow copy of a teammate that fights for 9s at 50% of their swing; it drips into a sticky puddle when it's done
     {id:'splash',name:'Color_Splash',en:45,cd:8,dice:[2,6],r:63,slow:.25,slowT:2},   // a sweeping brush stroke: a wave of paint in front of her (magic) that slows
     {id:'partillery',name:'Paint_Artillery',en:55,cd:18.5,r:55,dice:[2,4],slow:.2,drops:4,range:230},   // 0.12.620 (Kyle) an ability-slot pick: lobs a big paint block high in the air; it splats over a wide area and its droplets become paint slimes
-    {id:'muse',name:'Muse',passive:1,ch:.15,icd:.6,dmg:[1,2],cap:6,heal:.05,   /* 0.12.652 (Kyle): slimes heal Snappy! 5% (was 12%) */buff:.15,buffT:5,life:10,spd:12},
+    {id:'muse',name:'Muse',passive:1,ch:.15,icd:.6,dmg:[1,2],cap:6,heal:.05,   /* 0.12.652 (Kyle): slimes heal Snappy! 5% (was 12%) */buff:.15,buffT:5,life:10,spd:14},
     {id:'still',name:'Still_Life',en:50,cd:16,r:50,stun:1.3,dice:[1,4],range:210},   // 0.12.630 module pick: paints a frame around a pack that freezes it
     {id:'wetcanvas',name:'Wet_Canvas',passive:1,slow:.15,slowT:2,drip:0}]};   // module pick: her paint flicks leave zombies sticky   // 0.12.619 (Kyle): her hits can fling off a droplet that becomes a little paint slime; it inches to her nearest paint summon and merges in: heals it a little and pumps it up (+15% damage and attack speed for 5s)
 
@@ -3315,7 +3315,7 @@ class Game{
   robEnd(h,r){const L=h.robL||[];const i=L.indexOf(r);if(i>=0)L.splice(i,1);if(r.e){r.e.robN=0;r.e.robA=0;r.e.robT=0;}this.robSum(h);}
   robSum(h){h.robGain=(h.robL||[]).reduce((s,r)=>s+r.n*r.per*(r.keep!=null?r.keep:.5),0);h.robN=(h.robL||[]).length;}
   robStep(dt){for(const h of this.heroes)if(h.robL&&h.robL.length)for(const r of h.robL.slice()){r.t-=dt;if(r.e)r.e.robT=r.t;if(r.e&&r.e.dead&&!r.paid){r.paid=1;const RB=(h.base&&h.base.char&&h.base.char.abilities||[]).find(a=>a.id==='robbery');if(RB&&RB.killEn>0&&h.alive){const g=r.n*RB.killEn;h.en=Math.min(h.enMax||100,(h.en||0)+g);this.text(this.heroX(h),(h.gy||this.G)-44,'+'+Math.round(g)+' EN','#7ad0ff');}}   /* 0.12.711 Heavy_Pockets full bonus: robbed zombies pay out energy */if(r.t<=0||!r.e||r.e.dead)this.robEnd(h,r);}}
-  paintSlimes(o,x,gy,n,h0){const MU=((o.base&&o.base.char&&o.base.char.abilities)||[]).find(a=>a.id==='muse')||{life:10,spd:12,heal:.05,buff:.15,buffT:5,dmg:[1,4]};const have=(this.pslimes||[]).filter(q=>q.owner===o&&!q.done).length;n=Math.min(Math.round(n),(MU.cap||6)+3-have);for(let i=0;i<n;i++)(this.pslimes=this.pslimes||[]).push({owner:o,M:MU,x,gy,h:h0||6,vh:70+this.rng()*50,vx:(this.rng()-.5)*120,ph:'fly',t:0,col:Math.floor(this.rng()*5),face:1});}
+  paintSlimes(o,x,gy,n,h0){const MU=((o.base&&o.base.char&&o.base.char.abilities)||[]).find(a=>a.id==='muse')||{life:10,spd:14,heal:.05,buff:.15,buffT:5,dmg:[1,4]};const have=(this.pslimes||[]).filter(q=>q.owner===o&&!q.done).length;n=Math.min(Math.round(n),(MU.cap||6)+3-have);for(let i=0;i<n;i++)(this.pslimes=this.pslimes||[]).push({owner:o,M:MU,x,gy,h:h0||6,vh:70+this.rng()*50,vx:(this.rng()-.5)*120,ph:'fly',t:0,col:Math.floor(this.rng()*5),face:1});}
   /* 0.12.818 (Kyle) COLD: a shared mechanic any ice/snow move can use. addCold(e,n,src) stacks Cold on a zombie:
      each stack slows it 8% (up to 40%); at 6 stacks (12 for Alphas and bosses) it FREEZES solid (2s, Alphas/bosses 1s),
      tinted a dark icy blue, then gets 2.5s of thaw before Cold can build again. Stacks melt off one at a time after 3s
@@ -6737,7 +6737,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
         if(L.air!=null)for(const e of this.airNear(L.x1,L.air,PA.r,L.airE)){this.hitEnemy(e,this.rollDice(PA.dice)*am*(e===L.airE?1.3:1),o,{magic:1,blast:1,bx:L.x1});if(!e.dead){e.slow=Math.max(e.slow||0,PA.slow);e.slowT=Math.max(e.slowT||0,2);}}
         for(const e of L.air!=null?[]:this.enemies){if(e.dead||e.fly)continue;const dd=Math.hypot(e.x-L.x1,((e.gy!=null?e.gy:this.G)-L.gy1)*2);if(dd>PA.r)continue;this.hitEnemy(e,this.rollDice(PA.dice)*am*(dd<PA.r*.4?1.3:1),o,{magic:1,kb:8,blast:1,bx:L.x1});if(!e.dead){e.slow=Math.max(e.slow||0,PA.slow);e.slowT=Math.max(e.slowT||0,2);}}
         for(const c of ['#ff4a6a','#ffd23a','#4ad86a','#4aa8ff','#c04aff'])this.pfx({s:'bloom',x:L.x1+(this.rng()-.5)*30,y:L.air!=null?L.air:L.gy1,r:16+this.rng()*10,life:.8,c});this.shake=Math.max(this.shake||0,.25);this.ev('boom',{small:1});
-        const MU=((o.base&&o.base.char&&o.base.char.abilities)||[]).find(x=>x.id==='muse')||{life:10,spd:12,heal:.05,buff:.15,buffT:5,dmg:[1,4]};
+        const MU=((o.base&&o.base.char&&o.base.char.abilities)||[]).find(x=>x.id==='muse')||{life:10,spd:14,heal:.05,buff:.15,buffT:5,dmg:[1,4]};
         for(let i=0;i<Math.round(PA.drops||4);i++)(this.pslimes=this.pslimes||[]).push({owner:o,M:MU,x:L.x1,gy:L.gy1,h:L.air!=null?Math.max(6,L.gy1-L.air):6,vh:70+this.rng()*50,vx:(this.rng()-.5)*120,ph:'fly',t:0,col:Math.floor(this.rng()*5),face:1});}
       this.plobs=this.plobs.filter(L=>!L.done);}
     if(!this.pslimes||!this.pslimes.length)return;
@@ -6754,7 +6754,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
         const e=this.enemies.filter(z=>!z.dead&&!z.fly&&Math.abs(z.x-p.x)<130).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];
         if(!e){p.moving=0;continue;}const ex=e.x-p.x,ez=(e.gy!=null?e.gy:this.G)-p.gy;p.face=ex>=0?1:-1;
         if(Math.abs(ex)<34&&Math.abs(ez)<5){p.st='charge';p.t2=0;p.dtg=e;continue;}
-        const hop=Math.max(0,Math.sin(p.t*7));const sp=(M.spd||12)*1.3*hop*dt;p.moving=1;p.x+=Math.sign(ex)*Math.min(Math.abs(ex),sp);p.gy+=Math.sign(ez)*Math.min(Math.abs(ez),sp*.7);continue;}
+        const hop=Math.max(0,Math.sin(p.t*7));const sp=(M.spd||14)*1.3*hop*dt;p.moving=1;p.x+=Math.sign(ex)*Math.min(Math.abs(ex),sp);p.gy+=Math.sign(ez)*Math.min(Math.abs(ez),sp*.7);continue;}
       p.st=null;
       const tg=cand.sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];const dx=tg.x-p.x,dz=tg.gy-p.gy;p.face=dx>=0?1:-1;
       if(Math.abs(dx)<7&&Math.abs(dz)<5){p.ph='merge';p.t=0;const q=tg.q;   /* merge: heal it a little and pump it up */
@@ -6762,7 +6762,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
         q.buffT=M.buffT||5;q.buff=M.buff||.15;q.flashT=.3;this.pfx({s:'bloom',x:q.x,y:q.gy,r:9,life:.45,c:['#ff4a6a','#ffd23a','#4ad86a','#4aa8ff','#c04aff'][p.col]});this.text(q.x,q.gy-30,'+PAINT','#ffd23a');continue;}
       {const blk=this.enemies.find(z=>!z.dead&&!z.fly&&Math.sign(z.x-p.x)===Math.sign(dx)&&Math.abs(z.x-p.x)<26&&Math.abs(z.x-p.x)<Math.abs(dx)&&Math.abs((z.gy!=null?z.gy:this.G)-p.gy)<6);
         if(blk&&this.t>=(p.thruCd||0)){p.st='charge';p.t2=0;p.dtg=blk;p.thru=1;p.thruCd=this.t+1.2;continue;}}   /* a zombie in the way: lunge through it, toward the summon */
-      const inch=(.35+.65*Math.max(0,Math.sin(p.t*9)));const sp=(M.spd||12)*inch*dt;p.moving=1;
+      const inch=(.35+.65*Math.max(0,Math.sin(p.t*9)));const sp=(M.spd||14)*inch*dt;p.moving=1;
       p.x+=Math.sign(dx)*Math.min(Math.abs(dx),sp);p.gy+=Math.sign(dz)*Math.min(Math.abs(dz),sp*.7);}
     this.pslimes=this.pslimes.filter(p=>!p.done);}
   stepClones(dt,scroll){if(!this.clones||!this.clones.length)return;
