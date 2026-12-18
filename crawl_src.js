@@ -1028,7 +1028,7 @@ Object.assign(TREE7,{
       al_homun:[['u_alh1','Long_Life','🕐',5,{sk:'al_homun',add:{T:1}},'Homunculus lasts +{1}s.',[{sk:'al_homun',add:{count:1}},'Twins: a second Homunculus crawls out.']],['u_alh2','Strong_Flesh','💪',3,{sk:'al_homun',add:{hits:.15}},'Homunculus hits {15}% harder.']],
       al_philo:[['u_alx1','Eternal','🕐',5,{sk:'al_philo',add:{T:1}},'Philosophers_Stone lasts +{1}s.',[{sk:'al_philo',add:{dr:.15}},'Hardened: the team also takes 15% less damage.']],['u_alx2','True_Stone','💎',5,{sk:'al_philo',add:{hot:.04}},'Philosophers_Stone heals {4}% more.'],['u_alx3','Pure_Gold','💰',3,{sk:'al_philo',add:{'st.dm':.03}},'Philosophers_Stone gives +{3}% more damage.'],['u_alx4','Quick_Stone','♻️',3,{sk:'al_philo',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
       al_toxic:[['u_alt1','Long_Rain','🕐',5,{sk:'al_toxic',add:{T:.5}},'Toxic_Rain falls +{0.5}s longer.',[{sk:'al_toxic',add:{stun:.2}},'Choking: every tick stuns 0.2s.']],['u_alt2','Acid_Rain','☔',5,{sk:'al_toxic',add:{hits:.06}},'Toxic_Rain hits {6}% harder.'],['u_alt3','Wide_Cloud','☁️',3,{sk:'al_toxic',add:{r:8}},'Toxic_Rain +{8}px wider.'],['u_alt4','Quick_Cloud','♻️',3,{sk:'al_toxic',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
-    nudge:NUDGE7(['Bonker','🍾','more of a Slasher: she bonks up close'],['Lobber','🧪','more of a Shooter: she hangs back and throws'],['Mad','🐂','more Reckless: she pushes in'],['Careful_Chemist','🧱','more Careful: she keeps her distance']),perk:20},
+    nudge:NUDGE7(['Bonker','🍾','more of a Slasher: she gets in close and lobs point-blank'],['Lobber','🧪','more of a Shooter: she hangs back and throws'],['Mad','🐂','more Reckless: she pushes in'],['Careful_Chemist','🧱','more Careful: she keeps her distance']),perk:20},
   cultist:{start:['syphon','tentacle','pact'],   /* 0.12.754 rebuilt the Warhound way: every talent works his void bolts, dagger, Life_Tether, tentacles, Ritual_Blade, Profane_Restoration or Call_of_Cthulhu */
     talents:[
       ["cu2",0,"More_Tentacles","🦑",3,"",{"ab":"tentacle","add":{"cap":1}},"+{1} tentacle at once."],
@@ -1590,7 +1590,7 @@ const CHAR={
       //   -6 accuracy, -10% move and attack speed, and he gets grumpy.
       {id:'baked',name:'Wake_n_Bake',passive:1,dodge:.2,dr:.2,en:1,   /* 0.12.151 (Kyle): +1 energy a second (was 2) */mspd:.2,slide:4,soberAfter:10,acc:-6,slow:.1}]},   // 0.12.79: high bonuses doubled + slides 4 toward slasher
   /* 0.12.437 (Kyle) the ALCHEMIST: one trinket and three potion slots. She lobs little flasks, brews bigger ones, and every potion she uses can set off her trinket's on-cast effects. */
-  alchemist:{name:'Undead_Alchemist',role:'Flask Bonk + Poison Flask',flatHp:0,stamina:4.5,hpPerStamina:7,armorPts:2,dodge:.06,kbRes:.25,
+  alchemist:{name:'Undead_Alchemist',role:'Poison Flask',flatHp:0,stamina:4.5,hpPerStamina:7,armorPts:2,dodge:.06,kbRes:.25,
     melee:{dice:[1,4],every:1.25,reach:16,kb:8,hitAt:.2},
     ranged:{dice:[1,4],flat:0,every:.4,range:210,clip:1,reload:6.5,pellets:1}   /* 0.12.833: one flask, 0.5s throw, 7.25s to mix the next */,   /* 0.12.466 (Kyle): a touch less (1d6, was 1d6+1) */   /* 0.12.463 (Kyle): a lobbed poison flask every 2.6s */
     acc:16,walkPenalty:10,crit:.08,critMul:1.8,luck:24,xp:0,run:2,turn:.22,enMax:100,enRegen:5,
@@ -5424,7 +5424,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       // IF an enemy is in syphon range AND (I'm hurt OR nothing is on me) THEN drain it (free)
       if(SY&&h.syT<=0&&!h.syph&&(h.en||0)>=(SY.en||0)){const T=live.filter(e=>Math.abs(e.x-hx)<=SY.range&&e.x>-4).sort((p,q)=>(hp<.6?Math.abs(p.x-hx)-Math.abs(q.x-hx):q.hp-p.hp))[0];const onMe=live.some(e=>!e.fly&&Math.abs(e.x-hx)<16);
         if(T&&(hp<.9||!onMe)&&spendEnergy(h,SY.en||0,SY)){h.syT=SY.cd*(1-(h.cdr||0));h.syph={t:0,acc:0,tg:T};unstealth(h);this.ev('zap',{});return;}}}
-    const mt=h.perch&&h.perch.hp>0?null:this.enemies.filter(e=>!e.dead&&!e.fly&&(e.boss?e.x-e.w-h.x<=reachPx&&e.x>h.x-4:Math.abs(e.x-this.heroX(h))<=reachPx&&(e.gy==null||Math.abs(e.gy-h.gy)<2.5))).sort((p,q)=>Math.abs(p.x-h.x)-Math.abs(q.x-h.x))[0];
+    /* 0.12.873 (Kyle): the Alchemist is ranged only (no Flask Bonk); she lobs her flasks at close zombies too */const mt=(h.perch&&h.perch.hp>0)||h.key==='alchemist'?null:this.enemies.filter(e=>!e.dead&&!e.fly&&(e.boss?e.x-e.w-h.x<=reachPx&&e.x>h.x-4:Math.abs(e.x-this.heroX(h))<=reachPx&&(e.gy==null||Math.abs(e.gy-h.gy)<2.5))).sort((p,q)=>Math.abs(p.x-h.x)-Math.abs(q.x-h.x))[0];
     // ---- Wave Dash in progress: slide forward along the lane, cutting everything in the line once
     if(h.dash){const D=h.dash;D.t+=dt;const k=Math.min(1,D.t/D.T);const nx=D.x0+(D.x1-D.x0)*(1-(1-k)*(1-k));const px=h.x;h.x=nx;h.pauseT=Math.max(h.pauseT||0,.05);
       D.trail.push(nx);if(D.trail.length>7)D.trail.shift();
