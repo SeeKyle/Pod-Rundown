@@ -941,11 +941,11 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!
       else if(h.nstrip&&U.shot2){A=U.shot2;f=Math.floor(g.t*16)%A.n;}   /* 0.12.211 Edward's Nail_Strip */
       else if(h.supp&&U.shot2){A=U.shot2;f=Math.floor(g.t*16)%A.n;}   /* 0.12.199 Soldier: Suppressing_Fire (sighted-in stance, muzzle flashing) */
       else if(h.cast&&h.cast.anim&&U[h.cast.anim]){A=U[h.cast.anim];f=Math.min(A.n-1,Math.floor(h.cast.t/h.cast.T*A.n));}   /* casting animations */
-      else if(h.iaiA&&U.iai){const I=h.iaiA,H=.25;if(I.t<H){A=U.iai;f=Math.min(A.n-1,Math.floor(I.t/H*A.n));}else{A=U.draw||U.melee;f=Math.min(A.n-1,3+Math.floor((I.t-H)/.2*2));}}   /* 0.12.234 Cheez: Iaijutsu sheathe-hold then the draw */
+      else if(h.iaiA&&U.iai){const I=h.iaiA,H=.25;if(I.t<H){A=U.iai;f=Math.min(A.n-1,Math.floor(I.t/H*A.n));}else{A=U.draw||U.melee||U.attack1||U.idle;f=Math.min(A.n-1,3+Math.floor((I.t-H)/.2*2));}}   /* 0.12.234 Cheez: Iaijutsu sheathe-hold then the draw */
       else if(h.sipT>0&&U.sake){A=U.sake;f=Math.floor(g.t*6)%A.n;}   /* Cheez: Sake_Break swig */
       else if(h.throwT>0&&U.throw){A=U.throw;f=Math.min(A.n-1,Math.floor((1-h.throwT/(h.throwT0||.45))*A.n));}
       else if(h.dash&&U.runatk){A=U.runatk;f=Math.min(A.n-1,3+Math.floor(h.dash.t/h.dash.T*2));}
-      else if(h.animM>0){A=(h.swingAnim&&U[h.swingAnim])||U.melee;const D=h.swingAnim==='attack2'?.36:.45;f=Math.min(A.n-1,Math.floor((1-h.animM/D)*A.n));}
+      else if(h.animM>0){A=(h.swingAnim&&U[h.swingAnim])||U.melee||U.attack1||U.idle;   /* 0.12.854 a hero sheet missing a swing pose falls back to its basic attack instead of vanishing */const D=h.swingAnim==='attack2'?.36:.45;f=Math.min(A.n-1,Math.floor((1-h.animM/D)*A.n));}
       else if(h.aimHold>0&&U.ranged){A=rTilt(h,U);f=0;}   /* 0.12.163 holding the aim before the shot */
       else if(h.animR>0&&h.firedMoving&&!U.walkfire&&h.key==='edward'&&mov){A=(h.running&&U.run)||U.walk;f=Math.floor(g.t*(h.running?12:8))%A.n;}   /* 0.12.223 (Kyle): Edward fires on the move (no accuracy loss), so he keeps his walk/run legs going instead of sliding in the firing pose */
       else if(h.animR>0){A=(h.firedMoving&&!h.aimTilt&&U.walkfire)||rTilt(h,U);f=Math.min(A.n-1,Math.floor((1-h.animR/(h.animRT||.5))*A.n));}
@@ -1823,7 +1823,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.853</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.854</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
