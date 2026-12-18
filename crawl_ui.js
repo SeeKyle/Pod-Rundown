@@ -1319,7 +1319,7 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!
     const fade=q.anim==='death'?Math.max(0,1-Math.max(0,q.animT-.7)/.4):Math.min(1,q.t/.3);
     ctx.save();ctx.globalAlpha=.22*fade;ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(Math.round(q.x),q.gy,7,1.6,0,0,7);ctx.fill();ctx.restore();
     if(q.anim!=='death'){ctx.save();ctx.globalCompositeOperation='lighter';glow(ctx,q.x,q.gy-8,q.buffT>0?12:9,`hsl(${(g.t*90+q.x*3)%360},90%,60%)`,q.buffT>0?.28:.12);ctx.restore();}
-    const pk=q.t<.6?q.t/.6:1;ctx.save();if(pk<1)portalClip(ctx,q.x,q.gy,pk,26);shrinkAt(ctx,q.x,q.gy,HS);drawUnit(ctx,A,fr,q.x,q.gy,ART_SCALE/A.pre/HS,fade<1?fade:null,0,0,((q.face||1)>0)!==!!A.faceR);ctx.restore();if(pk<1)paintPortal(ctx,q.x,q.gy,pk,g.t,26);
+    const pk=q.t<.6?q.t/.6:1;ctx.save();if(pk<1)portalClip(ctx,q.x,q.gy,pk,26);shrinkAt(ctx,q.x,q.gy,HS);drawUnit(ctx,A,fr,q.x,q.gy,ART_SCALE/A.pre/HS*(1+(q.buffT>0?q.buff||0:0)),fade<1?fade:null,0,0,((q.face||1)>0)!==!!A.faceR);ctx.restore();if(pk<1)paintPortal(ctx,q.x,q.gy,pk,g.t,26);
     if(q.anim!=='death'&&q.hp<q.max){const w=14,x0=Math.round(q.x-w/2),y0=Math.round(q.gy-26);ctx.fillStyle='#000a';ctx.fillRect(x0-1,y0-1,w+2,3);ctx.fillStyle='#4ad86a';ctx.fillRect(x0,y0,Math.round(w*Math.max(0,q.hp/q.max)),1);}};
   const drawPslimeP=(p)=>{const A=UNITS.pslime['c'+p.col];if(!A)return;let fr=p.ph==='fly'?2:p.moving?Math.floor(p.t*12)%A.n:0;let al=1;
     if(p.st==='charge')fr=(Math.floor(p.t2*(10+p.t2*30))%2)?5:6;else if(p.st==='dash')fr=4;else if(p.st==='rest')fr=0;   /* squash and wiggle faster, then lunge */
@@ -1823,7 +1823,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.866</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.867</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
