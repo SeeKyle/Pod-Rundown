@@ -3843,9 +3843,9 @@ class Game{
       if(hurt>=1&&near(140,40).length>=2||hurt>=2){h.en-=OF.en;T.ofrenda=cd(OF);this.abilXp(h,OF);(this.ofr=this.ofr||[]).push({x:hx+(h.face||1)*6,gy,t:0,dur:OF.dur,r:OF.r,heal:OF.heal,en2:OF.en2,encore:OF.encore||0,src:h});
         this.text(hx,gy-56,'ODE TO JOY!','#ffb040');this.fx.push({k:'ring',x:hx,y:gy-6,r:OF.r,t:0,c:'#ffb040'});this.gearFire(h,'cast');if(this.rng()<.4)Comms.bubble(this,h,Comms.pick(['Beethoven.','Turn it up.','Ode... to... joy.']));}}}
   /* 0.12.472/0.12.490 Loyal Companion (25s) / Road_Warrior (10s): if his Traveling_Companion goes down she comes back on her own */
-  palBackStep(h,dt){const C=h.base&&h.base.char;const EL=C&&(C.abilities||[]).find(a=>a.id==='elite');if(!EL||!EL.back||!h.alive){h.palBack=null;return;}
+  palBackStep(h,dt){const C=h.base&&h.base.char;const EL=C&&(C.abilities||[]).find(a=>a.id==='elite');if(!EL||!h.alive){h.palBack=null;return;}const BK=EL.back||35;   /* 0.12.900 (Kyle): she always comes back 35s after going down (talents make it faster) */
     if((this.pets||[]).some(p=>p.owner===h&&p.alive&&p.key==='flannel_pal')){h.palBack=null;return;}
-    if(h.palBack==null)h.palBack=EL.back;h.palBack-=dt;if(h.palBack<=0){h.palBack=null;this.callPal(h,{heal:0});this.text(h.x,this.G-70,'she\'s back!','#7dff9a');}}
+    if(h.palBack==null)h.palBack=BK;h.palBack-=dt;if(h.palBack<=0){h.palBack=null;this.callPal(h,{heal:0,side:1});const p=(this.pets||[]).find(q=>q.owner===h&&q.alive);this.text(p?Math.max(20,p.x+20):h.x,this.G-70,'she\'s back!','#7dff9a');}}
   /* 0.12.489 (Kyle) BROOD_BOT */
   bbStep(h,dt){const C=(h.base&&h.base.char)||CHAR.broodbot,A=id=>(C.abilities||[]).find(a=>a.id===id);const T=h.bbT2=h.bbT2||{spiderbot:1.5,detonate:6,botclock:8,wireweb:4};for(const k in T)if(T[k]>0)T[k]-=dt;
     if(h.ocT>0)h.ocT-=dt;
@@ -5898,7 +5898,8 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(EL.palFace&&pal.base&&pal.base.char){const c=pal.base.char=JSON.parse(JSON.stringify(pal.base.char));if(c.melee&&c.melee.dice)c.melee.dice=[c.melee.dice[0],c.melee.dice[1]+EL.palFace];if(c.ranged&&c.ranged.dice)c.ranged.dice=[c.ranged.dice[0],c.ranged.dice[1]+EL.palFace];}}   /* 0.12.791 (Kyle) Partner, Elite and Elite_Hunters talents */   /* 0.12.472 Travel tree */
     {const GS=gearStat(this.slot,h.key,['W2']);if(GS){if(GS.hpPct){pal.max*=1+GS.hpPct/100;pal.hp=pal.max;}if(GS.dmgPct)pal.atk*=1+GS.dmgPct/100;if(GS.acc)pal.acc+=GS.acc;if(GS.crit)pal.crit+=GS.crit/100;if(GS.dodge)pal.dodge+=GS.dodge/100;
       if(GS.armor)pal.armorPts+=GS.armor;if(GS.kbRes)pal.kbRes+=GS.kbRes/100;if(GS.move)pal.mvMul+=GS.move/100;if(GS.cdr)pal.cdr=Math.min(.5,GS.cdr/100);if(GS.luck)pal.luck+=GS.luck;}pal.gp=gearProcs(this.slot,h.key,['W2']);}   /* 0.12.469 (Kyle): the Companion Weapon slot */
-    this.pets.push(pal);this.fx.push({k:'poof',x:pal.x,y:this.G-20,t:0});}
+    if(PB.side)pal.x=-14;   /* 0.12.900: coming back after going down, she runs in from the left edge */
+    this.pets.push(pal);if(!PB.side)this.fx.push({k:'poof',x:pal.x,y:this.G-20,t:0});}
   tripBoom(T){const A=T.A,h=T.owner,AIR=T.airY!=null;T.done=1;this.fx.push({k:'boom',x:T.x,gy:AIR?T.airY+8:T.gy,t:0,life:1.15,raw:1});this.ev('boom',{});this.shake=Math.max(this.shake||0,.55);
     const base=this.rollDice(T.dice||[2,4])+(T.flat||0)+((h&&h.flatRanged)||0);const mul=(h&&h.base?(h.atk/h.base.atk)*(h.rangedDmg||1):1);   /* 0.12.55: a Sapper's own bomb hits 25% harder */
     for(const e of this.enemies){if(e.dead||(!e.fly)===AIR)continue;const dx=AIR?Math.hypot(e.x-T.x,this.flyY(e)-T.airY):Math.abs(e.x-T.x),dz=AIR?0:Math.abs((e.gy!=null?e.gy:this.G)-T.gy);   /* 0.12.738: an air burst hits the fliers around it */

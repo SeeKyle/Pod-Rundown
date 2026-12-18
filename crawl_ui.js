@@ -729,7 +729,7 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!
         glow(ctx,f.x,f.gy-16,10+10*(1-k),f.c,.55*al);ctx.globalAlpha=al;ctx.fillStyle=f.c;for(let i=0;i<10;i++){const a=i*.628+f.x,rr=R*(.6+.4*((i*37)%10)/10);ctx.fillRect(f.x+Math.cos(a)*rr-1,f.gy-4+Math.sin(a)*rr*.38-1-k*10*((i%3)+1),2,2);}
         ctx.restore();continue;}
       if(f.k==='dashghost'){const d=f.face||1;ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(154,230,255,${.55*(1-k)})`;ctx.lineWidth=1;for(const [yy,ln] of [[-20,10],[-13,14],[-6,9]]){ctx.beginPath();ctx.moveTo(f.x-d*4,f.gy+yy);ctx.lineTo(f.x-d*(4+ln*(1-k*.5)),f.gy+yy);ctx.stroke();}ctx.restore();continue;}   /* 0.12.808 Dash speed lines */
-      if(f.k==='gbpull'){ctx.save();ctx.globalCompositeOperation='lighter';const now=performance.now()/1000,a0=.55+.45*(f.a||0);   /* 0.12.805 (Kyle): Grave_Bite's wicked red life-drain tether */
+      if(f.k==='gbpull'){ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';const now=performance.now()/1000,a0=.55+.45*(f.a||0);   /* 0.12.805 (Kyle): Grave_Bite's wicked red life-drain tether */
         for(const [w,c,amp,ph] of [[4,'rgba(140,0,20,'+(.35*a0)+')',5,0],[2,'rgba(255,40,60,'+(.6*a0)+')',3.5,1.7],[.9,'rgba(255,110,110,'+(.8*a0)+')',2,3.1]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();for(let i=0;i<=14;i++){const u=i/14,x=f.x0+(f.x1-f.x0)*u,y=f.y0+(f.y1-f.y0)*u+Math.sin(u*9+now*18+ph)*amp*Math.sin(u*Math.PI);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);}ctx.stroke();}
         glow(ctx,f.x0,f.y0,6,'#ff2030',.5*a0);glow(ctx,f.x1,f.y1,4,'#ff4050',.45*a0);
         for(let i=0;i<4;i++){const u=((now*2.2+i/4)%1),x=f.x0+(f.x1-f.x0)*u,y=f.y0+(f.y1-f.y0)*u+Math.sin(u*9+now*18)*3*Math.sin(u*Math.PI);ctx.fillStyle='rgba(255,70,80,.9)';ctx.fillRect(x-1,y-1,2,2);}
@@ -1239,8 +1239,8 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!
   /* 0.12.849 Odessa_Graves: Hexbound thralls (a zombie with green eyes, purple hex marks and a glowing green spirit thread to her),
      her ring of hex candles, the Rhystic_Slash wave and its hex marks */
   const drawThrall=T=>{const h=T.owner;const up=T.rise>0?1-T.rise/.6:1;const fade=Math.min(1,(T.dur-T.t)/.6);
-    if(h&&h.alive){const hx=g.heroX(h),hy=(h.gy||g.G)-14,tx=T.x,ty=T.gy-12,mx=(hx+tx)/2,my=Math.max(hy,ty)+6+Math.sin(g.t*3+T.id)*2;
-      ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.35*fade*up;ctx.strokeStyle='#5aff6a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(hx,hy);ctx.quadraticCurveTo(mx,my,tx,ty);ctx.stroke();
+    if(h&&h.alive){const hx=g.heroX(h),hy=(h.gy||g.G)-21,tx=T.x,ty=T.gy-19,mx=(hx+tx)/2,my=Math.max(hy,ty)+5+Math.sin(g.t*3+T.id)*2;   /* 0.12.900 (Kyle): thread meets them at the mid-section, rounded ends */
+      ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';ctx.globalAlpha=.35*fade*up;ctx.fillStyle='#5aff6a';for(const [px,py] of [[hx,hy],[tx,ty]]){ctx.beginPath();ctx.arc(px,py,2.2,0,7);ctx.fill();}ctx.strokeStyle='#5aff6a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(hx,hy);ctx.quadraticCurveTo(mx,my,tx,ty);ctx.stroke();
       ctx.globalAlpha=(.75+.25*Math.sin(g.t*9+T.id))*fade*up;ctx.strokeStyle='#c8ffb8';ctx.lineWidth=1;ctx.stroke();ctx.restore();}
     const fe={type:'zombie',skin:T.skin,E:{scale:.88},x:T.x,gy:T.gy+(1-up)*6,lane:0,walkT:T.walkT,animT:T.animT,face:T.face,moving:T.moving,hitFlash:0,max:1,hp:1};
     ctx.save();ctx.globalAlpha=fade*Math.max(.2,up);try{drawEnemy(fe);}catch(_){}ctx.restore();
@@ -1823,7 +1823,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.899</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.900</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
