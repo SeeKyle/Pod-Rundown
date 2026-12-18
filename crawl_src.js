@@ -5574,12 +5574,16 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if((!pal&&this.enemies.some(e=>!e.dead))||(pal&&pal.hp<pal.max*.93)){h.calling={t:0,T:PB.cast};return;}}
     // ---- Brick Throw (the companion): never misses, always hurts, usually stuns
     const BB=(C.abilities||[]).find(a=>a.id==='brick');if(BB){if(h.brT==null)h.brT=(BB?BB.cd:0)*.3;if(h.brT>0)h.brT-=dt;
-      if(h.brT<=0&&!mt&&tgt&&Math.abs(tgt.x-h.x)<=BB.range&&(h.en||0)>=BB.en*(1+.3*trait(h,'energy')-.15)&&spendEnergy(h,BB.en,BB)){h.brT=BB.cd*(1-(h.cdr||0));h.animM=.45;
+      const batT=this.enemies.filter(e=>!e.dead&&e.type==='bat'&&e.x>0&&e.x<this.W&&Math.abs(e.x-h.x)<=BB.range).sort((p,q)=>Math.abs(p.x-h.x)-Math.abs(q.x-h.x))[0];   /* 0.12.905 (Kyle): she can throw her brick up at a bat */
+      const bTg=batT&&(!tgt||mt||Math.abs(batT.x-h.x)<80)?batT:(!mt?tgt:null);
+      if(h.brT<=0&&bTg&&Math.abs(bTg.x-h.x)<=BB.range&&(h.en||0)>=BB.en*(1+.3*trait(h,'energy')-.15)&&spendEnergy(h,BB.en,BB)){h.brT=BB.cd*(1-(h.cdr||0));h.animM=.45;
         const dmg=(this.rollDice(C.ranged.dice)+(C.ranged.flat||0)+(h.flatRanged||0))*(C.ranged.dmgMul||1)*BB.dmgMul*(h.atk/h.base.atk)*h.rangedDmg;
-        h._forceBox='bot';const p=this.shoot(h,tgt,'brick',dmg,{});p.sure=1;p.stunCh=BB.stunCh;p.stunT=BB.stunT;p.spd=136;this.aim(p,h,tgt);h._forceBox=null;return;}}
+        h._forceBox='bot';const p=this.shoot(h,bTg,'brick',dmg,{});p.sure=1;p.stunCh=BB.stunCh;p.stunT=BB.stunT;p.spd=136;this.aim(p,h,bTg);h._forceBox=null;return;}}
     // ---- 0.12.68 Bottle_Distraction (the companion): IF a pack of 3+ is bunched up THEN lob a bottle 150-167 world px out, just BEHIND them,
     //   so they turn around and walk away from us to check the noise
     {const BO=(C.abilities||[]).find(a=>a.id==='bottle');if(BO){if(h.boT==null)h.boT=(BO?BO.cd:0)*.4;if(h.boT>0)h.boT-=dt;
+      if(h.boT<=0&&(h.en||0)>=BO.en){const bat=this.enemies.find(e=>!e.dead&&e.type==='bat'&&e.x>0&&e.x<this.W&&Math.abs(e.x-h.x)<=140);   /* 0.12.905 (Kyle): a bottle thrown up at a bat does a little damage (1d4) */
+        if(bat&&spendEnergy(h,BO.en,BO)){h.boT=BO.cd*(1-(h.cdr||0));h.animM=.45;const p=this.shoot(h,bat,'brick',this.rollDice([1,4]),{});p.sure=1;p.glass=1;p.spd=136;this.aim(p,h,bat);return;}}
       if(h.boT<=0&&(h.en||0)>=BO.en){const hx=this.heroX(h),live=this.enemies.filter(e=>!e.dead&&!e.boss&&!e.fly&&e.x>hx&&e.x<this.W&&!(e.distractT>0));let best=null,bn=0;
         /* 0.12.230 (Kyle: the pull is half as wide now) she aims so the noise lands just behind the back of a tight knot: it only reaches zombies
            within 72px of the bottle, so she looks for the spot (just behind any zombie) that catches the most of them, same lane band (+-14) */
@@ -6508,7 +6512,8 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
   batAI(e,dt,scroll,al){if(!al.length){e.x-=scroll*dt;return;}let T=e.target;if(!T||!T.alive||this.rng()<dt*.05){const up=al.filter(o=>o.perch&&o.perch.k==='tower'&&o.perchSt==='on');T=e.target=up.length&&this.rng()<.7?up[Math.floor(this.rng()*up.length)]:al[Math.floor(this.rng()*al.length)];}   /* 0.12.326 (Kyle): fliers ignore the tower and go for whoever is up there */
     const tx=this.heroX(T),tgy=(T.gy||this.G)-(T.leapH||0)*1.2*UNIT_SCALE;e.gy=T.gy||this.G;e.atkT=(e.atkT||0)+dt;e.walkT+=dt;const sp=e.E.spd*(1-(e.slow||0));
     if(e.swoop){const S=e.swoop;S.t+=dt;const u=Math.min(1,S.t/S.T);const dip=Math.sin(Math.PI*u);e.x+=(tx+S.side*2-e.x)*Math.min(1,dt*6)-scroll*dt;e.y=S.y0+(tgy-(S.feint?34:20)-S.y0)*dip;e.face=tx<e.x?-1:1;
-      if(!S.hit&&!S.feint&&u>=.5){S.hit=1;if(Math.abs(e.x-tx)<14&&T.alive){if(T.key&&!T.pet&&!T.dog&&this.batSwat(T,e))return;const d=Math.max(1,Math.floor(zRoll(this,e)*e.dmgMul));this.hurtHero(T,d,e);}e.bites=(e.bites||0)+1;if(e.bites>=2){e.bites=0;e.restT=3.5;}}
+      if(!S.feint&&S.sw==null)S.sw=T.key&&!T.pet&&!T.dog?this.batSwingPlan(T):0;if(S.sw&&!S.swDone&&u>=S.sw.u){S.swDone=1;if(this.batSwing(T,e,S.sw.good)){e.swoop=null;return;}}   /* 0.12.905 swing timing */
+      if(!S.hit&&!S.feint&&u>=.5){S.hit=1;if(Math.abs(e.x-tx)<14&&T.alive){const d=Math.max(1,Math.floor(zRoll(this,e)*e.dmgMul));this.hurtHero(T,d,e);}e.bites=(e.bites||0)+1;if(e.bites>=2){e.bites=0;e.restT=3.5;}}
       if(u>=1)e.swoop=null;return;}
     if(e.alt==null){e.alt=52+this.rng()*22;e.orbR=24+this.rng()*18;}if(e.restT>0){e.restT-=dt;e.atkT=Math.min(e.atkT,e.E.atk-.2);}   /* 0.12.413 (Kyle): two bites, then back up */
     {const top=Math.max(30,this.G*.4);e.alt=Math.max(e.alt,(T.gy||this.G)-top-6);}e.orb=(e.orb||this.rng()*6)+dt*2.9;const ph=e.phase||0;const hx=tx+Math.cos(e.orb)*e.orbR,hy=tgy-e.alt-Math.sin(e.orb*2)*7;   /* 0.12.422 (Kyle): a bit lower, and they swoop-bob around while they hover */   // 0.12.302 (Kyle): circle HIGHER and wider, with a bob
@@ -6516,11 +6521,15 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     const dx=hx-e.x,dy=hy-e.y,L=Math.hypot(dx,dy)||1,st=Math.min(L,sp*dt);e.x+=dx/L*st-scroll*dt;e.y+=dy/L*st;e.face=dx<0?-1:1;
     {const bob=Math.sin(this.t*2.4+ph)*10+Math.sin(this.t*4.1+ph*1.7)*5-Math.abs(Math.sin(this.t*1.3+ph*2.3))*8,bx=Math.sin(this.t*1.9+ph*.7)*6;e.y+=bob-(e.lastBob!=null?e.lastBob:bob);e.x+=bx-(e.lastBx!=null?e.lastBx:bx);e.lastBob=bob;e.lastBx=bx;}   /* 0.12.422 (Kyle): idle swoop-bob, applied straight to the bat so it always shows */
     if(e.atkT>=e.E.atk&&Math.abs(e.x-tx)<40&&!(e.stun>0)){e.atkT=0;e.swoop={t:0,T:.75,y0:e.y,side:e.x>tx?1:-1};}}
-  /* 0.12.904 (Kyle): melee heroes can swing up at a diving bat. 25% + 1% per Presence (max 75%). A hit lands their normal melee damage; if it kills the bat, the bite never lands. */
-  batSwat(h,e){const C=h.base&&h.base.char;if(!C||!C.melee||C.melee.flame||!this.isMeleeHero(h)||h.stun>0||h.leap||h.whirl)return false;const PRE=(h.st6&&h.st6.PRE)||0;
-    if(this.rng()>=Math.min(.75,.25+.01*PRE))return false;const hx=this.heroX(h);h.face=e.x>=hx?1:-1;h.swingAnim=C.combo?'attack1':null;h.animM=.45;h.animT=0;
-    const roll=(this.rollDice(C.melee.dice)+(C.melee.flat||0)+(h.flatMelee||0)+((h.fl6&&h.fl6.melee)||0))*(h.meleeDmg||1);
-    this.fx.push({k:'arc',x:h.x,gy:(h.gy||this.G)-22,dir:h.face,t:0,life:.3,raw:1,big:1});this.hitEnemy(e,Math.max(1,Math.round(roll)),h);
+  /* 0.12.905 (Kyle): melee heroes swing up at almost every diving bat (90%), but the timing has to be right. The swing goes off at one of 4 points
+     in the dive: too soon, two good ones (just before the bite), or too late. The good timing is 40% + 1% per Presence (80% max). A good swing hits for their
+     normal melee damage; if it kills the bat, the bite never lands. A mistimed swing whiffs. */
+  batSwingPlan(h){const C=h.base&&h.base.char;if(!C||!C.melee||C.melee.flame||!this.isMeleeHero(h))return 0;if(this.rng()>=.9)return 0;
+    const PRE=(h.st6&&h.st6.PRE)||0,good=this.rng()<Math.min(.8,.4+.01*PRE);const U=[.2,.38,.47,.64];const i=good?(this.rng()<.5?1:2):(this.rng()<.5?0:3);return {u:U[i],good};}
+  batSwing(h,e,good){if(!h.alive||h.stun>0||h.leap||h.whirl||e.dead)return false;const C=h.base.char;const hx=this.heroX(h);h.face=e.x>=hx?1:-1;h.swingAnim=C.combo?'attack1':null;h.animM=.45;h.animT=0;
+    this.fx.push({k:'arc',x:h.x,gy:(h.gy||this.G)-22,dir:h.face,t:0,life:.3,raw:1,big:1});
+    if(!good){this.text(hx,(h.gy||this.G)-50,'whiff','#9a8fb0');return false;}
+    const roll=(this.rollDice(C.melee.dice)+(C.melee.flat||0)+(h.flatMelee||0)+((h.fl6&&h.fl6.melee)||0))*(h.meleeDmg||1);this.hitEnemy(e,Math.max(1,Math.round(roll)),h);
     if(e.dead){this.text(hx,(h.gy||this.G)-58,'SWAT!','#ffd23f');return true;}return false;}
   screamAI(e,dt,scroll,al){const SC=e.E.scream;if(e.scrCd>0)e.scrCd-=dt;
     if(e.scrT>0){e.x-=scroll*dt;e.scrT-=dt;e.moving=false;e.ringT=(e.ringT||0)-dt;if(e.ringT<=0&&!e.scrDone){e.ringT=.22;this.fx.push({k:'ring',x:e.x+e.face*3,y:(e.gy!=null?e.gy:this.G)-15,t:0,r:14,c:'#ff8a8a'});}
