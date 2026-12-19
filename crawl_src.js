@@ -6090,7 +6090,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         if(!h||!h.alive||h.downed){T.t=T.dur;continue;}const hx=this.heroX(h),hgy=h.gy||this.G;const C=this.inCandle(T.x,T.gy,h);const bm=C?1+C.A.thrSpd:1,dm=C?1+C.A.thrDmg:1;if(T.cmdT>0)T.cmdT-=dt;const cm=T.cmdT>0?1+(T.cmdSpd||0)*T.cmdT/(T.cmdT0||1):1;   /* 0.12.887 (Kyle): the order's burst starts at +75% and drains to +0% over 2s */
         let F=this.odFocus(h);if(F&&Math.abs(F.x-hx)>A.leash+24)F=null;
         const idx=this.thralls.filter(o=>o.owner===h).indexOf(T);
-        let tx,tgy;if(F){tx=F.x-(F.x>=T.x?1:-1)*(6+idx*4);tgy=(F.gy!=null?F.gy:this.G)+(idx?3:-3);}else{tx=hx-(h.face||1)*(14+idx*10);tgy=hgy+(idx?4:-4);}
+        let tx,tgy;if(F){tx=F.x-(F.x>=T.x?1:-1)*(6+idx*4);tgy=(F.gy!=null?F.gy:this.G)+(idx?3:-3);}else{tx=hx+(h.face||1)*(14+idx*10);tgy=hgy+(idx?4:-4);}   /* 0.12.908 (Kyle): with no target they wait in front of her */
         tx=Math.max(hx-A.leash,Math.min(hx+A.leash,tx));   // the thread: never more than the leash away
         const v=A.spd*bm*cm*dt,dx=tx-T.x,dz=tgy-T.gy;if(Math.abs(T.x-hx)>A.leash){T.x+=Math.sign(hx-T.x)*Math.min(Math.abs(T.x-hx)-A.leash,A.spd*3*dt);}   // yanked back
         T.moving=Math.abs(dx)>1.5;if(T.moving)T.x+=Math.sign(dx)*Math.min(Math.abs(dx),v);if(Math.abs(dz)>.5)T.gy+=Math.sign(dz)*Math.min(Math.abs(dz),10*dt);if(T.moving)T.walkT+=dt;
