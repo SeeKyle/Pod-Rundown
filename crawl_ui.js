@@ -1239,7 +1239,7 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!
   /* 0.12.849 Odessa_Graves: Hexbound thralls (a zombie with green eyes, purple hex marks and a glowing green spirit thread to her),
      her ring of hex candles, the Rhystic_Slash wave and its hex marks */
   const drawThrall=T=>{const h=T.owner;const up=T.rise>0?1-T.rise/.6:1;const fade=Math.min(1,(T.dur-T.t)/.6);
-    if(h&&h.alive){const hx=g.heroX(h),hy=(h.gy||g.G)-21,tx=T.x,ty=T.gy-19,mx=(hx+tx)/2,my=Math.max(hy,ty)+5+Math.sin(g.t*3+T.id)*2;   /* 0.12.900 (Kyle): thread meets them at the mid-section, rounded ends */
+    if(h&&h.alive){const hx=g.heroX(h),hy=(h.gy||g.G)-9,tx=T.x,ty=T.gy-7,mx=(hx+tx)/2,my=Math.max(hy,ty)+5+Math.sin(g.t*3+T.id)*2;   /* 0.12.900 (Kyle): thread meets them at the mid-section, rounded ends */
       ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';ctx.globalAlpha=.35*fade*up;ctx.fillStyle='#5aff6a';for(const [px,py] of [[hx,hy],[tx,ty]]){ctx.beginPath();ctx.arc(px,py,2.2,0,7);ctx.fill();}ctx.strokeStyle='#5aff6a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(hx,hy);ctx.quadraticCurveTo(mx,my,tx,ty);ctx.stroke();
       ctx.globalAlpha=(.75+.25*Math.sin(g.t*9+T.id))*fade*up;ctx.strokeStyle='#c8ffb8';ctx.lineWidth=1;ctx.stroke();ctx.restore();}
     const fe={type:'zombie',skin:T.skin,E:{scale:.88},x:T.x,gy:T.gy+(1-up)*6,lane:0,walkT:T.walkT,animT:T.animT,face:T.face,moving:T.moving,hitFlash:0,max:1,hp:1};
@@ -1823,7 +1823,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.906</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.907</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
