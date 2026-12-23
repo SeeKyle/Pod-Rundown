@@ -101,3 +101,8 @@ drop_tags(TAGS, 'Donatello, Gadget Master', 'Wide', note='sneak; hits copy an ar
 add_tags(TAGS, 'Donatello, Gadget Master', '', draw(0.5, 2, eng=1, restr=1, label='Card advantage: copies an artifact on each hit (MV:2)'))
 add_tags(TAGS, "Shizo, Death's Storehouse", 'B: a legend gains fear', gives_ev(4, 'shadow', 0, eng=1, cost=1))
 add_tags(TAGS, 'Tivit, Seller of Secrets', "council's dilemma vote", politics(5, vote=1))
+
+# 0.12.939 missed-tag audit: effects in the card text that a rule or a same-effect card already scores
+add_tags(TAGS, 'Foot Chopper', 'makes the 1/1 that carries it', wide(1, 2))
+add_tags(TAGS, 'Kaito Shizuki', '', evasive(1, 'unblock'))
+add_tags(TAGS, 'Obscura Charm', '', scale(survive(3, ret=1, inst=1), 0.4))

@@ -114,3 +114,6 @@ add_tags(TAGS, 'Electrostatic Infantry', 'trample', evasive(5, 'trample'))
 # 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
 add_tags(TAGS, 'Swiftfoot Boots', 'haste for the creature wearing it', gives_ev(0, 'fly', 2, eng=1, cost=1, label='Reach: haste for one creature (equipment)'))
 add_tags(TAGS, 'Grapeshot', 'storm pings can kill small creatures', answer(2, 'damage', cond=0.5))
+
+# 0.12.939 missed-tag audit: effects in the card text that a rule or a same-effect card already scores
+add_tags(TAGS, 'Startle', '', scale(wide(2, 2), 0.6))

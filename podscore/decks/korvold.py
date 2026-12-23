@@ -98,3 +98,9 @@ add_tags(TAGS, 'Moldervine Reclamation', '1 life per death', survive(5, life=2, 
 
 # 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
 add_tags(TAGS, 'Swiftfoot Boots', 'haste for the creature wearing it', gives_ev(0, 'fly', 2, eng=1, cost=1, label='Reach: haste for one creature (equipment)'))
+
+# 0.12.939 missed-tag audit: effects in the card text that a rule or a same-effect card already scores
+add_tags(TAGS, 'Bastion of Remembrance', 'a 1/1 on ETB', wide(1, 3))
+add_tags(TAGS, 'Pawn of Ulamog', '', ramp(1, 3, kind='T'))
+add_tags(TAGS, 'From Beyond', '', ramp(1, 4, nc=1, kind='T'))
+add_tags(TAGS, 'Priest of Forgotten Gods', '', scale(ramp(2, 2, kind='E'), 0.4))

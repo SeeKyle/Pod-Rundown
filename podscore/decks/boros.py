@@ -57,3 +57,6 @@ TAGS['Rapacious Dragon'] = T('3/3 flyer; ETB two Treasures (copy it with Jolly)'
 KEEP[KEEP.index('Ignition Team')] = 'Muster the Departed'; TAGS.pop('Ignition Team', None)
 TAGS['Muster the Departed'] = T('enters: 1/1 flying Spirit; end step after a creature died: populate (copy a Jolly balloon token before it is sacrificed, and it stays)',
     wide(2, 3, eng=1), feeds('threats', eng=1, what='keeps a balloon copy every turn'))
+
+# 0.12.939 missed-tag audit: effects in the card text that a rule or a same-effect card already scores
+add_tags(TAGS, 'Grilka, Widowed Warrior', '', scale(ramp(4, 6, kind='T', color=2), 0.5))

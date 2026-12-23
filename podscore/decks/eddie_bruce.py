@@ -97,3 +97,6 @@ add_tags(TAGS, 'Retreat to Coralhelm', 'landfall can tap a blocker', answer(3, '
 
 # 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
 add_tags(TAGS, 'Swiftfoot Boots', 'haste for the creature wearing it', gives_ev(0, 'fly', 2, eng=1, cost=1, label='Reach: haste for one creature (equipment)'))
+
+# 0.12.939 missed-tag audit: effects in the card text that a rule or a same-effect card already scores
+add_tags(TAGS, 'Glorious Sunrise', '', board(1, 8, 5, cond=0.5), gives_ev(10, 'trample', 5, eng=1, cond=0.5))

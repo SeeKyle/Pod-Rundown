@@ -100,3 +100,7 @@ add_tags(TAGS, 'Mangara, the Diplomat', 'lifelink', survive(4, life=2))
 
 # 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
 add_tags(TAGS, 'Alibou, Ancient Witness', 'artifact attacks shoot X damage at any target', answer(5, 'damage', hits='any', eng=1, cond=0.6))
+
+# 0.12.939 missed-tag audit: effects in the card text that a rule or a same-effect card already scores
+add_tags(TAGS, 'Fain, the Broker', '', scale(wide(2, 3, eng=1), 0.5), scale(evasive(2, 'fly'), 0.5))
+add_tags(TAGS, 'Mastermind Plum', '', scale(ramp(1, 3, color=2), 0.3))

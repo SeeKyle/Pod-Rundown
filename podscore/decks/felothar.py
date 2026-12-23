@@ -129,3 +129,6 @@ add_tags(TAGS, "Captain America's Shield", 'attacks tap a blocker', answer(2, 'b
 add_tags(TAGS, 'Covetous Elegy', 'Treasures for what they keep', ramp(2, 6, kind='T'))
 drop_tags(TAGS, 'Teyo, Geometric Tactician', 'Reach: Evasive')   # the 0/4 Wall has defender, it never attacks
 add_tags(TAGS, 'Teyo, Geometric Tactician', '0/4 flying Wall blocker', survive(3, tough=4, bfly=1))
+
+# 0.12.939 missed-tag audit: effects in the card text that a rule or a same-effect card already scores
+add_tags(TAGS, 'Priest of Forgotten Gods', '', scale(ramp(2, 2, kind='E'), 0.4))

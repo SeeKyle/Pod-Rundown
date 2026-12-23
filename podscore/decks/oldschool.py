@@ -108,3 +108,6 @@ CUT = {
  "Cleansing Meditation": T('destroy all enchantments, yours too; threshold brings yours back', answer(3, 'destroy', wipe=1, kinds='e', cond=0.7)),
  "Kjeldoran Skycaptain": T('2/2 flying first strike bander', evasive(2, 'fly'), band(5, 0.5), body(2, 2)),
 }
+
+# 0.12.939 missed-tag audit: effects in the card text that a rule or a same-effect card already scores
+add_tags(TAGS, 'Lancers en-Kor', '', evasive(3, 'trample'))

@@ -110,3 +110,9 @@ META['cmd_engine'] = {'Ellie, Vengeful Hunter': ['drain']}
 # 0.12.362 tag audit (Kyle): effects the cards do that had no tag yet, and tags that didn't fit
 add_tags(TAGS, 'Fatal Grudge', 'draw a card', draw(1, 2))
 add_tags(TAGS, 'Moldervine Reclamation', '1 life per death', survive(5, life=2, eng=1))
+
+# 0.12.939 missed-tag audit: effects in the card text that a rule or a same-effect card already scores
+add_tags(TAGS, 'Bastion of Remembrance', 'a 1/1 on ETB', wide(1, 3))
+add_tags(TAGS, 'Psychotrope Thallid', '', wide(0.3, 3, eng=1))
+add_tags(TAGS, 'Sifter of Skulls', '', ramp(1, 4, kind='T'))
+add_tags(TAGS, 'Pawn of Ulamog', '', ramp(1, 3, kind='T'))

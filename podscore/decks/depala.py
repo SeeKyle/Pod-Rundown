@@ -104,3 +104,7 @@ add_tags(TAGS, 'Necron Monolith', 'indestructible', survive(7, ownkw=1))
 add_tags(TAGS, 'Requisition Raid', 'spree: counters on your team', board(1, 8, 3, oneoff=1, cond=0.6))
 add_tags(TAGS, 'Thorin Oakenshield', 'trample', evasive(3, 'trample'))
 add_tags(TAGS, 'Thorin, Mountain-king', 'trample', evasive(3, 'trample'))
+
+# 0.12.939 missed-tag audit: effects in the card text that a rule or a same-effect card already scores
+add_tags(TAGS, 'Dragon Throne of Tarkir', '', finish('Overrun', 14, 4, eng=1, cond=0.5), gives_ev(8, 'trample', 4, eng=1, cost=1, cond=0.5))
+add_tags(TAGS, 'Plundering Barbarian', '', scale(ramp(1, 3, kind='T', color=2), 0.5))

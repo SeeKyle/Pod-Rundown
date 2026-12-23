@@ -126,3 +126,6 @@ TAGS = {
  'Spider Manifestation': T('R/G dork that untaps on big spells', ramp(1.3, 2, nc=1, color=1)),
  'Farseek': T('fetches a typed dual', ramp(1, 2, nc=1, color=2, land=1, kind='L')),
 }
+
+# 0.12.939 missed-tag audit: effects in the card text that a rule or a same-effect card already scores
+add_tags(TAGS, 'Curse of Hospitality', '', gives_ev(6, 'trample', 3, eng=1, cond=0.5))

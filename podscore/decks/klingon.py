@@ -89,3 +89,10 @@ TAGS["Zurgo, Thunder's Decree"] = ('mobilize 2; while he is out, Warrior tokens 
 
 # commander engine: Worf's battlefront card flow is always there from the command zone
 META['cmd_engine'] = {"Worf, Defiant Commander": ['draw']}
+
+# 0.12.939 missed-tag audit: effects in the card text that a rule or a same-effect card already scores
+add_tags(TAGS, 'Glory to the Empire!', '', finish('Overrun', 12, 6, eng=1, cond=0.5))
+add_tags(TAGS, 'Korok, Liberated Rage', '', finish('Overrun', 16, 4, eng=1, cond=0.6))
+add_tags(TAGS, 'Kor, Cause of Vengeance', '', finish('Overrun', 12, 4, eng=1, cond=0.5))
+add_tags(TAGS, 'Gnarling Targ', '', finish('Overrun', 14, 5, eng=1, cond=0.6))
+add_tags(TAGS, 'Imperial Hullbreachers', '', finish('Overrun', 6, 3, eng=1, cond=0.5))

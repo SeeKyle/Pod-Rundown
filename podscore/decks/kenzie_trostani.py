@@ -79,3 +79,6 @@ fix_land(TAGS, 'Krosan Verge', C, 'T')
 fix_land(TAGS, 'Command Tower', C)
 # 0.12.647 (Kyle) tag audit: bottom-10 review, effects the tags had missed
 add_tags(TAGS, 'Sanctify', 'gain 3', survive(2, lifeoneoff=3))
+
+# 0.12.939 missed-tag audit: effects in the card text that a rule or a same-effect card already scores
+add_tags(TAGS, 'Spear of Heliod', '', answer(3, 'destroy', inst=1, eng=1, cond=0.4))

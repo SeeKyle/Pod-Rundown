@@ -224,6 +224,8 @@ TAGGING NOTES
     Every Equipment/Aura is tagged by what it really does: a keyword it grants = gives_ev/survive/etc., a small or
     no power boost = pump(1-2) or no pump at all, mana/land = ramp, tokens = wide. Never count a card twice in one stat.
   - typ: 'Burst', 'Extra Combat', 'Extra Turn', 'Damage Doubler', 'Overrun', 'Alt Win', 'Combo Piece'.
+  - 0.12.939 Attack pumps: a card that pumps the whole attacking team EVERY attack (melee, battle cry, 'whenever you attack ... get +X') gets Board Power
+    AND finish('Overrun', total damage added, mv, eng=1, cond 0.5-0.6). Static anthems (+1/+1 all the time) stay Board Power only.
   - amt = damage it adds in a typical swing. sym=1 if it helps opponents too. cond for setup.
   - Infinite combos never count. Cards from other decklists never combine.
 
@@ -304,6 +306,8 @@ AUTOMATIC CARD RULES
 
 DECK-LEVEL CHECKS (Politics)
   - Levers: +0.5 for each lever (Deals, Deterrents, Direction) with 3+ cards.
+  - 0.12.939 Salt estimates (Kyle): a new card with no EDHREC salt gets a low number copied from a card with a similar effect. Those are listed in salt_estimates.json;
+    swap in the real number when EDHREC has one.
   - Salt: deck salt under 20 +1, 20-40 0, 40-60 -1, over 60 -2.
 
 RATING

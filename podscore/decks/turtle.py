@@ -119,3 +119,8 @@ META['cmd_engine'] = {'Michelangelo, the Heart': ['survive'], 'Leonardo, the Bal
 add_tags(TAGS, "White Sun's Twilight", 'gain X life', survive(4, lifeoneoff=6))
 add_tags(TAGS, 'Coin of Mastery', 'artifact mana adds counters', board(1, 4, 4))
 add_tags(TAGS, 'March of the Multitudes', 'lifelink tokens', survive(3, life=3, eng=1))
+
+# 0.12.939 missed-tag audit: effects in the card text that a rule or a same-effect card already scores
+add_tags(TAGS, 'Beastmaster Ascension', '', finish('Overrun', 20, 3, eng=1, cond=0.6))
+add_tags(TAGS, 'Jetmir, Nexus of Revels', '', finish('Damage Doubler', 12, 4, eng=1, cond=0.5))
+add_tags(TAGS, 'Foot Chopper', 'makes the 1/1 that carries it', wide(1, 2))

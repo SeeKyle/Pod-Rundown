@@ -114,3 +114,6 @@ add_tags(TAGS, 'Voice of the Woods', '7/7 trample tokens', evasive(7, 'trample')
 
 # 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
 add_tags(TAGS, 'Embrace the Paradox', 'drops a land from hand', scale(ramp(1, 5, land=1, kind='L'), 0.5))
+
+# 0.12.939 missed-tag audit: effects in the card text that a rule or a same-effect card already scores
+add_tags(TAGS, 'Overwhelming Stampede', '', gives_ev(12, 'trample', 5, oneoff=1))

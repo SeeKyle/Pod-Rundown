@@ -15,7 +15,7 @@ REPAIR_KF = {
   dict(card='Mind Stone', read=3, why='A fine rock, but the deck has 13 ramp cards already. Cards is low (5).', swaps=S(
     (SB, 'Skullclamp', 'every 1/1 token becomes two cards: Cards is low (5)'), (SB, 'Bitter Reunion', 'loot now, and team haste on a big turn'),
     (MD, 'Black Market Connections', 'cards, Treasure or a token every turn'), (AC, 'The One Ring', 'a turn of protection, then a growing card engine'))),
-  dict(card='Ogre Battledriver', read=3, why='Haste and +2/+0 for new creatures; most of the tokens already have haste. Finish is the lowest stat (1).', swaps=S(
+  dict(card='Ogre Battledriver', read=3, why='Haste and +2/+0 for new creatures; most of the tokens already have haste. Finish is low (4).', swaps=S(
     (SB, 'Goblin Bombardment', 'fling the end-of-turn tokens at a player: a real finisher'), (SB, 'Mardu Ascendancy', 'a hasty Goblin every time a creature attacks'),
     (MD, 'Moonshaker Cavalry', 'team flying and +X/+X: one swing ends the game'), (AC, 'Purphoros, God of the Forge', 'every creature entering deals 2 to each opponent'))),
   dict(card='Martok, Hero of the Empire', read=3, why='A 2/2 that hands out counters; the anthems already cover that. Consistency is low (4).', swaps=S(
