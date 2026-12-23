@@ -4,7 +4,7 @@ in every deck."""
 import re
 from math import comb
 
-BUMP = {'Easy': 0.15, 'Medium': 0.11, 'Hard': 0.07}
+BUMP = {'Easy': 0.35, 'Medium': 0.20, 'Hard': 0.10}
 TYPES = ('Plains', 'Island', 'Swamp', 'Mountain', 'Forest')
 HAND = (2, 2, 2, 1, 1, 1, 1, 1)    # other lands left in hand on turns 1-8
 
