@@ -2339,6 +2339,7 @@ const Brain={
       const sz=(c.max||10)/maxSize;sc+=(big*sz+(1-big)*(1-sz))*3.5*Math.abs(big-.5)*2;
       // 0.12.137 (Kyle) IF it's a Nemesis THEN take it seriously: a big pull to it (more per rank, more if it downed someone I know, more for grudge-holders)
       if(isHero&&c.nem){sc+=3+1.6*c.nem.rank+3*venge;if((c.nem.kills||[]).includes(u.key))sc+=3;w.push(c.nem.name.split(' ')[0]+'!');}
+      if(isHero&&c.pvp){sc+=4.5+2*venge+(Math.abs(cx-g.home(u))<PVP.R*1.3?2.5:0);w.push('rival!');}   /* 0.12.918 (Kyle): a rival hero is the biggest threat on the field, more so near his flag */
       // IF it hit me recently AND I hold grudges THEN go get it
       if(u.lastHitBy===c&&u.grudgeT>0){sc+=7*Math.pow(venge,2);if(venge>.5)w.push('grudge');}
       // IF allies are already on it THEN pack hunters join, lone wolves look elsewhere
@@ -2400,18 +2401,18 @@ const Brain={
     if(!u.pet||!u.owner||!u.owner.alive)return null;if(u.hp/u.max<.3&&(g.bb.heat.get(u)||0))return null;
     if(u.orbPh==null)u.orbPh=Math.random()*6.28;const A=trait(u,'aware'),pace=trait(u,'pace');const ph=g.t*(.45+.5*pace)+u.orbPh;
     const R=16+18*(1-A);return {dx:Math.sin(ph)*R,dl:Math.round(Math.cos(ph)*1.2),ph};},
-  zoneWeights(g,h,T){const w=Array(10).fill(10),add=(i,v)=>{w[i]+=v;};const bb=g.bb;
+  zoneWeights(g,h,T){const w=Array(10).fill(10),add=(i,v)=>{w[i]+=v;};const bb=g.bb,Z10=x=>g.M?(x-g.home(h))/14+5:x/g.W*10;   /* PvP: the 10 zones sit around his flag */
     /* range: Shooter tilts chance to the back zones, Slasher to the front (up to 8 points at the ends) */
     for(let i=0;i<10;i++){const pos=(i-4.5)/4.5;add(i,8*(T.slash-.5)*2*pos+4*(T.aggr-.5)*2*pos);}   /* aggr: Blind Aggression tilts forward, Calculated back (up to 4) */
     /* pack: Pack Hunters pull chance toward where the team stands, Lone Wolves push it away (up to 6 points) */
-    {const al=g.alive().filter(o=>o!==h&&!o.pet);if(al.length){const cx=al.reduce((a,o)=>a+g.heroX(o),0)/al.length,ci=Math.max(0,Math.min(9,Math.floor(cx/g.W*10))),pk=trait(h,'pack');
+    {const al=g.alive().filter(o=>o!==h&&!o.pet);if(al.length){const cx=al.reduce((a,o)=>a+g.heroX(o),0)/al.length,ci=Math.max(0,Math.min(9,Math.floor(Z10(cx)))),pk=trait(h,'pack');
       for(let i=0;i<10;i++){const d=Math.abs(i-ci);add(i,(1-2*pk)*6*Math.max(0,1-d/3));}}}
     /* self: Selfless units pull chance toward the most hurt ally (up to 5) */
-    {const hu=g.alive().filter(o=>o!==h&&!o.pet&&o.hp<o.max*.6).sort((p,q)=>p.hp/p.max-q.hp/q.max)[0];if(hu){const ci=Math.max(0,Math.min(9,Math.floor(g.heroX(hu)/g.W*10)));for(let i=0;i<10;i++)add(i,5*(1-T.selfish)*Math.max(0,1-Math.abs(i-ci)/2));}}
+    {const hu=g.alive().filter(o=>o!==h&&!o.pet&&o.hp<o.max*.6).sort((p,q)=>p.hp/p.max-q.hp/q.max)[0];if(hu){const ci=Math.max(0,Math.min(9,Math.floor(Z10(g.heroX(hu)))));for(let i=0;i<10;i++)add(i,5*(1-T.selfish)*Math.max(0,1-Math.abs(i-ci)/2));}}
     /* aware: Enemy Awareness pulls chance toward the thickest pack (up to 4), Ally Awareness toward allies (pack above) */
-    {const c=Array(10).fill(0);for(const e of bb.E){const i=Math.max(0,Math.min(9,Math.floor(e.x/g.W*10)));c[i]++;}const mx=Math.max(...c);if(mx>0)for(let i=0;i<10;i++)add(i,4*(1-T.A)*c[i]/mx);}
+    {const c=Array(10).fill(0);for(const e of bb.E){const i=Math.max(0,Math.min(9,Math.floor(Z10(e.x))));c[i]++;}const mx=Math.max(...c);if(mx>0)for(let i=0;i<10;i++)add(i,4*(1-T.A)*c[i]/mx);}
     /* nerve: Panicky units shy from the zones with the most zombies (up to 4) */
-    {const nv=trait(h,'nerve');if(nv>.5){const c=Array(10).fill(0);for(const e of bb.E){const i=Math.max(0,Math.min(9,Math.floor(e.x/g.W*10)));c[i]++;}const mx=Math.max(...c);if(mx>0)for(let i=0;i<10;i++)add(i,-8*(nv-.5)*c[i]/mx);}}
+    {const nv=trait(h,'nerve');if(nv>.5){const c=Array(10).fill(0);for(const e of bb.E){const i=Math.max(0,Math.min(9,Math.floor(Z10(e.x))));c[i]++;}const mx=Math.max(...c);if(mx>0)for(let i=0;i<10;i++)add(i,-8*(nv-.5)*c[i]/mx);}}
     for(let i=0;i<10;i++)w[i]=Math.max(.5,w[i]);const tot=w.reduce((a,b)=>a+b,0);
     return {w,tot,sig:g.push?1:0};},
   pickPosition(g,h,tgt){const bb=g.bb;const aggr=trait(h,'aggr'),slash=trait(h,'range'),pace=trait(h,'pace'),A=trait(h,'aware'),selfish=trait(h,'self');
@@ -2435,7 +2436,7 @@ const Brain={
       const Z=Brain.zoneWeights(g,h,{aggr,slash,A,selfish});
       if(h.zoneI==null||g.t>=(h.zoneUntil||0)||h.zoneN!==Z.sig){let r=Math.random()*Z.tot,i=0;for(;i<9;i++){r-=Z.w[i];if(r<=0)break;}
         h.zoneI=i;h.zoneJ=(Math.random()-.5)*.08;h.zoneN=Z.sig;h.zoneUntil=g.t+3+5*(1-trait(h,'plan'))+Math.random()*2;}
-      xoff=g.W*((h.zoneI+.5)/10+h.zoneJ)-(g.homeX||g.W*.58);}
+      xoff=g.M?140*((h.zoneI+.5)/10+h.zoneJ-.5):g.W*((h.zoneI+.5)/10+h.zoneJ)-(g.homeX||g.W*.58);}
     else{h.zoneI=null;xoff=(aggr-.5)*70+(slash-.5)*150;if(xoff>0)xoff*=.2;}
     if(g.push){const hm=g.homeX||g.W*.58;xoff=Math.min(xoff+100,g.W*.9-hm);}   /* 0.12.537 PUSH: everyone's spot moves ~300px forward */   // Shooter (0) hangs well back, Slasher (10) stands well forward; no class rules
     const hp=h.hp/h.max,danger=bb.heat.get(h)||0;const near=bb.E.filter(e=>Math.abs(e.x-g.heroX(h))<45).length;
@@ -2516,6 +2517,10 @@ const Brain={
     if(hasIP(h,'herbalist')&&h.herbs>0){const H=g.alive().filter(o=>o!==h&&!o.pet&&fleshy(o)&&o.hp/o.max<.9-.3*trait(h,'energy')&&!(o.herbT>0)).sort((p,q)=>p.hp/p.max-q.hp/q.max)[0];
       if(H){if(!h.herbDecide||h.herbDecide.H!==H||g.t>h.herbDecide.until){const danger=bb.E.filter(e=>Math.abs(e.x-g.heroX(H))<35).length;let w=.5+.35*(1-selfish)+.2*A;if(danger)w*=.4+.8*aggr;h.herbDecide={H,until:g.t+1.5+Math.random(),go:Math.random()<Math.min(.95,w)};}
         if(h.herbDecide.go){const runMul=.45+1.4*pace;return {xoff:0,intent:'herb',runMul,goTo:H,reviveLane:H.laneI};}}}
+    /* 0.12.918 (Kyle) PvP: IF my flag is a walk away AND nothing is on me THEN head there (Fast and Furious heroes run) */
+    if(g.M&&g.M.spots&&!h.pet){const o=g.goal(h);if(o&&o.exact){const stay=h.goods?aggr<.8||!near:!near||trait(h,'plan')<.35;   /* Supply Run: a carrier keeps walking (only the reckless stop to fight); On Track heroes keep looting under fire */
+        if(stay){h.leashOn=false;return {xoff:0,intent:h.goods?'haul':'loot',runMul:1.2+.8*pace,goTo:{spot:1,x:o.x},reviveLane:o.k==='spot'?0:h.laneI};}}}
+    if(g.M&&!h.pet){const d=g.home(h)-g.heroX(h);if(Math.abs(d)>85&&!near&&!(danger&&aggr>.6)){h.leashOn=false;return {xoff:0,intent:'flag',runMul:1.15+.9*pace,why2:h.fWhy};}}
     const AP=abilityPlan(h);
     if(AP.close&&tgt){xoff+=10+14*aggr;intent=intent==='hold'?'engage':intent;}
     if(AP.farRange&&tgt&&!AP.close){const d=Math.abs(tgt.x-g.heroX(h));if(d<AP.farRange*.4)xoff-=14;}
@@ -2535,7 +2540,7 @@ const Brain={
     else if(aggr>.7&&tgt){intent='charge';}
     /* 0.12.394 (Kyle): respect the big ones. IF an Alpha or a Promoted is close THEN everyone but a real tank (melee, brawler-minded, aggressive)
        keeps their distance: shooters about 95px, others about 60px (less the more aggressive they are), and walks back out if it gets closer */
-    {const big=bb.E.filter(e=>(e.bossForm||e.nem)&&!e.dead);if(big.length){const hx=g.heroX(h);const T=big.reduce((m,e)=>Math.abs(e.x-hx)<Math.abs(m.x-hx)?e:m);
+    {const big=bb.E.filter(e=>(e.bossForm||e.nem)&&!e.dead&&!e.pvp);if(big.length){const hx=g.heroX(h);const T=big.reduce((m,e)=>Math.abs(e.x-hx)<Math.abs(m.x-hx)?e:m);
       const tank=g.isMeleeHero(h)&&slash>.6&&aggr>.6;const keep=tank?0:(slash<.5?115:80)*(1-.2*aggr);const d=T.x-hx;
       if(!tank&&intent==='charge'&&d>-20&&d<keep+60)intent='hold';   // never charge into one
       if(!tank&&d>-12&&d<keep){xoff-=Math.min(100,keep-d+12);if(intent!=='retreat')intent='kite';}}}
@@ -2556,7 +2561,7 @@ const Brain={
        On Track heroes up to 3 for New Plan ones. Every couple of seconds he has a chance to slip the leash for a bit (Aggressive and New Plan
        heroes more often). Outside it, he jogs straight back. Revives, panic, pockets, searches and the other errands return earlier and never leash. */
     h.leashOn=false;
-    if(h.zoneI!=null&&bb.E.length&&intent!=='retreat'){const zx=g.W*((h.zoneI+.5)/10+h.zoneJ)-(g.homeX||g.W*.58),pl=trait(h,'plan'),lw=trait(h,'pack'),nv=trait(h,'nerve'),pc=trait(h,'pace'),leash=g.W*(.08+.18*pl+.06*pc);   /* leash: On Track 1 zone .. New Plan 3; Fast and Furious a bit longer */
+    if(h.zoneI!=null&&bb.E.length&&intent!=='retreat'){const zx=g.M?140*((h.zoneI+.5)/10+h.zoneJ-.5):g.W*((h.zoneI+.5)/10+h.zoneJ)-(g.homeX||g.W*.58),pl=trait(h,'plan'),lw=trait(h,'pack'),nv=trait(h,'nerve'),pc=trait(h,'pace'),leash=(g.M?CFG.W:g.W)*(.08+.18*pl+.06*pc);   /* leash: On Track 1 zone .. New Plan 3; Fast and Furious a bit longer */
       /* the chance to slip the leash for a few seconds comes from the sliders too: Aggressive, New Plan, Lone Wolf, Panicky and Selfish heroes roam more; Calculated, On Track, pack-minded, Steady and Selfless ones stay put */
       const dz=Math.min(1,(danger||0)/3)*.5+(hp<.5?(.5-hp)*1.2:0)+(near>=3?.15:0);   /* getting into danger (zombies on me, low life, swarmed) is the biggest reason to slip the leash */
       if(!h.leashDec||g.t>h.leashDec.until||(dz>.3&&!h.leashDec.free&&!h.leashDec.dz))h.leashDec={until:g.t+2+3*(1-pl)*Math.random()+Math.random(),dz:dz>.3,free:Math.random()<Math.min(.95,.04+.18*aggr+.12*pl+.1*lw+.08*nv+.08*selfish+dz)};
@@ -3210,7 +3215,7 @@ class Game{
      amt=mitigate(e,amt,opt.type,DM?DM.pen/100:0);} if(e.shred>0)amt*=1.2;if(e.markT>0)amt*=1+(e.markAmp||.25);if(this.run&&!this.demo&&this.run.troph&&this.run.troph[e.type]&&upgT(this.run,'trophy'))amt*=1+.03*this.run.troph[e.type];   /* 0.12.688 Trophy Wall: +3% per trophy vs that type, Alphas and normies */   // Pinning_Shot mark
     if(src&&src.pExec&&e.hp<e.max*.3)amt*=1+src.pExec/100;   /* 0.12.396 Executioner-style talents */
     if(opt.execute&&e.hp<e.max*.3)amt*=2;if(src&&src.cap&&src.cap.exec&&e.hp<e.max*.25)amt*=1.6;   /* Executioner talent */
-    amt=Math.max(1,amt);const hp0=Math.max(0,e.hp);e.hp-=amt;e.hitFlash=.12;this.lastHit=this.t;
+    amt=Math.max(1,amt);const hp0=Math.max(0,e.hp);if(e.pvp){amt=this.rivalHit(e,amt,src,opt);if(!(amt>0))return 0;}else e.hp-=amt;e.hitFlash=.12;this.lastHit=this.t;
     const dealt=opt._dt?0:Math.min(amt,hp0);   /* 0.12.334 (Kyle): damage stats only count HP actually taken off (no overkill), and a Deathtouch kill counts nothing */
     if(src&&src.key&&!this.demo){const S=this.st8(src);S.dmg+=dealt;if(crit)S.crits++;if(opt.head)S.heads++;if(amt>S.biggest)S.biggest=amt;}   /* stage stats */
     this.splatter(e,amt,1,crit);
@@ -3607,7 +3612,7 @@ if(amt>0&&from&&from.x!=null&&!from.key){const hx=this.heroX(h);if(this.walls&&t
   }
   heroDown(h){if(this.tryResurge(h))return;if(h.key==='bub'&&!h.riseUsed&&!this.demo){const R=(h.base.char.abilities||[]).find(a=>a.id==='undying');if(R){h.riseUsed=1;h.hp=Math.max(1,h.max*R.hp);h.invulnT=1.5;h.eatC=null;h.eating=0;h.eatGo=null;this.text(this.heroX(h),(h.gy||this.G)-56,'BACK FROM THE GRAVE','#c58cff',true);this.fx.push({k:'ring',x:this.heroX(h),y:(h.gy||this.G)-8,r:30,t:0,c:'#c58cff'});Comms.bubble(this,h,Comms.pick(['Not dead. Well. Not MORE dead.','I\'ve been here before.','Can\'t keep a good corpse down.']),true);return;}}   /* 0.12.488 Bub */for(const o of this.alive())if(o!==h&&o.gp)this.gearFire(o,'allyDown');if(h.capF&&h.capF.length&&capHook('down',this,h))return;if(h.key==='cheez'&&(h.attendUsed||0)<(h.cap&&h.cap.cz_speed?2:1)&&(h.base.char.abilities||[]).some(a=>a.id==='attend')){h.attendUsed=(h.attendUsed||0)+1;h.hp=Math.max(1,h.max*.25);h.invulnT=3;for(const o of this.alive())if(!o.pet&&Math.abs(this.heroX(o)-this.heroX(h))<100)tbuff(o,{dm:.15},6);   /* 0.12.680 (Kyle): better Perfect_Attendance: back at 25% life, untouchable 3s, and everyone near him hits 15% harder for 6s */if(h.cap&&h.cap.cz_speed){tbuff(h,{sp:.5,mv:.3},4);h.iaT=0;}this.text(this.heroX(h),(h.gy||this.G)-54,'PERFECT ATTENDANCE','#3af0ff',true);Comms.bubble(this,h,Comms.pick(['I have NEVER missed game night!','Not tonight. I\'m hosting!','Perfect attendance, baby!']),true);return;}   /* 0.12.234 Cheez: never misses game night */if(!h.pet)for(const o of this.alive())if(o.key==='shoshi'&&o!==h){o.pingT=((o.base.char.abilities||[]).find(a=>a.id==='online')||{dur:4}).dur;this.text(this.heroX(o),(o.gy||this.G)-50,'PING!','#b38cff');}   /* Circle_Ping */if(h.cap&&h.cap.last&&!h.lsUsed&&!h.pet){h.lsUsed=1;h.hp=1;h.alive=true;h.invulnT=3;this.text(this.heroX(h),(h.gy||this.G)-50,'LAST STAND!','#ffd23f');this.fx.push({k:'ring',x:this.heroX(h),y:(h.gy||this.G)-10,r:18,t:0,c:'#ffd23f'});return;}   /* 0.12.106 Last Stand talent */h.building=null;h.repairing=null;h.syph=null;h.jet=null;h.lz=null;h.nano=null;h.stealthT=0;h.leap=null;h.leapH=0;h.whirl=null;h.dash=null;h.rolling=null;   /* no frozen mid-move poses */for(const o of this.alive())if(o!==h&&Math.abs(this.heroX(o)-this.heroX(h))<90)Brain.panic(this,o,'down');if(h.key&&!this.demo)this.st8(h).downs++;if(!h.pet&&h.cap&&h.cap.wind&&!h.swUsed){h.swUsed=1;h.windT=this.t+3;}   /* Second Wind talent */if(!h.pet){if(h.courage&&!(upgT(this.run,'still')>=4||upgT(this.run,'still')===3&&this.rng()<.5)){h.courage=0;h.meleeDmg/=1.25;h.acc+=h.courageAcc||20;h.meleeSpd/=1.15;h.kbRes=Math.max(0,(h.kbRes||0)-.25);h.moods=(h.moods||[]).filter(m=>m.name!=='courage');}   /* 0.12.253 (Kyle): the jar wears off when you go down; 0.12.254: Still III 50% it stays, Still IV it always stays (stage end still clears it) */h.downed=1;h.revT=0;h.downT=this.t;if(this.roles&&this.roles.familia&&!h.pet&&!this.demo){const F=this.roles.familia.t;for(const o of this.heroes)if(o!==h&&o.alive&&!o.pet&&!o.dog){tbuff(o,{dm:F.dmg/100,sp:F.dmg/100,mv:F.dmg/100},5);o.famT=Math.max(o.famT||0,this.t+5);}this.text(this.heroX(h),(h.gy||this.G)-62,'PROTECT THE FAMILIA','#ff9a3a');}   /* 0.12.511 Familia */h.search=null;h.plan=null;h.alDecide=null;h.srDecide=null;h.building=null;h.repairing=null;h.smoking=null;h.rush=null;h.cast=null;}   /* 0.12.102 fix: going down drops whatever job I was in the middle of (alarm, search, build...) *//* 0.12.22: downed, not dead: an ally can help them up */if(h.lastHitBy&&!h.lastHitBy.dead&&!this.demo)Brain.showoff(this,h.lastHitBy,'down');h.hp=0;h.alive=false;h.bleedT=0;h.bleeds=null;this.injure(h,.45,null);this.ev('herodown',{key:h.key});if(!h.pet)this.qDowns=(this.qDowns||0)+1;Comms.onDown(this,h);this.fx.push({k:'poof',x:h.x,y:this.G-20,t:0,big:true});
     if(!h.pet){for(const p of this.pets||[])if(p.owner===h&&p.alive&&!p.dog){p.alive=false;this.fx.push({k:'poof',x:p.x,y:this.G-20,t:0});}}   // she leaves when he goes down
-    if(!this.aliveHeroes().length){this.over='defeat';this.ev('defeat');
+    if(!this.aliveHeroes().length&&!this.pvp){this.over='defeat';this.ev('defeat');
       /* 0.12.150 (Kyle): a small "learned something" bonus for a loss so a stuck team can grind through: each hero gets
          (4 + stage) x how far they got (0..1). Stage 7 at the halfway point = +5.5 XP each; a clear of that stage is worth ~60. */
       this.lossXp=0;   /* 0.12.251 (Kyle): Lessons Learned is no longer a lump of XP on a loss; it IS Fall Forward's XP bonus */}}
@@ -4545,7 +4550,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     if(this.timers){const due=this.timers.filter(t=>t.t<=0);this.timers=this.timers.filter(t=>t.t>0);for(const t of due){try{t.fn();}catch(e){if(typeof console!=='undefined')console.error('timer',e);}}}   /* 0.12.804 fix: a timer that errors is dropped instead of re-firing (and erroring) every frame */
     // 0.12.2 behavior AI: everyone reads the same snapshot of the battlefield, then each hero thinks on its own clock
     Brain.snapshot(this);for(const h of al)h._gt=this.t;Comms.step(this,dt);
-    for(const h of this.mcAl(al)){const _mcS=this.mcIn(h);try{Brain.tick(h,dt);if(Brain.due(this,h,dt)){const foes=this.enemies.filter(e=>!e.dead&&e.x<this.W+4);
+    for(const h of this.mcAl(al)){const _mcS=this.mcIn(h);try{Brain.tick(h,dt);if(Brain.due(this,h,dt)){if(this.M)Brain.pickFlag(this,h);const foes=this.enemies.filter(e=>!e.dead&&e.x<this.W+4&&(!this.pvp||Math.abs(e.x-h.x)<230));
       const pk=Brain.pickTarget(this,h,foes,al,true);const lane=Brain.pickLane(this,h,pk&&pk.tgt,true);const pos=Brain.pickPosition(this,h,pk&&pk.tgt);
       const gw=pos.goTo&&pos.goTo.ob?OBST[pos.goTo.ob.k]:null;const oldP=h.plan;h.plan={tgt:pk&&pk.tgt,why:pos.reviveD?'helping '+Comms.name(pos.reviveD)+' up':pos.intent==='disarm'?'shutting off the car alarm':pos.intent==='portal'?(pos.goTo&&pos.goTo.block?(pos.goTo.portal.kind==='trail'?'blocking the trail':'boarding it up'):'checking the '+(pos.goTo&&pos.goTo.portal.kind||'trail')):pos.intent==='search'?'searching the '+(/^car_/.test(pos.goTo.ob.k)?'wreck':'debris'):pos.intent==='herb'?'bringing supplies to '+Comms.name(pos.goTo):pos.intent==='guard'?'guarding '+Comms.name(pos.goTo):pos.intent==='orbit'?(h.dog?'guarding ':'circling ')+Comms.name(h.owner):pos.intent==='hunker'?'taking cover':pos.intent==='crate'?'grabbing a mag from the ammo crate':pos.intent==='defuse'?'defusing a mine':pos.intent==='sneak'?'eyeing '+Comms.name(pos.goTo)+'\'s pockets':(pk?pk.why:''),lane:pos.reviveLane!=null?pos.reviveLane:lane,...pos};
       {const K=planKeep(this,h,oldP,h.plan);if(K)h.plan=K;else if(planSig(oldP)!==planSig(h.plan)){h.planLock=this.t+planCommit(h);h.lockedPlan=h.plan;}}   /* 0.12.337 (Kyle): a new plan sticks for 2-5s (On Track slider) so units stop flip-flopping */
@@ -4565,7 +4570,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(h.bgo&&!this.exiting)tx=h.bgo.x+(h.bslot||0);if(h.mgGo&&!this.exiting)tx=h.mgGo.x-8;if(h.tinkGo!=null&&h.tink&&!this.exiting)tx=h.tinkGo;if(h.eatGo!=null&&h.eatC&&!this.exiting)tx=h.eatGo;   /* 0.12.488 Bub walks to his meal */   /* 0.12.424 walking over to a foundation */
       if(this.groves&&this.groves.length&&!this.exiting&&!h.pet&&h.grvWant&&!(h.plan&&(h.plan.reviveD||h.plan.goTo||/retreat|revive|search|disarm|defuse|portal/.test(h.plan.intent)))){const G=this.groves.find(G=>G.t<G.T);if(G){const m=G.r*.75;tx=Math.max(G.x-m,Math.min(G.x+m,tx));}}   /* 0.12.821: most friends like to stand in the Tranquility circle */
       h._tx=tx;const x0=h.x;const C=h.base.char;const rm=C?((h.plan&&/retreat|pocket|charge|kite|cover|regroup|gather|revive|herb|guard|search|disarm|portal|hunker|defuse/.test(h.plan.intent))||this.exiting?C.run:1):(h.plan?h.plan.runMul:1);h.running=C?rm>1:false;
-      const d=tx-h.x,st=mv*(h.mvMul||1)*(1+(h.meetMv||0))*(h.gMoveT>0?1.25:1)*(h.upT>0?1.2:1)*(h.slowT>0?1-(h.slow||0)*(1-(h.endRes||0)):1)*dynMv(h)*(h.whirl?.5:1)*(this.exiting&&!C?2.6:1.6)*rm*(rm>1?.75:.85)*dt;/* 0.12.13 (Kyle): walking 15% slower, running 25% slower */const busy=(h.building&&h.walkTo==null)||h.repairing||h.bwork||h.mgMan||(h.tink&&!h.tinkGo)||h.eating>0;   /* 0.12.162 (Kyle): the Engineer stands still while he builds, upgrades/modifies or repairs */
+      const d=tx-h.x,st=mv*(h.mvMul||1)*(1+(h.meetMv||0))*(h.gMoveT>0?1.25:1)*(h.upT>0?1.2:1)*(h.slowT>0?1-(h.slow||0)*(1-(h.endRes||0)):1)*dynMv(h)*(h.whirl?.5:1)*(h.goods?PVP.haul:1)*(this.exiting&&!C?2.6:1.6)*rm*(rm>1?.75:.85)*dt;/* 0.12.13 (Kyle): walking 15% slower, running 25% slower */const busy=(h.building&&h.walkTo==null)||h.repairing||h.bwork||h.mgMan||(h.tink&&!h.tinkGo)||h.eating>0;   /* 0.12.162 (Kyle): the Engineer stands still while he builds, upgrades/modifies or repairs */
       if((!(h.pauseT>0)||this.exiting)&&!busy)h.x+=Math.abs(d)<=st?d:Math.sign(d)*st;h.moving=Math.abs(h.x-x0)>.02;h.moveT=h.moving?(h.moveT||0)+dt:0;});
     if(!this.demo)this.inspTick(dt);   /* 0.12.321 Choir / Gift Giver */
     const f=this.front();if(!f)return;
@@ -4575,13 +4580,13 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     const blocked=(near<f.x+70||(this.boss&&!this.boss.dead))&&!(this.t-(this.lastHit||0)>3&&!(this.boss&&!this.boss.dead));
     /* 0.12.58 (Kyle): the screen only pushes forward once MORE than half of the standing party is past the middle of the screen.
        The party's resting spot is just past the middle, so walking up to it is what lets the screen move on. */
-    {const H0=this.W*.33,H1=this.W*.58;this.homeX=this.homeX||H0;if(!this.exiting)this.homeX=H1;}
+    {const H0=this.W*.33,H1=this.W*.58;this.homeX=this.homeX||H0;if(!this.exiting&&!this.pvp)this.homeX=H1;}
     const stand=al.filter(h=>!h.pet&&!h.perch),past=stand.filter(h=>h.x>this.W/2).length;   /* 0.12.75: whoever is up the lookout doesn't hold the march back */
     this._clear=!blocked;const anyDown=this.heroes.some(h=>!h.alive&&h.downed);   /* 0.12.58 (Kyle): the screen can't move on while anyone is down */
-    const scroll=this.exiting?0:anyDown?0:blocked?(this.push&&past>stand.length/2?12:0):past>stand.length/2?Math.max(18,Math.min(32,avgMv)):0;this.scroll=scroll;
+    const scroll=this.pvp||this.exiting?0:anyDown?0:blocked?(this.push&&past>stand.length/2?12:0):past>stand.length/2?Math.max(18,Math.min(32,avgMv)):0;this.scroll=scroll;
     /* 0.12.537 (Kyle) PUSH: IF the screen hasn't moved on for 30-60s THEN the team pushes up (their spots move ~300px forward) and fights its way on,
        the screen creeping forward even with zombies close, until it has moved ~300px (100 world px); then normal spots come back */
-    if(!this.demo&&!this.exiting&&this.dist<this.st.len&&!this.st.boss){if(this.pushAt==null)this.pushAt=30+30*this.rng();
+    if(!this.demo&&!this.pvp&&!this.exiting&&this.dist<this.st.len&&!this.st.boss){if(this.pushAt==null)this.pushAt=30+30*this.rng();
       if(scroll>0){if(this.push){this.push.done+=scroll*dt;if(this.push.done>=100){this.push=null;this.panT=0;this.pushAt=30+30*this.rng();}}else this.panT=0;}
       else{this.panT=(this.panT||0)+dt;if(!this.push&&this.panT>=this.pushAt&&stand.length){this.push={done:0,t:this.t};const lead=stand.reduce((a,b)=>b.x>a.x?b:a);Comms.bubble(this,lead,Comms.pick(['Push up!','Let\'s move up!','We can\'t stay here. Forward!','Push them back!']),true);this.text(this.W*.5,this.G-80,'PUSHING FORWARD','#ffd23f');}}}if(this.exiting){this.exitT+=dt;for(const h of al)h.walkT+=dt*(MOVE[h.key]||26)/26;}
     if(!this.bossSpawned)this.dist+=scroll*dt;
@@ -4711,6 +4716,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(e.cold>0||e.frozenT>0||e.coldImm>0)this.coldStep(e,dt);   /* 0.12.818 COLD */      if(e.slowT>0){e.slowT-=dt;if(e.slowT<=0)e.slow=0;}
       if(e.kbv>0){e.x+=(e.kbDir||1)*e.kbv*dt;e.kbv=Math.max(0,e.kbv-e.kbv*8*dt-4*dt);}
       if(e.shoveT>0)this.shoveStep(e,dt);
+      if(e.pvp||e.rem){if(e.stun>0)e.stun-=dt;continue;}   /* 0.12.918 PvP: stand-ins and linked copies are moved by the other side's game */
       if(e.stun>0){e.stun-=dt;continue;}
       if(e.stumble){const S=e.stumble;S.t+=dt;if(e.emergeT>0)e.emergeT-=dt;e.x-=scroll*dt;   /* 0.12.373: lurching, a little sideways sway, no attacks yet */
         const v=e.E.spd*(1-(e.slow||0))*(.55+.45*Math.abs(Math.sin(S.t*5)));e.gy=Math.min(S.to,e.gy+v*dt);e.x+=S.dir*Math.sin(S.t*3.1)*4*dt-e.E.spd*.15*dt;e.y=this.G;
@@ -4719,6 +4725,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(this.blds&&!e.fly&&!e.boss)this.bldBlock(e,dt);   /* 0.12.75: barriers stop them; they hit buildings in their way */
       if(e.distractT>0){e.distractT-=dt;e.distractX-=scroll*dt;e.x-=scroll*dt;const dx=e.distractX-e.x;if(Math.abs(dx)>2)e.x+=Math.sign(dx)*Math.min(Math.abs(dx),e.E.spd*(1-(e.slow||0))*dt);e.face=dx>0?1:-1;e.walkT=(e.walkT||0)+dt;continue;}   /* 0.12.68 Bottle_Distraction: they go check the noise */
       const sp=(1-e.slow);
+      if(this.M&&this.roam(e,dt,sp,al))continue;
       this.zAbil(e,dt,al);   /* 0.12.402 zombie abilities: needle mutation, Vomit_Spray, Howl, Fire_Volley */
       if(e.E&&e.E.scream&&this.screamAI(e,dt,scroll,al))continue;
       if(e.type==='bat'){this.batAI(e,dt,scroll,al);continue;}
@@ -9110,6 +9117,147 @@ function pickEvent(s,run,kind){const c=evCtx(s,run);const pool=EVENTS.filter(E=>
 function evMods(run){const E=(run&&run.evNext)||{},P=(run&&run.evPerm)||{};const f=k=>(E[k]||1)*(P[k]||1);
   return {foes:f('foes'),gold:f('gold'),supply:f('supply'),parts:f('parts'),cars:f('cars'),grove:f('grove'),dmg:f('dmg'),taken:f('taken'),mv:f('mv'),zspd:f('zspd'),zdmg:f('zdmg'),xp:f('xp'),en:E.en||0,ambush:E.ambush||0};}
 
+/* ================= 0.12.918 (Kyle) PVP: CONTROL THE POINT =================
+   3 frames wide, 3 flags, 3 heroes a side. Two whole games run side by side: yours, and the other team's, seen in a mirror (their own left is your right).
+   So the enemy team runs the exact same hero code, abilities, talents, gear and sliders as yours. Each side sees the other's heroes as stand-ins
+   ('pvp' enemies): a hit on a stand-in lands on the real hero through his own armor, dodge, blocks and shields.
+   Zombies live in the game of whichever team is closest; the other side has a linked copy it can hit too. */
+const PVP={W:1152,R:200/3,tick:.5,inf:5,need:50,lock:60,every:30,win:50,wipe:3,wipeHp:.5,dmg:.55,gold:25,trickle:15,gap:2,special:25,cap:26,   /* R = 200px around a flag; inf = influence per hero every half second */
+  flags:[192,576,960],
+  modes:{flags:{n:'Control the Point',icon:'🚩',biome:0,win:50,d:'Stand near a flag to fill it. Every 30s each flag you hold pays 1 point. First team to 50 wins.'},
+         loot:{n:'Supply Run',icon:'📦',biome:2,win:150,d:'Loot the cars along the street (10 points) or raid the rivals\' crates (25 points) and haul the goods back to your own crates. First team to 150 wins.'}},
+  cars:[40,320,448,576,704,832,1112],carPts:10,cratePts:25,lootCd:30,lootT:2,bagT:20,haul:.5,   /* a looted car or crate stack is empty for 30s; carrying goods halves your speed; a downed carrier drops them for 20s and anyone can grab them */
+  rank:{1:{lvl:7,stage:3,xp:.03,gear:[[1,.6],[2,.4]],q:[[0,.25],[1,.75]],n:'Rank 1',d:'About level 7. Common and Uncommon gear.'},
+        2:{lvl:15,stage:8,xp:.04,gear:[[1,.35],[2,.53],[3,.12]],q:[[1,.85],[2,.15]],n:'Rank 2',d:'About level 15. Slightly better gear: mostly Uncommon, now and then a Rare.'},
+        3:{lvl:22,stage:13,xp:.05,gear:[[1,.15],[2,.6],[3,.25]],q:[[1,.7],[2,.3]],n:'Rank 3',d:'About level 22. Better again: Uncommon and Rare, some of it Fine.'}},
+  specials:['fireman','skarcher','screamer','werewolf','bloater','hazmat','tengu','bat']};
+HITBOX.hero={w:20,h:46};
+const PVP_E={scale:1,aimScale:1,hp:100,spd:0,atk:1,reach:12,armorPts:0,kbRes:.4,name:'Rival',xp:0,pts:0,score:0,goldChance:0,itemChance:0,poise:1};
+function pvpPick(L){let r=Math.random();for(const [v,w] of L){if((r-=w)<0)return v;}return L[L.length-1][0];}
+/* random gear that suits the hero: his weapon kind, any armor, trinket and potion */
+function pvpGear(slot,k,R){const C=CHAR[k]||{},pj=(C.ranged&&C.ranged.proj)||((STYLE[k]||{}).proj),kind=!C.ranged||(STYLE[k]||{}).atk==='blade'?'melee':/arrow|quarrel/.test(pj||'')?'bow':'gun';const E=gearOn(slot,k);
+  for(const [sl] of gearSlotsOf(k)){const s=sl[0],r=pvpPick(R.gear);let L=GEAR_DB.filter(d=>d.s===s&&d.r===r&&(s!=='W'||d.k===kind));if(!L.length)L=GEAR_DB.filter(d=>d.s===s&&d.r<=2&&d.r>=1&&(s!=='W'||d.k===kind));
+    if(L.length)E[sl]=newGear(L[Math.floor(Math.random()*L.length)].id,null,pvpPick(R.q));}}
+function pvpTeam(rank,n){const R=PVP.rank[rank],keys=Object.keys(TREE7).filter(k=>CHAR[k]&&T7_PRESET[k]&&DATA.heroes.some(h=>h.key===k)).sort(()=>Math.random()-.5).slice(0,n||3);
+  const slot=newSlot('rival');for(const k of keys){const H=slot.heroes[k];H.lvl=Math.max(1,R.lvl+Math.floor(Math.random()*3)-1);H.tk=k;treeInit(H);H.plan7=Math.random()<.5?1:2;t7PlanApply(k,H);pvpGear(slot,k,R);}
+  return {slot,keys};}
+class PvpGame extends Game{
+  constructor(opt){super(Object.assign({},opt,{W:PVP.W}));this.pvp=1;this.sub=!!opt.sub;this.px=new Map();this.homeX=PVP.flags[0];
+    this.wxK='clear';this.wx=null;this.wind=null;this.fog=null;this.boltT=null;this.moonHowl=0;this.nemQ=[];this.loot=[];this.obst=[];this.bgD=0;
+    this.heroes.forEach((h,i)=>{h.evMv=1;h.fObj=0;h.x=PVP.flags[0]-14+i*14;h.hp=h.max;h.en=h.enMax||100;});}
+  static match(run,slot,rank,real,mode){mode=PVP.modes[mode]?mode:'flags';const tm=pvpTeam(rank,run.team.length);const mk=(team,sl,sub)=>{const r=newRun(team,null);r.stage=PVP.rank[rank].stage;r.gore=run.gore;r.kid=run.kid;r.uncensored=run.uncensored;const g=new PvpGame({run:r,slot:sl,sub});g.st=Object.assign({},g.st,{biome:CFG.biomes[PVP.modes[mode].biome]});return g;};
+    const A=mk(run.team.slice(),JSON.parse(JSON.stringify(slot)),0),B=mk(tm.keys,tm.slot,1);A.foe=B;B.foe=A;A.real=real||slot;
+    const M=A.M=B.M={rank,mode,win:PVP.modes[mode].win,bags:[],spots:mode==='loot'?PVP.cars.map(x=>({k:'car',x,pts:PVP.carPts,cd:0})).concat([{k:'crate',side:0,x:PVP.flags[0],pts:PVP.cratePts,cd:0},{k:'crate',side:1,x:PVP.flags[2],pts:PVP.cratePts,cd:0}]):null,pts:[0,0],kills:[0,0],gold:0,t:0,pay:PVP.every,ft:0,zT:3,sT:PVP.special,q:[],xp:{},flags:mode==='loot'?[]:PVP.flags.map(x=>({x,inf:0,own:0,lock:0,n:[0,0]}))};A.cam=0;A.side=0;B.side=1;A.syncAll();return A;}
+  fx0(f){return this.side?this.W-f.x:f.x;}   // a flag's x as this side sees it
+  /* nothing drops here, nobody gets promoted, and XP only comes from downing rivals */
+  gearDrop(){}bpDrop(){}gainMed(){}supXp(){}gainXp(){}abilXp(){}nemesis(){}nemOnHit(){}carAlarm(){}
+  home(h){if(!this.M)return super.home(h);if(h.pet&&h.owner)return this.home(h.owner)-(h.dog?6:14);const j=Math.max(0,this.heroes.indexOf(h));if(this.M.spots){const o=this.goal(h);return o?o.x-(o.exact?0:j*7-7):PVP.flags[0]-j*7+7;}return this.fx0(this.M.flags[h.fObj||0])-j*7+7;}
+  goal(h){const o=h.goal;if(!o)return null;const r=o.ref,x=o.k==='base'?PVP.flags[0]:o.k==='guard'?PVP.flags[0]:o.k==='escort'?this.heroX(r):o.k==='hunt'?r.x:this.fx0(r);return {x,exact:o.k==='spot'||o.k==='bag'||o.k==='base',k:o.k};}
+  kill(e,src){if(e&&e.pvp){this.rivalDown(e,src);return;}super.kill(e,src);this.loot=[];this.stageGold=0;}
+  /* a hit on a stand-in lands on the real hero over there */
+  rivalHit(e,amt,src,opt){const O=e.pvp.O,h=e.pvp.h;if(!h.alive||(this._rd||0)>2)return 0;let o=src,n=0;while(o&&o.owner&&!o.base&&n++<4)o=o.owner;const from=(o&&O.px.get(o))||null;const b=h.hp+(h.shield||0),cg=CURG,ip=O._inProj;
+    this._rd=(this._rd||0)+1;O._rd=(O._rd||0)+1;O._inProj=opt&&Object.keys(opt).length?1:0;CURG=O;try{O.hurtHero(h,amt*PVP.dmg/ENEMY_DMG,from);}finally{CURG=cg;O._inProj=ip;this._rd--;O._rd--;}
+    const took=Math.max(0,b-(h.alive?h.hp+(h.shield||0):0));e.hp=e.hpS=h.alive?h.hp:0;return took;}
+  rivalDown(e,src){const h=e.pvp.h;if(h.alive){const d=e.hpS-e.hp;if(d>.01)this.rivalHit(e,d/PVP.dmg*ENEMY_DMG/1,null,{dot:1});if(h.alive){e.hp=e.hpS=h.hp;return;}}
+    e.dead=true;if(h._cred)return;h._cred=1;const M=this.M;M.kills[this.side]++;if(src&&src.key)this.st8(src).kills++;if(this.sub)return;
+    M.gold+=PVP.gold;const S=this.real;if(S){S.gold=(S.gold||0)+PVP.gold;const run=S.run;for(const k of this.run.team){const H=S.heroes[k];if(!H)continue;const x=Math.round(needHeroXp(H.lvl)*PVP.rank[M.rank].xp);M.xp[k]=(M.xp[k]||0)+x;H.xp=(H.xp||0)+x;
+        while(H.lvl<MAX_LVL&&H.xp>=needHeroXp(H.lvl)){H.xp-=needHeroXp(H.lvl);H.lvl++;this.ev('herolevel',{key:k,lvl:H.lvl});const o=this.heroes.find(q=>q.key===k);if(o)this.text(this.heroX(o),this.G-70,'LV '+H.lvl,'#7dff9a',true);}if(H.lvl>=MAX_LVL)H.xp=0;}}
+    this.text(e.x,(e.gy||this.G)-54,'+'+PVP.gold+'G','#ffd23f',true);this.ev('nemdown',{pvp:1,name:((CHAR[h.key]||{}).name||h.key).replace(/_/g,' ')});}
+  /* ---- keep the two games in step */
+  rivals(){const O=this.foe;for(const h of O.heroes){if(h.pet||h.dog)continue;let P=this.px.get(h);
+      if(P&&!P.dead&&h.alive){const d=P.hpS-P.hp;if(d>.01)this.rivalHit(P,d/PVP.dmg*ENEMY_DMG,null,{dot:1});   /* bleeds, burns and poison that ticked on the stand-in */
+        if(h.alive){if(P.stun>0){h.stun=Math.max(h.stun||0,Math.min(1,P.stun*.6));P.stun=0;}if(P.slowT>0&&P.slow>0){h.slow=Math.max(h.slow||0,Math.min(.6,P.slow));h.slowT=Math.max(h.slowT||0,Math.min(1.5,P.slowT));P.slow=0;P.slowT=0;}
+          if(P.kbv>1){const v=P.kbv*(1-Math.min(.9,h.kbRes||0))*.6;if(v>(h.kbv||0)){h.kbv=v;h.kbDir=-(P.kbDir||1);}P.kbv=0;}}
+        else if(!P.dead)this.rivalDown(P,P.lastHitBy||null);}
+      if(!h.alive||h.stealthT>0){if(P&&!P.dead)P.dead=true;continue;}h._cred=0;
+      if(!P||P.dead||!this.enemies.includes(P)){const E=Object.create(PVP_E);E.name=(CHAR[h.key]||{}).name||h.key;P={pvp:{O,h},type:'hero',E,bossForm:1,bfName:E.name,dmg:6,dmgMul:1,armorPts:0,acc:0,slow:0,slowT:0,stun:0,burn:0,burnT:0,shred:0,walkT:0,anim:0,animT:0,hitFlash:0,phase:0,atkT:0,lane:0,fly:false,ranged:false,elite:false,target:null,skin:'hero'};this.px.set(h,P);this.enemies.push(P);}
+      P.x=this.W-O.heroX(h);P.gy=h.gy||this.G;P.y=this.G;P.hp=P.hpS=h.hp;P.max=h.max;P.laneI=h.laneI;P.face=-(h.face||1);P.moving=h.moving;P.goods=h.goods||0;const t=h.plan&&h.plan.tgt;P.target=t&&t.pvp?t.pvp.h:null;}
+    this.enemies=this.enemies.filter(e=>!(e.pvp&&e.dead));}
+  twins(){const O=this.foe;for(const e of this.enemies){if(e.pvp||e.rem||e.dead)continue;
+      if(!e.twin){const Q=Object.assign({},e,{rem:e,target:null,plan:null,leapA:null,poison:0,poisonT:0,poisonBy:null,vile:null,bleeds:null,bleedT:0,bleedDps:0,burnT:0,fb:null,dwT:0,stun:0,slow:0,slowT:0,kbv:0});Q.twin=null;e.twin=Q;e.hpS=Q.hpS=e.hp;O.enemies.push(Q);}
+      const Q=e.twin;if(Q.dead){e.dead=true;continue;}
+      const dE=e.hpS-e.hp,dQ=Q.hpS-Q.hp,hp=Math.min(e.max,e.hpS-dE-dQ);if(hp<=0){const bO=dQ>dE,cg=CURG;CURG=bO?O:this;try{if(bO)O.kill(Q,null);else this.kill(e,null);}finally{CURG=cg;}e.dead=Q.dead=true;continue;}
+      e.hp=Q.hp=e.hpS=Q.hpS=hp;
+      if(Q.stun>0){e.stun=Math.max(e.stun||0,Q.stun);Q.stun=0;}if(Q.slowT>0){e.slow=Math.max(e.slow||0,Q.slow||0);e.slowT=Math.max(e.slowT||0,Q.slowT);}if(Q.kbv>0){if(Q.kbv>(e.kbv||0)){e.kbv=Q.kbv;e.kbDir=-(Q.kbDir||1);}Q.kbv=0;}
+      if(Q.distractT>0){e.distractT=Math.max(e.distractT||0,Q.distractT);e.distractX=this.W-(Q.distractX||0);Q.distractT=0;}if(Q.rootT>0)e.rootT=Math.max(e.rootT||0,Q.rootT);
+      Q.x=this.W-e.x;Q.gy=e.gy;Q.y=e.y;Q.laneI=e.laneI;Q.face=-(e.face||1);Q.phase=e.phase;Q.big=e.big;}
+    for(const Q of this.enemies)if(Q.rem&&(Q.rem.dead||Q.rem.twin!==Q))Q.dead=true;
+    this.enemies=this.enemies.filter(e=>!(e.dead&&(e.rem||e.twin)));}
+  /* a zombie belongs to whichever team is nearer */
+  handOver(){const O=this.foe,near=(G,x)=>G.aliveHeroes().reduce((m,h)=>Math.min(m,Math.abs(G.heroX(h)-x)),1e9);
+    for(const e of this.enemies){const Q=e.twin;if(e.pvp||e.rem||e.dead||!Q||e.leapA||e._sw>this.t)continue;if(near(O,this.W-e.x)+20<near(this,e.x)){Q.rem=null;Q.twin=e;Q.target=null;Q.plan=null;Q.thinkT=0;Q.atkT=e.atkT;Q._sw=O.t+1.5;e.rem=Q;e.twin=null;e.target=null;e.plan=null;}}}
+  syncAll(){this.rivals();this.foe.rivals();this.twins();this.foe.twins();}
+  /* zombies with nobody near them shamble for the middle frame; archers walk up and shoot whoever is closest */
+  roam(e,dt,sp,al){if(e.fly)return false;let T=null,d=1e9;for(const h of al){const q=Math.abs(this.heroX(h)-e.x);if(q<d){d=q;T=h;}}const go=(tx)=>{const dx=tx-e.x;e.moving=Math.abs(dx)>4;if(e.moving){e.face=Math.sign(dx);e.x+=e.face*Math.min(Math.abs(dx),e.E.spd*sp*dt);}if(e.laneI==null){e.laneI=Math.floor(this.rng()*LANES.length);e.gy=LANES[e.laneI];}e.y=e.gy;};
+    if(d>150){go(this.W/2);return true;}
+    if(!e.ranged)return false;if(d>120)go(this.heroX(T));else e.moving=false;e.face=this.heroX(T)>e.x?1:-1;e.atkT+=dt;
+    if(e.atkT>=e.E.atk){e.atkT=0;e.anim=1;e.animT=e.E.animAtk||.3;setTimeoutSafe(this,e.E.shotAt||.3,()=>{if(!e.dead&&!(e.stun>0)&&T.alive){this.enemyShot(e,T);this.ev('bow',{});}});}return true;}
+  trickle(type){for(const G of [this,this.foe])if(G.enemies.filter(e=>!e.pvp&&!e.dead).length<PVP.cap){const li=Math.floor(this.rng()*LANES.length);const e=G.spawnEnemy(type,{x:-4,laneI:li,gy:LANES[li],face:1});if(e.E.worm){e.E=Object.create(e.E);e.E.worm=null;}}}
+  wipeStep(dt){if(this.aliveHeroes().length){this.wipeT=null;return;}this.wipeT=(this.wipeT==null?PVP.wipe:this.wipeT)-dt;if(this.wipeT>0)return;this.wipeT=null;
+    this.heroes.forEach((h,i)=>{h.x=12+i*10;h.laneI=[2,1,3][i%3];h.gy=LANES[h.laneI];h.gone=0;this.revive(h);h.hp=h.max*PVP.wipeHp;h.en=(h.enMax||100)*.5;h.fObj=0;h.flagT=0;h.goal=null;h.dragged=0;});this.text(24,this.G-80,'BACK IN THE FIGHT','#7dff9a',true);}
+  flagStep(dt){const M=this.M;M.ft+=dt;while(M.ft>=PVP.tick){M.ft-=PVP.tick;
+      for(const f of M.flags){f.n=[this,this.foe].map(G=>G.aliveHeroes().filter(h=>!h.pet&&Math.abs(G.heroX(h)-G.fx0(f))<=PVP.R).length);if(f.lock>0){f.lock=Math.max(0,f.lock-PVP.tick);continue;}
+        f.inf=Math.max(-PVP.need,Math.min(PVP.need,f.inf+PVP.inf*(f.n[0]-f.n[1])));const o=f.inf>=PVP.need?1:f.inf<=-PVP.need?-1:0;
+        if(o&&o!==f.own){f.own=o;f.lock=PVP.lock;for(const G of [this,this.foe])for(const h of G.heroes)h.flagT=0;this.text(f.x,this.G-96,o>0?'FLAG TAKEN':'FLAG LOST',o>0?'#7dff6a':'#ff5a4a',true);this.ev(o>0?'heal':'clunk',{});
+          const G=o>0?this:this.foe,s=G.aliveHeroes().find(h=>Math.abs(G.heroX(h)-G.fx0(f))<=PVP.R);if(s)Comms.bubble(G,s,Comms.pick(['Flag is ours!','Point secured!','That one\'s ours. Next!','Locked it down!']),true);}}}
+    if(M.spots)return;M.pay-=dt;if(M.pay<=0){M.pay+=PVP.every;const a=M.flags.filter(f=>f.own>0).length,b=M.flags.filter(f=>f.own<0).length;M.pts[0]+=a;M.pts[1]+=b;for(const f of M.flags)if(f.own)this.text(f.x,this.G-84,'+1',f.own>0?'#7dff6a':'#ff5a4a',true);
+      if(Math.max(...M.pts)>=M.win&&a+b>0&&M.pts[0]!==M.pts[1])this.over=M.pts[0]>M.pts[1]?'pvpwin':'pvploss';}}
+  /* ---- Supply Run */
+  lootStep(dt){const M=this.M;if(!M.spots)return;for(const S of M.spots)if(S.cd>0)S.cd=Math.max(0,S.cd-dt);for(const b of M.bags)b.t-=dt;M.bags=M.bags.filter(b=>b.t>0);
+    for(const G of [this,this.foe])for(const h of G.heroes){if(h.pet)continue;const hx=G.heroX(h);
+      if(!h.alive){h.looting=null;if(h.goods){M.bags.push({x:G.fx0({x:hx}),gy:h.gy||G.G,pts:h.goods,t:PVP.bagT});h.goods=0;G.text(hx,(h.gy||G.G)-44,'GOODS DROPPED','#ffb347');}continue;}
+      if(h.goods){h.looting=null;if(Math.abs(hx-PVP.flags[0])<=16){M.pts[G.side]+=h.goods;const pt=h.goods;h.goods=0;h.goal=null;h.flagT=0;h.hauls=(h.hauls||0)+1;G.text(hx,(h.gy||G.G)-60,'+'+pt+' DELIVERED','#ffd23f',true);this.ev('camp',{});if(G.rng()<.5)Comms.bubble(G,h,Comms.pick(['Delivered!','Special delivery!','That\'s '+pt+' for us!','Stack it up!']),true);
+            if(M.pts[G.side]>=M.win&&!this.over)this.over=G.side?'pvploss':'pvpwin';}continue;}
+      const bag=M.bags.find(b=>Math.abs(G.fx0(b)-hx)<=9);if(bag){M.bags=M.bags.filter(b=>b!==bag);this.takeGoods(G,h,bag.pts);continue;}
+      const S=h.goal&&h.goal.k==='spot'?h.goal.ref:null;if(!S||S.cd>0||(S.k==='crate'&&S.side===G.side)||Math.abs(G.fx0(S)-hx)>12||h.stun>0||h.dash2||h.leap){h.looting=null;continue;}
+      if(!h.looting||h.looting.S!==S)h.looting={S,t:0,T:PVP.lootT};h.looting.t+=dt;h.pauseT=Math.max(h.pauseT||0,.08);h.moving=false;   /* rummaging */
+      if(h.looting.t>=PVP.lootT){S.cd=PVP.lootCd;h.looting=null;for(const Q of [this,this.foe])for(const o of Q.heroes)if(o.goal&&o.goal.ref===S)o.flagT=0;this.takeGoods(G,h,S.pts);}}}
+  takeGoods(G,h,pts){h.goods=pts;h.goal={k:'base'};h.flagT=0;h.plan=null;h.thinkT=0;G.text(G.heroX(h),(h.gy||G.G)-58,'GOODS +'+pts,'#ffd23f',true);G.ev('clunk',{});if(G.rng()<.5)Comms.bubble(G,h,Comms.pick(['Got the goods! Cover me!','This is HEAVY.','Hauling it home!','Bag secured, moving slow!']),true);}
+  step(dt){if(this.sub)return super.step(dt);if(this.over)return;const B=this.foe,M=this.M;M.t+=dt;
+    M.zT-=dt;if(M.zT<=0){M.zT+=PVP.trickle;this.trickle('zombie');M.q.push(PVP.gap);}for(let i=M.q.length-1;i>=0;i--){M.q[i]-=dt;if(M.q[i]<=0){M.q.splice(i,1);this.trickle('zombie');}}
+    M.sT-=dt;if(M.sT<=0){M.sT+=PVP.special;this.trickle(PVP.specials[Math.floor(this.rng()*PVP.specials.length)]);}
+    const both=(M.odd=!M.odd)?[this,B]:[B,this];for(const G of both){Game.prototype.step.call(G,dt);this.syncAll();}   /* they take turns going first */
+    M.hT=(M.hT||0)-dt;if(M.hT<=0){M.hT=.4;this.handOver();B.handOver();}
+    this.wipeStep(dt);B.wipeStep(dt);if(M.spots)this.lootStep(dt);else this.flagStep(dt);this.syncAll();
+    for(const e of B.events)if(!/level|defeat|clear|item|lucky|nem/.test(e.type))this.events.push(e);B.events.length=0;this.shake=Math.max(this.shake||0,(B.shake||0)*.6);B.shake=0;for(const G of [this,B]){G.loot=[];G.stageGold=0;}
+    /* camera: follows your team; tapping a flag looks over there for a few seconds */
+    const al=this.aliveHeroes();let tx=al.length?al.reduce((a,h)=>a+h.x,0)/al.length:0;if(this.look){this.look.t-=dt;if(this.look.t<=0)this.look=null;else tx=this.look.x;}
+    tx=Math.max(0,Math.min(this.W-CFG.W,tx-CFG.W/2));this.cam+=(tx-this.cam)*Math.min(1,dt*(this.look?6:2.2));}
+}
+/* ---- which flag to go for: every hero decides for himself, from his sliders */
+Brain.pickFlag=function(g,h){if(g.M.spots)return Brain.pickHaul(g,h);const M=g.M,W=g.W;if(h.flagT>g.t&&h.fObj!=null)return;const tr=k=>trait(h,k),me=g.side?-1:1,hx=g.heroX(h),pals=g.alive().filter(o=>o!==h&&!o.pet),foes=g.enemies.filter(e=>e.pvp&&!e.dead);
+  const aggr=tr('aggr'),lone=tr('pack'),plan=tr('plan'),exec=tr('exec'),hp=h.hp/h.max;let bi=0,bs=-1e9;
+  M.flags.forEach((f,i)=>{const x=g.fx0(f),own=f.own*me,inf=f.inf*me,d=Math.abs(x-hx),eta=d/22,nF=foes.filter(e=>Math.abs(e.x-x)<PVP.R*1.4).length,mates=pals.filter(o=>o.fObj===i).length;let s=0;
+    if(own>0)s=f.lock>0?-3:nF?9:inf<PVP.need?8:1+5*(1-aggr);   /* ours: Calculated heroes stay on guard, everyone comes back if it's under attack */
+    else s=f.lock>eta+4?-1.5-f.lock*.03:own<0?10.5:10;   /* theirs or empty: go take it (unless it's still locked when he'd get there) */
+    s+=(aggr-.5)*8*(x/W-.5);                                /* Blind Aggression pushes deep, Calculated stays near home */
+    s-=d/W*(11-4*tr('pace'));                               /* quicker heroes mind the walk less */
+    s+=mates*3.2*(1-2*lone);                                /* Pack Hunters go together, Lone Wolves split off to another flag */
+    if(nF)s+=(1-tr('aware'))*2+aggr*2-Math.max(0,nF-mates-1)*(1.5+3.5*(1-aggr)+2.5*tr('nerve'));   /* outnumbered: careful and panicky heroes think twice */
+    const hurt=pals.filter(o=>Math.abs(g.heroX(o)-x)<PVP.R*1.5&&o.hp/o.max<.5).length+g.heroes.filter(o=>!o.alive&&o.downed&&Math.abs(o.x-x)<PVP.R*1.5).length;s+=hurt*4*(1-tr('self'));   /* Selfless heroes go where a friend is in trouble */
+    if(inf>0&&own<=0&&!(f.lock>0))s+=3*exec*inf/PVP.need;   /* Optimal heroes finish a capture that's nearly done */
+    if(hp<.35)s+=(1-aggr)*4*(1-x/W);                        /* badly hurt and careful: fall back toward home */
+    if(i===h.fObj)s+=3.5*(1-plan);                          /* On Track heroes stick with the plan */
+    s+=(Math.random()-.5)*5*(1-exec);if(s>bs){bs=s;bi=i;}});
+  const ch=bi!==h.fObj;h.fObj=bi;h.flagT=g.t+2.5+5*(1-plan)+Math.random()*2;h.fWhy=['home flag','middle flag','their flag'][bi];
+  if(ch&&!h.pet&&Math.random()<.12+.3*tr('talk')){const f=M.flags[bi];Comms.bubble(g,h,Comms.pick(f.own*me>0?['Falling back to the '+h.fWhy+'!','I\'ll hold the '+h.fWhy+'.','They\'re on our flag!']:['On the '+h.fWhy+'!','Taking the '+h.fWhy+'!','Push to the '+h.fWhy+'!']));}};
+
+/* Supply Run: loot, haul, escort, hunt a rival carrier or guard the crates, scored by the same sliders */
+Brain.pickHaul=function(g,h){const M=g.M,W=g.W;if(h.pet)return;if(h.goods){h.goal={k:'base'};h.fWhy='hauling '+h.goods+' points home';return;}
+  const G0=h.goal,stale=!G0||(G0.k==='spot'&&G0.ref.cd>0&&!(h.flagT>g.t))||(G0.k==='bag'&&!M.bags.includes(G0.ref))||(G0.k==='escort'&&(!G0.ref.alive||!G0.ref.goods))||(G0.k==='hunt'&&(G0.ref.dead||!G0.ref.goods))||G0.k==='base';
+  if(!stale&&h.flagT>g.t)return;if(h.looting)return;
+  const tr=k=>trait(h,k),hx=g.heroX(h),aggr=tr('aggr'),lone=tr('pack'),exec=tr('exec'),pace=tr('pace'),self=tr('self'),hp=h.hp/h.max,pals=g.alive().filter(o=>o!==h&&!o.pet),foes=g.enemies.filter(e=>e.pvp&&!e.dead);let best=null,bs=-1e9;
+  const add=(k,ref,x,s,why)=>{const d=Math.abs(x-hx);s-=d/W*(12-4*pace);const nF=foes.filter(e=>Math.abs(e.x-x)<70).length;if(k!=='hunt'&&k!=='guard'&&nF)s-=nF*(1+2.5*(1-aggr)+1.5*tr('nerve'));if(hp<.35)s-=(1-aggr)*6*(x/W);
+    if(G0&&G0.k===k&&G0.ref===ref)s+=3.5*(1-tr('plan'));s+=(Math.random()-.5)*5*(1-exec);if(s>bs){bs=s;best={k,ref,why};}};
+  for(const S of M.spots){if(S.k==='crate'&&S.side===g.side)continue;const x=g.fx0(S),eta=Math.abs(x-hx)/22;if(S.cd>eta+2)continue;const on=pals.filter(o=>o.goal&&o.goal.ref===S&&!o.goods).length;
+    add('spot',S,x,(S.k==='crate'?11+6*(aggr-.5)+3*exec:10)-on*7+(lone<.4?pals.filter(o=>Math.abs(g.home(o)-x)<90).length*1.5:-pals.filter(o=>Math.abs(g.home(o)-x)<60).length*1.5*lone),S.k==='crate'?'raiding their crates':'looting a car');}   /* bold heroes raid the crates, Optimal ones know they pay more; nobody doubles up on one car */
+  for(const b of M.bags)add('bag',b,g.fx0(b),15,'grabbing dropped goods');
+  for(const o of pals)if(o.goods)add('escort',o,g.heroX(o),4+6*(1-self)+3*(1-lone)-pals.filter(q=>q.goal&&q.goal.k==='escort'&&q.goal.ref===o).length*5,'escorting '+Comms.name(o));   /* Selfless and pack heroes walk the carrier home */
+  for(const e of foes)if(e.goods)add('hunt',e,e.x,6+7*aggr+e.goods*.12+3*tr('size')-pals.filter(q=>q.goal&&q.goal.k==='hunt'&&q.goal.ref===e).length*2.5*(.3+lone),'chasing their carrier');   /* Aggressive heroes run the rival carrier down */
+  const raid=foes.filter(e=>e.x<PVP.flags[0]+130).length;add('guard',null,PVP.flags[0],raid?9+3*(1-aggr):(1-aggr)*4-3,'guarding our crates');
+  if(best){const ch=!G0||best.k!==G0.k||best.ref!==G0.ref;h.goal=best;h.fWhy=best.why;h.flagT=g.t+2+4*(1-tr('plan'))+Math.random()*1.5;
+    if(ch&&Math.random()<.1+.25*tr('talk')&&best.k!=='guard')Comms.bubble(g,h,Comms.pick({spot:['Checking that one!','Mine!','Let\'s see what\'s in here.'],bag:['Loose goods!','I got it!'],escort:['I\'ll cover you!','Keep moving, I got your back!'],hunt:['Drop it!','They\'re hauling, get them!','Carrier! Take them down!']}[best.k]));}};
+
 for(const C of Object.values(CHAR))for(const a of C.abilities||[])if(a.en>0&&typeof ABIL_DESC[a.id]==='string')ABIL_DESC[a.id]=ABIL_DESC[a.id].replace(/· \d+ energy/,'· '+a.en+' energy');
 for(const C of Object.values(CHAR))for(const a of C.abilities||[]){const t=ABIL_DESC[a.id];if(typeof t!=='string')continue;let u=t;   /* 0.12.896: tooltips always show the cooldown and dice the game really uses */
   if(a.cd>0)u=u.replace(/^([^·]*·\s*\d+\s*energy\s*·\s*)\d+(?:\.\d+)?s/,'$1'+(Math.round(a.cd*10)/10)+'s');
@@ -9124,12 +9272,12 @@ function ccImgRetry(){const im=this,n=(im._rt||0)+1;if(n>4||!im.src)return;im._r
   setTimeout(()=>{try{im.src=base+(base.includes('?')?'&':'?')+'rt='+n;}catch(e){}},[800,2500,6000,12000][n-1]);}
 const Image=function(w,h){const im=w!=null?new window.Image(w,h):new window.Image();im.addEventListener('error',ccImgRetry);return im;};
 {const P=CanvasRenderingContext2D.prototype;if(!P._ccSafe){P._ccSafe=1;const D=P.drawImage;P.drawImage=function(im){if(im&&im instanceof window.HTMLImageElement&&!(im.complete&&im.naturalWidth))return;return D.apply(this,arguments);};}}
-const IMG=new Image();IMG.src='crawl.png?v=1798010457';const BGI=new Image();BGI.src='crawl_bg.png?v=1798010457';
-const SP=ATLAS.sprites,BGA=ATLAS.bg,RES=ATLAS.res||1;const UNITS=ATLAS.units||{};const UIMG=new Image();UIMG.src='crawl_units.png?v=1798010457';const RAIN={f:{fw:5,fh:18,n:1,ax:2,ay:17,x:0,y:0,img:'rain'},s:{fw:5,fh:11,n:1,ax:2,ay:10,x:8,y:7,img:'rain'}};
+const IMG=new Image();IMG.src='crawl.png?v=1798011539';const BGI=new Image();BGI.src='crawl_bg.png?v=1798011539';
+const SP=ATLAS.sprites,BGA=ATLAS.bg,RES=ATLAS.res||1;const UNITS=ATLAS.units||{};const UIMG=new Image();UIMG.src='crawl_units.png?v=1798011539';const RAIN={f:{fw:5,fh:18,n:1,ax:2,ay:17,x:0,y:0,img:'rain'},s:{fw:5,fh:11,n:1,ax:2,ay:10,x:8,y:7,img:'rain'}};
 const CAMPF={fw:34,fh:40,ax:17,ay:37,y:0,img:'camp'};
-const XIMG={cityob:new Image(),cars:new Image(),cultist:new Image(),tentacle:new Image(),robot:new Image(),obst:new Image(),lumberjack:new Image(),camp:new Image(),druid:new Image(),tornado:new Image(),vine:new Image(),thorn:new Image(),rain:new Image(),flannel:new Image(),alchemist:new Image(),boom:new Image(),pal:new Image(),chibi:new Image(),wave:new Image(),archer:new Image(),falconer:new Image(),falcon:new Image(),painter:new Image(),gambler:new Image(),snappy:new Image(),pslime:new Image()};XIMG.archer.src='crawl_archer.png?v=1798010457';XIMG.falconer.src='crawl_falconer.png?v=1798010457';XIMG.falcon.src='crawl_falcon.png?v=1798010457';XIMG.painter.src='crawl_painter.png?v=1798010457';XIMG.gambler.src='crawl_gambler.png?v=1798010457';XIMG.snappy.src='crawl_snappy.png?v=1798010457';XIMG.pslime.src='crawl_pslime.png?v=1798010457';XIMG.wave.src='crawl_wave.png?v=1798010457';XIMG.chibi.src='crawl_chibi.png?v=1798010457';XIMG.druidbear=new Image();XIMG.druidbear.src='crawl_druidbear.png?v=1798010457';XIMG.flannel.src='crawl_flannel.png?v=1798010457';XIMG.alchemist.src='crawl_alch.png?v=1798010457';XIMG.jp=new Image();XIMG.jp.src='crawl_jp.png?v=1798010457';XIMG.eng=new Image();XIMG.eng.src='crawl_eng.png?v=1798010457';XIMG.shoshi=new Image();XIMG.shoshi.src='crawl_shoshi.png?v=1798010457';XIMG.teeg=new Image();XIMG.teeg.src='crawl_teeg.png?v=1798010457';XIMG.seekyle=new Image();XIMG.seekyle.src='crawl_seekyle.png?v=1798010457';XIMG.kids=new Image();XIMG.kids.src='crawl_kids.png?v=1798010457';XIMG.gear=new Image();XIMG.gear.src='crawl_gear.png?v=1798010457';XIMG.portals=new Image();XIMG.portals.src='crawl_portals.png?v=1798010457';XIMG.skel=new Image();XIMG.skel.src='crawl_skel.png?v=1798010457';XIMG.knight=new Image();XIMG.knight.src='crawl_knight.png?v=1798010457';XIMG.strike=new Image();XIMG.strike.src='crawl_strike.png?v=1798010457';XIMG.soldier=new Image();XIMG.soldier.src='crawl_soldier.png?v=1798010457';XIMG.bghood=new Image();XIMG.bghood.src='crawl_bg_hood.png?v=1798010457';XIMG.milcars=new Image();XIMG.milcars.src='crawl_milcars.png?v=1798010457';XIMG.bgqz=new Image();XIMG.bgqz.src='crawl_bg_qz.png?v=1798010457';XIMG.qz=new Image();XIMG.qz.src='crawl_qz.png?v=1798010457';XIMG.bloater=new Image();XIMG.hazmat=new Image();XIMG.hazmat.src='crawl_hazmat.png?v=1798010457';XIMG.bloater.src='crawl_bloater.png?v=1798010457';XIMG.screamer=new Image();XIMG.screamer.src='crawl_screamer.png?v=1798010457';XIMG.tengu=new Image();XIMG.tengu.src='crawl_tengu.png?v=1798010457';XIMG.flame=new Image();XIMG.flame.src='crawl_flame.png?v=1798010457';XIMG.rain.src='crawl_rain.png?v=1798010457';XIMG.druid.src='crawl_druid.png?v=1798010457';XIMG.camp.src='crawl_campfire.png?v=1798010457';XIMG.lumberjack.src='crawl_lumberjack.png?v=1798010457';XIMG.tornado.src='crawl_fx_tornado.png?v=1798010457';XIMG.broodbot=new Image();XIMG.broodbot.src='crawl_broodbot.png?v=1798010457';XIMG.bub=new Image();XIMG.bub.src='crawl_bub.png?v=1798010457';XIMG.vine.src='crawl_fx_vine.png?v=1798010457';XIMG.thorn.src='crawl_fx_thorn.png?v=1798010457';
+const XIMG={cityob:new Image(),cars:new Image(),cultist:new Image(),tentacle:new Image(),robot:new Image(),obst:new Image(),lumberjack:new Image(),camp:new Image(),druid:new Image(),tornado:new Image(),vine:new Image(),thorn:new Image(),rain:new Image(),flannel:new Image(),alchemist:new Image(),boom:new Image(),pal:new Image(),chibi:new Image(),wave:new Image(),archer:new Image(),falconer:new Image(),falcon:new Image(),painter:new Image(),gambler:new Image(),snappy:new Image(),pslime:new Image()};XIMG.archer.src='crawl_archer.png?v=1798011539';XIMG.falconer.src='crawl_falconer.png?v=1798011539';XIMG.falcon.src='crawl_falcon.png?v=1798011539';XIMG.painter.src='crawl_painter.png?v=1798011539';XIMG.gambler.src='crawl_gambler.png?v=1798011539';XIMG.snappy.src='crawl_snappy.png?v=1798011539';XIMG.pslime.src='crawl_pslime.png?v=1798011539';XIMG.wave.src='crawl_wave.png?v=1798011539';XIMG.chibi.src='crawl_chibi.png?v=1798011539';XIMG.druidbear=new Image();XIMG.druidbear.src='crawl_druidbear.png?v=1798011539';XIMG.flannel.src='crawl_flannel.png?v=1798011539';XIMG.alchemist.src='crawl_alch.png?v=1798011539';XIMG.jp=new Image();XIMG.jp.src='crawl_jp.png?v=1798011539';XIMG.eng=new Image();XIMG.eng.src='crawl_eng.png?v=1798011539';XIMG.shoshi=new Image();XIMG.shoshi.src='crawl_shoshi.png?v=1798011539';XIMG.teeg=new Image();XIMG.teeg.src='crawl_teeg.png?v=1798011539';XIMG.seekyle=new Image();XIMG.seekyle.src='crawl_seekyle.png?v=1798011539';XIMG.kids=new Image();XIMG.kids.src='crawl_kids.png?v=1798011539';XIMG.gear=new Image();XIMG.gear.src='crawl_gear.png?v=1798011539';XIMG.portals=new Image();XIMG.portals.src='crawl_portals.png?v=1798011539';XIMG.skel=new Image();XIMG.skel.src='crawl_skel.png?v=1798011539';XIMG.knight=new Image();XIMG.knight.src='crawl_knight.png?v=1798011539';XIMG.strike=new Image();XIMG.strike.src='crawl_strike.png?v=1798011539';XIMG.soldier=new Image();XIMG.soldier.src='crawl_soldier.png?v=1798011539';XIMG.bghood=new Image();XIMG.bghood.src='crawl_bg_hood.png?v=1798011539';XIMG.milcars=new Image();XIMG.milcars.src='crawl_milcars.png?v=1798011539';XIMG.bgqz=new Image();XIMG.bgqz.src='crawl_bg_qz.png?v=1798011539';XIMG.qz=new Image();XIMG.qz.src='crawl_qz.png?v=1798011539';XIMG.bloater=new Image();XIMG.hazmat=new Image();XIMG.hazmat.src='crawl_hazmat.png?v=1798011539';XIMG.bloater.src='crawl_bloater.png?v=1798011539';XIMG.screamer=new Image();XIMG.screamer.src='crawl_screamer.png?v=1798011539';XIMG.tengu=new Image();XIMG.tengu.src='crawl_tengu.png?v=1798011539';XIMG.flame=new Image();XIMG.flame.src='crawl_flame.png?v=1798011539';XIMG.rain.src='crawl_rain.png?v=1798011539';XIMG.druid.src='crawl_druid.png?v=1798011539';XIMG.camp.src='crawl_campfire.png?v=1798011539';XIMG.lumberjack.src='crawl_lumberjack.png?v=1798011539';XIMG.tornado.src='crawl_fx_tornado.png?v=1798011539';XIMG.broodbot=new Image();XIMG.broodbot.src='crawl_broodbot.png?v=1798011539';XIMG.bub=new Image();XIMG.bub.src='crawl_bub.png?v=1798011539';XIMG.vine.src='crawl_fx_vine.png?v=1798011539';XIMG.thorn.src='crawl_fx_thorn.png?v=1798011539';
 const TORN={fw:96,fh:96,n:16,ax:48,ay:90,x:0,y:0,img:'tornado',art:1},VINE={fw:260,fh:116,n:7,ax:130,ay:110,x:0,y:0,img:'vine',art:1};
-const THORNS=[[0,35,53],[37,67,79],[106,36,82],[144,87,74]].map(([x,w,h])=>({fw:w,fh:h,n:1,ax:w/2,ay:81,x,y:82-h,img:'thorn',art:1}));XIMG.pal.src='crawl_pal.png?v=1798010457';XIMG.axe=new Image();XIMG.axe.src='crawl_axe.png?v=1798010457';XIMG.kidbat=new Image();XIMG.kidbat.src='crawl_kidbat.png?v=1798010457';XIMG.fxp=new Image();XIMG.fxp.src='crawl_fxpack.png?v=1798010457';XIMG.nest=new Image();XIMG.nest.src='crawl_mgnest.png?v=1798010457';XIMG.dog=new Image();XIMG.dog.src='crawl_dog.png?v=1798010457';XIMG.bat=new Image();XIMG.bat.src='crawl_bat.png?v=1798010457';XIMG.edward=new Image();XIMG.edward.src='crawl_edward.png?v=1798010457';XIMG.cheez=new Image();XIMG.cheez.src='crawl_cheez.png?v=1798010457';XIMG.chumboom=new Image();XIMG.chumboom.src='crawl_chumboom.png?v=1798010457';XIMG.cheezhorse=new Image();XIMG.cheezhorse.src='crawl_cheezhorse.png?v=1798010457';XIMG.obst.src='crawl_obst.png?v=1798010457';XIMG.cityob.src='crawl_cityob.png?v=1798010457';XIMG.cars.src='crawl_cars.png?v=1798010457';XIMG.robot.src='crawl_robot.png?v=1798010457';XIMG.cultist.src='crawl_cultist.png?v=1798010457';XIMG.tentacle.src='crawl_tentacle.png?v=1798010457';XIMG.deye=new Image();XIMG.deye.src='crawl_deye.png?v=1798010457';XIMG.odessa=new Image();XIMG.odessa.src='crawl_odessa.png?v=1798010457';XIMG.boom.src='crawl_boom.png?v=1798010457';XIMG.firearrow=new Image();XIMG.firearrow.src='crawl_firearrow.png?v=1798010457';
+const THORNS=[[0,35,53],[37,67,79],[106,36,82],[144,87,74]].map(([x,w,h])=>({fw:w,fh:h,n:1,ax:w/2,ay:81,x,y:82-h,img:'thorn',art:1}));XIMG.pal.src='crawl_pal.png?v=1798011539';XIMG.axe=new Image();XIMG.axe.src='crawl_axe.png?v=1798011539';XIMG.kidbat=new Image();XIMG.kidbat.src='crawl_kidbat.png?v=1798011539';XIMG.fxp=new Image();XIMG.fxp.src='crawl_fxpack.png?v=1798011539';XIMG.nest=new Image();XIMG.nest.src='crawl_mgnest.png?v=1798011539';XIMG.dog=new Image();XIMG.dog.src='crawl_dog.png?v=1798011539';XIMG.bat=new Image();XIMG.bat.src='crawl_bat.png?v=1798011539';XIMG.edward=new Image();XIMG.edward.src='crawl_edward.png?v=1798011539';XIMG.cheez=new Image();XIMG.cheez.src='crawl_cheez.png?v=1798011539';XIMG.chumboom=new Image();XIMG.chumboom.src='crawl_chumboom.png?v=1798011539';XIMG.cheezhorse=new Image();XIMG.cheezhorse.src='crawl_cheezhorse.png?v=1798011539';XIMG.obst.src='crawl_obst.png?v=1798011539';XIMG.cityob.src='crawl_cityob.png?v=1798011539';XIMG.cars.src='crawl_cars.png?v=1798011539';XIMG.robot.src='crawl_robot.png?v=1798011539';XIMG.cultist.src='crawl_cultist.png?v=1798011539';XIMG.tentacle.src='crawl_tentacle.png?v=1798011539';XIMG.deye=new Image();XIMG.deye.src='crawl_deye.png?v=1798011539';XIMG.odessa=new Image();XIMG.odessa.src='crawl_odessa.png?v=1798011539';XIMG.boom.src='crawl_boom.png?v=1798011539';XIMG.firearrow=new Image();XIMG.firearrow.src='crawl_firearrow.png?v=1798011539';
 const WAVE={fw:110,fh:68,n:1,ax:48,ay:63,x:0,y:0,img:'wave'};   // Wave Dash energy wave (3 flickering frames)
 const BOOM={fw:128,fh:131,n:15,ax:64,ay:128,x:0,y:0,img:'boom',art:1};   // explosion frames from Kyle's sheet (15 frames, half size)
 const ART_SCALE=21/152;   // full-detail character art drawn at the in-game size Kyle liked (his 152px-tall art = 21 world px)
@@ -9164,7 +9312,7 @@ function musicStop(){try{if(BGM)BGM.pause();}catch(e){}}
 /* 0.12.310 recorded clips (Tee_Grizzle): decoded once, played through the same AudioContext as the synth sounds */
 const SAMP={teeg1:{src:'crawl_teeg1',off:.34},teeg2:{src:'crawl_teeg2',off:0},teeg3:{src:'crawl_teeg3',off:0},jp1:{src:'crawl_jp1',off:0},kidhowl:{src:'crawl_kidhowl',off:0},leiftag:{src:'crawl_leiftag',off:0},beat1:{src:'crawl_beat1',off:0},beat2:{src:'crawl_beat2',off:0},beat3:{src:'crawl_beat3',off:0},beat4:{src:'crawl_beat4',off:0}};   /* 0.12.660: Kyle's own beatboxing for Drop_the_Beat */   /* 0.12.394: the boys' howl, Leif's "tag!" */   /* 0.12.380: Tee's Pistol_Play line, JP's No_Scope line */
 function sampLoad(k){const S=SAMP[k];if(!S||S.buf||S.loading||!AC)return;S.loading=1;const ext=(new Audio()).canPlayType('audio/ogg; codecs="vorbis"')?'.ogg':'.mp3';
-  fetch(S.src+ext+'?v=1798010457').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b,d=>{S.buf=d;},()=>{})).catch(()=>{});}
+  fetch(S.src+ext+'?v=1798011539').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b,d=>{S.buf=d;},()=>{})).catch(()=>{});}
 function sampPlay(k,off,vol,soft){const S=SAMP[k];if(!S)return;if(!S.buf){sampLoad(k);return;}const src=AC.createBufferSource(),g=AC.createGain();src.buffer=S.buf;g.gain.value=vol==null?.55:vol;
   if(soft){const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=soft;lp.Q.value=.5;src.playbackRate.value=.94+Math.random()*.1;src.connect(lp);lp.connect(g);}else src.connect(g);g.connect(AC.destination);src.start(0,off==null?S.off:off);return src;}   /* 0.12.329 (Kyle: a bit less annoying): Tee's clips play softer, muffled (low-pass) and with a little pitch wobble */
 function sfx(k,o){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;
@@ -9286,7 +9434,8 @@ function sfx(k,o){if(muted)return;try{AC=AC||new (window.AudioContext||window.we
 // ---------------------------------------------------------------- pixel font (3x5) for numbers + a few letters
 const FONT={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001010010010','8':'111101111101111','9':'111101111001111','+':'000010111010000',
   'm':'000111111101101','i':'010000010010010','s':'011100010001110','d':'001001111101111','o':'000111101101111','g':'111101111001110','e':'111101111100111','L':'100100100100111','V':'101101101101010',' ':'000000000000000','x':'000101010101000'};
-function ptext(ctx,s,x,y,col,sc){sc=sc||1;
+let PMIR=0;   /* 0.12.918 PvP: 1 while the rival team (a mirrored game) is being drawn; text flips back so it reads right */
+function ptext(ctx,s,x,y,col,sc){sc=sc||1;if(PMIR){ctx.save();ctx.translate(2*x,0);ctx.scale(-1,1);PMIR=0;try{ptext(ctx,s,x,y,col,sc);}finally{PMIR=1;ctx.restore();}return;}
   if([...s].some(ch=>!FONT[ch])){ctx.save();ctx.font=`${8*sc}px "Press Start 2P",monospace`;ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle='#0c0810';ctx.fillText(s.toUpperCase(),Math.round(x)+1,Math.round(y)+1);ctx.fillStyle=col;ctx.fillText(s.toUpperCase(),Math.round(x),Math.round(y));ctx.restore();return;}const w=s.length*4*sc;let cx=Math.round(x-w/2);y=Math.round(y);
   for(const ch of s){const g=FONT[ch];if(g){ctx.fillStyle='#0c0810';for(let i=0;i<15;i++)if(g[i]==='1')ctx.fillRect(cx+(i%3)*sc+sc,y+Math.floor(i/3)*sc+sc,sc,sc);
     ctx.fillStyle=col;for(let i=0;i<15;i++)if(g[i]==='1')ctx.fillRect(cx+(i%3)*sc,y+Math.floor(i/3)*sc,sc,sc);}cx+=4*sc;}}
@@ -9415,7 +9564,7 @@ function wxFront(ctx,g,W){const k=g.wxK;if(!k||k==='clear')return;const t=g.t,G=
   ctx.restore();}
 function drawBG(ctx,g,W,oy){
   // layered parallax backdrops (Ansimuz packs): each layer scrolls at its own speed, the walking path at full speed
-  const b=BGA[g.st.biome.id]||BGA.grave;const d=g.dist+(g.bgD||0)+(g.demo?g.t*8:0);   /* 0.12.387: g.bgD = where the street starts this stage */
+  const b=BGA[g.st.biome.id]||BGA.grave;const d=(g.pvp?g.cam:g.dist)+(g.bgD||0)+(g.demo?g.t*8:0);   /* 0.12.387: g.bgD = where the street starts this stage */
   // tall night sky above the (smaller) backdrop art: a gradient up to darker, with a few stars
   {const gr=ctx.createLinearGradient(0,-oy,0,(b.artTop||0)-oy+20);gr.addColorStop(0,b.top||b.fill);gr.addColorStop(1,b.fill);ctx.fillStyle=gr;ctx.fillRect(0,0,W,CFG.H);
    ctx.fillStyle='rgba(255,255,255,.55)';for(let i=0;i<40;i++){const sx=((i*97+13)%W),sy=((i*53)%Math.max(8,(b.artTop||60)-6))-oy;if(sy>0&&(i+Math.floor(g.t*1.5))%7)ctx.fillRect(Math.round(sx-((d*.01)%W+W)%W+W)%W,sy,1,1);}}
@@ -9431,6 +9580,8 @@ function drawBG(ctx,g,W,oy){
     ctx.restore();};
   const hasML=b.layers.some(isMoonL);let li=0;
   for(const L of b.layers){if(moonNight&&(isMoonL(L)||(!hasML&&li===1))){drawMoon();if(isMoonL(L)){li++;continue;}}li++;   /* the moon goes where the painted one was: over the sky band, behind the tree line */const y=L.y-oy;const r=L.r;const BI=L.img?XIMG[L.img]:BGI;   /* 0.12.387: a layer can live in its own image */
+    if(g.pvp&&b===BGA.grave&&L.tile===408){const k=L.w/L.r[2],half=L.r[2]/2,hw=half*k,cx=Math.round((506-g.cam)*RES)/RES;   /* 0.12.918 PvP: the cabin stands in the middle frame, plain woods lead up to it on both sides */
+      for(let x=cx-Math.ceil((cx+hw)/hw)*hw;x<W;x+=hw){if(x+hw<0)continue;const cab=Math.abs(x-cx)<1;ctx.drawImage(BI,r[0]+(cab?0:half),r[1],half,r[3],Math.round(x*RES)/RES,y,hw+.5,L.h);}continue;}
     if(L.tile){const off=((d*L.sp)%L.tile+L.tile)%L.tile;for(let x=-off;x<W;x+=L.tile){ctx.drawImage(BI,r[0],r[1],r[2],r[3],Math.round(x*RES)/RES,y,L.w,L.h);if(L.lamps)drawLamps(ctx,L,Math.round(x*RES)/RES,y,W,g.t);}}
     else{const o=L.once;let x=o.x-d*L.sp;if(o.period){const P=o.period+L.w;x=((x%P)+P)%P-L.w;}if(x<W&&x+L.w>0)ctx.drawImage(BI,r[0],r[1],r[2],r[3],Math.round(x*RES)/RES,y,L.w,L.h);}}
 }
@@ -9612,6 +9763,7 @@ let PLATE_OFF=false;
 /* 0.12.71 (Kyle): a cast/reload bar for anything that casts, channels or reloads: [progress 0..1, colour, still filling?]
    gold = casting, violet = channelling, grey = reloading, red = lazer charge/burn, green = smoking/repairs */
 function castBar(h){const C=h.base&&h.base.char;if(!C||!h.alive)return null;const R=C.ranged;
+  if(h.looting)return [h.looting.t/h.looting.T,'#ffd23f',1];
   if(h.rjump)return [h.rjump.t/h.rjump.T,'#b070ff',1];
   if(h.cast&&h.cast.T)return [h.cast.t/h.cast.T,'#ffd23f',1];
   if(h.building)return [h.building.t/h.building.T,'#ffb040',1];
@@ -9635,7 +9787,7 @@ function castBar(h){const C=h.base&&h.base.char;if(!C||!h.alive)return null;cons
   return null;}   /* the camp scene draws its heroes without health plates */
 function plate(ctx,u,x,y,w,hero,col){if(PLATE_OFF)return;x=Math.round(x-w/2);y=Math.round(y);const pct=Math.max(0,Math.min(1,u.hp/u.max));
   ctx.fillStyle='#120a14';ctx.fillRect(x-1,y-1,w+2,hero?6:4);ctx.fillStyle='#3a1a24';ctx.fillRect(x,y,w,2);
-  ctx.fillStyle=col||(pct>.5?'#4fd46a':pct>.25?'#ffb020':'#e8303a');ctx.fillRect(x,y,Math.round(w*pct),2);
+  if(PMIR&&hero)col='#ff5040';ctx.fillStyle=col||(pct>.5?'#4fd46a':pct>.25?'#ffb020':'#e8303a');ctx.fillRect(x,y,Math.round(w*pct),2);
   if(u.max>=20){ctx.fillStyle='rgba(18,10,20,.55)';const n=Math.floor(u.max/10);for(let i=1;i<n;i++){const tx=x+Math.round(w*i*10/u.max);if(tx<x+w)ctx.fillRect(tx,y,1,1);}}
   if(hero){const e=u.enMax?Math.max(0,(u.en||0)/u.enMax):1;ctx.fillStyle='#2a2410';ctx.fillRect(x,y+3,w,1);ctx.fillStyle='#ffd23f';ctx.fillRect(x,y+3,Math.round(w*e),1);
     if(u.rageOn){const f=u.rgT>0?1:Math.min(1,(u.rgBar||0)/100);ctx.fillStyle='#120a14';ctx.fillRect(x-1,y+4,w+2,2);ctx.fillStyle='#2a0a10';ctx.fillRect(x,y+4,w,1);ctx.fillStyle=u.rgT>0?(Math.sin(Date.now()/80)>0?'#ff3a4a':'#c0101e'):'#e8183a';ctx.fillRect(x,y+4,Math.round(w*f),1);}   /* 0.12.684 (Kyle): Berserker Rage bar */
@@ -9645,11 +9797,16 @@ function plate(ctx,u,x,y,w,hero,col){if(PLATE_OFF)return;x=Math.round(x-w/2);y=M
    piece can't wipe out the whole draw. The last error is kept in localStorage 'cc-drawerr' so it can be tracked down. */
 function drawErr(err){CC.drawErrN=(CC.drawErrN||0)+1;if(CC.drawErrN<20)console.error('Crypt Crawl draw error (skipped one piece):',err);try{localStorage.setItem('cc-drawerr',new Date().toISOString()+' '+String(err&&err.stack||err).slice(0,600));}catch(e){}}
 function DSAFE(f){try{const r=f();return Array.isArray(r)?r:[];}catch(err){drawErr(err);return [];}}
-function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!!(g&&g.run&&g.run.kid&&!g.demo);
-  const RR=ctx.canvas.width/W;ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.filter='none';ctx.setTransform(RR,0,0,RR,0,0);   /* 0.12.476: a broken effect can never leave the screen stuck in a glow mode again */
-  ctx.imageSmoothingEnabled=false;ctx.save();
-  if(g.shake>0)ctx.translate(Math.round((Math.random()-.5)*4*g.shake),Math.round((Math.random()-.5)*3*g.shake));
-  if(g.bgImg){ctx.imageSmoothingEnabled=true;ctx.drawImage(g.bgImg,0,0,W,ctx.canvas.height/RR);ctx.imageSmoothingEnabled=false;}else drawBG(ctx,g,W,oy);ctx.translate(0,-oy);wxBack(ctx,g,W);if(g.st&&g.st.biome&&g.st.biome.id==='qz')qzBack(ctx,g,W);const G=g.G;
+/* 0.12.918: drawing runs in three parts (ground, units, effects) so PvP can draw both teams' games into one picture, units sorted together */
+function drawGame(ctx,g,W,oy){const a=drawGameG(ctx,g,W,oy),ia=a.next().value;if(!g.pvp||!g.foe){a.next(ia);a.next();return;}
+  const B=g.foe,mir=f=>{ctx.save();ctx.translate(g.W,0);ctx.scale(-1,1);PMIR=1;try{return f();}finally{PMIR=0;ctx.restore();}};B._sub=1;const b=drawGameG(ctx,B,W,oy),ib=mir(()=>b.next().value);
+  a.next(ia.concat((ib||[]).map(it=>[it[0],it[1],g.W-it[2],()=>mir(it[3])]),DSAFE(()=>pvpItems(ctx,g))).sort((p,q)=>p[0]-q[0]||p[1]-q[1]||p[2]-q[2]));
+  mir(()=>b.next([]));a.next();}
+function* drawGameG(ctx,g,W,oy){const SUB=!!g._sub;GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!!(g&&g.run&&g.run.kid&&!g.demo);
+  const RR=ctx.canvas.width/W;if(!SUB){ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.filter='none';ctx.setTransform(RR,0,0,RR,0,0);}   /* 0.12.476: a broken effect can never leave the screen stuck in a glow mode again */
+  ctx.imageSmoothingEnabled=false;if(!SUB)ctx.save();
+  if(g.shake>0&&!SUB)ctx.translate(Math.round((Math.random()-.5)*4*g.shake),Math.round((Math.random()-.5)*3*g.shake));
+  if(SUB){}else if(g.bgImg){ctx.imageSmoothingEnabled=true;ctx.drawImage(g.bgImg,0,0,W,ctx.canvas.height/RR);ctx.imageSmoothingEnabled=false;}else drawBG(ctx,g,W,oy);if(!SUB)ctx.translate(g.pvp?-Math.round(g.cam*RES)/RES:0,-oy);if(g.pvp&&!SUB)pvpGround(ctx,g);wxBack(ctx,g,W);if(g.st&&g.st.biome&&g.st.biome.id==='qz')qzBack(ctx,g,W);const G=g.G;
   for(const l of g.loot||[]){const x=Math.round(l.x),y=(l.gy||G)-1;ctx.save();shrinkAt(ctx,x,y+1,HS);
     if(l.kind==='gold'){const n=l.big?7:4;ctx.fillStyle='#7a5a10';ctx.fillRect(x-n,y-2,n*2,2);ctx.fillStyle='#d9a836';for(let i=0;i<n;i++)ctx.fillRect(x-n+1+i*2,y-3-(i%2),2,2);ctx.fillStyle='#ffe27a';ctx.fillRect(x-1,y-5,2,2);
       if(Math.floor(g.t*4+l.x)%3===0){ctx.fillStyle='#ffffff';ctx.fillRect(x+2,y-7,1,1);}}
@@ -10122,7 +10279,7 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!
   // enemies
   // depth lanes: each enemy stands a few px nearer/farther; small creatures take the front lanes; back lanes draw first
   for(const e of g.enemies)if(e.lane==null){const a=SP['e_'+e.type];e.lane=e.boss||e.fly?0:UNITS[e.type]?Math.floor(Math.random()*6):(a&&FH(a)<64?5+Math.floor(Math.random()*4):Math.floor(Math.random()*5));}
-  const es=g.enemies.filter(e=>!e.dead&&!e.mcPup).sort((a,b)=>a.lane-b.lane||b.x-a.x);
+  const es=g.enemies.filter(e=>!e.dead&&!e.mcPup&&!e.pvp&&!e.rem).sort((a,b)=>a.lane-b.lane||b.x-a.x);
   const drawEnemy=(e)=>{if(e.inside!=null)return;const G0=(e.gy!=null&&!e.fly&&!e.boss)?e.gy:g.G;ctx.save();if(g.fog&&!e.boss&&!e.fly){const d=g.fogAt(e.x);if(d>.1){let nr=1e9;for(const h of g.alive())nr=Math.min(nr,Math.abs(g.heroX(h)-e.x));if(nr>24)GHOST_A=Math.max(0,1-Math.min(1,d*1.25)*Math.min(1,(nr-24)/16));}}   /* 0.12.523 Rolling Fog hides zombies until they're close */try{if(e.emergeT>0){const k=1-e.emergeT/.5;ctx.filter=`brightness(${(.12+.88*k).toFixed(2)})`;ctx.globalAlpha=.45+.55*k;}else if(e.frozenT>0)ctx.filter='grayscale(.5) sepia(1) hue-rotate(165deg) saturate(2.8) brightness(.6)';else if(e.cold>0)ctx.filter=`saturate(${(1-.11*Math.min(6,e.cold)).toFixed(2)}) brightness(${(1+.05*Math.min(6,e.cold)).toFixed(2)})`;shrinkAt(ctx,e.x,G0,HS);drawEnemy0(e);ctx.filter='none';if(e.frozenT>0||e.cold>0)iceOver(e,G0);}finally{GHOST_A=1;ctx.restore();}};   /* 0.12.818 COLD: chilled zombies go pale, frozen ones dark icy blue in a block of ice */
   const iceOver=(e,G0)=>{const big=e.boss||e.bossForm,sc=(e.E&&e.E.scale||1)*(big?1.3:1)*(e.boss?2:1),x=Math.round(e.x),gy=e.fly&&e.y!=null?e.y+10:G0;
     if(e.frozenT>0){const w=Math.round(12*sc),h=Math.round(36*sc),k=Math.min(1,(e.frozen0||2)-e.frozenT<.15?((e.frozen0||2)-e.frozenT)/.15:1),end=e.frozenT<.3?e.frozenT/.3:1,a=k*end;ctx.save();ctx.globalAlpha=.32*a;ctx.fillStyle='#8fd0ff';ctx.fillRect(x-w,gy-h,w*2,h);ctx.globalAlpha=.85*a;ctx.strokeStyle='#d8f4ff';ctx.lineWidth=1;ctx.strokeRect(x-w+.5,gy-h+.5,w*2-1,h-1);ctx.fillStyle='#ffffff';ctx.fillRect(x-w+2,gy-h+2,1,Math.round(h*.4));ctx.fillRect(x-w+2,gy-h+2,Math.round(w*.6),1);ctx.globalAlpha=.6*a;ctx.strokeStyle='#ffffff';ctx.beginPath();ctx.moveTo(x+w*.3,gy-h*.8);ctx.lineTo(x-w*.1,gy-h*.55);ctx.lineTo(x+w*.2,gy-h*.3);ctx.stroke();ctx.restore();}
@@ -10510,7 +10667,7 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!
       glow(ctx,px,py,3,i%3?'#b0ff7a':'#7dffd0',.5*a*(1-ph));ctx.fillStyle=`rgba(240,255,200,${a*(1-ph)})`;ctx.fillRect(Math.round(px),Math.round(py),1,1);}
     ctx.restore();}};
   groveDraw();
-  for(const it of items){ctx.save();try{it[3]();}catch(err){drawErr(err);}ctx.restore();}   /* 0.12.497 invisible-units fix: one unit that can't draw no longer blanks every unit */;
+  const LST=(yield items)||items;for(const it of LST){ctx.save();try{it[3]();}catch(err){drawErr(err);}ctx.restore();}   /* 0.12.497 invisible-units fix: one unit that can't draw no longer blanks every unit */;
   engFx();voidFx();slamDraw();pinnedDraw();bottleDraw();nadeDraw();laser();waves();banners();iaiWaves();druidFx();robotFx();darkFx();quakes();logs();flames();jpFx();poultices();booms();if(g.st&&g.st.biome&&g.st.biome.id==='qz')qzFront(ctx,g,W);wxFront(ctx,g,W);
   // projectiles
   /* 0.12.617 (Kyle) the Painter casting: a swirl of rainbow paint whirls around the tip of her raised brush, then flings drops */
@@ -10666,25 +10823,25 @@ function drawGame(ctx,g,W,oy){GORE_ON=!!(g&&g.run&&g.run.gore&&!g.demo);KID_ON=!
       for(const [lo,hi,col] of [[1,O,'#c81020'],[.5,1,'#2fc85a'],[0,.5,'#c8f03a'],[N,0,'#c81020']]){ctx.globalAlpha=.3*a;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.lineTo(c.x1,c.gy-hi*c.H);ctx.lineTo(c.x1,c.gy-lo*c.H);ctx.closePath();ctx.fill();}
       ctx.globalAlpha=.8*a;ctx.strokeStyle='#fff';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.lineTo(c.hx,c.hy);ctx.stroke();}ctx.restore();}
   if(CC.brain&&!g.demo){ctx.save();ctx.font='5px monospace';ctx.textAlign='center';
-    const tag=(u,x,y,lines,c)=>{lines=lines.filter(Boolean);const w=Math.max(...lines.map(l=>ctx.measureText(l).width))+4;ctx.fillStyle='rgba(0,0,0,.65)';ctx.fillRect(Math.round(x-w/2),Math.round(y-6*lines.length-1),Math.round(w),6*lines.length+2);
+    const tag=(u,x,y,lines,c)=>{if(PMIR){ctx.save();ctx.translate(2*x,0);ctx.scale(-1,1);PMIR=0;try{tag(u,x,y,lines,c);}finally{PMIR=1;ctx.restore();}return;}lines=lines.filter(Boolean);const w=Math.max(...lines.map(l=>ctx.measureText(l).width))+4;ctx.fillStyle='rgba(0,0,0,.65)';ctx.fillRect(Math.round(x-w/2),Math.round(y-6*lines.length-1),Math.round(w),6*lines.length+2);
       ctx.fillStyle=c;lines.forEach((l,i)=>ctx.fillText(l,Math.round(x),Math.round(y-6*(lines.length-1-i))));};
     const nm=t=>!t?'nobody':t.key?(heroDef(t.key)||{name:t.key}).name.split(' ').slice(-1)[0]:(t.type||'foe');
     for(const h of g.alive()){const P=h.plan;if(!P)continue;tag(h,g.heroX(h),(h.gy||G)-Math.max(60,hbOf(h).h*UNIT_SCALE+14),[`${(heroDef(h.key)||{name:h.key}).name} · ${personaTitle(h)}`,`${P.intent.toUpperCase()} → ${nm(P.tgt)}`,P.why,...(h.dangerT>g.t?[h.dangerWhy]:[]),...(h.abWhyT>g.t?[h.abWhy]:[]),h.pauseT>0?'(thinking...)':h.burst>0?'BURST!':''],'#b6ff00');}
-    for(const e of g.enemies){if(e.dead||!e.plan)continue;tag(e,e.x,(e.gy||G)-(e.type==='werewolf'?40:52),[`${e.retreatT>0?'BACK OFF':'HUNT'} → ${nm(e.plan.tgt)}`,e.plan.why,e.pauseT>0?'(shambling...)':''],'#ff9a9a');}
+    for(const e of g.enemies){if(e.dead||!e.plan||e.rem||e.pvp)continue;tag(e,e.x,(e.gy||G)-(e.type==='werewolf'?40:52),[`${e.retreatT>0?'BACK OFF':'HUNT'} → ${nm(e.plan.tgt)}`,e.plan.why,e.pauseT>0?'(shambling...)':''],'#ff9a9a');}
     ctx.restore();}
   // 0.12.13 callouts: short shouts above the speaker's head, in that hero's colour
   if(g.calls&&g.calls.length){ctx.save();const cfs=ctx.canvas.clientWidth&&ctx.canvas.clientWidth<700?4:3.4;ctx.font='bold '+cfs+'px monospace';   /* 0.12.201 (Kyle): chatter 15% smaller on desktop, unchanged on phones */ctx.textAlign='center';ctx.textBaseline='bottom';const seen=new Set();
     for(let i=g.calls.length-1;i>=0;i--){const c=g.calls[i];if(seen.has(c.u))continue;seen.add(c.u);const u=c.u;if(!u.alive)continue;
       const x=Math.max(30,Math.min(g.W-30,g.heroX(u))),y=(u.gy||G)-Math.max(56,hbOf(u).h*UNIT_SCALE+10)-(CC.brain?32:0)-Math.min(3,c.t*8);
-      const k=c.t<.12?c.t/.12:c.t>c.life-.35?Math.max(0,(c.life-c.t)/.35):1;ctx.globalAlpha=k;const w=ctx.measureText(c.s).width+4;
+      const k=c.t<.12?c.t/.12:c.t>c.life-.35?Math.max(0,(c.life-c.t)/.35):1;ctx.globalAlpha=k;const w=ctx.measureText(c.s).width+4;ctx.save();if(PMIR){ctx.translate(2*x,0);ctx.scale(-1,1);}
       ctx.fillStyle='rgba(8,6,14,.78)';ctx.fillRect(Math.round(x-w/2),Math.round(y-cfs-1.5),Math.round(w),cfs+2);ctx.fillStyle=c.c;ctx.fillRect(Math.round(x-w/2),Math.round(y),Math.round(w),1);
-      ctx.beginPath();ctx.moveTo(x-2,y+1);ctx.lineTo(x+2,y+1);ctx.lineTo(x,y+3);ctx.fill();ctx.fillText(c.s,Math.round(x),Math.round(y));}
+      ctx.beginPath();ctx.moveTo(x-2,y+1);ctx.lineTo(x+2,y+1);ctx.lineTo(x,y+3);ctx.fill();ctx.fillText(c.s,Math.round(x),Math.round(y));ctx.restore();}
     ctx.restore();ctx.globalAlpha=1;}
   {const small=ctx.canvas.clientWidth&&ctx.canvas.clientWidth<700,wm=small?.65:.5;   /* 0.12.201 (Kyle): pop-up words half size (a bit bigger on phones so they stay readable); numbers unchanged */
   for(const t of g.texts){const a=1-t.t/.9;ctx.globalAlpha=Math.max(0,a);const sc=t.sc||(t.big?2:1),word=/[A-Za-z]{2}/.test(t.s);ptext(ctx,t.s,t.x,Math.round(G+(t.y-G)*HS),t.c,word?Math.max(.5,Math.round(sc*wm*RES)/RES):sc);ctx.globalAlpha=1;}}
-  ctx.restore();
+  yield 0;if(SUB)return;ctx.restore();
   // boss bar / stage progress
-  if(!g.demo){ctx.setTransform(RR,0,0,RR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';   /* 0.12.783 fix (Kyle's screenshot): the stage-progress bar always sits at the top of the screen, even if an effect left the canvas zoomed or moved */
+  if(!g.demo&&!g.pvp){ctx.setTransform(RR,0,0,RR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';   /* 0.12.783 fix (Kyle's screenshot): the stage-progress bar always sits at the top of the screen, even if an effect left the canvas zoomed or moved */
     const p=g.boss&&!g.boss.dead?null:Math.min(1,g.dist/g.st.len);
     if(p!=null){ctx.fillStyle='#120a14';ctx.fillRect(6,4,W-12,4);ctx.fillStyle='#a6ff2e';ctx.fillRect(7,5,Math.round((W-14)*p),2);if(g.st.boss){ctx.fillStyle='#ff3a3a';ctx.fillRect(W-10,3,4,6);}}
     else{ctx.fillStyle='#120a14';ctx.fillRect(40,4,W-80,6);ctx.fillStyle='#c8102e';ctx.fillRect(41,5,Math.round((W-82)*Math.max(0,g.boss.hp/g.boss.max)),4);}}
@@ -10924,6 +11081,11 @@ canvas.cc-fire{display:block;width:100%;image-rendering:pixelated;image-renderin
 #cc .cc-main:has(> .cc-panel:not([hidden])) .cc-uf{display:none}   /* 0.12.747 (Kyle): the life bars only show during a stage, never over camp or menus */
 #cc .cc-uf{display:flex;flex-direction:column;gap:4px;position:absolute;left:1.6%;top:9%;z-index:3;pointer-events:auto}   /* 0.12.204 (Kyle): life bars top-left over the sky, for every screen */
 #cc.land .cc-uf{top:calc(9% + 20px)}
+#cc .cc-pvp{position:absolute;right:2%;top:2px;z-index:4;width:min(66%,440px);background:rgba(10,6,16,.72);border:1px solid #5a4a6a;border-radius:8px;padding:3px 7px 4px;font:700 12px 'Courier New',monospace;color:#e8dff5;text-align:center}
+#cc .cc-pvp .rw{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap}#cc .cc-pvp .a{color:#7dff6a;font-size:17px}#cc .cc-pvp .b{color:#ff6a5a;font-size:17px}#cc .cc-pvp .m{font-size:10.5px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+#cc .cc-pvp canvas{width:100%;height:26px;display:block;cursor:pointer;touch-action:manipulation}#cc .cc-pvp button{padding:2px 7px;font-size:10px;min-height:0;border-color:#6a5a7a}
+#cc .cc-main:has(> .cc-panel:not([hidden])) .cc-pvp{display:none}
+#cc .pv-card{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;font-size:13px;line-height:1.4}#cc .pv-card.go{outline:2px solid #a6ff2e}
 #cc .uf{display:block;width:clamp(104px,19cqw,170px);cursor:help;text-shadow:0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000}
 #cc .uf .cc-por{display:none}
 #cc .uf .ufn{font:700 clamp(9px,1.25cqw,12px)/1.15 system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cc .uf .ufn span.lv{color:#ffd23f;font-weight:600}
@@ -10957,7 +11119,7 @@ let root,cv,ctx,panel,hud,info,bossEl,banner;
 function build(){
   if(root)return;if(!document.getElementById('cc-style')){const st=document.createElement('style');st.id='cc-style';st.textContent=CSS;document.head.appendChild(st);}
   root=document.createElement('div');root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Crypt Crawl');
-  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.917</span></span>
+  root.innerHTML=`<div class="cc-top"><span class="t">⚰️ CRYPT CRAWL <span style="color:#6a5a7a;font-size:8px">v0.12.918</span></span>
     <button class="cc-ib" data-a="restart" title="Restart this stage from its save point" hidden>↺</button><button class="cc-ib" data-a="pause" title="Pause">⏸</button><button class="cc-ib" data-a="speed" title="Game speed">1×</button><button class="cc-ib" data-a="con" title="Construction" hidden>🪚</button>
     <button class="cc-ib" data-a="brain" title="Show what every unit is thinking">🧠</button><button class="cc-ib" data-a="zoom" title="Zoom (Auto: closer camera on phones)">🔍</button><button class="cc-ib" data-a="side" title="Turn sideways (phones held upright)">⟳</button><button class="cc-ib" data-a="fs" title="Full screen">⛶</button><button class="cc-ib" data-a="close" title="Close">✕</button></div>
     <div class="cc-main"><div class="cc-info"></div><div class="cc-cvw"><div class="cc-uf"></div><canvas id="cc-cv" width="${384*RES*GQ}" height="${216*RES*GQ}"></canvas></div><div class="cc-boss"></div><div class="cc-banner"></div><div class="cc-hud"></div><div class="cc-panel"></div></div>`;
@@ -11006,7 +11168,7 @@ function layout(){if(!root||root.hidden)return;root.classList.toggle('phone',han
   bossEl.style.top=(wrap.offsetTop+vh*.06)+'px';banner.style.top=(wrap.offsetTop+vh*.38)+'px';}
 /* keep the party (and a bit of what's ahead of them) in view; always keep the ground at the bottom */
 function panCam(){if(!CAM.on){cv.style.left='0px';cv.style.top='0px';return;}const g=CC.game;const sc=CAM.sc;
-  let fx=192;if(g&&g.heroes){const al=g.heroes.filter(h=>h.alive);if(al.length){const xs=al.map(h=>h.x);fx=(Math.min(...xs)+Math.max(...xs))/2+55;}}
+  let fx=192;if(g&&g.heroes){const al=g.heroes.filter(h=>h.alive);if(al.length){const xs=al.map(h=>h.x);fx=g.pvp?192:(Math.min(...xs)+Math.max(...xs))/2+55;}}
   CAM.x=CAM.x==null?fx:CAM.x+(fx-CAM.x)*.08;
   const L=Math.max(CAM.vw-CAM.cw,Math.min(0,CAM.vw/2-CAM.x*sc)),T=CAM.vh-CAM.ch;
   cv.style.left=Math.round(L)+'px';cv.style.top=Math.round(T)+'px';}
@@ -11443,7 +11605,7 @@ function showKennelBook(run){let ov=document.getElementById('cc-kbook');if(ov)ov
   ov.querySelectorAll('[data-kpick]').forEach(b=>b.onclick=()=>{const [i,c,n]=b.dataset.kpick.split('|');const D=dogPrefs(run)[+i];D[c]=D[c]===n?null:n;try{persist();}catch(e){}const sc=ov.querySelector('.kb-box').scrollTop;showKennelBook(run);const nb=document.querySelector('#cc-kbook .kb-box');if(nb)nb.scrollTop=sc;});
   ov.querySelectorAll('[data-dogskin]').forEach(cv=>{const A=(UNITS[cv.dataset.dogskin]||{}).idle;if(!A)return;const draw=()=>{const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,124,68);x.drawImage(XIMG.dog,A.x,A.y,A.fw,A.fh,0,0,124,68);};if(XIMG.dog.complete)draw();else XIMG.dog.addEventListener('load',draw,{once:true});});}
 const DEN_BLANK=document.createElement('canvas');DEN_BLANK.width=DEN_BLANK.height=1;const DEN_BAR_Y=77;   /* 0.12.648: feet lower than this (in the den picture) stand in front of the bar */
-const DENBG=new Image();DENBG.src='crawl_denbg.png?v=1798010457';const DENFG=new Image();DENFG.src='crawl_denfg.png?v=1798010457';   /* 0.12.546 (Kyle): the Hideout den */
+const DENBG=new Image();DENBG.src='crawl_denbg.png?v=1798011539';const DENFG=new Image();DENFG.src='crawl_denfg.png?v=1798011539';   /* 0.12.546 (Kyle): the Hideout den */
 function denScene(host,run,picks,givers,onPick){const keys=picks.map(p=>p[0]);const W=171,H=96,top=CFG.H-H;host.style.position='relative';const c=document.createElement('canvas');c.className='cc-fire';c.style.display='block';c.width=W*RES;c.height=H*RES;host.appendChild(c);
   const x=c.getContext('2d');let g;try{const r2=newRun(keys.slice(),null);r2.stage=run.stage;r2.prestige=run.prestige||0;g=new Game({run:r2,slot:null,demo:true,W});}catch(e){c.remove();return;}
   g.enemies=[];g.obst=[];g.mines=[];g.bomblets=[];g.crates=[];g.loot=[];g.proj=[];g.fx=[];g.texts=[];g.pets=[];g.bgImg=DENBG;
@@ -11798,7 +11960,7 @@ function showTree(k){const s=SLOT(),L=s&&s.heroes[k];if(!L)return;L.tk=k;treeIni
 /* 0.12.338 (Kyle) GEAR screen: 3 slots per hero (Weapon / Armor / Trinket), a stash, free swaps. Tap anything to see it in full
    (no hover needed). Spare parts raise an item a quality tier (Rusted -> plain -> Fine -> Masterwork); scrapping gives parts back. */
 function gearIcon(it,sz){const D=gearDef(it);if(!D)return '';sz=sz||32;const k=sz/32;const R=GEAR_RAR[D.r];
-  return `<span style="display:inline-block;width:${sz}px;height:${sz}px;background:url(crawl_gear.png?v=1798010457) ${-(D.id%16)*sz}px ${-Math.floor(D.id/16)*sz}px/${512*k}px auto;image-rendering:pixelated;filter:drop-shadow(0 0 3px ${R.c}aa)${it.q===0?' sepia(.7) saturate(.6)':''}"></span>`;}
+  return `<span style="display:inline-block;width:${sz}px;height:${sz}px;background:url(crawl_gear.png?v=1798011539) ${-(D.id%16)*sz}px ${-Math.floor(D.id/16)*sz}px/${512*k}px auto;image-rendering:pixelated;filter:drop-shadow(0 0 3px ${R.c}aa)${it.q===0?' sepia(.7) saturate(.6)':''}"></span>`;}
 function showGear(k0){const s=SLOT();if(!s)return;const run=s.run;const team=(run&&run.team)||[k0];let k=k0;let sel=null,filt='all';gearSlot(s);
   let ov=document.getElementById('cc-gear');if(ov)ov.remove();ov=document.createElement('div');ov.id='cc-gear';
   ov.style.cssText='position:fixed;inset:0;z-index:9000;background:radial-gradient(ellipse at 50% 20%,rgba(40,30,70,.6),rgba(4,2,8,.96));overflow:hidden';   /* 0.12.501 (Kyle): full screen and scrollable, close in the top-right (works on the flipped screen too) */
@@ -11958,12 +12120,13 @@ function showCamp(){try{const uf=document.querySelector('#cc .cc-uf'),R=SLOT()&&
       ${campPanel(s,run,btn)}
       </div>
     <div class="cc-row" style="margin-top:14px">${rationsOf(run).length?`<button class="cc-btn" data-rations style="padding:8px 20px;font-size:24px;border-color:#ff9ad0;color:#ff9ad0" title="Extra Rations: a real meal for everyone injured. Each one costs ${RATION_COST.food} food + ${RATION_COST.water} water and knocks every injury they have down a stage, and heals 50% of their life.">🍲 EXTRA RATIONS</button>`:''}<button class="cc-btn go" data-begin>BEGIN STAGE ${run.stage} ▶</button>
-      <button class="cc-btn" data-quit>Save & exit</button></div><p class="cc-sub" id="cc-campmsg" style="margin-top:8px"></p>`);
+      <button class="cc-btn" data-pvp style="border-color:#ff6a5a;color:#ffb0a8" title="Fight a rival AI team for flags or supplies. It doesn't use up a stage, a Day or any supplies.">⚔️ PvP</button><button class="cc-btn" data-quit>Save & exit</button></div><p class="cc-sub" id="cc-campmsg" style="margin-top:8px"></p>`);
   if(s.upgRefund471){delete s.upgRefund471;persist();}if(s.resetNote689){delete s.resetNote689;persist();}   /* 0.12.490 (Kyle): the 0.12.471 refund notice shows once, then it's cleared */
   P.querySelectorAll('[data-por]').forEach(e=>e.replaceWith(portrait(e.dataset.por,56)));{const fh=P.querySelector('.cc-firehost');if(fh)campScene(fh,run);}P.querySelectorAll('[data-helpx]').forEach(x=>x.onclick=()=>{if(x.dataset.helpx==='off'){try{localStorage.setItem('cc-camphelp','off');}catch(e){}}const el=P.querySelector('[data-camphelp]');if(el)el.remove();});
   const msg=t=>{const m=P.querySelector('#cc-campmsg');if(m)m.textContent=t;};
   const bg=P.querySelector('[data-begin]');if(bg)bg.onclick=()=>{const left=run.team.filter(k=>missingOf(run,k)&&!run.heroes[k].dead);
     if(left.length&&!bg.dataset.sure){bg.dataset.sure=1;bg.textContent='Leave hungry/thirsty/worn? '+left.map(k=>{const n=needsOf(run,k);return heroDef(k).name+(MECH_KEYS.has(k)?' '+BOT_WEAR[n.h]:(n.h?' '+HUNGER.names[n.h]:'')+(n.t?' '+THIRST.names[n.t]:''));}).join(', ')+' ▶';return;}campDepart(run);persist();beginStage();};
+  {const pb=P.querySelector('[data-pvp]');if(pb)pb.onclick=()=>showPvp();}
   P.querySelectorAll('[data-csheet]').forEach(x=>x.onclick=()=>showSheet(x.dataset.csheet));
   P.querySelectorAll('[data-botfix]').forEach(x=>x.onclick=()=>{if(maintainBot(s,run,x.dataset.botfix)){sfx('level');persist();showCamp();}});
   P.querySelectorAll('[data-rations]').forEach(rb=>rb.onclick=()=>{const n=extraRations(run);if(n){sfx('heal');persist();showCamp();}else{rb.textContent='Not enough food/water';}});   /* 0.12.394 */
@@ -12028,7 +12191,9 @@ function beginStage(){{const w=document.getElementById('cc-benchwin');if(w)w.rem
   /* 0.12.73 (Kyle) Retry: snapshot everything at the start of the stage (heroes, HP, items, herbs, kit, buffs, gold, parts, supplies, run state) */
   if(run.retries==null)run.retries=1;try{const r2=Object.assign({},run);delete r2.snap;run.snap=JSON.stringify({run:r2,gold:s.gold||0,parts:s.parts||0,heroes:s.heroes,best:s.best});}catch(e){run.snap=null;}
   if(run.inStage===run.stage)run.retryStage=run.stage;run.inStage=run.stage;   /* 0.12.394: starting the same stage again (a loss, a restart, a quit or a refresh) means it's not a first try */
-  CC.game=new Game({run,slot:s});window.__CCG=CC.game;CC.lv0=Object.fromEntries(run.team.map(k=>[k,s.heroes[k].lvl]));
+  CC.game=new Game({run,slot:s});window.__CCG=CC.game;stageView(run,s,`STAGE ${run.stage}`);
+  root.querySelector('[data-a=restart]').hidden=false;}
+function stageView(run,s,title){{const o=root.querySelector('.cc-pvp');if(o)o.remove();}CC.lv0=Object.fromEntries(run.team.map(k=>[k,s.heroes[k].lvl]));
   hud.style.gridTemplateColumns=`repeat(${run.team.length},minmax(0,1fr))`;
   hud.innerHTML=(CC.game.run&&!CC.game.demo?`<div class="cc-hudroles">${Object.entries(teamRoles(CC.game.run.team)).map(([r,o])=>`<span class="cc-role" style="--rc:${ROLES[r].c}" title="${esc(ROLES[r].name)} x${o.n}: ${esc(roleSum(r,Math.min(3,o.n)))}">${ROLES[r].icon}${o.n>1?'×'+o.n:''}</span>`).join('')}</div>`:'')+CC.game.heroes.map(h=>`<div class="cc-hc" data-h="${h.key}"><span data-por="${h.key}"></span><div style="flex:1;min-width:0"><div class="n">${esc(h.def.name)} <span style="color:#ffd23f">${h.lvl}</span></div><div class="bar"><i></i></div>
     </div></div>`).join('');
@@ -12036,8 +12201,8 @@ function beginStage(){{const w=document.getElementById('cc-benchwin');if(w)w.rem
   /* 0.12.81 (Kyle) phones: small WoW-style unit frames in the top-left of the sky instead of the panels under the stage; tap one to see its abilities */
   const uf=$('.cc-uf',root);uf.innerHTML=CC.game.heroes.map(h=>{const col=(typeof CALL_COLOR!=='undefined'&&CALL_COLOR[h.key])||'#9ad0ff';return `<div class="uf" data-h="${h.key}" data-tiph="${esc(ufTip(h))}"><div class="ufb"><div class="ufn" style="color:${col}">${esc(h.def.name)} <span class="lv">${h.lvl}</span><span class="ufs"></span></div><div class="ufh"><i style="background:linear-gradient(${col},${col}aa)"></i></div><div class="ufe"><i></i></div></div></div>`;}).join('');
   uf.querySelectorAll('[data-por]').forEach(e=>e.replaceWith(portrait(e.dataset.por)));
-  const st=CC.game.st;flash(`STAGE ${run.stage}`,1400);if(st.boss)setTimeout(()=>{},0);
-  root.querySelector('[data-a=restart]').hidden=false;{const cb=root.querySelector('[data-a=con]');if(cb)cb.hidden=true;}layout();CC.last=performance.now();cancelAnimationFrame(CC.raf);CC.raf=requestAnimationFrame(loop);
+  flash(title,1400);
+  {const cb=root.querySelector('[data-a=con]');if(cb)cb.hidden=true;}layout();CC.last=performance.now();cancelAnimationFrame(CC.raf);CC.raf=requestAnimationFrame(loop);
 }
 /* 0.12.217 the radio's messages: a roast of the crew or something fun. Each one plays once per browser before they repeat */
 const RADIO_LINES=["This is an emergency broadcast: Shane has left his house. Repeat: Shane has left his house. It is either work or cigarettes.", "Shane spotted riding his moped through a blizzard. Survivors report the moped is in better shape than Shane.", "Shane would like you to know Dexter is the greatest show ever made. Shane would also like you to know nothing about television.", "Breaking: Shane's lungs have filed for a restraining order against his cigarettes.", "Shane thinks he's the funniest man alive. The dead disagree. And they're the only audience he's got.", "Shane once told everyone he wished he got crippled so he could game forever. The zombies are happy to help.", "Reports confirm Shane has a new girlfriend from the same state as the last one. JP says the man has a type.", "Shane tried to whisper something nasty about a guy at the bar. The guy heard it. Shane learned a new kind of running.", "Tonight's weather: a thick brown cloud over Shane's house. Cause: unknown. Smell: known.", "Zombie experts confirm they will not eat Shane. Something about the secondhand smoke.", "Bartenders across the state have been advised: watch your drink if Shane walks in. Allegedly.", "Shane's moped has more horsepower than Shane, and it's never once been winded.", "Shane says he's out of shape on purpose. Strategic. Low profile. Hides from zombies by looking like a couch.", "If you see Shane out here, don't panic. He's slow, he wheezes, and he'll stop to smoke.", "Shane is a lot like Dexter: he thinks he's hiding something cool. He's hiding a carton of Marlboros.", "Shane Sucks. This has been a public service announcement.", "Shamp is building software that blocks cell phones in prisons. Somehow the zombies still got his number.", "Shamp says the apocalypse is fine actually, and the economy has never been better. JP has thrown his headset.", "JP and Shamp are arguing politics on Discord again. The zombies have muted the channel.", "Shamp's out here detecting contraband phones. Shamp, the call is coming from inside the raid.", "Shamp says he's only a jerk out of love. The love is very well hidden.", "Wolf is taking care of grandma. Grandma is the one with the shotgun.", "Wolf's seasonal job is back. Nobody knows what it is. Wolf doesn't either.", "Wolf, roasting your friends does not count as cardio. Neither does gaming. Keep doing both.", "Wolf says the zombies are ugly. Coming from Wolf, that's a compliment.", "Bryan has been promoted at his parents' restaurant. Day one of the co-owner dream. Day one of sweeping, too.", "Bryan has adopted Meo. Meo has adopted a tablet. Nobody has adopted a plan.", "Meo was told to hold the door. Meo is watching a video about doors.", "Meo's attention span has been located. It was last seen chasing a butterfly through wave three.", "Bryan's not lazy, he's conserving energy for when something interesting happens. Any day now.", "JP stole Kyle's best friend. Kyle would like Bryan back, with interest.", "Bryan and JP: best friends, raid buddies, and the two loudest people on Discord.", "This is an emergency broadcast. JP is high again. Repeat: JP is high again.", "Breaking news: local man JP smokes entire forest, calls it a break.", "JP, your Kar98 called. It wants a sober owner.", "Vibe Raiders, report for raid night. Bryan, please stop standing in the fire.", "Bryan's a bitch!", "Hear this if you're gay!", "Dice Boys rule!", "This frequency is sponsored by Dice Boys. Roll high, die hard.", "Eddie, you can stop targeting Kyle first now. He knows. He's always known.", "Eddie says it's not personal. Eddie attacks Kyle first every single game. It's personal.", "Kenzie is the only responsible adult left. Protect her at all costs.", "Todd has been shuffling since stage one. Somebody check on Todd.", "Todd brought a new deck to game night. It's the old deck with different sleeves.", "Cheez has never once read a card before playing it.", "Cheez is legally a snack, and that is all we will say.", "Kate's official ruling stands: Cheez is the group's token Asian. Cheez accepts, for tax reasons.", "Kate, welcome to game night. Rule one: Eddie attacks Kyle. Rule two: see rule one.", "Cheez's apartment is still standing. The fridge is still stocked. Coincidence? No.", "Good news, everybody: the zombies are slow. Bad news: so is Todd's shuffle.", "Kitchen crew check-in: Kyle's on the grill, David and Davey are on the line, JT is on dish. The zombies are on the menu.", "JT was supposed to make game night but he didn't feel well. The zombies understand. The zombies also don't feel well.", "Davey says it needs more salt. Davey always says it needs more salt.", "David, JP and Kyle agree the world's gone sideways. The zombies agree too, and they're not even a theory.", "Behind! Hot! Corner! Order up! Somebody tell JT the dish pit is a war zone now. It always was.", "Kyle built this whole game just to win one argument.", "Leon, if you're listening: you're the best one in the pod.", "Leif, if you're listening: you can't tag the radio. Stop tagging the radio.", "Shoshi, turn it off and on again. The apocalypse, I mean.", "Stay hydrated. Stay strapped. Dice Boys forever."];   /* 0.12.394 (Kyle): rebooted for both crews: the Discord/WoW guys (JP, Bryan, Meo, Wolf, Shamp, and Shane, who has it coming), the Dice Boys (Eddie, Kenzie, Todd, Cheez, new: Kate) and the kitchen (David, Davey, JT) */
@@ -12064,10 +12229,10 @@ function loop(now){
 function loopBody(g,dt,now){
   if(!CC.paused){for(let i=0;i<CC.speed;i++){try{g.step(dt);CC.errRun=0;}catch(err){CC.errN=(CC.errN||0)+1;CC.errRun=(CC.errRun||0)+1;if(CC.errN<20)console.error('Crypt Crawl step error (skipped):',err);if(CC.errRun===45)errBanner(err);break;}}}
   for(const e of g.events){if(e.type==='levelup'){sfx('level');flash('LEVEL UP!',900);}if(e.type==='boss'){sfx('boss');flash(e.name.toUpperCase(),1800);}
-    if(e.type==='herolevel')sfx('level');if(e.type==='enrage')flash('ENRAGED!',1400);if(e.type==='itemdrop'){sfx('level');flash('ITEM FOUND!',900);}if(e.type==='luckydrop'){sfx('level');flash('🍀 LUCKY DIE!',1200);}if(e.type==='herodown')sfx('die');if(e.type==='teegshot')sfx('teegshot');if(e.type==='teegpp')sfx('teegpp');if(e.type==='jpns')sfx('jpns');if(e.type==='beatbox')sfx('beatbox');if(e.type==='beatstop')sfx('beatstop');if(e.type==='kidhowl')sfx('kidhowl');if(e.type==='leiftag')sfx('leiftag');if(e.type==='gutthrow')sfx('gutthrow');if(e.type==='gutsplat')sfx('gutsplat');if(e.type==='fusebeep')sfx('fusebeep',e);if(e.type==='bloatswell')sfx('bloatswell');if(e.type==='gutblow'){sfx('boom');sfx('gutsplat');}if(e.type==='gutpop'){const n=performance.now();if(n-(sfx.gpT||0)>70){sfx.gpT=n;sfx('gutpop');}}if(e.type==='howl')sfx('howl');if(e.type==='tengu')sfx('tengu');if(e.type==='thunder')sfx('thunder');if(e.type==='flare')sfx('flare');if(e.type==='teegsweep')sfx('teegsweep',e);if(e.type==='fanshot')sfx('fanshot',e);if(e.type==='gun')sfx(e.revolver?'revolver':e.rifle?(e.soft?'riflesoft':'rifle'):e.nail?'nail':e.big?'biggun':'gun',e);if(e.type==='boom')sfx('boom');if(e.type==='dash')sfx('dash');if(e.type==='bow')sfx('bow');if(e.type==='heal')sfx('heal');if(e.type==='camp')sfx('camp');if(e.type==='whoosh')sfx('whoosh');if(e.type==='slash')sfx('plasma');if(e.type==='thorns')sfx('thorns');if(e.type==='bell')sfx('bell',e);if(e.type==='alarm')sfx('alarm',e);if(e.type==='clunk')sfx('clunk');if(e.type==='glass')sfx('glass',e);if(e.type==='nemesis'){sfx('boss');flash(e.back?e.name.toUpperCase()+' RETURNS!':(e.rank>1?e.name.toUpperCase()+' GROWS STRONGER':e.name.toUpperCase()+' RISES')+(e.trait?' · '+({rav:'RAVENOUS',blood:'BLOODTHIRSTY',bulwark:'BULWARK',howl:'HOWLER',cleave:'CLEAVER'}[e.trait]||''):''),1800);}if(e.type==='bounty'){sfx('boss');flash('☠ BOUNTY: '+e.name.toUpperCase()+' ('+e.d.toUpperCase()+')',1800);}if(e.type==='nemdown'){sfx('clear');flash(e.name.toUpperCase()+' IS DEAD',1600);}if(e.type==='lazer')sfx('lazer',e);if(e.type==='flame')sfx('flame');if(e.type==='shotgun')sfx('shotgun');if(e.type==='pin')sfx('pin');if(e.type==='shriek')sfx('shriek');if(e.type==='wind')sfx('wind');if(e.type==='shout')sfx('shout');}
+    if(e.type==='herolevel')sfx('level');if(e.type==='enrage')flash('ENRAGED!',1400);if(e.type==='itemdrop'){sfx('level');flash('ITEM FOUND!',900);}if(e.type==='luckydrop'){sfx('level');flash('🍀 LUCKY DIE!',1200);}if(e.type==='herodown')sfx('die');if(e.type==='teegshot')sfx('teegshot');if(e.type==='teegpp')sfx('teegpp');if(e.type==='jpns')sfx('jpns');if(e.type==='beatbox')sfx('beatbox');if(e.type==='beatstop')sfx('beatstop');if(e.type==='kidhowl')sfx('kidhowl');if(e.type==='leiftag')sfx('leiftag');if(e.type==='gutthrow')sfx('gutthrow');if(e.type==='gutsplat')sfx('gutsplat');if(e.type==='fusebeep')sfx('fusebeep',e);if(e.type==='bloatswell')sfx('bloatswell');if(e.type==='gutblow'){sfx('boom');sfx('gutsplat');}if(e.type==='gutpop'){const n=performance.now();if(n-(sfx.gpT||0)>70){sfx.gpT=n;sfx('gutpop');}}if(e.type==='howl')sfx('howl');if(e.type==='tengu')sfx('tengu');if(e.type==='thunder')sfx('thunder');if(e.type==='flare')sfx('flare');if(e.type==='teegsweep')sfx('teegsweep',e);if(e.type==='fanshot')sfx('fanshot',e);if(e.type==='gun')sfx(e.revolver?'revolver':e.rifle?(e.soft?'riflesoft':'rifle'):e.nail?'nail':e.big?'biggun':'gun',e);if(e.type==='boom')sfx('boom');if(e.type==='dash')sfx('dash');if(e.type==='bow')sfx('bow');if(e.type==='heal')sfx('heal');if(e.type==='camp')sfx('camp');if(e.type==='whoosh')sfx('whoosh');if(e.type==='slash')sfx('plasma');if(e.type==='thorns')sfx('thorns');if(e.type==='bell')sfx('bell',e);if(e.type==='alarm')sfx('alarm',e);if(e.type==='clunk')sfx('clunk');if(e.type==='glass')sfx('glass',e);if(e.type==='nemesis'){sfx('boss');flash(e.back?e.name.toUpperCase()+' RETURNS!':(e.rank>1?e.name.toUpperCase()+' GROWS STRONGER':e.name.toUpperCase()+' RISES')+(e.trait?' · '+({rav:'RAVENOUS',blood:'BLOODTHIRSTY',bulwark:'BULWARK',howl:'HOWLER',cleave:'CLEAVER'}[e.trait]||''):''),1800);}if(e.type==='bounty'){sfx('boss');flash('☠ BOUNTY: '+e.name.toUpperCase()+' ('+e.d.toUpperCase()+')',1800);}if(e.type==='nemdown'){sfx('clear');flash(e.name.toUpperCase()+(e.pvp?' DOWNED!':' IS DEAD'),e.pvp?900:1600);}if(e.type==='lazer')sfx('lazer',e);if(e.type==='flame')sfx('flame');if(e.type==='shotgun')sfx('shotgun');if(e.type==='pin')sfx('pin');if(e.type==='shriek')sfx('shriek');if(e.type==='wind')sfx('wind');if(e.type==='shout')sfx('shout');}
   g.events.length=0;
   ctx.imageSmoothingEnabled=false;drawGame(ctx,g,384,0);panCam();
-  const run=g.run;const derr=CC.drawErrN?(()=>{let m='';try{m=(localStorage.getItem('cc-drawerr')||'').split('\n')[0].slice(25,110);}catch(e){}return `<span style="color:#ff7a7a;font-size:10px" title="${esc(m)}">⚠ draw error x${CC.drawErrN}: ${esc(m)}</span>`;})():'';info.innerHTML=derr+`<span class="px" style="font-size:10px;color:#a6ff2e">STAGE ${run.stage}${run.prestige?' ★'+run.prestige:''}</span><span class="cc-shrink">${esc(g.st.biome.name)}</span>${g.wx?`<span title="${esc(g.wx.name+': '+g.wx.tip)}" style="cursor:help">${g.wx.icon} ${esc(g.wx.name)}</span>`:''}<span>Score <b>${fmt(run.score+g.stageScore)}</b></span>${run.ff?`<span title="Fall Forward: +${Math.round(FF.xp[run.ff]*100)}% XP, +${Math.round(FF.gold[run.ff]*100)}% gold piles, −${Math.round(FF.keep[run.ff]*100)}% score lost on a fall" style="color:#7dff9a">🌱${run.ff}</span>`:''}<span>💰 <b>${fmt((SLOT().gold||0)+g.stageGold)}</b></span>
+  const run=g.run;const derr=CC.drawErrN?(()=>{let m='';try{m=(localStorage.getItem('cc-drawerr')||'').split('\n')[0].slice(25,110);}catch(e){}return `<span style="color:#ff7a7a;font-size:10px" title="${esc(m)}">⚠ draw error x${CC.drawErrN}: ${esc(m)}</span>`;})():'';info.innerHTML=g.pvp?pvpInfo(g,derr):derr+`<span class="px" style="font-size:10px;color:#a6ff2e">STAGE ${run.stage}${run.prestige?' ★'+run.prestige:''}</span><span class="cc-shrink">${esc(g.st.biome.name)}</span>${g.wx?`<span title="${esc(g.wx.name+': '+g.wx.tip)}" style="cursor:help">${g.wx.icon} ${esc(g.wx.name)}</span>`:''}<span>Score <b>${fmt(run.score+g.stageScore)}</b></span>${run.ff?`<span title="Fall Forward: +${Math.round(FF.xp[run.ff]*100)}% XP, +${Math.round(FF.gold[run.ff]*100)}% gold piles, −${Math.round(FF.keep[run.ff]*100)}% score lost on a fall" style="color:#7dff9a">🌱${run.ff}</span>`:''}<span>💰 <b>${fmt((SLOT().gold||0)+g.stageGold)}</b></span>
 `;
   bossEl.textContent=g.boss&&!g.boss.dead?g.boss.B.name.toUpperCase():'';
   const doSt=(CC.ufT=(CC.ufT||0)+1)%8===0;
@@ -12078,7 +12243,8 @@ function loopBody(g,dt,now){
   for(const h of g.heroes){const el=hud.querySelector(`[data-h="${h.key}"]`);if(!el)continue;el.classList.toggle('dead',!h.alive);el.querySelector('.bar i').style.width=Math.max(0,h.hp/h.max*100)+'%';
     el.querySelector('.n span').textContent=SLOT().heroes[h.key].lvl;
     }
-  if(g.over){cancelAnimationFrame(CC.raf);return finishStage(g);}
+  if(g.pvp)pvpHud(g);
+  if(g.over){cancelAnimationFrame(CC.raf);return g.pvp?finishPvp(g):finishStage(g);}
 }
 /* 0.12.38 (Kyle): a stats brief after each stage: who did what, plus a few awards */
 function statsBrief(g){const S=g.stats||{};const keys=Object.keys(S).filter(k=>k!=='?');if(!keys.length)return '';const secs=Math.max(1,g.t||1);
@@ -12226,6 +12392,55 @@ function showVictory(lvls){
   P.querySelector('[data-pr]').onclick=()=>{run.prestige=np;run.stage=1;prestigeUnlocks(run);run.rerolls=Math.min(DICE_MAX,(run.rerolls||0)+1);persist();showCamp();};
   P.querySelector('[data-ret]').onclick=()=>{endRun(s,1);showSlots();};
 }
+/* ================= 0.12.918 (Kyle) PVP screens and drawing ================= */
+const PVC=['#7dff6a','#ff5a4a','#b8b0a0'];   /* yours, theirs, nobody's */
+function pvpGround(ctx,g){const M=g.M,G=g.G,y=LANES[2],p=.5+.5*Math.sin(g.t*3);ctx.save();
+  for(const x of [0,g.W]){const gr=ctx.createRadialGradient(x,G-8,2,x,G-8,34);gr.addColorStop(0,`rgba(180,16,24,${.55+.2*p})`);gr.addColorStop(1,'rgba(120,0,10,0)');ctx.fillStyle=gr;ctx.fillRect(x-34,G-46,68,70);}   /* where the zombies come from */
+  for(const f of M.flags){const c=f.own>0?PVC[0]:f.own<0?PVC[1]:PVC[2],rx=PVP.R,ry=15;ctx.globalAlpha=.1;ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(f.x,y,rx,ry,0,0,7);ctx.fill();ctx.globalAlpha=.4;ctx.strokeStyle=c;ctx.lineWidth=.8;ctx.setLineDash(f.lock>0?[2,3]:[]);ctx.stroke();ctx.setLineDash([]);
+    if(!(f.lock>0)&&f.inf){ctx.globalAlpha=.95;ctx.strokeStyle=f.inf>0?PVC[0]:PVC[1];ctx.lineWidth=1.8;ctx.beginPath();ctx.ellipse(f.x,y,rx,ry,0,-Math.PI/2,-Math.PI/2+6.283*Math.abs(f.inf)/PVP.need);ctx.stroke();}}   /* influence fills the ring */
+  if(M.spots)for(const S of M.spots)if(S.k==='crate'){ctx.globalAlpha=.16;ctx.fillStyle=PVC[S.side];ctx.beginPath();ctx.ellipse(S.x,y,26,13,0,0,7);ctx.fill();}
+  for(const [T,mx,c] of [[g,x=>x,PVC[0]],[g.foe,x=>g.W-x,PVC[1]]])for(const h of T.heroes)if(h.alive){ctx.globalAlpha=.7;ctx.strokeStyle=c;ctx.lineWidth=.9;ctx.beginPath();ctx.ellipse(mx(T.heroX(h)),(h.gy||G)+.5,8,2.4,0,0,7);ctx.stroke();}   /* team rings */
+  ctx.restore();}
+function pvpFlag(ctx,g,f){const x=f.x,y=LANES[1]+2,own=f.own,c=own>0?'#3fc85a':own<0?'#d8382e':'#9a9284',d=own>0?-1:own<0?1:(Math.floor(g.t/2)%2?1:-1);ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(x,y,8,2,0,0,7);ctx.fill();   /* the cloth points at its owner's side */
+  ctx.fillStyle='#1a1410';ctx.fillRect(x-6,y-2,12,3);ctx.fillRect(x-1.5,y-58,3,58);ctx.fillStyle='#8a7a62';ctx.fillRect(x-.8,y-57,1.6,56);ctx.fillStyle='#e8c860';ctx.fillRect(x-1.5,y-60,3,3);
+  for(let i=0;i<22;i++){const w=Math.sin(g.t*5+i*.38)*(i/22)*2.4,h=17*(1-i/22*.55);ctx.fillStyle='#1a1410';ctx.fillRect(x+d*(1.5+i)-(d<0?1:0),y-56+w+(17-h)*.5-.7,1.1,h+1.4);ctx.fillStyle=c;ctx.fillRect(x+d*(1.5+i)-(d<0?1:0),y-56+w+(17-h)*.5,1.1,h);if(i%7<2){ctx.fillStyle='rgba(255,255,255,.14)';ctx.fillRect(x+d*(1.5+i)-(d<0?1:0),y-56+w+(17-h)*.5,1.1,h);}}
+  if(f.lock>0)ptext(ctx,Math.ceil(f.lock)+'S',x,y-70,own>0?PVC[0]:PVC[1],1);else if(f.inf||f.n[0]||f.n[1])ptext(ctx,String(Math.abs(f.inf)),x,y-70,f.inf>0?PVC[0]:f.inf<0?PVC[1]:'#ffffff',1);}
+function pvpSack(ctx,x,y,big){ctx.fillStyle='#120c08';ctx.fillRect(x-4,y-7,8,8);ctx.fillRect(x-2,y-9,4,3);ctx.fillStyle=big?'#8a5a24':'#a08050';ctx.fillRect(x-3,y-6,6,6);ctx.fillStyle=big?'#ffd23f':'#d8c090';ctx.fillRect(x-1.5,y-8,3,2);ctx.fillRect(x-1,y-4,2,2);}
+function pvpItems(ctx,g){const M=g.M,out=[];for(const f of M.flags)out.push([LANES[1]+1.9,-1,f.x,()=>pvpFlag(ctx,g,f)]);
+  const CK=['car_sedan','car_hatch','car_coupe','car_van','car_muscle','car_hatch','car_sedan'];
+  if(M.spots)M.spots.forEach((S,i)=>{const gy=LANES[0]-1;if(S.k==='car'){const D=CARS[CK[i%7]];out.push([gy,-2,S.x,()=>{shadow(ctx,S.x,gy,D.fw*.22);if(S.cd>0)ctx.globalAlpha=.55;drawUnit(ctx,{fw:D.fw,fh:D.fh,n:1,ax:D.fw/2,ay:D.fh-1,x:D.x,y:D.y,img:D.img||'cars'},0,S.x,gy+1,.5,null,0,0,i%2===1);ctx.globalAlpha=1;pvpSpot(ctx,g,S,gy-26);}]);}
+    else out.push([gy,-2,S.x,()=>{const D=OBST.city_crate_stack,D2=OBST.city_crate_tall,dr=(d,x,f)=>drawUnit(ctx,{fw:d.fw,fh:d.fh,n:1,ax:d.fw/2,ay:d.fh-1,x:d.x,y:d.y,img:d.img||'obst'},0,x,gy+1,.55,null,0,0,f);shadow(ctx,S.x,gy,16);if(S.cd>0)ctx.globalAlpha=.6;dr(D2,S.x-15);dr(D2,S.x+15,true);dr(D,S.x);ctx.globalAlpha=1;pvpSpot(ctx,g,S,gy-36);}]);});
+  for(const b of M.bags)out.push([(b.gy||g.G)+.1,0,b.x,()=>{const y=(b.gy||g.G)-Math.abs(Math.sin(g.t*4))*1.5;if(b.t<4&&Math.floor(b.t*5)%2)return;glow(ctx,b.x,y-4,9,'#ffd23f',.3);pvpSack(ctx,Math.round(b.x),y,b.pts>10);}]);
+  for(const [T,mx] of [[g,x=>x],[g.foe,x=>g.W-x]])for(const h of T.heroes)if(h.alive&&h.goods)out.push([(h.gy||g.G)+.05,1,mx(T.heroX(h)),()=>{const x=Math.round(mx(T.heroX(h))-(h.face||1)*(T===g?1:-1)*6),y=(h.gy||g.G)-10+Math.sin(g.t*9)*.6;pvpSack(ctx,x,y,h.goods>10);ptext(ctx,String(h.goods),x,y-16,'#ffd23f',.6);}]);
+  return out;}
+function pvpSpot(ctx,g,S,y){const mine=S.k==='crate'&&S.side===0;if(S.k==='crate')ptext(ctx,mine?'YOUR BASE':'RIVAL BASE',S.x,y-8,PVC[S.side],.6);
+  if(S.cd>0){ptext(ctx,Math.ceil(S.cd)+'S',S.x,y,'#9a9284',.6);return;}if(!mine){const b=Math.sin(g.t*4+S.x)*1.2;ptext(ctx,'+'+S.pts,S.x,y+b,'#ffd23f',.6);}}
+function pvpInfo(g,derr){const M=g.M,D=PVP.modes[M.mode];return derr+`<span class="px" style="font-size:10px;color:#ff8a7a">PVP · ${esc(PVP.rank[M.rank].n)}</span><span class="cc-shrink">${D.icon} ${esc(D.n)}</span><span>⚔️ <b style="color:${PVC[0]}">${M.kills[0]}</b> : <b style="color:${PVC[1]}">${M.kills[1]}</b></span><span>💰 <b>+${M.gold}</b></span>`;}
+function pvpHud(g){const M=g.M;let o=root.querySelector('.cc-pvp');if(!o){o=document.createElement('div');o.className='cc-pvp';o.innerHTML='<div class="rw"><b class="a"></b><span class="m"></span><b class="b"></b></div><canvas width="880" height="52" title="Tap the map to look there"></canvas>';root.querySelector('.cc-cvw').appendChild(o);
+    o.querySelector('canvas').onclick=e=>{const c=e.currentTarget;g.look={x:Math.max(0,Math.min(1,e.offsetX/c.clientWidth))*g.W,t:6};};}
+  const q=s=>o.querySelector(s),put=(s,t)=>{const e=q(s);if(e.textContent!==t)e.textContent=t;};put('.a','YOU '+M.pts[0]);put('.b',M.pts[1]+' RIVALS');const c0=o.clientWidth;put('.m',M.spots?(c0<280?'to ':'first to ')+M.win:(c0<280?'pays '+Math.ceil(M.pay)+'s · to ':'flags pay in '+Math.ceil(M.pay)+'s · first to ')+M.win);
+  const c=q('canvas'),x=c.getContext('2d'),S=c.width/g.W;x.clearRect(0,0,c.width,c.height);x.fillStyle='#2a2036';x.fillRect(0,30,c.width,8);x.fillStyle='rgba(255,255,255,.12)';x.fillRect(g.cam*S,4,384*S,46);x.strokeStyle='#8a7a9a';x.lineWidth=2;x.strokeRect(g.cam*S+1,5,384*S-2,44);
+  for(const e of g.enemies.concat(g.foe.enemies.map(e=>({x:g.W-e.x,pvp:e.pvp,rem:e.rem,dead:e.dead}))))if(!e.pvp&&!e.rem&&!e.dead){x.fillStyle='#6a7a5a';x.fillRect(e.x*S-2,36,4,6);}
+  for(const f of M.flags){const col=f.own>0?PVC[0]:f.own<0?PVC[1]:PVC[2];x.fillStyle=col;x.fillRect(f.x*S-2,8,4,28);x.beginPath();x.moveTo(f.x*S,8);x.lineTo(f.x*S+(f.own>0?-20:20),15);x.lineTo(f.x*S,22);x.fill();if(!(f.lock>0)&&f.inf){x.fillStyle=f.inf>0?PVC[0]:PVC[1];x.fillRect(f.x*S-22,46,44*Math.abs(f.inf)/PVP.need,4);}}
+  if(M.spots)for(const s of M.spots){x.fillStyle=s.cd>0?'#5a5268':s.k==='crate'?PVC[s.side]:'#ffd23f';x.fillRect(s.x*S-(s.k==='crate'?9:7),s.k==='crate'?12:20,s.k==='crate'?18:14,s.k==='crate'?18:10);}for(const b of M.bags){x.fillStyle='#ffe88a';x.beginPath();x.arc(b.x*S,26,6,0,7);x.fill();}
+  for(const [T,mx,col] of [[g.foe,v=>g.W-v,PVC[1]],[g,v=>v,PVC[0]]])for(const h of T.heroes){const X=mx(h.x)*S;x.globalAlpha=h.alive?1:.45;x.fillStyle='#120a14';x.beginPath();x.arc(X,34,9,0,7);x.fill();x.fillStyle=col;x.beginPath();x.arc(X,34,7,0,7);x.fill();if(h.goods){x.fillStyle='#ffd23f';x.fillRect(X-4,17,8,8);}if(!h.alive){x.fillStyle='#120a14';x.fillRect(X-4,33,8,2);}x.globalAlpha=1;}}
+function showPvp(){const s=SLOT(),run=s.run;CC.pvMode=CC.pvMode||'flags';CC.pvRank=CC.pvRank||1;const lv=run.team.map(k=>s.heroes[k].lvl);
+  const P=showPanel(`<div class="cc-h">⚔️ PVP</div><p class="cc-sub">Your team: ${run.team.map((k,i)=>`${esc(heroDef(k).name.replace(/_/g,' '))} LV ${lv[i]}`).join(' · ')}</p>
+    <div class="cc-h2">Pick a match</div>${Object.entries(PVP.modes).map(([k,m])=>`<button class="cc-btn pv-card${CC.pvMode===k?' go':''}" data-pm="${k}"><b>${m.icon} ${esc(m.n)}</b><br><span style="font-weight:400;opacity:.85">${esc(m.d)}</span></button>`).join('')}
+    <div class="cc-h2">Pick your opponents</div>${[1,2,3].map(r=>`<button class="cc-btn pv-card${CC.pvRank===r?' go':''}" data-pr="${r}"><b>${'⭐'.repeat(r)} ${esc(PVP.rank[r].n)}</b><br><span style="font-weight:400;opacity:.85">${esc(PVP.rank[r].d)} A random team every time.</span></button>`).join('')}
+    <p class="cc-sub">Every rival you down pays +${PVP.gold} gold and a chunk of XP to the whole team. Zombies drop nothing here. Everyone starts fresh, and it doesn't use up a stage, a Day, food or water.</p>
+    <div class="cc-row"><button class="cc-btn go" data-fight style="font-size:16px;padding:12px 26px">⚔️ FIGHT</button><button class="cc-btn" data-back>Back to camp</button></div>`);
+  P.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{CC.pvMode=b.dataset.pm;showPvp();});P.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{CC.pvRank=+b.dataset.pr;showPvp();});P.querySelector('[data-back]').onclick=()=>showCamp();P.querySelector('[data-fight]').onclick=()=>beginPvp(CC.pvMode,CC.pvRank);}
+function beginPvp(mode,rank){const w=document.getElementById('cc-benchwin');if(w)w.remove();const s=SLOT(),run=s.run;panel.hidden=true;CC.paused=false;try{for(const k of run.team)t7PlanSync(k,s.heroes[k]);}catch(e){}persist();
+  CC.game=PvpGame.match(run,s,rank,s,mode);window.__CCG=CC.game;stageView(CC.game.run,s,PVP.modes[mode].n.toUpperCase());root.querySelector('[data-a=restart]').hidden=true;pvpHud(CC.game);
+  const lb=document.createElement('button');lb.className='cc-btn';lb.textContent='Leave';lb.style.marginTop='3px';lb.onclick=()=>{if(!confirmInline(lb,'Leave?'))return;cancelAnimationFrame(CC.raf);const o=root.querySelector('.cc-pvp');if(o)o.remove();quitToCamp();};root.querySelector('.cc-pvp').appendChild(lb);}
+function finishPvp(g){const M=g.M,win=g.over==='pvpwin',s=SLOT();{const o=root.querySelector('.cc-pvp');if(o)o.remove();}s.pvp=s.pvp||{w:0,l:0};s.pvp[win?'w':'l']++;persist();sfx(win?'clear':'die');CC.game=null;
+  const ups=g.run.team.filter(k=>s.heroes[k].lvl>(CC.lv0||{})[k]).map(k=>`${esc(heroDef(k).name.replace(/_/g,' '))} reached LV ${s.heroes[k].lvl}`);
+  const P=showPanel(`<div class="cc-h" style="color:${win?PVC[0]:PVC[1]}">${win?'VICTORY':'DEFEAT'}</div><div class="cc-h2">${esc(PVP.modes[M.mode].n)} · ${esc(PVP.rank[M.rank].n)} · ${M.pts[0]} to ${M.pts[1]}</div>
+    <p class="cc-sub">You downed ${M.kills[0]} rival${M.kills[0]===1?'':'s'} and they downed ${M.kills[1]}. +${M.gold} gold${Object.keys(M.xp).length?' and '+fmt(Math.round(Object.values(M.xp).reduce((a,b)=>a+b,0)/Object.keys(M.xp).length))+' XP each on average':''}. ${ups.length?ups.join(', ')+'. ':''}PvP record: ${s.pvp.w} won, ${s.pvp.l} lost.</p>
+    <p class="cc-sub">Rivals: ${g.foe.heroes.filter(h=>!h.pet).map(h=>`${esc(h.def.name.replace(/_/g,' '))} LV ${h.lvl}`).join(' · ')}</p>${statsBrief(g)}
+    <div class="cc-row"><button class="cc-btn go" data-again>⚔️ New match</button><button class="cc-btn" data-camp>Back to camp</button></div>`);
+  P.querySelector('[data-again]').onclick=()=>showPvp();P.querySelector('[data-camp]').onclick=()=>showCamp();}
 function quitToCamp(silent){const g=CC.game;if(!g)return;persist();CC.game=null;if(!silent)showCamp();}   // hero XP already banked; the run restarts this stage
 // ---------------------------------------------------------------- header strip (attract mode)
 function demoGame(W){const keys=DATA.heroes.map(h=>h.key).sort(()=>Math.random()-.5).slice(0,3);
