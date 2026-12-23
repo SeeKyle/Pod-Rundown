@@ -4,10 +4,11 @@
    ('pvp' enemies): a hit on a stand-in lands on the real hero through his own armor, dodge, blocks and shields.
    Zombies live in the game of whichever team is closest; the other side has a linked copy it can hit too. */
 const PVP={stunMax:1,stunCd:3,kbCd:2,abFloor:.35,   /* 0.12.919 (Kyle) fairness: after a stun a hero can't be stunned again for 3s, or shoved again for 2s; no ability comes back in under 35% of its listed cooldown, whatever resets it */
+  dblAt:180,dblMul:3,   /* 0.12.924 (Kyle) after 3 minutes the match goes into DOUBLE TIME: every point gained counts triple */
   W:1152,R:200/3,tick:.5,inf:5,need:50,lock:60,every:30,win:50,wipe:3,wipeHp:.5,dmg:.55,gold:25,trickle:15,gap:5,special:27,cap:26,   /* R = 200px around a flag; inf = influence per hero every half second */
   flags:[192,576,960],
-  modes:{flags:{n:'Control the Point',icon:'🚩',biome:0,win:50,d:'Stand near a flag to fill it. Every 30s each flag you hold pays 1 point. First team to 50 wins.'},
-         loot:{n:'Supply Run',icon:'📦',biome:2,win:150,d:'Loot the cars along the street (10 points) or raid the rivals\' crates (25 points) and haul the goods back to your own crates. First team to 150 wins.'}},
+  modes:{flags:{n:'Control the Point',icon:'🚩',biome:0,win:50,d:'Stand near a flag to fill it. Every 30s each flag you hold pays 1 point. First team to 50 wins. After 3 minutes it\'s Double Time: triple points.'},
+         loot:{n:'Supply Run',icon:'📦',biome:2,win:150,d:'Loot the cars along the street (10 points) or raid the rivals\' crates (25 points) and haul the goods back to your own crates. First team to 150 wins. After 3 minutes it\'s Double Time: triple points.'}},
   cars:[40,320,448,576,704,832,1112],carPts:10,cratePts:25,lootCd:30,lootT:2,bagT:20,haul:.5,   /* a looted car or crate stack is empty for 30s; carrying goods halves your speed; a downed carrier drops them for 20s and anyone can grab them */
   rank:{1:{lvl:7,stage:3,xp:.03,gear:[[1,.6],[2,.4]],q:[[0,.25],[1,.75]],n:'Rank 1',d:'About level 7. Common and Uncommon gear.'},
         2:{lvl:15,stage:8,xp:.04,gear:[[3,.7],[4,.3]],q:[[1,.85],[2,.15]],n:'Rank 2',d:'About level 15. Rare gear, with some Epic.'},
@@ -82,13 +83,13 @@ class PvpGame extends Game{
         f.inf=Math.max(-PVP.need,Math.min(PVP.need,f.inf+PVP.inf*(f.n[0]-f.n[1])));const o=f.inf>=PVP.need?1:f.inf<=-PVP.need?-1:0;
         if(o&&o!==f.own){f.own=o;f.lock=PVP.lock;for(const G of [this,this.foe])for(const h of G.heroes)h.flagT=0;this.text(f.x,this.G-96,o>0?'FLAG TAKEN':'FLAG LOST',o>0?'#7dff6a':'#ff5a4a',true);this.ev(o>0?'heal':'clunk',{});
           const G=o>0?this:this.foe,s=G.aliveHeroes().find(h=>Math.abs(G.heroX(h)-G.fx0(f))<=PVP.R);if(s)Comms.bubble(G,s,Comms.pick(['Flag is ours!','Point secured!','That one\'s ours. Next!','Locked it down!']),true);}}}
-    if(M.spots)return;M.pay-=dt;if(M.pay<=0){M.pay+=PVP.every;const a=M.flags.filter(f=>f.own>0).length,b=M.flags.filter(f=>f.own<0).length;M.pts[0]+=a;M.pts[1]+=b;for(const f of M.flags)if(f.own)this.text(f.x,this.G-84,'+1',f.own>0?'#7dff6a':'#ff5a4a',true);
+    if(M.spots)return;M.pay-=dt;if(M.pay<=0){M.pay+=PVP.every;const a=M.flags.filter(f=>f.own>0).length,b=M.flags.filter(f=>f.own<0).length;const m=this.dbl();M.pts[0]+=a*m;M.pts[1]+=b*m;for(const f of M.flags)if(f.own)this.text(f.x,this.G-84,'+'+m,f.own>0?'#7dff6a':'#ff5a4a',true);
       if(Math.max(...M.pts)>=M.win&&a+b>0&&M.pts[0]!==M.pts[1])this.over=M.pts[0]>M.pts[1]?'pvpwin':'pvploss';}}
   /* ---- Supply Run */
   lootStep(dt){const M=this.M;if(!M.spots)return;for(const S of M.spots)if(S.cd>0)S.cd=Math.max(0,S.cd-dt);for(const b of M.bags)b.t-=dt;M.bags=M.bags.filter(b=>b.t>0);
     for(const G of [this,this.foe])for(const h of G.heroes){if(h.pet)continue;const hx=G.heroX(h);
       if(!h.alive){h.looting=null;if(h.goods){M.bags.push({x:G.fx0({x:hx}),gy:h.gy||G.G,pts:h.goods,t:PVP.bagT});h.goods=0;G.text(hx,(h.gy||G.G)-44,'GOODS DROPPED','#ffb347');}continue;}
-      if(h.goods){h.looting=null;if(Math.abs(hx-PVP.flags[0])<=16){M.pts[G.side]+=h.goods;const pt=h.goods;h.goods=0;h.goal=null;h.flagT=0;h.hauls=(h.hauls||0)+1;G.text(hx,(h.gy||G.G)-60,'+'+pt+' DELIVERED','#ffd23f',true);this.ev('camp',{});if(G.rng()<.5)Comms.bubble(G,h,Comms.pick(['Delivered!','Special delivery!','That\'s '+pt+' for us!','Stack it up!']),true);
+      if(h.goods){h.looting=null;if(Math.abs(hx-PVP.flags[0])<=16){const pt=h.goods*this.dbl();M.pts[G.side]+=pt;h.goods=0;h.goal=null;h.flagT=0;h.hauls=(h.hauls||0)+1;G.text(hx,(h.gy||G.G)-60,'+'+pt+' DELIVERED','#ffd23f',true);this.ev('camp',{});if(G.rng()<.5)Comms.bubble(G,h,Comms.pick(['Delivered!','Special delivery!','That\'s '+pt+' for us!','Stack it up!']),true);
             if(M.pts[G.side]>=M.win&&!this.over)this.over=G.side?'pvploss':'pvpwin';}continue;}
       const bag=M.bags.find(b=>Math.abs(G.fx0(b)-hx)<=9);if(bag){M.bags=M.bags.filter(b=>b!==bag);this.takeGoods(G,h,bag.pts);continue;}
       const S=h.goal&&h.goal.k==='spot'?h.goal.ref:null;if(!S||S.cd>0||(S.k==='crate'&&S.side===G.side)||Math.abs(G.fx0(S)-hx)>12||h.stun>0||h.dash2||h.leap){h.looting=null;continue;}
@@ -97,8 +98,9 @@ class PvpGame extends Game{
   /* 0.12.919 (Kyle) an internal cooldown on every ability in PvP: resets and refunds can't chain the same ability back to back */
   fairStep(){for(const h of this.heroes){if(h.pet||!h.base||!h.base.char)continue;const F=h.icF||(h.icF={});for(const a of h.base.char.abilities||[]){const k=CD_KEY[a.id];if(!k||a.passive||!(a.cd>2)||a.id==='candles'||a.id==='partshot')continue;const c=F[k]||(F[k]={v:0,t:0}),v=h[k]||0;
         if(v>c.v+.6)c.t=this.t+Math.max(1.5,a.cd*PVP.abFloor);if(c.t>this.t&&v<c.t-this.t)h[k]=c.t-this.t;c.v=h[k]||0;}}}
-  takeGoods(G,h,pts){h.goods=pts;h.goal={k:'base'};h.flagT=0;h.plan=null;h.thinkT=0;G.text(G.heroX(h),(h.gy||G.G)-58,'GOODS +'+pts,'#ffd23f',true);G.ev('clunk',{});if(G.rng()<.5)Comms.bubble(G,h,Comms.pick(['Got the goods! Cover me!','This is HEAVY.','Hauling it home!','Bag secured, moving slow!']),true);}
-  step(dt){if(this.sub)return super.step(dt);if(this.over)return;const B=this.foe,M=this.M;M.t+=dt;
+  dbl(){return this.M.t>=PVP.dblAt?PVP.dblMul:1;}
+  takeGoods(G,h,pts){h.goods=pts;h.goal={k:'base'};h.flagT=0;h.plan=null;h.thinkT=0;G.text(G.heroX(h),(h.gy||G.G)-58,'GOODS +'+pts*this.dbl(),'#ffd23f',true);G.ev('clunk',{});if(G.rng()<.5)Comms.bubble(G,h,Comms.pick(['Got the goods! Cover me!','This is HEAVY.','Hauling it home!','Bag secured, moving slow!']),true);}
+  step(dt){if(this.sub)return super.step(dt);if(this.over)return;const B=this.foe,M=this.M;M.t+=dt;if(!M.dbl&&M.t>=PVP.dblAt){M.dbl=1;this.ev('doubletime',{});this.shake=Math.max(this.shake||0,.4);}
     M.zT-=dt;if(M.zT<=0){M.zT+=PVP.trickle;this.trickle('zombie');M.q.push(PVP.gap);}for(let i=M.q.length-1;i>=0;i--){M.q[i]-=dt;if(M.q[i]<=0){M.q.splice(i,1);this.trickle('zombie');}}
     M.sT-=dt;if(M.sT<=0){M.sT+=PVP.special;this.trickle(PVP.specials[Math.floor(this.rng()*PVP.specials.length)]);}
     const both=(M.odd=!M.odd)?[this,B]:[B,this];for(const G of both){Game.prototype.step.call(G,dt);this.syncAll();}   /* they take turns going first */
