@@ -39,7 +39,7 @@ DECK = [
  'Gilanra, Caller of Wirewood',
  'Golgari Guildgate',
  'Gond Gate',
- 'Greenweaver Druid',
+ 'Glaive of the Guildpact',
  'Gruul Guildgate',
  'Guild Summit',
  'Heap Gate',
@@ -153,4 +153,6 @@ _ALL.update({
  'Swiftfoot Boots': T('hexproof and haste', survive(2, prot1=1, hexp=1, eng=1), gives_ev(0, 'fly', 2, eng=1, cost=1, label='Reach: haste for one creature (equipment)')),
  'Lightning Greaves': T('haste and shroud, equip 0', survive(2, prot1=1, hexp=1, eng=1), gives_ev(0, 'fly', 2, eng=1, cost=0, label='Reach: haste for one creature (equipment)')),
 })
+# 0.12.947 (Kyle): Glaive in, Greenweaver Druid out. About three Gates out by the time it swings.
+_ALL['Glaive of the Guildpact'] = T('+1/+0 for each Gate, vigilance, menace', pump(3, 2, equip=3), gives_ev(5, 'menace', 2, eng=1))
 TAGS = {n: _ALL[n] for n in DECK}
