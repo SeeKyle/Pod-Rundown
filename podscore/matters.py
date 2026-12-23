@@ -7,8 +7,8 @@ ceiling: flat 15 (token makers of the type count), the type needs 2+ cards that 
 get the boost too, each card's boost tops out at x1.12, and a deck's whole Typal boost adds at most 3 points."""
 import re, json
 CT = json.load(open('/home/claude/podscore2/card_text.json'))
-FLAT = dict(life=12, lands=35, typal=15, spells=40, noncreature=30, graveyard=15, artifacts=45, enchantments=40, tokens=25, snow=50, exile=15)   # 0.12.316/318/319 (Kyle's numbers)
-RATE = dict(lands=0.08, snow=0.02)   # 0.12.320: Lands Matters adds 8% per card over the flat; 0.12.647: Snow 2%; every other type 4%
+FLAT = dict(life=12, lands=35, typal=15, spells=40, noncreature=30, graveyard=15, artifacts=45, enchantments=40, tokens=25, snow=50, exile=12)   # 0.12.316/318/319 (Kyle's numbers)
+RATE = dict(lands=0.08, snow=0.02, exile=0.0375)   # 0.12.931 (Kyle): Exile Matters starts at 12 cards, 3.75% a card   # 0.12.320: Lands Matters adds 8% per card over the flat; 0.12.647: Snow 2%; every other type 4%
 TYPAL_CAP = 3        # 0.12.647: a Typal boost counts at most 3 cards over the flat (x1.12)
 TYPAL_CARE = 2       # the type is only a theme when 2+ cards in the deck mention it
 TYPAL_BUDGET = 3.0   # the most points Typal can add to one deck (Thranduil got 2.7 before this change)
