@@ -505,7 +505,7 @@ RULES['boros'] = dict(
   C=('a creature with an enter-the-battlefield or attack trigger worth copying',
      ANY(R(r'When (this creature|.{0,40}) enters|[Ww]henever this creature.{0,60} enters|[Ww]henever (this creature|.{0,30}) attacks'))),
   T=('copy makers, flings and big attack turns',
-     R(r'token that\'s a copy|copy of|[Ss]acrifice .{0,20}: .{0,40}damage|additional combat|double strike|haste|then return (it|that card) to the battlefield')))
+     R(r'token that\'s a copy|copy of|[Ss]acrifice .{0,20}: .{0,40}damage|additional combat|double strike|haste|then return (it|that card|them) to the battlefield')))
 GROUPS['boros'] = [
   ('ETB creatures', R(r'When (this creature|.{0,40}) enters|[Ww]henever this creature.{0,60} enters'), 'threats'),
   ('copy makers', R(r"token that's a copy|copy of"), 'threats'),

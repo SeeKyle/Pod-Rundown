@@ -60,3 +60,30 @@ TAGS['Muster the Departed'] = T('enters: 1/1 flying Spirit; end step after a cre
 
 # 0.12.939 missed-tag audit: effects in the card text that a rule or a same-effect card already scores
 add_tags(TAGS, 'Grilka, Widowed Warrior', '', scale(ramp(4, 6, kind='T', color=2), 0.5))
+
+# 0.12.943 (2026-12-23) Kyle's own Archidekt list replaces the site's list, minus the three cuts he agreed to
+# (Unstable Molecule Suit, Magma Jet, Grilka). Shared cards reuse the tags they already have in other decks.
+for _n in ['Boldwyr Aggressor', 'Borderland Behemoth', "Cartographer's Hawk", 'Electroduplicate', 'Gimli of the Glittering Caves', 'Grilka, Widowed Warrior', 'Hamletback Goliath', 'Magma Jet', 'Minion Reflector', 'Mirror Box', "Patrician's Scorn", 'Repel Calamity', 'Sunrise Sovereign', 'The Super Hero Civil War', 'Unstable Molecule Suit', 'Viashino Pyromancer']: TAGS.pop(_n, None)
+import eddie_narset as _en, dragons as _dr, eddie_kasla as _ek, vile as _vi
+for _m, _n in ((_en, 'Scourge of the Throne'), (_dr, 'Skyline Despot'), (_ek, 'Siege-Gang Commander'), (_vi, 'Knollspine Dragon'), (_ek, 'Impact Tremors')):
+    TAGS[_n] = _m.TAGS[_n]
+add_tags(TAGS, 'Scourge of the Throne', 'a hasty Jolly copy brings an extra combat every turn', feeds('finish', eng=1, what='Jolly copy: an extra combat every turn'))
+add_tags(TAGS, 'Skyline Despot', 'Jolly copies take the monarch back', feeds('cards', eng=1, what='Jolly copies take the monarch back'))
+add_tags(TAGS, 'Siege-Gang Commander', 'every Jolly copy makes three more Goblins that stay', feeds('threats', eng=1, what='three Goblins every Jolly copy'))
+add_tags(TAGS, 'Knollspine Dragon', 'copy it after combat to refill', feeds('cards', eng=1, what='Jolly copy after combat refills your hand'))
+TAGS['Inferno Titan'] = T('6/6; 3 damage split up on entering and on every attack (every Jolly copy too)', tall(6, 6),
+    answer(6, 'damage', eng=1, cond=0.7, kinds='cp'), feeds('interaction', eng=1, what='3 damage every Jolly copy'))
+TAGS['Zealous Conscripts'] = T('haste; steal and untap any permanent for a turn; a copy can untap Jolly (endless copies with Panharmonicon and a mana rock)',
+    swing('M', 5, what='steals their best permanent for a turn'), finish('Combo Piece', 0, 5, cond=0.5), feeds('threats', eng=1, what='untaps Jolly for another copy'), body(3, 3))
+TAGS['Firbolg Flutist'] = T('steal a creature for a turn with haste and myriad (hits every opponent)', swing('M', 6, what='steals a creature that attacks everyone'),
+    feeds('threats', eng=1, what='steals one every Jolly copy'), body(4, 4))
+TAGS["Emrakul's Hatcher"] = T('three Eldrazi Spawn (one mana each, or chump blockers); every Jolly copy makes three more', ramp(3, 5, kind='T'),
+    feeds('mana', eng=1, what='three more Spawn every Jolly copy'), body(3, 3))
+TAGS['Blasphemous Act'] = T('13 to every creature, often 1-3 mana', answer(4, 'damage', wipe=1))
+TAGS['Glittering Stockpile'] = T('red rock that saves up; cash it in for a big turn', ramp(1, 3, imm=1, nc=1))
+TAGS['Another Round'] = T('blink your whole team, X more times: every enter trigger at once', swing('L', 5, what='every enter trigger at once'),
+    feeds('threats', what='replays every enter trigger'))
+TAGS["Last Light of Durin's Day"] = T('six Mountains later: any Dragon straight into play; or mountaincycling 2', scale(tutor('bf', 't', 2, slow=1), 0.4),
+    select(2, dig=1, label='Mountaincycling (MV:2)'))
+TAGS['Vessel of Volatility'] = T('save up a burst of red mana', ramp(2, 2, kind='T'))
+TAGS['Pumpkin Bombs'] = T('discard two, draw three (feeds Feldon); then an opponent gets it', draw(1, 2))
