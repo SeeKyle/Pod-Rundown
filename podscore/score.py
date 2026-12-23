@@ -103,6 +103,9 @@ def score_deck(key, info):
         c['secret'] = c['name'] in M.get('secret', [])
         bounce = any('bounce land' in e['label'] for e in c['entries'])
         c['is_land'] = c['type'] == 'Land' or bounce
+    # 0.12.940 (Kyle) dual lands that can come in untapped: easy rules bump more than hard ones; chance from the deck's own lands
+    import lands as _lands
+    _lands.apply(cards, BASICS, lambda n: CT_.get(n) or CT_.get(n.split(' // ')[0], ''))
     # 0.12.716 (Kyle) CHEAT BOOST: a cheat used to count only the mana it saves. Now, read off the card's text, it also counts what it
     # really gets you, like Gilgamesh's free Equipment: a card pulled from the LIBRARY (cascade, discover, "reveal/look at the top",
     # hideaway) is a free card (Cards), and a CREATURE it drops into play is a body on the board (Threats, from the average MV it hits).

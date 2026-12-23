@@ -47,7 +47,7 @@ for f in ['counters', 'matters', 'takeaways_eddie', 'takeaways_kenzie', 'takeawa
     shutil.copy(f + '.py', f'{D}/50_Code/')
 for f in os.listdir('decks'):
     if f.endswith('.py'): shutil.copy('decks/' + f, f'{D}/50_Code/decks/')
-for f in ['repair_live.json', 'salt_estimates.json', 'sim_live.json', 'data.json', 'card_text.json', 'inclusion.json', 'pt.json', 'raw_lists.json', 'fetch_order.json', 'all_names.json', 'card_info.txt', 'template.html', 'notes.html', 'pod_outcomes.json', 'sim_engine.js', 'sim_run_all.js', 'piss-boy.jpg', 'treasure.jpg', 'card-back.jpg', 'faces.png', 'battler_data.json', 'crawl_atlas.json', 'crawl_src.js', 'crawl_ui.js', 'crawl.js', 'crawl.png', 'crawl_bg.png', 'crawl_units.png']:
+for f in ['repair_live.json', 'salt_estimates.json', 'lands.py', 'sim_live.json', 'data.json', 'card_text.json', 'inclusion.json', 'pt.json', 'raw_lists.json', 'fetch_order.json', 'all_names.json', 'card_info.txt', 'template.html', 'notes.html', 'pod_outcomes.json', 'sim_engine.js', 'sim_run_all.js', 'piss-boy.jpg', 'treasure.jpg', 'card-back.jpg', 'faces.png', 'battler_data.json', 'crawl_atlas.json', 'crawl_src.js', 'crawl_ui.js', 'crawl.js', 'crawl.png', 'crawl_bg.png', 'crawl_units.png']:
     shutil.copy(f, f'{D}/50_Code/')
 shutil.copytree('assets', f'{D}/50_Code/assets')
 os.makedirs(f'{D}/50_Code/tools', exist_ok=True)   # 0.12.1: Needs Repair tools (picks, EDHREC-backed swap generator) and their data

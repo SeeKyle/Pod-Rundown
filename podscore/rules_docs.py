@@ -105,6 +105,12 @@ TAGGING NOTES
   - kind 'E' = every turn, 'L' = one-off but lasting (a land), 'T' = one-off temporary (Treasure burst, rituals).
   - Cost reducers: ramp(amount, mv, boost=True). A reducer for one card type = scale it.
   - Lands: land(extra colors, deck colors C, entry 'U'/'T'/chance untapped). Snow-Covered basics are basics.
+  - 0.12.940 Untapped lands (Kyle), in lands.py: any land that adds 2+ colors and can come in untapped gets a small bump, read from its own text.
+      Easy +0.15: always untapped, just pay life (shock lands), or 'two or more opponents'.
+      Medium +0.11: needs a basic land type out or in hand, third land or later, Fabled Passage, Verges.
+      Hard +0.07: needs two basics out, only your first three lands or turns, needs another card (Gates with Gond Gate), or a player at 13 or less life.
+      Always tapped: no bump. The chance to be untapped is worked out from the deck's own lands over turns 1-8, so the 'entry' number
+      in the deck file only matters for lands whose rule isn't in that list.
   - Cheat on a COMMANDER moves to Consistency (see 04). odds=0.5 when an opponent picks.
   - 0.12.716 Cheat boost (read off the card text): a card pulled from the LIBRARY (cascade, discover, reveal/look at the top, hideaway)
     also adds Cards +0.4 (a free card); a CREATURE it drops into play adds Threats +0.12 x its average MV (max 1.25; half for cascade/discover

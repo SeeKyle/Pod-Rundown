@@ -70,7 +70,7 @@ TAGS = {
  "Heartwood Storyteller": T('noncreature spells let their opponents draw', draw(1, 3, eng=1, restr=1, sym=1)),
  "Somberwald Sage": T('three mana for creatures', ramp(3, 3, nc=0, color=2)),
  "Scion of Calamity": T('5/5 myriad; hits destroy an artifact or enchantment', tall(5, 5), answer(5, 'destroy', hits='2', eng=1, cond=0.6, kinds='ae')),
- "Temple of Epiphany": T('tapped U/R scry land', land(1, C, 'T'), select(0, scry=1, onland=1)),
+ "Steam Vents": T('U/R shock land', land(1, C, life=1, typed=1)),
  "Professor Hulk": T('6/6 trample; hits draw that many', tall(6, 6), evasive(6, 'trample'), draw(3, 6, eng=1, restr=1)),
  "Steel Hellkite": T('5/5 flier; X: destroy MV X permanents of a player it hit', tall(5, 6), evasive(5, 'fly'), answer(6, 'destroy', hits='any', eng=1, cond=0.5, kinds='aep')),
  "Warren Instigator": T('double strike; damage puts a Goblin into play', body(1, 1)),

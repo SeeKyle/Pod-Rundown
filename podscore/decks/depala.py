@@ -24,7 +24,7 @@ TAGS = {
  "Dáin's Company": T('ETB: dig 4 for a Dwarf or Equipment; lifelink', select(2, dig=4), survive(2, life=1, eng=1)),
  'Dragon Throne of Tarkir': T('equipped creature: 2, tap: team +X/+X and trample', board(4, 8, 4, cond=0.7)),
  'Dwalin, Weaponmaster': T('first strike; hone counters on every Equipment', board(1, 6, 2)),
- 'Dwarven Mauler': T('equip costs 2 less on it', body(2, 1)),
+ "U.S.S. Enterprise-D, Galaxy-Class": T('station: tapping Dwarves charges it (Depala digs, Magda makes Treasure); a playable card off the top each turn; 4/5 flier at 7', draw(1, 3, eng=1, src='S', restr=1), tall(4, 3, cond=0.6), evasive(4, 'fly')),
  'Dwarven Recruiter': T('stack every Dwarf on top', tutor('top', 't', 3, count=3)),
  'Fearless Skald': T('backup double strike', board(3, 2, 5, oneoff=1), body(3, 2)),
  'Fire Diamond': T('tapped R rock', ramp(1, 2, nc=1)),

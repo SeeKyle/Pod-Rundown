@@ -110,8 +110,8 @@ RULES = {
    T=('wheels and discard punishers: everyone dumping and drawing hands while you burn them',
       R(r'discards? (your|their|all|his) hand|draws? seven|discard a card|whenever (an opponent|a player) draws|discards a card|draws? (an additional|two|a) card|each player'))),
  'depala': dict(
-   C=('a Dwarf Depala pumps, a Vehicle she crews (her tap digs for more), or a payoff for crewing',
-      ANY(TY(r'Dwarf|Vehicle'), R(r'\bcrew|becomes tapped'))),
+   C=('a Dwarf Depala pumps, a Vehicle or Spacecraft she taps for (her tap digs for more), or a payoff for crewing',
+      ANY(TY(r'Dwarf|Vehicle|Spacecraft'), R(r'\bcrew|becomes tapped'))),
    T=('equipment and vehicle payoffs: suiting up, free equips, artifacts entering',
       ANY(TY(r'Equipment'), R(r'Equipment|equipped|artifact (entered|enters)|Vehicles? you control|Storied')))),
  'mothman': dict(

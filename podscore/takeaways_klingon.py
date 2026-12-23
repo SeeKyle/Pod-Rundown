@@ -22,7 +22,7 @@ T['klingon'] = dict(
        "Sacrifice the mobilize and Siegebreaker tokens to Kor or Greven before they leave at end of turn.",
        "Name Warrior on Path of Ancestry, Unclaimed Territory and Herald's Horn.",
        "Crippling Fear: name Warrior. Most of your board lives and theirs doesn't."],
- land="38 lands, 77% usually enter untapped. 53% of games reach five lands by turn six, helped by nine rocks. Unclaimed Territory (name Warrior) took a Swamp's spot. Blood Crypt, Marsh Flats and Bloodstained Mire came in from Thunder's Decree for Temple of Malice, Terramorphic Expanse and Evolving Wilds. The fetches find the typed duals (Canyon Slough, Glittering Massif, Umbral Expanse, Eclipsed Steppe, Blood Crypt, Smoldering Marsh).",
+ land="38 lands, 76% usually enter untapped. 53% of games reach five lands by turn six, helped by nine rocks. Unclaimed Territory (name Warrior) took a Swamp's spot. Blood Crypt, Marsh Flats and Bloodstained Mire came in from Thunder's Decree for Temple of Malice, Terramorphic Expanse and Evolving Wilds. The fetches find the typed duals (Canyon Slough, Glittering Massif, Umbral Expanse, Eclipsed Steppe, Blood Crypt, Smoldering Marsh).",
  removal_text="13 answers: Path to Exile, Vindicate, Valorous Stance, Return to Dust, Rite of Oblivion, Sins of the Father, Chancellor Gorkon, Ruinous Ultimatum (a one-sided wipe), Crippling Fear, Primaris Eliminator, Phlage, Merciless Executioner and Fleshbag Marauder. Good for the pod; the edicts cost you a token, not a real creature.",
  hh=_hh(("Within Range", "Every attacker is a point of life, even the ones that get blocked."),
         ("Fire Lord Zuko", "Every spell or land you play off Worf puts a counter on your whole team."),
