@@ -19572,5 +19572,503 @@
 "read": "good",
 "blend": 0.51
 }
+},
+"Ghost-Spider": {
+"Abrade": {
+"value": 0.57,
+"our_rank": 60,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.26
+},
+"Aerial Extortionist": {
+"value": 3.23,
+"our_rank": 10,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.53
+},
+"Agent Bishop, Man in Black": {
+"value": 0.67,
+"our_rank": 58,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.27
+},
+"Agent Phil Coulson": {
+"value": 1.09,
+"our_rank": 51,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.31
+},
+"Aminatou's Augury": {
+"value": 2.31,
+"our_rank": 15,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.5
+},
+"Ara\u00f1a, Heart of the Spider": {
+"value": 1.68,
+"our_rank": 32,
+"of": 62,
+"inclusion": 1.7,
+"read": "good",
+"blend": 0.64
+},
+"Arcane Signet": {
+"value": 1.75,
+"our_rank": 29,
+"of": 62,
+"inclusion": 71.7,
+"read": "good",
+"blend": 0.76
+},
+"Avatar's Wrath": {
+"value": 1.07,
+"our_rank": 52,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.3
+},
+"Bilbo, Thief in the Night": {
+"value": 2.92,
+"our_rank": 11,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.52
+},
+"Boros Signet": {
+"value": 1.25,
+"our_rank": 45,
+"of": 62,
+"inclusion": 17.4,
+"read": "good",
+"blend": 0.65
+},
+"Commander Liara Portyr": {
+"value": 4.23,
+"our_rank": 3,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.57
+},
+"Commune with Lava": {
+"value": 1.59,
+"our_rank": 37,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.38
+},
+"Concerted Effort": {
+"value": 1.15,
+"our_rank": 49,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.32
+},
+"Creative Technique": {
+"value": 1.05,
+"our_rank": 53,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.3
+},
+"Cyclonic Rift": {
+"value": 0.86,
+"our_rank": 54,
+"of": 62,
+"inclusion": 19.96,
+"read": "good",
+"blend": 0.62
+},
+"Daredevil, Man Without Fear": {
+"value": 1.6,
+"our_rank": 36,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.39
+},
+"Delayed Blast Fireball": {
+"value": 2.46,
+"our_rank": 12,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.52
+},
+"Embrace the Unknown": {
+"value": 1.93,
+"our_rank": 23,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.46
+},
+"Ensnared by the Mara": {
+"value": 2.38,
+"our_rank": 13,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.51
+},
+"Etali, Primal Storm": {
+"value": 3.94,
+"our_rank": 4,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.56
+},
+"Extraordinary Journey": {
+"value": 2.23,
+"our_rank": 18,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.49
+},
+"Firemind Vessel": {
+"value": 1.5,
+"our_rank": 39,
+"of": 62,
+"inclusion": 0.37,
+"read": "good",
+"blend": 0.47
+},
+"Forensic Researcher": {
+"value": 0.81,
+"our_rank": 55,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.29
+},
+"Fortune Teller's Talent": {
+"value": 4.24,
+"our_rank": 2,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.57
+},
+"Ghirapur Orrery": {
+"value": 3.77,
+"our_rank": 6,
+"of": 62,
+"inclusion": 0.006,
+"read": "good",
+"blend": 0.56
+},
+"Gleaming Splendor": {
+"value": 2.15,
+"our_rank": 20,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.48
+},
+"Hex Magic": {
+"value": 1.93,
+"our_rank": 24,
+"of": 62,
+"inclusion": 1.68,
+"read": "good",
+"blend": 0.69
+},
+"Ignite the Future": {
+"value": 1.89,
+"our_rank": 26,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.44
+},
+"Inspired Tinkering": {
+"value": 1.72,
+"our_rank": 31,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.42
+},
+"Inspiring Refrain": {
+"value": 2.28,
+"our_rank": 16,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.5
+},
+"Interdimensional Web Watch": {
+"value": 3.29,
+"our_rank": 9,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.53
+},
+"Invisible Woman, Sue Storm": {
+"value": 1.1,
+"our_rank": 50,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.31
+},
+"Izzet Signet": {
+"value": 1.25,
+"our_rank": 46,
+"of": 62,
+"inclusion": 21.9,
+"read": "good",
+"blend": 0.66
+},
+"Jessica Jones, Private Eye": {
+"value": 1.75,
+"our_rank": 30,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.42
+},
+"Kami of Celebration": {
+"value": 1.93,
+"our_rank": 25,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.45
+},
+"Light Up the Stage": {
+"value": 1.41,
+"our_rank": 41,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.36
+},
+"Mana Flare": {
+"value": 1.5,
+"our_rank": 40,
+"of": 62,
+"inclusion": 0.97,
+"read": "good",
+"blend": 0.55
+},
+"Matt Murdock, Justice Seeker": {
+"value": 0.8,
+"our_rank": 56,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.28
+},
+"Mind Stone": {
+"value": 1.36,
+"our_rank": 43,
+"of": 62,
+"inclusion": 13.5,
+"read": "good",
+"blend": 0.67
+},
+"Mind's Desire": {
+"value": 1.84,
+"our_rank": 28,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.43
+},
+"Mind's Dilation": {
+"value": 1.88,
+"our_rank": 27,
+"of": 62,
+"inclusion": 1.2,
+"read": "good",
+"blend": 0.64
+},
+"Nalfeshnee": {
+"value": 2.34,
+"our_rank": 14,
+"of": 62,
+"inclusion": 1.17,
+"read": "good",
+"blend": 0.71
+},
+"Odric, Lunarch Marshal": {
+"value": 1.55,
+"our_rank": 38,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.38
+},
+"Passionate Archaeologist": {
+"value": 1.64,
+"our_rank": 34,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.4
+},
+"Plargg and Nassari": {
+"value": 3.65,
+"our_rank": 7,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.55
+},
+"Quintorius Kand": {
+"value": 5.03,
+"our_rank": 1,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.58
+},
+"Reckless Impulse": {
+"value": 1.41,
+"our_rank": 42,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.36
+},
+"Requisition Raid": {
+"value": 1.22,
+"our_rank": 48,
+"of": 62,
+"inclusion": 2.76,
+"read": "good",
+"blend": 0.59
+},
+"Settle the Wreckage": {
+"value": 0.58,
+"our_rank": 59,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.27
+},
+"Silver Sable, Mercenary Leader": {
+"value": 0.47,
+"our_rank": 62,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.25
+},
+"Sol Ring": {
+"value": 2.0,
+"our_rank": 21,
+"of": 62,
+"inclusion": 83.28,
+"read": "good",
+"blend": 0.8
+},
+"SP//dr, Piloted by Peni": {
+"value": 1.64,
+"our_rank": 35,
+"of": 62,
+"inclusion": 1.4,
+"read": "good",
+"blend": 0.61
+},
+"Spider-Man 2099": {
+"value": 2.18,
+"our_rank": 19,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.48
+},
+"Spider-Verse": {
+"value": 2.24,
+"our_rank": 17,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.49
+},
+"Stalwart Pathlighter": {
+"value": 0.56,
+"our_rank": 61,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.26
+},
+"Sword of Forge and Frontier": {
+"value": 3.34,
+"our_rank": 8,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.54
+},
+"The Lord of the Eagles": {
+"value": 1.97,
+"our_rank": 22,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.47
+},
+"Troop of Ponies": {
+"value": 0.69,
+"our_rank": 57,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.28
+},
+"Urabrask, Heretic Praetor": {
+"value": 1.67,
+"our_rank": 33,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.41
+},
+"Vega, the Watcher": {
+"value": 3.78,
+"our_rank": 5,
+"of": 62,
+"inclusion": null,
+"read": "good",
+"blend": 0.56
+},
+"Volcanic Torrent": {
+"value": 1.33,
+"our_rank": 44,
+"of": 62,
+"inclusion": 0.8,
+"read": "good",
+"blend": 0.51
+},
+"Worn Powerstone": {
+"value": 1.25,
+"our_rank": 47,
+"of": 62,
+"inclusion": 2.3,
+"read": "good",
+"blend": 0.59
+}
 }
 }

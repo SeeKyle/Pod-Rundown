@@ -3142,3 +3142,7 @@ REPAIR.update(_RBR)
 # 0.12.933: Kyle's The Old Guard
 from repair_oldschool import REPAIR_OS as _ROS
 REPAIR.update(_ROS)
+
+# 0.12.946: Kyle's Ghost-Spider
+from repair_ghost import REPAIR_GH as _RGH
+REPAIR.update(_RGH)

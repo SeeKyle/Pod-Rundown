@@ -637,3 +637,5 @@ TEXTS.update(_BR)
 # 0.12.933: Kyle's The Old Guard
 from takeaways_oldschool import T as _OS
 TEXTS.update(_OS)
+from takeaways_ghost import T as _GH
+TEXTS.update(_GH)

@@ -1,7 +1,7 @@
 from formulas import *
 C = 3
 META = {'file': 'Ghost_Spider', 'deck': 'Ghost-Spider', 'icon': '🕸️', 'owner': 'Kyle', 'colors': 3, 'cmdr': ['Gwen Stacy // Ghost-Spider'], 'secret': [], 'archetype': 'Play From Exile', 'board': 6, 'creatures': 6, 'cmd_engine': {'Gwen Stacy // Ghost-Spider': ['draw']}}
-# 0.12.945 (Kyle): Jeskai "play it from exile" with a Hero / +1/+1 counter side. NOT on the site yet (waiting for his name and emoji).
+# 0.12.945 (Kyle): Jeskai "play it from exile" with a Hero / +1/+1 counter side. On the site since 0.12.946; name and emoji are placeholders Kyle can change.
 # "You may play it this turn" uses the draw formula's play-it-now-or-lose-it penalty (thisturn=1); "until your next turn" has no penalty.
 # Payoffs are sized for about 1.5 cards played from exile a turn (4 or 5 over a trip around the table with the free-cast cards).
 def exile(n, mv, **k): return draw(n, mv, src='S', **k)
