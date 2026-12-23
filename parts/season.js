@@ -121,6 +121,11 @@ function essentials(k,H){const PS=T7_PRESET[k]||[],tr=(H&&H.tree)||{};let P=PS[(
   return new Set(P?P.f.filter(id=>!/^U/.test(id)).slice(0,6):[]);}
 function hiddenLvl(k,H){if(!H)return 0;const D=TREE7[k],lv=5*(H.lvl||1),tr=H.tree||{};if(!D)return lv;const E=essentials(k,H),ult=H.ab6&&H.ab6[35],U=new Set(((ult&&D.ups&&D.ups[ult])||[]).map(u=>u[0]));let s=0;
   for(const [id,p] of Object.entries(tr))if(p>0)s+=p*(5+(E.has(id)||U.has(id)?3:0));return lv+s;}
-function heroPower(slot,k){const H=slot&&slot.heroes&&slot.heroes[k];if(!H)return 0;const E=(slot.gear&&slot.gear.eq&&slot.gear.eq[k])||{};let g=0;for(const [sl] of gearSlotsOf(k))if(E[sl])g+=itemLvl(E[sl])*(sl[0]==='P'?.5:1);const SN=seaSet(slot,k);if(SN)for(const n of Object.values(SN))g+=[0,0,20,40,70][Math.min(4,n)];return Math.round(hiddenLvl(k,H)+g*POW.gear);}
+function heroPower(slot,k){const H=slot&&slot.heroes&&slot.heroes[k];if(!H)return 0;const E=(slot.gear&&slot.gear.eq&&slot.gear.eq[k])||{};let g=0;for(const [sl] of gearSlotsOf(k))if(E[sl])g+=itemLvl(E[sl])*(sl[0]==='P'?.5:1);const SN=seaSet(slot,k);if(SN)for(const n of Object.values(SN))g+=[0,0,20,40,70][Math.min(4,n)];return Math.max(0,Math.round(hiddenLvl(k,H)+g*POW.gear)+luckyPower(k,H));}
+/* 0.12.925 (Kyle) LUCKY DICE COUNT TOO: every stat roll he's holding is worth Power by its color (a Dark Orange roll, like +22% dodge, is worth about as much as a top item),
+   and rolled attack dice are worth 40 Power for every +100% average damage over his normal dice. Bad rolls take a little away. */
+const LKPOW=[-4,2,4,7,10,15,21,28,40,60];
+function luckyPower(k,H){if(!H)return 0;lkMigrate(H);let p=0;for(const [x,v] of Object.entries(H.ls||{}))if(LK_STAT[x]&&v&&LKPOW[v.t]!=null)p+=LKPOW[v.t];
+  if(H.ld){const C=talChar(k,Object.assign({},H,{ld:null}))||CHAR[k]||{},av=(n,d,q)=>n*(d+1)/2+q;for(const w of ['melee','ranged']){const L=H.ld[w],A=C[w];if(!L||!A||!A.dice)continue;const b=av(A.dice[0],A.dice[1],A.flat||0),c=av(L.n||A.dice[0],L.d||A.dice[1],L.f!=null?L.f:A.flat||0);p+=Math.max(-10,Math.min(80,40*(c/Math.max(1,b)-1)));}}return Math.round(p);}
 const POW={gear:.75};   /* 0.12.920: a well-talented mid-game hero (about level 14-17) in Uncommon/Rare gear lands at 300-375 (Kyle) */
 function teamPower(slot,team){return (team||[]).reduce((a,k)=>a+heroPower(slot,k),0);}

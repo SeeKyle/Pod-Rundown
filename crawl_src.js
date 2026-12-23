@@ -1302,7 +1302,7 @@ function rollAirAim(acc,rng,centre){let r=rng()*100;for(const [p,lo,hi] of airBa
 // hitboxes, ruler units: w = width, h = height above the feet
 const HITBOX={bat:{w:24,h:11},zombie:{w:16,h:46},werewolf:{w:24,h:29},bloater:{w:40,h:68},worm:{w:14,h:5}};   /* 0.12.413 (Kyle): werewolf 20% smaller, bats ~18% smaller */   // werewolf h is before his 0.77 draw scale (~28 tall walking)
 // 0.11: heroes have bodies too. Every non-boss unit has a hitbox about its own size (ruler units). Per-hero overrides go in HERO_HB.
-const HERO_HITBOX={w:20,h:46},HERO_HB={pirate:{w:20,h:48},bub:{w:21,h:50},broodbot:{w:24,h:44},cheez:{w:18,h:46},edward:{w:18,h:46},knight:{w:22,h:46},soldier:{w:18,h:46},shoshi:{w:18,h:44},teeg:{w:24,h:46},eng:{w:20,h:46},jp:{w:20,h:46},dog:{w:16,h:22},cultist:{w:14,h:36},robot:{w:23,h:52},lumberjack:{w:20,h:46},druid:{w:18,h:46},archer:{w:20,h:46},painter:{w:18,h:42},gambler:{w:20,h:46},falconer:{w:20,h:46},flannel:{w:20,h:46},alchemist:{w:18,h:46},flannel_pal:{w:18,h:42}};   // Flannel_Man: full-detail art drawn at normal humanoid size
+const HERO_HITBOX={w:20,h:46},HERO_HB={pirate:{w:20,h:46},bub:{w:21,h:50},broodbot:{w:24,h:44},cheez:{w:18,h:46},edward:{w:18,h:46},knight:{w:22,h:46},soldier:{w:18,h:46},shoshi:{w:18,h:44},teeg:{w:24,h:46},eng:{w:20,h:46},jp:{w:20,h:46},dog:{w:16,h:22},cultist:{w:14,h:36},robot:{w:23,h:52},lumberjack:{w:20,h:46},druid:{w:18,h:46},archer:{w:20,h:46},painter:{w:18,h:42},gambler:{w:20,h:46},falconer:{w:20,h:46},flannel:{w:20,h:46},alchemist:{w:18,h:46},flannel_pal:{w:18,h:42}};   // Flannel_Man: full-detail art drawn at normal humanoid size
 function hbOf(u){return u&&u.key?(HERO_HB[u.key]||HERO_HITBOX):(u&&HITBOX[u.type])||{w:16,h:44};}
 function depthHalf(hb){return Math.max(1.5,hb.w*.12);}   // how much lane depth (px, top view) a body fills either side of its feet
 // ---- 0.11 Aiming reticle (Kyle): when a ranged unit picks a target, a 'shoot box' is laid over the target where it stands.
@@ -2579,6 +2579,7 @@ const Brain={
     if(hasIP(h,'herbalist')&&h.herbs>0){const H=g.alive().filter(o=>o!==h&&!o.pet&&fleshy(o)&&o.hp/o.max<.9-.3*trait(h,'energy')&&!(o.herbT>0)).sort((p,q)=>p.hp/p.max-q.hp/q.max)[0];
       if(H){if(!h.herbDecide||h.herbDecide.H!==H||g.t>h.herbDecide.until){const danger=bb.E.filter(e=>Math.abs(e.x-g.heroX(H))<35).length;let w=.5+.35*(1-selfish)+.2*A;if(danger)w*=.4+.8*aggr;h.herbDecide={H,until:g.t+1.5+Math.random(),go:Math.random()<Math.min(.95,w)};}
         if(h.herbDecide.go){const runMul=.45+1.4*pace;return {xoff:0,intent:'herb',runMul,goTo:H,reviveLane:H.laneI};}}}
+    if(g.M){const rc=Brain.rivalCare(g,h);if(rc){h.leashOn=false;return rc;}}
     /* 0.12.918 (Kyle) PvP: IF my flag is a walk away AND nothing is on me THEN head there (Fast and Furious heroes run) */
     if(g.M&&g.M.spots&&!h.pet){const o=g.goal(h);if(o&&o.exact){const stay=h.goods?aggr<.8||!near:!near||trait(h,'plan')<.35;   /* Supply Run: a carrier keeps walking (only the reckless stop to fight); On Track heroes keep looting under fire */
         if(stay){h.leashOn=false;return {xoff:0,intent:h.goods?'haul':'loot',runMul:1.2+.8*pace,goTo:{spot:1,x:o.x},reviveLane:o.k==='spot'?0:h.laneI};}}}
@@ -2797,7 +2798,14 @@ const Comms={
   foe(e){if(!e)return 'that one';if(e.boss)return 'the boss';const L=FOE_NICK[e.type];return L?L[Math.floor(Math.random()*L.length)]:'that one';},
   fill(s,ctx){return s.replace('{foe}',this.foe(ctx.tgt)).replace('{ally}',ctx.ally?this.name(ctx.ally):'you').replace('{lane}',ctx.lane!=null?LANE_NAME[Math.min(4,ctx.lane)]||'that lane':'that lane');},
   pick(a){return a[Math.floor(Math.random()*a.length)];},
-  bubble(g,u,s,keep){if(!keep&&Math.random()<.22)return;if(u&&u.key&&Math.random()<.25)return;   /* 0.12.225 (Kyle): 25% less chatter overall */if(u&&u.key&&CHAR[u.key]&&Math.random()<.05+.35*trait(u,'talk'))return;   /* 0.12.201 (Kyle): Chatty 10 talks 40% less than before, scaling down to 5% less at 0 */if(u&&u.key==='dog')s=Comms.pick(['Woof!','Grrr!','Bark bark!','Arf!','*growls*','*snarls*']);   /* 0.12.38 (Kyle): about 22% less chatter on screen */if(u&&u.key==='robot')s=robotize(s);const U=uncut(g);if(u&&u.key==='jp')s=U?jpify(s):pgJp(s);else if(u&&u.key==='flannel_pal')s=U?saltify(s,.25):pgSalt(s,.25);else if(u&&u.key&&u.key!=='robot'&&u.key!=='dog')s=U?saltify(s,.08):pgSalt(s,.08);if(!U)s=bleep(s);s=s.charAt(0).toUpperCase()+s.slice(1);(g.calls=g.calls||[]).push({u,s,c:CALL_COLOR[u.key]||'#e8e8e8',t:0,life:1.6+Math.min(1.4,s.length*.045)});
+  /* 0.12.925 (Kyle) MUCH LESS CHATTER: one shout about every 10 seconds for the whole fight (both teams share it in PvP), and only from the most aware and chatty heroes.
+     A shout can get one or two quick answers from others. Orders still go out and get followed, just without a speech bubble. */
+  quiet(g,u,keep){if(!g||g.demo)return false;if(!u||!CHAR[u.key]||u.pet||u.dog)return true;const S=g.M||(g.shoutS=g.shoutS||{}),t=g.M?g.M.t:g.t;
+    if(S.shBy&&S.shBy!==u&&t<S.shT+2.6&&S.shN<S.shMax){if(!g._reply&&S.shSide===g)return true;S.shN++;return false;}
+    if(t<(S.shNext==null?3:S.shNext)||(g._reply&&!keep))return true;
+    const sc=h=>.55*trait(h,'talk')+.45*trait(h,'aware'),top=Math.max(...g.alive().filter(h=>!h.pet&&!h.dog&&CHAR[h.key]).map(sc),0);if(sc(u)<top-.06)return true;
+    S.shBy=u;S.shSide=g;S.shT=t;S.shN=0;S.shMax=Math.random()<.4?2:1;S.shNext=t+10+Math.random()*3;return false;},
+  bubble(g,u,s,keep){if(Comms.quiet(g,u,keep))return;/* 0.12.925 */if(!keep&&!CHAR[(u||{}).key])return;if(u&&u.key==='dog')s=Comms.pick(['Woof!','Grrr!','Bark bark!','Arf!','*growls*','*snarls*']);   /* 0.12.38 (Kyle): about 22% less chatter on screen */if(u&&u.key==='robot')s=robotize(s);const U=uncut(g);if(u&&u.key==='jp')s=U?jpify(s):pgJp(s);else if(u&&u.key==='flannel_pal')s=U?saltify(s,.25):pgSalt(s,.25);else if(u&&u.key&&u.key!=='robot'&&u.key!=='dog')s=U?saltify(s,.08):pgSalt(s,.08);if(!U)s=bleep(s);s=s.charAt(0).toUpperCase()+s.slice(1);(g.calls=g.calls||[]).push({u,s,c:CALL_COLOR[u.key]||'#e8e8e8',t:0,life:1.6+Math.min(1.4,s.length*.045)});
     if(g.calls.length>8)g.calls.shift();},
   // IF a unit decides to speak (Quiet<->Chatty, a personal cooldown, and the team not having just said the same thing) THEN shout it
   say(g,u,type,ctx,force){if(!u||!u.alive||g.demo)return false;const C=CALLS[type];if(!C)return false;ctx=ctx||{};
@@ -2813,16 +2821,16 @@ const Comms={
       const L=trait(o,'listen');const p=(.02+.96*Math.pow(L,1.15))*rel;
       if(Math.random()<p){o.order={type,from:u,tgt:ctx.tgt||null,ally:ctx.ally||null,lane:ctx.lane,x:ctx.x,until:g.t+C.dur*(.5+L),w:L};
         o.thinkT=Math.min(o.thinkT==null?0:o.thinkT,.08+.25*(1-trait(o,'pace')));   // drop what they're doing and rethink right away
-        if(C.ack&&Math.random()<.15+.6*trait(o,'talk'))setTimeoutSafe(g,.35+Math.random()*.5,()=>{if(o.alive)this.bubble(g,o,this.fill(this.pick(C.ack),{tgt:ctx.tgt,ally:u,lane:ctx.lane}));});}
-      else if(Math.random()<.05+.35*trait(o,'talk')*(1-L)){const pool=C.no||REFUSE;setTimeoutSafe(g,.4+Math.random()*.5,()=>{if(o.alive)this.bubble(g,o,this.pick(pool));});}}},
+        if(C.ack&&Math.random()<.15+.6*trait(o,'talk'))answerSoon(g,.35+Math.random()*.5,()=>{if(o.alive)this.bubble(g,o,this.fill(this.pick(C.ack),{tgt:ctx.tgt,ally:u,lane:ctx.lane}));});}
+      else if(Math.random()<.05+.35*trait(o,'talk')*(1-L)){const pool=C.no||REFUSE;answerSoon(g,.4+Math.random()*.5,()=>{if(o.alive)this.bubble(g,o,this.pick(pool));});}}},
   /* 0.12.202 (Kyle) JP's hidden passive (not on his sheet, no cooldown shown): IF a teammate sees something important and keeps quiet about it
      AND JP is up THEN sometimes he roasts them for it. They answer back: agree (more likely the more they follow callouts) and for 30s
      they're +1 Chatty and +1 Perception (they call things out more and notice more); or they brush him off and nothing changes. */
   roast(g,u,type){if(!u||u.key==='jp'||!CHAR[u.key]||g.demo)return;const jp=g.alive().find(o=>o.key==='jp');if(!jp||(g.roastT||0)>g.t||Math.random()>.35)return;
     if((u.moods||[]).some(m=>m.name==='roasted'))return;g.roastT=g.t+20;const nm=this.name(u);
     const what={help:'they needed help',heal:'somebody needed healing',danger:'that was coming',down:'someone went DOWN',boss:'the BOSS',flank:'the flank'}[type.replace(/[^a-z]/g,'')]||'that';
-    setTimeoutSafe(g,.5,()=>{if(!jp.alive||!u.alive)return;this.bubble(g,jp,this.pick([nm+'! You saw '+what+' and said NOTHING?','Yo '+nm+', use your mouth words!','Bro. '+nm+'. Speak up next time.',nm+' out here playing the quiet game.','Did '+nm+' forget how to talk? Unreal.']),true);
-      setTimeoutSafe(g,1.1,()=>{if(!u.alive)return;const agree=Math.random()<.35+.45*trait(u,'listen');
+    answerSoon(g,.5,()=>{if(!jp.alive||!u.alive)return;this.bubble(g,jp,this.pick([nm+'! You saw '+what+' and said NOTHING?','Yo '+nm+', use your mouth words!','Bro. '+nm+'. Speak up next time.',nm+' out here playing the quiet game.','Did '+nm+' forget how to talk? Unreal.']),true);
+      answerSoon(g,1.1,()=>{if(!u.alive)return;const agree=Math.random()<.35+.45*trait(u,'listen');
         if(agree){addMood(u,{talk:1,perc:1},30,'roasted');this.bubble(g,u,this.pick(['...Yeah, fair. My bad.','Okay okay, I\'ll call it out.','You\'re right. Eyes up.','Ugh. Fine. Noted.']),true);}
         else this.bubble(g,u,this.pick(['Mind your business, JP.','You didn\'t see it either!','Says the guy who\'s always high.','Nah, I had it handled.']),true);});});},
   /* 0.12.310 (Kyle) Tee_Grizzle's hidden passive: he shouts out his teammates the way the real guy shouts out his crew. IF a teammate gets a kill
@@ -2831,8 +2839,8 @@ const Comms={
     g.hypeT=g.t+8+Math.random()*4;const n=this.name(u);
     const L=big?[n+' took out the big one! THAT\'S my homie!','Ayy '+n+'! Real one! Put that on everything!','Everybody see '+n+'?! Homie a problem!',n+' just ended that! We eatin\'!']
       :[n+'! That\'s my homie right there!','Shout out '+n+', homie don\'t miss!',n+' cold with it!','That\'s '+n+'! Real one!',n+' on go, homie!','My homie '+n+' different!','Yeah '+n+', put \'em down!',n+' been doing this, homie!','Big '+n+', holding it down!',n+', that\'s how we do it!',n+' in the building!','Ain\'t nobody like '+n+'!','Homie '+n+' locked in!','Run it up, '+n+'!'];
-    setTimeoutSafe(g,.35,()=>{if(!T.alive)return;this.bubble(g,T,this.pick(L),true);addMood(u,{nerve:-1},15,'hyped');
-      if(Math.random()<.35)setTimeoutSafe(g,1,()=>{if(u.alive)this.bubble(g,u,this.pick(['Appreciate you, Tee!','Thanks homie!','Ha! Love you, Tee.','You already know!','Tee always got my back.']),true);});});},
+    answerSoon(g,.35,()=>{if(!T.alive)return;this.bubble(g,T,this.pick(L),true);addMood(u,{nerve:-1},15,'hyped');
+      if(Math.random()<.35)answerSoon(g,1,()=>{if(u.alive)this.bubble(g,u,this.pick(['Appreciate you, Tee!','Thanks homie!','Ha! Love you, Tee.','You already know!','Tee always got my back.']),true);});});},
   ord(u,g,types){const o=u.order;if(!o||g.t>o.until)return null;if(o.from&&!o.from.alive&&o.type!=='down')return null;return types.includes(o.type)?o:null;},
   // the scan: each hero looks at the field on its own clock (Chatty units look more often) and checks the IF side of every callout
   step(g,dt){if(!g.calls)g.calls=[];for(const c of g.calls)c.t+=dt;g.calls=g.calls.filter(c=>c.t<c.life&&c.u.alive!==false);
@@ -4615,7 +4623,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(!this.demo&&this.slot)for(const h of al){const H=this.slot.heroes[h.key];for(const id of talPicks(H))if(id.startsWith('ps:')){const P=TAL_PERSONA[id.slice(3)];if(P)addMood(h,P.shift,1e9,'talent');}else if(id.startsWith('cap:')){const [,L,b]=id.split(':');const Cp=HCAP[h.key]&&HCAP[h.key][L]&&HCAP[h.key][L][b];if(Cp&&Cp.shift)addMood(h,Cp.shift,1e9,'capstone');}}   /* 0.12.287 capstones reshape how the AI plays him */   /* 0.12.106 personality talents */   /* 0.12.105 Old Jukebox */
       const sb=!this.demo&&this.run&&upgT(this.run,'mgnest');if(sb){const pool=al.filter(h=>!h.pet).sort(()=>this.rng()-.5);for(const h of pool.slice(0,NEST_T[sb].kits)){h.nestKit=sb;Comms.bubble(this,h,Comms.pick(['Got the nest kit.','I\'ll carry the gun.','MG kit on my back!']));}}}      /* Hearth camp upgrade: everyone starts the stage Cozy */
     for(const t of this.timers||[])t.t-=dt;
-    if(this.timers){const due=this.timers.filter(t=>t.t<=0);this.timers=this.timers.filter(t=>t.t>0);for(const t of due){try{t.fn();}catch(e){if(typeof console!=='undefined')console.error('timer',e);}}}   /* 0.12.804 fix: a timer that errors is dropped instead of re-firing (and erroring) every frame */
+    if(this.timers){const due=this.timers.filter(t=>t.t<=0);this.timers=this.timers.filter(t=>t.t>0);for(const t of due){this._reply=t.rep;try{t.fn();}catch(e){if(typeof console!=='undefined')console.error('timer',e);}this._reply=0;}}   /* 0.12.804 fix: a timer that errors is dropped instead of re-firing (and erroring) every frame */
     // 0.12.2 behavior AI: everyone reads the same snapshot of the battlefield, then each hero thinks on its own clock
     Brain.snapshot(this);for(const h of al)h._gt=this.t;Comms.step(this,dt);
     for(const h of this.mcAl(al)){const _mcS=this.mcIn(h);try{Brain.tick(h,dt);if(Brain.due(this,h,dt)){if(this.M)Brain.pickFlag(this,h);const foes=this.enemies.filter(e=>!e.dead&&e.x<this.W+4&&(!this.pvp||Math.abs(e.x-h.x)<230));
@@ -7150,6 +7158,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
   saveBack(){for(const h of this.heroes){const sv=this.run.heroes[h.key];sv.hpf=h.alive?h.hp/h.max:0;sv.dead=!h.alive;sv.maxHp=Math.round(h.max);sv.spells=h.spells.map(s=>({card:s.card,arch:s.arch,r:s.r,augs:s.augs||[]}));}}
 }
 function setTimeoutSafe(g,t,fn){(g.timers=g.timers||[]).push({t,fn});}
+function answerSoon(g,t,fn){(g.timers=g.timers||[]).push({t,fn,rep:1});}   /* 0.12.925: a spoken answer to somebody's shout */
 const BIGP={};
 // where shots leave each hero (px ahead of the hero's x, px above the ground), matched to the strike frame
 const MUZZLE={pirate:[15,17],broodbot:[11,10],bub:[23,30],seekyle:[16,16],teeg:[16,16],edward:[18,16],knight:[12,16],soldier:[18,16],shoshi:[13,16],eng:[12,14],jp:[13,14],cultist:[10,11],robot:[13,17],lumberjack:[12,15],druid:[14,16],chibi:[10,15],odessa:[11,15],archer:[17,16],painter:[18,14],gambler:[16,14],falconer:[16,16],flannel:[11,14],alchemist:[12,15],flannel_pal:[9,13],vile:[3,30],thing:[14,30],kykar:[15,46],dragons:[18,38],mathas:[17,33],marina:[11,25],thranduil:[12,34],joel:[11,33],robots:[18,33],blood:[13,46],mech:[20,30],weather:[14,47]};
