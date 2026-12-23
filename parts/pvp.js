@@ -10,8 +10,8 @@ const PVP={stunMax:1,stunCd:3,kbCd:2,abFloor:.35,   /* 0.12.919 (Kyle) fairness:
          loot:{n:'Supply Run',icon:'📦',biome:2,win:150,d:'Loot the cars along the street (10 points) or raid the rivals\' crates (25 points) and haul the goods back to your own crates. First team to 150 wins.'}},
   cars:[40,320,448,576,704,832,1112],carPts:10,cratePts:25,lootCd:30,lootT:2,bagT:20,haul:.5,   /* a looted car or crate stack is empty for 30s; carrying goods halves your speed; a downed carrier drops them for 20s and anyone can grab them */
   rank:{1:{lvl:7,stage:3,xp:.03,gear:[[1,.6],[2,.4]],q:[[0,.25],[1,.75]],n:'Rank 1',d:'About level 7. Common and Uncommon gear.'},
-        2:{lvl:15,stage:8,xp:.04,gear:[[1,.35],[2,.53],[3,.12]],q:[[1,.85],[2,.15]],n:'Rank 2',d:'About level 15. Slightly better gear: mostly Uncommon, now and then a Rare.'},
-        3:{lvl:22,stage:13,xp:.05,gear:[[1,.15],[2,.6],[3,.25]],q:[[1,.7],[2,.3]],n:'Rank 3',d:'About level 22. Better again: Uncommon and Rare, some of it Fine.'}},
+        2:{lvl:15,stage:8,xp:.04,gear:[[3,.7],[4,.3]],q:[[1,.85],[2,.15]],n:'Rank 2',d:'About level 15. Rare gear, with some Epic.'},
+        3:{lvl:22,stage:13,xp:.05,gear:[[4,.7],[5,.3]],q:[[1,.7],[2,.3]],n:'Rank 3',d:'About level 22. Epic gear, with some Legendary.'}},
   specials:['fireman','skarcher','screamer','werewolf','bloater','hazmat','tengu','bat']};
 HITBOX.hero={w:20,h:46};
 const PVP_E={scale:1,aimScale:1,hp:100,spd:0,atk:1,reach:12,armorPts:0,kbRes:.4,name:'Rival',xp:0,pts:0,score:0,goldChance:0,itemChance:0,poise:1};

@@ -10,12 +10,22 @@ const SUMV={sumDmg:[5,5,10,10,15,15,20,25],sumSpd:[5,5,5,10,10,10,15,20],sumHp:[
   for(const D of GEAR_DB)if(D.p.some(p=>p.t==='summon')){const M=MIX[D.s][c[D.s]++%MIX[D.s].length],n=D.r<2?1:D.r<5?2:3,st={};if(D.st.armor)st.armor=D.st.armor;for(let i=0;i<n;i++)st[M[i]]=SUMV[M[i]][D.r];D.st=st;D.sumG=1;}}
 Object.assign(POT,{siren:['Drink: for 8s his pets and summons hit {p}% harder and attack half that much faster','drink']});
 Object.assign(Game.prototype,{
-  sumM(h){const S=(h&&h.gs6)||{},s=h&&h.sirU>this.t?h.sirB||0:0;return {dmg:(S.sumDmg||0)/100+s,spd:(S.sumSpd||0)/100+s*.5,hp:(S.sumHp||0)/100,crit:(S.sumCrit||0)/100,dur:(S.sumDur||0)/100};}
+  sumM(h){const S=(h&&h.gs6)||{},s=h&&h.sirU>this.t?h.sirB||0:0;const c=h&&h.setN&&h.setN.sum>=3?.05*Math.min(5,this.setCount(h)):0;return {dmg:(S.sumDmg||0)/100+s+c,spd:(S.sumSpd||0)/100+s*.5+c,hp:(S.sumHp||0)/100,crit:(S.sumCrit||0)/100,dur:(S.sumDur||0)/100};}
   ,hasSum(h){return (this.thralls||[]).some(T=>T.owner===h)||(this.sbots||[]).some(b=>b.src===h&&!b.gone)||(this.tentacles||[]).some(T=>T.src===h&&!T.done)||(this.clones||[]).some(c=>c.owner===h||c.painter===h)||(this.pslimes||[]).some(p=>p.owner===h)||(this.sum7||[]).some(U=>U.h===h)||(this.pets||[]).some(p=>p.owner===h&&p.alive)||!!(h.falc&&h.falc.st!=='dead');}
 });
 /* ---- SEASON 1: Dead Tide. Bought with PvP points; never drops, never sold or scrapped ---- */
 const SEASON={n:1,ilv:55,   /* high purple, low orange (Kyle): exactly the same on all twelve, and they all cost the same */
   name:'Dead Tide',win:{1:10,2:20,3:30},cost:Object.fromEntries(['P','T','A','W'].map(x=>[x,{pts:300,gold:1000,parts:50}])),order:['P','T','A','W'],
+  sets:{   /* 0.12.921 (Kyle) three named sets: bonuses at 2, 3 and 4 pieces */
+    tank:{n:'The Drowned Guard',b:['<b>High_Tide:</b> every 10s a wave bursts out of him: it shoves everything within 120px back and gives him a shield worth 10% of his max life for 5s.',
+      '<b>Barnacles:</b> every melee hit he takes grows a barnacle: 2% less damage taken each, up to 10. The 10th one bursts them all: 3d10 to everything within 150px, and they start growing again.',
+      '<b>Not_Yet_Davy:</b> once a stage, the hit that should drop him drags him under instead. 2s later he erupts from a geyser with half his life, stunning everything within 200px.']},
+    gun:{n:'The Ghost Broadside',b:['<b>Ghost_Gunner:</b> every 8th ranged hit calls a ghostly cannonball down on that target: 2d10 to everything within 60px.',
+      '<b>Blood_in_the_Water:</b> every crit gives him +5% attack speed for 5s, stacking up to 5 times.',
+      '<b>Ghost_Ship:</b> every 25s, with 3 or more enemies around, a ghost ship drifts by in the dark and fires 8 cannonballs into them: 2d12 each.']},
+    sum:{n:'The Sunken Crew',b:['<b>All_Hands:</b> every 15s a drowned deckhand claws up out of the ground and fights for him for 10s, 2d6 a hit.',
+      '<b>Strength_in_Numbers:</b> all of his pets and summons get +5% damage and attack speed for each one he has out, up to +25%.',
+      '<b>Release_the_Kraken:</b> every 25s, with 3 or more enemies around, three huge tentacles burst up under the thickest pack and thrash for 8s.']}},
   path:{tank:{n:'Tank',icon:'🛡️',c:'#5ab4ff',d:'Hold the line'},gun:{n:'Ranged damage',icon:'🎯',c:'#ff8a5a',d:'Shoot and crit'},sum:{n:'Summoner',icon:'🤝',c:'#3af0b0',d:'Let the crew do it'}},items:[]};
 {const L=[   /* every non-potion spends the same budget: about 18 in stats and 30 in chances (measured with ILV_W below) */
   ['tank','P','Blackwater Grog',{hpPct:8},[],{e:'shield',m:'drink',pw:42,cd:16}],
@@ -32,11 +42,41 @@ const SEASON={n:1,ilv:55,   /* high purple, low orange (Kyle): exactly the same 
   ['sum','W','Bell of the Sunken Crew',{sumDmg:15,sumSpd:10},[['summon','chain',19],['summon','thunder',19]]]];
  for(const [path,s,n,st,p,u] of L){const D={id:GEAR_DB.length,n,s,r:5,k:s==='W'?(path==='gun'?'gun':'melee'):s==='A'?'armor':s==='T'?'trinket':'potion',st,p:p.map(q=>({t:q[0],e:q[1],lo:q[2],hi:q[2]})),sea:1,path};if(u)D.u=u;if(path==='sum')D.sumG=1;GEAR_DB.push(D);SEASON.items.push(D.id);}}
 const GEAR_POOL=GEAR_DB.filter(d=>!d.sea);   /* what can drop, be forged, fused or bought */
-function seasonOf(p){if(!p.sea||p.sea.n!==SEASON.n)p.sea={n:SEASON.n,pts:0,total:0,wins:0,own:[]};return p.sea;}
-function seasonHas(slot,id){const G=gearSlot(slot);return G.stash.some(i=>i&&i.g===id)||Object.values(G.eq).some(E=>E&&Object.values(E).some(i=>i&&i.g===id));}
-function seasonBuy(p,slot,id){const D=GEAR_DB[id],S=seasonOf(p);if(!D||!D.sea)return 'none';const G=gearSlot(slot),own=S.own.includes(id);if(seasonHas(slot,id))return 'have';if(G.stash.length>=GEAR_STASH)return 'full';
-  if(!own){const C=SEASON.cost[D.s];if(S.pts<C.pts)return 'pts';if((slot.gold||0)<C.gold)return 'gold';if((slot.parts||0)<C.parts)return 'parts';S.pts-=C.pts;slot.gold-=C.gold;slot.parts-=C.parts;S.own.push(id);}
-  const it=newGear(id,Math.random,1);it.ch=D.p.map(q=>q.hi);G.stash.push(it);return it;}   /* season gear always comes with its best chances */
+function seasonOf(p){if(!p.sea||p.sea.n!==SEASON.n)p.sea={n:SEASON.n,pts:0,total:0,wins:0,own:[]};const S=p.sea;S.cp=S.cp||{};for(const id of S.own)if(!S.cp[id])S.cp[id]=1;return S;}   /* cp = how many copies of each are paid for */
+function seasonHas(slot,id){const G=gearSlot(slot);return G.stash.filter(i=>i&&i.g===id).length+Object.values(G.eq).reduce((a,E)=>a+(E?Object.values(E).filter(i=>i&&i.g===id).length:0),0);}   /* copies on this save */
+function seasonBuy(p,slot,id){const D=GEAR_DB[id],S=seasonOf(p);if(!D||!D.sea)return 'none';const G=gearSlot(slot);if(G.stash.length>=GEAR_STASH)return 'full';
+  if(seasonHas(slot,id)>=(S.cp[id]||0)){const C=SEASON.cost[D.s];if(S.pts<C.pts)return 'pts';if((slot.gold||0)<C.gold)return 'gold';if((slot.parts||0)<C.parts)return 'parts';S.pts-=C.pts;slot.gold-=C.gold;slot.parts-=C.parts;S.cp[id]=(S.cp[id]||0)+1;if(!S.own.includes(id))S.own.push(id);}
+  const it=newGear(id,Math.random,1);it.ch=D.p.map(q=>q.hi);G.stash.push(it);return it;}   /* season gear always comes with its best chances. Every piece can be bought again: 3 potions + the trinket is a full set on the Alchemist, 2 weapons on Flannel_Man */
+function seaSet(slot,k){const E=slot&&slot.gear&&slot.gear.eq&&slot.gear.eq[k];if(!E)return null;const n={tank:0,gun:0,sum:0};let any=0;for(const [sl] of gearSlotsOf(k)){const D=gearDef(E[sl]);if(D&&D.sea){n[D.path]++;any=1;}}return any?n:null;}
+Object.assign(Game.prototype,{
+  setFoes(h,r){const hx=this.heroX(h);return this.enemies.filter(e=>!e.dead&&!e.mcPup&&e.x>-4&&e.x<this.W+4&&Math.abs(e.x-hx)<=r);}
+  ,setDmg(h,n,f){return this.rollDice([n,f])*(h.atk/h.base.atk)*1.5;}
+  ,setShove(e,x,v){if(e.boss||e.dead||e.fly)return;e.kbv=Math.max(e.kbv||0,v*(1-((e.E&&e.E.kbRes)||0)));e.kbDir=e.x>=x?1:-1;}
+  ,setCount(h){return (this.thralls||[]).filter(T=>T.owner===h).length+(this.sbots||[]).filter(b=>b.src===h&&!b.gone).length+(this.tentacles||[]).filter(T=>T.src===h&&!T.done).length+(this.clones||[]).filter(c=>c.owner===h||c.painter===h).length+(this.pslimes||[]).filter(p=>p.owner===h).length+(this.sum7||[]).filter(U=>U.h===h).length+(this.pets||[]).filter(p=>p.owner===h&&p.alive).length+(h.falc&&h.falc.st!=='dead'?1:0);}
+  /* The Drowned Guard: a hit is coming in */
+  ,setTaken(h,amt,from){const N=h.setN;if(h.underT>0)return 0;if(!(amt>0)||!(N.tank>=3))return amt;amt*=1-.02*(h.barn||0);
+    if(from&&from.E&&!from.dead&&!this._inProj&&Math.abs(from.x-this.heroX(h))<45&&!(h.barnT>this.t)){h.barnT=this.t+.35;h.barn=(h.barn||0)+1;if(h.barn>=10){h.barn=0;const hx=this.heroX(h),gy=h.gy||this.G;this.text(hx,gy-58,'BARNACLE BURST!','#3af0d0');this.pfx({s:'wave',x:hx,y:gy,r:50,life:.5,c:'#3af0d0'});this.ev('boom',{});
+          setTimeoutSafe(this,.02,()=>{if(h.alive)for(const e of this.setFoes(h,50))this.hitEnemy(e,this.setDmg(h,3,10),h,{blast:1,_set:1});});}}
+    return amt;}
+  ,setSave(h){if(!(h.setN.tank>=4)||h.setSaved||this.demo||h.pet)return false;h.setSaved=1;h.hp=1;h.alive=true;h.downed=0;h.underT=2;h.stun=0;h.bleeds=[];h.burnT=0;h.poisonT=0;h.stealthT=Math.max(h.stealthT||0,2);const hx=this.heroX(h);this.text(hx,(h.gy||this.G)-58,'DRAGGED UNDER...','#3af0d0');this.pfx({s:'wave',x:hx,y:h.gy||this.G,r:22,life:.6,c:'#1ea89c'});return true;}
+  /* The Ghost Broadside: a hit went out */
+  ,setHit(h,e,dealt,crit,opt){if(opt._set||opt.dot||opt.tick||this._setG)return;const N=h.setN;
+    if(crit&&N.gun>=3){const n=(h.tb||[]).filter(b=>b.bw).length;if(n<5){tbuff(h,{sp:.05},5);h.tb[h.tb.length-1].bw=1;}else{const b=h.tb.filter(b=>b.bw).sort((a,c)=>a.T-c.T)[0];b.T=5;}}
+    if(opt.ranged&&N.gun>=2&&!(opt.fr&&this.rng()>opt.fr)){h.setS=(h.setS||0)+1;if(h.setS>=8){h.setS=0;this.ghostBall(h,e.x,e.gy!=null?e.gy:this.G,2,10,20);}}}
+  ,ghostBall(h,x,gy,n,f,R){this.pfx({s:'proj',p:'tracer',x:x-26,y:gy-120,x0:x-26,y0:gy-120,x1:x,y1:gy-4,arc:0,life:.28,c:'#7dffe8'});
+    setTimeoutSafe(this,.28,()=>{this.fx.push({k:'frag',x,gy,t:0,life:.75,raw:1},{k:'ring',x,y:gy-2,t:0,r:R,c:'#3af0d0'});this.ev('boom',{});for(const e of this.enemies)if(!e.dead&&!e.fly&&Math.hypot(e.x-x,((e.gy!=null?e.gy:this.G)-gy)/.45)<=R)this.hitEnemy(e,this.setDmg(h,n,f),h,{blast:1,_set:1,sure:1});});}
+  ,setStep(dt){if(this.gship){const S=this.gship;S.t+=dt;while(S.n<8&&S.t>1.2+S.n*.35){S.n++;const L=this.enemies.filter(e=>!e.dead&&!e.fly&&e.x>4&&e.x<this.W-4&&(!this.pvp||Math.abs(e.x-S.cx)<230));if(L.length){const e=L[Math.floor(this.rng()*L.length)];this.shake=Math.max(this.shake||0,.12);this.ghostBall(S.h,e.x,e.gy!=null?e.gy:this.G,2,12,18);}}if(S.t>=S.T)this.gship=null;}
+    if(this.exiting||this.demo)return;
+    for(const h of this.heroes){const N=h.setN;if(!N)continue;const hx=this.heroX(h),gy=h.gy||this.G;
+      if(h.underT>0){h.underT-=dt;h.pauseT=Math.max(h.pauseT||0,.1);h.moving=false;h.animM=0;if(h.underT<=0){h.underT=0;h.stealthT=0;this.healHero(h,Math.max(0,h.max*.5-h.hp),false,h);this.text(hx,gy-62,'NOT YET!','#3af0d0');this.shake=Math.max(this.shake||0,.4);this.ev('boom',{big:1});this.fx.push({k:'ring',x:hx,y:gy-4,t:0,r:200/3,c:'#3af0d0'});h.geyT=.7;for(const e of this.setFoes(h,200/3)){if(!e.boss)e.stun=Math.max(e.stun||0,e.bossForm?.6:1.5);this.setShove(e,hx,70);}}continue;}
+      if(h.geyT>0)h.geyT-=dt;if(!h.alive||h.downed||h.mcT>0)continue;const T=h.setT||(h.setT={w:4,s:6,c:2,k:8});for(const k in T)if(T[k]>0)T[k]-=dt;
+      if(N.tank>=2&&T.w<=0&&this.setFoes(h,40).some(e=>!e.fly)){T.w=10;this.text(hx,gy-56,'HIGH TIDE','#3af0d0');this.pfx({s:'wave',x:hx,y:gy,r:40,life:.55,c:'#3af0d0'});this.pfx({s:'wave',x:hx,y:gy,r:26,life:.4,c:'#aef8ea'});this.ev('whoosh',{});h.shield=Math.max(h.shield||0,h.max*.1);h.shieldT=Math.max(h.shieldT||0,5);for(const e of this.setFoes(h,40))this.setShove(e,hx,110);}
+      if(N.gun>=4&&T.s<=0&&!this.gship&&this.setFoes(h,230).length>=3){T.s=25;this.gship={t:0,T:5.5,n:0,h,dir:this.rng()<.5?1:-1,cx:hx};this.text(hx,gy-58,'GHOST SHIP!','#7dffe8');if(this.rng()<.6)Comms.bubble(this,h,Comms.pick(['What is THAT?!','They came when I called.','Everybody get down!','Fire!']),true);}
+      if(N.sum>=2&&T.c<=0&&this.setFoes(h,170).some(e=>!e.fly)){T.c=15;const SM=this.sumM(h),n=(this.sum7||[]).length%3,x=hx+(h.face||1)*(10+n*6);(this.sum7=this.sum7||[]).push({id:'ca_crew',off:(h.face||1)*(10+n*6),dy:(n-1)*4,P:{T:10*(1+SM.dur),every:.8/(1+SM.spd),dice:[2,6],range:150,c:'#3af0d0'},h,atk:h.base&&h.base.atk?h.atk/h.base.atk:1,t:0,sT:.3,icon:'🧟',mel:true,x,gy:gy+(n-1)*4});this.fx.push({k:'poof',x,gy,t:0,c:'#3af0d0'});this.text(x,gy-40,'ALL HANDS!','#3af0d0');}
+      if(N.sum>=4&&T.k<=0){const L=this.setFoes(h,170).filter(e=>!e.fly);if(L.length>=3){T.k=25;let b=L[0],bn=0;for(const e of L){const n=L.filter(o=>Math.abs(o.x-e.x)<30).length;if(n>bn){bn=n;b=e;}}const TN=CHAR.cultist.abilities.find(a=>a.id==='tentacle'),SM=this.sumM(h),A=Object.assign({},TN,{decay:0,life:8,every:1.6,dice:[2,8]});
+          for(let i=0;i<3;i++)(this.tentacles=this.tentacles||[]).push({x:Math.max(8,Math.min(this.W-8,b.x+(i-1)*17)),gy:Math.max(LANES[0],Math.min(LANES[LANES.length-1],(b.gy!=null?b.gy:this.G)+(i%2?-5:5))),t:0,life:8*(1+SM.dur),A,src:h,mul:h.base&&h.base.atk?h.atk/h.base.atk:1,atkT:.5+i*.25,anim:'emerge',aT:0,face:i%2?1:-1,hp:60*(1+SM.hp),max:60*(1+SM.hp),swatT:0,spdM:1+SM.spd,flatS:0,kraken:1});
+          this.text(b.x,(b.gy||this.G)-62,'RELEASE THE KRAKEN!','#3af0d0');this.shake=Math.max(this.shake||0,.35);this.ev('thorns',{});}}}}
+});
 /* ---- ITEM LEVEL: rarity sets the range, how loaded the item is for its rarity places it inside, then quality and how well its chances rolled ---- */
 const ILV_R=[4,12,20,30,42,55,70,85,96],ILV_W={dmgPct:1,hpPct:1,crit:1.3,acc:.7,armor:1.2,dodge:1.5,kbRes:.5,luck:.5,enRegen:8,cdr:1.3,move:.8,xp:.4,sumDmg:.7,sumSpd:.7,sumHp:.3,sumCrit:1,sumDur:.35},ILV_Q=[.85,1,1.08,1.16];
 {const potM={};for(const D of GEAR_DB)if(D.u&&!D.sea)potM[D.u.e]=Math.max(potM[D.u.e]||0,D.u.pw/D.u.cd);
@@ -50,6 +90,6 @@ function essentials(k,H){const PS=T7_PRESET[k]||[],tr=(H&&H.tree)||{};let P=PS[(
   return new Set(P?P.f.filter(id=>!/^U/.test(id)).slice(0,6):[]);}
 function hiddenLvl(k,H){if(!H)return 0;const D=TREE7[k],lv=5*(H.lvl||1),tr=H.tree||{};if(!D)return lv;const E=essentials(k,H),ult=H.ab6&&H.ab6[35],U=new Set(((ult&&D.ups&&D.ups[ult])||[]).map(u=>u[0]));let s=0;
   for(const [id,p] of Object.entries(tr))if(p>0)s+=p*(5+(E.has(id)||U.has(id)?3:0));return lv+s;}
-function heroPower(slot,k){const H=slot&&slot.heroes&&slot.heroes[k];if(!H)return 0;const E=(slot.gear&&slot.gear.eq&&slot.gear.eq[k])||{};let g=0;for(const [sl] of gearSlotsOf(k))if(E[sl])g+=itemLvl(E[sl])*(sl[0]==='P'?.5:1);return Math.round(hiddenLvl(k,H)+g*POW.gear);}
+function heroPower(slot,k){const H=slot&&slot.heroes&&slot.heroes[k];if(!H)return 0;const E=(slot.gear&&slot.gear.eq&&slot.gear.eq[k])||{};let g=0;for(const [sl] of gearSlotsOf(k))if(E[sl])g+=itemLvl(E[sl])*(sl[0]==='P'?.5:1);const SN=seaSet(slot,k);if(SN)for(const n of Object.values(SN))g+=[0,0,20,40,70][Math.min(4,n)];return Math.round(hiddenLvl(k,H)+g*POW.gear);}
 const POW={gear:.75};   /* 0.12.920: a well-talented mid-game hero (about level 14-17) in Uncommon/Rare gear lands at 300-375 (Kyle) */
 function teamPower(slot,team){return (team||[]).reduce((a,k)=>a+heroPower(slot,k),0);}
