@@ -55,6 +55,23 @@ THE 5 KEY CARDS
    Job: puts an artifact straight into play. Added by Kyle, December 23.
 
 
+CARDS UNDER CONSIDERATION
+-------------------------
+- Flamekin Herald  {2}{R}   (added by Kyle, December 23)
+   Creature - Elemental Wizard  3/2
+   Commander spells you cast have cascade.
+   Job: a finder. Cascade skips lands, so with few nonland cards it digs
+   straight to one of the good ones and casts it free. Works again every time
+   the commander is recast. (Tax doesn't change what it can hit.)
+   Notes from Claude:
+   + Needs a commander that costs 4 or more to be able to hit Scute Swarm (3).
+     The fewer cheap cards in the deck, the better the odds.
+   + Could also hit the Axe, Treasure Hunt or Guided Passage. A commander that
+     costs 5 or more could hit Madcap Experiment, so mind that damage.
+   - It's a creature. If it's still in the library, an opponent can pick it over
+     Scute Swarm for Guided Passage.
+
+
 MADCAP EXPERIMENT WARNING
 -------------------------
 It hits you for every card it flips, so few artifacts means big damage.
@@ -111,6 +128,7 @@ BUILD NOTES (Claude's suggestions)
 STILL TO DECIDE
 ---------------
 [ ] Front commander. Must include green, blue and red to run Guided Passage.
+    If Flamekin Herald makes the cut, it should cost 4 or more.
     One that allows extra land drops would fit well.
 [ ] Final nonland count, and how many of those are artifacts (Madcap Experiment).
 [ ] Which tools go in the toolbox, and which can be lands.
