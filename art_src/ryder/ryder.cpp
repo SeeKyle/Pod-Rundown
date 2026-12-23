@@ -1,4 +1,4 @@
-// Admiral_Kelley concept: sculpted with distance fields, lit like a photo, meant to be rendered down to sprites
+// Captain_Ryder, whale hunter: sculpted with distance fields, lit like a photo, meant to be rendered down to sprites
 #include <cmath>
 #include <cstdio>
 #include <vector>
@@ -19,13 +19,15 @@ V along(V p,V a,V b,F&t){V d=nor(b-a);t=dot(p-a,d);return p-a-d*t;}
 enum{SKIN=1,COAT,GOLD,WHITE,PANT,BOOT,HAT,HAIR,WOOD,BRASS,STEEL,EYE,LEATH,ROPE,RED};
 struct H{F d;int m;};static inline void U(H&h,F d,int m){if(d<h.d){h.d=d;h.m=m;}}
 // p in body space: x forward, y up, z toward the camera side
-const V SN(-.02,1.47,.215),EN(-.13,1.19,.30),HN(.17,1.12,.25),SF(.02,1.47,-.215),EF(.24,1.23,-.27),HF(.50,1.21,.03);const V G0(-.10,1.07,.27),G1(.80,1.29,-.10);
-H map(V p){H h={9,0};F bb=len(p-V(.1,1.0,0))-1.35f;if(bb>.4f){h.d=bb;return h;}
+// rig: each arm belongs to one shoulder (N = camera side, F = far side); elbows and knees are solved from where the hands and feet go
+V SN(-.02,1.47,.215),EN,HN,SF(.02,1.47,-.215),EF,HF,G0,G1,A0,A1,KN,AN,KF,AF;F LEAN=0,HIP=0,SWAY=0,LIE=0,FLASH=0;int HARP=0;
+V ik(V a,V&b,F l0,F l1,V bend){V d=b-a;F D=len(d);if(D>(l0+l1)*.995f){b=a+d*((l0+l1)*.995f/D);d=b-a;D=len(d);}F x=(l0*l0-l1*l1+D*D)/(2*D),h=sqrtf(max(0.f,l0*l0-x*x));V u=d*(1/D);V n=nor(bend-u*dot(bend,u));return a+u*x+n*h;}
+H map(V p){H h={9,0};F bb=len(p-V(.1,1.0,0))-1.6f;if(bb>.4f){h.d=bb;return h;}if(LIE!=0){F c=cosf(LIE),s=sinf(LIE);V q=p-V(0,.30f*fabsf(sinf(LIE)),0);p=V(q.x*c-q.y*s,q.x*s+q.y*c,q.z);p.x-=0;}
  // legs
- V hn(.0,.95,.10),kn(.00,.52,.14),an(-.15,.11,.17),hf(.02,.95,-.10),kf(.22,.54,-.13),af(.30,.11,-.15);F w=.006f*sinf(p.y*46+p.x*14)*ss(.95f,.55f,p.y);
+ V hn(.0,.95f+HIP,.10),kn=KN,an=AN,hf(.02,.95f+HIP,-.10),kf=KF,af=AF;F w=.006f*sinf(p.y*46+p.x*14)*ss(.95f,.55f,p.y);
  F l=min(smin(cap(p,hn,kn,.105,.072),cap(p,kn,an,.070,.055),.05f),smin(cap(p,hf,kf,.105,.072),cap(p,kf,af,.070,.055),.05f));U(h,l+w,PANT);
- for(int i=0;i<2;i++){V k=i?kf:kn,a=i?af:an;V top=mixv(k,a,.12f);F b=smin(cap(p,mixv(k,a,.2f),a,.086,.066),cap(p,a+V(0,-.045,0),a+V(.15,-.062,0),.060,.046),.06f);b=smax(b,-(p.y-.003f),.01f);b+=.004f*sinf((p.y+p.x*.4f)*70)*ss(.30f,.12f,p.y);F t;V q=along(p,top,a,t);F cuff=max(fabsf(len(q)-.092f)-.008f,fabsf(t-.03f)-.045f);U(h,b,BOOT);U(h,cuff-.004f,BOOT);}
- // waistcoat body
+ for(int i=0;i<2;i++){V k=i?kf:kn,a=i?af:an;V top=mixv(k,a,.12f);F b=smin(cap(p,mixv(k,a,.2f),a,.086,.066),cap(p,a+V(0,-.045,0),a+V(.15,-.062,0),.060,.046),.06f);b=smax(b,-(p.y-(a.y-.107f)),.01f);b+=.004f*sinf((p.y+p.x*.4f)*70)*ss(.30f,.12f,p.y);F t;V q=along(p,top,a,t);F cuff=max(fabsf(len(q)-.092f)-.008f,fabsf(t-.03f)-.045f);U(h,b,BOOT);U(h,cuff-.004f,BOOT);}
+ {F c=cosf(LEAN),s=sinf(LEAN);V q=p-V(0,.98f+HIP,0);p=V(q.x*c-q.y*s,q.x*s+q.y*c+.98f,q.z);F k=ss(1.08f,.45f,p.y);p.x-=(SWAY-LEAN*.35f)*k;}
  F t=smin(ell(p,V(.0,1.32,0),V(.150,.20,.205)),ell(p,V(.01,1.05,0),V(.135,.18,.165)),.10f);{F a=atan2f(p.z,p.x);F kn=.0045f*sinf(a*52)+.0035f*sinf(p.y*210+sinf(a*26)*2.5f);U(h,(t-kn*.8f)*.85f,WHITE);}
  // coat
  F fold=.010f*sinf(atan2f(p.z,p.x)*13+p.y*3)*ss(1.05f,.6f,p.y)+.006f*(fb(p*9)-.4f);
@@ -57,9 +59,9 @@ H map(V p){H h={9,0};F bb=len(p-V(.1,1.0,0))-1.35f;if(bb>.4f){h.d=bb;return h;}
  {F tt;V q=along(p,G0,G1,tt);V d=nor(G1-G0),up=nor(V(0,1,0)-d*d.y),sd=cr(d,up);F u=dot(q,up),v=dot(q,sd),r=len(q);F B=.024f+.012f*ss(.55f,.80f,tt)+.040f*ss(.78f,.97f,tt);F bar=max(r-B,max(.36f-tt,tt-.965f));bar=max(bar,-max(r-B+.009f,.80f-tt));U(h,bar*.8f,BRASS);for(int k=0;k<4;k++){F at[4]={.38,.56,.72,.955};F rr=.024f+.012f*ss(.55f,.80f,at[k])+.040f*ss(.78f,.97f,at[k]);U(h,len(V(r-rr,tt-at[k],0))-.006f,k==3?GOLD:BRASS);}
   V w(tt,u,v);F st=cap(w,V(.22,-.012,0),V(.62,-.026,0),.030,.021);st=smin(st,cap(w,V(.22,-.014,0),V(.10,-.040,0),.027,.026),.04f);st=smin(st,box(w,V(-.02,-.085,0),V(.075,.062,.022),.018f),.06f);U(h,st+.0008f*sinf(tt*200+u*60),WOOD);U(h,box(w,V(-.098,-.085,0),V(.008,.064,.024),.006f),BRASS);U(h,box(w,V(.30,.006,.030),V(.075,.018,.006),.004f),STEEL);U(h,min(cap(w,V(.262,.015,.036),V(.240,.055,.036),.008,.007),cap(w,V(.240,.055,.036),V(.268,.066,.036),.008,.006)),STEEL);U(h,box(w,V(.335,.040,.034),V(.006,.024,.010),.004f),STEEL);{V g=w-V(.215,-.060,0);U(h,len(V(len(V(g.x*.8f,g.y,0))-.030f,g.z,0))-.005f,BRASS);U(h,cap(w,V(.215,-.045,0),V(.205,-.075,0),.004,.004),STEEL);}}
  // boarding spear across his back, with a coil of rope
- {V a0(-.26,.62,-.42),a1(-.20,2.02,.30);F tt;V q=along(p,a0,a1,tt);F L=len(a1-a0);U(h,cap(p,a0,a1,.0135,.0125),WOOD);V d=nor(a1-a0),n=nor(cr(d,V(1,0,0)));F w1=dot(q,n);V z=q-n*w1;F s1=tt-L;U(h,max(len(q)-.0095f,fabsf(s1-.13f)-.15f)*.8f,STEEL);F hw=.050f*(1-cl((s1-.24f)/.13f));F hh=max(fabsf(w1)+len(z)*2.4f-hw,max(.24f-.55f*fabsf(w1)*1.6f+.0f-s1+.02f*0,s1-.37f));hh=max(hh,-(max(fabsf(fabsf(w1)-.022f)-.007f,s1-.262f)));U(h,hh*.55f,STEEL);U(h,max(len(q)-.021f+.002f*sinf(tt*420),fabsf(s1+.05f)-.060f)*.8f,ROPE);}
+ if(HARP<2){V a0=A0,a1=A1;F tt;V q=along(p,a0,a1,tt);F L=len(a1-a0);U(h,cap(p,a0,a1,.0135,.0125),WOOD);V d=nor(a1-a0),n=nor(cr(d,V(1,0,0)));F w1=dot(q,n);V z=q-n*w1;F s1=tt-L;U(h,max(len(q)-.0095f,fabsf(s1-.13f)-.15f)*.8f,STEEL);F hw=.050f*(1-cl((s1-.24f)/.13f));F hh=max(fabsf(w1)+len(z)*2.4f-hw,max(.24f-.55f*fabsf(w1)*1.6f+.0f-s1+.02f*0,s1-.37f));hh=max(hh,-(max(fabsf(fabsf(w1)-.022f)-.007f,s1-.262f)));U(h,hh*.55f,STEEL);U(h,max(len(q)-.021f+.002f*sinf(tt*420),fabsf(s1+.05f)-.060f)*.8f,ROPE);}
  {
-  V c=p-V(-.20,1.02,.235);for(int k=0;k<4;k++){V e=c-V(0,-.008f*k,.010f*k);F rr=len(V(e.x,e.y*.75f,0))-.085f+.005f*k;U(h,(len(V(rr,e.z,0))-.0115f+.002f*sinf(atan2f(e.y,e.x)*40+k))*.8f,ROPE);}}
+   V c=p-V(-.20,1.02,.235);for(int k=0;k<4;k++){V e=c-V(0,-.008f*k,.010f*k);F rr=len(V(e.x,e.y*.75f,0))-.085f+.005f*k;U(h,(len(V(rr,e.z,0))-.0115f+.002f*sinf(atan2f(e.y,e.x)*40+k))*.8f,ROPE);}}
  // cutlass at the hip
  {U(h,cap(p,V(.02,.95,.215),V(-.36,.52,.30),.018,.014),LEATH);U(h,cap(p,V(.05,.985,.21),V(.11,1.05,.20),.012,.012),WOOD);V g=p-V(.085,1.02,.205);U(h,len(V(len(V(g.x*.9f,g.y,0))-.050f,g.z,0))-.006f,GOLD);}
  return h;}
@@ -80,7 +82,11 @@ M mat(int m,V p){F n=fb(p*22),g=fb(p*7+V(3,1,2)),f=ns(p*230);M o={V(.5,.5,.5),.7
 V shade(V p,V n,V v,int m){M o=mat(m,p);V L[3]={nor(V(.55,.72,.62)),nor(V(-.85,.42,.05)),nor(V(-.1,.15,1))};V C[3]={V(4.0,3.35,2.55),V(.95,1.45,2.3),V(.14,.15,.19)};F A=ao(p,n);V f0=mixv(V(.04,.04,.04),o.a,o.m),df=o.a*(1-o.m),c;
  for(int i=0;i<3;i++){V l=L[i];F nl=dot(n,l),s=i<2?shad(p+n*.006f,l):1;F wrap=m==SKIN?cl((nl+.28f)/1.28f):cl(nl);V h=nor(l+v);F nh=cl(dot(n,h)),vh=cl(dot(v,h)),nv=cl(dot(n,v),.05f,1),a=o.r*o.r,a2=a*a,dd=nh*nh*(a2-1)+1,D=a2/(3.14159f*dd*dd),k=(o.r+1)*(o.r+1)/8,G=cl(nl)/(cl(nl)*(1-k)+k)*nv/(nv*(1-k)+k);V Fr=f0+(V(1,1,1)-f0)*powf(1-vh,5);V sp=Fr*(D*G/(4*nv*max(cl(nl),.05f))*cl(nl));V dif=df*(wrap/3.14159f*1.9f);if(m==SKIN)dif=dif*mixv(V(1.25,.75,.62),V(1,1,1),ss(0,.5f,nl));c=c+(dif+sp)*C[i]*(m==SKIN?mix(.25f,1.f,s):s);}
  V r=n*(2*dot(n,v))-v;V am=mixv(V(.10,.075,.065),V(.17,.20,.27),n.y*.5f+.5f);F fr=powf(1-cl(dot(n,v)),4);c=c+df*am*(A*.95f);c=c+env(r)*(o.m>0?o.a*(1-o.r*.75f):V(1,1,1)*((.04f+.35f*fr)*(1-o.r)))*A;if(m==COAT||m==HAT||m==RED)c=c+o.a*(fr*1.6f*A);return c;}
-int main(int ac,char**av){int W=atoi(av[1]),Hh=atoi(av[2]);F yaw=atof(av[3]),cx=atof(av[4]),cy=atof(av[5]),ht=atof(av[6]);const char*out=av[7];vector<unsigned char>I(W*Hh*4);F c=cosf(yaw),s=sinf(yaw);
+int main(int ac,char**av){F P[32]={0};for(int i=8;i<ac&&i<40;i++)P[i-8]=atof(av[i]);int k=0;LEAN=P[k++];HIP=P[k++];SWAY=P[k++];AN=V(P[0+3],.11f+P[4],.17);AF=V(P[5],.11f+P[6],-.15);k=7;int gm=P[k++];F gx=P[k++],gy=P[k++],ga=P[k++];HARP=P[k++];F ha=P[k++];HN=V(P[13],P[14],P[15]);HF=V(P[16],P[17],P[18]);LIE=P[19];F hs2=P[20];
+ KN=ik(V(0,.95f+HIP,.10),AN,.44,.42,V(1,.1,.05));KF=ik(V(.02,.95f+HIP,-.10),AF,.44,.42,V(1,.1,-.05));
+ if(gm==0){V d=nor(V(cosf(ga),sinf(ga),-.30f));G0=V(gx,gy,.27);G1=G0+d*1.0f;HN=G0+d*.27f+V(0,-.012,0);HF=G0+d*.66f+V(0,-.02,.0);}else{G0=V(-.22,1.62,-.24);G1=V(-.28,.74,.24);}
+ if(HARP==1){V d=nor(V(cosf(ha),sinf(ha),0));A0=HN-d*hs2;A1=A0+d*1.42f;}else{A0=V(-.26,.62,-.42);A1=V(-.20,2.02,.30);}
+ EN=ik(SN,HN,.30,.30,V(-.55,-.75,.45));EF=ik(SF,HF,.30,.31,V(-.25,-.8,-.5));int W=atoi(av[1]),Hh=atoi(av[2]);F yaw=atof(av[3]),cx=atof(av[4]),cy=atof(av[5]),ht=atof(av[6]);const char*out=av[7];vector<unsigned char>I(W*Hh*4);F c=cosf(yaw),s=sinf(yaw);
 #pragma omp parallel for schedule(dynamic,4)
  for(int y=0;y<Hh;y++)for(int x=0;x<W;x++){V C;F A=0;for(int k=0;k<4;k++){F u=((x+.25f+.5f*(k&1))/Hh-.5f*W/Hh)*ht+cx,v=(.5f-(y+.25f+.5f*(k>>1))/Hh)*ht+cy;auto T=[&](V q){return V(q.x*c+q.z*s,q.y,-q.x*s+q.z*c);};V o=T(V(u,v,3)),d=T(nor(V(0,-.05f,-1)));o.y+=.15f;F t=1.2f;H h;bool hit=false;for(int i=0;i<190&&t<5;i++){h=map(o+d*t);if(h.d<.0007f){hit=true;break;}t+=h.d*.72f;}if(hit){V p=o+d*t;V col=shade(p,nrm(p),d*-1,h.m);{F g=fb(p*31+V(7,2,5))*.55f+ns(p*170)*.18f;col=col*(.66f*(.72f+.62f*g));}auto ac=[](F x){x=max(0.f,x);return cl(x*(2.51f*x+.03f)/(x*(2.43f*x+.59f)+.14f));};C=C+V(powf(ac(col.x),.4545f),powf(ac(col.y),.4545f),powf(ac(col.z),.4545f));A+=1;}}
   unsigned char*q=&I[(y*W+x)*4];if(A>0){C=C*(1/A);q[0]=C.x*255;q[1]=C.y*255;q[2]=C.z*255;q[3]=A/4*255;}}
