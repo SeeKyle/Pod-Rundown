@@ -137,7 +137,6 @@ _ALL.update({
  'Apex Devastator': T('10/10; cascade four times', tall(10, 10, 'B'), *[cheat(4, 0, 10, kind='T') for _ in range(4)]),
  'Maelstrom Wanderer': T('7/5; team haste; cascade twice', tall(7, 8, 'B', haste=1), cheat(4, 0, 8, kind='T'), cheat(4, 0, 8, kind='T'), gives_ev(0, 'fly', 8, eng=1, label='Reach: team haste')),
  'Bloodbraid Elf': T('3/2 haste cascade', tall(3, 4, haste=1), cheat(2.5, 0, 4, kind='T'), body(3, 2)),
- 'Aurora Phoenix': T('flying cascade; returns to hand whenever you cascade', tall(5, 6), evasive(5, 'fly'), cheat(3, 0, 6, kind='T'), survive(6, comeback=1)),
  'Into the Time Vortex': T('cascade, then rebound for a second cascade next upkeep', cheat(3, 0, 5, kind='T'), rebound(cheat(3, 0, 5, kind='T'))),
  'Hit the Mother Lode': T('discover 10 (about a 4-drop here), plus about six Treasures for the difference', cheat(4, 0, 7, kind='T'), ramp(6, 7, kind='T')),
  'Franklin Richards, Ascendant': T('6/6; each combat after a noncreature spell: discover 6', tall(6, 6), cheat(3.7, 0, 6, eng=1, odds=0.6)),
@@ -145,6 +144,12 @@ _ALL.update({
  "Etali's Favor": T('aura +1/+1 trample; discover 3', cheat(2.5, 0, 3, kind='T'), pump(1, 3, aura=1)),
  'Sage of the Maze': T('two mana in any colors; or a land becomes a hasty X/X, twice your Gates (tap Gates to untap her)',
     ramp(2, 3, nc=1, color=2, mixed=1), tall(8, 3, haste=1, cond=0.5)),
+ # ---- second check (Kyle asked): free cards the text reader misses or overcounts
+ 'Emergent Ultimatum': T('search three cards, cast two of them free', tutor('bf', 'n', 7, count=2), cheat(8, 0, 7, choose=1), [E('cards', 0.8, 'Two free cards cast straight out of the library', kind='cheatcard')]),
+ 'Nalfeshnee': T('flier; copies every spell you cast from exile (cascade, discover, suspend)', tall(4, 6), evasive(4, 'fly'), cheat(4, 0, 6, eng=1, odds=0.7), draw(1, 6, eng=1, restr=1)),
+ 'Aurora Phoenix': T('flying cascade; comes back to hand every time you cast a cascade spell', tall(5, 6), evasive(5, 'fly'), cheat(3, 0, 6, kind='T'), second_life('returns to hand', cheat(3, 0, 6, kind='T'))),
+ 'Marvo, Deep Operative': T('1/8; attacks: clash; win it and draw, then cast a spell up to 8 from HAND free (about half the time)',
+    [dict(e, boosted=1) for e in cheat(5, 0, 5, eng=1, odds=0.5)], draw(0.5, 5, eng=1), survive(5, tough=8)),
  'Swiftfoot Boots': T('hexproof and haste', survive(2, prot1=1, hexp=1, eng=1), gives_ev(0, 'fly', 2, eng=1, cost=1, label='Reach: haste for one creature (equipment)')),
  'Lightning Greaves': T('haste and shroud, equip 0', survive(2, prot1=1, hexp=1, eng=1), gives_ev(0, 'fly', 2, eng=1, cost=0, label='Reach: haste for one creature (equipment)')),
 })

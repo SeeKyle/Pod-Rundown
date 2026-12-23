@@ -316,6 +316,9 @@ MATTERS FORMULA (deck themes; matters.py, runs after the +1/+1 counter rules)
   Each card gets only its single best Matters boost. It scales the card's existing points.
   Flats: Lands 35 (8% a card), Typal 15, Spellslinger 40, Noncreature 30, Graveyard 15, Artifacts 45,
          Enchantments 40, Tokens 25, Snow 50 (2% a card, 0.12.647), Lifegain 12 (0.12.647).
+  - Exile Matters (0.12.928, Kyle): counts cards that let you cast or play from exile (cascade, discover, suspend, hideaway,
+    rebound, foretell, plot, adventures). Flat value 15, 4% per card over it. Boosts cards that care about it: paradox,
+    "from anywhere other than your hand", "a spell from exile", and cards that see cascade.
   - Lifegain Matters (0.12.647, Kyle): counts nonland cards that gain you life (lifelink, Food, extort,
     drains that gain). Boosts the payoffs: "whenever you gain life", "if you gained life this turn",
     "gained or lost life", "for each 1 life you gained".

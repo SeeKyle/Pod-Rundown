@@ -7,7 +7,7 @@ REPAIR_YD = {
  'yidris': [
   dict(card='Wild Evocation', read=3, why='Lowest score in the deck. It hands every opponent a free spell each turn too, and your hand is full of cards you would rather cast with Yidris.', swaps=S(
     (SB, 'Gratuitous Violence', 'all your creatures deal double damage, and it stays out'), (AC, 'Craterhoof Behemoth', 'the classic game-ender, even better as a free flip'))),
-  dict(card='Greenweaver Druid', read=3, why='The weakest mana maker here: three mana for a 1/1 that only makes green. Mana is the top stat (12), so it can spare one.', swaps=S(
+  dict(card='Greenweaver Druid', read=3, why='The weakest mana maker here: three mana for a 1/1 that only makes green. Mana is the top stat (13), so it can spare one.', swaps=S(
     (SB, 'Overwhelming Stampede', 'the whole team gets trample and +X/+X: one swing ends it'), (AC, 'Eldrazi Monument', 'the team flies and is indestructible, which fixes Survival too'))),
   dict(card='Jhoira of the Ghitu', read=3, why='Fun, but four turns is a long wait, and suspend skips the cascade you would get by casting after Yidris hits.', swaps=S(
     (SB, "Garruk's Uprising", 'trample for the team and a card per big creature'), (AC, 'Pathbreaker Ibex', 'every attack, the team gets +X/+X and trample'))),

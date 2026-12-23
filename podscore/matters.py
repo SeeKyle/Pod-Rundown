@@ -7,14 +7,16 @@ ceiling: flat 15 (token makers of the type count), the type needs 2+ cards that 
 get the boost too, each card's boost tops out at x1.12, and a deck's whole Typal boost adds at most 3 points."""
 import re, json
 CT = json.load(open('/home/claude/podscore2/card_text.json'))
-FLAT = dict(life=12, lands=35, typal=15, spells=40, noncreature=30, graveyard=15, artifacts=45, enchantments=40, tokens=25, snow=50)   # 0.12.316/318/319 (Kyle's numbers)
+FLAT = dict(life=12, lands=35, typal=15, spells=40, noncreature=30, graveyard=15, artifacts=45, enchantments=40, tokens=25, snow=50, exile=15)   # 0.12.316/318/319 (Kyle's numbers)
 RATE = dict(lands=0.08, snow=0.02)   # 0.12.320: Lands Matters adds 8% per card over the flat; 0.12.647: Snow 2%; every other type 4%
 TYPAL_CAP = 3        # 0.12.647: a Typal boost counts at most 3 cards over the flat (x1.12)
 TYPAL_CARE = 2       # the type is only a theme when 2+ cards in the deck mention it
 TYPAL_BUDGET = 3.0   # the most points Typal can add to one deck (Thranduil got 2.7 before this change)
 NAME = dict(life='Lifegain Matters', lands='Lands Matters', typal='Typal', spells='Spellslinger', noncreature='Noncreature Spells Matters',
-            graveyard='Graveyard Matters', artifacts='Artifacts Matters', enchantments='Enchantments Matters', tokens='Tokens Matters', snow='Snow Matters')
+            graveyard='Graveyard Matters', artifacts='Artifacts Matters', enchantments='Enchantments Matters', tokens='Tokens Matters', snow='Snow Matters', exile='Exile Matters')
 SEES = {
+ # 0.12.928 (Kyle) Exile Matters payoffs: cards that care when you cast or play from exile (paradox, "from anywhere other than your hand", "a spell from exile", cards that see cascade)
+ 'exile': r"from anywhere other than (your|their) hand|spells? (you cast )?from exile|cast [^.()]{0,25}from exile|play [^.()]{0,25}from exile|cast a spell with cascade",
  'lands': r"play an additional land|play (two|three) additional lands|landfall|whenever (a|one or more|another) lands? (you control )?enters?|(number of|for each) lands? (you control|on the battlefield|in your graveyard)|equal to the number of lands|differently named lands|land cards? (in|from) your graveyard",
  'spells': r"\bprowess\b|magecraft|spell mastery|whenever you cast an instant or sorcery|whenever you cast or copy an instant or sorcery|instant (and|or) sorcery spells? (you cast )?costs?|instant or sorcery card",
  'noncreature': r"noncreature spell",
@@ -34,6 +36,13 @@ def extra_land(tx):
         if re.search(r"search(es)? (your|their) library for (a|an|up to [\w ]{1,14}?) (basic |snow )?land cards?", sen, re.I) and re.search(r"onto the battlefield|into (your|their) hand", sen, re.I): return True
         if re.search(EXTRA_LAND, sen, re.I): return True
     return False
+# 0.12.928 Exile Matters: a card counts when it lets YOU cast or play something from exile (cascade, discover, suspend, hideaway, rebound, foretell, plot,
+# warp, adventures, "exile the top card, you may play it"). Casting straight off the library or out of the graveyard doesn't count, and neither does a discover handed to an opponent.
+EXILE_CAST = re.compile(r"\bcascades?\b|(?<!that player )\bdiscovers? (\d|x)|\bsuspend\b|\bhideaway\b|\brebound\b|\bforetell\b|\bplot\b|\bwarp \{|\bairbend|on an adventure|exile[^()]{0,220}you may (play|cast) [^.]{0,60}(this turn|exiled|without paying|for as long|from among|until|other cards)", re.I | re.S)
+def exile_cast(tx):
+    low = tx.lower()
+    if re.search(r"(that player|its owner|their owner)[^.]{0,30}discovers", low) and not re.search(r"cascade|\bdiscover \d", low): return False
+    return bool(EXILE_CAST.search(tx))
 def _tl(name):
     t = CT.get(name, '').split('\n')
     return (t[1] if len(t) > 1 else ''), '\n'.join(t[2:])
@@ -50,11 +59,12 @@ def names_type(t, tx):
     """the card's rules text names the creature type (not inside a card name like Spider-Gwen)"""
     return bool(re.search(r"(?<![-\w])(" + t + '|' + _plural(t) + r")(?![-\w'])", tx))
 def counts(cards):
-    n = dict(life=0, lands=0, spells=0, noncreature=0, graveyard=0, artifacts=0, enchantments=0, tokens=0, snow=0)
+    n = dict(life=0, lands=0, spells=0, noncreature=0, graveyard=0, artifacts=0, enchantments=0, tokens=0, snow=0, exile=0)
     typ = {}
     for c in cards:
         tl, tx = _tl(c['name']) if c['note'] != 'basic land' else (('Basic Snow Land' if c['name'].startswith('Snow-Covered') else 'Basic Land'), '')
         low = tx.lower()
+        if tx and exile_cast(tx): n['exile'] += 1   # 0.12.928 Exile Matters
         if 'Snow' in tl: n['snow'] += 1   # 0.12.315 Snow Matters: snow cards (snow basics count)
         if not c.get('is_land') and extra_land(tx): n['lands'] += 1   # 0.12.315: cards that put extra lands out count toward Lands Matters
         if c.get('is_land'): n['lands'] += 1
@@ -89,7 +99,7 @@ def apply(cards, M):
         tl, tx = _tl(c['name'])
         best = (0, None)
         for k, rx in SEES.items():
-            if Y.get(k) and re.search(rx, tx, re.I) and Y[k] * RATE.get(k, 0.04) > best[0] * 0.04: best = (Y[k] * RATE.get(k, 0.04) / 0.04, NAME[k])
+            if Y.get(k) and re.search(rx, re.sub(r'\([^)]*\)', '', tx) if k == 'exile' else tx, re.I) and Y[k] * RATE.get(k, 0.04) > best[0] * 0.04: best = (Y[k] * RATE.get(k, 0.04) / 0.04, NAME[k])
         for t, y in ytyp.items():
             if y > best[0] and (names_type(t, tx) or t in _subtypes(tl)):   # 0.12.647: cards that care about the type and the type's own members
                 best = (y, 'Typal (' + t + ')')
