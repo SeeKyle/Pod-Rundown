@@ -631,3 +631,6 @@ TEXTS.update(_YD)
 # 0.12.850: Kyle's Klingon Fury
 from takeaways_klingon import T as _KF
 TEXTS.update(_KF)
+# 0.12.857: Kyle's Pennywise (Jolly Balloon Man)
+from takeaways_boros import T as _BR
+TEXTS.update(_BR)

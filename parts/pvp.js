@@ -9,8 +9,9 @@ const PVP={stunMax:1,stunCd:3,kbCd:2,abFloor:.35,   /* 0.12.919 (Kyle) fairness:
   dmg:.44,dot:.8,gold:25,trickle:15,gap:5,special:27,cap:26,   /* R = 200px around a flag; inf = influence per hero every half second */
   flags:[192,576,960],
   modes:{flags:{n:'Control the Point',s:'Hold the flags. First to 50.',icon:'🚩',biome:0,win:50,d:'Stand near a flag to fill it. Every 30s each flag you hold pays 3 points, plus 5 more if you hold all three. First team to 50 wins. After 3 minutes it\'s Double Time: triple points.'},
-         loot:{n:'Supply Run',s:'Haul goods home. First to 150.',icon:'📦',biome:2,win:150,d:'Loot the cars along the street (10 points) or raid the rivals\' crates (25 points) and haul the goods back to your own crates. First team to 150 wins. After 3 minutes it\'s Double Time: triple points.'}},
-  cars:[40,320,448,576,704,832,1112],carPts:10,cratePts:25,lootCd:30,lootT:2,bagT:20,haul:.5,   /* a looted car or crate stack is empty for 30s; carrying goods halves your speed; a downed carrier drops them for 20s and anyone can grab them */
+         loot:{n:'Supply Run',s:'Haul goods home. First to 100.',icon:'📦',biome:2,win:100,d:'Loot the cars along the street (10 points) or raid the rivals\' crates (30 points) and haul the goods back to your own crates. If a carrier goes down the goods drop, and anyone can pick them up in 2 seconds. First team to 100 wins. After 3 minutes it\'s Double Time: triple points.'}},
+  cars:[40,320,448,576,704,832,1112],carPts:10,cratePts:30,lootCd:30,lootT:2,bagPick:2,   /* 0.12.927 (Kyle): crates 30, first to 100, dropped goods take 2s to pick up */
+  bagT:20,haul:.5,   /* a looted car or crate stack is empty for 30s; carrying goods halves your speed; a downed carrier drops them for 20s and anyone can grab them */
   rank:{1:{lvl:7,stage:3,xp:.03,gear:[[1,.6],[2,.4]],q:[[0,.25],[1,.75]],n:'Rank 1',d:'About level 7. Common and Uncommon gear.'},
         2:{lvl:15,stage:8,xp:.04,gear:[[3,.7],[4,.3]],q:[[1,.85],[2,.15]],n:'Rank 2',d:'About level 15. Rare gear, with some Epic.'},
         3:{lvl:22,stage:13,xp:.05,gear:[[4,.7],[5,.3]],q:[[1,.7],[2,.3]],n:'Rank 3',d:'About level 22. Epic gear, with some Legendary.'}},
@@ -97,7 +98,10 @@ class PvpGame extends Game{
       if(!h.alive){h.looting=null;if(h.goods){M.bags.push({x:G.fx0({x:hx}),gy:h.gy||G.G,pts:h.goods,t:PVP.bagT});h.goods=0;G.text(hx,(h.gy||G.G)-44,'GOODS DROPPED','#ffb347');}continue;}
       if(h.goods){h.looting=null;if(Math.abs(hx-PVP.flags[0])<=16){const pt=h.goods*this.dbl();M.pts[G.side]+=pt;h.goods=0;h.goal=null;h.flagT=0;h.hauls=(h.hauls||0)+1;G.text(hx,(h.gy||G.G)-60,'+'+pt+' DELIVERED','#ffd23f',true);this.ev('camp',{});if(G.rng()<.5)PVB(G,h,Comms.pick(['Delivered!','Special delivery!','That\'s '+pt+' for us!','Stack it up!']),true);
             if(M.pts[G.side]>=M.win&&!this.over)this.over=G.side?'pvploss':'pvpwin';}continue;}
-      const bag=M.bags.find(b=>Math.abs(G.fx0(b)-hx)<=9);if(bag){M.bags=M.bags.filter(b=>b!==bag);this.takeGoods(G,h,bag.pts);continue;}
+      /* 0.12.927 (Kyle) dropped goods: stand on them for 2 seconds. Getting stunned, knocked off or running for his life breaks it; if two heroes go for it, whoever finishes first gets it */
+      const bag=M.bags.find(b=>Math.abs(G.fx0(b)-hx)<=9);if(bag&&!h.follow&&!(h.stun>0)&&!h.dash2&&!h.leap&&!(h.plan&&/retreat|flee|revive/.test(h.plan.intent))){
+        if(!h.looting||h.looting.S!==bag)h.looting={S:bag,t:0,T:PVP.bagPick};h.looting.t+=dt;h.pauseT=Math.max(h.pauseT||0,.08);h.moving=false;bag.t=Math.max(bag.t,.5);
+        if(h.looting.t>=PVP.bagPick){h.looting=null;M.bags=M.bags.filter(b=>b!==bag);for(const Q of [this,this.foe])for(const o of Q.heroes)if(o.goal&&o.goal.ref===bag)o.flagT=0;this.takeGoods(G,h,bag.pts);}continue;}
       const S=h.goal&&h.goal.k==='spot'?h.goal.ref:null;if(!S||h.follow||S.cd>0||(S.k==='crate'&&S.side===G.side)||Math.abs(G.fx0(S)-hx)>12||h.stun>0||h.dash2||h.leap){h.looting=null;continue;}
       if(!h.looting||h.looting.S!==S)h.looting={S,t:0,T:PVP.lootT};h.looting.t+=dt;h.pauseT=Math.max(h.pauseT||0,.08);h.moving=false;   /* rummaging */
       if(h.looting.t>=PVP.lootT){S.cd=PVP.lootCd;h.looting=null;for(const Q of [this,this.foe])for(const o of Q.heroes)if(o.goal&&o.goal.ref===S)o.flagT=0;this.takeGoods(G,h,S.pts);}}}

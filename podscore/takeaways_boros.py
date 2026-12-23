@@ -1,0 +1,35 @@
+# 0.12.857: Kyle's Pennywise (The Jolly Balloon Man), built from Thunder's Decree's red and white cards plus his upgrade lists.
+def _hh(*pairs): return [dict(card=c, text=t) for c, t in pairs]
+def _w(*pairs): return [dict(name=n, text=t) for n, t in pairs]
+T = {}
+T['boros'] = dict(
+ tagline="The Jolly Balloon Man copies your best creature every turn: each balloon copy replays its enter trigger, so Red Dragon and Fear of Burning Alive burn the table again and again.",
+ feel="An enter-the-battlefield deck. Jolly makes a hasty flying 1/1 copy of one of your creatures every turn, and it comes with that creature's enter trigger. So the creatures here do something when they land: Red Dragon and Fear of Burning Alive hit each opponent for 4, Rapacious Dragon makes two Treasures, Molten Primordial and Grilka steal creatures, Darksteel Splicer makes three indestructible Golems, and Restoration Angel blinks any of them to do it again. Panharmonicon, Minion Reflector, Mirror Box, Electroduplicate, Feldon, Orthion, Jaxis, Calamity and The Fire Crystal make even more copies. Brion and Bre are backup commanders: Brion flings the copies at players before they're sacrificed.",
+ phases=["Ramp: Sol Ring, Arcane Signet, Boros Signet, Thought Vessel, Worn Powerstone, Burnished Hart, Oreskos Explorer, Gimli, Cartographer's Hawk and Rapacious Dragon's Treasures.",
+         "Land Jolly and protect him: Swiftfoot Boots, Lightning Greaves or Unstable Molecule Suit. He has haste, so he can copy something the turn he comes down.",
+         "Copy turns: Jolly, Panharmonicon and the copy-makers replay Red Dragon, Fear of Burning Alive, Molten Primordial and friends every turn."],
+ wins=_w(("Burn loop", "Jolly copying Red Dragon or Fear of Burning Alive every turn: 4 to each opponent each time, doubled by Panharmonicon."),
+         ("Steal and swing", "Molten Primordial, Grilka and The Super Hero Civil War take their best creatures and swing them back."),
+         ("Big copies", "Devastating Onslaught, Orthion and Calamity turn one big creature into an army.")),
+ fears=["Consistency is the lowest stat (3): there are no tutors, so you need to draw the good enter triggers.",
+        "Jolly is a 1/4 with no protection of his own: the equipment matters.",
+        "Board wipes hurt, but the copy-makers rebuild fast."],
+ tips=["Jolly's copies are sacrificed at end of turn: fling them with Brion, or swing with them first.",
+       "Copy the creature with the best enter trigger, not the biggest one.",
+       "Ephemerate and Restoration Angel replay an enter trigger, and dodge removal aimed at Jolly.",
+       "Panharmonicon doubles the enter trigger of every copy too.",
+       "Name Giant on Path of Ancestry: most of the big bodies are Giants."],
+ land="36 lands: 19 Mountain, 14 Plains, Path of Ancestry, Wind-Scarred Crag and Battlefield Forge. 94% enter untapped. 55% reach five lands by turn six, helped by about a dozen ramp pieces.",
+ removal_text="13 answers: Swords to Plowshares, Path to Exile, Erode, Repel Calamity, Magma Jet, Grasp of Fate (one permanent from every opponent), The Super Hero Civil War, Audacious Swap, Patrician's Scorn (all enchantments), Blazing Sunsteel, Drakuseth, Curious Colossus and Glóin's Easy Pickings (1 to each of their creatures). Good for the pod, and four of them cost one mana.",
+ hh=_hh(("The Jolly Balloon Man", "A hasty flying copy of any creature every turn, enter trigger included."),
+        ("Red Dragon", "4 damage to each opponent when it enters, every time Jolly copies it."),
+        ("Fear of Burning Alive", "Another 4 to each opponent on every copy."),
+        ("Panharmonicon", "Doubles every enter trigger, copies included."),
+        ("Molten Primordial", "Steals a creature from every opponent for the turn."),
+        ("Rapacious Dragon", "Two Treasures every time it, or a copy, enters."),
+        ("Darksteel Splicer", "Three indestructible 3/3 Golems when it enters, and three more every time Jolly copies it."),
+        ("Tectonic Giant", "Whenever it attacks: 3 damage to each opponent, or exile two off the top and play one.")),
+ dream=_w(("Balloon barrage", "Jolly and Panharmonicon out, copy Red Dragon: 8 to each opponent every turn."),
+          ("Treasure fountain", "Copy Rapacious Dragon with Panharmonicon: four Treasures a turn, enough to cast Devastating Onslaught big."),
+          ("Golem factory", "Jolly copies Darksteel Splicer every turn: three more indestructible Golems each time, and they stay.")),
+ xcards=[], weak_why={})
