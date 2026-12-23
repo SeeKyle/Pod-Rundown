@@ -12,9 +12,9 @@ const PVP={stunMax:1,stunCd:3,kbCd:2,abFloor:.35,   /* 0.12.919 (Kyle) fairness:
          loot:{n:'Supply Run',s:'Haul goods home. First to 100.',icon:'📦',biome:2,win:100,d:'Loot the cars along the street (10 points) or raid the rivals\' crates (30 points) and haul the goods back to your own crates. If a carrier goes down the goods drop, and anyone can pick them up in 2 seconds. First team to 100 wins. After 3 minutes it\'s Double Time: triple points.'}},
   cars:[40,320,448,576,704,832,1112],carPts:10,cratePts:30,lootCd:30,lootT:2,bagPick:2,   /* 0.12.927 (Kyle): crates 30, first to 100, dropped goods take 2s to pick up */
   bagT:20,haul:.5,   /* a looted car or crate stack is empty for 30s; carrying goods halves your speed; a downed carrier drops them for 20s and anyone can grab them */
-  rank:{1:{lvl:7,stage:3,xp:.03,gear:[[1,.6],[2,.4]],q:[[0,.25],[1,.75]],n:'Rank 1',d:'About level 7. Common and Uncommon gear.'},
-        2:{lvl:15,stage:8,xp:.04,gear:[[3,.7],[4,.3]],q:[[1,.85],[2,.15]],n:'Rank 2',d:'About level 15. Rare gear, with some Epic.'},
-        3:{lvl:22,stage:13,xp:.05,gear:[[4,.7],[5,.3]],q:[[1,.7],[2,.3]],n:'Rank 3',d:'About level 22. Epic gear, with some Legendary.'}},
+  rank:{1:{lvl:7,stage:3,xp:.03,gear:[[1,.6],[2,.4]],q:[[0,.25],[1,.75]],n:'Easy',d:'Level 7. Common and Uncommon gear.'},
+        2:{lvl:15,stage:8,xp:.04,gear:[[3,.7],[4,.3]],q:[[1,.85],[2,.15]],n:'Medium',d:'Level 15. Rare gear, with some Epic.'},
+        3:{lvl:22,stage:13,xp:.05,gear:[[4,.7],[5,.3]],q:[[1,.7],[2,.3]],n:'Hard',d:'Level 22. Epic gear, with some Legendary.'}},
   specials:['fireman','skarcher','screamer','werewolf','bloater','hazmat','tengu','bat']};
 HITBOX.hero={w:20,h:46};
 const PVP_E={scale:1,aimScale:1,hp:100,spd:0,atk:1,reach:12,armorPts:0,kbRes:.4,name:'Rival',xp:0,pts:0,score:0,goldChance:0,itemChance:0,poise:1};
@@ -23,16 +23,16 @@ function pvpPick(L){let r=Math.random();for(const [v,w] of L){if((r-=w)<0)return
 function pvpGear(slot,k,R){const C=CHAR[k]||{},pj=(C.ranged&&C.ranged.proj)||((STYLE[k]||{}).proj),kind=!C.ranged||(STYLE[k]||{}).atk==='blade'?'melee':/arrow|quarrel/.test(pj||'')?'bow':'gun';const E=gearOn(slot,k),hand=rolesOf(k).includes('handler');   /* only Handlers get summoner gear */
   for(const [sl] of gearSlotsOf(k)){const s=sl[0],r=pvpPick(R.gear);let L=GEAR_POOL.filter(d=>d.s===s&&d.r===r&&(!d.sumG||hand)&&(s!=='W'||d.k===kind));if(!L.length)L=GEAR_POOL.filter(d=>d.s===s&&d.r<=2&&d.r>=1&&(!d.sumG||hand)&&(s!=='W'||d.k===kind));
     if(L.length)E[sl]=newGear(L[Math.floor(Math.random()*L.length)].id,null,pvpPick(R.q));}}
-function pvpTeam(rank,n){const R=PVP.rank[rank],keys=Object.keys(TREE7).filter(k=>CHAR[k]&&T7_PRESET[k]&&DATA.heroes.some(h=>h.key===k)).sort(()=>Math.random()-.5).slice(0,n||3);
-  const slot=newSlot('rival');for(const k of keys){const H=slot.heroes[k];H.lvl=Math.max(1,R.lvl+Math.floor(Math.random()*3)-1);H.tk=k;treeInit(H);H.plan7=Math.random()<.5?1:2;t7PlanApply(k,H);pvpGear(slot,k,R);}
+function pvpTeam(rank,n,rv){const R=PVP.rank[rank],keys=rv?rv.team.slice():Object.keys(TREE7).filter(k=>CHAR[k]&&T7_PRESET[k]&&DATA.heroes.some(h=>h.key===k)).sort(()=>rv?0:Math.random()-.5).slice(0,rv?3:n||3);   /* 0.12.929: a named rival always brings his own three */
+  const slot=newSlot('rival');for(const k of keys){const H=slot.heroes[k];H.lvl=rv?R.lvl:Math.max(1,R.lvl+Math.floor(Math.random()*3)-1);H.tk=k;treeInit(H);H.plan7=rv?rv.plan[keys.indexOf(k)]:Math.random()<.5?1:2;t7PlanApply(k,H);pvpGear(slot,k,R);}
   return {slot,keys};}
 class PvpGame extends Game{
   constructor(opt){super(Object.assign({},opt,{W:PVP.W}));this.pvp=1;this.sub=!!opt.sub;this.px=new Map();this.homeX=PVP.flags[0];
     this.wxK='clear';this.wx=null;this.wind=null;this.fog=null;this.boltT=null;this.moonHowl=0;this.nemQ=[];this.loot=[];this.obst=[];this.bgD=0;
     this.heroes.forEach((h,i)=>{h.evMv=1;h.fObj=0;h.x=PVP.flags[0]-14+i*14;h.hp=h.max;h.en=h.enMax||100;});}
-  static match(run,slot,rank,real,mode){mode=PVP.modes[mode]?mode:'flags';const tm=pvpTeam(rank,run.team.length);const mk=(team,sl,sub)=>{const r=newRun(team,null);r.stage=PVP.rank[rank].stage;r.gore=run.gore;r.kid=run.kid;r.uncensored=run.uncensored;const g=new PvpGame({run:r,slot:sl,sub});g.st=Object.assign({},g.st,{biome:CFG.biomes[PVP.modes[mode].biome]});return g;};
+  static match(run,slot,rank,real,mode,who){mode=PVP.modes[mode]?mode:'flags';const rv=who?rivalOf(who):null,tm=pvpTeam(rank,run.team.length,rv);const mk=(team,sl,sub)=>{const r=newRun(team,null);r.stage=PVP.rank[rank].stage;r.gore=run.gore;r.kid=run.kid;r.uncensored=run.uncensored;const g=new PvpGame({run:r,slot:sl,sub});g.st=Object.assign({},g.st,{biome:CFG.biomes[PVP.modes[mode].biome]});return g;};
     const A=mk(run.team.slice(),JSON.parse(JSON.stringify(slot)),0),B=mk(tm.keys,tm.slot,1);A.foe=B;B.foe=A;A.real=real||slot;
-    const M=A.M=B.M={rank,mode,win:PVP.modes[mode].win,bags:[],spots:mode==='loot'?PVP.cars.map(x=>({k:'car',x,pts:PVP.carPts,cd:0})).concat([{k:'crate',side:0,x:PVP.flags[0],pts:PVP.cratePts,cd:0},{k:'crate',side:1,x:PVP.flags[2],pts:PVP.cratePts,cd:0}]):null,pts:[0,0],kills:[0,0],gold:0,t:0,pay:PVP.every,ft:0,zT:3,sT:PVP.special,q:[],xp:{},flags:mode==='loot'?[]:PVP.flags.map(x=>({x,inf:0,own:0,lock:0,n:[0,0]}))};A.cam=0;A.side=0;B.side=1;A.syncAll();return A;}
+    const M=A.M=B.M={rank,mode,who:rv&&rv.id,win:PVP.modes[mode].win,bags:[],spots:mode==='loot'?PVP.cars.map(x=>({k:'car',x,pts:PVP.carPts,cd:0})).concat([{k:'crate',side:0,x:PVP.flags[0],pts:PVP.cratePts,cd:0},{k:'crate',side:1,x:PVP.flags[2],pts:PVP.cratePts,cd:0}]):null,pts:[0,0],kills:[0,0],gold:0,t:0,pay:PVP.every,ft:0,zT:3,sT:PVP.special,q:[],xp:{},flags:mode==='loot'?[]:PVP.flags.map(x=>({x,inf:0,own:0,lock:0,n:[0,0]}))};A.cam=0;A.side=0;B.side=1;A.syncAll();return A;}
   fx0(f){return this.side?this.W-f.x:f.x;}   // a flag's x as this side sees it
   /* nothing drops here, nobody gets promoted, and XP only comes from downing rivals */
   gearDrop(){}bpDrop(){}gainMed(){}supXp(){}gainXp(){}abilXp(h){if(h&&h.setN&&h.alive)this.setCast(h);}nemesis(){}nemOnHit(){}carAlarm(){}
