@@ -1,0 +1,91 @@
+SCUTE SWARM TOOLBOX  (working title)
+Commander deck concept - Kyle
+Status: PINNED for later. Nothing is built yet.
+Last updated: December 23, 2026
+
+
+THE IDEA (Kyle)
+---------------
+- A secret commander deck. The real stars are Scute Swarm and Bloodforged Battle-Axe.
+- A weird build with far fewer nonland cards than a normal deck.
+  Not quite meme mode, but well below a typical count.
+- Guided Passage is a key fun piece.
+- It should play like a TOOLBOX deck: a small set of different tools,
+  and ways to go get the right one for the moment.
+
+
+THE 4 KEY CARDS
+---------------
+1. Scute Swarm  {2}{G}
+   Creature - Insect  1/1
+   Landfall - Whenever a land you control enters, create a 1/1 green Insect
+   creature token. If you control six or more lands, create a token that's a
+   copy of this creature instead.
+   Job: main threat. With six or more lands, each land drop doubles the Swarms.
+
+2. Bloodforged Battle-Axe  {1}
+   Artifact - Equipment
+   Equipped creature gets +2/+0.
+   Whenever equipped creature deals combat damage to a player, create a token
+   that's a copy of Bloodforged Battle-Axe.
+   Equip {2}
+   Job: second threat, and a place to spend all the land mana.
+   New Axes come in unattached, so each one costs 2 to equip.
+
+3. Guided Passage  {G}{U}{R}
+   Sorcery
+   Reveal the cards in your library. An opponent chooses from among them a
+   creature card, a land card, and a noncreature, nonland card. You put the
+   chosen cards into your hand. Then shuffle.
+   Job: the fewer nonland cards in the deck, the less choice they have.
+
+4. Treasure Hunt  {1}{U}
+   Sorcery
+   Reveal cards from the top of your library until you reveal a nonland card,
+   then put all cards revealed this way into your hand.
+   Job: big card draw in a deck full of lands.
+   (Kyle called it "Treasure Find". Confirm this is the right card.)
+
+
+HOW FEW NONLAND CARDS?
+----------------------
+Out of 99 cards, not counting the commander.
+
+Nonland   Lands   Cards per Treasure Hunt   Opening 7 is all lands
+  62        37            1.6                    almost never
+  35        64            2.8                         4%
+  25        74            4.0                        12%   <- suggested
+  15        84            6.6                        30%
+  10        89            9.9                        46%
+
+About 25 is Claude's suggestion, not decided yet.
+
+
+BUILD NOTES (Claude's suggestions)
+----------------------------------
+- Toolbox vs. Guided Passage: the opponent picks, so they'll hand over the
+  least useful tool. Two ways to handle it:
+    a) Every nonland card should be good to get at any time.
+    b) Put the situational tools on LANDS (removal, card draw, graveyard hate,
+       creature lands). Those stay out of the two nonland picks.
+- To get the exact tool you want, use searches YOU control, including land
+  searches. Those also trigger Scute Swarm when the land enters.
+- Keep creatures very few. If Scute Swarm is the only creature left in the
+  library, they have to give it to you.
+- Extra land drops matter a lot, since the hand will be full of lands.
+- Avoid Dryad Arbor: it's also a creature, so they could pick it over Scute Swarm.
+- Avoid cards with a spell on the front and a land on the back. They count as
+  nonland in the library.
+- Removal is easy to run short on with so few spells. Plan for it early.
+- Lands: lots of basics, plus utility lands as the tools. Not too many
+  colorless ones, since Guided Passage needs green, blue and red.
+
+
+STILL TO DECIDE
+---------------
+[ ] Front commander. Must include green, blue and red to run Guided Passage.
+    One that allows extra land drops would fit well.
+[ ] Final nonland count.
+[ ] Which tools go in the toolbox, and which can be lands.
+[ ] How to protect the Swarm from board wipes.
+[ ] Deck name.
