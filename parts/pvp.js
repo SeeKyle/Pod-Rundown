@@ -4,7 +4,7 @@
    ('pvp' enemies): a hit on a stand-in lands on the real hero through his own armor, dodge, blocks and shields.
    Zombies live in the game of whichever team is closest; the other side has a linked copy it can hit too. */
 const PVP={stunMax:1,stunCd:3,kbCd:2,abFloor:.35,   /* 0.12.919 (Kyle) fairness: after a stun a hero can't be stunned again for 3s, or shoved again for 2s; no ability comes back in under 35% of its listed cooldown, whatever resets it */
-  W:1152,R:200/3,tick:.5,inf:5,need:50,lock:60,every:30,win:50,wipe:3,wipeHp:.5,dmg:.55,gold:25,trickle:15,gap:2,special:25,cap:26,   /* R = 200px around a flag; inf = influence per hero every half second */
+  W:1152,R:200/3,tick:.5,inf:5,need:50,lock:60,every:30,win:50,wipe:3,wipeHp:.5,dmg:.55,gold:25,trickle:15,gap:5,special:27,cap:26,   /* R = 200px around a flag; inf = influence per hero every half second */
   flags:[192,576,960],
   modes:{flags:{n:'Control the Point',icon:'🚩',biome:0,win:50,d:'Stand near a flag to fill it. Every 30s each flag you hold pays 1 point. First team to 50 wins.'},
          loot:{n:'Supply Run',icon:'📦',biome:2,win:150,d:'Loot the cars along the street (10 points) or raid the rivals\' crates (25 points) and haul the goods back to your own crates. First team to 150 wins.'}},
