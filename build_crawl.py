@@ -10,6 +10,7 @@ import time
 src = src.replace('/*__EVENTS__*/', open(D+'/parts/events.js').read())   # 0.12.325 events
 src = src.replace('/*__PVP__*/', open(D+'/parts/voices.js').read()+open(D+'/parts/rivals.js').read()+open(D+'/parts/pvp.js').read())   # 0.12.918 PvP
 src = src.replace('/*__SEASON__*/', open(D+'/parts/season.js').read())   # 0.12.920 season gear, item level, power
+src = src.replace('/*__MEAT__*/', open(D+'/parts/meat.js').read())   # 0.12.930 Meat
 src = src.replace('/*__PIRATE__*/', open(D+'/parts/pirate.js').read())   # 0.12.919 Captain_Saltjaw
 src = src.replace('/*__CRAWLUI__*/', ui).replace('__VER__', str(int(time.time())))
 open(D+'/crawl.js', 'w').write(src)
