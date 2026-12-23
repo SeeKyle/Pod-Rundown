@@ -634,6 +634,6 @@ TEXTS.update(_KF)
 # 0.12.857: Kyle's Pennywise (Jolly Balloon Man)
 from takeaways_boros import T as _BR
 TEXTS.update(_BR)
-# 0.12.933: Kyle's General Oldschool
+# 0.12.933: Kyle's The Old Guard
 from takeaways_oldschool import T as _OS
 TEXTS.update(_OS)

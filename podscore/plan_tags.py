@@ -510,10 +510,10 @@ GROUPS['boros'] = [
   ('copy makers', R(r"token that's a copy|copy of"), 'threats'),
 ]
 
-# ---- 0.12.933 Kyle's General Oldschool (General Jarkeld): old-border Soldiers
+# ---- 0.12.936 Kyle's The Old Guard (Jareth, Leonine Titan; was General Oldschool under Jarkeld): old-border Soldiers
 RULES['oldschool'] = dict(
-  C=('a creature that likes combat tricks: first strike, provoke, banding or a tap ability',
-     ANY(R(r'[Bb]anding|First strike|Provoke|attacking or blocking|attacking creature'))),
+  C=('helps Jareth: protects him, gets him past blockers, untaps him or lets him block more',
+     R(r'protection from|remove target attacking creature|untap all creatures you control|block an additional creature\.?$|[Tt]arget blocking creature|target creature this turn by a source')),
   T=('Soldiers, Soldier payoffs and cards that tap your army to control the board',
      ANY(TY(r'Soldier'), R(r'Soldier|chosen type|untapped (creatures|white creatures)|[Cc]reatures? you control'))))
 GROUPS['oldschool'] = [

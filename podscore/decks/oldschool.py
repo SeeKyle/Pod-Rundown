@@ -1,7 +1,8 @@
 from formulas import *
 import importlib
 C = 1
-META = {'file': 'General_Oldschool', 'deck': 'General Oldschool', 'icon': '🛡️', 'owner': 'Kyle', 'colors': 1, 'cmdr': ['General Jarkeld'], 'secret': [], 'archetype': 'Old-School Soldiers', 'board': 9, 'creatures': 8}
+META = {'file': 'The_Old_Guard', 'deck': 'The Old Guard', 'icon': '🦁', 'owner': 'Kyle', 'colors': 1, 'cmdr': ['Jareth, Leonine Titan'], 'secret': [], 'archetype': 'Old-School Soldiers', 'board': 9, 'creatures': 8}
+# 0.12.936 (Kyle): Jareth leads, General Jarkeld moved to the 99, deck renamed from General Oldschool to The Old Guard.
 # 0.12.933 (Kyle): mono-white old-border Soldiers. 0.12.935: nine swaps from his own cards; all the banding creatures came out.
 # Banding has no formula of its own. It lets you split the other creature's combat damage, so it is scored as partial damage prevention (Survival).
 # Provoke picks a blocker and fights it: a small repeatable, conditional answer.

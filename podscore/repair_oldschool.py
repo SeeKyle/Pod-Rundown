@@ -1,4 +1,4 @@
-# Needs Repair for Kyle's General Oldschool (prices: Scryfall, 2026-12-23, cheapest old-frame printing).
+# Needs Repair for Kyle's The Old Guard (was General Oldschool) (prices: Scryfall, 2026-12-23, cheapest old-frame printing).
 # Kyle (2026-12-23): if a Soldier has to be cut, only look at the banding ones first (all gone since 0.12.935). He wants to keep Mounted Archers, Holy Day and Shield Dancer. The deck should draw more.
 # Every swap has an old-frame printing. Kept in repair_live.json so the auto-picker can't re-pair them.
 P={"Worn Powerstone":.59,"Marble Diamond":.35,"Arcane Signet":2.41,"Pearl Medallion":13.17,"Glorious Anthem":.46,"Aven Brigadier":2.45,"Soltari Champion":4.71,"Coat of Arms":18.90,
