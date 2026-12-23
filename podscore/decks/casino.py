@@ -30,7 +30,7 @@ TAGS = {
  "Hellkite Tyrant": T('flying trample; steals artifacts on hit; 20 artifacts wins', tall(6, 6), evasive(6, 'fly', two=1), answer(6, 'steal', eng=1, cond=0.5, kinds='a'), finish('Alt Win', 0, 6, cond=0.4)),
  "Big Score": T('instant: discard 1, draw 2, two Treasures', draw(1, 4, imm=1), ramp(2, 4, imm=1, nc=1, color=2, kind='T')),
  "Phyrexian Scriptures": T('saga: one creature becomes an artifact, then destroy all nonartifact creatures, then exile opponents\' graveyards', answer(4, wipe=1, oneside=0.5, kinds='cg')),
- "Professional Face-Breaker": T('menace; hits make Treasure; sacrifice Treasure: impulse draw', ramp(1, 3, nc=1, color=2), draw(1, 3, eng=1, src='S', restr=1)),
+ "Professional Face-Breaker": T('menace; hits make Treasure; sacrifice Treasure: impulse draw', ramp(1, 3, nc=1, color=2), draw(1, 3, eng=1, src='S', thisturn=1)),
  "Night Shift of the Living Dead": T('nudge die rolls by 1 for 1 life; 6s make Zombies', feeds('threats', eng=1, what='turns 3s into 4s and 5s into 6s'), wide(2, 4, eng=1)),
  "Rain of Riches": T('two Treasures; first Treasure spell each turn cascades', ramp(2, 5, kind='T', color=2), draw(1, 5, eng=1, restr=1, label='Cascade: a free spell each turn (MV:5)')),
  "Inspiring Leader": T('background: your commander gives creature tokens +2/+2', board(2, 8, 3, cond=0.8)),
@@ -104,3 +104,6 @@ add_tags(TAGS, 'Alibou, Ancient Witness', 'artifact attacks shoot X damage at an
 # 0.12.939 missed-tag audit: effects in the card text that a rule or a same-effect card already scores
 add_tags(TAGS, 'Fain, the Broker', '', scale(wide(2, 3, eng=1), 0.5), scale(evasive(2, 'fly'), 0.5))
 add_tags(TAGS, 'Mastermind Plum', '', scale(ramp(1, 3, color=2), 0.3))
+
+# 0.12.945 (Kyle) second tag pass
+add_tags(TAGS, 'Descent into Avernus', 'everyone gets the Treasures', politics(3, hug=1, sym=1))

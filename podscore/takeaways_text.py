@@ -506,7 +506,7 @@ TEXTS['scare'] = dict(
          "Build the scare: mutate Illuna or Archipelagore onto the biggest body for flying, trample and free permanents."],
  wins=_w(("Mutated monster", "Illuna mutated onto a 10/10 Hydra: flying, trample and a free permanent every mutate."),
          ("Adephage copies", "Giant Adephage copies itself on every hit."), ("Card avalanche", "Professor Hulk and Xyris draw a pile on hits.")),
- fears=["Removal on a mutate pile loses every card in it.", "Few ways to protect the big pile: Hit-Monkey and Inspiring Call only.", "Survival is low (2): wipes reset everything."],
+ fears=["Removal on a mutate pile loses every card in it.", "Few ways to protect the big pile: Hit-Monkey and Inspiring Call only.", "Survival is low (3): wipes reset everything."],
  tips=["Mutate under (not over) a creature when you want to keep its stats but add abilities.", "Mutate onto the creature that already has the counters (Mossborn, Warden, Ulvenwald).", "Keep a dork back so Goreclaw and Temur Battlecrier discounts can chain two creatures a turn."],
  land="37 lands with five dorks and Search for Tomorrow; 58% reach 5 by turn 6 and 5 enter tapped. Steam Vents took Temple of Epiphany's spot, and Scalding Tarn can fetch it. Swap Temple of Mystery and Oran-Rief for a Forest and an Island to curve out faster.",
  removal_text="Gemrazer, Sunder Shaman, Trygon Predator, Scion of Calamity (artifacts/enchantments), Screamer-Killer, Steel Hellkite, Thieving Skydiver, Rampaging War Mammoth and Archipelagore's tap-down. Creature removal is thin; a Beast Within would help.",

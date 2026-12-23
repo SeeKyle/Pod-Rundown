@@ -110,3 +110,5 @@ add_tags(TAGS, 'Thorin, Mountain-king', 'trample', evasive(3, 'trample'))
 # 0.12.939 missed-tag audit: effects in the card text that a rule or a same-effect card already scores
 add_tags(TAGS, 'Dragon Throne of Tarkir', '', finish('Overrun', 14, 4, eng=1, cond=0.5), gives_ev(8, 'trample', 4, eng=1, cost=1, cond=0.5))
 add_tags(TAGS, 'Plundering Barbarian', '', scale(ramp(1, 3, kind='T', color=2), 0.5))
+# 0.12.945 (Kyle) second tag pass
+add_tags(TAGS, 'Dwarven Mauler', 'moves Equipment onto it for two less, every time', scale(ramp(2, 1, boost=True), 0.3))

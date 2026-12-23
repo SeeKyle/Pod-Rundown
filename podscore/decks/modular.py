@@ -85,3 +85,6 @@ add_tags(TAGS, 'Team Pennant', 'trample', gives_ev(5, 'trample', 1))
 add_tags(TAGS, 'Ring of Valkas', 'haste for the creature wearing it', gives_ev(0, 'fly', 2, eng=1, cost=1, label='Reach: haste for one creature (equipment)'))
 add_tags(TAGS, 'Strider Harness', 'haste for the creature wearing it', gives_ev(0, 'fly', 3, eng=1, cost=1, label='Reach: haste for one creature (equipment)'))
 add_tags(TAGS, 'Assault Suit', 'haste for the creature wearing it', gives_ev(0, 'fly', 4, eng=1, cost=1, label='Reach: haste for one creature (equipment)'))
+
+# 0.12.945 (Kyle) second tag pass
+add_tags(TAGS, 'Descent into Avernus', 'everyone gets the Treasures', politics(3, hug=1, sym=1))

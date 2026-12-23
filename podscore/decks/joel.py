@@ -116,3 +116,5 @@ add_tags(TAGS, 'Bastion of Remembrance', 'a 1/1 on ETB', wide(1, 3))
 add_tags(TAGS, 'Psychotrope Thallid', '', wide(0.3, 3, eng=1))
 add_tags(TAGS, 'Sifter of Skulls', '', ramp(1, 4, kind='T'))
 add_tags(TAGS, 'Pawn of Ulamog', '', ramp(1, 3, kind='T'))
+# 0.12.945 (Kyle) second tag pass
+add_tags(TAGS, 'Grismold, the Dreadsower', 'everyone gets a Plant each turn', politics(3, hug=1, sym=1))

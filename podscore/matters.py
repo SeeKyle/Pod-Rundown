@@ -38,7 +38,8 @@ def extra_land(tx):
     return False
 # 0.12.928 Exile Matters: a card counts when it lets YOU cast or play something from exile (cascade, discover, suspend, hideaway, rebound, foretell, plot,
 # warp, adventures, "exile the top card, you may play it"). Casting straight off the library or out of the graveyard doesn't count, and neither does a discover handed to an opponent.
-EXILE_CAST = re.compile(r"\bcascades?\b|(?<!that player )\bdiscovers? (\d|x)|\bsuspend\b|\bhideaway\b|\brebound\b|\bforetell\b|\bplot\b|\bwarp \{|\bairbend|on an adventure|exile[^()]{0,220}you may (play|cast) [^.]{0,60}(this turn|exiled|without paying|for as long|from among|until|other cards)", re.I | re.S)
+# 0.12.945 (Kyle): "Until the end of your next turn, you may play those cards" (Light Up the Stage, Reckless Impulse) was being missed
+EXILE_CAST = re.compile(r"\bcascades?\b|(?<!that player )\bdiscovers? (\d|x)|\bsuspend\b|\bhideaway\b|\brebound\b|\bforetell\b|\bplot\b|\bwarp \{|\bairbend|on an adventure|until the end of your next turn, you may (play|cast) |exile[^()]{0,220}you may (play|cast) [^.]{0,60}(this turn|exiled|without paying|for as long|from among|until|other cards)", re.I | re.S)
 def exile_cast(tx):
     low = tx.lower()
     if re.search(r"(that player|its owner|their owner)[^.]{0,30}discovers", low) and not re.search(r"cascade|\bdiscover \d", low): return False

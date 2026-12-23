@@ -269,8 +269,11 @@ def score_deck(key, info):
                     e['pts'] = round(e['pts'] + e['eqpen'], 3); e['label'] += ' (equip cost covered)'
     # 0.10.1 Body floor: creatures scoring under 0.5 count their body
     for c in cards:
-        if c['type'] == 'Creature' and not c['is_land'] and sum(e['pts'] for e in c['entries']) < 0.5 and c['name'] in PT:
+        if c['type'] == 'Creature' and not c['is_land'] and sum(e['pts'] for e in c['entries']) < 0.5 and c['name'] in PT and not any(e.get('kind') == 'body' for e in c['entries']):   # 0.12.945: a body its own tags already count isn't counted twice
             c['entries'] += body(*PT[c['name']])
+    # 0.12.945 (Kyle) small keywords, read off the card text the same way in every deck
+    import keywords as _kw
+    _kw.apply(cards, CT_)
     # 0.10.4 Wide saturation: Wide points past 12 count half (0.12.647; was 10) (scaled across every token maker)
     wide = [e for c in cards for e in c['entries'] if e.get('kind') == 'wide']
     W = sum(e['pts'] for e in wide)

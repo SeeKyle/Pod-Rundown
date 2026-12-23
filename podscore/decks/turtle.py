@@ -124,3 +124,7 @@ add_tags(TAGS, 'March of the Multitudes', 'lifelink tokens', survive(3, life=3, 
 add_tags(TAGS, 'Beastmaster Ascension', '', finish('Overrun', 20, 3, eng=1, cond=0.6))
 add_tags(TAGS, 'Jetmir, Nexus of Revels', '', finish('Damage Doubler', 12, 4, eng=1, cond=0.5))
 add_tags(TAGS, 'Foot Chopper', 'makes the 1/1 that carries it', wide(1, 2))
+
+# 0.12.945 (Kyle) second tag pass
+add_tags(TAGS, 'Kibo, Uktabi Prince', '', politics(3, hug=1, sym=1))
+add_tags(TAGS, 'Baxter, Fly in the Ointment', 'grows with every card you draw', board(1.5, 1, 4))

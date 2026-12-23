@@ -78,7 +78,7 @@ TAGS = {
  'Mask of Memory': T('hits: draw 2 discard 1', select(2, loot=2, eng=1)),
  'Mossfire Valley': T('R/G filter land', land(1, C)),
  'Path of Ancestry': T('tapped any commander color', land(2, C, 'T')),
- 'Professional Face-Breaker': T('menace; hits make Treasure; sacrifice Treasure: impulse draw', ramp(1, 3, nc=1, color=2), draw(1, 3, eng=1, src='S', restr=1), evasive(2, 'menace')),
+ 'Professional Face-Breaker': T('menace; hits make Treasure; sacrifice Treasure: impulse draw', ramp(1, 3, nc=1, color=2), draw(1, 3, eng=1, src='S', thisturn=1), evasive(2, 'menace')),
  'Radiant Grove': T('tapped G/W typed', land(1, C, 'T', typed=1)),
  'Rain of Riches': T('two Treasures; first Treasure spell each turn cascades', ramp(2, 5, kind='T', color=2), draw(1, 5, eng=1, restr=1, label='Cascade: a free spell each turn (MV:5)')),
  'Reckless Endeavor': T('roll two d12: one result hits every creature, the other makes Treasures', answer(7, wipe=1, cond=0.7), ramp(6, 7, kind='T', color=2)),

@@ -87,3 +87,6 @@ TAGS["Last Light of Durin's Day"] = T('six Mountains later: any Dragon straight 
     select(2, dig=1, label='Mountaincycling (MV:2)'))
 TAGS['Vessel of Volatility'] = T('save up a burst of red mana', ramp(2, 2, kind='T'))
 TAGS['Pumpkin Bombs'] = T('discard two, draw three (feeds Feldon); then an opponent gets it', draw(1, 2))
+# 0.12.945 (Kyle) second tag pass
+add_tags(TAGS, 'Brion Stoutarm', 'a sacrifice outlet for a creature that would die anyway', survive(4, sac=1))
+add_tags(TAGS, 'Darksteel Splicer', '', [E('survival', 0.2, 'Keyword: your Golems are indestructible', kind='survive', part='Endure')])

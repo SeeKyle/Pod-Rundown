@@ -59,17 +59,17 @@ TAGS = {
  "Hinterland Harbor": T('G/U check land', land(1, C, 0.6)),
  "Hraesvelgr of the First Brood": T('5/5 flying vigilance ward; noncreature spells make a creature unblockable',
     tall(5, 5, hard=1), evasive(5, 'fly'), gives_ev(9, 'unblock', 5, eng=1)),
- "Broodbirth Viper": T('myriad; hits draw', draw(1, 5, eng=1, restr=1)),
+ "Broodbirth Viper": T('myriad: attacks everyone, each copy draws', draw(2, 5, eng=1, restr=1), wide(3, 5, eng=1)),
  "Trygon Predator": T('flier; hits destroy an artifact or enchantment', evasive(2, 'fly'), answer(3, 'destroy', hits='2', eng=1, cond=0.6, kinds='ae')),
  "Savageborn Hydra": T('double strike; X counters; grows each turn', tall(5, 5, cond=0.8)),
- "Picnic Ruiner // Stolen Goodies": T('double strike with a power 4+ friend; adventure: three counters', board(3, 1, 4, oneoff=1), body(2, 2)),
+ "Picnic Ruiner // Stolen Goodies": T('double strike with a power 4+ friend; adventure: three counters', board(3, 1, 4, oneoff=1), body(2, 2), [E('finish', 0.4, 'Mutate base: attacks with double strike next to a 4-power creature', kind='finish')]),
  "Temple of Mystery": T('tapped G/U scry land', land(1, C, 'T'), select(0, scry=1, onland=1)),
  "Cinder Glade": T('R/G typed dual', land(1, C, 0.5, typed=1)),
  "Restless Ridgeline": T('tapped R/G manland that pumps and untaps an attacker', land(1, C, 'T', flex=1)),
  "Temple of Abandon": T('tapped R/G scry land', land(1, C, 'T'), select(0, scry=1, onland=1)),
  "Heartwood Storyteller": T('noncreature spells let their opponents draw', draw(1, 3, eng=1, restr=1, sym=1)),
  "Somberwald Sage": T('three mana for creatures', ramp(3, 3, nc=0, color=2)),
- "Scion of Calamity": T('5/5 myriad; hits destroy an artifact or enchantment', tall(5, 5), answer(5, 'destroy', hits='2', eng=1, cond=0.6, kinds='ae')),
+ "Scion of Calamity": T('5/5 myriad: attacks everyone, each hit destroys an artifact or enchantment', tall(5, 5), wide(5, 5, eng=1), answer(5, 'destroy', hits='2', eng=1, cond=0.6, kinds='ae')),
  "Steam Vents": T('U/R shock land', land(1, C, life=1, typed=1)),
  "Professor Hulk": T('6/6 trample; hits draw that many', tall(6, 6), evasive(6, 'trample'), draw(3, 6, eng=1, restr=1)),
  "Steel Hellkite": T('5/5 flier; X: destroy MV X permanents of a player it hit', tall(5, 6), evasive(5, 'fly'), answer(6, 'destroy', hits='any', eng=1, cond=0.5, kinds='aep')),
@@ -97,3 +97,6 @@ add_tags(TAGS, 'Towering Titan', 'sac a defender: team trample', gives_ev(10, 't
 
 # 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
 add_tags(TAGS, 'Nikya of the Old Ways', '5/5 body', tall(5, 5))
+# 0.12.945 (Kyle) second tag pass
+add_tags(TAGS, 'Faerie Vandal', 'grows with your card draw', board(2, 1, 2))
+add_tags(TAGS, 'Trailtracker Scout', 'late game: brings a permanent back', scale(survive(2, ret=1, eng=1), 0.25))

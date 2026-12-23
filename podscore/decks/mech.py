@@ -119,3 +119,6 @@ add_tags(TAGS, 'Pentavus', 'flying Pentavites', evasive(3, 'fly'))
 # 0.12.729 (Kyle) tag audit: things the card text does that the tags missed
 add_tags(TAGS, 'Depthshaker Titan', '5/5 body', tall(5, 7))
 add_tags(TAGS, 'Rolling Hamsphere', 'every attack shoots X damage at any target', answer(7, 'damage', hits='any', eng=1, cond=0.6))
+
+# 0.12.945 (Kyle) second tag pass
+add_tags(TAGS, 'Marching Duodrone', '', politics(2, hug=1, sym=1))

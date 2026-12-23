@@ -72,7 +72,7 @@ TAGS = {
  "Llanowar Wastes": T('B/G pain land', land(1, C, life=1)),
  "Lathiel, the Bounteous Dawn": T('lifelink; life gained becomes counters each end step (Cosmic lifelink)', board(1, 5, 4)),
  "Origin of Spider-Man": T('saga: Spider token, counter, double strike', wide(2, 2), finish('Burst', 5, 2)),
- "Araña, Heart of the Spider": T('attacks put a counter out; modified hits impulse draw', board(1, 1, 3), draw(1, 3, eng=1, src='S', restr=1)),
+ "Araña, Heart of the Spider": T('attacks put a counter out; modified hits impulse draw', board(1, 1, 3), draw(1, 3, eng=1, src='S', thisturn=1)),
  "Sodden Verdure": T('G/U typed dual', land(1, C, 0.5)),
  "Shared Roots": T('basic onto the battlefield', ramp(1, 2, nc=1, color=2, land=1, kind='L')),
  "Biorganic Carapace": T('+2/+2; hits draw per modified creature', pump(2, 4, equip=2, base=5), draw(2, 4, eng=1, restr=1)),

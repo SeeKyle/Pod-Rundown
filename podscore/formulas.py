@@ -85,7 +85,7 @@ def tall(power, mv, lvl=0, hard=0, haste=0, cond=1.0, label=None):
     s = 0.05 + 0.15 * power + {0: 0, 'P': 0.25, 'B': 0.5}[lvl] + 0.25 * hard + 0.25 * haste
     s = (s - _mvp(mv, 0.08, floor=3)) * cond   # 0.10.12: -0.08 per mana above 3 (was -0.10 above 1)
     tag = {0: '', 'P': ' Pressure', 'B': ' Bomb'}[lvl]
-    return [E('threats', s, label or f'Threat: Tall ({power:g}){tag} (MV:{mv})', kind='tall', bomb=lvl == 'B')]
+    return [E('threats', s, label or f'Threat: Tall ({power:g}){tag} (MV:{mv})', kind='tall', bomb=lvl == 'B', haste=bool(haste))]
 
 def nc_threat(mv, lvl='P', label=None):
     s = 0.05 + {'P': 0.25, 'B': 0.5}[lvl] - _mvp(mv, 0.10)

@@ -105,6 +105,8 @@ TAGGING NOTES
   - kind 'E' = every turn, 'L' = one-off but lasting (a land), 'T' = one-off temporary (Treasure burst, rituals).
   - Cost reducers: ramp(amount, mv, boost=True). A reducer for one card type = scale it.
   - Lands: land(extra colors, deck colors C, entry 'U'/'T'/chance untapped). Snow-Covered basics are basics.
+  - 0.12.945 Play it this turn: "exile the top card, you may play it this turn" uses thisturn=1 (play it now or lose it).
+    "Until the end of your next turn" has no penalty.
   - 0.12.940 Untapped lands (Kyle), in lands.py: any land that adds 2+ colors and can come in untapped gets a small bump, read from its own text.
       Easy +0.35 (0.12.942): always untapped, just pay life (shock lands), or 'two or more opponents'.
       Medium +0.20: needs a basic land type out or in hand, third land or later, Fabled Passage, Verges.
@@ -185,7 +187,16 @@ TAGGING NOTES
 AUTOMATIC CARD RULES
   - Quick Air: an evasive creature that isn't a Tall threat gets 0.10 + 0.05 x power (max 3) + 0.10 x (3 - MV, min 0).
   - Commander copy engine: Plan Tag C creatures' Tall entries x (1 + (mult - 1) x odds). Miirym = x1.5.
-  - Body floor: a creature scoring under 0.5 total gets a small body score (attacker here, blocker in Survival).
+  - Body floor: a creature scoring under 0.5 total gets a small body score (attacker here, blocker in Survival). Never twice (0.12.945).
+
+SMALL KEYWORDS (0.12.945, Kyle; keywords.py, runs after the body floor and before Matters)
+  Read straight off the card text, front face only, the same in every deck. Skipped when the card's own tags already score it.
+  - Survival: deathtouch 0.15, lifelink 0.15, vigilance 0.10, first strike 0.10, reach 0.05, hexproof 0.20, indestructible 0.20.
+  - Threats: haste 0.10 (only if Tall didn't count it). Consistency: flash 0.10, "can't be countered" 0.10. Reach: only one creature can block it 0.10.
+  - Whole team gets it: vigilance or first strike 0.20; deathtouch, lifelink, hexproof or indestructible 0.30. Half that for a one-turn spell.
+  - Equipment and Auras that give vigilance, first strike, deathtouch or lifelink: 0.10.
+  - A drain that also gains you life: +0.15 Survival, if its life gain isn't scored already.
+
 
 +1/+1 COUNTER RULES (0.12.558, Kyle; counters.py, runs before Matters)
   Each counter card is sorted by what it really does:
@@ -329,6 +340,7 @@ MATTERS FORMULA (deck themes; matters.py, runs after the +1/+1 counter rules)
   - Exile Matters (0.12.928, retuned 0.12.931, Kyle): counts cards that let you cast or play from exile (cascade, discover, suspend, hideaway,
     rebound, foretell, plot, adventures). Flat value 12, 3.75% per card over it. Boosts cards that care about it: paradox,
     "from anywhere other than your hand", "a spell from exile", and cards that see cascade.
+    0.12.945: "until the end of your next turn, you may play those cards" counts too (Light Up the Stage, Reckless Impulse, Worf).
   - Lifegain Matters (0.12.647, Kyle): counts nonland cards that gain you life (lifelink, Food, extort,
     drains that gain). Boosts the payoffs: "whenever you gain life", "if you gained life this turn",
     "gained or lost life", "for each 1 life you gained".

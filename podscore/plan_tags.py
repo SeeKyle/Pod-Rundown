@@ -523,3 +523,16 @@ GROUPS['oldschool'] = [
 ]
 DROP['oldschool'] = {'T': {'Shelter'}}   # protects one creature; it isn't an army payoff
 PLAN_STAT['oldschool'] = {'T': 'threats'}   # a bigger Soldier army is what makes the tappers and anthems work
+
+# ---- 0.12.945 Kyle's Ghost-Spider (Gwen Stacy // Ghost-Spider): play cards from exile, Heroes and counters
+_EX = r"[Ee]xile[^.]{0,120}(top|cards? from your hand|library)[^()]{0,260}you may (play|cast)|[Ss]uspend|[Ff]oretell|\b[Cc]ascade|[Dd]iscover \d|may cast the exiled card|exile all the cards from your hand|Exile all the cards from your hand"
+_PAY = r"anywhere other than (your|their) hand|from exile"
+RULES['ghost'] = dict(
+  C=('puts cards in exile for you to play, so Ghost-Spider grows and digs again', R(_EX)),
+  T=('pays you for playing from exile, or grows the Heroes', ANY(R(_PAY), R(r'\+1/\+1 counter|modified|Hero'))))
+GROUPS['ghost'] = [
+  ('plays from exile', R(_EX), 'threats'),
+  ('exile payoffs', R(_PAY), 'reach'),
+  ('counters', R(r'\+1/\+1 counter|modified'), 'threats'),
+]
+PLAN_STAT['ghost'] = {'C': 'threats', 'T': 'threats'}   # every card played from exile makes Ghost-Spider bigger

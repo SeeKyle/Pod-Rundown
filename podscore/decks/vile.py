@@ -113,3 +113,6 @@ META['cmd_engine'] = {'Ishai, Ojutai Dragonspeaker': ['tall']}
 # 0.12.362 tag audit (Kyle): effects the cards do that had no tag yet, and tags that didn't fit
 add_tags(TAGS, "Commander's Sphere", 'sacrifice to draw', draw(0.3, 3))
 add_tags(TAGS, 'Byway Barterer', 'menace', evasive(3, 'menace'))
+
+# 0.12.945 (Kyle) second tag pass
+add_tags(TAGS, 'Descent into Avernus', 'everyone gets the Treasures', politics(3, hug=1, sym=1))
