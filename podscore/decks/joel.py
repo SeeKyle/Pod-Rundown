@@ -90,6 +90,7 @@ TAGS = {
  'Dragonskull Summit': T('B/R check land', land(1, C, 0.6)),
  'Command Tower': T('any commander color', land(2, C)),
  'Fabled Passage': T('fetch a basic', land(2, C, 0.5)),
+ 'Mossfire Valley': T('R/G filter land', land(1, C)),
  'Kher Keep': T('colorless; 2 mana: a 0/1 Kobold to sacrifice every turn (two cards with Skullclamp)', land(0, C), wide(0.5, 0, eng=1, cost=1, label='Threat: Wide: a sacrifice body every turn (2 mana)')),
  'Realm of Koh': T('black, untapped with a basic; 4 mana: a 1/1 only Spirits can block', land(0, C, 0.95), wide(1, 0, eng=1, cost=2, label='Threat: Wide: an unblockable body every turn (4 mana)'), evasive(1, 'shadow', label="Reach: Evasive (1 x 0.8) only Spirits can block it")),
  'Cinder Glade': T('R/G typed dual', land(1, C, 0.5, typed=1)),
