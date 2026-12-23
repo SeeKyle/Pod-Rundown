@@ -477,8 +477,8 @@ GROUPS['kenzie_bumble'] = [
 
 # ---- 0.12.710 Kyle's Yidris Chaos
 RULES['yidris'] = dict(
-  C=('helps Yidris connect: haste, evasion, protection and pumps (his cascade turn starts on a hit)',
-     R(r"([Ee]quipped|[Ee]nchanted|[Tt]arget) creature[^.]{0,80}(haste|can't be blocked|hexproof|shroud|ward|trample|gets \+|flying|\+1/\+1 counter)|\+1/\+1 counters? on (each of any number of )?target creature|[Cc]reatures you control have haste|connives")),   # 0.12.927: only cards that help HIM; a creature with its own haste, flying or trample no longer counts
+  C=('helps Yidris connect: haste, evasion, protection, pumps and extra combats (his cascade turn starts on a hit)',
+     R(r"([Ee]quipped|[Ee]nchanted|[Tt]arget) creature[^.]{0,80}(haste|can't be blocked|hexproof|shroud|ward|trample|gets \+|flying|\+1/\+1 counter)|\+1/\+1 counters? on (each of any number of )?target creature|[Cc]reatures you control have haste|connives|additional combat")),   # 0.12.948: an extra combat is another Yidris hit; 0.12.927: only cards that help HIM; a creature with its own haste, flying or trample no longer counts
   T=('chaos: cascade, discover, free casts and cheats off the top',
      R(r'Cascade|cascade|Discover|discover|without paying|onto the battlefield|copy|anywhere other than your hand|suspend')))   # 0.12.927: paradox payoffs and suspend are part of the chaos too
 GROUPS['yidris'] = [

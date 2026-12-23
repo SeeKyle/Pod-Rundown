@@ -11664,7 +11664,7 @@
 },
 "Chaos Warp": {
 "value": 0.93,
-"our_rank": 58,
+"our_rank": 57,
 "of": 63,
 "inclusion": 28.83,
 "read": "good",
@@ -11687,7 +11687,7 @@
 "blend": 0.53
 },
 "Cosmic Crucible": {
-"value": 3.12,
+"value": 3.24,
 "our_rank": 3,
 "of": 63,
 "inclusion": 0.9,
@@ -11712,7 +11712,7 @@
 },
 "Druid of Purification": {
 "value": 0.9,
-"our_rank": 59,
+"our_rank": 58,
 "of": 63,
 "inclusion": 1.4,
 "read": "good",
@@ -11759,7 +11759,7 @@
 "blend": 0.72
 },
 "Fight Rigging": {
-"value": 1.16,
+"value": 1.15,
 "our_rank": 50,
 "of": 63,
 "inclusion": 0.91,
@@ -11783,12 +11783,12 @@
 "blend": 0.71
 },
 "Franklin Richards, Ascendant": {
-"value": 1.95,
-"our_rank": 20,
+"value": 2.02,
+"our_rank": 17,
 "of": 63,
 "inclusion": 0.4,
 "read": "good",
-"blend": 0.58
+"blend": 0.6
 },
 "Gatebreaker Ram": {
 "value": 1.31,
@@ -11848,11 +11848,11 @@
 },
 "Hit the Mother Lode": {
 "value": 2.01,
-"our_rank": 17,
+"our_rank": 18,
 "of": 63,
 "inclusion": 1.8,
 "read": "good",
-"blend": 0.73
+"blend": 0.72
 },
 "Into the Time Vortex": {
 "value": 1.62,
@@ -11862,13 +11862,13 @@
 "read": "good",
 "blend": 0.58
 },
-"Jhoira of the Ghitu": {
-"value": 1.02,
-"our_rank": 55,
+"Own the Day": {
+"value": 0.62,
+"our_rank": 63,
 "of": 63,
-"inclusion": 0.74,
+"inclusion": 0.26,
 "read": "good",
-"blend": 0.45
+"blend": 0.33
 },
 "Lightning Greaves": {
 "value": 1.7,
@@ -11895,7 +11895,7 @@
 "blend": 0.87
 },
 "Marvo, Deep Operative": {
-"value": 1.33,
+"value": 1.32,
 "our_rank": 42,
 "of": 63,
 "inclusion": 0.46,
@@ -11912,7 +11912,7 @@
 },
 "Navigation Orb": {
 "value": 0.93,
-"our_rank": 57,
+"our_rank": 56,
 "of": 63,
 "inclusion": 0.35,
 "read": "good",
@@ -11968,7 +11968,7 @@
 },
 "Sloppity Bilepiper": {
 "value": 1.0,
-"our_rank": 56,
+"our_rank": 55,
 "of": 63,
 "inclusion": 0.1,
 "read": "good",
@@ -11976,19 +11976,19 @@
 },
 "Sol Ring": {
 "value": 2.0,
-"our_rank": 18,
+"our_rank": 19,
 "of": 63,
 "inclusion": 83.28,
 "read": "good",
-"blend": 0.82
+"blend": 0.81
 },
 "Somberwald Sage": {
 "value": 2.0,
-"our_rank": 19,
+"our_rank": 20,
 "of": 63,
 "inclusion": 1.4,
 "read": "good",
-"blend": 0.7
+"blend": 0.69
 },
 "Spider Manifestation": {
 "value": 1.45,
@@ -11999,7 +11999,7 @@
 "blend": 0.66
 },
 "Sunbird's Invocation": {
-"value": 1.13,
+"value": 1.12,
 "our_rank": 51,
 "of": 63,
 "inclusion": 1.63,
@@ -12055,7 +12055,7 @@
 "blend": 0.44
 },
 "Triple Triad": {
-"value": 2.32,
+"value": 2.31,
 "our_rank": 13,
 "of": 63,
 "inclusion": 0.77,
@@ -12086,13 +12086,13 @@
 "read": "good",
 "blend": 0.8
 },
-"Wild Evocation": {
-"value": 0.58,
-"our_rank": 63,
+"World at War": {
+"value": 0.82,
+"our_rank": 59,
 "of": 63,
-"inclusion": 0.23,
+"inclusion": 1.03,
 "read": "good",
-"blend": 0.32
+"blend": 0.46
 },
 "Wild-Magic Sorcerer": {
 "value": 2.51,

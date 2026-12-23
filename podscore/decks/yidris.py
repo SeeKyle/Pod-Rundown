@@ -51,7 +51,7 @@ DECK = [
  'Hit the Mother Lode',
  'Into the Time Vortex',
  'Izzet Guildgate',
- 'Jhoira of the Ghitu',
+ 'Own the Day',
  'Karplusan Forest',
  'Lightning Greaves',
  'Llanowar Loamspeaker',
@@ -91,7 +91,7 @@ DECK = [
  'Twilight Mire',
  'Urban Evolution',
  "Uro, Titan of Nature's Wrath",
- 'Wild Evocation',
+ 'World at War',
  'Wild-Magic Sorcerer',
  'Winged Boots',
  'Xenagos, God of Revels',
@@ -155,4 +155,7 @@ _ALL.update({
 })
 # 0.12.947 (Kyle): Glaive in, Greenweaver Druid out. About three Gates out by the time it swings.
 _ALL['Glaive of the Guildpact'] = T('+1/+0 for each Gate, vigilance, menace', pump(3, 2, equip=3), gives_ev(5, 'menace', 2, eng=1))
+# 0.12.948 (Kyle): World at War and Own the Day in, Wild Evocation and Jhoira of the Ghitu out.
+_ALL['Own the Day'] = T('untaps attackers for another combat; about 4 mana, since this deck usually attacks one or two players', finish('Extra Combat', 12, 4))
+_ALL['World at War'] = T('another combat now, and rebound for a free one next turn when cast from hand', finish('Extra Combat', 12, 5), rebound(finish('Extra Combat', 12, 5)))
 TAGS = {n: _ALL[n] for n in DECK}
