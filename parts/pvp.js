@@ -17,8 +17,8 @@ HITBOX.hero={w:20,h:46};
 const PVP_E={scale:1,aimScale:1,hp:100,spd:0,atk:1,reach:12,armorPts:0,kbRes:.4,name:'Rival',xp:0,pts:0,score:0,goldChance:0,itemChance:0,poise:1};
 function pvpPick(L){let r=Math.random();for(const [v,w] of L){if((r-=w)<0)return v;}return L[L.length-1][0];}
 /* random gear that suits the hero: his weapon kind, any armor, trinket and potion */
-function pvpGear(slot,k,R){const C=CHAR[k]||{},pj=(C.ranged&&C.ranged.proj)||((STYLE[k]||{}).proj),kind=!C.ranged||(STYLE[k]||{}).atk==='blade'?'melee':/arrow|quarrel/.test(pj||'')?'bow':'gun';const E=gearOn(slot,k);
-  for(const [sl] of gearSlotsOf(k)){const s=sl[0],r=pvpPick(R.gear);let L=GEAR_DB.filter(d=>d.s===s&&d.r===r&&(s!=='W'||d.k===kind));if(!L.length)L=GEAR_DB.filter(d=>d.s===s&&d.r<=2&&d.r>=1&&(s!=='W'||d.k===kind));
+function pvpGear(slot,k,R){const C=CHAR[k]||{},pj=(C.ranged&&C.ranged.proj)||((STYLE[k]||{}).proj),kind=!C.ranged||(STYLE[k]||{}).atk==='blade'?'melee':/arrow|quarrel/.test(pj||'')?'bow':'gun';const E=gearOn(slot,k),hand=rolesOf(k).includes('handler');   /* only Handlers get summoner gear */
+  for(const [sl] of gearSlotsOf(k)){const s=sl[0],r=pvpPick(R.gear);let L=GEAR_POOL.filter(d=>d.s===s&&d.r===r&&(!d.sumG||hand)&&(s!=='W'||d.k===kind));if(!L.length)L=GEAR_POOL.filter(d=>d.s===s&&d.r<=2&&d.r>=1&&(!d.sumG||hand)&&(s!=='W'||d.k===kind));
     if(L.length)E[sl]=newGear(L[Math.floor(Math.random()*L.length)].id,null,pvpPick(R.q));}}
 function pvpTeam(rank,n){const R=PVP.rank[rank],keys=Object.keys(TREE7).filter(k=>CHAR[k]&&T7_PRESET[k]&&DATA.heroes.some(h=>h.key===k)).sort(()=>Math.random()-.5).slice(0,n||3);
   const slot=newSlot('rival');for(const k of keys){const H=slot.heroes[k];H.lvl=Math.max(1,R.lvl+Math.floor(Math.random()*3)-1);H.tk=k;treeInit(H);H.plan7=Math.random()<.5?1:2;t7PlanApply(k,H);pvpGear(slot,k,R);}
