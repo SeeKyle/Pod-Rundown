@@ -9,9 +9,6 @@ def S(*xs):
 SB, MD, AC = 'Super budget', 'Medium', 'Any cost'
 REPAIR_KF = {
  'klingon': [
-  dict(card='Indelicate Healer', read=3, why='Lifelink only on turns a Warrior enters, on a plain 3/3. Survival is low (5).', swaps=S(
-    (SB, 'Unbreakable Formation', 'the team gets indestructible on the big attack turn'), (SB, 'Brave the Elements', 'one mana: protection for every white creature'),
-    (MD, 'Flawless Maneuver', 'free when Worf is out: the whole team indestructible'), (AC, "Teferi's Protection", 'the whole board and your life safe for a turn'))),
   dict(card='Mind Stone', read=3, why='A fine rock, but the deck has 13 ramp cards already. Cards is low (5).', swaps=S(
     (SB, 'Skullclamp', 'every 1/1 token becomes two cards: Cards is low (5)'), (SB, 'Bitter Reunion', 'loot now, and team haste on a big turn'),
     (MD, 'Black Market Connections', 'cards, Treasure or a token every turn'), (AC, 'The One Ring', 'a turn of protection, then a growing card engine'))),

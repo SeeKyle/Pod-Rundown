@@ -16,7 +16,7 @@ TAGS = {
  "Galvanizing Tenor": T('menace; battlefront: goad up to X creatures each attack', tall(4, 4), evasive(4, 'menace'), politics(4, goadx=1, eng=1)),
  "Gnarling Targ": T('trample; whenever you attack, Klingons and Warriors +2/+0 and trample', tall(4, 5), board(2, 8, 5), gives_ev(8, 'trample', 5, eng=1)),
  "Imperial Hullbreachers": T('squad fliers with battle cry', wide(4, 5), evasive(2, 'fly'), board(1, 8, 3)),
- "Indelicate Healer": T('team lifelink whenever a Klingon or Warrior enters', survive(3, life=6), body(3, 3)),
+ "Lovisa Coldeyes": T('Warriors +2/+2 and haste (24 Warriors plus the tokens; helps opponents\' Warriors too)', board(2, 10, 5), gives_ev(0, 'fly', 5, eng=1, label='Reach: team haste'), body(3, 3)),
  "Kang, Suspicious Captain": T('goads an opposing creature (and himself); goaded attacks put counters on your creature',
     tall(4, 4), politics(4, goad1=1), board(1, 3, 4)),
  "Koloth, Tribble Hunter": T('each player gets two goaded 1/1 Tribbles every end step (theirs must attack someone else)',

@@ -13631,44 +13631,44 @@
 },
 "Klingon Fury": {
 "Chancellor Gorkon": {
-"value": 0.94,
-"our_rank": 49,
+"value": 0.93,
+"our_rank": 51,
 "of": 61,
 "inclusion": 0.18,
 "read": "good",
-"blend": 0.37
+"blend": 0.36
 },
 "Combat Celebrant": {
 "value": 0.84,
-"our_rank": 51,
+"our_rank": 52,
 "of": 61,
 "inclusion": 2.99,
 "read": "good",
-"blend": 0.58
+"blend": 0.57
 },
 "Curzon Dax, Bound by Blood": {
 "value": 1.38,
+"our_rank": 42,
+"of": 61,
+"inclusion": 0.26,
+"read": "good",
+"blend": 0.43
+},
+"Gagh Slinger": {
+"value": 1.41,
 "our_rank": 41,
 "of": 61,
 "inclusion": 0.26,
 "read": "good",
 "blend": 0.44
 },
-"Gagh Slinger": {
-"value": 1.41,
-"our_rank": 40,
-"of": 61,
-"inclusion": 0.26,
-"read": "good",
-"blend": 0.44
-},
 "Galvanizing Tenor": {
-"value": 1.92,
-"our_rank": 22,
+"value": 1.89,
+"our_rank": 24,
 "of": 61,
 "inclusion": 0.15,
 "read": "good",
-"blend": 0.51
+"blend": 0.5
 },
 "Gnarling Targ": {
 "value": 3.57,
@@ -13680,35 +13680,35 @@
 },
 "Imperial Hullbreachers": {
 "value": 2.43,
-"our_rank": 11,
+"our_rank": 12,
 "of": 61,
 "inclusion": 0.16,
 "read": "good",
-"blend": 0.58
+"blend": 0.57
 },
-"Indelicate Healer": {
-"value": 0.78,
-"our_rank": 54,
+"Lovisa Coldeyes": {
+"value": 2.45,
+"our_rank": 11,
 "of": 61,
-"inclusion": 0.15,
+"inclusion": null,
 "read": "good",
-"blend": 0.34
+"blend": 0.52
 },
 "Kang, Suspicious Captain": {
 "value": 1.58,
-"our_rank": 31,
+"our_rank": 32,
 "of": 61,
 "inclusion": 0.2,
 "read": "good",
-"blend": 0.48
+"blend": 0.47
 },
 "Koloth, Tribble Hunter": {
 "value": 2.03,
-"our_rank": 19,
+"our_rank": 20,
 "of": 61,
 "inclusion": 0.3,
 "read": "good",
-"blend": 0.56
+"blend": 0.55
 },
 "Kor, Cause of Vengeance": {
 "value": 4.11,
@@ -13719,7 +13719,7 @@
 "blend": 0.72
 },
 "Korok, Liberated Rage": {
-"value": 2.65,
+"value": 2.62,
 "our_rank": 8,
 "of": 61,
 "inclusion": 0.47,
@@ -13727,7 +13727,7 @@
 "blend": 0.66
 },
 "Kurn, Son of Mogh": {
-"value": 2.56,
+"value": 2.57,
 "our_rank": 9,
 "of": 61,
 "inclusion": 0.26,
@@ -13736,11 +13736,11 @@
 },
 "Martok, Hero of the Empire": {
 "value": 1.19,
-"our_rank": 46,
+"our_rank": 47,
 "of": 61,
 "inclusion": 0.16,
 "read": "good",
-"blend": 0.39
+"blend": 0.38
 },
 "Professional Face-Breaker": {
 "value": 3.59,
@@ -13752,7 +13752,7 @@
 },
 "Qo'noS Quartermaster": {
 "value": 2.33,
-"our_rank": 13,
+"our_rank": 14,
 "of": 61,
 "inclusion": 0.19,
 "read": "good",
@@ -13760,7 +13760,7 @@
 },
 "Arcane Signet": {
 "value": 1.75,
-"our_rank": 26,
+"our_rank": 27,
 "of": 61,
 "inclusion": 71.7,
 "read": "good",
@@ -13768,11 +13768,11 @@
 },
 "Herald's Horn": {
 "value": 1.5,
-"our_rank": 35,
+"our_rank": 36,
 "of": 61,
 "inclusion": 5.6,
 "read": "good",
-"blend": 0.68
+"blend": 0.67
 },
 "K't'inga-Class Battle Cruiser": {
 "value": 1.91,
@@ -13784,7 +13784,7 @@
 },
 "Mind Stone": {
 "value": 1.36,
-"our_rank": 42,
+"our_rank": 43,
 "of": 61,
 "inclusion": 13.5,
 "read": "good",
@@ -13792,7 +13792,7 @@
 },
 "Sol Ring": {
 "value": 2.0,
-"our_rank": 21,
+"our_rank": 22,
 "of": 61,
 "inclusion": 83.28,
 "read": "good",
@@ -13800,7 +13800,7 @@
 },
 "Talisman of Conviction": {
 "value": 1.5,
-"our_rank": 36,
+"our_rank": 37,
 "of": 61,
 "inclusion": 24.29,
 "read": "good",
@@ -13808,23 +13808,23 @@
 },
 "Talisman of Hierarchy": {
 "value": 1.5,
-"our_rank": 37,
+"our_rank": 38,
 "of": 61,
 "inclusion": 26.9,
 "read": "good",
-"blend": 0.71
+"blend": 0.7
 },
 "Talisman of Indulgence": {
 "value": 1.5,
-"our_rank": 38,
+"our_rank": 39,
 "of": 61,
 "inclusion": 28.07,
 "read": "good",
-"blend": 0.71
+"blend": 0.7
 },
 "The Beacon of Kahless": {
 "value": 1.59,
-"our_rank": 29,
+"our_rank": 30,
 "of": 61,
 "inclusion": 0.22,
 "read": "good",
@@ -13856,7 +13856,7 @@
 },
 "Relic of Legends": {
 "value": 1.25,
-"our_rank": 44,
+"our_rank": 45,
 "of": 61,
 "inclusion": 2.48,
 "read": "good",
@@ -13864,11 +13864,11 @@
 },
 "Rite of Oblivion": {
 "value": 1.11,
-"our_rank": 47,
+"our_rank": 48,
 "of": 61,
 "inclusion": 1.76,
 "read": "good",
-"blend": 0.56
+"blend": 0.55
 },
 "Ruinous Ultimatum": {
 "value": 0.71,
@@ -13880,11 +13880,11 @@
 },
 "The Promise of Kahless": {
 "value": 1.51,
-"our_rank": 34,
+"our_rank": 35,
 "of": 61,
 "inclusion": 0.15,
 "read": "good",
-"blend": 0.45
+"blend": 0.44
 },
 "Vindicate": {
 "value": 0.55,
@@ -13912,15 +13912,15 @@
 },
 "Sins of the Father": {
 "value": 1.63,
-"our_rank": 27,
+"our_rank": 28,
 "of": 61,
 "inclusion": 0.23,
 "read": "good",
-"blend": 0.51
+"blend": 0.5
 },
 "Warleader's Call": {
 "value": 1.55,
-"our_rank": 33,
+"our_rank": 34,
 "of": 61,
 "inclusion": 6.85,
 "read": "good",
@@ -13936,22 +13936,22 @@
 },
 "Return to Dust": {
 "value": 0.82,
-"our_rank": 52,
+"our_rank": 53,
 "of": 61,
 "inclusion": 2.06,
 "read": "good",
-"blend": 0.55
+"blend": 0.54
 },
 "Valorous Stance": {
 "value": 0.98,
-"our_rank": 48,
+"our_rank": 49,
 "of": 61,
 "inclusion": 1.37,
 "read": "good",
-"blend": 0.54
+"blend": 0.53
 },
 "Mardu Siegebreaker": {
-"value": 3.03,
+"value": 3.04,
 "our_rank": 6,
 "of": 61,
 "inclusion": 4.3,
@@ -13960,7 +13960,7 @@
 },
 "Duke Ulder Ravengard": {
 "value": 2.28,
-"our_rank": 15,
+"our_rank": 16,
 "of": 61,
 "inclusion": 0.8,
 "read": "good",
@@ -13968,7 +13968,7 @@
 },
 "Kargan Warleader": {
 "value": 1.2,
-"our_rank": 45,
+"our_rank": 46,
 "of": 61,
 "inclusion": 0.3,
 "read": "good",
@@ -13984,7 +13984,7 @@
 },
 "Raiders' Spoils": {
 "value": 2.03,
-"our_rank": 20,
+"our_rank": 21,
 "of": 61,
 "inclusion": 0.1,
 "read": "good",
@@ -13992,15 +13992,15 @@
 },
 "Primaris Eliminator": {
 "value": 0.81,
-"our_rank": 53,
+"our_rank": 54,
 "of": 61,
 "inclusion": 0.3,
 "read": "good",
-"blend": 0.38
+"blend": 0.37
 },
 "Harper Recruiter": {
 "value": 2.35,
-"our_rank": 12,
+"our_rank": 13,
 "of": 61,
 "inclusion": 0.3,
 "read": "good",
@@ -14008,7 +14008,7 @@
 },
 "Ultramarines Honour Guard": {
 "value": 1.58,
-"our_rank": 32,
+"our_rank": 33,
 "of": 61,
 "inclusion": 0.5,
 "read": "good",
@@ -14016,15 +14016,15 @@
 },
 "Ogre Battledriver": {
 "value": 1.3,
-"our_rank": 43,
+"our_rank": 44,
 "of": 61,
 "inclusion": 1,
 "read": "good",
-"blend": 0.54
+"blend": 0.53
 },
 "Infantry Shield": {
-"value": 2.3,
-"our_rank": 14,
+"value": 2.31,
+"our_rank": 15,
 "of": 61,
 "inclusion": 1.1,
 "read": "good",
@@ -14032,11 +14032,11 @@
 },
 "Phlage, Titan of Fire's Fury": {
 "value": 1.59,
-"our_rank": 30,
+"our_rank": 31,
 "of": 61,
 "inclusion": 0.7,
 "read": "good",
-"blend": 0.57
+"blend": 0.56
 },
 "Merciless Executioner": {
 "value": 0.63,
@@ -14056,7 +14056,7 @@
 },
 "Zurgo, Thunder's Decree": {
 "value": 1.78,
-"our_rank": 25,
+"our_rank": 26,
 "of": 61,
 "inclusion": 2.4,
 "read": "good",
@@ -14072,31 +14072,31 @@
 },
 "Within Range": {
 "value": 1.44,
-"our_rank": 39,
+"our_rank": 40,
 "of": 61,
 "inclusion": null,
 "read": "good",
-"blend": 0.37
+"blend": 0.36
 },
 "Gix, Yawgmoth Praetor": {
 "value": 2.2,
-"our_rank": 16,
+"our_rank": 17,
 "of": 61,
 "inclusion": 1.52,
 "read": "good",
-"blend": 0.72
+"blend": 0.71
 },
 "Fervent Charge": {
 "value": 2.14,
-"our_rank": 17,
+"our_rank": 18,
 "of": 61,
 "inclusion": null,
 "read": "good",
-"blend": 0.49
+"blend": 0.48
 },
 "Fire Lord Zuko": {
 "value": 1.8,
-"our_rank": 24,
+"our_rank": 25,
 "of": 61,
 "inclusion": null,
 "read": "good",
@@ -14104,15 +14104,15 @@
 },
 "Alesha, Who Laughs at Fate": {
 "value": 1.61,
-"our_rank": 28,
+"our_rank": 29,
 "of": 61,
 "inclusion": null,
 "read": "good",
-"blend": 0.43
+"blend": 0.42
 },
 "Solemn Doomguide": {
 "value": 2.11,
-"our_rank": 18,
+"our_rank": 19,
 "of": 61,
 "inclusion": null,
 "read": "good",
