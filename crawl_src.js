@@ -543,12 +543,12 @@ Object.assign(TREE7,{
 Object.assign(SK7,{
   od_phase:{name:'Hex_Step',icon:'👣',passive:1,kind:'passive',cut:5,hits:0,w:12,c:'#7dff6a',txt:'Hex_Step (passive) · her Dash comes back 5s sooner and becomes an attack too: she also dashes straight through packs, and every zombie she passes takes her basic sword hit.'},
   od_mist:{name:'Grave_Mist',icon:'🌫️',en:40,cd:20,kind:'zone',r:45,T:5,every:.5,dice:[1,4],slow:.4,range:160,n:2,c:'#7dff6a',txt:'Grave_Mist · 40 energy · 20s. Green grave mist rolls over a pack: slowed 40% and 1d4 every 0.5s within 45px for 5s.'},
-  od_wither:{name:'Withering_Hex',icon:'🥀',en:40,cd:18,kind:'mark',T:8,amp:.3,range:220,c:'#9a40ff',txt:'Withering_Hex · 40 energy · 18s. The toughest zombie in range withers: it takes 30% more damage for 8s.'},
+  od_wither:{name:'Withering_Hex',icon:'🥀',en:40,cd:18,kind:'mark',T:10,amp:.25,range:220,hexR:100,hexP:.25,c:'#9a40ff',txt:'Withering_Hex · 40 energy · 18s. She hexes one zombie, the biggest she can reach: it takes 25% more damage for 10s. Each poisoned zombie within 300px of it has a 25% chance to pass it a poison stack as the hex lands.'},
   od_ward:{name:'Bone_Ward',icon:'🦴',en:40,cd:22,kind:'buff',st:{ar:4,ls:6},dr:.25,T:6,n:2,c:'#e8dcc0',txt:'Bone_Ward · 40 energy · 22s. Her charms rattle: 25% less damage, +4 armor and +6% lifesteal for 6s.'},
   od_burst:{name:'Grave_Burst',icon:'💥',en:50,cd:40,kind:'blast',r:50,dice:[4,6],stun:1,range:200,n:3,c:'#7dff6a',txt:'Grave_Burst · 50 energy · 40s. The ground under a pack splits with grasping hands: 4d6 within 50px and a 1s stun.'},
   od_hymn:{name:'Candle_Hymn',icon:'🎶',en:45,cd:26,kind:'buff',team:1,r:9999,st:{dm:.15,ls:5},T:8,n:3,c:'#c8a0ff',txt:'Candle_Hymn · 45 energy · 26s. She sings the old song: the team gets +15% damage and +5% lifesteal for 8s.'},
   od_dead:{name:'Restless_Dead',icon:'⚰️',en:50,cd:28,kind:'summon',T:12,every:.7,dice:[2,6],range:160,count:2,n:2,c:'#7dff6a',txt:'Restless_Dead · 50 energy · 28s. Two restless dead claw up from the ground for 12s, 2d6 every 0.7s each.'},
-  od_night:{name:'Night_of_Candles',icon:'🌙',ult:1,cd:45,kind:'zone',r:100,T:10,every:2,dice:[2,6],slow:.3,range:260,n:3,c:'#9a40ff',txt:'Night_of_Candles · ult · 45s. A field of hex candles flares over the thickest pack: 2d6 every 2s within 100px and slowed 30% for 10s.'},
+  od_night:{name:'Night_of_Candles',icon:'🌙',ult:1,passive:1,kind:'passive',cd:0,longer:0,burn:0,quick:0,safe:0,dread:0,c:'#9a40ff',txt:'Night_of_Candles (ultimate, always on) · she can keep any number of Candle_Circles burning, as long as they sit at least 100px apart. Candle_Circle comes back 20% sooner and holds 2 charges, each with its own cooldown. While both are spent it becomes Ritual_Jump: standing in a circle, she chants for 0.75s, then steps out at the same spot in another of her circles. Friends in the circle choose whether to come along.'},   /* 0.12.916 (Kyle) */
   od_queen:{name:'Grave_Queen',icon:'👑',ult:1,cd:45,kind:'buff',st:{dm:.5,ls:10},dr:.2,T:15,n:3,c:'#7dff6a',txt:'Grave_Queen · ult · 45s. For 15s she wears the crown of bone: +50% damage, 10% lifesteal and 20% less damage taken.'},
   tw_riptide:{name:'Riptide',icon:'🌊',en:40,cd:18,kind:'zone',r:45,T:5,every:.5,dice:[1,6],slow:.5,range:160,n:2,c:'#4ab8ff',txt:'Riptide · 40 energy · 18s. A riptide grabs a pack: slowed 50% and 1d6 every 0.5s for 5s.'},
   tw_spray:{name:'Sea_Spray',icon:'💦',en:45,cd:16,kind:'line',len:110,w:14,dice:[3,12],n:2,c:'#7fd0ff',txt:'Sea_Spray · 45 energy · 16s. A slash of seawater down his lane: 3d12 to every zombie in the next 110px.'},
@@ -587,33 +587,36 @@ Object.assign(TREE7,{
   odessa:{start:['bind','command','candles','rhystic'],   /* 0.12.849 Odessa_Graves: every talent works her blade, thralls, Command, Candle_Circle or Rhystic_Slash */
     talents:[
       ["od1",0,"Hex_Edge","🗡️",5,"",{"m":{"meleeDmg":5,"lifesteal":1}},"Her blade +{5}% damage and +{1}% lifesteal.",[{"ab":"rhystic","add":{"flat":3}},"Sharpened hex: Rhystic_Slash hits +3."]],
-      ["od2",0,"Strong_Thread","🧵",3,"",{"ab":"bind","add":{"leash":5}},"Her thralls can roam +{5}px further from her."],
-      ["od3",0,"Bone_Charms","🦴",3,"",{"m":{"armor":1}},"+{1} armor."],
+      ["od2",0,"Binding_Technique","🧵",5,"",{"ab":"bind","add":{"leash":5}},"Her thralls can roam +{5}px further from her.",[{"ab":"bind","add":{"arm":3}},"Bone armor: her thralls get +3 armor."]],
+      ["od3",0,"Bone_Charms","🦴",1,"",{},"Every kill (hers or a thrall's) adds a bone charm until the stage ends. At 10: +15% attack and move speed. At 20: +5 armor. Every 5 after that: +1 damage and +1% lifesteal on her basic attacks."],
       ["od4",1,"Long_Binding","⏳",5,"",{"ab":"bind","add":{"dur":2}},"Thralls last +{2}s.",[{"ab":"bind","add":{"max":1}},"A third soul: she can keep 3 thralls."]],
-      ["od5",1,"Long_Wick","🕯️",3,"",{"ab":"candles","add":{"dur":1}},"Candle_Circle burns +{1}s longer."],
-      ["od6",1,"Wide_Circle","⭕",5,"",{"ab":"candles","add":{"r":3}},"Candle_Circle +{3}px wider.",[{"ab":"candles","add":{"slow":0.1}},"Heavy air: zombies inside are 10% slower again."]],
+      ["od5",1,"Long_Wick","🕯️",3,"",{"ab":"candles","add":{"dur":2}},"Candle_Circle burns +{2}s longer."],
+      ["od6",1,"Wide_Circle","⭕",5,"",{"ab":"candles","add":{"r":5}},"Candle_Circle +{5}px wider.",[{"ab":"candles","add":{"slow":0.1}},"Heavy air: zombies inside are 10% slower again."]],
       ["od7",2,"Grave_Claws","💀",5,"",{"ab":"bind","add":{"flat":1}},"Thralls hit +{1} harder.",[{"ab":"bind","add":{"every":-0.2}},"Frenzied dead: thralls attack 0.2s faster."]],
-      ["od8",2,"Deep_Hex","🔮",3,"",{"ab":"rhystic","add":{"markT":0.5}},"Hex marks last +{0.5}s."],
-      ["od9",2,"Long_Wave","🌊",5,"",{"ab":"rhystic","add":{"len":6}},"Rhystic_Slash's wave travels +{6}px further.",[{"ab":"rhystic","add":{"w":4}},"A taller wave: it reaches 4px further into the lanes beside her."]],
-      ["od10",3,"Candle_Feast","🍷",5,"od6",{"ab":"candles","add":{"thrDmg":0.05}},"Thralls in the circle hit {5}% harder.",[{"ab":"candles","add":{"allySp":0.07}},"The old power: friends inside attack 15% faster (was 8%)."]],
-      ["od11",3,"Deep_Rot","🦠",5,"od8",{"ab":"rhystic","add":{"vile":0.005}},"Vile Poison drains +{0.5}% more max life a tick.",[{"ab":"rhystic","add":{"vileEn":1,"vileCap":1}},"Soul tithe: every Vile Poison tick gives her +1 more energy, and she can gain up to +4 energy a second from Vile Poison (was 3)."],{"xor":"od12"}],
-      ["od12",3,"Quick_Hex","♻️",3,"od8",{"ab":"rhystic","mul":{"cd":-0.06}},"Rhystic_Slash comes back {6}% sooner.",null,{"xor":"od11"}],
-      ["od13",4,"Restless_Feet","🦶",3,"",{"ab":"bind","add":{"spd":2}},"Thralls move +{2} faster."],
-      ["od14",4,"Old_Ways","📿",3,"",{"m":{"enMax":5}},"+{5} max energy."],
-      ["od15",4,"Quick_Command","☝️",5,"",{"ab":"command","add":{"cd":-0.25}},"Command comes back {0.25}s sooner.",[{"ab":"bind","mul":{"dur":0.2,"leash":0.2}},"Long thread: thralls last 20% longer and can stray 20% further from her."]],
-      ["od16",5,"Cheap_Wax","🕯️",5,"",{"ab":"candles","mul":{"en":-0.06}},"Candle_Circle costs {6}% less energy.",[{"ab":"candles","mul":{"cd":-0.2}},"Always lit: it comes back 20% sooner."]],
-      ["od17",5,"Grave_Fury","😤",5,"",{"ab":"candles","add":{"thrSpd":0.05}},"Thralls in the circle are {5}% faster.",[{"ab":"candles","add":{"thrDmg":0.15}},"Feeding frenzy: thralls in the circle hit 15% harder again."]],
-      ["od18",5,"Graves_Edge","⚔️",5,"",{"m":{"crit":1,"critMul":4}},"+{1}% crit and crits +{4}% harder."],
-      ["od19",6,"Soul_Tax","🩸",3,"",{"ab":"rhystic","mul":{"en":-0.06}},"Rhystic_Slash costs {6}% less energy."],
-      ["od20",6,"Spirit_Ward","🛡️",1,"",{"m":{"dodge":2}},"+{2}% dodge."]],
+      ["od8",2,"Long_Wave","🌊",5,"",{"ab":"rhystic","add":{"len":6}},"Rhystic_Slash's wave travels +{6}px further.",[{"ab":"rhystic","add":{"w":4}},"A taller wave: it reaches 4px further into the lanes beside her."]],
+      ["od9",2,"Soothing_Incense","🌸",5,"od6",{"ab":"candles","add":{"heal":0.005}},"Candle_Circle heals friends (and thralls) standing in it for {0.5}% of max life every 0.5s."],
+      ["od10",3,"Deep_Rot","🦠",5,"",{"ab":"rhystic","add":{"vile":0.005}},"Vile Poison drains +{0.5}% more max life a tick.",[{"ab":"rhystic","add":{"vileEn":1,"vileCap":1}},"Soul tithe: every Vile Poison tick gives her +1 more energy, and she can gain up to +4 energy a second from Vile Poison (was 3)."]],
+      ["od11",3,"Iron_Command","⛓️",5,"",{},"Command's speed boost lasts {0.5+0.5}s longer, draining evenly over the whole time.",[{},"Iron will: after every Command, each thrall's next attack is a sure critical strike."]],
+      ["od12",3,"Candle_Feast","🍷",5,"od9",{"ab":"candles","add":{"thrDmg":0.05}},"Thralls in the circle hit {5}% harder.",[{"ab":"candles","add":{"allySp":0.07}},"The old power: friends inside attack 15% faster (was 8%)."]],
+      ["od13",4,"Restless_Feet","🦶",3,"od11",{"ab":"bind","add":{"spd":2}},"Thralls move +{2} faster.",null,{"xor":"od14"}],
+      ["od14",4,"Quick_Command","☝️",5,"od11",{"ab":"command","add":{"cd":-0.25}},"Command comes back {0.25}s sooner.",[{"ab":"bind","mul":{"dur":0.2,"leash":0.2}},"Long thread: thralls last 20% longer and can stray 20% further from her."],{"xor":"od13"}],
+      ["od15",4,"Old_Ways","📿",5,"",{"m":{"enMax":5}},"+{5} max energy."],
+      ["od16",5,"Ancient_Binding","🚒",1,"od13",{},"Grave_Bind can also raise Fireman_Zombies. A Fireman thrall keeps his fireproof gear, his cleaving swing and his axe throw, with 25% less life and damage than he had."],
+      ["od17",5,"Ancient_Command","📯",1,"od14",{},"While a thrall is under Command, every hit it lands adds 1s to that Command and heals it for 2.5% of its max life."],
+      ["od18",5,"Cheap_Wax","🕯️",5,"",{"ab":"candles","mul":{"en":-0.06}},"Candle_Circle costs {6}% less energy.",[{"ab":"candles","mul":{"cd":-0.2}},"Always lit: it comes back 20% sooner."]],
+      ["od19",6,"Grave_Fury","😤",5,"",{"ab":"candles","add":{"thrSpd":0.05}},"Thralls in the circle are {5}% faster.",[{"ab":"candles","add":{"thrDmg":0.15}},"Feeding frenzy: thralls in the circle hit 15% harder again."]],
+      ["od20",6,"Graves_Edge","⚔️",5,"",{"m":{"crit":1,"critMul":4}},"+{1}% crit and crits +{4}% harder."],
+      ["od21",6,"Soul_Tax","🩸",3,"",{"ab":"rhystic","mul":{"en":-0.07}},"Rhystic_Slash costs {7}% less energy.",[{"ab":"rhystic","add":{"len":30}},"Rhystic_Slash's wave travels 30px further."]],
+      ["od22",6,"Spirit_Ward","🛡️",5,"",{"m":{"dodge":1}},"+{1}% dodge."],
+      ["od23",6,"Ritual_Priestess","🩹",5,"",{},"Her basic attacks heal friends within 300px of her (not herself) for {15}% of the damage dealt.",[{},"Dark ritual: whenever her blade heals friends, she heals for 20% of what she gave them."]]],
     skills:[{at:10,opts:['od_phase','od_mist','od_wither']},{at:25,opts:['od_burst','od_hymn','od_dead']}],ult:{at:35,opts:['od_night','od_queen']},
     ups:{od_mist:[['u_odm1','Thick_Mist','🌫️',5,{sk:'od_mist',add:{T:.5}},'Grave_Mist lasts +{0.5}s.',[{sk:'od_mist',add:{stun:.2}},'Choking mist: every tick holds them 0.2s.']],['u_odm2','Bitter_Mist','☠️',3,{sk:'od_mist',add:{hits:.15}},'Grave_Mist hits {15}% harder.']],
       od_wither:[['u_odw1','Long_Wither','⏳',5,{sk:'od_wither',add:{T:1}},'Withering_Hex lasts +{1}s.',[{sk:'od_wither',add:{'team.ls':4}},'Life for the circle: while it lasts the team has +4% lifesteal.']],['u_odw2','Rot','🥀',3,{sk:'od_wither',add:{amp:.05}},'Withering_Hex +{5}% more damage taken.']],
-      od_phase:[['u_odp1','Quick_Step','💨',5,{sk:'od_phase',add:{cut:.5}},'Dash comes back {0.5}s sooner again.',[{sk:'od_phase',add:{hits:.25}},'Cutting step: her dash hits 25% harder.']],['u_odp2','Wide_Step','↔️',3,{sk:'od_phase',add:{w:2}},'Her dash catches zombies {2}px further into the lanes beside her.']],
+      od_phase:[['u_odp1','Quick_Step','💨',5,{sk:'od_phase',add:{cut:.5}},'Dash comes back {0.5}s sooner again.',[{sk:'od_phase',add:{hits:.25}},'Cutting step: her dash hits 25% harder.']],['u_odp2','Venom_Step','🐍',5,{sk:'od_phase',add:{venom:1}},'Every zombie her dash hits has a {35+5}% chance to get a poison stack, plus a separate {5+5}% chance for another.']],
       od_burst:[['u_odg1','Wide_Burst','💥',5,{sk:'od_burst',add:{r:6}},'Grave_Burst +{6}px wider.',[{sk:'od_burst',add:{stun:.5}},'The ground shakes: it stuns 0.5s longer.']],['u_odg2','Heavy_Earth','🪨',3,{sk:'od_burst',add:{hits:.15}},'Grave_Burst hits {15}% harder.']],
       od_hymn:[['u_odh1','Long_Hymn','⏳',5,{sk:'od_hymn',add:{T:1}},'Candle_Hymn lasts +{1}s.',[{sk:'od_hymn',add:{'st.sp':.1}},'Drum and song: the team also gets +10% attack speed.']],['u_odh2','Loud_Hymn','🎶',3,{sk:'od_hymn',add:{'st.dm':.03}},'Candle_Hymn gives +{3}% more damage.']],
       od_dead:[['u_odd1','Long_Rest','⏳',5,{sk:'od_dead',add:{T:1}},'Restless_Dead stay +{1}s longer.',[{sk:'od_dead',add:{count:1}},'One more grave: a third one claws out.']],['u_odd2','Grave_Bite','🦷',3,{sk:'od_dead',add:{hits:.15}},'Restless_Dead hit {15}% harder.']],
-      od_night:[['u_odn1','Long_Night','🌙',5,{sk:'od_night',add:{T:.5}},'Night_of_Candles lasts +{0.5}s.',[{sk:'od_night',add:{stun:.2}},'Dread: every tick stuns 0.2s.']],['u_odn2','Hot_Wax','🔥',5,{sk:'od_night',add:{hits:.06}},'Night_of_Candles hits {6}% harder.'],['u_odn3','Wide_Night','🌘',3,{sk:'od_night',add:{r:8}},'Night_of_Candles +{8}px wider.'],['u_odn4','Quick_Night','♻️',3,{sk:'od_night',add:{cdm:-.05}},'Cooldown {5}% shorter.']],
+      od_night:[['u_odn1','Long_Night','🌙',5,{sk:'od_night',add:{longer:1}},'Candle_Circles burn +{1}s longer.',[{sk:'od_night',add:{dread:1}},'Dread: lighting a circle stuns every zombie inside it for 1s.']],['u_odn2','Hot_Wax','🔥',5,{sk:'od_night',add:{burn:1}},'Zombies in her circles take {1} damage every 0.5s.'],['u_odn3','Swift_Rite','💨',3,{sk:'od_night',add:{quick:.15}},'Ritual_Jump is cast {0.15}s faster.',[{sk:'od_night',add:{safe:.25}},'Safe passage: everyone who jumps takes 25% less damage for 3s.']],['u_odn4','Quick_Night','♻️',3,{sk:'od_night',add:{cdm:-.05}},'Candle_Circle comes back {5}% sooner.']],
       od_queen:[['u_odq1','Long_Reign','👑',5,{sk:'od_queen',add:{T:1}},'Grave_Queen lasts +{1}s.',[{sk:'od_queen',add:{undying:1}},'Not yet: she can\'t drop below 1 life while it lasts.']],['u_odq2','Crown_of_Bone','💀',5,{sk:'od_queen',add:{'st.dm':.04}},'Grave_Queen gives +{4}% more damage.'],['u_odq3','Blood_Crown','🩸',3,{sk:'od_queen',add:{'st.ls':2}},'Grave_Queen gives +{2}% more lifesteal.'],['u_odq4','Quick_Crown','♻️',3,{sk:'od_queen',add:{cdm:-.05}},'Cooldown {5}% shorter.']]},
     nudge:NUDGE7S('pack',['Lone_Shepherd','🕯️','more of a Lone Wolf: she picks her own fights and spreads out'],['Coven','🧵','more of a Pack Hunter: she piles onto what the team is fighting and stays close'],['Bold_Rite','🐂','more Reckless: she pushes into packs'],['Watchful','🧱','more Careful: she keeps her circle tight']),perk:20},
   chibi:{start:['dash','clone','momentum'],   /* 0.12.717 rebuilt the Warhound way: every talent works his own kit */
@@ -1166,7 +1169,7 @@ const ROLES={defender:{name:'Defender',icon:'🛡️',c:'#4a8aff',tiers:[{armor:
   handler:{name:'Handler',icon:'🤝',c:'#2fd89a',tiers:[{pet:5,crit:2,dur:15},{pet:8,crit:4,dur:30},{pet:11,crit:6,dur:45}],txt:t=>`Team: pets and summons hit ${t.pet}% harder and attack ${t.pet}% faster. Handlers: their pets +${t.crit}% crit, and their summons last ${t.dur}% longer`},
   familia:{name:'Familia',icon:'🎲',c:'#ff4ad2',tiers:[{dmg:12,heal:1.5},{dmg:18,heal:2},{dmg:24,heal:2.5}],txt:t=>`Team: when a hero goes down, everyone else gets +${t.dmg}% damage, attack speed and move speed for 5s. Familia: their hits heal the whole team within 500px for ${t.heal}% of the damage (at least 1)`},
   survivor:{name:'Survivor',icon:'🏕️',c:'#ddc88e',tiers:[{dodge:3,pt:15},{dodge:5,pt:30},{dodge:7,pt:45}],txt:t=>`Team: +${t.dodge}% dodge. Survivors: clear trails, doors and windows ${t.pt}% faster, and +15% move speed for 3s when hit (4s cooldown)`},
-  exalted:{name:'Exalted',icon:'👑',c:'#ffd83a',tiers:[{proc:1,mul:1.5},{proc:2,mul:2},{proc:3,mul:2.5}],txt:t=>`Team: +${t.proc}% item proc chance. Exalted: with no ally within 350px, their weapon and armor stats and proc strength x${t.mul}`},
+  exalted:{name:'Exalted',icon:'👑',c:'#ffd83a',tiers:[{proc:1,mul:1.5},{proc:2,mul:2},{proc:3,mul:2.5}],txt:t=>`Team: +${t.proc}% item proc chance. Exalted: with no ally within 300px, their weapon and armor stats and proc strength x${t.mul}`},
   demolition:{name:'Demolition',icon:'💥',c:'#ffa21a',tiers:[{pen:15,r:15},{pen:30,r:30},{pen:45,r:45}],txt:t=>`Team: explosions ignore ${t.pen}% of zombie armor. Demolition: their blasts are ${t.r}% bigger`}};
 /* 0.12.687 (Kyle): short role text, written his way: +1/2/3 values in one line */
 const ROLE_SUM={defender:'Team: +{armor} armor · Defenders: {dr}% less damage taken, nearby zombies target them',
@@ -1181,10 +1184,10 @@ const ROLE_SUM={defender:'Team: +{armor} armor · Defenders: {dr}% less damage t
   handler:'Team: pets & summons +{pet}% damage & attack speed · Handlers: pets +{crit}% crit, summons last {dur}% longer',
   familia:'Team: ally goes down → +{dmg}% damage, attack & move speed for 5s · Familia: hits heal the team (500px) for {heal}% of damage',
   survivor:'Team: +{dodge}% dodge · Survivors: {pt}% faster trails/doors/windows, +15% move speed for 3s when hit (4s cd)',
-  exalted:'Team: +{proc}% item proc chance · Exalted (no ally within 350px): weapon & armor stats and procs x{mul}',
+  exalted:'Team: +{proc}% item proc chance · Exalted (no ally within 300px): weapon & armor stats and procs x{mul}',
   demolition:'Team: explosions ignore {pen}% armor · Demolition: +{r}% blast radius'};
 function roleSum(r,n){const R=ROLES[r],T=ROLE_SUM[r];if(!R||!T)return R?R.txt(R.tiers[(n||1)-1]):'';return T.replace(/\{(\w+)\}/g,(m,f)=>n?String(R.tiers[n-1][f]):R.tiers.map(t=>t[f]).join('/'));}
-const EX_R=350/3;   /* 0.12.509 (Kyle): lone wolf = no ally within 350px */
+const EX_R=300/3;   /* 0.12.916 (Kyle): no ally within 300px (was 350) */
 function demoScale(C,m){const C2=Object.assign({},C,{abilities:(C.abilities||[]).map(a=>{const b=JSON.parse(JSON.stringify(a));if(typeof b.r==='number'&&(b.dice||b.boom||b.blast||b.pw||b.splash))b.r*=m;for(const k of ['carpet','retreat','barrier'])if(b[k]&&typeof b[k].r==='number')b[k].r*=m;return b;})});if(C.ranged&&C.ranged.gl){C2.ranged=JSON.parse(JSON.stringify(C.ranged));C2.ranged.gl.r*=m;}return C2;}
 function rolesOf(k){const b=ROLE_OF[k]||[];if(k==='robot'){try{const S0=typeof SLOT==='function'?SLOT():null,H=S0&&S0.heroes&&S0.heroes.robot;if(H&&TREE7.robot&&t7Kit('robot',H).has('medbay')&&!b.includes('medic'))return b.concat(['medic']);}catch(e){}}return b;}   /* 0.12.680 (Kyle): Medical_Bay_Upgrade adds a Medic tag */
 function teamRoles(keys){const n={};for(const k of keys)for(const r of rolesOf(k))n[r]=(n[r]||0)+1;const out={};for(const [r,c] of Object.entries(n))out[r]={n:c,t:ROLES[r].tiers[Math.min(3,c)-1]};return out;}
@@ -1703,7 +1706,7 @@ const ABIL_DESC={
   tentacle:'Spawn_Tentacle · {LIFE:.1:15} life · 16s. Raises a tentacle anywhere within 400px, right in the middle of the biggest pack. It can\'t move, lashes 1d10 out to its reach, heals off what it hits, and withers 5% a second.',
   cthulhu:'Call_of_Cthulhu · {LIFE:.15:10} life · 29s. His tentacles burst back up 200px in front of him and a wave of terror rolls out: 2s of fear and 25% slower. For 10s every tentacle is 25% bigger and lashes 25% faster, and Spawn_Tentacle comes back twice as fast.',
   harvest:'Ritual_Harvest (passive) · built into his dagger: every dagger kill takes 1.5s off Spawn_Tentacle\'s cooldown.',
-  bind:'Grave_Bind (passive) · when Odessa kills a normal zombie, she binds its spirit: it rises as a Hexbound thrall on her side, tied to her by a green spirit thread. Up to 2 at once, 30s each. Thralls claw for 2d3 every 1.2s (her magic damage bonus is included) and can\'t stray more than 180px from her: the thread drags them back.',command:'Command (her ranged slot) · every 5s. She gives her thralls an order: attack the closest zombie, or hunt the biggest threat (an Alpha or a promoted zombie). They hold it until the target dies or leaves her reach, and every order gives them a burst of +150% move speed that drains away to nothing over 3s.',candles:'Candle_Circle · 40 energy · 22s · 10s. She sets a ring of hex candles on the ground (165px wide). Everyone inside feels it: friends attack 8% faster, zombies are 15% slower, and her thralls most of all: +35% damage, attack speed and move speed.',rhystic:'Rhystic_Slash · 40 energy · 10s. A heavy slash that sends a hex wave 270px forward: 2d6+2 to every zombie in its path. A zombie with no poison gets a poison stack; a zombie that is already poisoned has every stack turned into Vile Poison. Vile Poison never wears off: each tick, every stack drains 5% of its max life (3% on Alphas and promoted zombies) and gives whoever put it on 1 energy (at most +3 energy a second from Vile Poison). A Vile zombie that dies inside her Candle_Circle bounces a poison stack to every zombie within 100px. Each hit also leaves a hex mark for 4s: a marked zombie that dies gives her 5 energy.',pact:'Ritual_Pact (passive) · 25% of his max life · 20s. When a zombie dies within 500px of him, he can pay 25% of his max life (only if he stays above 40%) and a Demonic_Eye bursts out of the corpse: a bat-winged eyeball that flies up where bats fly and hunts for 15s, burning the nearest zombie with a purple eye-beam every 1.25s for 1d8+2 damage (it hits bats too). Nothing can hit it.',
+  bind:'Grave_Bind (passive) · when Odessa kills a normal zombie, she binds its spirit: it rises as a Hexbound thrall on her side, tied to her by a green spirit thread. Up to 2 at once, 30s each. Thralls claw for 2d3 every 1.2s (her magic damage bonus is included) and can\'t stray more than 180px from her: the thread drags them back. A thrall has the life and armor the zombie had, and zombies it claws may turn on it.',command:'Command (her ranged slot) · every 5s. She gives her thralls an order: attack the closest zombie, or hunt the biggest threat (an Alpha or a promoted zombie). They hold it until the target dies or leaves her reach, and every order gives them a burst of +150% move speed that drains away to nothing over 3s.',candles:'Candle_Circle · 40 energy · 22s · 10s. She sets a ring of hex candles on the ground (165px wide). Everyone inside feels it: friends attack 8% faster, zombies are 15% slower, and her thralls most of all: +35% damage, attack speed and move speed.',rhystic:'Rhystic_Slash · 40 energy · 10s. A heavy slash that sends a hex wave 270px forward: 2d6+2 to every zombie in its path. A zombie with no poison gets a poison stack; a zombie that is already poisoned has every stack turned into Vile Poison. Vile Poison never wears off: each tick, every stack drains 5% of its max life (3% on Alphas and promoted zombies) and gives whoever put it on 1 energy (at most +3 energy a second from Vile Poison). A Vile zombie that dies inside her Candle_Circle bounces a poison stack to every zombie within 100px.',pact:'Ritual_Pact (passive) · 25% of his max life · 20s. When a zombie dies within 500px of him, he can pay 25% of his max life (only if he stays above 40%) and a Demonic_Eye bursts out of the corpse: a bat-winged eyeball that flies up where bats fly and hunts for 15s, burning the nearest zombie with a purple eye-beam every 1.25s for 1d8+2 damage (it hits bats too). Nothing can hit it.',
   clone:'Shadow_Clone · 50 energy · 22s. A see-through copy of him steps out for 5s and runs at a different zombie (one bothering an ally first). It swings for 40% damage and pulls the zombies it hits. While it\'s near him it soaks 35% of the blows aimed at him.',
   momentum:'Momentum · Passive. Every sword hit within 5s of the last one gives +6% attack speed, stacking up to +30%. Stop swinging for 5s and it resets.',
   pin:'Pinning_Shot · 50 energy · 7.5s. An arrow (2d8) that nails the biggest threat to the ground for 2.5s and marks it for 6s: marked enemies take 25% more damage from everyone.',
@@ -1844,9 +1847,8 @@ CHAR.odessa={name:'Odessa_Graves',role:'Sword + Hexbound thralls',combo:1,flatHp
     // Candle_Circle: a ring of hex candles on the ground for 10s. Everyone inside feels it: friends attack 8% faster, zombies are 15% slower,
     //   and her thralls most of all: +35% damage, attack speed and move speed.
     {id:'candles',name:'Candle_Circle',en:40,cd:22,dur:10,r:55,thrDmg:.35,thrSpd:.35,allySp:.08,slow:.15},
-    // Rhystic_Slash: a heavy slash that sends a hex wave 270 screen px forward: 2d8+2 to everything in its path and a 4s hex mark.
-    //   A marked zombie that dies bursts in a hex blast (2d6 to zombies within 105 screen px) and gives her 5 energy back.
-    {id:'rhystic',name:'Rhystic_Slash',en:40,cd:10,dice:[2,6],flat:2,len:90,w:10,markT:4,en2:5,vile:.05,vileBig:.03,vileEn:1,vileCap:3,spread:100}]};
+    // Rhystic_Slash: a heavy slash that sends a wave 270 screen px forward: 2d6+2 to everything in its path, plus poison / Vile Poison (odVile).
+    {id:'rhystic',name:'Rhystic_Slash',en:40,cd:10,dice:[2,6],flat:2,len:90,w:10,vile:.05,vileBig:.03,vileEn:1,vileCap:3,spread:100}]};
 CHAR.archer={name:'Yumi_Archer',role:'Bow Strike + Longbow',flatHp:0,stamina:14.5,hpPerStamina:7,armorPts:10,dodge:.04,kbRes:.25,
   melee:{dice:[1,10],flat:1,every:1.35,reach:22,kb:18,hitAt:.2},   /* 0.12.495 (Kyle) balance: bow strike 1d10+1 (was 1d8) */
   ranged:{dice:[2,4],flat:0,every:.25,range:280,acc:5,   /* 0.12.833 (Kyle): 1 arrow, 0.25s draw, 0.75s reload; one die size down (was 2d6+2) */   /* 0.12.791 (Kyle): +5 accuracy on bow shots */   /* 0.12.499 (Kyle) balance: longbow 2d6+2 (0.12.496: 1d12+1, before that 1d10) */clip:1,reload:.75,pellets:1,anim:.35,releaseAt:.25},
@@ -3265,8 +3267,7 @@ class Game{
     for(const o of this.enemies){if(o===e||o.dead)continue;const oy=o.gy!=null?o.gy:this.G;if(Math.abs(o.x-x)<=40+(o.boss?o.w||0:0)&&(o.boss||o.fly||Math.abs(oy-(e.gy!=null?e.gy:this.G))<=14)){this.hitEnemy(o,dmg,S,{nocrit:1});if(!o.dead)this.addCold(o,1,S);}}}
   kill(e,src){
     if(e&&(e.mcPup||e.mcProxy))return;
-    if(e&&e.rhyT>this.t)this.rhyBoom(e);
-    if(e&&e.vile&&!e._vileSpread){const gy=e.gy!=null?e.gy:this.G,Cn=this.inCandle(e.x,gy);if(Cn){e._vileSpread=1;const R=(e.vileA&&e.vileA.spread)||100;for(const o of this.enemies)if(!o.dead&&o!==e&&!o.fly&&Math.abs(o.x-e.x)<=R&&Math.abs((o.gy!=null?o.gy:this.G)-gy)<=R*.5){const d=Math.abs(o.x-e.x);(this.pbounce=this.pbounce||[]).push({x0:e.x,y0:gy-8,tgt:o,t:0,T:.25+d/260,owner:Cn.owner,arc:10+d*.15});}this.pfx({s:'bloom',x:e.x,y:gy-6,r:12,life:.4,c:'#7dff6a'});}}   /* 0.12.885: a Vile zombie dying in her Candle_Circle spreads a poison stack to zombies nearby */if(src&&src.key==='odessa')this.odBind(src,e);   /* 0.12.849 Odessa: hex marks burst, her kills rise */
+    if(e&&e.vile&&!e._vileSpread){const gy=e.gy!=null?e.gy:this.G,Cn=this.inCandle(e.x,gy);if(Cn){e._vileSpread=1;const R=(e.vileA&&e.vileA.spread)||100;for(const o of this.enemies)if(!o.dead&&o!==e&&!o.fly&&Math.abs(o.x-e.x)<=R&&Math.abs((o.gy!=null?o.gy:this.G)-gy)<=R*.5){const d=Math.abs(o.x-e.x);(this.pbounce=this.pbounce||[]).push({x0:e.x,y0:gy-8,tgt:o,t:0,T:.25+d/260,owner:Cn.owner,arc:10+d*.15});}this.pfx({s:'bloom',x:e.x,y:gy-6,r:12,life:.4,c:'#7dff6a'});}}   /* 0.12.885: a Vile zombie dying in her Candle_Circle spreads a poison stack to zombies nearby */if(src&&src.key==='odessa')this.odBind(src,e);   /* 0.12.849 Odessa: her kills rise */if(src&&src.key==='odessa'&&src.alive&&src.t7r&&src.t7r('od3')&&!e.mcPup)this.odCharm(src);
     if(e&&e.type!=='worm')this.pactCheck(e);
     if(e.frozenT>0&&!e._shat){e._shat=1;this.shatter(e,src);}   /* 0.12.818: a zombie that dies frozen shatters */
     if(e.plague&&e.poison>0&&!e._plagued){e._plagued=1;const nx=this.enemies.filter(o=>!o.dead&&o!==e&&!(o.E&&o.E.poisonImm)&&Math.abs(o.x-e.x)<120).sort((a,b)=>Math.abs(a.x-e.x)-Math.abs(b.x-e.x))[0];if(nx){const gy0=e.gy!=null?e.gy:this.G,d=Math.abs(nx.x-e.x);(this.pbounce=this.pbounce||[]).push({x0:e.x,y0:gy0-8,tgt:nx,t:0,T:.25+d/260,owner:e.poisonBy?[...e.poisonBy.keys()][0]:null,arc:10+d*.15,n:e.poison,plague:1});}}   /* 0.12.890: the stacks visibly bounce over (same green glob as Odessa's candle spread) */   /* 0.12.767 Poison_Darts full points: a poisoned zombie's stacks jump to the nearest one when it dies */
@@ -4426,11 +4427,13 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     const near=E.filter(e=>Math.abs(e.x-hx)<(P.range||160)).length;
     switch(S.kind){
       case 'bear':{if(h.bear)return false;const [b,n]=dense(P.range||160,25);if(check)return !!b&&n>=3&&h.hp/h.max>.45;if(!b)return false;this.bearStart(h,P,b);return true;}
-      case 'zone':{const [c,n]=dense(P.range||160,P.r);if(check)return !!c&&n>=(P.n||2);(this.zones7=this.zones7||[]).push({x:c.x,gy:c.gy!=null?c.gy:this.G,P,h,atk,t:0,tick:0,c:S.c});break;}
+      case 'zone':{const [c,n]=dense(P.range||160,P.r);if(check)return !!c&&n>=(P.n||2);(this.zones7=this.zones7||[]).push({id,x:c.x,gy:c.gy!=null?c.gy:this.G,P,h,atk,t:0,tick:0,c:S.c});break;}
       case 'blast':{const [c,n]=dense(P.range||160,P.r);if(check)return !!c&&n>=(P.n||2);const cx=c.x,cg=c.gy!=null?c.gy:this.G;for(const e of inR(cx,P.r)){this.hitEnemy(e,this.rollDice(P.dice)*atk*(P.hits||1),h,{sure:1,blast:1});if(P.stun&&!e.dead&&!e.boss)e.stun=Math.max(e.stun||0,P.stun);}
         this.fx.push({k:'ring',x:cx,y:cg-10,r:P.r,t:0,c:S.c||'#ff8a3a'});this.shake=Math.max(this.shake||0,.3);break;}
       case 'mark':{const L=P.all?E:[E.filter(e=>Math.abs(e.x-hx)<=(P.range||200)).sort((a,b)=>((b.boss||b.bossForm)?1e6:0)+b.hp-(((a.boss||a.bossForm)?1e6:0)+a.hp))[0]].filter(Boolean);if(check)return L.length>0&&(P.all?E.length>=4:(L[0].boss||L[0].bossForm||L[0].elite||L[0].hp>30||E.length>=3));
-        for(const e of L){e.markT=Math.max(e.markT||0,P.T);e.markAmp=Math.max(e.markAmp||0,P.amp);this.pfx({s:'status',st:'mark',src:e,x:e.x,life:P.T,c:S.c||'#ffd23f'});}
+        for(const e of L){e.markT=Math.max(e.markT||0,P.T);e.markAmp=Math.max(e.markAmp||0,P.amp);this.pfx({s:'status',st:'mark',src:e,x:e.x,life:P.T,c:S.c||'#ffd23f'});
+          if(P.hexP){const gy1=e.gy!=null?e.gy:this.G;this.fx.push({k:'flare7',x:e.x,gy:gy1,r:P.hexR*.5,t:0,life:.55,raw:1,c:'#9a40ff',kind:'slow'});   /* 0.12.916 (Kyle) Withering_Hex: poisoned neighbors may pass a stack to it (the green globs) */
+            for(const o of E)if(o!==e&&(o.poison>0||o.vile)&&Math.abs(o.x-e.x)<=P.hexR&&this.rng()<P.hexP){const d=Math.abs(o.x-e.x);(this.pbounce=this.pbounce||[]).push({x0:o.x,y0:(o.gy!=null?o.gy:this.G)-8,tgt:e,t:0,T:.25+d/260,owner:h,arc:10+d*.15});}}}
         if(P.team)for(const o of this.alive())if(!o.pet)tbuff(o,stPct(P.team),P.T);break;}
       case 'grove':{const F=this.alive().filter(o=>!o.pet&&!o.ghost);if(!F.length)return false;let best=null,bn=-1,bh=0;for(const c of F){const cx=this.heroX(c);const In=F.filter(o=>Math.abs(this.heroX(o)-cx)<=(P.r||70));const hurt=In.reduce((a,o)=>a+(1-o.hp/o.max),0);if(In.length>bn||(In.length===bn&&hurt>bh)){bn=In.length;bh=hurt;best=In;}}
         if(check)return (bn>=2||F.length===1)&&(F.some(o=>o.hp/o.max<(P.low||.6))||F.filter(o=>o.hp/o.max<.8).length>=2);
@@ -4954,7 +4957,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     if(!this.demo)for(const h of this.heroes)if(h.alive&&!isMech(h)&&h.hp<h.max)h.hp=Math.min(h.max,h.hp+(BASE_REGEN+(h.spiRegen||0))*dt*(this.wxK==='cold'&&!(ROLE_OF[h.key]||[]).includes('survivor')?.5:1));   /* 0.12.523 Cold Snap: half regen */
     /* 0.12.508: potion regen moved out of flaskStep (it only ticked while a flask was in the air) */
     for(const h of this.heroes)if(h.potRegen&&h.alive){const R=h.potRegen;R.T-=dt;if(fleshy(h))h.hp=Math.min(h.max,h.hp+R.per*dt);if(R.T<=0)h.potRegen=null;}
-    /* 0.12.684 (Kyle) Exalted: alone (no ally within 350px) their weapon and armor stats and proc strength are multiplied; on after 0.5s alone, off 1s after someone walks up */
+    /* 0.12.684 (Kyle) Exalted: alone (no ally within 300px) their weapon and armor stats and proc strength are multiplied; on after 0.5s alone, off 1s after someone walks up */
     if(this.roles&&this.roles.exalted&&!this.demo){for(const h of this.heroes){if(h.pet||h.dog||!h.exMul)continue;
         if(!h.alive){exOff(h);h.exAl=0;continue;}const hx=this.heroX(h);const alone=!this.heroes.some(o=>o!==h&&o.alive&&!o.pet&&!o.dog&&!o.owner&&!o.summon&&Math.abs(this.heroX(o)-hx)<EX_R);   /* 0.12.849 (Kyle): only real heroes break Exalted; companions, summons and minions never do */
         h.exAl=alone?(h.exAl||0)+dt:0;h.exNo=alone?0:(h.exNo||0)+dt;
@@ -5408,7 +5411,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         if(C.melee.claw)this.fx.push({k:'claw',x:h.x+(mt.x>=h.x?6:-6),gy:h.gy||this.G,tx:mt.x,dir:mt.x>=h.x?1:-1,t:0,life:.42,raw:1});
         setTimeoutSafe(this,C.melee.hitAt||.15,()=>{if(!h.alive||mt.dead)return;   // the blow lands a moment into the swing (Kyle: very slight delay)
         const K=Math.min(100,C.melee.kb+(h.kbAdd||0));const RY=(C.abilities||[]).find(a=>a.id==='rhythm');const fell=RY?this.rhythmTick(h,RY):0;   /* 0.12.69 Feller's_Rhythm */
-        const dealt=this.hitEnemy(mt,roll*(fell?1+RY.bonus:1),h,{});if(dealt>0&&h.key==='teeg')this.robHit(h,mt,1);if(dealt&&!mt.dead&&!mt.boss&&C.melee.stunCh&&this.rng()<C.melee.stunCh){mt.stun=Math.max(mt.stun||0,C.melee.stun);this.text(mt.x,mt.y-30,'CLANG','#d8dce8');}
+        const dealt=this.hitEnemy(mt,roll*(fell?1+RY.bonus:1),h,{});if(h.key==='odessa')this.odBlade(h,dealt);if(dealt>0&&h.key==='teeg')this.robHit(h,mt,1);if(dealt&&!mt.dead&&!mt.boss&&C.melee.stunCh&&this.rng()<C.melee.stunCh){mt.stun=Math.max(mt.stun||0,C.melee.stun);this.text(mt.x,mt.y-30,'CLANG','#d8dce8');}
         {const RH=(C.abilities||[]).find(a=>a.id==='blade'&&a.cut);if(RH&&dealt&&mt.dead&&h.tnT>0){h.tnT=Math.max(0,h.tnT-RH.cut);this.text(h.x,this.G-58,'-'+RH.cut+'s','#b070ff');}}   /* 0.12.97 Ritual_Harvest */
         {const PBd=(C.abilities||[]).find(a=>a.id==='blade');if(PBd&&!mt.dead){if(mt.poison>0)mt.poisonT=POISON.dur;if(dealt&&this.rng()<PBd.ch*(h.lethalT>0?2:1))this.addPoison(mt,PBd.n*(h.lethalT>0?2:1),h);}}   /* 0.12.70 Poisoned_Blade */if(fell){if(!mt.dead){if(!mt.boss)mt.stun=Math.max(mt.stun||0,RY.stun);}this.text(mt.x,mt.y-34,'TIMBER!','#ffc860');this.shake=Math.max(this.shake||0,.12);const d=mt.x>=h.x?1:-1;if(RY.fall&&dealt>0)for(const o of this.enemies){if(o===mt||o.dead||o.fly)continue;const dx=(o.x-mt.x)*d;if(dx>0&&dx<=40&&Math.abs((o.gy!=null?o.gy:this.G)-(mt.gy!=null?mt.gy:this.G))<10)this.hitEnemy(o,dealt*RY.fall,h,{kb:.5});}   /* 0.12.707 Lumber_Lungs full points: the zombie topples */   /* 0.12.561 a felling blow: big swing arc */
           this.pfx({s:'slash2',x:mt.x,y:(mt.gy!=null?mt.gy:this.G)-12,dir:mt.x>=h.x?1:-1,life:.3,c:'#ffc860'});this.pfx({s:'wave',x:mt.x,y:mt.gy!=null?mt.gy:this.G,r:16,dir:mt.x>=h.x?1:-1,life:.4,c:'#c8a070'});}
@@ -5795,7 +5798,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     if(this.rng()<.35)Comms.bubble(this,h,Comms.pick(why==='rescue'?['Coming for you!','Hang on!','Make a hole!']:['Nope!','Falling back!','Too hot!']),true);return true;}
   dash2Step(h,dt){const P=h.dash2;P.t+=dt;const k=Math.min(1,P.t/P.T),e=1-Math.pow(1-k,2);h.x=P.x0+(P.x1-P.x0)*e;
     if(P.hitS){h.animT=Math.max(h.animT||0,.12);h.anim6=1;const S=sk7P(h,'od_phase'),C=h.base.char,lo=Math.min(P.px,h.x)-3,hi=Math.max(P.px,h.x)+3,gy=h.gy||this.G;P.px=h.x;   /* Hex_Step: every zombie she passes takes her sword hit */
-      for(const z of this.enemies){if(z.dead||z.fly||z.mcPup||P.hitS.has(z))continue;if(z.x>=lo&&z.x<=hi&&Math.abs((z.gy!=null?z.gy:this.G)-gy)<=(S.w||12)){P.hitS.add(z);const d=(this.rollDice(C.melee.dice)+(h.flatMelee||0))*(h.atk/(h.base.atk||1))*(h.meleeDmg||1)*(1+(S.hits||0));this.hitEnemy(z,d,h,{kb:4});}}}h.moving=true;h.walkT=(h.walkT||0)+dt*3;h.kbv=0;h.stun=0;h.invulnT=Math.max(h.invulnT||0,.05);h.pauseT=0;
+      for(const z of this.enemies){if(z.dead||z.fly||z.mcPup||P.hitS.has(z))continue;if(z.x>=lo&&z.x<=hi&&Math.abs((z.gy!=null?z.gy:this.G)-gy)<=(S.w||12)){P.hitS.add(z);const d=(this.rollDice(C.melee.dice)+(h.flatMelee||0))*(h.atk/(h.base.atk||1))*(h.meleeDmg||1)*(1+(S.hits||0));this.hitEnemy(z,d,h,{kb:4});if(S.venom&&!z.dead){let n=0;if(this.rng()<.35+.05*S.venom)n++;if(this.rng()<.05+.05*S.venom)n++;if(n)this.addPoison(z,n,h);}   /* 0.12.916 (Kyle) Venom_Step */}}}h.moving=true;h.walkT=(h.walkT||0)+dt*3;h.kbv=0;h.stun=0;h.invulnT=Math.max(h.invulnT||0,.05);h.pauseT=0;
     if(h.key==='robot'&&h.t7r&&h.t7r('w22')>=5){const hx=this.heroX(h),gy=h.gy||this.G;for(const e of this.enemies)if(!e.dead&&!e.fly&&Math.abs(e.x-hx)<10&&Math.abs((e.gy!=null?e.gy:this.G)-gy)<10&&!(e._abT>this.t)){e._abT=this.t+1;this.addBleed(e,6*(h.atk/h.base.atk),3);this.pfx({s:'status',st:'burn',src:e,x:e.x,life:3});}if(this.rng()<.6)this.fx.push({k:'spark',x:hx-(h.face||1)*6,y:gy-4,t:0,c:'#ff7a2a'});}   /* 0.12.813 Afterburners full points: a fire trail */
     if(!(P.ft>this.t)){P.ft=this.t+.06;this.fx.push({k:'dashghost',x:this.heroX(h),gy:h.gy||this.G,face:h.face,key:h.key,t:0,life:.3,raw:1});}
     if(k>=1){h.dash2=null;h.invulnT=Math.max(h.invulnT||0,.1);}}
@@ -6040,11 +6043,22 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
   odAb(h,id){return ((h.base&&h.base.char&&h.base.char.abilities)||[]).find(a=>a.id===id);}
   odNormal(e){return e&&e.type==='zombie'&&!e.boss&&!e.bossForm&&!e.nem&&!e.fly&&!e.elite&&!e.pet;}
   // Grave_Bind: her kill on a normal zombie raises it as a thrall
-  odBind(h,e){const B=this.odAb(h,'bind');if(!B||!h.alive||h.downed||!this.odNormal(e))return;this.thralls=this.thralls||[];
+  odBind(h,e){const B=this.odAb(h,'bind');const fire=!!(e&&e.type==='fireman'&&!e.bossForm&&!e.nem&&!e.boss&&h.t7r&&h.t7r('od16'));   /* 0.12.916 (Kyle) Ancient_Binding */
+    if(!B||!h.alive||h.downed||(!fire&&!this.odNormal(e)))return;this.thralls=this.thralls||[];
     if(this.thralls.filter(T=>T.owner===h).length>=B.max)return;const gy=e.gy!=null?e.gy:this.G;
-    this.thralls.push({x:e.x,gy,owner:h,A:B,t:0,dur:B.dur,atkT:0,face:h.face||1,walkT:0,animT:0,skin:e.skin||null,rise:.6,id:(this.thrN=(this.thrN||0)+1)});
+    const hp=Math.max(10,Math.round((e.max||60)*(fire?.75:1)));   /* 0.12.916: thralls have the zombie's own life and armor */
+    this.thralls.push({x:e.x,gy,owner:h,A:B,t:0,dur:B.dur,atkT:0,face:h.face||1,walkT:0,animT:0,skin:e.skin||null,type:e.type,fire,hp,max:hp,arm:(e.armorPts||0)+(B.arm||0),dmgMul:e.dmgMul||1,axT:3,rise:.6,id:(this.thrN=(this.thrN||0)+1)});
     this.text(e.x,gy-40,'BOUND','#7dff6a');this.pfx({s:'motes',x:e.x,y:gy,life:.7,c:'#7dff6a'});this.ev('gutpop',{});
     if(this.rng()<.3)Comms.bubble(this,h,Comms.pick(['Rise. You fight for me now.','The thread holds you.','Get up. We are not done.','Your bones answer to me.']),true);}
+  /* 0.12.916 (Kyle) Bone_Charms: a charm a kill, gone when the stage ends (every stage builds its heroes fresh) */
+  odCharm(h){const n=h.bcN=(h.bcN||0)+1,hx=this.heroX(h),y=(h.gy||this.G)-62;
+    if(n===10){h.meleeSpd*=1.15;h.mvMul+=.15;this.text(hx,y,'10 CHARMS: SWIFT','#e8dcc0');}
+    else if(n===20){h.armorPts+=5;this.text(hx,y,'20 CHARMS: BONE PLATE','#e8dcc0');}
+    else if(n>20&&n%5===0){h.flatMelee=(h.flatMelee||0)+1;h.bcLs=(h.bcLs||0)+.01;this.text(hx,y,n+' CHARMS','#e8dcc0');}}
+  /* her blade landed: charm lifesteal and Ritual_Priestess */
+  odBlade(h,dealt){if(!(dealt>0)||!h.alive)return;if(h.bcLs)this.healHero(h,dealt*h.bcLs,true,h);const r=h.t7r?h.t7r('od23'):0;if(!r)return;let gave=0;const hx=this.heroX(h);
+    for(const o of this.alive())if(o!==h&&!o.dog&&fleshy(o)&&o.hp<o.max&&Math.abs(this.heroX(o)-hx)<=100){const b=o.hp;this.healHero(o,dealt*.15*r,true,h);const g=Math.max(0,o.hp-b);if(g>0){gave+=g;this.pfx({s:'motes',x:this.heroX(o),y:(o.gy||this.G)-8,life:.5,c:'#c8ffb8'});}}
+    if(r>=5&&gave>0)this.healHero(h,gave*.2,true,h);}
   // Command: the thralls' shared target. Sticky: she keeps the order for at least C.hold seconds unless it dies or leaves her reach.
   odBig(e){return !!(e&&(e.boss||e.bossForm||e.nem||e.elite));}
   // Command (0.12.885, Kyle): every 5s she gives an order: attack the closest zombie, or hunt the biggest threat (an Alpha or a promoted one).
@@ -6058,7 +6072,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     const big=L.filter(e=>this.odBig(e)).sort((p,q)=>Math.abs(p.x-hx)-Math.abs(q.x-hx))[0];
     const hunt=big&&this.rng()<.35+.6*trait(h,'size');   /* Large Targets units hunt the big ones more often */
     const T=hunt?big:L.sort((p,q)=>Math.abs(p.x-hx)-Math.abs(q.x-hx))[0];h.odFoc=T;h.cmdT=C.cd*(1-(h.cdr||0));
-    for(const M of mine){M.cmdSpd=C.spd;M.cmdT=C.spdT;M.cmdT0=C.spdT;}this.text(hx,(h.gy||this.G)-56,hunt?'HUNT THE BIG ONE':'COMMAND','#7dff6a');}
+    const ic=h.t7r?h.t7r('od11'):0,cT=C.spdT+(ic?.5+.5*ic:0);for(const M of mine){M.cmdSpd=C.spd;M.cmdT=cT;M.cmdT0=cT;if(ic>=5)M.sure=1;}this.text(hx,(h.gy||this.G)-56,hunt?'HUNT THE BIG ONE':'COMMAND','#7dff6a');}
   odStep(h,dt){if(!h.alive||h.downed)return;this.odCommand(h,dt);const hx=this.heroX(h),gy=h.gy||this.G;
     const CN=this.odAb(h,'candles'),RS=this.odAb(h,'rhystic');if(h.cnT>0)h.cnT-=dt;if(h.rhT>0)h.rhT-=dt;if(h.mcT>0)return;
     const live=this.enemies.filter(e=>!e.dead&&!e.mcPup&&e.x>-6&&e.x<this.W+6);
@@ -6069,10 +6083,35 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         (this.rwaves=this.rwaves||[]).push({x:hx+bd*6,x0:hx+bd*6,gy,dir:bd,A:RS,owner:h,hit:new Set(),t:0});this.text(hx,gy-56,'RHYSTIC SLASH','#b070ff');this.ev('whoosh',{});return;}}
     // Candle_Circle: IF a thrall is up AND zombies are close THEN light the ring between her and the thralls
     const mine=(this.thralls||[]).filter(T=>T.owner===h);
-    if(CN&&!(h.cnT>0)&&(h.en||0)>=CN.en&&mine.length&&live.some(e=>!e.fly&&Math.abs(e.x-hx)<100)&&spendEnergy(h,CN.en,CN)){h.cnT=CN.cd*(1-(h.cdr||0));
-      const cx=(hx*2+mine.reduce((a,T)=>a+T.x,0))/(2+mine.length),cgy=(gy*2+mine.reduce((a,T)=>a+T.gy,0))/(2+mine.length);
-      (this.candles=this.candles||[]).push({x:cx,gy:cgy,t:0,dur:CN.dur,r:CN.r,A:CN,owner:h});this.text(cx,cgy-40,'CANDLE CIRCLE','#c8a0ff');this.ev('ok',{});
-      if(this.rng()<.3)Comms.bubble(this,h,Comms.pick(['Stay in the light.','The candles are lit.','Circle up!','Feel that? That is the old power.']),true);}}
+    if(!CN)return;const NT=h.odNight?sk7P(h,'od_night'):null,maxC=NT?2:1,Q=h.cnQ||(h.cnQ=[]);   /* 0.12.916 (Kyle) Night_of_Candles: 2 charges, each on its own cooldown */
+    if(h._cnS>0&&h.cnT<h._cnS-dt*1.5&&Q.length)Q[0]-=h._cnS-dt-h.cnT;   /* something else shortened the cooldown */
+    for(let i=0;i<Q.length;i++)Q[i]-=dt;for(let i=Q.length-1;i>=0;i--)if(Q[i]<=0)Q.splice(i,1);Q.sort((a,b)=>a-b);h.cnT=h._cnS=Q.length<maxC?0:Q[0];
+    if(h.rjCd>0)h.rjCd-=dt;if(h.rjump){this.odJump(h,dt,NT);return;}
+    if(!(h.cnT>0)&&(h.en||0)>=CN.en&&mine.length&&live.some(e=>!e.fly&&Math.abs(e.x-hx)<100)){
+      const A=Object.assign({},CN);if(NT){A.dur+=NT.longer||0;A.burn=NT.burn||0;}
+      let cx=(hx*2+mine.reduce((a,T)=>a+T.x,0))/(2+mine.length);const cgy=(gy*2+mine.reduce((a,T)=>a+T.gy,0))/(2+mine.length);
+      if(NT){const own=(this.candles||[]).filter(C=>C.owner===h),clash=x=>own.some(C=>Math.abs(C.x-x)<C.r+A.r+100/3);   /* circles keep at least 100px between their edges */
+        if(clash(cx)){let best=null,bs=0;for(const C of own)for(const d of [1,-1]){const x=C.x+d*(C.r+A.r+34);if(x<A.r*.4||x>this.W-A.r*.4||Math.abs(x-hx)>180||clash(x))continue;const n=live.filter(e=>!e.fly&&Math.abs(e.x-x)<A.r).length+.6*this.alive().filter(o=>!o.pet&&Math.abs(this.heroX(o)-x)<A.r).length;if(n>bs){bs=n;best=x;}}cx=best;}}
+      if(cx!=null&&spendEnergy(h,CN.en,CN)){Q.push(CN.cd*(NT?.8*(1+(NT.cdm||0)):1)*(1-(h.cdr||0)));Q.sort((a,b)=>a-b);h.cnT=h._cnS=Q.length<maxC?0:Q[0];
+        (this.candles=this.candles||[]).push({x:cx,gy:cgy,t:0,dur:A.dur,r:A.r,A,owner:h,tk:0});this.text(cx,cgy-40,'CANDLE CIRCLE','#c8a0ff');this.ev('ok',{});
+        if(NT&&NT.dread)for(const e of live)if(!e.fly&&!e.boss&&this.inCandle(e.x,e.gy!=null?e.gy:this.G,h))e.stun=Math.max(e.stun||0,1);
+        if(this.rng()<.3)Comms.bubble(this,h,Comms.pick(['Stay in the light.','The candles are lit.','Circle up!','Feel that? That is the old power.']),true);return;}}
+    /* Ritual_Jump: only while both charges are spent. IF it's bad here and quieter at another circle THEN get out; IF she's healthy and the fight is over there THEN go to it */
+    if(NT&&h.cnT>0&&!(h.rjCd>0)&&!(h.stun>0)){const A0=this.inCandle(hx,gy,h);if(!A0||A0.dur-A0.t<1.2)return;const foes=C=>live.filter(e=>!e.fly&&Math.abs(e.x-C.x)<C.r).length;
+      const In=this.alive().filter(o=>!o.pet&&this.inCandle(this.heroX(o),o.gy||this.G,h)===A0),low=Math.min(...In.concat([h]).map(o=>o.hp/o.max)),fa=foes(A0);let B=null,bs=0;
+      for(const C of this.candles||[]){if(C===A0||C.owner!==h||C.dur-C.t<2.5)continue;const fb=foes(C),friend=this.heroes.some(o=>o!==h&&!o.pet&&Math.abs(o.x-C.x)<C.r&&(!o.alive||o.hp/o.max<.4));
+        const sc=low<.45?(fa-fb>=2?fa-fb:0):h.hp/h.max>.5?(fb-fa>=2?(fb-fa)*(.5+trait(h,'aggr')):friend?1.5:0):0;if(sc>bs){bs=sc;B=C;}}
+      if(B){h.rjump={t:0,T:Math.max(.2,.75-(NT.quick||0)),A:A0,B,who:null,safe:NT.safe||0};this.text(hx,gy-58,'RITUAL JUMP','#c8a0ff');this.ev('whoosh',{});if(this.rng()<.6)Comms.bubble(this,h,Comms.pick(['Step where I step.','To the other circle. Now.','Hold on to the light.','The candles will carry us.']),true);}}}
+  odJump(h,dt,NT){const J=h.rjump,dead=C=>!(this.candles||[]).includes(C);if(!h.alive||h.stun>0||dead(J.A)||dead(J.B)){h.rjump=null;h.rjCd=1;return;}
+    J.t+=dt;h.pauseT=Math.max(h.pauseT||0,.06);h.moving=false;J.A.glow=J.B.glow=J.t/J.T;
+    if(!J.who&&J.t>=J.T*.4){J.who=[h];for(const o of this.alive()){if(o===h||o.pet||o.perch||o.cast||o.building||o.leap||this.inCandle(this.heroX(o),o.gy||this.G,h)!==J.A)continue;   /* every friend in the circle makes up their own mind */
+        const near=this.enemies.filter(e=>!e.dead&&Math.abs(e.x-this.heroX(o))<30).length;const want=.35+.35*(1-trait(o,'pack'))+(o.hp/o.max<.45?.3:0)+(near>=3?.15:0)-(o.plan&&o.plan.reviveD?.8:0);if(this.rng()<want){J.who.push(o);this.text(this.heroX(o),(o.gy||this.G)-50,'going too','#c8a0ff');}}}
+    if(J.t<J.T)return;const dx=J.B.x-J.A.x,dg=J.B.gy-J.A.gy;
+    for(const o of J.who||[h]){if(!o.alive)continue;const ox=this.heroX(o),og=o.gy||this.G;this.pfx({s:'nova',x:ox,y:og,r:12,life:.45,c:'#9a40ff'});this.pfx({s:'motes',x:ox,y:og,life:.7,c:'#7dff6a'});
+      o.x=Math.max(8,Math.min(this.W-8,o.x+dx));o.gy=Math.max(LANES[0],Math.min(LANES[LANES.length-1],og+dg));let bi=0;LANES.forEach((L,i)=>{if(Math.abs(L-o.gy)<Math.abs(LANES[bi]-o.gy))bi=i;});o.laneI=bi;o.plan=null;o.lockedPlan=null;o.planLock=0;o.thinkT=.3;o.pauseT=Math.max(o.pauseT||0,.15);
+      if(J.safe){o.ulDr=Math.max(o.ulDr||0,J.safe);o.iwT=Math.max(o.iwT||0,3);}this.pfx({s:'nova',x:this.heroX(o),y:o.gy,r:14,life:.5,c:'#7dff6a'});}
+    for(const T of this.thralls||[])if(T.owner===h&&this.inCandle(T.x,T.gy,h)===J.A){T.x+=dx;T.gy+=dg;}   /* the threads pull her thralls along */
+    J.A.glow=J.B.glow=0;h.odFoc=null;h.rjump=null;h.rjCd=5;this.shake=Math.max(this.shake||0,.12);this.ev('zap',{});}
   inCandle(x,gy,owner){for(const C of this.candles||[])if((!owner||C.owner===owner)&&Math.hypot((x-C.x)/C.r,(gy-C.gy)/(C.r*.35))<=1)return C;return null;}
   odWorld(dt){const sc=this.scroll||0;
     /* 0.12.890 (Kyle): poison bouncing off a Vile zombie that died in her circle: a green glob arcs over to each zombie nearby, then poisons it */
@@ -6080,14 +6119,18 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         this.pfx({s:'bloom',x,y,r:3.5,life:.22,c:'#7dff6a'});if(k>=1){B.done=1;if(this.addPoison(o,B.n||1,B.owner)&&B.plague){o.plague=1;this.text(o.x,(o.y||o.gy||this.G)-56,'PLAGUE','#7dff6a');}this.pfx({s:'bloom',x:o.x,y:ty,r:7,life:.35,c:'#7dff6a'});}}
       this.pbounce=this.pbounce.filter(B=>!B.done);}
     // candle rings: everyone inside feels them
-    if(this.candles&&this.candles.length){for(const C of this.candles){C.t+=dt;C.x-=sc*dt;const A=C.A;
+    if(this.candles&&this.candles.length){for(const C of this.candles){C.t+=dt;C.x-=sc*dt;const A=C.A;if(!(C.owner&&C.owner.rjump))C.glow=0;
+        C.tk=(C.tk||0)+dt;if(C.tk>=.5){C.tk-=.5;   /* 0.12.916 (Kyle): Soothing_Incense and Hot_Wax */
+          if(A.heal>0){for(const o of this.alive())if(!o.dog&&fleshy(o)&&o.hp<o.max&&this.inCandle(this.heroX(o),o.gy||this.G,C.owner)===C)this.healHero(o,o.max*A.heal,true,C.owner);
+            for(const T of this.thralls||[])if(T.hp<T.max&&this.inCandle(T.x,T.gy,C.owner)===C)T.hp=Math.min(T.max,T.hp+T.max*A.heal);}
+          if(A.burn>0)for(const e of this.enemies)if(!e.dead&&!e.fly&&!e.mcPup&&this.inCandle(e.x,e.gy!=null?e.gy:this.G,C.owner)===C)this.hitEnemy(e,A.burn,C.owner,{sure:1,quiet:1,tick:1,raw:1,nocrit:1});}
         for(const o of this.alive())if(!o.pet&&this.inCandle(this.heroX(o),o.gy||this.G,C.owner))tbuff(o,{sp:A.allySp},.3);
         for(const e of this.enemies)if(!e.dead&&!e.mcPup&&!e.fly&&this.inCandle(e.x,e.gy!=null?e.gy:this.G,C.owner)){e.slow=Math.max(e.slow||0,A.slow);e.slowT=Math.max(e.slowT||0,.3);}}
       this.candles=this.candles.filter(C=>C.t<C.dur);}
     // Rhystic_Slash waves
     if(this.rwaves&&this.rwaves.length){for(const W of this.rwaves){W.t+=dt;W.x+=W.dir*300*dt-sc*dt;const A=W.A,h=W.owner;
         for(const e of this.enemies){if(e.dead||e.mcPup||e.fly||W.hit.has(e))continue;if(Math.abs(e.x-W.x)<=8&&Math.abs((e.gy!=null?e.gy:this.G)-W.gy)<=A.w){W.hit.add(e);
-          e.rhyT=this.t+A.markT;e.rhyBy=h;e.rhyA=A;this.hitEnemy(e,this.rollDice(A.dice)+(A.flat||0),h&&h.alive?h:null,{sure:1,kb:6});if(!e.dead)this.odVile(e,h,A);}}}
+          this.hitEnemy(e,this.rollDice(A.dice)+(A.flat||0),h&&h.alive?h:null,{sure:1,kb:6});if(!e.dead)this.odVile(e,h,A);}}}
       this.rwaves=this.rwaves.filter(W=>Math.abs(W.x-W.x0)<W.A.len&&W.x>-10&&W.x<this.W+10);}
     // thralls
     if(this.thralls&&this.thralls.length){for(const T of this.thralls){const h=T.owner,A=T.A;T.t+=dt;T.x-=sc*dt;if(T.rise>0){T.rise-=dt;continue;}if(T.animT>0)T.animT-=dt;
@@ -6096,17 +6139,20 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         const idx=this.thralls.filter(o=>o.owner===h).indexOf(T);
         let tx,tgy;if(F){tx=F.x-(F.x>=T.x?1:-1)*(6+idx*4);tgy=(F.gy!=null?F.gy:this.G)+(idx?3:-3);}else{tx=hx+(h.face||1)*(14+idx*10);tgy=hgy+(idx?4:-4);}   /* 0.12.908 (Kyle): with no target they wait in front of her */
         tx=Math.max(hx-A.leash,Math.min(hx+A.leash,tx));   // the thread: never more than the leash away
-        const v=A.spd*bm*cm*dt,dx=tx-T.x,dz=tgy-T.gy;if(Math.abs(T.x-hx)>A.leash){T.x+=Math.sign(hx-T.x)*Math.min(Math.abs(T.x-hx)-A.leash,A.spd*3*dt);}   // yanked back
+        const v=A.spd*(T.fire?.75:1)*bm*cm*dt,dx=tx-T.x,dz=tgy-T.gy;if(Math.abs(T.x-hx)>A.leash){T.x+=Math.sign(hx-T.x)*Math.min(Math.abs(T.x-hx)-A.leash,A.spd*3*dt);}   // yanked back
         T.moving=Math.abs(dx)>1.5;if(T.moving)T.x+=Math.sign(dx)*Math.min(Math.abs(dx),v);if(Math.abs(dz)>.5)T.gy+=Math.sign(dz)*Math.min(Math.abs(dz),10*dt);if(T.moving)T.walkT+=dt;
         if(F)T.face=F.x>=T.x?1:-1;else if(T.moving)T.face=dx>0?1:-1;
+        {let hurt=0,nb=0;for(const e of this.enemies){if(nb>=2)break;if(e.dead||e.fly||e.mcPup||e.stun>0||Math.abs(e.x-T.x)>13||Math.abs((e.gy!=null?e.gy:this.G)-T.gy)>8)continue;nb++;hurt+=mitigate({armorPts:T.arm||0},(e.dmg||4)*(e.bossForm?.5:.2)*dt);}   /* 0.12.916: zombies on top of a thrall wear it down */
+          if(hurt>0){T.hp-=hurt;T.hitF=.1;if(T.hp<=0){T.t=T.dur;T.fell=1;continue;}}if(T.hitF>0)T.hitF-=dt;}
+        if(T.fire&&F){T.axT-=dt;const d=Math.abs(F.x-T.x);if(T.axT<=0&&d>30&&d<150){T.axT=6;const tg=F;T.animT=.5;const x0=T.x,y0=T.gy-12;this.pfx({s:'proj',p:'axe',x:x0,y:y0,x0,y0,x1:F.x,y1:(F.gy!=null?F.gy:this.G)-8,arc:26,life:.45+d/220,c:'#d8dce8'});setTimeoutSafe(this,.45+d/220,()=>{if(!tg.dead)this.hitEnemy(tg,this.rollDice([2,6])*.75*T.dmgMul,h,{sure:1,summon:1,thrall:1});});}}   /* Ancient_Binding: he still throws his axe */
         T.atkT+=dt*bm;if(F&&Math.abs(F.x-T.x)<=A.reach&&Math.abs((F.gy!=null?F.gy:this.G)-T.gy)<=8&&T.atkT>=A.every){T.atkT=0;T.animT=.3;
-          this.hitEnemy(F,(this.rollDice(A.dice)+(A.flat||0)+((h.fl6&&h.fl6.magic)||0))*dm,h,{sure:1,quiet:1,summon:1,thrall:1});   /* 0.12.891 (Kyle): thralls get her magic damage bonus (+1 per 3 Wisdom) */}}
-      for(const T of this.thralls)if(T.t>=T.dur&&!T.gone){T.gone=1;this.text(T.x,T.gy-30,'thread snaps','#7dff6a');this.pfx({s:'motes',x:T.x,y:T.gy,life:.6,c:'#5a3a6a'});}
+          const sa=h.sureAny;if(T.sure)h.sureAny=1;const swing=o=>this.hitEnemy(o,((T.fire?this.rollDice([3,6])*.75*T.dmgMul:this.rollDice(A.dice))+(A.flat||0)+((h.fl6&&h.fl6.magic)||0))*dm,h,{sure:1,quiet:1,summon:1,thrall:1});
+          const did=swing(F);if(T.fire)for(const o of this.enemies)if(o!==F&&!o.dead&&!o.fly&&!o.mcPup&&(o.x-T.x)*T.face>-3&&(o.x-T.x)*T.face<=A.reach+3&&Math.abs((o.gy!=null?o.gy:this.G)-T.gy)<=9)swing(o);   /* the fireman's cleave */
+          if(T.sure){T.sure=0;h.sureAny=sa||0;}
+          if(did>0){if(T.cmdT>0&&h.t7r&&h.t7r('od17')){T.cmdT+=1;T.cmdT0=Math.max(T.cmdT0||0,T.cmdT);T.hp=Math.min(T.max,T.hp+T.max*.025);}   /* 0.12.916 (Kyle) Ancient_Command */
+            if(!F.dead&&!this.odBig(F)&&this.rng()<.35){F.distractT=Math.max(F.distractT||0,.9);F.distractX=T.x;}}   /* now and then the zombie turns on it */   /* 0.12.891 (Kyle): thralls get her magic damage bonus (+1 per 3 Wisdom) */}}
+      for(const T of this.thralls)if(T.t>=T.dur&&!T.gone){T.gone=1;this.text(T.x,T.gy-30,T.fell?'thrall falls':'thread snaps','#7dff6a');this.pfx({s:'motes',x:T.x,y:T.gy,life:.6,c:'#5a3a6a'});}
       this.thralls=this.thralls.filter(T=>!T.gone);}}
-  // a hex-marked zombie dies: it bursts, and she gets energy back
-  // a hex-marked zombie dies: she gets energy back (0.12.885, Kyle: the hex blast is gone)
-  rhyBoom(e){const A=e.rhyA,h=e.rhyBy;if(!A||e._rhyB)return;e._rhyB=1;const gy=e.gy!=null?e.gy:this.G;this.pfx({s:'motes',x:e.x,y:gy,life:.6,c:'#7dff6a'});
-    if(h&&h.alive){h.en=Math.min(h.enMax||100,(h.en||0)+(A.en2||0));this.text(this.heroX(h),(h.gy||this.G)-46,'+'+(A.en2||0)+' EN','#7ad0ff');}}
   /* 0.12.885 (Kyle) Rhystic_Slash poison: no poison on it -> 1 stack; poison on it -> every stack turns into Vile Poison, which keeps who put each
      stack on. Vile Poison never wears off: every tick each stack drains 5% max life (3% on Alphas and promoted zombies) and gives its owner 3 energy. */
   odVile(e,h,A){if(!(e.poison>0)){this.addPoison(e,1,h);return;}if(e.E&&e.E.poisonImm)return;
@@ -7053,7 +7099,7 @@ const Save={
   pinHash(p,pin){return String(strHash('crypt:'+p+':'+pin+':pod'));},
 };
 const SAVE_EPOCH=2;   // 0.12.1: runs reset when the roster was cut to two heroes   // bump only for a change so big that runs in progress can't be carried over (hero levels still stay)
-const T7_REV={robot:815,seekyle:815,lumberjack:815,eng:815,teeg:815,broodbot:815,jp:815,edward:815,cheez:815,druid:818,chibi:815,odessa:849,knight:815,soldier:815,archer:815,shoshi:816,flannel:815,falconer:815,gambler:815,painter:815,alchemist:815,cultist:815,bub:815};   /* 0.12.798 (Kyle) talent pass: every tree changed, so everyone gets their points back once */   /* 0.12.707: bump a hero here when his tree is rebuilt */
+const T7_REV={robot:815,seekyle:815,lumberjack:815,eng:815,teeg:815,broodbot:815,jp:815,edward:815,cheez:815,druid:818,chibi:815,odessa:916,knight:815,soldier:815,archer:815,shoshi:816,flannel:815,falconer:815,gambler:815,painter:815,alchemist:815,cultist:815,bub:815};   /* 0.12.798 (Kyle) talent pass: every tree changed, so everyone gets their points back once */   /* 0.12.707: bump a hero here when his tree is rebuilt */
 /* 0.12.740 (Kyle): every Exalted hero starts with a beat-up weapon and armor that fit them. Only fills empty slots, once per save. */
 const EXALT_START={cheez:[269,302],teeg:[287,260],chibi:[264,301]};   // Cheez: Knock-Off Iron Scimitar (his beam katana's sad cousin) + Chipped Work Gloves (the casino tech). Teeg: Duct-Taped Pocket Pistol (his quick-draw) + Cracked Leather Jacket. Chibi: Rusted-Through Iron Shortsword (a little sword) + Wobbly Wooden Buckler
 function exaltStart(slot){const G=gearSlot(slot);if(!G)return;G.exSt=G.exSt||{};for(const [k,R] of Object.entries(ROLE_OF)){if(!R.includes('exalted')||G.exSt[k])continue;const ids=EXALT_START[k];if(!ids)continue;G.exSt[k]=1;const E=gearOn(slot,k);if(!E.W)E.W=newGear(ids[0],null,1);if(!E.A)E.A=newGear(ids[1],null,1);}}
@@ -8706,7 +8752,7 @@ function treeReset(H){H.tree={};H.mast=0;H.mod6={};H.ab6={};H.quirk=null;H.nud7=
 for(const [id,S] of Object.entries(SK7))ABIL_DESC[id]=S.txt;
 /* 0.12.694 generic tree-7 text: {n} in a talent's text becomes n per rank (5/10/15...), the current rank in ⟦ ⟧ */
 function t7Gen(n,cur){if(!n.d)return '';return t7Gen0(n,cur)+(n.fb&&n.max>1?` · Full points (${n.max}/${n.max}): ${n.fb[1]}`:'');}
-function t7Gen0(n,cur){return n.d.replace(/\{(-?[\d.]+)\}/g,(m0,v)=>{const b=+v;return [...Array(n.max)].map((_,i)=>{const x=String(Math.round(b*(i+1)*100)/100);return i+1===cur?'⟦'+x+'⟧':x;}).join('/');});}
+function t7Gen0(n,cur){return n.d.replace(/\{(?:(-?[\d.]+)\+)?(-?[\d.]+)\}/g,(m0,v0,v)=>{const b=+v,b0=+(v0||0);   /* 0.12.916: {35+5} = starts from 35, +5 a rank */return [...Array(n.max)].map((_,i)=>{const x=String(Math.round((b0+b*(i+1))*100)/100);return i+1===cur?'⟦'+x+'⟧':x;}).join('/');});}
 function sk7P(h,id){const P=JSON.parse(JSON.stringify(SK7[id]));const M=(h&&h.sk7m&&h.sk7m[id])||{};for(const [f,v] of Object.entries(M)){if(f.includes('.')){const [a,b]=f.split('.');P[a]=P[a]||{};P[a][b]=(P[a][b]||0)+v;}else P[f]=(typeof P[f]==='number'?P[f]:0)+v;}
   P.cd=P.cd*(1+(P.cdm||0));P.hits=1+(P.hits||0)-(SK7[id].hits?0:0);if(SK7[id].hits)P.hits=SK7[id].hits+(M.hits||0);P.count=Math.max(1,Math.floor((P.count||1)+1e-6));return P;}
 function t7Fx(h,m,fx,v){if(!fx||!v)return;if(fx.m)for(const [f,x] of Object.entries(fx.m)){if(f==='build')h.t7build=(h.t7build||0)+x*v/100;else if(f==='heal')h.t7heal=(h.t7heal||0)+x*v/100;else m[f]=(m[f]||0)+x*v;}
@@ -8791,8 +8837,8 @@ const T7_PRESET={
         {n:'Pit_Boss',d:'Error_Code_Fix heals, the banner and Perfect_Attendance for the team.',sk:['cz_parry','cz_bento'],ult:'cz_house',nud:[1,1],st:['DEX','VIT','DEX','VIT','VIT'],pk:'herbalist',f:['cz4','cz8','cz15','cz10','cz11','cz17','cz13','cz16','cz19','cz9','cz18','U10','U25','ULT']}],
  druid:[{n:'Grove_Healer',d:'Big heals, Rejuvenating Bloom and pollen for the team.',sk:['dr_grove','dr_wild'],ult:'dr_tranq',nud:[1,1],st:['INT','INT','SPI','INT','VIT'],pk:'herbalist',f:['dr1','dr5','dr4','dr7','dr15','dr10','dr13','dr18','dr19','dr9','dr12','U10','U25','ULT']},
         {n:'Wild_Storm',d:'Cyclone and Thorn Wave: she hits back.',sk:['dr_roots','dr_swarm'],ult:'dr_bear',nud:[0,0],st:['INT','INT','INT','INT','VIT'],pk:'scavenger',f:['dr2','dr6','dr21','dr11','dr14','dr17','dr4','dr8','dr16','U10','U25','ULT']}],
- odessa:[{n:'Blade_Dancer',d:'Her blade, Hex_Step strikes and bursting hex marks.',sk:['od_phase','od_burst'],ult:'od_night',nud:[0,0],st:['DEX','DEX','STR','DEX','VIT'],pk:'pickpocket',f:['od1','od8','od11','od9','od18','U10','od19','od3','U25','ULT']},
-         {n:'Thrall_Master',d:'More thralls, longer, hitting harder inside a wide Candle_Circle.',sk:['od_mist','od_dead'],ult:'od_queen',nud:[1,1],st:['SPI','SPI','DEX','SPI','VIT'],pk:'herbalist',f:['od4','od7','od6','od10','od17','od13','od2','od15','od5','od16','U10','U25','ULT']}],
+ odessa:[{n:'Blade_Dancer',d:'Her blade, venomous Hex_Step dashes and spreading Vile Poison.',sk:['od_phase','od_burst'],ult:'od_queen',nud:[0,0],st:['DEX','DEX','STR','DEX','VIT'],pk:'pickpocket',f:['od3','od1','od8','U10','od10','od20','od21','od23','od22','U25','ULT']},
+         {n:'Thrall_Master',d:'More thralls, longer, hitting harder inside a wide Candle_Circle.',sk:['od_mist','od_dead'],ult:'od_night',nud:[1,1],st:['SPI','SPI','DEX','SPI','VIT'],pk:'herbalist',f:['od4','od7','od6','od9','od12','od11','od14','od17','od2','od3','od19','od5','od18','U10','U25','ULT']}],
  chibi:[{n:'Blade_Tide',d:'Tide blade, Shadow_Clone and War Cry: all-out offense.',sk:['tw_riptide','tw_crash'],ult:'tw_tsunami',nud:[0,0],st:['DEX','DEX','STR','DEX','VIT'],pk:'pickpocket',f:['tw1','tw6','tw9','tw5','tw10','tw13','tw16','tw19','U10','U25','ULT']},
         {n:'Healing_Waters',d:'Poultice heals and water shields to keep the team up.',sk:['tw_guard','tw_flow'],ult:'tw_kraken',nud:[1,1],st:['DEX','VIT','INT','VIT','VIT'],pk:'herbalist',f:['tw4','tw7','tw14','tw11','tw12','tw3','tw17','tw18','U10','U25','ULT']}],
  knight:[{n:'Crimson_Vanguard',d:'Sword damage, Leap_Strike and Blood_Oath healing.',sk:['kn_cleave','kn_exec'],ult:'kn_avatar',nud:[0,0],st:['STR','STR','VIT','STR','VIT'],pk:'mountain',f:['kn1','kn5','kn11','kn14','kn17','kn9','kn6','U10','kn21','U25','ULT']},
@@ -8850,7 +8896,7 @@ function instinctTxt(sh){const B=instinctBoost(sh);return B?Object.entries(B).ma
 function t7Recalc(g,h,H,m){const tr=Object.assign({},H.tree||{});h.t7=tr;h.t7r=id=>tr[id]||0;const D=TREE7[h.key];
   for(const N of D.nudge){const v=(H.nud7||{})[N.at];if(v!=null&&(H.mast||0)>=N.at&&N.opts[v]){addMood(h,N.opts[v][2],1e9,'module');const B=instinctBoost(N.opts[v][2]);if(B)for(const [k,x] of Object.entries(B))m[k]=(m[k]||0)+x;}}
   if(h.key!=='robot'){const r=h.t7r;h.sk7m={};h.t7build=0;h.t7heal=0;for(const t of D.talents)if(r(t[0])&&t[6]){if(!t[6].ab)t7Fx(h,m,t[6],r(t[0]));else if(t[6].m)t7Fx(h,m,{m:t[6].m},r(t[0]));}   /* 0.12.798: an ability talent can carry a small stat too (old armor talents) */for(const L of Object.values(D.ups))for(const u of L)if(r(u[0]))t7Fx(h,m,u[4],r(u[0]));for(const t of D.talents)if(t[8]&&r(t[0])>=t[4])t7Fx(h,m,t[8][0],1);for(const L of Object.values(D.ups))for(const u of L)if(u[6]&&r(u[0])>=u[3])t7Fx(h,m,u[6][0],1);   /* full-point bonuses */
-    h.ults=(h.ults||[]).filter(u=>!(u.o&&u.o.sk7));const kit=t7Kit(h.key,H);h.odPhase=0;for(const id of kit){if(!SK7[id])continue;if(SK7[id].passive){if(id==='od_phase')h.odPhase=1;continue;}const S=SK7[id],P=sk7P(h,id);h.ults.push({name:S.name,cd:P.cd,en:S.ult?0:P.en,ult:S.ult?1:0,o:{custom:'sk7_'+id,cd:P.cd,sk7:1}});}}   /* 0.12.694 generic tree-7 heroes */
+    h.ults=(h.ults||[]).filter(u=>!(u.o&&u.o.sk7));const kit=t7Kit(h.key,H);h.odPhase=0;h.odNight=0;for(const id of kit){if(!SK7[id])continue;if(SK7[id].passive){if(id==='od_phase')h.odPhase=1;if(id==='od_night')h.odNight=1;continue;}const S=SK7[id],P=sk7P(h,id);h.ults.push({name:S.name,cd:P.cd,en:S.ult?0:P.en,ult:S.ult?1:0,o:{custom:'sk7_'+id,cd:P.cd,sk7:1}});}}   /* 0.12.694 generic tree-7 heroes */
   if(h.key==='robot'){const r=h.t7r;if(r('w22'))m.move=(m.move||0)+12*r('w22');
     h.ults=(h.ults||[]).filter(u=>!(u.o&&u.o.r7));const kit=t7Kit('robot',H);
     for(const id of ['emp','tesla','hullslam','medbay','aerial','overdrive'])if(kit.has(id)){const S=ROBOT_SKILL[id];let cd=S.cd;if(id==='aerial')cd*=1-.05*r('u_aer4');if(id==='overdrive')cd*=1-.1*r('u_ovd4');
