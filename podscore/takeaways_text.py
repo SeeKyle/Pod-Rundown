@@ -174,7 +174,7 @@ TEXTS = {
        dict(name="Goblin Bombardment", text="Fling the whole board at one player."),
        dict(name="Mycoloth army", text="Mycoloth eats tokens and spits out more every upkeep.")],
  fears=["Graveyard and token hate.", "Only five real answers; big threats get through.", "Finish is the lowest stat: it needs time to drain."],
- tips=["Keep Grave Venerations' monarch: the extra card and returning creature each turn add up.", "Sacrifice in response to removal so nothing dies for free.", "Ellie needs two tokens a turn; don't sacrifice Joel's draw fodder before his trigger."],
+ tips=["Kher Keep plus Skullclamp: make a Kobold, equip it for 1, and it dies on the spot for two cards. Joel draws off it too.", "Keep Grave Venerations' monarch: the extra card and returning creature each turn add up.", "Sacrifice in response to removal so nothing dies for free.", "Ellie needs two tokens a turn; don't sacrifice Joel's draw fodder before his trigger."],
  land="38 lands with good land drops: 75% of games have 5 lands by turn 6. The mana is strong; no changes needed.",
  removal_text="Fatal Grudge, Pick Your Poison, Insidious Fungus, Broken Bond, Artifact Mutation. Low: nothing kills a big creature directly.",
  hh=[dict(card="Grave Venerations", text="Monarch, a returning creature each end step, and a drain on every death."),

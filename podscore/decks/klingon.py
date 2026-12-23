@@ -34,7 +34,6 @@ TAGS = {
  "The Sword of Kahless": T('+2/+2; each attack: put a Klingon/Warrior from the top five onto the battlefield',
     pump(2, 4, equip=2), cheat(3, 0, 4, eng=1, odds=0.8)),
  "Relic of Legends": T('any color; tap an untapped legend (Worf, Kor, Kurn, Martok, Kang...) for another', ramp(1.5, 3, color=2)),
- "Painful Truths": T('draw 3, lose 3', draw(3, 3)),
  "Rite of Oblivion": T('sacrifice a permanent (a token): exile any nonland permanent; flashback',
     answer(2, 'exile', hits='any', cond=0.9, kinds='caep'), second_life('flashback', answer(4, 'exile', hits='any', kinds='caep'))),
  "Ruinous Ultimatum": T('destroy every nonland permanent your opponents control', answer(7, wipe=1, oneside=1, kinds='caep'), swing('L', 7, what='one-sided board wipe')),
@@ -45,6 +44,14 @@ TAGS = {
     answer(5, 'edict', hits='2'), wide(6, 5), drain(3, 5, cond=0.6)),
  "Warleader's Call": T('team +1/+1; each creature entering pings each opponent', board(1, 10, 3), drain(4, 3)),
  "Valorous Stance": T('instant: indestructible, or destroy a toughness 4+ creature', answer(2, 'destroy', inst=1, cond=0.7), survive(2, prot1=1, inst=1)),
+ # 0.12.937: Kyle's six swaps, tagged line by line from the card text. Precedents: Gix = Raiders' Spoils (connect draw, restr); Fervent Charge = Nobilis of War / Skyhunter Strike Force (attack pump = Board + Overrun);
+ # Within Range = Campaign of Vengeance (1 per attacker); Zuko's counters double on their own (counters.py). Firebending mana is x0.2: only instants can use it.
+ "Within Range": T('two Warriors; every attack drains each opponent 1 per creature attacking them, blocked or not', wide(2, 4), drain(6, 4)),
+ "Gix, Yawgmoth Praetor": T('every creature that connects can draw a card for 1 life; 7 mana: play cards off an opponent\'s library free', draw(1, 3, eng=1, restr=1), draw(3, 7, src='O'), body(3, 3)),
+ "Fervent Charge": T('every creature you attack with gets +2/+2 (tokens made already attacking miss it)', board(2, 7, 4), finish('Overrun', 14, 4, eng=1, cond=0.6)),
+ "Fire Lord Zuko": T('each spell cast or permanent played from exile (Worf) puts a +1/+1 counter on the whole team; attack mana that only lasts through combat', board(1, 8, 3, cond=0.8), scale(ramp(2, 3, kind='E'), 0.2), body(2, 4)),
+ "Alesha, Who Laughs at Fate": T('first strike; a counter every attack; raid: returns a creature up to her power every end step', survive(3, ret=1, eng=1), board(1, 1, 3), body(2, 2)),
+ "Solemn Doomguide": T('4/5 flier; every dead Warrior gets unearth: back hasty for 2 mana, once', tall(4, 5), evasive(4, 'fly'), survive(5, ret=1, eng=1), second_life('unearth for your dead Warriors')),
  "Canyon Slough": T('tapped B/R typed dual; cycling', land(1, C, 'T', typed=1, flex=1)),
  "Unclaimed Territory": T('colorless, or any color for Warrior creature spells (name Warrior)', land(1, C)),
  "Glittering Massif": T('tapped R/W typed dual; cycling', land(1, C, 'T', typed=1, flex=1)),
@@ -54,10 +61,10 @@ TAGS = {
 }
 
 # cards already tagged in other decks: copy those tags
-_SRC = {'zurgo': ["Mardu Siegebreaker", "Duke Ulder Ravengard", "Kargan Warleader", "Crippling Fear", "Raiders' Spoils", "Redoubled Stormsinger",
-                  "Echoing Assault", "Primaris Eliminator", "Harper Recruiter", "Ultramarines Honour Guard", "Ogre Battledriver",
-                  "Nahiri, Heir of the Ancients", "Infantry Shield", "Phlage, Titan of Fire's Fury", "Merciless Executioner", "Greven, Predator Captain",
-                  "Zurgo, Thunder's Decree", "Herald of Dromoka", "Fleshbag Marauder", "Thunderwolf Cavalry", "Arcane Signet", "Sol Ring",
+_SRC = {'zurgo': ["Mardu Siegebreaker", "Duke Ulder Ravengard", "Kargan Warleader", "Crippling Fear", "Raiders' Spoils", 
+                   "Primaris Eliminator", "Harper Recruiter", "Ultramarines Honour Guard", "Ogre Battledriver",
+                   "Infantry Shield", "Phlage, Titan of Fire's Fury", "Merciless Executioner", "Greven, Predator Captain",
+                  "Zurgo, Thunder's Decree",  "Fleshbag Marauder",  "Arcane Signet", "Sol Ring",
                   "Battlefield Forge", "Ash Barrens", "Nomad Outpost", "Path of Ancestry", "Smoldering Marsh", "Blood Crypt", "Marsh Flats", "Bloodstained Mire"],
         'casino': ["Professional Face-Breaker"], 'eddie_narset': ["Combat Celebrant"], 'family': ["Mind Stone", "Path to Exile"],
         'mathas': ["Talisman of Conviction", "Talisman of Hierarchy", "Talisman of Indulgence", "Night's Whisper", "Foreboding Ruins", "Furycalm Snarl", "Shineshadow Snarl"],
@@ -72,7 +79,7 @@ for _n in ["Exotic Orchard", "Radiant Summit", "Isolated Chapel", "Clifftop Retr
     fix_land(TAGS, _n, C, _e)
 
 # Zurgo is in the 99 here: the copy makers' tokens leave at end of turn unless he is out
-for _n, _k in [("Mardu Siegebreaker", 0.8), ("Duke Ulder Ravengard", 0.85), ("Redoubled Stormsinger", 0.8), ("Infantry Shield", 0.8), ("Echoing Assault", 0.85)]:
+for _n, _k in [("Mardu Siegebreaker", 0.8), ("Duke Ulder Ravengard", 0.85), ("Infantry Shield", 0.8)]:
     _note, _ents = TAGS[_n]
     TAGS[_n] = (_note.replace(' (Warriors stay)', '').replace(' (Warrior copies stay)', '').replace(' (Warriors stay)', '') + ' (temporary unless Zurgo is out)',
                 [dict(e, pts=round(e['pts'] * _k, 3)) if e['kind'] == 'wide' else e for e in _ents])

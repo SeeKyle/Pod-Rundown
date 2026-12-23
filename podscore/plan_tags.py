@@ -489,10 +489,11 @@ GROUPS['yidris'] = [
 
 # ---- 0.12.850 Kyle's Klingon Fury (Worf), Warriors-matter lean
 RULES['klingon'] = dict(
-  C=('a Warrior, or a Klingon/Warrior payoff (every precon payoff reads "Klingon or Warrior")',
+  C=('a Warrior, a Klingon/Warrior payoff, or a payoff for the cards Worf exiles (every precon payoff reads "Klingon or Warrior")',
      ANY(TY(r'Warrior'), R(r'Warrior'))),
   T=('battlefront attack-all turns: attack triggers, hasty tokens, anthems and extra combats',
      R(r'Battlefront|[Ww]henever you attack|attacking|haste|creatures you control get|additional combat|mobilize|myriad|melee|[Bb]attle cry')))
+ADD['klingon'] = {'C': {'Fire Lord Zuko'}, 'T': {'Fervent Charge', 'Alesha, Who Laughs at Fate', 'Gix, Yawgmoth Praetor'}}   # Zuko pays off Worf's exile; the others want the attack-all turns
 GROUPS['klingon'] = [
   ('Warriors', ANY(TY(r'Warrior'), R(r'Warrior')), 'threats'),
   ('attack triggers', R(r'Battlefront|[Ww]henever you attack|[Ww]henever .* attacks'), 'threats'),
