@@ -11631,7 +11631,7 @@
 "blend": 0.85
 },
 "Aurora Phoenix": {
-"value": 4.04,
+"value": 4.03,
 "our_rank": 2,
 "of": 63,
 "inclusion": 0.61,
@@ -11647,7 +11647,7 @@
 "blend": 0.72
 },
 "Bloodbraid Elf": {
-"value": 1.39,
+"value": 1.38,
 "our_rank": 40,
 "of": 63,
 "inclusion": 1.43,
@@ -11672,14 +11672,14 @@
 },
 "Chaotic Transformation": {
 "value": 1.07,
-"our_rank": 54,
+"our_rank": 53,
 "of": 63,
 "inclusion": 0.18,
 "read": "good",
 "blend": 0.36
 },
 "Contest of Claws": {
-"value": 1.43,
+"value": 1.42,
 "our_rank": 38,
 "of": 63,
 "inclusion": 0.67,
@@ -11704,7 +11704,7 @@
 },
 "Dimir Signet": {
 "value": 1.25,
-"our_rank": 47,
+"our_rank": 46,
 "of": 63,
 "inclusion": 22.51,
 "read": "good",
@@ -11736,11 +11736,11 @@
 },
 "Etali's Favor": {
 "value": 1.53,
-"our_rank": 30,
+"our_rank": 31,
 "of": 63,
 "inclusion": 0.4,
 "read": "good",
-"blend": 0.53
+"blend": 0.52
 },
 "Explore the Underdark": {
 "value": 1.75,
@@ -11760,19 +11760,19 @@
 },
 "Fight Rigging": {
 "value": 1.15,
-"our_rank": 50,
+"our_rank": 49,
 "of": 63,
 "inclusion": 0.91,
 "read": "good",
-"blend": 0.5
+"blend": 0.51
 },
-"Flamekin Herald": {
-"value": 1.31,
-"our_rank": 43,
+"Jhoira of the Ghitu": {
+"value": 1.02,
+"our_rank": 54,
 "of": 63,
-"inclusion": 0.36,
+"inclusion": 0.74,
 "read": "good",
-"blend": 0.45
+"blend": 0.46
 },
 "Flaming Tyrannosaurus": {
 "value": 2.36,
@@ -11783,7 +11783,7 @@
 "blend": 0.71
 },
 "Franklin Richards, Ascendant": {
-"value": 2.02,
+"value": 2.01,
 "our_rank": 17,
 "of": 63,
 "inclusion": 0.4,
@@ -11792,7 +11792,7 @@
 },
 "Gatebreaker Ram": {
 "value": 1.31,
-"our_rank": 44,
+"our_rank": 43,
 "of": 63,
 "inclusion": 0.17,
 "read": "good",
@@ -11800,15 +11800,15 @@
 },
 "Gatecreeper Vine": {
 "value": 1.08,
-"our_rank": 53,
+"our_rank": 52,
 "of": 63,
 "inclusion": 0.53,
 "read": "good",
-"blend": 0.43
+"blend": 0.44
 },
 "Geological Appraiser": {
-"value": 1.29,
-"our_rank": 46,
+"value": 1.28,
+"our_rank": 45,
 "of": 63,
 "inclusion": 0.13,
 "read": "good",
@@ -11832,11 +11832,11 @@
 },
 "Guild Summit": {
 "value": 1.53,
-"our_rank": 31,
+"our_rank": 30,
 "of": 63,
 "inclusion": 0.32,
 "read": "good",
-"blend": 0.51
+"blend": 0.52
 },
 "Heralds of Tzeentch": {
 "value": 1.78,
@@ -11847,7 +11847,7 @@
 "blend": 0.55
 },
 "Hit the Mother Lode": {
-"value": 2.01,
+"value": 2.0,
 "our_rank": 18,
 "of": 63,
 "inclusion": 1.8,
@@ -12000,11 +12000,11 @@
 },
 "Sunbird's Invocation": {
 "value": 1.12,
-"our_rank": 51,
+"our_rank": 50,
 "of": 63,
 "inclusion": 1.63,
 "read": "good",
-"blend": 0.54
+"blend": 0.55
 },
 "Sweet-Gum Recluse": {
 "value": 1.52,
@@ -12024,11 +12024,11 @@
 },
 "Tempt with Discovery": {
 "value": 1.29,
-"our_rank": 45,
+"our_rank": 44,
 "of": 63,
 "inclusion": 0.035,
 "read": "good",
-"blend": 0.37
+"blend": 0.38
 },
 "Temur Ascendancy": {
 "value": 1.85,
@@ -12040,19 +12040,19 @@
 },
 "The Thirteenth Doctor": {
 "value": 1.09,
-"our_rank": 52,
+"our_rank": 51,
 "of": 63,
 "inclusion": 1.22,
 "read": "good",
-"blend": 0.51
+"blend": 0.52
 },
 "Three Tree Rootweaver": {
 "value": 1.25,
-"our_rank": 48,
+"our_rank": 47,
 "of": 63,
 "inclusion": 0.41,
 "read": "good",
-"blend": 0.44
+"blend": 0.45
 },
 "Triple Triad": {
 "value": 2.31,
@@ -12063,7 +12063,7 @@
 "blend": 0.68
 },
 "Trumpeting Carnosaur": {
-"value": 2.46,
+"value": 2.45,
 "our_rank": 11,
 "of": 63,
 "inclusion": 1.93,
@@ -12112,7 +12112,7 @@
 },
 "Xenagos, God of Revels": {
 "value": 1.23,
-"our_rank": 49,
+"our_rank": 48,
 "of": 63,
 "inclusion": 5.45,
 "read": "good",
