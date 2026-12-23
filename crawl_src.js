@@ -1292,16 +1292,21 @@ function aimBoxesOf(tg){if(tg&&!tg.key&&!tg.boss&&!tg.fly)return shootBoxes(tg);
   return {top:[1.065*h,1.85*h,40],mid:[.61*h,1.065*h,10],bot:[0,.61*h,50]};}
 /* 0.12.652 (Kyle) SHOOT BOXES, from his drawing. Every zombie a hero shoots at has stacked boxes; the shot picks a box by its %, then a
    random spot inside it. Above the head = a clean miss (the shot flies on and may hit something behind). Numbers are at 25 accuracy.
-     STANDING (zombies and the like), top to bottom: 40% high miss, 30% just over the head, 5% HEAD, 15% body, 10% legs
-     CRAWLERS (werewolf):                            30% high miss, 30% over the back,   5% HEAD, 20% body, 15% legs
-     FLIERS (bats): 10% body (the only hit), 30% over it, 15% under it, 15% past one side, 30% past the other
+     STANDING (zombies and the like): 40% over the head, 30% low into the dirt, 10% legs, 15% body, 5% HEAD
+     CRAWLERS (werewolf):             30% over the back, 30% low into the dirt, 15% legs, 20% body, 5% HEAD
+     FLIERS (bats): 10% body (the only hit), the rest splits just over and just under it
    Accuracy: every 2 points over 25 slides 1% (was 0.33%) from each box to the next better one (worst miss -> ... -> legs -> body -> HEAD),
    every 2 under 25 slides it the other way. The head is always the best box, the body second. */
+/* 0.12.917 (Kyle's cone drawing) THE AIM CONE. Every straight shot leaves the muzzle inside a narrow cone around its target. The cone is cut into slices:
+   a red miss slice just over the target, green and yellow slices on its body, a red miss slice just under it (into the dirt). The shot picks a slice by
+   the same %s as before, then a random line inside that slice, and flies dead straight along it. A miss passes close by instead of sailing off.
+   Multi-projectile shots (shotguns) use the wider cone. Lobs (Engineer, Alchemist, gut balls) don't use this. */
+const CONE={steep:.36,over:[1.05,1.5],under:[-.36,-.06],wideOver:[1.05,2.1],wideUnder:[-.5,-.06]};   /* steep: a missed shot never leaves at more than about 20 degrees; heights are x the target's height */
 const SHOOT_BOX={
-  stand:[['miss2',1.42,1.9,40],['miss1',1.0,1.42,30],['legs',0,.22,10],['body',.22,.76,15],['head',.76,1.0,5]],   // worst -> best; [name, low, high (x the body's height), %]
-  crawl:[['miss2',1.4,1.85,30],['miss1',1.0,1.4,30],['legs',0,.34,15],['body',.34,.78,20],['head',.78,1.0,5]],
-  worm:[['sideA',0,0,30],['over',0,0,30],['sideB',0,0,30],['body',0,0,10]],   /* 0.12.839 (Kyle's drawing): 3 misses (past one side, over it, past the other side) then the worm; accuracy slides each to the next */
-  fly:[['over',0,0,30],['sideB',0,0,30],['sideA',0,0,15],['under',0,0,15],['body',0,0,10]]};
+  stand:[['over',CONE.over[0],CONE.over[1],40],['under',CONE.under[0],CONE.under[1],30],['legs',0,.22,10],['body',.22,.76,15],['head',.76,1.0,5]],   // worst -> best; [name, low, high (x the body's height), %]
+  crawl:[['over',CONE.over[0],CONE.over[1],30],['under',CONE.under[0],CONE.under[1],30],['legs',0,.34,15],['body',.34,.78,20],['head',.78,1.0,5]],
+  worm:[['over',0,0,30],['under',0,0,30],['over',0,0,30],['body',0,0,10]],   /* 0.12.839: 3 misses then the worm; 0.12.917: they pass just over it or hit the dirt in front */
+  fly:[['over',0,0,30],['under',0,0,30],['over',0,0,15],['under',0,0,15],['body',0,0,10]]};
 const SHOOT_BASE=25,SHOOT_STEP=1/2;   // % slid per accuracy point (0.12.676 Kyle: 1% per 2 points, was 0.33%)
 function shootOdds(list,acc){const p=list.map(b=>b[3]);const k=SHOOT_STEP*((acc||0)-SHOOT_BASE);
   if(k>=0){for(let i=0;i<p.length-1;i++){const a=Math.min(p[i],k);p[i]-=a;p[i+1]+=a;}}
@@ -1310,24 +1315,25 @@ function shootOdds(list,acc){const p=list.map(b=>b[3]);const k=SHOOT_STEP*((acc|
 function shootBoxes(tg){const crawl=tg.type==='werewolf'||(tg.E&&tg.E.crawler);const hb=HITBOX[tg.type]||{w:16,h:44};
   const tall=tg.type==='werewolf'&&aimPose(tg)===AIM_BOXES.werewolf.tall;const H=(tall?66:hb.h)*((tg.E&&tg.E.scale)||1)*(tg.elite?1.1:1);
   const L=SHOOT_BOX[crawl&&!tall?'crawl':'stand'],o={list:L.map(b=>[b[0],b[1]*H,b[2]*H,b[3]])};for(const b of o.list)o[b[0]]=b;
-  o.mid=o.head;o.bot=o.body;o.top=o.miss1;return o;}
+  o.mid=o.head;o.bot=o.body;o.top=o.over;return o;}
 function aimOdds(B,acc){let t=B.top[2],b=B.bot[2],m=B.mid[2];const k=AIM_STEP*ACC_EFF*(acc||0);
   if(k>=0){const a=Math.min(t,k);t-=a;b+=a;const c=Math.min(b,k);b-=c;m+=c;}
   else{const a=Math.min(m,-k);m-=a;b+=a;const c=Math.min(b,-k);b-=c;t+=c;}
   return {top:t,mid:m,bot:b};}
 function reticleBox(tg,box,rng){const B=aimBoxesOf(tg);const bx=B[box];const lo=B.list?bx[1]:bx[0],hi=B.list?bx[2]:bx[1];return {h:lo+rng()*(hi-lo),off:0,lo,hi,box};}   // sure shots: no accuracy roll
-function reticle(acc,tg,dist,rng){const hb=hbOf(tg);const m=accTighten(acc);
+function reticle(acc,tg,dist,rng,wide){const hb=hbOf(tg);const m=accTighten(acc);
   if(tg&&tg.type==='worm'){const L=SHOOT_BOX.worm,P=shootOdds(L,acc);let r=rng()*P.reduce((a,v)=>a+v,0),i=0;for(;i<P.length-1;i++){if(r<P[i])break;r-=P[i];}const box=L[i][0],H=hb.h*(tg.big||1),dh=depthHalf(hb),lift=tg.leapA?Math.sin(Math.PI*Math.min(1,tg.leapA.t/tg.leapA.dur))*28:0;
-    if(box==='body')return {h:lift+rng()*H,off:(rng()-.5)*dh,lo:0,hi:H*4,box:'body',odds:P};if(box==='over')return {h:lift+H*1.3+rng()*H*2.5,off:(rng()-.5)*dh,lo:0,hi:H*4,box,odds:P};
-    return {h:lift+rng()*H,off:(box==='sideA'?-1:1)*(dh+2+rng()*3),lo:0,hi:H*4,box,odds:P};}   /* 0.12.839 Mind_Worm shoot boxes */
+    if(box==='body')return {h:lift+rng()*H,off:(rng()-.5)*dh,lo:0,hi:H*4,box:'body',odds:P};
+    return {h:box==='over'?lift+H*1.4+rng()*H*2.5:lift-1.5-rng()*H*1.6,off:(rng()-.5)*dh,lo:0,hi:H*4,box,miss:1,odds:P};}   /* 0.12.839 Mind_Worm shoot boxes */
   if(tg&&!tg.key&&!tg.boss&&!tg.fly){const B=shootBoxes(tg),P=shootOdds(B.list,acc);let r=rng()*P.reduce((a,v)=>a+v,0),i=0;for(;i<P.length-1;i++){if(r<P[i])break;r-=P[i];}
-    const [box,lo,hi]=B.list[i];const hit=box==='head'||box==='body'||box==='legs';const h=lo+rng()*(hi-lo);const side=((rng()+rng()+rng())/1.5-1)*(hit?.75:1);
-    return {h,off:side*depthHalf(hb),lo:0,hi:B.list[0][2],box,odds:P};}   /* 0.12.652 Kyle's shoot boxes */
+    let [box,lo,hi]=B.list[i];if(wide&&(box==='over'||box==='under')){const H=B.list[0][1]/CONE.over[0],w=box==='over'?CONE.wideOver:CONE.wideUnder;lo=w[0]*H;hi=w[1]*H;}const hit=box==='head'||box==='body'||box==='legs';const h=lo+rng()*(hi-lo);const side=((rng()+rng()+rng())/1.5-1)*(hit?.75:1);
+    return {h,off:side*depthHalf(hb),lo:0,hi:B.list[0][2],box,miss:!hit,odds:P};}   /* 0.12.652 Kyle's shoot boxes */
   const B=aimBoxesOf(tg),P=aimOdds(B,acc);let r=rng()*(P.top+P.mid+P.bot),box;
-  box=r<P.top?'top':r<P.top+P.mid?'mid':'bot';const [lo,hi]=B[box];
+  box=r<P.top?'top':r<P.top+P.mid?'mid':'bot';let [lo,hi]=B[box];const miss=box==='top';
+  if(miss){const c=rng()<.57?CONE.over:CONE.under;lo=c[0]*hb.h;hi=c[1]*hb.h;}   /* a miss goes just over or just under, like everyone else's */
   const h=lo+rng()*(hi-lo);
   const side=((rng()+rng()+rng())/1.5-1)*(1-.5*m);   // -1..1 target-widths, bunched in the middle
-  return {h,off:side*2*depthHalf(hb),lo:B.bot[0],hi:B.top[1],box,odds:P};}
+  return {h,off:side*(miss?.8:2)*depthHalf(hb),lo:B.bot[0],hi:B.top[1],box,miss,odds:P};}
 // ---- 0.11 Facing: every hero and regular enemy can turn around, but only does so when its target is really behind it.
 //   Turning takes TURN_T seconds and a unit can't swing or shoot while it turns. (Bosses will be rebuilt separately.)
 const TURN_T=.22;
@@ -3758,11 +3764,15 @@ if(amt>0&&from&&from.x!=null&&!from.key){const hx=this.heroX(h);if(this.walls&&t
     const tx=tg.boss?tg.x-tg.w*.5:(tg.key?this.heroX(tg):tg.x);p.dir=tx>=p.x?1:-1;const dist=Math.abs(tx-p.x);
     if(air){let fh=flyH;if(tg.vx!=null){const T=dist/Math.max(60,p.spd||160),lx=tg.vx*T*.85,ly=(tg.vy||0)*T*.6;p.dist=Math.max(14,Math.abs(tx+lx-p.x));fh=(p.gy-this.flyY(tg)-ly*UNIT_SCALE)/UNIT_SCALE;}   /* 0.12.206 (Kyle): shooters lead moving fliers a little, by how fast they're going */
       if(h.key){const P=shootOdds(SHOOT_BOX.fly,(h.acc||0)+(h._accBonus||0)),hbF=HITBOX[tg.type]||{w:16,h:16},hh=hbF.h/2;let r=this.rng()*P.reduce((a,v)=>a+v,0),i=0;for(;i<P.length-1;i++){if(r<P[i])break;r-=P[i];}
-        const box=SHOOT_BOX.fly[i][0];p.aimH=box==='over'?fh+hh+2+this.rng()*8:box==='under'?fh-hh-2-this.rng()*8:fh+(this.rng()-.5)*hh*1.2;if(box==='sideA'||box==='sideB'){p.airMiss=tg;p.tgyOff=(box==='sideA'?-1:1)*(2+this.rng()*2);}}   /* 0.12.652 (Kyle) flier shoot boxes; a side miss passes just in front of / behind it */
+        const box=SHOOT_BOX.fly[i][0];p.aimH=box==='over'?fh+hh+2+this.rng()*8:box==='under'?fh-hh-2-this.rng()*8:fh+(this.rng()-.5)*hh*1.2;if(box!=='body')p.airMiss=tg;}   /* 0.12.917: the cone tilts up at the flier; misses pass just over or under it */
       else p.aimH=rollAirAim((h.acc||0)+(h._accBonus||0),this.rng,fh);p.tgy=p.gy+(p.tgyOff||0);}
     if(air){const rise=(p.aimH-(p.h0==null?p.h:p.h0))*UNIT_SCALE;if(rise>0&&(p.dist||dist)<rise*.9)p.dist=rise*.9;}   /* 0.12.394 (Kyle): shots into the air go up on a diagonal, never straight up first */
     else if(tg.boss){p.aimH=rollAimHeight((h.acc||0)+(h._accBonus||0),this.rng);p.tgy=tg.gy!=null?tg.gy:this.G;}
-    else{const fogP=this.fog?Math.round(16*this.fogAt(tx)):0;   /* 0.12.523 shooting into fog */const R=h._forceBox?reticleBox(tg,h._forceBox,this.rng):reticle((h.acc||0)+(h._accBonus||0)-fogP,tg,dist,this.rng);p.aimH=R.h;p.tgy=(tg.gy!=null?tg.gy:this.G)+R.off;}
+    else{const fogP=this.fog?Math.round(16*this.fogAt(tx)):0;   /* 0.12.523 shooting into fog */const R=h._forceBox?reticleBox(tg,h._forceBox,this.rng):reticle((h.acc||0)+(h._accBonus||0)-fogP,tg,dist,this.rng,h._wide);p.aimH=R.h;p.tgy=(tg.gy!=null?tg.gy:this.G)+R.off;
+      {const mx=CONE.steep*Math.max(14,dist)/UNIT_SCALE,q=p.h+Math.sign(p.aimH-p.h)*mx;if(!R.miss&&!h.perch&&Math.abs(p.aimH-p.h)>mx&&q>1&&q<hbOf(tg).h*((tg.E&&tg.E.scale)||1)*.95)p.aimH=q;}   /* point blank hits don't fire at their own feet */
+      if(R.miss){p.missT=tg;const mw=CONE.steep*Math.max(14,dist),d=p.aimH-p.h;if(!h.perch){if(Math.abs(d)>mw/UNIT_SCALE){p.aimH=p.h+Math.sign(d)*mw/UNIT_SCALE;p.tgy+=(this.rng()<.5?-1:1)*(depthHalf(hbOf(tg))+1+this.rng()*2);}   /* point blank: it whips past beside him instead of straight up */
+          const dy=p.tgy-p.gy,vy=dy-(p.aimH-p.h)*UNIT_SCALE,lim=Math.max(mw,Math.abs(dy));if(Math.abs(vy)>lim)p.aimH=p.h+(dy-Math.sign(vy)*lim)/UNIT_SCALE;}}   /* the climb and the lane change together stay shallow too */
+      if(h.key&&this.showCone){const H=hbOf(tg).h*((tg.E&&tg.E.scale)||1);(this.cones=this.cones||[]).push({x:p.x,y:p.gy-p.h*UNIT_SCALE,x1:tx,gy:tg.gy!=null?tg.gy:this.G,H:H*UNIT_SCALE,wide:h._wide,t0:this.t,hx:p.x+p.dir*Math.max(14,dist),hy:p.tgy-p.aimH*UNIT_SCALE});}}
     p.arc=ARC[p.kind]||0;p.h0=p.h;p.x0=p.x;p.dist=air&&p.dist?p.dist:Math.max(14,dist);p.gy0=p.gy;p.tx=null;p.foes=h.key?'enemies':'heroes';
     if(this.wind&&!air){const W=this.wind,k=WX_KIND[p.kind]==null?.6:WX_KIND[p.kind],back=this.wxScout==='wx_wind'&&h.key;p.spd=(p.spd||160)*(1+.18*W.str*(back?1:W.dir*p.dir)*k);if(p.tgy!=null&&!back)p.tgy+=W.lane*W.str*k*Math.min(1,dist/190)*3.2;}   /* 0.12.539 High Winds report: the heroes' shots ride the wind */}   /* 0.12.523 wind: with it faster, into it slower, and blown off line with distance */
   text(x,y,s,c,big,sc){if(this.demo&&typeof s==='number'&&this.rng()<.6)return;this.texts.push({x,y,s:String(s),c,t:0,big:!!big,sc});}
@@ -4878,31 +4888,31 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     // projectiles
     const _PS=LIST=>{for(const p of LIST){p.t+=dt;
       if(p.aimed){
-        p.xPrev=p.x;p.hPrev=p.h;p.x+=(p.dir||1)*p.spd*dt;const u0=Math.abs(p.x-p.x0)/p.dist,u=Math.min(1.6,u0);const h0=p.h0==null?28:p.h0;const uH=(!p.arc&&p.aimH>h0)?u0:u;   /* 0.12.747 (Kyle): a shot fired up keeps climbing on its diagonal instead of levelling off at the skyline */
+        const f0=p.xPrev==null;p.xPrev=p.x;p.hPrev=p.h;p.x+=(p.dir||1)*p.spd*dt;const u=Math.abs(p.x-p.x0)/p.dist,uH=u;const h0=p.h0==null?28:p.h0;   /* 0.12.917 (Kyle): once its line is picked it keeps flying straight, up, down or across the lanes */
         p.gy=p.gy0+(p.tgy-p.gy0)*u;p.h=h0+(p.aimH-h0)*uH+(p.arc||0)*4*u*(1-u);p.y=p.gy-p.h*UNIT_SCALE;if(p.blaze&&p.blaze.caut)for(const q of this.heroes)if(q.alive&&q.bleedT>0&&Math.abs(this.heroX(q)-p.x)<8&&Math.abs((q.gy||this.G)-p.gy)<10){q.bleeds=null;q.bleedT=0;q.bleedDps=0;this.text(this.heroX(q),(q.gy||this.G)-40,'CAUTERIZED','#ff9a30');}   /* 0.12.707: blazing arrows cauterize allies they fly past */   /* lobbed things (kunai, darts) rise then drop onto the target. 0.12.38: this p.y update had been swallowed by a // comment, so shots were DRAWN at their launch height while they actually flew to their aim point */
-        if(p.h<=0||p.x>this.W+20||p.x<-20||p.t>4||p.y<-20){p.dead=true;if(p.h<=0)this.fx.push({k:'spark',x:p.x,y:p.gy,t:0,c:'#8a6a4a'});continue;}
+        if(p.h<=0||p.x>this.W+20||p.x<-20||p.t>4||p.y<-20||p.y>this.H+20){p.dead=true;if(p.h<=0&&p.gy>=LANES[0]-8){this.fx.push({k:'spark',x:p.x,y:p.gy,t:0,c:'#8a6a4a'});this.fx.push({k:'puff',x:p.x,y:p.gy-1,t:0,life:.35,s:.5,raw:1});}continue;}   /* a low miss kicks up dirt */
         {const ob=(this.obst||[]).find(o=>this.obHitsShot(o,p));   /* 0.12.38: each obstacle stops shots by its own traced shape */
          if(ob){p.dead=true;this.fx.push({k:'spark',x:p.x,y:p.gy-p.h*UNIT_SCALE,t:0,c:'#b0a090'});if(!p.enemy&&ob.max)this.hitOb(ob,(p.dmg||3)*.6);
            if(/^car_/.test(ob.k)&&ob.alarmed==null&&!this.demo){ob.alarmed=this.rng()<.15;if(ob.alarmed)this.carAlarm(ob);}   /* 0.12.400 a shot into a wreck: 15% (was 25%) to set its alarm off (once per car) */
            continue;}}
         {const B=(this.barrels||[]).find(B=>!B.gone&&Math.abs(p.x-B.x)<7&&Math.abs(p.gy-B.gy)<6&&p.h>=0&&p.h<18);   /* 0.12.300 (Kyle): bigger barrel hitbox */if(B){p.dead=true;this.fx.push({k:'spark',x:p.x,y:p.gy-p.h*UNIT_SCALE,t:0,c:'#ffb070'});this.hitBarrel(B,p.dmg||4,p.dir||1);continue;}}   /* 0.12.216 a shot into an oil barrel */
         if(p.foes==='heroes'){   // an enemy's aimed shot: any hero body it passes through takes it
-          for(const o of this.alive()){if(p.hit.has(o))continue;const hb=hbOf(o);
-            if(Math.abs((o.gy||this.G)-p.gy)<=depthHalf(hb)&&Math.abs(p.x-this.heroX(o))<=hb.w*UNIT_SCALE/2&&p.h>=0&&p.h<=hb.h){p.hit.add(o);this.hurtHero(o,p.dmg*(isHead(o,p.h)?HEADSHOT.mul:1),p.src);
+          for(const o of this.alive()){if(p.hit.has(o)||p.missT===o)continue;const hb=hbOf(o);
+            if(Math.abs((o.gy||this.G)-p.gy)<=depthHalf(hb)&&(Math.abs(p.x-this.heroX(o))<=hb.w*UNIT_SCALE/2||(f0&&p.src&&(this.heroX(o)-p.x)*p.dir<0&&(this.heroX(o)-p.src.x)*p.dir>=0))&&p.h>=0&&p.h<=hb.h){p.hit.add(o);this.hurtHero(o,p.dmg*(isHead(o,p.h)?HEADSHOT.mul:1),p.src);
               this.fx.push({k:'spark',x:p.x,y:p.y,t:0,c:PCOL[p.kind]||'#fff'});if(p.pierce>0)p.pierce--;else{p.dead=true;break;}}}
           continue;}
         if(this.hardcore&&p.src&&p.src.key&&Math.abs(p.x-p.x0)>14){let ffHit=false;for(const o of this.alive()){if(o===p.src||p.hit.has(o))continue;const hb=hbOf(o);
             if(Math.abs((o.gy||this.G)-p.gy)<=depthHalf(hb)&&Math.abs(p.x-this.heroX(o))<=hb.w*UNIT_SCALE/2&&p.h>=0&&p.h<=hb.h){p.hit.add(o);this.hurtHero(o,p.dmg,null);this.fx.push({k:'spark',x:p.x,y:p.y,t:0,c:'#ff8080'});
               this.st8(p.src).ff=(this.st8(p.src).ff||0)+1;if(Math.random()<.5)Comms.bubble(this,o,Comms.pick(['Watch it!','Friendly fire!','I\'m on YOUR side!','Ow! Hey!']),true);if(p.pierce>0)p.pierce--;else{p.dead=true;ffHit=true;break;}}}
           if(ffHit)continue;}   /* 0.12.52 Hardcore: shots hit whoever is in the way, allies included */
-        for(const e of this.enemies){if(e.dead||p.hit.has(e))continue;
+        for(const e of this.enemies){if(e.dead||p.hit.has(e)||p.missT===e)continue;
           let ok;
           if(e.boss)ok=Math.abs(p.x-(e.x-e.w*.4))<e.w*.6&&p.h<220;
           else if(e.fly){if(p.airMiss===e)continue;const hb=HITBOX[e.type]||{w:16,h:16},vy=this.flyY(e),hw=hb.w*UNIT_SCALE/2,hh=hb.h*UNIT_SCALE/2;   /* 0.12.394 (Kyle): the hitbox sits on the body you SEE (swooping or not), and the whole path a shot covered this frame counts */
             const yAt=x=>{const k=p.xPrev==null||p.x===p.xPrev?1:(x-p.xPrev)/(p.x-p.xPrev);return p.gy-(p.hPrev==null?p.h:p.hPrev+(p.h-p.hPrev)*k)*UNIT_SCALE;};
             const xa=p.xPrev==null?p.x:Math.min(p.xPrev,p.x),xb=p.xPrev==null?p.x:Math.max(p.xPrev,p.x),cx=Math.max(xa,Math.min(xb,e.x));ok=Math.abs(cx-e.x)<=hw&&Math.abs(yAt(cx)-vy)<=hh+.5;}   // fliers: any lane
           else{const hb=HITBOX[e.type]||{w:16,h:44};const hbT=(e.type==='werewolf'&&aimPose(e)===AIM_BOXES.werewolf.tall)?{w:hb.w,h:66}:hb;const lift=e.leapA?Math.sin(Math.PI*Math.min(1,e.leapA.t/e.leapA.dur))*28:0;const sc=(e.E.scale||1)*(e.elite?1.1:1);
-            ok=Math.abs((e.gy!=null?e.gy:this.G)-p.gy)<=depthHalf(hb)*sc&&Math.abs(p.x-e.x)<=hb.w*sc*UNIT_SCALE/2&&p.h>=lift&&p.h<=lift+hbT.h*sc;
+            ok=Math.abs((e.gy!=null?e.gy:this.G)-p.gy)<=depthHalf(hb)*sc&&(Math.abs(p.x-e.x)<=hb.w*sc*UNIT_SCALE/2||(f0&&(e.x-p.x)*p.dir<0&&(e.x-(p.src&&p.src.x!=null?p.src.x:p.x0))*p.dir>=0))&&p.h>=lift&&p.h<=lift+hbT.h*sc;
             /* 0.12.265 (Kyle: shooters up a tower kept missing): a steep shot from up high drops a lot each frame, so test the whole path it swept this frame, not just where it ended up */
             if(!ok&&(p.h0>35||e.type==='worm')&&p.hPrev!=null&&Math.abs((e.gy!=null?e.gy:this.G)-p.gy)<=depthHalf(hb)*sc){const w2=hb.w*sc*UNIT_SCALE/2+1,xa=Math.min(p.xPrev,p.x),xb=Math.max(p.xPrev,p.x),ha=Math.min(p.hPrev,p.h),hb2=Math.max(p.hPrev,p.h);
               ok=xb>=e.x-w2&&xa<=e.x+w2&&hb2>=lift&&ha<=lift+hbT.h*sc;}
@@ -5772,8 +5782,8 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
           if(al){const amt=Math.max(1,Math.round(dmg));this.healHero(al,amt,false,h);this.pfx({s:'flash',x:this.heroX(al),y:(al.gy!=null?al.gy:this.G)-16,life:.3,c:'#7dff9a'});return;}}
         for(let i=0;i<C.ranged.pellets;i++){const acc=h.moving?Math.max(1,h.acc-C.walkPenalty):h.acc;h._accBonus=acc-h.acc+(C.ranged.acc||0)+(far?WR.acc:0)+(C.ranged.burst?(h.shAcc||0):0);
           let T2=tg;if(C.ranged.spread&&i>0){const side=i===1?-1:1;const alt=this.liveE().filter(e=>e!==tg&&Math.abs(e.x-h.x)<=C.ranged.range&&Math.sign((e.gy||this.G)-(tg.gy||this.G))===side).sort((p,q)=>Math.abs(p.x-tg.x)-Math.abs(q.x-tg.x))[0];if(alt&&Math.abs(alt.x-tg.x)<50)T2=alt;}   /* outer pellets go after whoever is up or down a lane from the target */
-          const p=this.shoot(h,T2,C.ranged.proj||st.proj,dmg/C.ranged.pellets*(fellR?1+RYr.rBonus:1),Object.assign(fellR?{pierce:RYr.pierce}:{},C.ranged.pellets>1?{fr:1/C.ranged.pellets}:{}));p.basicR=1;if(C.ranged.maim)p.maim=C.ranged.maim;h._nR=(h._nR||0)+1;   /* counts basic attacks for the attack-rate sim */if(fellR){p.blaze=RYr;p.pierce=RYr.pierce;}if(h.fx6&&h.fx6.stillpierce&&!h.moving)p.pierce=(p.pierce||0)+1;   /* 0.12.568 Steady Aim */if(C.ranged.spread&&i>0)h._accBonus-=12;this.aim(p,h,T2);h._accBonus=0;if(far)p.critMul=(h.critMul||1.75)+WR.critMul;if(fellR&&RYr.split&&p.aimed&&!p.dead){const p2=Object.assign({},p,{hit:new Set()});p2.tgy=(p.tgy!=null?p.tgy:p.gy0)+5;p.tgy=(p.tgy!=null?p.tgy:p.gy0)-5;this.proj.push(p2);}   /* 0.12.707 Bow_String full points: the blazing arrow splits in a V */
-          if(C.ranged.spread&&i>0&&T2===tg){const side=i===1?-1:1;p.tgy+=side*(4+this.rng()*3);p.aimH+=(this.rng()*2-1)*8;}   /* wild outer pellets angle off up and down the lanes */
+          const p=this.shoot(h,T2,C.ranged.proj||st.proj,dmg/C.ranged.pellets*(fellR?1+RYr.rBonus:1),Object.assign(fellR?{pierce:RYr.pierce}:{},C.ranged.pellets>1?{fr:1/C.ranged.pellets}:{}));p.basicR=1;if(C.ranged.maim)p.maim=C.ranged.maim;h._nR=(h._nR||0)+1;   /* counts basic attacks for the attack-rate sim */if(fellR){p.blaze=RYr;p.pierce=RYr.pierce;}if(h.fx6&&h.fx6.stillpierce&&!h.moving)p.pierce=(p.pierce||0)+1;   /* 0.12.568 Steady Aim */if(C.ranged.spread&&i>0)h._accBonus-=12;h._wide=C.ranged.pellets>1?1:0;this.aim(p,h,T2);h._wide=0;h._accBonus=0;if(far)p.critMul=(h.critMul||1.75)+WR.critMul;if(fellR&&RYr.split&&p.aimed&&!p.dead){const p2=Object.assign({},p,{hit:new Set()});p2.tgy=(p.tgy!=null?p.tgy:p.gy0)+5;p.tgy=(p.tgy!=null?p.tgy:p.gy0)-5;this.proj.push(p2);}   /* 0.12.707 Bow_String full points: the blazing arrow splits in a V */
+          if(C.ranged.spread&&i>0&&T2===tg){const side=i===1?-1:1;p.tgy+=side*(4+this.rng()*3);}   /* wild outer pellets angle off up and down the lanes */
           else if(C.ranged.spread&&i>0){p.tgy+=(this.rng()*2-1)*2;}}};
       const nb=C.ranged.burst||1;for(let b=0;b<nb;b++){const tt=rel+b*(C.ranged.burstGap||.08);if(tt>0)setTimeoutSafe(this,tt,fire);else fire();}}}
   /* 0.12.44 Guard Dog Kennel: one dog, out from the start of every stage; each Kennel tier makes him a bit tougher and harder-biting */
@@ -7066,7 +7076,7 @@ function setTimeoutSafe(g,t,fn){(g.timers=g.timers||[]).push({t,fn});}
 const BIGP={};
 // where shots leave each hero (px ahead of the hero's x, px above the ground), matched to the strike frame
 const MUZZLE={broodbot:[11,10],bub:[23,30],seekyle:[16,16],teeg:[16,16],edward:[18,16],knight:[12,16],soldier:[18,16],shoshi:[13,16],eng:[12,14],jp:[13,14],cultist:[10,11],robot:[13,17],lumberjack:[12,15],druid:[14,16],chibi:[10,15],odessa:[11,15],archer:[17,16],painter:[18,14],gambler:[16,14],falconer:[16,16],flannel:[11,14],alchemist:[12,15],flannel_pal:[9,13],vile:[3,30],thing:[14,30],kykar:[15,46],dragons:[18,38],mathas:[17,33],marina:[11,25],thranduil:[12,34],joel:[11,33],robots:[18,33],blood:[13,46],mech:[20,30],weather:[14,47]};
-const ARC={kunai:16,dart:6};   // how high each kind is tossed above a straight line (ruler units): kunai lobbed, dart a slight drop
+const ARC={};   // 0.12.917 (Kyle): every aimed shot flies dead straight (lobs have their own code)
 const PSPD={coin:230,card:260,void:165,gat:420,buck:380,leaf:190,dart:330,kunai:200,yarrow:230,bullet:420,arrow:200,quarrel:215,bolt:150,orb:135,fire:150,shard:160,zap:170,wisp:120,plasma:180,blood:140,shell:160,frost:145,brick:190};   // px/s   // ranged shots don't shove, except the thrown brick (a little)
 const PCOL={coin:'#ffd23a',card:'#ffffff',void:'#b05cff',gat:'#ffd27a',buck:'#ffe0a0',skull:'#7dff9a',hex:'#c050ff',bolt:'#ffb040',orb:'#c050ff',arrow:'#e8e0c8',quarrel:'#e8e0c8',fire:'#ff8a1f',shard:'#6ff0ff',zap:'#bfefff',wisp:'#7dff9a',plasma:'#3ff0ff',blood:'#ff2a3a',shell:'#ffd23f',frost:'#9ae6ff',brick:'#c0603a'};
 
