@@ -2401,7 +2401,7 @@ const Brain={
       const sz=(c.max||10)/maxSize;sc+=(big*sz+(1-big)*(1-sz))*3.5*Math.abs(big-.5)*2;
       // 0.12.137 (Kyle) IF it's a Nemesis THEN take it seriously: a big pull to it (more per rank, more if it downed someone I know, more for grudge-holders)
       if(isHero&&c.nem){sc+=3+1.6*c.nem.rank+3*venge;if((c.nem.kills||[]).includes(u.key))sc+=3;w.push(c.nem.name.split(' ')[0]+'!');}
-      if(isHero&&c.pvp){sc+=4.5+2*venge+(Math.abs(cx-g.home(u))<PVP.R*1.3?2.5:0);w.push('rival!');}   /* 0.12.918 (Kyle): a rival hero is the biggest threat on the field, more so near his flag */
+      if(isHero&&c.pvp){sc+=4.5+2*venge+(Math.abs(cx-g.home(u))<PVP.R*1.3?2.5:0)+(g.M&&PvTalk.ord(g,u,'jump','carrier')&&u.pvO.tgt===c?9:0);w.push('rival!');}   /* 0.12.918 (Kyle): a rival hero is the biggest threat on the field, more so near his flag */
       // IF it hit me recently AND I hold grudges THEN go get it
       if(u.lastHitBy===c&&u.grudgeT>0){sc+=7*Math.pow(venge,2);if(venge>.5)w.push('grudge');}
       // IF allies are already on it THEN pack hunters join, lone wolves look elsewhere
@@ -2805,8 +2805,8 @@ const Comms={
     if(t<(S.shNext==null?3:S.shNext)||(g._reply&&!keep))return true;
     const sc=h=>.55*trait(h,'talk')+.45*trait(h,'aware'),top=Math.max(...g.alive().filter(h=>!h.pet&&!h.dog&&CHAR[h.key]).map(sc),0);if(sc(u)<top-.06)return true;
     S.shBy=u;S.shSide=g;S.shT=t;S.shN=0;S.shMax=Math.random()<.4?2:1;S.shNext=t+10+Math.random()*3;return false;},
-  bubble(g,u,s,keep){if(Comms.quiet(g,u,keep))return;/* 0.12.925 */if(!keep&&!CHAR[(u||{}).key])return;if(u&&u.key==='dog')s=Comms.pick(['Woof!','Grrr!','Bark bark!','Arf!','*growls*','*snarls*']);   /* 0.12.38 (Kyle): about 22% less chatter on screen */if(u&&u.key==='robot')s=robotize(s);const U=uncut(g);if(u&&u.key==='jp')s=U?jpify(s):pgJp(s);else if(u&&u.key==='flannel_pal')s=U?saltify(s,.25):pgSalt(s,.25);else if(u&&u.key&&u.key!=='robot'&&u.key!=='dog')s=U?saltify(s,.08):pgSalt(s,.08);if(!U)s=bleep(s);s=s.charAt(0).toUpperCase()+s.slice(1);(g.calls=g.calls||[]).push({u,s,c:CALL_COLOR[u.key]||'#e8e8e8',t:0,life:1.6+Math.min(1.4,s.length*.045)});
-    if(g.calls.length>8)g.calls.shift();},
+  bubble(g,u,s,keep,raw){if(g&&g.M&&!raw&&!g.demo)return;   /* 0.12.926 (Kyle): PvP matches only use the PvP shouts */if(Comms.quiet(g,u,keep))return;/* 0.12.925 */if(!keep&&!CHAR[(u||{}).key])return;if(u&&u.key==='dog')s=Comms.pick(['Woof!','Grrr!','Bark bark!','Arf!','*growls*','*snarls*']);   /* 0.12.38 (Kyle): about 22% less chatter on screen */if(u&&u.key==='robot'&&!raw)s=robotize(s);const U=uncut(g);if(raw){}else if(u&&u.key==='jp')s=U?jpify(s):pgJp(s);else if(u&&u.key==='flannel_pal')s=U?saltify(s,.25):pgSalt(s,.25);else if(u&&u.key&&u.key!=='robot'&&u.key!=='dog')s=U?saltify(s,.08):pgSalt(s,.08);if(!U)s=bleep(s);s=s.charAt(0).toUpperCase()+s.slice(1);(g.calls=g.calls||[]).push({u,s,c:CALL_COLOR[u.key]||'#e8e8e8',t:0,life:1.6+Math.min(1.4,s.length*.045)});
+    if(g.calls.length>8)g.calls.shift();return true;},
   // IF a unit decides to speak (Quiet<->Chatty, a personal cooldown, and the team not having just said the same thing) THEN shout it
   say(g,u,type,ctx,force){if(!u||!u.alive||g.demo)return false;const C=CALLS[type];if(!C)return false;ctx=ctx||{};
     const talk=trait(u,'talk');g.callGap=g.callGap||0;g.callType=g.callType||{};
@@ -2814,15 +2814,15 @@ const Comms={
       // 0 = nearly never (2% for something urgent), 10 = practically every time it sees something
       const urgent=type==='help'||type==='heal'||type==='danger'||type==='down';let p=Math.pow(talk,1.6)*.95+(urgent?.03:.004);if(/flank|lane|danger|boss/.test(type))p*=.4+1.2*trait(u,'perc');p*=.78;if(Math.random()>p){if(urgent||/boss|flank/.test(type))this.roast(g,u,type);return false;}}
     u.callT=g.t+.8+9*(1-talk);g.callGap=g.t+.45;g.callType[type]=g.t;
-    const pool=ctx.variant&&C[ctx.variant]?C[ctx.variant]:C.lines;this.bubble(g,u,this.fill(this.pick(pool),ctx),true);
+    const pool=ctx.variant&&C[ctx.variant]?C[ctx.variant]:C.lines;{const v=!g.M||PVTALK.has(type)?Math.random()<.85||g.M?voiced(g,u,type):null:null;   /* 0.12.926: mostly his own words */if(v)this.bubble(g,u,this.fill(v,ctx),true,1);else if(!g.M)this.bubble(g,u,this.fill(this.pick(pool),ctx),true);}
     if(C.dur)this.broadcast(g,u,type,ctx,C);return true;},
   // every ally hears it: IF it's relevant to them AND they roll under Follows Callouts THEN they take the order
   broadcast(g,u,type,ctx,C){for(const o of g.alive()){if(o===u||!o.key)continue;if(o.robbedBy===u&&o.moods&&o.moods.some(m=>m.name==='robbed'))continue;   /* still sore about the theft: ignores the thief's calls */const rel=callRelevance(type,o,ctx);if(rel<=0)continue;
       const L=trait(o,'listen');const p=(.02+.96*Math.pow(L,1.15))*rel;
       if(Math.random()<p){o.order={type,from:u,tgt:ctx.tgt||null,ally:ctx.ally||null,lane:ctx.lane,x:ctx.x,until:g.t+C.dur*(.5+L),w:L};
         o.thinkT=Math.min(o.thinkT==null?0:o.thinkT,.08+.25*(1-trait(o,'pace')));   // drop what they're doing and rethink right away
-        if(C.ack&&Math.random()<.15+.6*trait(o,'talk'))answerSoon(g,.35+Math.random()*.5,()=>{if(o.alive)this.bubble(g,o,this.fill(this.pick(C.ack),{tgt:ctx.tgt,ally:u,lane:ctx.lane}));});}
-      else if(Math.random()<.05+.35*trait(o,'talk')*(1-L)){const pool=C.no||REFUSE;answerSoon(g,.4+Math.random()*.5,()=>{if(o.alive)this.bubble(g,o,this.pick(pool));});}}},
+        if(C.ack&&(!g.M||PVTALK.has(type))&&Math.random()<.15+.6*trait(o,'talk'))answerSoon(g,.35+Math.random()*.5,()=>{if(!o.alive)return;const VA=VOICE[o.key],vv=VA&&VA.n.ack&&Math.random()<.5?(uncut(g)&&VA.u.ack&&Math.random()<.5?VA.u.ack:VA.n.ack):null;this.bubble(g,o,vv?this.pick(vv):this.fill(this.pick(C.ack),{tgt:ctx.tgt,ally:u,lane:ctx.lane}),false,vv||g.M?1:0);});}
+      else if(Math.random()<.05+.35*trait(o,'talk')*(1-L)){const pool=C.no||REFUSE;if(g.M&&!PVTALK.has(type))continue;answerSoon(g,.4+Math.random()*.5,()=>{if(o.alive)this.bubble(g,o,this.pick(pool));});}}},
   /* 0.12.202 (Kyle) JP's hidden passive (not on his sheet, no cooldown shown): IF a teammate sees something important and keeps quiet about it
      AND JP is up THEN sometimes he roasts them for it. They answer back: agree (more likely the more they follow callouts) and for 30s
      they're +1 Chatty and +1 Perception (they call things out more and notice more); or they brush him off and nothing changes. */
@@ -2872,7 +2872,8 @@ const Comms={
   onReload(g,h){this.say(g,h,'reload',{ally:h,tgt:h.plan&&h.plan.tgt});},
   onCamp(g,h,x){this.say(g,h,'camp',{ally:h,x},true&&trait(h,'talk')>.1);},
   onTrap(g,h,x){this.say(g,h,'trap',{ally:h,x});},
-  onKill(g,h){if(h&&h.key==='teeg'&&uncut(g)&&Math.random()<.2){this.bubble(g,h,this.pick(['Y\'all zombies some pussies!','Rotten-ass pussy!','Can\'t even run, pussy!','Dead AND broke? Damn.']));return;}
+  onKill(g,h){if(g.M)return;   /* PvP: only downing a rival is worth a shout */
+    if(h&&h.key==='teeg'&&uncut(g)&&Math.random()<.2){this.bubble(g,h,this.pick(['Y\'all zombies some pussies!','Rotten-ass pussy!','Can\'t even run, pussy!','Dead AND broke? Damn.']));return;}
     if(h&&h.key&&!g.demo&&Math.random()<.16){const L=(PG_DISS[h.key]||[]).concat(Math.random()<.5?PG_DISS._:[]);if(L.length){this.bubble(g,h,this.pick(L));return;}}   /* 0.12.398 PG disses */   /* 0.12.323 Tee trash-talks the zombies */
     if(h&&h.key==='cheez'&&Math.random()<.22){this.bubble(g,h,this.pick(['Punch nazis, slice zombies.','You\'re not invited to game night.','Critical hit! Roll for damage.','That machine\'s out of order.','Dice Boys never miss a session.','Get rekt, mouth-breather.','Cancel your sub, buddy.','That\'s a fatality.','Somebody tell the casino I\'m on break.','Rolled a nat 20 on that one.']));return;}if(h&&h.key)this.say(g,h,'kill',{});},   /* 0.12.235 Cheez quips */
   // IF an ally falls THEN someone shouts it; everyone who hears gets angrier (Vengeful) or more careful (Forgiving)

@@ -37,7 +37,7 @@ class PvpGame extends Game{
   gearDrop(){}bpDrop(){}gainMed(){}supXp(){}gainXp(){}abilXp(h){if(h&&h.setN&&h.alive)this.setCast(h);}nemesis(){}nemOnHit(){}carAlarm(){}
   home(h){if(!this.M)return super.home(h);if(h.pet&&h.owner)return this.home(h.owner)-(h.dog?6:14);const j=Math.max(0,this.heroes.indexOf(h));if(this.M.spots){const o=this.goal(h);return o?o.x-(o.exact?0:j*7-7):PVP.flags[0]-j*7+7;}return this.fx0(this.M.flags[h.fObj||0])-j*7+7;}
   goal(h){const o=h.goal;if(!o)return null;const r=o.ref,x=o.k==='base'?PVP.flags[0]:o.k==='guard'?PVP.flags[0]:o.k==='escort'?this.heroX(r):o.k==='hunt'?r.x:this.fx0(r);return {x,exact:o.k==='spot'||o.k==='bag'||o.k==='base',k:o.k};}
-  kill(e,src){if(e&&e.pvp){this.rivalDown(e,src);return;}super.kill(e,src);this.loot=[];this.stageGold=0;}
+  kill(e,src){if(e&&e.pvp){const al0=e.pvp.h.alive;this.rivalDown(e,src);if(al0&&!e.pvp.h.alive)PvTalk.down(this,e,src);return;}super.kill(e,src);this.loot=[];this.stageGold=0;}
   /* a hit on a stand-in lands on the real hero over there */
   rivalHit(e,amt,src,opt){const O=e.pvp.O,h=e.pvp.h;if(!h.alive||(this._rd||0)>2)return 0;let o=src,n=0;while(o&&o.owner&&!o.base&&n++<4)o=o.owner;const from=(o&&O.px.get(o))||null;const b=h.hp+(h.shield||0),cg=CURG,ip=O._inProj;
     this._rd=(this._rd||0)+1;O._rd=(O._rd||0)+1;O._inProj=opt&&Object.keys(opt).length?1:0;CURG=O;try{O.hurtHero(h,amt*PVP.dmg/ENEMY_DMG,from);}finally{CURG=cg;O._inProj=ip;this._rd--;O._rd--;}
@@ -81,21 +81,21 @@ class PvpGame extends Game{
      He comes in at his base, or at the home edge of the team's screen when the base is further off than the tether allows. A full team wipe still uses the normal respawn. */
   downStep(dt){const any=this.aliveHeroes().length>0;for(const h of this.heroes){if(h.pet||h.dog)continue;if(h.alive){h.pvDown=null;continue;}if(!any)continue;h.pvDown=(h.pvDown==null?PVP.downT:h.pvDown)-dt;if(h.pvDown>0)continue;
       h.pvDown=null;h.downed=0;h.x=Math.max(24,this.tWin(h)[0]+8);h._tx0=h.x;h.laneI=1;h.gy=LANES[1];h.gone=0;h.plan=null;h.planLock=0;h.follow=null;h.careDec=null;this.revive(h);h.hp=h.max*PVP.downHp;h.en=(h.enMax||100)*.5;h.flagT=0;h.goal=null;h.looting=null;h.dragged=0;h.invulnT=Math.max(h.invulnT||0,1.5);
-      this.text(h.x,(h.gy||this.G)-60,'BACK IN!','#7dff9a',true);if(this.rng()<.5)Comms.bubble(this,h,Comms.pick(['I\'m back!','Where were we?','Okay, round two.']));}}
+      this.text(h.x,(h.gy||this.G)-60,'BACK IN!','#7dff9a',true);if(this.rng()<.5)PVB(this,h,Comms.pick(['I\'m back!','Where were we?','Okay, round two.']));}}
   wipeStep(dt){this.downStep(dt);if(this.aliveHeroes().length){this.wipeT=null;return;}this.wipeT=(this.wipeT==null?PVP.wipe:this.wipeT)-dt;if(this.wipeT>0)return;this.wipeT=null;
     this.heroes.forEach((h,i)=>{h.x=12+i*10;h.laneI=[2,1,3][i%3];h.gy=LANES[h.laneI];h.gone=0;this.revive(h);h.hp=h.max*PVP.wipeHp;h.en=(h.enMax||100)*.5;h.fObj=0;h.flagT=0;h.goal=null;h.dragged=0;});this.text(24,this.G-80,'BACK IN THE FIGHT','#7dff9a',true);}
   flagStep(dt){const M=this.M;M.ft+=dt;while(M.ft>=PVP.tick){M.ft-=PVP.tick;
       for(const f of M.flags){f.n=[this,this.foe].map(G=>G.aliveHeroes().filter(h=>!h.pet&&Math.abs(G.heroX(h)-G.fx0(f))<=PVP.R).length);if(f.lock>0){f.lock=Math.max(0,f.lock-PVP.tick);continue;}
         f.inf=Math.max(-PVP.need,Math.min(PVP.need,f.inf+PVP.inf*(f.n[0]-f.n[1])));const o=f.inf>=PVP.need?1:f.inf<=-PVP.need?-1:0;
         if(o&&o!==f.own){f.own=o;f.lock=PVP.lock;for(const G of [this,this.foe])for(const h of G.heroes)h.flagT=0;this.text(f.x,this.G-96,o>0?'FLAG TAKEN':'FLAG LOST',o>0?'#7dff6a':'#ff5a4a',true);this.ev(o>0?'heal':'clunk',{});
-          const G=o>0?this:this.foe,s=G.aliveHeroes().find(h=>Math.abs(G.heroX(h)-G.fx0(f))<=PVP.R);if(s)Comms.bubble(G,s,Comms.pick(['Flag is ours!','Point secured!','That one\'s ours. Next!','Locked it down!']),true);}}}
+          const G=o>0?this:this.foe,s=G.aliveHeroes().find(h=>Math.abs(G.heroX(h)-G.fx0(f))<=PVP.R);if(s)PVB(G,s,Comms.pick(['Flag is ours!','Point secured!','That one\'s ours. Next!','Locked it down!']),true);}}}
     if(M.spots)return;M.pay-=dt;if(M.pay<=0){M.pay+=PVP.every;const a=M.flags.filter(f=>f.own>0).length,b=M.flags.filter(f=>f.own<0).length;const m=this.dbl(),n=M.flags.length,pay=c=>(c*PVP.flagPts+(c===n?PVP.flagAll:0))*m;M.pts[0]+=pay(a);M.pts[1]+=pay(b);if(a===n||b===n)this.text(this.cam+192,this.G-104,'ALL FLAGS +'+PVP.flagAll*m,a===n?'#7dff6a':'#ff5a4a',true);for(const f of M.flags)if(f.own)this.text(f.x,this.G-84,'+'+PVP.flagPts*m,f.own>0?'#7dff6a':'#ff5a4a',true);
       if(Math.max(...M.pts)>=M.win&&a+b>0&&M.pts[0]!==M.pts[1])this.over=M.pts[0]>M.pts[1]?'pvpwin':'pvploss';}}
   /* ---- Supply Run */
   lootStep(dt){const M=this.M;if(!M.spots)return;for(const S of M.spots)if(S.cd>0)S.cd=Math.max(0,S.cd-dt);for(const b of M.bags)b.t-=dt;M.bags=M.bags.filter(b=>b.t>0);
     for(const G of [this,this.foe])for(const h of G.heroes){if(h.pet)continue;const hx=G.heroX(h);
       if(!h.alive){h.looting=null;if(h.goods){M.bags.push({x:G.fx0({x:hx}),gy:h.gy||G.G,pts:h.goods,t:PVP.bagT});h.goods=0;G.text(hx,(h.gy||G.G)-44,'GOODS DROPPED','#ffb347');}continue;}
-      if(h.goods){h.looting=null;if(Math.abs(hx-PVP.flags[0])<=16){const pt=h.goods*this.dbl();M.pts[G.side]+=pt;h.goods=0;h.goal=null;h.flagT=0;h.hauls=(h.hauls||0)+1;G.text(hx,(h.gy||G.G)-60,'+'+pt+' DELIVERED','#ffd23f',true);this.ev('camp',{});if(G.rng()<.5)Comms.bubble(G,h,Comms.pick(['Delivered!','Special delivery!','That\'s '+pt+' for us!','Stack it up!']),true);
+      if(h.goods){h.looting=null;if(Math.abs(hx-PVP.flags[0])<=16){const pt=h.goods*this.dbl();M.pts[G.side]+=pt;h.goods=0;h.goal=null;h.flagT=0;h.hauls=(h.hauls||0)+1;G.text(hx,(h.gy||G.G)-60,'+'+pt+' DELIVERED','#ffd23f',true);this.ev('camp',{});if(G.rng()<.5)PVB(G,h,Comms.pick(['Delivered!','Special delivery!','That\'s '+pt+' for us!','Stack it up!']),true);
             if(M.pts[G.side]>=M.win&&!this.over)this.over=G.side?'pvploss':'pvpwin';}continue;}
       const bag=M.bags.find(b=>Math.abs(G.fx0(b)-hx)<=9);if(bag){M.bags=M.bags.filter(b=>b!==bag);this.takeGoods(G,h,bag.pts);continue;}
       const S=h.goal&&h.goal.k==='spot'?h.goal.ref:null;if(!S||h.follow||S.cd>0||(S.k==='crate'&&S.side===G.side)||Math.abs(G.fx0(S)-hx)>12||h.stun>0||h.dash2||h.leap){h.looting=null;continue;}
@@ -118,14 +118,15 @@ class PvpGame extends Game{
   rally(L,R){const w=h=>(!h.alive?1000:0)+(h.goods?500:0)+(h.plan&&h.plan.reviveD?300:0)+(this.tPlan!=null&&h.fObj===this.tPlan?20:0)+10*(1-trait(h,'plan'))+4*trait(h,'talk')+(h.hp/h.max<.35?8:0);const a=w(L)>=w(R)?L:R,b=a===L?R:L;if(!b.alive)return;
     for(const o of this.crew())if(o!==a&&o.alive&&!o.goods&&Math.abs(o.x-a.x)>PVP.tether*.45){o.follow={h:a,until:this.t+2.2+1.5*(1-trait(o,'pack'))};o.planLock=0;o.thinkT=0;o.looting=null;o.flagT=0;
       if(o.bwork||o.bgo||o.repairing){o.bwork=null;o.bgo=null;o.repairing=null;}o.bwCd=this.t+5;if(o.tink&&!o.tinkGo)o.tink=null;if(o.perch&&o.perch.k==='tower'&&o.perchFl!=null){o.perchCd=this.t+8;this.unperch(o.perch,o.perchFl);}o.mgGo=null;if(o.mgMan){o.mgMan.man=null;o.mgMan=null;}o.mgCd=this.t+5;}   /* drops the hammer and comes along */
-    if(this.rng()<.25+.3*trait(b,'talk'))Comms.bubble(this,b,Comms.pick(!a.alive?['Going back for them!','Nobody gets left behind!']:a.goods?['On the carrier!','Moving with the goods!']:['Stick together!','Wait up!','Right behind you!','Moving with you!']));}
+    if(this.rng()<.25+.3*trait(b,'talk'))PVB(this,b,Comms.pick(!a.alive?['Going back for them!','Nobody gets left behind!']:a.goods?['On the carrier!','Moving with the goods!']:['Stick together!','Wait up!','Right behind you!','Moving with you!']));}
   dbl(){return this.M.t>=PVP.dblAt?PVP.dblMul:1;}
-  takeGoods(G,h,pts){h.goods=pts;h.goal={k:'base'};h.flagT=0;h.plan=null;h.thinkT=0;G.text(G.heroX(h),(h.gy||G.G)-58,'GOODS +'+pts*this.dbl(),'#ffd23f',true);G.ev('clunk',{});if(G.rng()<.5)Comms.bubble(G,h,Comms.pick(['Got the goods! Cover me!','This is HEAVY.','Hauling it home!','Bag secured, moving slow!']),true);}
+  takeGoods(G,h,pts){h.goods=pts;h.goal={k:'base'};h.flagT=0;h.plan=null;h.thinkT=0;G.text(G.heroX(h),(h.gy||G.G)-58,'GOODS +'+pts*this.dbl(),'#ffd23f',true);G.ev('clunk',{});if(G.rng()<.5)PVB(G,h,Comms.pick(['Got the goods! Cover me!','This is HEAVY.','Hauling it home!','Bag secured, moving slow!']),true);}
   step(dt){if(this.sub)return super.step(dt);if(this.over)return;const B=this.foe,M=this.M;M.t+=dt;if(!M.dbl&&M.t>=PVP.dblAt){M.dbl=1;this.ev('doubletime',{});this.shake=Math.max(this.shake||0,.4);}
     M.zT-=dt;if(M.zT<=0){M.zT+=PVP.trickle;this.trickle('zombie');M.q.push(PVP.gap);}for(let i=M.q.length-1;i>=0;i--){M.q[i]-=dt;if(M.q[i]<=0){M.q.splice(i,1);this.trickle('zombie');}}
     M.sT-=dt;if(M.sT<=0){M.sT+=PVP.special;this.trickle(PVP.specials[Math.floor(this.rng()*PVP.specials.length)]);}
     const both=(M.odd=!M.odd)?[this,B]:[B,this];for(const G of both){Game.prototype.step.call(G,dt);G.tetherStep(dt);this.syncAll();}   /* they take turns going first */
     M.hT=(M.hT||0)-dt;if(M.hT<=0){M.hT=.4;this.handOver();B.handOver();}
+    PvTalk.step(this,dt);PvTalk.step(B,dt);   /* 0.12.926 the shouts */
     this.fairStep();B.fairStep();this.wipeStep(dt);B.wipeStep(dt);if(M.spots)this.lootStep(dt);else this.flagStep(dt);this.tetherStep(0);B.tetherStep(0);this.syncAll();   /* a rival's knock can't push anyone off screen either */
     for(const e of B.events)if(!/level|defeat|clear|item|lucky|nem/.test(e.type))this.events.push(e);B.events.length=0;this.shake=Math.max(this.shake||0,(B.shake||0)*.6);B.shake=0;for(const G of [this,B]){G.loot=[];G.stageGold=0;}
     /* camera: follows your team; tapping a flag looks over there for a few seconds */
@@ -138,6 +139,7 @@ class PvpGame extends Game{
 Brain.pickFlag=function(g,h){if(g.M.spots)return Brain.pickHaul(g,h);if(h.pet){h.fObj=g.tPlan||0;return;}if(h.flagT>g.t&&h.fObj!=null)return;
   if(g.tPlan==null||g.t>=(g.tPlanT||0)){const V=[0,0,0];for(const o of g.alive().filter(o=>!o.pet&&!o.dog)){const S=Brain.flagScores(g,o),w=.7+.4*trait(o,'talk')+.4*trait(o,'exec');S.forEach((s,i)=>V[i]+=s*w);}
     g.heroes.forEach(o=>{if(!o.pet&&!o.alive&&o.downed)[0,1,2].forEach(i=>{V[i]-=Math.abs(g.fx0(g.M.flags[i])-o.x)>PVP.tether?25:0;});});if(g.tPlan!=null)V[g.tPlan]+=4;const n=V.indexOf(Math.max(...V));if(n!==g.tPlan)for(const o of g.heroes)o.flagT=0;g.tPlan=n;g.tPlanT=g.t+5+g.rng()*2;}
+  const O=PvTalk.ord(g,h,'take','hold');if(O){h.fObj=O.flag;h.fWhy=['home flag','middle flag','far flag'][O.flag];h.flagT=g.t+2;return;}   /* he agreed to a shout: he goes */
   Brain.flagScores(g,h,true);};
 Brain.flagScores=function(g,h,go){const M=g.M,W=g.W,SC=[];const tr=k=>trait(h,k),me=g.side?-1:1,hx=g.heroX(h),pals=g.alive().filter(o=>o!==h&&!o.pet),foes=g.enemies.filter(e=>e.pvp&&!e.dead);
   const aggr=tr('aggr'),lone=tr('pack'),plan=tr('plan'),exec=tr('exec'),hp=h.hp/h.max;let bi=0,bs=-1e9;
@@ -155,7 +157,7 @@ Brain.flagScores=function(g,h,go){const M=g.M,W=g.W,SC=[];const tr=k=>trait(h,k)
     if(go){const dT=Math.abs(i-g.tPlan);s+=dT===0?5*(1-.6*lone):dT===1?-1.5+2*exec+1.5*lone-(mates?0:nF*2):-99;}   /* with the team, or one flag over (Optimal and Lone Wolf heroes stretch the screen to hold two) */
     s+=(Math.random()-.5)*5*(1-exec);SC[i]=s;if(s>bs){bs=s;bi=i;}});
   if(!go)return SC;const ch=bi!==h.fObj;h.fObj=bi;h.flagT=g.t+2.5+5*(1-plan)+Math.random()*2;h.fWhy=['home flag','middle flag','their flag'][bi];
-  if(ch&&!h.pet&&Math.random()<.12+.3*tr('talk')){const f=M.flags[bi];Comms.bubble(g,h,Comms.pick(f.own*me>0?['Falling back to the '+h.fWhy+'!','I\'ll hold the '+h.fWhy+'.','They\'re on our flag!']:['On the '+h.fWhy+'!','Taking the '+h.fWhy+'!','Push to the '+h.fWhy+'!']));}};
+  if(ch&&!h.pet&&Math.random()<.12+.3*tr('talk')){const f=M.flags[bi];PVB(g,h,Comms.pick(f.own*me>0?['Falling back to the '+h.fWhy+'!','I\'ll hold the '+h.fWhy+'.','They\'re on our flag!']:['On the '+h.fWhy+'!','Taking the '+h.fWhy+'!','Push to the '+h.fWhy+'!']));}};
 
 /* 0.12.925 (Kyle) RIVAL CARE: everyone sizes up the other team before trading blows. He weighs the heroes on each side near him (hurt ones count for less);
    the sliders set how much of an edge he needs. IF it's a losing fight or he's getting low THEN he backs off toward his friends (or home) for a couple of seconds;
@@ -168,15 +170,17 @@ Brain.rivalCare=function(g,h){if(!g.M||h.pet||h.dog)return null;const TW=g.tWin(
   const us=wt(h.hp,h.max)+near.reduce((a,o)=>a+wt(o.hp,o.max),0),them=R.filter(e=>Math.abs(e.x-hx)<115).reduce((a,e)=>a+wt(e.hp,e.max),0),edge=us-them;
   const low=hp<.25+.35*care,losing=them>0&&edge<-.55+.35*care;   /* a careful hero leaves an even fight he's slipping in; a reckless one needs to be badly outmatched */
   if(!h.careDec||g.t>h.careDec.until){const go=(low&&d<120)||(losing&&d<110);h.careDec={until:g.t+(go?1.6+1.4*care:.7),go:go&&Math.random()<Math.min(.97,.45+.55*care+(low?.15:0))};
-    if(h.careDec.go&&Math.random()<.08+.18*tr('talk'))Comms.bubble(g,h,Comms.pick(low?['I need a breather!','Falling back!','Too hot, backing up!']:['There\'s too many of them!','Not alone I\'m not.','Wait for the others!','Regroup, regroup!']));}
-  if(h.careDec.go){const dir=T.x>=hx?-1:1,safe=pals.filter(o=>(g.heroX(o)-hx)*dir>-10).sort((a,b)=>Math.abs(g.heroX(a)-hx)-Math.abs(g.heroX(b)-hx))[0];let x=safe?g.heroX(safe)+dir*18:hx+dir*110;if(Math.abs(x-hx)<45)x=hx+dir*70;
+    if(h.careDec.go&&Math.random()<.08+.18*tr('talk'))PVB(g,h,Comms.pick(low?['I need a breather!','Falling back!','Too hot, backing up!']:['There\'s too many of them!','Not alone I\'m not.','Wait for the others!','Regroup, regroup!']));}
+  if(h.careDec.go&&!(PvTalk.ord(g,h,'jump')&&!low&&edge>-.7)){const dir=T.x>=hx?-1:1,safe=pals.filter(o=>(g.heroX(o)-hx)*dir>-10).sort((a,b)=>Math.abs(g.heroX(a)-hx)-Math.abs(g.heroX(b)-hx))[0];let x=safe?g.heroX(safe)+dir*18:hx+dir*110;if(Math.abs(x-hx)<45)x=hx+dir*70;
     x=tc(Math.max(10,Math.min(g.W-10,x)));if(Math.abs(x-hx)>12)return {xoff:0,intent:'retreat',runMul:1.5+.8*pace,goTo:{spot:1,x},reviveLane:h.laneI};}
+  {const O=PvTalk.ord(g,h,'jump','carrier');if(O&&!low&&edge>-.7&&O.tgt===T)return null;}   /* answering a shout: no hanging back */
   if(h.goods||h.looting)return null;if(h.goal&&h.goal.k==='hunt'&&edge>-.35&&T.goods)return null;   /* running down a carrier in a fair fight: go get him */
   if(!g.isMeleeHero(h)){const keep=62+42*care;if(d<keep){const dir=T.x>=hx?-1:1,x=tc(Math.max(10,Math.min(g.W-10,hx+dir*(keep-d+10))));if(Math.abs(x-hx)>8)return {xoff:0,intent:'kite',runMul:1.2+.7*pace,goTo:{spot:1,x},reviveLane:h.laneI};}}
   else if(edge<-.1&&d>30&&d<75&&aggr<.85){const dir=T.x>=hx?-1:1;return {xoff:0,intent:'hold',runMul:1,goTo:{spot:1,x:Math.max(10,Math.min(g.W-10,T.x+dir*(48+14*care)))},reviveLane:h.laneI};}
   return null;};
 /* Supply Run: loot, haul, escort, hunt a rival carrier or guard the crates, scored by the same sliders */
 Brain.pickHaul=function(g,h){const M=g.M,W=g.W;if(h.pet)return;if(h.goods){h.goal={k:'base'};h.fWhy='hauling '+h.goods+' points home';return;}
+  {const O=PvTalk.ord(g,h,'carrier','escort');if(O&&h!==O.ally){const k=O.type==='carrier'?'hunt':'escort',ref=O.tgt||O.ally;if(!h.goal||h.goal.ref!==ref)h.looting=null;h.goal={k,ref,why:k==='hunt'?'chasing their carrier':'escorting '+Comms.name(ref)};h.fWhy=h.goal.why;h.flagT=g.t+1;return;}}   /* he agreed to a shout */
   const G0=h.goal,stale=!G0||(G0.k==='spot'&&G0.ref.cd>0&&!(h.flagT>g.t))||(G0.k==='bag'&&!M.bags.includes(G0.ref))||(G0.k==='escort'&&(!G0.ref.alive||!G0.ref.goods))||(G0.k==='hunt'&&(G0.ref.dead||!G0.ref.goods))||G0.k==='base';
   if(!stale&&h.flagT>g.t)return;if(h.looting)return;
   const tr=k=>trait(h,k),hx=g.heroX(h),aggr=tr('aggr'),lone=tr('pack'),exec=tr('exec'),pace=tr('pace'),self=tr('self'),hp=h.hp/h.max,pals=g.alive().filter(o=>o!==h&&!o.pet),foes=g.enemies.filter(e=>e.pvp&&!e.dead);let best=null,bs=-1e9;
@@ -192,4 +196,4 @@ Brain.pickHaul=function(g,h){const M=g.M,W=g.W;if(h.pet)return;if(h.goods){h.goa
   for(const e of foes)if(e.goods)addT('hunt',e,e.x,13+6*aggr+e.goods*.12+3*tr('size')-pals.filter(q=>q.goal&&q.goal.k==='hunt'&&q.goal.ref===e).length*2.5*(.3+lone),'chasing their carrier');   /* Aggressive heroes run the rival carrier down */
   const raid=foes.filter(e=>e.x<PVP.flags[0]+130).length;addT('guard',null,PVP.flags[0],raid?9+3*(1-aggr):(1-aggr)*4-3,'guarding our crates');
   if(best){const ch=!G0||best.k!==G0.k||best.ref!==G0.ref;h.goal=best;h.fWhy=best.why;h.flagT=g.t+2+4*(1-tr('plan'))+Math.random()*1.5;
-    if(ch&&Math.random()<.1+.25*tr('talk')&&best.k!=='guard')Comms.bubble(g,h,Comms.pick({spot:['Checking that one!','Mine!','Let\'s see what\'s in here.'],bag:['Loose goods!','I got it!'],escort:['I\'ll cover you!','Keep moving, I got your back!'],hunt:['Drop it!','They\'re hauling, get them!','Carrier! Take them down!']}[best.k]));}};
+    if(ch&&Math.random()<.1+.25*tr('talk')&&best.k!=='guard')PVB(g,h,Comms.pick({spot:['Checking that one!','Mine!','Let\'s see what\'s in here.'],bag:['Loose goods!','I got it!'],escort:['I\'ll cover you!','Keep moving, I got your back!'],hunt:['Drop it!','They\'re hauling, get them!','Carrier! Take them down!']}[best.k]));}};
