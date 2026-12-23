@@ -98,7 +98,7 @@ def build(texts):
         sv = sorted(c['total'] for c in rpool)
         for c in rpool:
             c['_sp'] = sum(1 for a in sv if a < c['total']) / len(sv)
-            c['_ip'] = sum(1 for a in allinc if a < INC[c['name']]) / len(allinc)
+            c['_ip'] = sum(1 for a in allinc if a < INC.get(c['name'], 0)) / len(allinc)
             j = J.get(r['key'], {}).get(c['name'])
             c['_j'] = j[0] if j else 4
             c['_jp'] = (c['_j'] - 1) / 4
@@ -116,7 +116,7 @@ def build(texts):
         _ok = lambda c: not (_prot and re.search(r'\b' + _prot + r's?\b', CT.get(c['name'], ''), re.I))
         for c in sorted([c for c in rpool if c['_j'] < 4 and _ok(c)], key=lambda c: c['_bl'])[:5]:   # 0.10.16: only cards worth replacing
             repair.append(dict(card=c['name'], value=round(c['total'], 2), our_rank=rank_of[c['name']], of=len(rpool),
-                               inclusion=INC[c['name']], read=READ[c['_j']], blend=round(c['_bl'], 2),
+                               inclusion=INC.get(c['name']), read=READ[c['_j']], blend=round(c['_bl'], 2),
                                why=J[r['key']][c['name']][1],
                                idea=(J[r['key']][c['name']][2] if len(J[r['key']][c['name']]) > 2 else ''),
                                budget=FIX2.get(r['key'], {}).get(c['name'], ('', ''))[0], anycost=FIX2.get(r['key'], {}).get(c['name'], ('', ''))[1]))

@@ -43,7 +43,7 @@ RULES FOR NEXT TIME
   - Network: if the shell can't reach Scryfall/EDHREC, use the desktop app's built-in browser at api.scryfall.com
     (batch /cards/collection, 75 names per call) and json.edhrec.com/pages/commanders/<slug>.json.
 """)
-for f in ['counters', 'matters', 'takeaways_eddie', 'takeaways_kenzie', 'takeaways_yidris', 'takeaways_klingon', 'repair_klingon', 'takeaways_boros', 'repair_boros', 'repair_eddie', 'repair_kenzie', 'repair_yidris', 'repair_data', 'hh_dream', 'formulas', 'score', 'build_data', 'build_site', 'make_docs', 'make_zip', 'plan_tags', 'judge', 'takeaways_text', 'addtag', 'rules_docs', 'make_skull', 'make_bonepile', 'make_deaths', 'make_sky', 'stat_page', 'sim_data', 'story_kit', 'pod_outcomes', 'battler_data', 'rig', 'make_crawl_art', 'make_crawl_bg2', 'build_crawl', 'add_lands', 'make_units', 'make_crawl_bg2']:
+for f in ['counters', 'matters', 'takeaways_eddie', 'takeaways_kenzie', 'takeaways_yidris', 'takeaways_klingon', 'repair_klingon', 'takeaways_oldschool', 'repair_oldschool', 'takeaways_boros', 'repair_boros', 'repair_eddie', 'repair_kenzie', 'repair_yidris', 'repair_data', 'hh_dream', 'formulas', 'score', 'build_data', 'build_site', 'make_docs', 'make_zip', 'plan_tags', 'judge', 'takeaways_text', 'addtag', 'rules_docs', 'make_skull', 'make_bonepile', 'make_deaths', 'make_sky', 'stat_page', 'sim_data', 'story_kit', 'pod_outcomes', 'battler_data', 'rig', 'make_crawl_art', 'make_crawl_bg2', 'build_crawl', 'add_lands', 'make_units', 'make_crawl_bg2']:
     shutil.copy(f + '.py', f'{D}/50_Code/')
 for f in os.listdir('decks'):
     if f.endswith('.py'): shutil.copy('decks/' + f, f'{D}/50_Code/decks/')

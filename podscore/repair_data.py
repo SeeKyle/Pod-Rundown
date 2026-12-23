@@ -3139,3 +3139,6 @@ REPAIR.update(_RKF)
 # 0.12.857: Kyle's Pennywise (Jolly Balloon Man)
 from repair_boros import REPAIR_BR as _RBR
 REPAIR.update(_RBR)
+# 0.12.933: Kyle's General Oldschool
+from repair_oldschool import REPAIR_OS as _ROS
+REPAIR.update(_ROS)
