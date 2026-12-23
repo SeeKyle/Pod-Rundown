@@ -32,7 +32,7 @@ class PvpGame extends Game{
     const M=A.M=B.M={rank,mode,win:PVP.modes[mode].win,bags:[],spots:mode==='loot'?PVP.cars.map(x=>({k:'car',x,pts:PVP.carPts,cd:0})).concat([{k:'crate',side:0,x:PVP.flags[0],pts:PVP.cratePts,cd:0},{k:'crate',side:1,x:PVP.flags[2],pts:PVP.cratePts,cd:0}]):null,pts:[0,0],kills:[0,0],gold:0,t:0,pay:PVP.every,ft:0,zT:3,sT:PVP.special,q:[],xp:{},flags:mode==='loot'?[]:PVP.flags.map(x=>({x,inf:0,own:0,lock:0,n:[0,0]}))};A.cam=0;A.side=0;B.side=1;A.syncAll();return A;}
   fx0(f){return this.side?this.W-f.x:f.x;}   // a flag's x as this side sees it
   /* nothing drops here, nobody gets promoted, and XP only comes from downing rivals */
-  gearDrop(){}bpDrop(){}gainMed(){}supXp(){}gainXp(){}abilXp(){}nemesis(){}nemOnHit(){}carAlarm(){}
+  gearDrop(){}bpDrop(){}gainMed(){}supXp(){}gainXp(){}abilXp(h){if(h&&h.setN&&h.alive)this.setCast(h);}nemesis(){}nemOnHit(){}carAlarm(){}
   home(h){if(!this.M)return super.home(h);if(h.pet&&h.owner)return this.home(h.owner)-(h.dog?6:14);const j=Math.max(0,this.heroes.indexOf(h));if(this.M.spots){const o=this.goal(h);return o?o.x-(o.exact?0:j*7-7):PVP.flags[0]-j*7+7;}return this.fx0(this.M.flags[h.fObj||0])-j*7+7;}
   goal(h){const o=h.goal;if(!o)return null;const r=o.ref,x=o.k==='base'?PVP.flags[0]:o.k==='guard'?PVP.flags[0]:o.k==='escort'?this.heroX(r):o.k==='hunt'?r.x:this.fx0(r);return {x,exact:o.k==='spot'||o.k==='bag'||o.k==='base',k:o.k};}
   kill(e,src){if(e&&e.pvp){this.rivalDown(e,src);return;}super.kill(e,src);this.loot=[];this.stageGold=0;}
