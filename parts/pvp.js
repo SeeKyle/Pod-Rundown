@@ -3,7 +3,8 @@
    So the enemy team runs the exact same hero code, abilities, talents, gear and sliders as yours. Each side sees the other's heroes as stand-ins
    ('pvp' enemies): a hit on a stand-in lands on the real hero through his own armor, dodge, blocks and shields.
    Zombies live in the game of whichever team is closest; the other side has a linked copy it can hit too. */
-const PVP={W:1152,R:200/3,tick:.5,inf:5,need:50,lock:60,every:30,win:50,wipe:3,wipeHp:.5,dmg:.55,gold:25,trickle:15,gap:2,special:25,cap:26,   /* R = 200px around a flag; inf = influence per hero every half second */
+const PVP={stunMax:1,stunCd:3,kbCd:2,abFloor:.35,   /* 0.12.919 (Kyle) fairness: after a stun a hero can't be stunned again for 3s, or shoved again for 2s; no ability comes back in under 35% of its listed cooldown, whatever resets it */
+  W:1152,R:200/3,tick:.5,inf:5,need:50,lock:60,every:30,win:50,wipe:3,wipeHp:.5,dmg:.55,gold:25,trickle:15,gap:2,special:25,cap:26,   /* R = 200px around a flag; inf = influence per hero every half second */
   flags:[192,576,960],
   modes:{flags:{n:'Control the Point',icon:'🚩',biome:0,win:50,d:'Stand near a flag to fill it. Every 30s each flag you hold pays 1 point. First team to 50 wins.'},
          loot:{n:'Supply Run',icon:'📦',biome:2,win:150,d:'Loot the cars along the street (10 points) or raid the rivals\' crates (25 points) and haul the goods back to your own crates. First team to 150 wins.'}},
@@ -47,8 +48,8 @@ class PvpGame extends Game{
   /* ---- keep the two games in step */
   rivals(){const O=this.foe;for(const h of O.heroes){if(h.pet||h.dog)continue;let P=this.px.get(h);
       if(P&&!P.dead&&h.alive){const d=P.hpS-P.hp;if(d>.01)this.rivalHit(P,d/PVP.dmg*ENEMY_DMG,null,{dot:1});   /* bleeds, burns and poison that ticked on the stand-in */
-        if(h.alive){if(P.stun>0){h.stun=Math.max(h.stun||0,Math.min(1,P.stun*.6));P.stun=0;}if(P.slowT>0&&P.slow>0){h.slow=Math.max(h.slow||0,Math.min(.6,P.slow));h.slowT=Math.max(h.slowT||0,Math.min(1.5,P.slowT));P.slow=0;P.slowT=0;}
-          if(P.kbv>1){const v=P.kbv*(1-Math.min(.9,h.kbRes||0))*.6;if(v>(h.kbv||0)){h.kbv=v;h.kbDir=-(P.kbDir||1);}P.kbv=0;}}
+        if(h.alive){if(P.stun>0){if(!(h.stunIm>O.t)&&!(h.stun>0)){h.stun=Math.min(PVP.stunMax,P.stun*.6);h.stunIm=O.t+h.stun+PVP.stunCd;}P.stun=0;}if(P.slowT>0&&P.slow>0){h.slow=Math.max(h.slow||0,Math.min(.6,P.slow));h.slowT=Math.max(h.slowT||0,Math.min(1.5,P.slowT));P.slow=0;P.slowT=0;}
+          if(P.kbv>1){const v=P.kbv*(1-Math.min(.9,h.kbRes||0))*.6;if(v>(h.kbv||0)&&!(h.kbIm>O.t)){h.kbv=v;h.kbDir=-(P.kbDir||1);if(v>25)h.kbIm=O.t+PVP.kbCd;}P.kbv=0;}}
         else if(!P.dead)this.rivalDown(P,P.lastHitBy||null);}
       if(!h.alive||h.stealthT>0){if(P&&!P.dead)P.dead=true;continue;}h._cred=0;
       if(!P||P.dead||!this.enemies.includes(P)){const E=Object.create(PVP_E);E.name=(CHAR[h.key]||{}).name||h.key;P={pvp:{O,h},type:'hero',E,bossForm:1,bfName:E.name,dmg:6,dmgMul:1,armorPts:0,acc:0,slow:0,slowT:0,stun:0,burn:0,burnT:0,shred:0,walkT:0,anim:0,animT:0,hitFlash:0,phase:0,atkT:0,lane:0,fly:false,ranged:false,elite:false,target:null,skin:'hero'};this.px.set(h,P);this.enemies.push(P);}
@@ -93,13 +94,16 @@ class PvpGame extends Game{
       const S=h.goal&&h.goal.k==='spot'?h.goal.ref:null;if(!S||S.cd>0||(S.k==='crate'&&S.side===G.side)||Math.abs(G.fx0(S)-hx)>12||h.stun>0||h.dash2||h.leap){h.looting=null;continue;}
       if(!h.looting||h.looting.S!==S)h.looting={S,t:0,T:PVP.lootT};h.looting.t+=dt;h.pauseT=Math.max(h.pauseT||0,.08);h.moving=false;   /* rummaging */
       if(h.looting.t>=PVP.lootT){S.cd=PVP.lootCd;h.looting=null;for(const Q of [this,this.foe])for(const o of Q.heroes)if(o.goal&&o.goal.ref===S)o.flagT=0;this.takeGoods(G,h,S.pts);}}}
+  /* 0.12.919 (Kyle) an internal cooldown on every ability in PvP: resets and refunds can't chain the same ability back to back */
+  fairStep(){for(const h of this.heroes){if(h.pet||!h.base||!h.base.char)continue;const F=h.icF||(h.icF={});for(const a of h.base.char.abilities||[]){const k=CD_KEY[a.id];if(!k||a.passive||!(a.cd>2)||a.id==='candles'||a.id==='partshot')continue;const c=F[k]||(F[k]={v:0,t:0}),v=h[k]||0;
+        if(v>c.v+.6)c.t=this.t+Math.max(1.5,a.cd*PVP.abFloor);if(c.t>this.t&&v<c.t-this.t)h[k]=c.t-this.t;c.v=h[k]||0;}}}
   takeGoods(G,h,pts){h.goods=pts;h.goal={k:'base'};h.flagT=0;h.plan=null;h.thinkT=0;G.text(G.heroX(h),(h.gy||G.G)-58,'GOODS +'+pts,'#ffd23f',true);G.ev('clunk',{});if(G.rng()<.5)Comms.bubble(G,h,Comms.pick(['Got the goods! Cover me!','This is HEAVY.','Hauling it home!','Bag secured, moving slow!']),true);}
   step(dt){if(this.sub)return super.step(dt);if(this.over)return;const B=this.foe,M=this.M;M.t+=dt;
     M.zT-=dt;if(M.zT<=0){M.zT+=PVP.trickle;this.trickle('zombie');M.q.push(PVP.gap);}for(let i=M.q.length-1;i>=0;i--){M.q[i]-=dt;if(M.q[i]<=0){M.q.splice(i,1);this.trickle('zombie');}}
     M.sT-=dt;if(M.sT<=0){M.sT+=PVP.special;this.trickle(PVP.specials[Math.floor(this.rng()*PVP.specials.length)]);}
     const both=(M.odd=!M.odd)?[this,B]:[B,this];for(const G of both){Game.prototype.step.call(G,dt);this.syncAll();}   /* they take turns going first */
     M.hT=(M.hT||0)-dt;if(M.hT<=0){M.hT=.4;this.handOver();B.handOver();}
-    this.wipeStep(dt);B.wipeStep(dt);if(M.spots)this.lootStep(dt);else this.flagStep(dt);this.syncAll();
+    this.fairStep();B.fairStep();this.wipeStep(dt);B.wipeStep(dt);if(M.spots)this.lootStep(dt);else this.flagStep(dt);this.syncAll();
     for(const e of B.events)if(!/level|defeat|clear|item|lucky|nem/.test(e.type))this.events.push(e);B.events.length=0;this.shake=Math.max(this.shake||0,(B.shake||0)*.6);B.shake=0;for(const G of [this,B]){G.loot=[];G.stageGold=0;}
     /* camera: follows your team; tapping a flag looks over there for a few seconds */
     const al=this.aliveHeroes();let tx=al.length?al.reduce((a,h)=>a+h.x,0)/al.length:0;if(this.look){this.look.t-=dt;if(this.look.t<=0)this.look=null;else tx=this.look.x;}
