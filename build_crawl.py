@@ -7,6 +7,7 @@ d = json.load(open(D+'/battler_data.json')); a = json.load(open(D+'/crawl_atlas.
 src = src.replace('__CRAWLDATA__', json.dumps(d, ensure_ascii=False, separators=(',', ':'))).replace('__CRAWLATLAS__', json.dumps(a, separators=(',', ':')))
 import time
 src = src.replace('/*__EVENTS__*/', open(D+'/parts/events.js').read())   # 0.12.325 events
+src = src.replace('/*__PVP__*/', open(D+'/parts/pvp.js').read())   # 0.12.918 PvP
 src = src.replace('/*__CRAWLUI__*/', ui).replace('__VER__', str(int(time.time())))
 open(D+'/crawl.js', 'w').write(src)
 print('crawl.js', len(src))

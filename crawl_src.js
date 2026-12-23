@@ -2339,6 +2339,7 @@ const Brain={
       const sz=(c.max||10)/maxSize;sc+=(big*sz+(1-big)*(1-sz))*3.5*Math.abs(big-.5)*2;
       // 0.12.137 (Kyle) IF it's a Nemesis THEN take it seriously: a big pull to it (more per rank, more if it downed someone I know, more for grudge-holders)
       if(isHero&&c.nem){sc+=3+1.6*c.nem.rank+3*venge;if((c.nem.kills||[]).includes(u.key))sc+=3;w.push(c.nem.name.split(' ')[0]+'!');}
+      if(isHero&&c.pvp){sc+=4.5+2*venge+(Math.abs(cx-g.home(u))<PVP.R*1.3?2.5:0);w.push('rival!');}   /* 0.12.918 (Kyle): a rival hero is the biggest threat on the field, more so near his flag */
       // IF it hit me recently AND I hold grudges THEN go get it
       if(u.lastHitBy===c&&u.grudgeT>0){sc+=7*Math.pow(venge,2);if(venge>.5)w.push('grudge');}
       // IF allies are already on it THEN pack hunters join, lone wolves look elsewhere
@@ -2400,18 +2401,18 @@ const Brain={
     if(!u.pet||!u.owner||!u.owner.alive)return null;if(u.hp/u.max<.3&&(g.bb.heat.get(u)||0))return null;
     if(u.orbPh==null)u.orbPh=Math.random()*6.28;const A=trait(u,'aware'),pace=trait(u,'pace');const ph=g.t*(.45+.5*pace)+u.orbPh;
     const R=16+18*(1-A);return {dx:Math.sin(ph)*R,dl:Math.round(Math.cos(ph)*1.2),ph};},
-  zoneWeights(g,h,T){const w=Array(10).fill(10),add=(i,v)=>{w[i]+=v;};const bb=g.bb;
+  zoneWeights(g,h,T){const w=Array(10).fill(10),add=(i,v)=>{w[i]+=v;};const bb=g.bb,Z10=x=>g.M?(x-g.home(h))/14+5:x/g.W*10;   /* PvP: the 10 zones sit around his flag */
     /* range: Shooter tilts chance to the back zones, Slasher to the front (up to 8 points at the ends) */
     for(let i=0;i<10;i++){const pos=(i-4.5)/4.5;add(i,8*(T.slash-.5)*2*pos+4*(T.aggr-.5)*2*pos);}   /* aggr: Blind Aggression tilts forward, Calculated back (up to 4) */
     /* pack: Pack Hunters pull chance toward where the team stands, Lone Wolves push it away (up to 6 points) */
-    {const al=g.alive().filter(o=>o!==h&&!o.pet);if(al.length){const cx=al.reduce((a,o)=>a+g.heroX(o),0)/al.length,ci=Math.max(0,Math.min(9,Math.floor(cx/g.W*10))),pk=trait(h,'pack');
+    {const al=g.alive().filter(o=>o!==h&&!o.pet);if(al.length){const cx=al.reduce((a,o)=>a+g.heroX(o),0)/al.length,ci=Math.max(0,Math.min(9,Math.floor(Z10(cx)))),pk=trait(h,'pack');
       for(let i=0;i<10;i++){const d=Math.abs(i-ci);add(i,(1-2*pk)*6*Math.max(0,1-d/3));}}}
     /* self: Selfless units pull chance toward the most hurt ally (up to 5) */
-    {const hu=g.alive().filter(o=>o!==h&&!o.pet&&o.hp<o.max*.6).sort((p,q)=>p.hp/p.max-q.hp/q.max)[0];if(hu){const ci=Math.max(0,Math.min(9,Math.floor(g.heroX(hu)/g.W*10)));for(let i=0;i<10;i++)add(i,5*(1-T.selfish)*Math.max(0,1-Math.abs(i-ci)/2));}}
+    {const hu=g.alive().filter(o=>o!==h&&!o.pet&&o.hp<o.max*.6).sort((p,q)=>p.hp/p.max-q.hp/q.max)[0];if(hu){const ci=Math.max(0,Math.min(9,Math.floor(Z10(g.heroX(hu)))));for(let i=0;i<10;i++)add(i,5*(1-T.selfish)*Math.max(0,1-Math.abs(i-ci)/2));}}
     /* aware: Enemy Awareness pulls chance toward the thickest pack (up to 4), Ally Awareness toward allies (pack above) */
-    {const c=Array(10).fill(0);for(const e of bb.E){const i=Math.max(0,Math.min(9,Math.floor(e.x/g.W*10)));c[i]++;}const mx=Math.max(...c);if(mx>0)for(let i=0;i<10;i++)add(i,4*(1-T.A)*c[i]/mx);}
+    {const c=Array(10).fill(0);for(const e of bb.E){const i=Math.max(0,Math.min(9,Math.floor(Z10(e.x))));c[i]++;}const mx=Math.max(...c);if(mx>0)for(let i=0;i<10;i++)add(i,4*(1-T.A)*c[i]/mx);}
     /* nerve: Panicky units shy from the zones with the most zombies (up to 4) */
-    {const nv=trait(h,'nerve');if(nv>.5){const c=Array(10).fill(0);for(const e of bb.E){const i=Math.max(0,Math.min(9,Math.floor(e.x/g.W*10)));c[i]++;}const mx=Math.max(...c);if(mx>0)for(let i=0;i<10;i++)add(i,-8*(nv-.5)*c[i]/mx);}}
+    {const nv=trait(h,'nerve');if(nv>.5){const c=Array(10).fill(0);for(const e of bb.E){const i=Math.max(0,Math.min(9,Math.floor(Z10(e.x))));c[i]++;}const mx=Math.max(...c);if(mx>0)for(let i=0;i<10;i++)add(i,-8*(nv-.5)*c[i]/mx);}}
     for(let i=0;i<10;i++)w[i]=Math.max(.5,w[i]);const tot=w.reduce((a,b)=>a+b,0);
     return {w,tot,sig:g.push?1:0};},
   pickPosition(g,h,tgt){const bb=g.bb;const aggr=trait(h,'aggr'),slash=trait(h,'range'),pace=trait(h,'pace'),A=trait(h,'aware'),selfish=trait(h,'self');
@@ -2435,7 +2436,7 @@ const Brain={
       const Z=Brain.zoneWeights(g,h,{aggr,slash,A,selfish});
       if(h.zoneI==null||g.t>=(h.zoneUntil||0)||h.zoneN!==Z.sig){let r=Math.random()*Z.tot,i=0;for(;i<9;i++){r-=Z.w[i];if(r<=0)break;}
         h.zoneI=i;h.zoneJ=(Math.random()-.5)*.08;h.zoneN=Z.sig;h.zoneUntil=g.t+3+5*(1-trait(h,'plan'))+Math.random()*2;}
-      xoff=g.W*((h.zoneI+.5)/10+h.zoneJ)-(g.homeX||g.W*.58);}
+      xoff=g.M?140*((h.zoneI+.5)/10+h.zoneJ-.5):g.W*((h.zoneI+.5)/10+h.zoneJ)-(g.homeX||g.W*.58);}
     else{h.zoneI=null;xoff=(aggr-.5)*70+(slash-.5)*150;if(xoff>0)xoff*=.2;}
     if(g.push){const hm=g.homeX||g.W*.58;xoff=Math.min(xoff+100,g.W*.9-hm);}   /* 0.12.537 PUSH: everyone's spot moves ~300px forward */   // Shooter (0) hangs well back, Slasher (10) stands well forward; no class rules
     const hp=h.hp/h.max,danger=bb.heat.get(h)||0;const near=bb.E.filter(e=>Math.abs(e.x-g.heroX(h))<45).length;
@@ -2516,6 +2517,10 @@ const Brain={
     if(hasIP(h,'herbalist')&&h.herbs>0){const H=g.alive().filter(o=>o!==h&&!o.pet&&fleshy(o)&&o.hp/o.max<.9-.3*trait(h,'energy')&&!(o.herbT>0)).sort((p,q)=>p.hp/p.max-q.hp/q.max)[0];
       if(H){if(!h.herbDecide||h.herbDecide.H!==H||g.t>h.herbDecide.until){const danger=bb.E.filter(e=>Math.abs(e.x-g.heroX(H))<35).length;let w=.5+.35*(1-selfish)+.2*A;if(danger)w*=.4+.8*aggr;h.herbDecide={H,until:g.t+1.5+Math.random(),go:Math.random()<Math.min(.95,w)};}
         if(h.herbDecide.go){const runMul=.45+1.4*pace;return {xoff:0,intent:'herb',runMul,goTo:H,reviveLane:H.laneI};}}}
+    /* 0.12.918 (Kyle) PvP: IF my flag is a walk away AND nothing is on me THEN head there (Fast and Furious heroes run) */
+    if(g.M&&g.M.spots&&!h.pet){const o=g.goal(h);if(o&&o.exact){const stay=h.goods?aggr<.8||!near:!near||trait(h,'plan')<.35;   /* Supply Run: a carrier keeps walking (only the reckless stop to fight); On Track heroes keep looting under fire */
+        if(stay){h.leashOn=false;return {xoff:0,intent:h.goods?'haul':'loot',runMul:1.2+.8*pace,goTo:{spot:1,x:o.x},reviveLane:o.k==='spot'?0:h.laneI};}}}
+    if(g.M&&!h.pet){const d=g.home(h)-g.heroX(h);if(Math.abs(d)>85&&!near&&!(danger&&aggr>.6)){h.leashOn=false;return {xoff:0,intent:'flag',runMul:1.15+.9*pace,why2:h.fWhy};}}
     const AP=abilityPlan(h);
     if(AP.close&&tgt){xoff+=10+14*aggr;intent=intent==='hold'?'engage':intent;}
     if(AP.farRange&&tgt&&!AP.close){const d=Math.abs(tgt.x-g.heroX(h));if(d<AP.farRange*.4)xoff-=14;}
@@ -2535,7 +2540,7 @@ const Brain={
     else if(aggr>.7&&tgt){intent='charge';}
     /* 0.12.394 (Kyle): respect the big ones. IF an Alpha or a Promoted is close THEN everyone but a real tank (melee, brawler-minded, aggressive)
        keeps their distance: shooters about 95px, others about 60px (less the more aggressive they are), and walks back out if it gets closer */
-    {const big=bb.E.filter(e=>(e.bossForm||e.nem)&&!e.dead);if(big.length){const hx=g.heroX(h);const T=big.reduce((m,e)=>Math.abs(e.x-hx)<Math.abs(m.x-hx)?e:m);
+    {const big=bb.E.filter(e=>(e.bossForm||e.nem)&&!e.dead&&!e.pvp);if(big.length){const hx=g.heroX(h);const T=big.reduce((m,e)=>Math.abs(e.x-hx)<Math.abs(m.x-hx)?e:m);
       const tank=g.isMeleeHero(h)&&slash>.6&&aggr>.6;const keep=tank?0:(slash<.5?115:80)*(1-.2*aggr);const d=T.x-hx;
       if(!tank&&intent==='charge'&&d>-20&&d<keep+60)intent='hold';   // never charge into one
       if(!tank&&d>-12&&d<keep){xoff-=Math.min(100,keep-d+12);if(intent!=='retreat')intent='kite';}}}
@@ -2556,7 +2561,7 @@ const Brain={
        On Track heroes up to 3 for New Plan ones. Every couple of seconds he has a chance to slip the leash for a bit (Aggressive and New Plan
        heroes more often). Outside it, he jogs straight back. Revives, panic, pockets, searches and the other errands return earlier and never leash. */
     h.leashOn=false;
-    if(h.zoneI!=null&&bb.E.length&&intent!=='retreat'){const zx=g.W*((h.zoneI+.5)/10+h.zoneJ)-(g.homeX||g.W*.58),pl=trait(h,'plan'),lw=trait(h,'pack'),nv=trait(h,'nerve'),pc=trait(h,'pace'),leash=g.W*(.08+.18*pl+.06*pc);   /* leash: On Track 1 zone .. New Plan 3; Fast and Furious a bit longer */
+    if(h.zoneI!=null&&bb.E.length&&intent!=='retreat'){const zx=g.M?140*((h.zoneI+.5)/10+h.zoneJ-.5):g.W*((h.zoneI+.5)/10+h.zoneJ)-(g.homeX||g.W*.58),pl=trait(h,'plan'),lw=trait(h,'pack'),nv=trait(h,'nerve'),pc=trait(h,'pace'),leash=(g.M?CFG.W:g.W)*(.08+.18*pl+.06*pc);   /* leash: On Track 1 zone .. New Plan 3; Fast and Furious a bit longer */
       /* the chance to slip the leash for a few seconds comes from the sliders too: Aggressive, New Plan, Lone Wolf, Panicky and Selfish heroes roam more; Calculated, On Track, pack-minded, Steady and Selfless ones stay put */
       const dz=Math.min(1,(danger||0)/3)*.5+(hp<.5?(.5-hp)*1.2:0)+(near>=3?.15:0);   /* getting into danger (zombies on me, low life, swarmed) is the biggest reason to slip the leash */
       if(!h.leashDec||g.t>h.leashDec.until||(dz>.3&&!h.leashDec.free&&!h.leashDec.dz))h.leashDec={until:g.t+2+3*(1-pl)*Math.random()+Math.random(),dz:dz>.3,free:Math.random()<Math.min(.95,.04+.18*aggr+.12*pl+.1*lw+.08*nv+.08*selfish+dz)};
@@ -3210,7 +3215,7 @@ class Game{
      amt=mitigate(e,amt,opt.type,DM?DM.pen/100:0);} if(e.shred>0)amt*=1.2;if(e.markT>0)amt*=1+(e.markAmp||.25);if(this.run&&!this.demo&&this.run.troph&&this.run.troph[e.type]&&upgT(this.run,'trophy'))amt*=1+.03*this.run.troph[e.type];   /* 0.12.688 Trophy Wall: +3% per trophy vs that type, Alphas and normies */   // Pinning_Shot mark
     if(src&&src.pExec&&e.hp<e.max*.3)amt*=1+src.pExec/100;   /* 0.12.396 Executioner-style talents */
     if(opt.execute&&e.hp<e.max*.3)amt*=2;if(src&&src.cap&&src.cap.exec&&e.hp<e.max*.25)amt*=1.6;   /* Executioner talent */
-    amt=Math.max(1,amt);const hp0=Math.max(0,e.hp);e.hp-=amt;e.hitFlash=.12;this.lastHit=this.t;
+    amt=Math.max(1,amt);const hp0=Math.max(0,e.hp);if(e.pvp){amt=this.rivalHit(e,amt,src,opt);if(!(amt>0))return 0;}else e.hp-=amt;e.hitFlash=.12;this.lastHit=this.t;
     const dealt=opt._dt?0:Math.min(amt,hp0);   /* 0.12.334 (Kyle): damage stats only count HP actually taken off (no overkill), and a Deathtouch kill counts nothing */
     if(src&&src.key&&!this.demo){const S=this.st8(src);S.dmg+=dealt;if(crit)S.crits++;if(opt.head)S.heads++;if(amt>S.biggest)S.biggest=amt;}   /* stage stats */
     this.splatter(e,amt,1,crit);
@@ -3607,7 +3612,7 @@ if(amt>0&&from&&from.x!=null&&!from.key){const hx=this.heroX(h);if(this.walls&&t
   }
   heroDown(h){if(this.tryResurge(h))return;if(h.key==='bub'&&!h.riseUsed&&!this.demo){const R=(h.base.char.abilities||[]).find(a=>a.id==='undying');if(R){h.riseUsed=1;h.hp=Math.max(1,h.max*R.hp);h.invulnT=1.5;h.eatC=null;h.eating=0;h.eatGo=null;this.text(this.heroX(h),(h.gy||this.G)-56,'BACK FROM THE GRAVE','#c58cff',true);this.fx.push({k:'ring',x:this.heroX(h),y:(h.gy||this.G)-8,r:30,t:0,c:'#c58cff'});Comms.bubble(this,h,Comms.pick(['Not dead. Well. Not MORE dead.','I\'ve been here before.','Can\'t keep a good corpse down.']),true);return;}}   /* 0.12.488 Bub */for(const o of this.alive())if(o!==h&&o.gp)this.gearFire(o,'allyDown');if(h.capF&&h.capF.length&&capHook('down',this,h))return;if(h.key==='cheez'&&(h.attendUsed||0)<(h.cap&&h.cap.cz_speed?2:1)&&(h.base.char.abilities||[]).some(a=>a.id==='attend')){h.attendUsed=(h.attendUsed||0)+1;h.hp=Math.max(1,h.max*.25);h.invulnT=3;for(const o of this.alive())if(!o.pet&&Math.abs(this.heroX(o)-this.heroX(h))<100)tbuff(o,{dm:.15},6);   /* 0.12.680 (Kyle): better Perfect_Attendance: back at 25% life, untouchable 3s, and everyone near him hits 15% harder for 6s */if(h.cap&&h.cap.cz_speed){tbuff(h,{sp:.5,mv:.3},4);h.iaT=0;}this.text(this.heroX(h),(h.gy||this.G)-54,'PERFECT ATTENDANCE','#3af0ff',true);Comms.bubble(this,h,Comms.pick(['I have NEVER missed game night!','Not tonight. I\'m hosting!','Perfect attendance, baby!']),true);return;}   /* 0.12.234 Cheez: never misses game night */if(!h.pet)for(const o of this.alive())if(o.key==='shoshi'&&o!==h){o.pingT=((o.base.char.abilities||[]).find(a=>a.id==='online')||{dur:4}).dur;this.text(this.heroX(o),(o.gy||this.G)-50,'PING!','#b38cff');}   /* Circle_Ping */if(h.cap&&h.cap.last&&!h.lsUsed&&!h.pet){h.lsUsed=1;h.hp=1;h.alive=true;h.invulnT=3;this.text(this.heroX(h),(h.gy||this.G)-50,'LAST STAND!','#ffd23f');this.fx.push({k:'ring',x:this.heroX(h),y:(h.gy||this.G)-10,r:18,t:0,c:'#ffd23f'});return;}   /* 0.12.106 Last Stand talent */h.building=null;h.repairing=null;h.syph=null;h.jet=null;h.lz=null;h.nano=null;h.stealthT=0;h.leap=null;h.leapH=0;h.whirl=null;h.dash=null;h.rolling=null;   /* no frozen mid-move poses */for(const o of this.alive())if(o!==h&&Math.abs(this.heroX(o)-this.heroX(h))<90)Brain.panic(this,o,'down');if(h.key&&!this.demo)this.st8(h).downs++;if(!h.pet&&h.cap&&h.cap.wind&&!h.swUsed){h.swUsed=1;h.windT=this.t+3;}   /* Second Wind talent */if(!h.pet){if(h.courage&&!(upgT(this.run,'still')>=4||upgT(this.run,'still')===3&&this.rng()<.5)){h.courage=0;h.meleeDmg/=1.25;h.acc+=h.courageAcc||20;h.meleeSpd/=1.15;h.kbRes=Math.max(0,(h.kbRes||0)-.25);h.moods=(h.moods||[]).filter(m=>m.name!=='courage');}   /* 0.12.253 (Kyle): the jar wears off when you go down; 0.12.254: Still III 50% it stays, Still IV it always stays (stage end still clears it) */h.downed=1;h.revT=0;h.downT=this.t;if(this.roles&&this.roles.familia&&!h.pet&&!this.demo){const F=this.roles.familia.t;for(const o of this.heroes)if(o!==h&&o.alive&&!o.pet&&!o.dog){tbuff(o,{dm:F.dmg/100,sp:F.dmg/100,mv:F.dmg/100},5);o.famT=Math.max(o.famT||0,this.t+5);}this.text(this.heroX(h),(h.gy||this.G)-62,'PROTECT THE FAMILIA','#ff9a3a');}   /* 0.12.511 Familia */h.search=null;h.plan=null;h.alDecide=null;h.srDecide=null;h.building=null;h.repairing=null;h.smoking=null;h.rush=null;h.cast=null;}   /* 0.12.102 fix: going down drops whatever job I was in the middle of (alarm, search, build...) *//* 0.12.22: downed, not dead: an ally can help them up */if(h.lastHitBy&&!h.lastHitBy.dead&&!this.demo)Brain.showoff(this,h.lastHitBy,'down');h.hp=0;h.alive=false;h.bleedT=0;h.bleeds=null;this.injure(h,.45,null);this.ev('herodown',{key:h.key});if(!h.pet)this.qDowns=(this.qDowns||0)+1;Comms.onDown(this,h);this.fx.push({k:'poof',x:h.x,y:this.G-20,t:0,big:true});
     if(!h.pet){for(const p of this.pets||[])if(p.owner===h&&p.alive&&!p.dog){p.alive=false;this.fx.push({k:'poof',x:p.x,y:this.G-20,t:0});}}   // she leaves when he goes down
-    if(!this.aliveHeroes().length){this.over='defeat';this.ev('defeat');
+    if(!this.aliveHeroes().length&&!this.pvp){this.over='defeat';this.ev('defeat');
       /* 0.12.150 (Kyle): a small "learned something" bonus for a loss so a stuck team can grind through: each hero gets
          (4 + stage) x how far they got (0..1). Stage 7 at the halfway point = +5.5 XP each; a clear of that stage is worth ~60. */
       this.lossXp=0;   /* 0.12.251 (Kyle): Lessons Learned is no longer a lump of XP on a loss; it IS Fall Forward's XP bonus */}}
@@ -4545,7 +4550,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     if(this.timers){const due=this.timers.filter(t=>t.t<=0);this.timers=this.timers.filter(t=>t.t>0);for(const t of due){try{t.fn();}catch(e){if(typeof console!=='undefined')console.error('timer',e);}}}   /* 0.12.804 fix: a timer that errors is dropped instead of re-firing (and erroring) every frame */
     // 0.12.2 behavior AI: everyone reads the same snapshot of the battlefield, then each hero thinks on its own clock
     Brain.snapshot(this);for(const h of al)h._gt=this.t;Comms.step(this,dt);
-    for(const h of this.mcAl(al)){const _mcS=this.mcIn(h);try{Brain.tick(h,dt);if(Brain.due(this,h,dt)){const foes=this.enemies.filter(e=>!e.dead&&e.x<this.W+4);
+    for(const h of this.mcAl(al)){const _mcS=this.mcIn(h);try{Brain.tick(h,dt);if(Brain.due(this,h,dt)){if(this.M)Brain.pickFlag(this,h);const foes=this.enemies.filter(e=>!e.dead&&e.x<this.W+4&&(!this.pvp||Math.abs(e.x-h.x)<230));
       const pk=Brain.pickTarget(this,h,foes,al,true);const lane=Brain.pickLane(this,h,pk&&pk.tgt,true);const pos=Brain.pickPosition(this,h,pk&&pk.tgt);
       const gw=pos.goTo&&pos.goTo.ob?OBST[pos.goTo.ob.k]:null;const oldP=h.plan;h.plan={tgt:pk&&pk.tgt,why:pos.reviveD?'helping '+Comms.name(pos.reviveD)+' up':pos.intent==='disarm'?'shutting off the car alarm':pos.intent==='portal'?(pos.goTo&&pos.goTo.block?(pos.goTo.portal.kind==='trail'?'blocking the trail':'boarding it up'):'checking the '+(pos.goTo&&pos.goTo.portal.kind||'trail')):pos.intent==='search'?'searching the '+(/^car_/.test(pos.goTo.ob.k)?'wreck':'debris'):pos.intent==='herb'?'bringing supplies to '+Comms.name(pos.goTo):pos.intent==='guard'?'guarding '+Comms.name(pos.goTo):pos.intent==='orbit'?(h.dog?'guarding ':'circling ')+Comms.name(h.owner):pos.intent==='hunker'?'taking cover':pos.intent==='crate'?'grabbing a mag from the ammo crate':pos.intent==='defuse'?'defusing a mine':pos.intent==='sneak'?'eyeing '+Comms.name(pos.goTo)+'\'s pockets':(pk?pk.why:''),lane:pos.reviveLane!=null?pos.reviveLane:lane,...pos};
       {const K=planKeep(this,h,oldP,h.plan);if(K)h.plan=K;else if(planSig(oldP)!==planSig(h.plan)){h.planLock=this.t+planCommit(h);h.lockedPlan=h.plan;}}   /* 0.12.337 (Kyle): a new plan sticks for 2-5s (On Track slider) so units stop flip-flopping */
@@ -4565,7 +4570,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(h.bgo&&!this.exiting)tx=h.bgo.x+(h.bslot||0);if(h.mgGo&&!this.exiting)tx=h.mgGo.x-8;if(h.tinkGo!=null&&h.tink&&!this.exiting)tx=h.tinkGo;if(h.eatGo!=null&&h.eatC&&!this.exiting)tx=h.eatGo;   /* 0.12.488 Bub walks to his meal */   /* 0.12.424 walking over to a foundation */
       if(this.groves&&this.groves.length&&!this.exiting&&!h.pet&&h.grvWant&&!(h.plan&&(h.plan.reviveD||h.plan.goTo||/retreat|revive|search|disarm|defuse|portal/.test(h.plan.intent)))){const G=this.groves.find(G=>G.t<G.T);if(G){const m=G.r*.75;tx=Math.max(G.x-m,Math.min(G.x+m,tx));}}   /* 0.12.821: most friends like to stand in the Tranquility circle */
       h._tx=tx;const x0=h.x;const C=h.base.char;const rm=C?((h.plan&&/retreat|pocket|charge|kite|cover|regroup|gather|revive|herb|guard|search|disarm|portal|hunker|defuse/.test(h.plan.intent))||this.exiting?C.run:1):(h.plan?h.plan.runMul:1);h.running=C?rm>1:false;
-      const d=tx-h.x,st=mv*(h.mvMul||1)*(1+(h.meetMv||0))*(h.gMoveT>0?1.25:1)*(h.upT>0?1.2:1)*(h.slowT>0?1-(h.slow||0)*(1-(h.endRes||0)):1)*dynMv(h)*(h.whirl?.5:1)*(this.exiting&&!C?2.6:1.6)*rm*(rm>1?.75:.85)*dt;/* 0.12.13 (Kyle): walking 15% slower, running 25% slower */const busy=(h.building&&h.walkTo==null)||h.repairing||h.bwork||h.mgMan||(h.tink&&!h.tinkGo)||h.eating>0;   /* 0.12.162 (Kyle): the Engineer stands still while he builds, upgrades/modifies or repairs */
+      const d=tx-h.x,st=mv*(h.mvMul||1)*(1+(h.meetMv||0))*(h.gMoveT>0?1.25:1)*(h.upT>0?1.2:1)*(h.slowT>0?1-(h.slow||0)*(1-(h.endRes||0)):1)*dynMv(h)*(h.whirl?.5:1)*(h.goods?PVP.haul:1)*(this.exiting&&!C?2.6:1.6)*rm*(rm>1?.75:.85)*dt;/* 0.12.13 (Kyle): walking 15% slower, running 25% slower */const busy=(h.building&&h.walkTo==null)||h.repairing||h.bwork||h.mgMan||(h.tink&&!h.tinkGo)||h.eating>0;   /* 0.12.162 (Kyle): the Engineer stands still while he builds, upgrades/modifies or repairs */
       if((!(h.pauseT>0)||this.exiting)&&!busy)h.x+=Math.abs(d)<=st?d:Math.sign(d)*st;h.moving=Math.abs(h.x-x0)>.02;h.moveT=h.moving?(h.moveT||0)+dt:0;});
     if(!this.demo)this.inspTick(dt);   /* 0.12.321 Choir / Gift Giver */
     const f=this.front();if(!f)return;
@@ -4575,13 +4580,13 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     const blocked=(near<f.x+70||(this.boss&&!this.boss.dead))&&!(this.t-(this.lastHit||0)>3&&!(this.boss&&!this.boss.dead));
     /* 0.12.58 (Kyle): the screen only pushes forward once MORE than half of the standing party is past the middle of the screen.
        The party's resting spot is just past the middle, so walking up to it is what lets the screen move on. */
-    {const H0=this.W*.33,H1=this.W*.58;this.homeX=this.homeX||H0;if(!this.exiting)this.homeX=H1;}
+    {const H0=this.W*.33,H1=this.W*.58;this.homeX=this.homeX||H0;if(!this.exiting&&!this.pvp)this.homeX=H1;}
     const stand=al.filter(h=>!h.pet&&!h.perch),past=stand.filter(h=>h.x>this.W/2).length;   /* 0.12.75: whoever is up the lookout doesn't hold the march back */
     this._clear=!blocked;const anyDown=this.heroes.some(h=>!h.alive&&h.downed);   /* 0.12.58 (Kyle): the screen can't move on while anyone is down */
-    const scroll=this.exiting?0:anyDown?0:blocked?(this.push&&past>stand.length/2?12:0):past>stand.length/2?Math.max(18,Math.min(32,avgMv)):0;this.scroll=scroll;
+    const scroll=this.pvp||this.exiting?0:anyDown?0:blocked?(this.push&&past>stand.length/2?12:0):past>stand.length/2?Math.max(18,Math.min(32,avgMv)):0;this.scroll=scroll;
     /* 0.12.537 (Kyle) PUSH: IF the screen hasn't moved on for 30-60s THEN the team pushes up (their spots move ~300px forward) and fights its way on,
        the screen creeping forward even with zombies close, until it has moved ~300px (100 world px); then normal spots come back */
-    if(!this.demo&&!this.exiting&&this.dist<this.st.len&&!this.st.boss){if(this.pushAt==null)this.pushAt=30+30*this.rng();
+    if(!this.demo&&!this.pvp&&!this.exiting&&this.dist<this.st.len&&!this.st.boss){if(this.pushAt==null)this.pushAt=30+30*this.rng();
       if(scroll>0){if(this.push){this.push.done+=scroll*dt;if(this.push.done>=100){this.push=null;this.panT=0;this.pushAt=30+30*this.rng();}}else this.panT=0;}
       else{this.panT=(this.panT||0)+dt;if(!this.push&&this.panT>=this.pushAt&&stand.length){this.push={done:0,t:this.t};const lead=stand.reduce((a,b)=>b.x>a.x?b:a);Comms.bubble(this,lead,Comms.pick(['Push up!','Let\'s move up!','We can\'t stay here. Forward!','Push them back!']),true);this.text(this.W*.5,this.G-80,'PUSHING FORWARD','#ffd23f');}}}if(this.exiting){this.exitT+=dt;for(const h of al)h.walkT+=dt*(MOVE[h.key]||26)/26;}
     if(!this.bossSpawned)this.dist+=scroll*dt;
@@ -4711,6 +4716,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(e.cold>0||e.frozenT>0||e.coldImm>0)this.coldStep(e,dt);   /* 0.12.818 COLD */      if(e.slowT>0){e.slowT-=dt;if(e.slowT<=0)e.slow=0;}
       if(e.kbv>0){e.x+=(e.kbDir||1)*e.kbv*dt;e.kbv=Math.max(0,e.kbv-e.kbv*8*dt-4*dt);}
       if(e.shoveT>0)this.shoveStep(e,dt);
+      if(e.pvp||e.rem){if(e.stun>0)e.stun-=dt;continue;}   /* 0.12.918 PvP: stand-ins and linked copies are moved by the other side's game */
       if(e.stun>0){e.stun-=dt;continue;}
       if(e.stumble){const S=e.stumble;S.t+=dt;if(e.emergeT>0)e.emergeT-=dt;e.x-=scroll*dt;   /* 0.12.373: lurching, a little sideways sway, no attacks yet */
         const v=e.E.spd*(1-(e.slow||0))*(.55+.45*Math.abs(Math.sin(S.t*5)));e.gy=Math.min(S.to,e.gy+v*dt);e.x+=S.dir*Math.sin(S.t*3.1)*4*dt-e.E.spd*.15*dt;e.y=this.G;
@@ -4719,6 +4725,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if(this.blds&&!e.fly&&!e.boss)this.bldBlock(e,dt);   /* 0.12.75: barriers stop them; they hit buildings in their way */
       if(e.distractT>0){e.distractT-=dt;e.distractX-=scroll*dt;e.x-=scroll*dt;const dx=e.distractX-e.x;if(Math.abs(dx)>2)e.x+=Math.sign(dx)*Math.min(Math.abs(dx),e.E.spd*(1-(e.slow||0))*dt);e.face=dx>0?1:-1;e.walkT=(e.walkT||0)+dt;continue;}   /* 0.12.68 Bottle_Distraction: they go check the noise */
       const sp=(1-e.slow);
+      if(this.M&&this.roam(e,dt,sp,al))continue;
       this.zAbil(e,dt,al);   /* 0.12.402 zombie abilities: needle mutation, Vomit_Spray, Howl, Fire_Volley */
       if(e.E&&e.E.scream&&this.screamAI(e,dt,scroll,al))continue;
       if(e.type==='bat'){this.batAI(e,dt,scroll,al);continue;}
@@ -8916,6 +8923,7 @@ function t7Recalc(g,h,H,m){const tr=Object.assign({},H.tree||{});h.t7=tr;h.t7r=i
 
 
 /*__EVENTS__*/
+/*__PVP__*/
 for(const C of Object.values(CHAR))for(const a of C.abilities||[])if(a.en>0&&typeof ABIL_DESC[a.id]==='string')ABIL_DESC[a.id]=ABIL_DESC[a.id].replace(/· \d+ energy/,'· '+a.en+' energy');
 for(const C of Object.values(CHAR))for(const a of C.abilities||[]){const t=ABIL_DESC[a.id];if(typeof t!=='string')continue;let u=t;   /* 0.12.896: tooltips always show the cooldown and dice the game really uses */
   if(a.cd>0)u=u.replace(/^([^·]*·\s*\d+\s*energy\s*·\s*)\d+(?:\.\d+)?s/,'$1'+(Math.round(a.cd*10)/10)+'s');
