@@ -1,24 +1,24 @@
-# 0.12.933: Needs Repair for Kyle's General Oldschool (prices: Scryfall, 2026-12-23, cheapest old-border printing).
-# Kyle (2026-12-23): only consider cutting a Soldier here if it is a banding one first. He likes Mounted Archers.
-# Checked on Scryfall: all 66 nonland cards in the 100 have an old-frame printing, so every swap here has one too. Kept in repair_live.json so the auto-picker can't re-pair them.
-P={"Glorious Anthem":.46,"Warrior's Honor":.09,"Mirror Entity":6.98,"Coat of Arms":18.90,"Aven Brigadier":2.45,"Commander Eesha":2.66,"Caged Sun":3.75,"Decree of Justice":18.59,
-"Worn Powerstone":1.92,"Mobilization":2.00,"Thran Dynamo":5.13,"Akroma, Angel of Wrath":10.77,"Serra's Blessing":1.65,"Battle Cry":.15,"Helm of the Host":9.08}
+# Needs Repair for Kyle's General Oldschool (prices: Scryfall, 2026-12-23, cheapest old-frame printing).
+# Kyle (2026-12-23): if a Soldier has to be cut, only look at the banding ones first (all gone since 0.12.935). He wants to keep Mounted Archers, Holy Day and Shield Dancer. The deck should draw more.
+# Every swap has an old-frame printing. Kept in repair_live.json so the auto-picker can't re-pair them.
+P={"Worn Powerstone":.59,"Marble Diamond":.35,"Arcane Signet":2.41,"Pearl Medallion":13.17,"Glorious Anthem":.46,"Aven Brigadier":2.45,"Soltari Champion":4.71,"Coat of Arms":18.90,
+"Palace Jailer":.37,"Intrepid Hero":2.07,"Thran Dynamo":4.14,"Urza's Incubator":22.92,"Wedding Announcement":.36,"Thraben Inspector":.81,"Recruiter of the Guard":7.13,"Esper Sentinel":58.17}
 def S(*xs):
     return [dict(tier=t, card=c, why=w, usd=P[c]) for t, c, w in xs]
 SB, MD, AC = 'Super budget', 'Medium', 'Any cost'
 REPAIR_OS = {
  'oldschool': [
-  dict(card='Icatian Phalanx', read=2, why='5 mana for a plain 2/4 bander, and the deck has cheaper banders. Survival is the highest stat; Finish is the lowest (1).', swaps=S(
-    (SB, 'Glorious Anthem', '3 mana: the whole army is bigger for good'), (SB, "Warrior's Honor", 'instant +1/+1 for the team: a trick that closes a game'),
-    (MD, 'Mirror Entity', 'every creature becomes X/X: spare mana turns into a win'), (AC, 'Coat of Arms', 'with a board of Soldiers, every one of them gets huge at once'))),
-  dict(card='Kjeldoran Phalanx', read=2, why='A strong wall, but it costs 6 and only blocks. Reach is one of the lowest stats (1).', swaps=S(
-    (SB, 'Aven Brigadier', 'same mana: a flier that gives other Soldiers +1/+1'), (SB, 'Commander Eesha', 'a 2/4 flier no creature can block or hurt'),
-    (MD, 'Caged Sun', 'white creatures +1/+1 and extra mana from every Plains'), (AC, 'Decree of Justice', 'a pile of Soldiers or 4/4 fliers with late-game mana'))),
-  dict(card='Kjeldoran Escort', read=2, why='4 mana for a 2/3 bander, and the cheaper banders do the same job. Mana is low too (4).', swaps=S(
-    (SB, 'Worn Powerstone', 'two extra mana for the 5 and 6 drops'), (SB, 'Mobilization', 'Soldiers get vigilance, and 3 mana makes another one every turn'),
-    (MD, 'Thran Dynamo', 'three extra mana'), (AC, 'Akroma, Angel of Wrath', 'a hasty 6/6 flier that ends games by itself'))),
-  dict(card='Benalish Infantry', read=2, why='A 3-mana 1/3 bander with no attack to speak of. Icatian Infantry and Shield Bearer give you banding for less.', swaps=S(
-    (SB, "Serra's Blessing", 'vigilance: attack and still have every tapper ready'), (SB, 'Battle Cry', 'untaps every white creature at instant speed: tap the whole team twice'),
-    (MD, 'Mirror Entity', 'every creature becomes X/X: spare mana turns into a win'), (AC, 'Helm of the Host', 'a free copy of your best Soldier every turn'))),
+  dict(card='Pursuit of Knowledge', read=2, why='It pays off big, but you skip three draws first. The deck wants cards now, not in three turns.', swaps=S(
+    (SB, 'Wedding Announcement', 'three turns of bodies or cards, then the team gets +1/+1'), (SB, 'Thraben Inspector', '1-mana Soldier that brings a card with him'),
+    (MD, 'Recruiter of the Guard', 'a Soldier that finds Mentor of the Meek'), (AC, 'Esper Sentinel', 'a 1-mana Soldier that draws off other players'))),
+  dict(card='Palladium Myr', read=2, why='Good mana, but it dies to every board wipe and to anything that pings.', swaps=S(
+    (SB, 'Palace Jailer', 'exiles a creature and makes you the monarch: a card every turn'), (SB, 'Intrepid Hero', 'tap: destroy a creature with 4 or more power, every turn'),
+    (MD, 'Thran Dynamo', 'three extra mana that is harder to kill'), (AC, "Urza's Incubator", 'every Soldier costs 2 less'))),
+  dict(card='Burnished Hart', read=2, why='Six mana in total for two lands, and the body does nothing else.', swaps=S(
+    (SB, 'Glorious Anthem', '3 mana: the whole army is bigger for good'), (SB, 'Aven Brigadier', 'a 3/5 flier that gives your other Soldiers +1/+1'),
+    (MD, 'Soltari Champion', 'almost unblockable, and the team gets +1/+1 when it attacks'), (AC, 'Coat of Arms', 'with a board of Soldiers, every one of them gets huge at once'))),
+  dict(card='Astral Cornucopia', read=2, why='3 mana for one mana is the weakest rock here. A Plains is a fine swap too.', swaps=S(
+    (SB, 'Worn Powerstone', 'same 3 mana, taps for two'), (SB, 'Marble Diamond', 'white mana for 2'),
+    (MD, 'Arcane Signet', 'white mana for 2, ready right away'), (AC, 'Pearl Medallion', 'every white spell costs 1 less'))),
  ],
 }

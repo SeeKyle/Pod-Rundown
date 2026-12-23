@@ -392,7 +392,7 @@ DECK_NOTES = {   # deck-specific calls from Kyle (they apply to that deck only)
   'scare': "Build a big creature: a mutate onto a double striker gives the whole pile double strike.",
   'boros': "Pennywise (The Jolly Balloon Man) is an enter-trigger deck: every balloon copy replays a creature's enter trigger, so ETB creatures and copy-makers are the plan.",
   'yidris': "Let Chaos Reign builds in Kyle's order: ramp to seven first, then chaos that helps him (cascade, discover, free casts off the top), then Gates, then balance. No X spells (they whiff off cascade).",
-  'oldschool': "General Oldschool is a theme deck: every nonland card is old-border or retro frame. Swaps must have an old-border printing. Lean Soldiers, provoke and tap abilities. Kyle: if a Soldier has to be cut, only look at the banding ones first, and Mounted Archers stays.",
+  'oldschool': "General Oldschool is a theme deck: every nonland card is old-border or retro frame, and swaps must be too. Lean Soldiers, tap abilities and more card draw. Kyle: only cut banding Soldiers (all out since 0.12.935); Mounted Archers, Holy Day and Shield Dancer stay. Judge swaps by real play strength, not by the score change.",
   'klingon': "Klingon Fury leans Warriors, not Klingons: every payoff reads 'Klingon or Warrior'. Battlefront wants all three opponents attacked every turn.",
   'zurgo': "Zurgo keeps Warrior tokens, so 'sacrifice at end of turn' tokens mostly stay. Copy makers are on plan.",
   'dragons': "Miirym wants a full hand of Dragons; prefer cutting non-Dragons unless the deck draws enough.",

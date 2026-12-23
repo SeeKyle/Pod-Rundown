@@ -512,7 +512,7 @@ GROUPS['boros'] = [
 
 # ---- 0.12.933 Kyle's General Oldschool (General Jarkeld): old-border Soldiers
 RULES['oldschool'] = dict(
-  C=('a creature that likes combat tricks: banding, first strike, provoke or a tap ability',
+  C=('a creature that likes combat tricks: first strike, provoke, banding or a tap ability',
      ANY(R(r'[Bb]anding|First strike|Provoke|attacking or blocking|attacking creature'))),
   T=('Soldiers, Soldier payoffs and cards that tap your army to control the board',
      ANY(TY(r'Soldier'), R(r'Soldier|chosen type|untapped (creatures|white creatures)|[Cc]reatures? you control'))))
@@ -520,4 +520,5 @@ GROUPS['oldschool'] = [
   ('Soldiers', ANY(TY(r'Soldier'), R(r'Soldier|chosen type')), 'threats'),
   ('banding', R(r'[Bb]anding'), 'survival'),
 ]
+DROP['oldschool'] = {'T': {'Shelter'}}   # protects one creature; it isn't an army payoff
 PLAN_STAT['oldschool'] = {'T': 'threats'}   # a bigger Soldier army is what makes the tappers and anthems work

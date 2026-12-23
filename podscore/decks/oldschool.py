@@ -2,7 +2,7 @@ from formulas import *
 import importlib
 C = 1
 META = {'file': 'General_Oldschool', 'deck': 'General Oldschool', 'icon': '🛡️', 'owner': 'Kyle', 'colors': 1, 'cmdr': ['General Jarkeld'], 'secret': [], 'archetype': 'Old-School Soldiers', 'board': 9, 'creatures': 8}
-# 0.12.933 (Kyle): mono-white old-border Soldiers. Back on the site under the current rules. The 11 cards he tagged "New Potentials" are not in the 100.
+# 0.12.933 (Kyle): mono-white old-border Soldiers. 0.12.935: nine swaps from his own cards; all the banding creatures came out.
 # Banding has no formula of its own. It lets you split the other creature's combat damage, so it is scored as partial damage prevention (Survival).
 # Provoke picks a blocker and fights it: a small repeatable, conditional answer.
 # Soldier "tappers" that only hit attackers or blockers are repeatable instant removal with a condition; the scarier ones also deter attacks (Politics).
@@ -16,13 +16,11 @@ TAGS = {
  "Ambitious Farmhand // Seasoned Cathar": T('fetches a Plains to hand; coven: becomes a 3/3 lifelinker', tutor('H', 'narrow', 2, nc=0, label='Fixing: a Plains to hand (MV:2)') if False else ramp(0.3, 2, kind='L', land=1, label='Land drop: a Plains to hand (MV:2)'), survive(2, life=3, label='Survive (Endure): Seasoned Cathar lifelink (MV:2)'), body(3, 3)),
  "Archery Training": T('aura: tap to shoot an attacker or blocker, bigger every upkeep', answer(1, 'damage', big=1, inst=1, eng=1, nc=0, cond=0.5), deter(1, 0.4)),
  "Astral Cornucopia": T('X counters: X mana of any color', ramp(1, 3, imm=1, nc=1)),
- "Benalish Infantry": T('1/3 bander', band(3), body(1, 3)),
  "Burnished Hart": T('sacrifice: two basics onto the battlefield', ramp(2, 6, land=1, kind='L'), body(2, 2)),
  "Catapult Master": T('tap five Soldiers: exile any creature, as many times as you have fives', answer(5, 'exile', inst=1, eng=1, nc=0, cond=0.65), deter(5), body(3, 3)),
  "Catapult Squad": T('tap two Soldiers: 2 damage to an attacker or blocker, repeatable every combat', answer(2, 'damage', inst=1, eng=1, nc=0, cond=0.6), deter(2), body(2, 1)),
  "Cathars' Crusade": T('every creature entering: +1/+1 counter on the whole team', board(2.5, 8, 5)),
  "Charitable Levy": T('noncreature spells cost 1 more (yours are mostly creatures); after three: a card and a Plains', politics(2, tax=1, sym=0), ramp(1, 2, kind='L', land=1), draw(1, 2)),
- "Cleansing Meditation": T('destroy all enchantments, yours too; threshold brings yours back', answer(3, 'destroy', wipe=1, kinds='e', cond=0.7)),
  "Commander's Sphere": None,
  "Crusader of Odric": T('as big as your creature count', tall(8, 3), body(4, 4)),
  "Daru Stinger": T('amplify; tap: that much damage to an attacker or blocker', answer(4, 'damage', big=1, inst=1, eng=1, nc=0, cond=0.5), deter(4), body(3, 3)),
@@ -38,12 +36,6 @@ TAGS = {
  "High Ground": T('each creature blocks one more', politics(1, fort=0.6), survive(1, prevent=0.4)),
  "Holy Day": T('fog', survive(1, fog=1, inst=1)),
  "Horn of Greed": T('everyone draws when they play a land', draw(1, 3, eng=1, sym=1), politics(3, hug=1)),
- "Icatian Infantry": T('{1}: first strike; {1}: banding', band(1, 0.35), body(1, 1)),
- "Icatian Phalanx": T('2/4 bander', band(5), body(2, 4)),
- "Kjeldoran Escort": T('2/3 bander', band(4), body(2, 3)),
- "Kjeldoran Phalanx": T('2/5 first strike bander: a wall nobody wants to swing into', band(6, 0.6), deter(6, 0.4), body(2, 5)),
- "Kjeldoran Skycaptain": T('2/2 flying first strike bander', evasive(2, 'fly'), band(5, 0.5), body(2, 2)),
- "Kjeldoran Skyknight": T('1/1 flying first strike bander', evasive(1, 'fly'), band(3), body(1, 1)),
  "Lancers en-Kor": T('trample; {0}: move damage to another creature (spread it around for free)', survive(5, prevent=0.6), tall(3, 5, cond=0.7), body(3, 3)),
  "Lashknife Barrier": T('draws a card; every source does 1 less to your creatures', draw(1, 3), survive(3, prevent=0.8, eng=1)),
  "Lowland Tracker": T('first strike and provoke: picks a fight it wins', provoke(5, 0.5), body(2, 2)),
@@ -63,7 +55,6 @@ TAGS = {
  "Pursuit of Knowledge": T('skip three draws, then draw seven', draw(4, 4)),
  "Reconnaissance": None,
  "Reveille Squad": T('attacked while untapped: untap your whole team (your tappers work on every turn)', politics(4, fort=0.7), feeds('interaction', eng=1, what='untaps every tapper when you are attacked'), survive(4, prevent=0.3), body(3, 3)),
- "Shield Bearer": T('0/3 bander', band(2), body(0, 3)),
  "Shield Dancer": T('{2}{W}: an attacker hits itself instead', answer(3, 'damage', inst=1, eng=1, nc=0, cond=0.4), deter(3), body(1, 3)),
  "Skullclamp": T('equip 1: X/1 Soldiers become two cards, over and over', draw(2, 1, eng=1, nc=0)),
  "Slate of Ancestry": T('4, tap, discard hand: draw one per creature', draw(5, 4, eng=1, restr=1)),
@@ -82,6 +73,16 @@ TAGS = {
  "Minas Tirith": T('untapped with Jarkeld or Teroh out; draw a card after attacking with two', land(0, C, 0.3), draw(0.7, 2, eng=1, restr=1)),
  "Myriad Landscape": None,
  "War Room": T('colorless; 3 and 1 life: draw a card', land(0, C), draw(0.7, 3, eng=1)),
+ # ---- 0.12.935: the nine cards Kyle swapped in (all from his own collection)
+ "Jareth, Leonine Titan": T('4/7 that blocks as an 11/14; {W}: protection from a color', tall(4, 6), scale(evasive(4, 'menace', label='Reach: {W} per color makes it unblockable by that color (4 power)'), 0.6), survive(6, ownkw=1, prevent=0.5), answer(6, 'destroy', eng=1, nc=0, cond=0.6, label='Answer (Blocker): kills almost anything he blocks (MV:6)'), deter(6, 1.0)),
+ "Kjeldoran Royal Guard": T('tap: takes all the unblocked combat damage meant for you (a big enough hit kills it)', survive(5, prevent=0.7, eng=1), politics(5, fort=0.4), body(2, 5)),
+ "Unquestioned Authority": T('draws a card; creatures can\'t block or hurt whoever wears it (Crusader of Odric)', draw(1, 3), gives_ev(5, 'protc', 3), scale(survive(3, prot1=1), 0.5)),
+ "Shelter": T('protection from a color, draw a card', draw(1, 2), survive(2, prot1=1, inst=1)),
+ "Crossbow Infantry": T('tap: 1 damage to an attacker or blocker', answer(2, 'damage', inst=1, eng=1, nc=0, cond=0.4), deter(2, 0.4), body(1, 1)),
+ "Flickering Ward": T('protection from a color; {W}: back to hand to use again', survive(1, prot1=1), [E('survival', 0.15, 'Comes back to hand: moves to the next creature', kind='survive', part='Endure')], gives_ev(5, 'menace', 1, cond=0.6, label="Reach: that color's creatures can't block it (5 power)")),
+ "Frontline Strategist": T('flip: only Soldiers deal combat damage this turn, so your blocks win every fight', survive(4, fog=1, inst=1), answer(4, 'damage', inst=1, nc=0, cond=0.3), body(1, 1)),
+ "Aven Cloudchaser": T('2/2 flier; ETB: destroy an enchantment', answer(4, 'destroy', nc=0, kinds='e', cond=0.9), evasive(2, 'fly'), body(2, 2)),
+ "Gallantry": T('a blocker gets +4/+4 and usually kills the attacker; draw a card', draw(1, 2), answer(2, 'damage', big=1, inst=1, cond=0.5)),
 }
 _SRC = {'blood': ["Commander's Sphere"], 'family': ["Ornithopter of Paradise"], 'modular': ["Palladium Myr"], 'eddie_narset': ["Mind Stone"], 'dragons': ["Myriad Landscape"], 'depala': ["Reconnaissance"]}
 for _d in ['mech', 'robots2', 'modular', 'blood', 'dragons', 'grim', 'casino', 'zurgo', 'depala']:
@@ -93,3 +94,16 @@ for _d, _ns in _SRC.items():
     for _n in _ns:
         if TAGS.get(_n) is None and _m.TAGS.get(_n): TAGS[_n] = _m.TAGS[_n]
 assert not [k for k, v in TAGS.items() if v is None], [k for k, v in TAGS.items() if v is None]
+
+# 0.12.935: swapped out by Kyle 2026-12-23 (seven banding Soldiers, Kjeldoran Skyknight and Cleansing Meditation). Tags kept in case one comes back.
+CUT = {
+ "Kjeldoran Phalanx": T('2/5 first strike bander: a wall nobody wants to swing into', band(6, 0.6), deter(6, 0.4), body(2, 5)),
+ "Icatian Phalanx": T('2/4 bander', band(5), body(2, 4)),
+ "Kjeldoran Escort": T('2/3 bander', band(4), body(2, 3)),
+ "Benalish Infantry": T('1/3 bander', band(3), body(1, 3)),
+ "Shield Bearer": T('0/3 bander', band(2), body(0, 3)),
+ "Kjeldoran Skyknight": T('1/1 flying first strike bander', evasive(1, 'fly'), band(3), body(1, 1)),
+ "Icatian Infantry": T('{1}: first strike; {1}: banding', band(1, 0.35), body(1, 1)),
+ "Cleansing Meditation": T('destroy all enchantments, yours too; threshold brings yours back', answer(3, 'destroy', wipe=1, kinds='e', cond=0.7)),
+ "Kjeldoran Skycaptain": T('2/2 flying first strike bander', evasive(2, 'fly'), band(5, 0.5), body(2, 2)),
+}
