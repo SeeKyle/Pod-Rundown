@@ -14,7 +14,7 @@ THE IDEA (Kyle)
   and ways to go get the right one for the moment.
 
 
-THE 4 KEY CARDS
+THE 5 KEY CARDS
 ---------------
 1. Scute Swarm  {2}{G}
    Creature - Insect  1/1
@@ -45,6 +45,33 @@ THE 4 KEY CARDS
    then put all cards revealed this way into your hand.
    Job: big card draw in a deck full of lands.
    (Kyle called it "Treasure Find". Confirm this is the right card.)
+
+5. Madcap Experiment  {3}{R}
+   Sorcery
+   Reveal cards from the top of your library until you reveal an artifact card.
+   Put that card onto the battlefield and the rest on the bottom of your library
+   in a random order. Madcap Experiment deals damage to you equal to the number
+   of cards revealed this way.
+   Job: puts an artifact straight into play. Added by Kyle, December 23.
+
+
+MADCAP EXPERIMENT WARNING
+-------------------------
+It hits you for every card it flips, so few artifacts means big damage.
+Average damage with about 90 cards left in the library:
+   1 artifacts left   about 46 damage
+   2 artifacts left   about 30 damage
+   4 artifacts left   about 18 damage
+   6 artifacts left   about 13 damage
+   8 artifacts left   about 10 damage
+  10 artifacts left   about 8 damage
+
+Two ways to make it work (Claude's suggestions):
+  a) Make about 8 to 10 of the nonland cards artifacts, all worth hitting.
+  b) Platinum Emperion ("Your life total can't change."). It enters before the
+     damage, so you take none. Only works if it's the first artifact revealed.
+Try not to cast it when the Axe is the only artifact left: that's about 45
+damage for a 1-mana card.
 
 
 HOW FEW NONLAND CARDS?
@@ -85,7 +112,7 @@ STILL TO DECIDE
 ---------------
 [ ] Front commander. Must include green, blue and red to run Guided Passage.
     One that allows extra land drops would fit well.
-[ ] Final nonland count.
+[ ] Final nonland count, and how many of those are artifacts (Madcap Experiment).
 [ ] Which tools go in the toolbox, and which can be lands.
 [ ] How to protect the Swarm from board wipes.
 [ ] Deck name.
