@@ -4,4 +4,27 @@ Secret set 1: Shirei, Shizo's Caretaker + Tetsuko Umezawa, Fugitive
 Secret set 2: Laboratory Maniac (Kyle's copy is "Vana'diel Adventurers") + Doctor Doom, Unrivaled
 Kyle's rule: NO cards just for finding the secret commanders. Picks should work with the main
 commanders and also synergize with the secret sets.
-Waiting on: Kyle's big card list.
+
+AUTO-INCLUDES (Kyle's list, locked in, 19 cards)
+  Akal Pakal, First Among Equals
+  Aura of Dominion
+  Chakram Retriever
+  Cranial Plating
+  Dark Ritual (Doctor Doom printing)
+  Eloise, Nephalia Sleuth
+  Freed from the Real
+  Lumengrid Sentinel
+  Lux Cannon
+  Magewright's Stone
+  Moonstone, Harsh Mistress
+  Raul, Trouble Shooter
+  Ronin, Shadow Stalker
+  Sting, the Glinting Dagger
+  Unwinding Clock
+  Urza's Mine
+  Urza's Power Plant
+  Urza's Tower
+  Whiplash, Vengeful Engineer
+
+Theme: untap Sivriss, Doom and Raul over and over.
+Next: Kyle has questions about other cards.
