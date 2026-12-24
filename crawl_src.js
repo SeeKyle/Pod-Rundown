@@ -1358,6 +1358,9 @@ function heroDef(key){return DATA.heroes.find(h=>h.key===key);}
 // Abilities (spells, passives, signatures, level-up picks) are switched off while Kyle rebuilds them from scratch.
 
 // Lanes: feet rows units can stand on (190 = the original ground). Units drift between them so they can pass each other.
+/* 0.12.955 (Kyle spotted it): zombies touching a thrall or Snappy! wear them down by this much of their normal rate a SECOND. Armor is worked out on the whole second:
+   doing it per frame hit the 1-damage minimum every frame, about 60 life a second from each zombie. */
+const WEAR={t:4,s:3};   /* tuned by sim: thralls last about 20-30s, Snappy! 2-3 minutes, team win rates unchanged */
 const LANES=[188,194,200,206,212],LANE_SPD=26;
 const cityLike=g=>{const b=g&&g.st&&g.st.biome&&g.st.biome.id;return b==='city'||b==='qz';};   /* 0.12.593: the Quarantine Zone is still downtown */
 // 0.12.14 (Kyle) obstacles: rocks, stumps, bushes, a dead tree and a big log lying diagonally across two lanes. Not many, a bit random.
@@ -2063,11 +2066,11 @@ CHAR.painter={name:'The_Painter',role:'Paintbrush + Paint Flick',flatHp:0,stamin
   melee:{dice:[1,6],flat:1,every:.95,reach:20,kb:10,hitAt:.3},   /* 0.12.652 (Kyle): slower (was .9) */
   ranged:{dice:[1,8],flat:1,every:1.05,range:220,   /* 0.12.652 (Kyle): slower (was 1.0) */clip:0,reload:0,pellets:1,anim:.5,releaseAt:.3},
   acc:18,walkPenalty:6,crit:.08,critMul:1.8,luck:18,xp:0,run:2,turn:.22,enMax:100,enRegen:4.8,
-  abilities:[{id:'paintally',name:'Living_Portrait',en:50,cd:15,dur:9,mirror:.15,slow:.3,opus:0},
+  abilities:[{id:'paintally',name:'Living_Portrait',en:50,cd:15,dur:10,mirror:.15,slow:.3,opus:0},
     {id:'snappy',name:'Sketch_Snappy!',en:50,cd:25,heal:.4,hp:35,   /* 0.12.913 (Kyle): +25 bonus base life on top of his 8 life per Painter Vitality */dice:[2,6],flat:2,every:1.25,reach:26,slow:.4},   // 0.12.617 (Kyle): paints Snappy, a three-headed snapping plant that bites, slows and soaks hits until it wilts   // paints a rainbow copy of a teammate that fights for 9s at 50% of their swing; it drips into a sticky puddle when it's done
     {id:'splash',name:'Color_Splash',en:45,cd:8,dice:[2,6],r:63,slow:.25,slowT:2},   // a sweeping brush stroke: a wave of paint in front of her (magic) that slows
     {id:'partillery',name:'Paint_Artillery',en:55,cd:18.5,r:55,dice:[1,6],slow:.2,drops:4,range:230},   // 0.12.620 (Kyle) an ability-slot pick: lobs a big paint block high in the air; it splats over a wide area and its droplets become paint slimes
-    {id:'muse',name:'Muse',passive:1,ch:.15,icd:.6,dmg:[1,2],cap:6,heal:0,   /* 0.12.867 (Kyle): a Blobby reaching Snappy! heals 1 + 1 per 5% paint left (heal = talent extra) */buff:.03,bper:.003,stk:10,buffT:5,spd:20,str:100,drain:.5,give:[10,20],ext:.1,extCap:6},
+    {id:'muse',name:'Muse',passive:1,ch:.15,icd:.6,dmg:[1,2],cap:6,heal:0,   /* 0.12.867 (Kyle): a Blobby reaching Snappy! heals 1 + 1 per 5% paint left (heal = talent extra) */buff:.03,bper:.003,stk:10,buffT:7,spd:20,str:100,drain:.5,give:[10,20],ext:.1,extCap:8},
     {id:'still',name:'Still_Life',en:50,cd:16,r:50,stun:1.3,dice:[2,8],range:210},   // 0.12.630 module pick: paints a frame around a pack that freezes it
     {id:'wetcanvas',name:'Wet_Canvas',passive:1,slow:.15,slowT:2,drip:0}]};   // module pick: her paint flicks leave zombies sticky   // 0.12.619 (Kyle): her hits can fling off a droplet that becomes a little paint slime; it inches to her nearest paint summon and merges in: heals it a little and pumps it up (+15% damage and attack speed for 5s)
 
@@ -2411,7 +2414,7 @@ const PERSONA={
  teeg:{aggr:7,aware:6,pace:6,lane:5,self:4,range:4,plan:5,energy:6,size:7,exec:6,grudge:4,pack:7,flair:9,talk:9,listen:5,perc:6,tech:3,nerve:3,noise:8,cover:3},   // Tee_Grizzle: loud, confident, rides with his crew
  shoshi:{aggr:4,aware:9,pace:5,lane:5,self:2,range:3,plan:6,energy:5,size:5,exec:8,grudge:2,pack:3,flair:6,talk:8,listen:8,perc:8,tech:10,nerve:3,noise:3,cover:6},   // Shoshi: watches everybody, very techy, steady, chatty and funny   // starting values (Kyle's test numbers: middling with a few extremes, and very different between the two heroes)
  cultist:{aggr:4,aware:4,pace:4,lane:4,self:9,range:2,plan:5,energy:3,size:7,exec:6,grudge:8,pack:4,flair:8,talk:7,listen:3,perc:6,tech:3,nerve:3,noise:7,cover:3},   // Void_Cultist: hangs back, selfish, theatrical
- robot:{aggr:6,aware:6,pace:2,lane:3,self:3,range:5,plan:2,energy:4,size:7,exec:6,grudge:4,pack:6,flair:2,talk:4,listen:7,perc:6,tech:10,nerve:1,noise:10,cover:2},   // Warhound: a slow, loud war-walker that sticks with the team
+ robot:{aggr:8,aware:3,pace:4,lane:3,self:2,range:9,plan:2,energy:4,size:7,exec:6,grudge:4,pack:5,flair:2,talk:4,listen:7,perc:6,tech:10,nerve:1,noise:10,cover:2},   // Warhound: 0.12.955 (Kyle): he tanks: sliders moved toward the front zones (was Shooter/Slasher 5, Aggression 6)
  lumberjack:{aggr:7,aware:4,pace:6,lane:5,self:6,range:9,plan:5,energy:4,size:8,exec:4,grudge:8,pack:4,flair:6,talk:7,listen:1,perc:2,tech:2,nerve:4,noise:8,cover:1},   // Lumber_Jack: big, angry, goes for the big ones
  druid:{aggr:2,aware:9,pace:4,lane:3,self:0,range:2,plan:4,energy:4,size:5,exec:6,grudge:2,pack:6,flair:3,talk:6,listen:8,perc:7,tech:0,nerve:5,noise:1,cover:6},   // Druid: selfless healer
  archer:{aggr:2,aware:5,pace:3,lane:3,self:3,range:0,plan:2,energy:7,size:7,exec:9,grudge:4,pack:7,flair:2,talk:2,listen:7,perc:8,tech:1,nerve:2,noise:1,cover:7},painter:{aggr:3,aware:6,pace:6,lane:4,self:4,range:2,plan:6,energy:8,size:3,exec:5,grudge:2,pack:8,flair:9,talk:7,listen:6,perc:6,tech:4,nerve:3,noise:5,cover:5},gambler:{aggr:5,aware:6,pace:5,lane:5,self:6,range:2,plan:3,energy:9,size:4,exec:4,grudge:3,pack:6,flair:10,talk:9,listen:4,perc:5,tech:3,nerve:8,noise:7,cover:4},falconer:{aggr:4,aware:7,pace:4,lane:4,self:4,range:1,plan:6,energy:6,size:6,exec:8,grudge:4,pack:5,flair:4,talk:3,listen:6,perc:9,tech:3,nerve:3,noise:2,cover:7},   // Yumi_Archer: patient marksman
@@ -2562,7 +2565,7 @@ const Brain={
   // which lane to stand in
   pickLane(g,u,tgt,isHero){const bb=g.bb;const cur=u.laneI;
     /* 0.12.37 (Kyle): IF I'm a companion AND my partner is up AND I'm not badly hurt THEN circle him: lanes swing above, level with and below his */
-    {const O=Brain.orbitOf(g,u);if(O)return Math.max(0,Math.min(LANES.length-1,u.owner.laneI+O.dl));}const roam=trait(u,'lane'),A=trait(u,'aware'),lone=trait(u,'pack'),aggr=trait(u,'aggr'),commit=1-trait(u,'plan');
+    {const O=Brain.orbitOf(g,u);if(O)return Math.max(0,Math.min(LANES.length-1,(u.owner.laneI>=0?u.owner.laneI:2)+(O.dl||0)));}const roam=trait(u,'lane'),A=trait(u,'aware'),lone=trait(u,'pack'),aggr=trait(u,'aggr'),commit=1-trait(u,'plan');
     const melee=isHero?g.isMeleeHero(u):true;let best=cur,bs=-1e9;
     const reach=roam<.1?0:roam<.45?1:roam<.8?2:4;   // Stay In Your Lane 0 never leaves it; Switch It Up 10 can cross the whole field
     for(let l=Math.max(0,cur-reach);l<=Math.min(LANES.length-1,cur+reach);l++){let sc=0;
@@ -3466,7 +3469,7 @@ class Game{
   snapStats(q,h,SN){const S0=(h&&h.st6)||{},S={};for(const k of ['VIT','STR','DEX','FOC','INT','LCK','SPI','END'])S[k]=(SNAP_PCT[k]||1.25)*Math.max(0,S0[k]||0);const T3=k=>Math.floor(S[k]/3);   /* 0.12.874 (Kyle): 125% of the Painter's stats, read the way a melee hero's are */
     q.ss={S,flat:T3('STR'),pCritMulM:.03*T3('STR'),kbOut:1+.005*S.STR,pCrit:.01*T3('DEX'),spd:1+.005*S.DEX,arm:2+Math.floor(S.DEX/5)*(1+.01*T3('END')),focHit:.005*T3('FOC'),regen:.25*S.VIT,healIn:1+.0075*S.VIT};
     q.max=Math.max(1,Math.round(10*S.VIT+Math.max(0,SN.hp-10)));}   /* VIT: 10 life a point (Big_Snappy talents add on top), 0.25 life a second and +0.75% healing; STR: flat damage, crit damage, knockback; DEX: attack and move speed, crit chance, armor; FOC: hit chance; END: armor works harder */
-  paintSlimes(o,x,gy,n,h0){const MU=((o.base&&o.base.char&&o.base.char.abilities)||[]).find(a=>a.id==='muse')||{spd:20,heal:0,buff:.03,bper:.003,stk:10,buffT:5,dmg:[1,4],str:100,drain:.5,give:[10,20],ext:.1,extCap:6};const have=(this.pslimes||[]).filter(q=>q.owner===o&&!q.done).length;n=Math.min(Math.round(n),(MU.cap||6)+3-have);for(let i=0;i<n;i++)(this.pslimes=this.pslimes||[]).push({owner:o,M:MU,x,gy,h:h0||6,vh:70+this.rng()*50,vx:(this.rng()-.5)*120,ph:'fly',t:0,col:Math.floor(this.rng()*5),face:1});}
+  paintSlimes(o,x,gy,n,h0){const MU=((o.base&&o.base.char&&o.base.char.abilities)||[]).find(a=>a.id==='muse')||{spd:20,heal:0,buff:.03,bper:.003,stk:10,buffT:7,dmg:[1,4],str:100,drain:.5,give:[10,20],ext:.1,extCap:8};const have=(this.pslimes||[]).filter(q=>q.owner===o&&!q.done).length;n=Math.min(Math.round(n),(MU.cap||6)+3-have);for(let i=0;i<n;i++)(this.pslimes=this.pslimes||[]).push({owner:o,M:MU,x,gy,h:h0||6,vh:70+this.rng()*50,vx:(this.rng()-.5)*120,ph:'fly',t:0,col:Math.floor(this.rng()*5),face:1});}
   /* 0.12.818 (Kyle) COLD: a shared mechanic any ice/snow move can use. addCold(e,n,src) stacks Cold on a zombie:
      each stack slows it 8% (up to 40%); at 6 stacks (12 for Alphas and bosses) it FREEZES solid (2s, Alphas/bosses 1s),
      tinted a dark icy blue, then gets 2.5s of thaw before Cold can build again. Stacks melt off one at a time after 3s
@@ -3979,7 +3982,7 @@ if(amt>0&&from&&from.x!=null&&!from.key){const hx=this.heroX(h);if(this.walls&&t
     const tx=tg.boss?tg.x-tg.w*.5:(tg.key?this.heroX(tg):tg.x);if(h.key==='ryder'&&(tx-h.x)*(tx-p.x)<=0)p.x=h.x+(tx>=h.x?1:-1);p.dir=tx>=p.x?1:-1;const dist=Math.abs(tx-p.x);   /* 0.12.932 a long barrel still hits what's standing right in front of it */
     if(air){let fh=flyH;if(tg.vx!=null){const T=dist/Math.max(60,p.spd||160),lx=tg.vx*T*.85,ly=(tg.vy||0)*T*.6;p.dist=Math.max(14,Math.abs(tx+lx-p.x));fh=(p.gy-this.flyY(tg)-ly*UNIT_SCALE)/UNIT_SCALE;}   /* 0.12.206 (Kyle): shooters lead moving fliers a little, by how fast they're going */
       if(h.key){const P=shootOdds(SHOOT_BOX.fly,(h.acc||0)+(h._accBonus||0)),hbF=HITBOX[tg.type]||{w:16,h:16},hh=hbF.h/2;let r=this.rng()*P.reduce((a,v)=>a+v,0),i=0;for(;i<P.length-1;i++){if(r<P[i])break;r-=P[i];}
-        const box=SHOOT_BOX.fly[i][0];p.aimH=box==='over'?fh+hh+2+this.rng()*8:box==='under'?fh-hh-2-this.rng()*8:fh+(this.rng()-.5)*hh*1.2;if(box!=='body')p.airMiss=tg;}   /* 0.12.917: the cone tilts up at the flier; misses pass just over or under it */
+        const box=h._forceBox?'body':SHOOT_BOX.fly[i][0];/* 0.12.955: her brick never misses, bats included */p.aimH=box==='over'?fh+hh+2+this.rng()*8:box==='under'?fh-hh-2-this.rng()*8:fh+(this.rng()-.5)*hh*1.2;if(box!=='body')p.airMiss=tg;}   /* 0.12.917: the cone tilts up at the flier; misses pass just over or under it */
       else p.aimH=rollAirAim((h.acc||0)+(h._accBonus||0),this.rng,fh);p.tgy=p.gy+(p.tgyOff||0);}
     if(air){const rise=(p.aimH-(p.h0==null?p.h:p.h0))*UNIT_SCALE;if(rise>0&&(p.dist||dist)<rise*.9)p.dist=rise*.9;}   /* 0.12.394 (Kyle): shots into the air go up on a diagonal, never straight up first */
     else if(tg.boss){p.aimH=rollAimHeight((h.acc||0)+(h._accBonus||0),this.rng);p.tgy=tg.gy!=null?tg.gy:this.G;}
@@ -3990,6 +3993,17 @@ if(amt>0&&from&&from.x!=null&&!from.key){const hx=this.heroX(h);if(this.walls&&t
       if(h.key&&this.showCone){const H=hbOf(tg).h*((tg.E&&tg.E.scale)||1);(this.cones=this.cones||[]).push({x:p.x,y:p.gy-p.h*UNIT_SCALE,x1:tx,gy:tg.gy!=null?tg.gy:this.G,H:H*UNIT_SCALE,wide:h._wide,t0:this.t,hx:p.x+p.dir*Math.max(14,dist),hy:p.tgy-p.aimH*UNIT_SCALE});}}
     p.arc=ARC[p.kind]||0;p.h0=p.h;p.x0=p.x;p.dist=air&&p.dist?p.dist:Math.max(14,dist);p.gy0=p.gy;p.tx=null;p.foes=h.key?'enemies':'heroes';
     if(this.wind&&!air){const W=this.wind,k=WX_KIND[p.kind]==null?.6:WX_KIND[p.kind],back=this.wxScout==='wx_wind'&&h.key;p.spd=(p.spd||160)*(1+.18*W.str*(back?1:W.dir*p.dir)*k);if(p.tgy!=null&&!back)p.tgy+=W.lane*W.str*k*Math.min(1,dist/190)*3.2;}   /* 0.12.539 High Winds report: the heroes' shots ride the wind */}   /* 0.12.523 wind: with it faster, into it slower, and blown off line with distance */
+  /* 0.12.955 (Kyle): the companion's bricks and bottles are LOBBED again: real gravity, up and over and back down. A miss drops to the ground instead of flying off into space.
+     p.h is in body units (UNIT_SCALE px each). While it's in the air it keeps leading its target, unless the throw rolled a miss or the target died. */
+  lobIt(p,tg){const g=520,air=tg.fly&&!tg.boss,tx=tg.boss?tg.x-tg.w*.5:tg.x,d=Math.abs(tx-p.x);
+    const top=Math.max(p.h,p.aimH)+(air?10:16)+d*.12,roof=Math.max((p.gy-10)/UNIT_SCALE,p.aimH+4),ap=Math.min(top,roof);
+    p.lob={g,vz:Math.sqrt(2*g*Math.max(4,ap-p.h)),T:0,tg:p.airMiss?null:tg,air};p.lob.T=(p.lob.vz+Math.sqrt(2*g*Math.max(0,ap-p.aimH)))/g;
+    p.dir=tx>=p.x?1:-1;p.lob.off=p.aimH-(air?(p.gy-this.flyY(tg))/UNIT_SCALE:0);p.lob.vx=(tx-p.x)/p.lob.T;p.lob.vg=((p.tgy==null?p.gy:p.tgy)-p.gy)/p.lob.T;return p;}
+  lobStep(p,dt){const L=p.lob,left=L.T-p.t+dt,tg=L.tg;
+    if(tg&&!tg.dead&&left>.12){const tx=tg.boss?tg.x-tg.w*.5:tg.x;L.vx=(tx-p.x)/left;
+      if(L.air){const want=(p.gy-this.flyY(tg))/UNIT_SCALE;L.vz+=Math.max(-900*dt,Math.min(900*dt,(want-p.h)/left+.5*L.g*left-L.vz));}}
+    p.x+=L.vx*dt;p.h+=L.vz*dt-.5*L.g*dt*dt;L.vz-=L.g*dt;if(p.t<=L.T)p.gy+=L.vg*dt;p.rot=(p.rot||0)+dt*12*(p.dir||1);}
+  lobOK(h,e){return Math.abs(e.x-h.x)>=Math.max(14,.4*((h.gy||this.G)-8-this.flyY(e)));}   /* a bat right overhead would mean throwing straight up: she waits for it to swing out */
   text(x,y,s,c,big,sc){if(this.demo&&typeof s==='number'&&this.rng()<.6)return;this.texts.push({x,y,s:String(s),c,t:0,big:!!big,sc});}
   // ---------------------------------------------------------------- spells
   // ---------------------------------------------------------------- main step
@@ -4980,7 +4994,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
           if(e.plan&&(!e.target||!e.target.alive)){e.target=nearestIn(inLane)||nearestIn(al);e.thinkT=0;}
           if(!e.plan&&!e.E.backline&&(!e.target||!e.target.alive))e.target=nearestIn(inLane)||nearestIn(al);
           if(e.tauntT>0){e.tauntT-=dt;if(e.tauntBy&&e.tauntBy.alive){e.target=e.tauntBy;e.plan=null;}}   /* Trash_Talk: they only want JP */
-          else if(!e.plan&&!e.E.backline&&e.target.laneI!==e.laneI&&inLane.length&&Math.abs(e.gy-LANES[e.laneI])<1)e.target=nearestIn(inLane);
+          else if(!e.plan&&!e.E.backline&&e.target&&e.target.laneI!==e.laneI&&inLane.length&&Math.abs(e.gy-LANES[e.laneI])<1)e.target=nearestIn(inLane);
           e.think=(e.think==null?this.rng():e.think)-dt;
           if(!e.plan&&e.think<=0){e.think=1;   // once a second of walking: 10% chance to drift a lane (only while still 50px+ out)
             if(far&&this.rng()<.1&&e.target&&e.target.laneI!=null&&e.target.laneI!==e.laneI){const alt=[e.laneI+Math.sign(e.target.laneI-e.laneI)].filter(l=>l>=0&&l<LANES.length);   /* 0.12.299 (Kyle): drift only toward the target's lane */e.laneI=alt[Math.floor(this.rng()*alt.length)];const t2=nearestIn(al.filter(h=>h.laneI===e.laneI));if(t2)e.target=t2;}   // random drift
@@ -5107,9 +5121,9 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     // projectiles
     const _PS=LIST=>{for(const p of LIST){p.t+=dt;
       if(p.aimed){
-        const f0=p.xPrev==null;p.xPrev=p.x;p.hPrev=p.h;p.x+=(p.dir||1)*p.spd*dt;const u=Math.abs(p.x-p.x0)/p.dist,uH=u;const h0=p.h0==null?28:p.h0;   /* 0.12.917 (Kyle): once its line is picked it keeps flying straight, up, down or across the lanes */
-        p.gy=p.gy0+(p.tgy-p.gy0)*u;p.h=h0+(p.aimH-h0)*uH+(p.arc||0)*4*u*(1-u);p.y=p.gy-p.h*UNIT_SCALE;if(p.blaze&&p.blaze.caut)for(const q of this.heroes)if(q.alive&&q.bleedT>0&&Math.abs(this.heroX(q)-p.x)<8&&Math.abs((q.gy||this.G)-p.gy)<10){q.bleeds=null;q.bleedT=0;q.bleedDps=0;this.text(this.heroX(q),(q.gy||this.G)-40,'CAUTERIZED','#ff9a30');}   /* 0.12.707: blazing arrows cauterize allies they fly past */   /* lobbed things (kunai, darts) rise then drop onto the target. 0.12.38: this p.y update had been swallowed by a // comment, so shots were DRAWN at their launch height while they actually flew to their aim point */
-        if(p.h<=0||p.x>this.W+20||p.x<-20||p.t>4||p.y<-20||p.y>this.H+20){p.dead=true;if(p.h<=0&&p.gy>=LANES[0]-8){this.fx.push({k:'spark',x:p.x,y:p.gy,t:0,c:'#8a6a4a'});this.fx.push({k:'puff',x:p.x,y:p.gy-1,t:0,life:.35,s:.5,raw:1});}continue;}   /* a low miss kicks up dirt */
+        const f0=p.xPrev==null;p.xPrev=p.x;p.hPrev=p.h;if(p.lob)this.lobStep(p,dt);else p.x+=(p.dir||1)*p.spd*dt;const u=Math.abs(p.x-p.x0)/p.dist,uH=u;const h0=p.h0==null?28:p.h0;   /* 0.12.917 (Kyle): once its line is picked it keeps flying straight, up, down or across the lanes */
+        if(!p.lob){p.gy=p.gy0+(p.tgy-p.gy0)*u;p.h=h0+(p.aimH-h0)*uH+(p.arc||0)*4*u*(1-u);}p.y=p.gy-p.h*UNIT_SCALE;if(p.blaze&&p.blaze.caut)for(const q of this.heroes)if(q.alive&&q.bleedT>0&&Math.abs(this.heroX(q)-p.x)<8&&Math.abs((q.gy||this.G)-p.gy)<10){q.bleeds=null;q.bleedT=0;q.bleedDps=0;this.text(this.heroX(q),(q.gy||this.G)-40,'CAUTERIZED','#ff9a30');}   /* 0.12.707: blazing arrows cauterize allies they fly past */   /* lobbed things (kunai, darts) rise then drop onto the target. 0.12.38: this p.y update had been swallowed by a // comment, so shots were DRAWN at their launch height while they actually flew to their aim point */
+        if(p.h<=0||p.x>this.W+20||p.x<-20||p.t>4||(p.y<-20&&!p.lob)||p.y>this.H+20){p.dead=true;if(p.glass&&p.h<=0){this.fx.push({k:'glass',x:p.x,gy:p.gy,t:0,life:.9,raw:1});this.ev('glass',{n:0});}if(p.h<=0&&p.gy>=LANES[0]-8){this.fx.push({k:'spark',x:p.x,y:p.gy,t:0,c:'#8a6a4a'});this.fx.push({k:'puff',x:p.x,y:p.gy-1,t:0,life:.35,s:.5,raw:1});}continue;}   /* a low miss kicks up dirt */
         {const ob=(this.obst||[]).find(o=>this.obHitsShot(o,p));   /* 0.12.38: each obstacle stops shots by its own traced shape */
          if(ob){p.dead=true;this.fx.push({k:'spark',x:p.x,y:p.gy-p.h*UNIT_SCALE,t:0,c:'#b0a090'});if(!p.enemy&&ob.max)this.hitOb(ob,(p.dmg||3)*.6);
            if(/^car_/.test(ob.k)&&ob.alarmed==null&&!this.demo){ob.alarmed=this.rng()<.15;if(ob.alarmed)this.carAlarm(ob);}   /* 0.12.400 a shot into a wreck: 15% (was 25%) to set its alarm off (once per car) */
@@ -5810,16 +5824,16 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
       if((!pal&&this.enemies.some(e=>!e.dead))||(pal&&pal.hp<pal.max*.93)){h.calling={t:0,T:PB.cast};return;}}
     // ---- Brick Throw (the companion): never misses, always hurts, usually stuns
     const BB=(C.abilities||[]).find(a=>a.id==='brick');if(BB){if(h.brT==null)h.brT=(BB?BB.cd:0)*.3;if(h.brT>0)h.brT-=dt;
-      const batT=this.enemies.filter(e=>!e.dead&&e.type==='bat'&&e.x>0&&e.x<this.W&&Math.abs(e.x-h.x)<=BB.range).sort((p,q)=>Math.abs(p.x-h.x)-Math.abs(q.x-h.x))[0];   /* 0.12.905 (Kyle): she can throw her brick up at a bat */
+      const batT=this.enemies.filter(e=>!e.dead&&e.type==='bat'&&e.x>0&&e.x<this.W&&Math.abs(e.x-h.x)<=BB.range&&this.lobOK(h,e)).sort((p,q)=>Math.abs(p.x-h.x)-Math.abs(q.x-h.x))[0];   /* 0.12.905 (Kyle): she can throw her brick up at a bat */
       const bTg=batT&&(!tgt||mt||Math.abs(batT.x-h.x)<80)?batT:(!mt?tgt:null);
       if(h.brT<=0&&bTg&&Math.abs(bTg.x-h.x)<=BB.range&&(h.en||0)>=BB.en*(1+.3*trait(h,'energy')-.15)&&spendEnergy(h,BB.en,BB)){h.brT=BB.cd*(1-(h.cdr||0));h.animM=.45;
         const dmg=(this.rollDice(C.ranged.dice)+(C.ranged.flat||0)+(h.flatRanged||0))*(C.ranged.dmgMul||1)*BB.dmgMul*(h.atk/h.base.atk)*h.rangedDmg;
-        h._forceBox='bot';const p=this.shoot(h,bTg,'brick',dmg,{});p.sure=1;p.stunCh=BB.stunCh;p.stunT=BB.stunT;p.spd=136;this.aim(p,h,bTg);h._forceBox=null;return;}}
+        h._forceBox='bot';const p=this.shoot(h,bTg,'brick',dmg,{});p.sure=1;p.stunCh=BB.stunCh;p.stunT=BB.stunT;p.spd=136;this.aim(p,h,bTg);this.lobIt(p,bTg);h._forceBox=null;return;}}
     // ---- 0.12.68 Bottle_Distraction (the companion): IF a pack of 3+ is bunched up THEN lob a bottle 150-167 world px out, just BEHIND them,
     //   so they turn around and walk away from us to check the noise
     {const BO=(C.abilities||[]).find(a=>a.id==='bottle');if(BO){if(h.boT==null)h.boT=(BO?BO.cd:0)*.4;if(h.boT>0)h.boT-=dt;
-      if(h.boT<=0&&(h.en||0)>=BO.en){const bat=this.enemies.find(e=>!e.dead&&e.type==='bat'&&e.x>0&&e.x<this.W&&Math.abs(e.x-h.x)<=140);   /* 0.12.905 (Kyle): a bottle thrown up at a bat does a little damage (1d4) */
-        if(bat&&spendEnergy(h,BO.en,BO)){h.boT=BO.cd*(1-(h.cdr||0));h.animM=.45;const p=this.shoot(h,bat,'brick',this.rollDice([1,4]),{});p.sure=1;p.glass=1;p.spd=136;this.aim(p,h,bat);return;}}
+      if(h.boT<=0&&(h.en||0)>=BO.en){const bat=this.enemies.find(e=>!e.dead&&e.type==='bat'&&e.x>0&&e.x<this.W&&Math.abs(e.x-h.x)<=140&&this.lobOK(h,e));   /* 0.12.905 (Kyle): a bottle thrown up at a bat does a little damage (1d4) */
+        if(bat&&spendEnergy(h,BO.en,BO)){h.boT=BO.cd*(1-(h.cdr||0));h.animM=.45;const p=this.shoot(h,bat,'brick',this.rollDice([1,4]),{});p.sure=1;p.glass=1;p.spd=136;this.aim(p,h,bat);this.lobIt(p,bat);return;}}
       if(h.boT<=0&&(h.en||0)>=BO.en){const hx=this.heroX(h),live=this.enemies.filter(e=>!e.dead&&!e.boss&&!e.fly&&e.x>hx&&e.x<this.W&&!(e.distractT>0));let best=null,bn=0;
         /* 0.12.230 (Kyle: the pull is half as wide now) she aims so the noise lands just behind the back of a tight knot: it only reaches zombies
            within 72px of the bottle, so she looks for the spot (just behind any zombie) that catches the most of them, same lane band (+-14) */
@@ -6373,7 +6387,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
         const v=A.spd*(T.fire?.75:1)*bm*cm*dt,dx=tx-T.x,dz=tgy-T.gy;if(Math.abs(T.x-hx)>A.leash){T.x+=Math.sign(hx-T.x)*Math.min(Math.abs(T.x-hx)-A.leash,A.spd*3*dt);}   // yanked back
         T.moving=Math.abs(dx)>1.5;if(T.moving)T.x+=Math.sign(dx)*Math.min(Math.abs(dx),v);if(Math.abs(dz)>.5)T.gy+=Math.sign(dz)*Math.min(Math.abs(dz),10*dt);if(T.moving)T.walkT+=dt;
         if(F)T.face=F.x>=T.x?1:-1;else if(T.moving)T.face=dx>0?1:-1;
-        {let hurt=0,nb=0;for(const e of this.enemies){if(nb>=2)break;if(e.dead||e.fly||e.mcPup||e.stun>0||Math.abs(e.x-T.x)>13||Math.abs((e.gy!=null?e.gy:this.G)-T.gy)>8)continue;nb++;hurt+=mitigate({armorPts:T.arm||0},(e.dmg||4)*(e.bossForm?.5:.2)*dt);}   /* 0.12.916: zombies on top of a thrall wear it down */
+        {let hurt=0,nb=0;for(const e of this.enemies){if(nb>=2)break;if(e.dead||e.fly||e.mcPup||e.stun>0||Math.abs(e.x-T.x)>13||Math.abs((e.gy!=null?e.gy:this.G)-T.gy)>8)continue;nb++;hurt+=mitigate({armorPts:T.arm||0},(e.dmg||4)*(e.bossForm?.5:.2)*WEAR.t)*dt;}   /* 0.12.916: zombies on top of a thrall wear it down */
           if(hurt>0){T.hp-=hurt;T.hitF=.1;if(T.hp<=0){T.t=T.dur;T.fell=1;continue;}}if(T.hitF>0)T.hitF-=dt;}
         if(T.fire&&F){T.axT-=dt;const d=Math.abs(F.x-T.x);if(T.axT<=0&&d>30&&d<150){T.axT=6;const tg=F;T.animT=.5;const x0=T.x,y0=T.gy-12;this.pfx({s:'proj',p:'axe',x:x0,y:y0,x0,y0,x1:F.x,y1:(F.gy!=null?F.gy:this.G)-8,arc:26,life:.45+d/220,c:'#d8dce8'});setTimeoutSafe(this,.45+d/220,()=>{if(!tg.dead)this.hitEnemy(tg,this.rollDice([2,6])*.75*T.dmgMul,h,{sure:1,summon:1,thrall:1});});}}   /* Ancient_Binding: he still throws his axe */
         T.atkT+=dt*bm*(1+this.sumM(T.owner).spd);if(F&&Math.abs(F.x-T.x)<=A.reach&&Math.abs((F.gy!=null?F.gy:this.G)-T.gy)<=8&&T.atkT>=A.every){T.atkT=0;T.animT=.3;
@@ -6907,7 +6921,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
     for(const h of this.heroes)if(h.key==='shoshi'){const on=h.alive&&h.pingT>0;if(h.pingT>0)h.pingT-=dt;if(on&&!h.pingOn){const RM_=(h.base.char.abilities||[]).find(a=>a.id==='online');h.pingOn=RM_?RM_.move:.4;h.mvMul+=h.pingOn;}else if(!on&&h.pingOn){h.mvMul-=h.pingOn;h.pingOn=0;}}   /* Circle_Ping speed */
     for(const h of this.heroes)if(h.cap&&h.cap.adren){const on=h.alive&&h.hp/h.max<.4;if(on&&!h.adrOn){h.adrOn=1;h.meleeSpd+=.25;h.rangedSpd+=.25;h.mvMul+=.15;}else if(!on&&h.adrOn){h.adrOn=0;h.meleeSpd-=.25;h.rangedSpd-=.25;h.mvMul-=.15;}}   /* Adrenaline talent */   /* Radio Shack ALERT wears off */
     const JOB=/^(revive|disarm|portal|search|defuse|herb|sneak)$/;
-    for(const u of this.heroes.concat(this.pets||[])){if(!isFinite(u.gy))u.gy=LANES[u.laneI!=null&&LANES[u.laneI]?u.laneI:2];if(!isFinite(u.x))u.x=60;}   /* bad numbers never stick: a unit with no lane height or position gets put back on a lane */
+    for(const u of this.heroes.concat(this.pets||[])){if(u.laneI!==u.laneI)u.laneI=2;if(!isFinite(u.gy))u.gy=LANES[u.laneI!=null&&LANES[u.laneI]?u.laneI:2];if(!isFinite(u.x))u.x=60;}   /* bad numbers never stick: a unit with no lane height or position gets put back on a lane */
     for(const h of this.alive()){if(h.pet)continue;const P=h.plan;const tgt=P&&(P.reviveD||(P.goTo&&(P.goTo.ob||P.goTo.mine))||P.goTo);
       if(!P||!JOB.test(P.intent||'')||!tgt||h.cast||h.rush){h._wd=null;continue;}
       const prog=(tgt.revT||0)+(h.search&&h.search.t||0)+(tgt.disT||0),dist=Math.abs((tgt.x!=null?tgt.x:h.x)-h.x);
@@ -6973,7 +6987,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
         if(dn&&helpers.length){const hp=helpers.sort((p,r)=>Math.abs(this.heroX(p)-dn.x)-Math.abs(this.heroX(r)-dn.x))[0];const px=this.heroX(hp),side=dn.x>px?1:-1;
           if(Math.abs(px-dn.x)>18){q.vlCd=12;const tx=px+side*8;q.vine={a:dn,t:0,cast:.3,dur:.5+Math.abs(tx-dn.x)/170,x0:dn.x,gy0:dn.gy!=null?dn.gy:this.G,tx,tgy:hp.gy||this.G};dn.dragged=1;q.face=dn.x>q.x?1:-1;q.anim='atk';q.animT=0;q.hitDone=1;
             this.text(q.x,q.gy-34,'VINE LASH!','#4ad86a');this.ev('whoosh',{});continue;}}}
-      let hurt=0,nb=0;for(const e of live)if(nb<3&&Math.abs(e.x-q.x)<15&&Math.abs((e.gy!=null?e.gy:this.G)-q.gy)<10){hurt+=mitigate({armorPts:(q.ss&&q.ss.arm)||0},(e.dmg||3)*.5*dt*((q.SC&&q.SC.dr)||1));   /* 0.12.652 (Kyle): Snappy! wears down faster (was .3) */nb++;}
+      let hurt=0,nb=0;for(const e of live)if(nb<3&&Math.abs(e.x-q.x)<15&&Math.abs((e.gy!=null?e.gy:this.G)-q.gy)<10){hurt+=mitigate({armorPts:(q.ss&&q.ss.arm)||0},(e.dmg||3)*.5*WEAR.s*((q.SC&&q.SC.dr)||1))*dt;   /* 0.12.652 (Kyle): Snappy! wears down faster (was .3) */nb++;}
       if(hurt>0){q.hp-=hurt;if(q.anim!=='atk'&&this.rng()<dt*1.5){q.anim='hurt';q.animT=0;}}
       if(q.anim==='hurt'&&q.animT>.4){q.anim='idle';q.animT=0;}
       const T=q.tgt;q.atkT-=dt;
@@ -6993,7 +7007,7 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
         if(L.air!=null)for(const e of this.airNear(L.x1,L.air,PA.r,L.airE)){this.hitEnemy(e,this.rollDice(PA.dice)*am*(e===L.airE?1.3:1),o,{magic:1,blast:1,bx:L.x1});if(!e.dead){e.slow=Math.max(e.slow||0,PA.slow);e.slowT=Math.max(e.slowT||0,2);}}
         for(const e of L.air!=null?[]:this.enemies){if(e.dead||e.fly)continue;const dd=Math.hypot(e.x-L.x1,((e.gy!=null?e.gy:this.G)-L.gy1)*2);if(dd>PA.r)continue;this.hitEnemy(e,this.rollDice(PA.dice)*am*(dd<PA.r*.4?1.3:1),o,{magic:1,kb:8,blast:1,bx:L.x1});if(!e.dead){e.slow=Math.max(e.slow||0,PA.slow);e.slowT=Math.max(e.slowT||0,2);}}
         for(const c of ['#ff4a6a','#ffd23a','#4ad86a','#4aa8ff','#c04aff'])this.pfx({s:'bloom',x:L.x1+(this.rng()-.5)*30,y:L.air!=null?L.air:L.gy1,r:16+this.rng()*10,life:.8,c});this.shake=Math.max(this.shake||0,.25);this.ev('boom',{small:1});
-        const MU=((o.base&&o.base.char&&o.base.char.abilities)||[]).find(x=>x.id==='muse')||{spd:20,heal:0,buff:.03,bper:.003,stk:10,buffT:5,dmg:[1,4],str:100,drain:.5,give:[10,20],ext:.1,extCap:6};
+        const MU=((o.base&&o.base.char&&o.base.char.abilities)||[]).find(x=>x.id==='muse')||{spd:20,heal:0,buff:.03,bper:.003,stk:10,buffT:7,dmg:[1,4],str:100,drain:.5,give:[10,20],ext:.1,extCap:8};
         for(let i=0;i<Math.round(PA.drops||4);i++)(this.pslimes=this.pslimes||[]).push({owner:o,M:MU,x:L.x1,gy:L.gy1,h:L.air!=null?Math.max(6,L.gy1-L.air):6,vh:70+this.rng()*50,vx:(this.rng()-.5)*120,ph:'fly',t:0,col:Math.floor(this.rng()*5),face:1});}
       this.plobs=this.plobs.filter(L=>!L.done);}
     if(!this.pslimes||!this.pslimes.length)return;
@@ -7018,11 +7032,11 @@ const w=this.rng()<.5;if(w)this.stageWater=(this.stageWater||0)+1;else this.stag
       const tg=cand.sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];const dx=tg.x-p.x,dz=tg.gy-p.gy;p.face=dx>=0?1:-1;
       {const PC=['#ff4a6a','#ffd23a','#4ad86a','#4aa8ff','#c04aff'][p.col];p.gave=p.gave||[];   /* 0.12.862 (Kyle): passing a Living_Portrait gives it 10-20% of the slime's paint; every 10% is +1s for the portrait */
         for(const c of this.clones||[]){if(!c.paint||c.painter!==o||c.done||c.t<.6||p.gave.includes(c)||Math.abs(c.x-p.x)>9||Math.abs(c.gy-p.gy)>6)continue;p.gave.push(c);
-          const G=M.give||[10,20],g=Math.min(p.pw,Math.round(G[0]+this.rng()*(G[1]-G[0])));if(g<=0)continue;p.pw-=g;const add=Math.min(g*(M.ext||.1),Math.max(0,(M.extCap||6)-(c.ext||0)));
+          const G=M.give||[10,20],g=Math.min(p.pw,Math.round(G[0]+this.rng()*(G[1]-G[0])));if(g<=0)continue;p.pw-=g;const add=Math.min(g*(M.ext||.1),Math.max(0,(M.extCap||8)-(c.ext||0)));
           if(add>0){c.life+=add;c.ext=(c.ext||0)+add;}c.flashT=.3;this.pfx({s:'bloom',x:c.x,y:c.gy,r:7,life:.35,c:PC});this.text(c.x,c.gy-30,add>0?'+'+(Math.round(add*10)/10)+'s':'+PAINT','#ffd23a');}
       if(Math.abs(dx)<7&&Math.abs(dz)<5){p.ph='merge';p.t=0;const q=tg.q,f=Math.max(0,p.pw)/100;   /* merge into Snappy!: heal and pump him by the paint left */
         const pw5=Math.floor(Math.max(0,p.pw)/5),hl=Math.round((1+pw5+(M.heal||0))*((q.ss&&q.ss.healIn)||1));q.hp=Math.min(q.max,q.hp+hl);   /* 0.12.867 (Kyle): +1, and +1 more per 5% paint left */
-        const v=(M.buff||.03)+(M.bper||.003)*pw5;q.pst=(q.pst||[]).concat([v]).slice(-(M.stk||10));q.buffT=M.buffT||5;q.buff=q.pst.reduce((a,b)=>a+b,0);q.flashT=.3;   /* each Blobby adds a stack (10 at most) and refreshes the 5s; stacks raise attack speed, size and reach */
+        const v=(M.buff||.03)+(M.bper||.003)*pw5;q.pst=(q.pst||[]).concat([v]).slice(-(M.stk||10));q.buffT=M.buffT||7;q.buff=q.pst.reduce((a,b)=>a+b,0);q.flashT=.3;   /* each Blobby adds a stack (10 at most) and refreshes the 5s; stacks raise attack speed, size and reach */
         this.pfx({s:'bloom',x:q.x,y:q.gy,r:9,life:.45,c:PC});this.text(q.x,q.gy-30,'+'+hl+' PAINT x'+q.pst.length,'#ffd23a');continue;}}
       {const blk=this.enemies.find(z=>!z.dead&&!z.fly&&Math.sign(z.x-p.x)===Math.sign(dx)&&Math.abs(z.x-p.x)<26&&Math.abs(z.x-p.x)<Math.abs(dx)&&Math.abs((z.gy!=null?z.gy:this.G)-p.gy)<6);
         if(blk&&this.t>=(p.thruCd||0)){p.st='charge';p.t2=0;p.dtg=blk;p.thru=1;p.thruCd=this.t+1.2;continue;}}   /* a zombie in the way: lunge through it, toward the summon */
@@ -8499,11 +8513,11 @@ Object.assign(ABIL_DESC,{netbolt:'Net_Bolt · 45 energy · 14s. A weighted net b
 talon:'Talon_the_Falcon · Passive. Talon hovers right over the Falconer: while he\'s up there the Falconer gets +8 accuracy. Each basic attack has a 10% chance to send Talon out on a swoop strike: he dives his target again and again (each swoop rolls 35-50% of the Falconer\'s Dexterity) for 3s, counted from the first hit. Every swoop marks the zombie (12% more damage for 4s) and makes it bleed. Another lucky shot during a strike adds 1s (up to 5s). No accuracy bonus while he\'s out. A lucky strike doesn\'t use Talon_Dive\'s cooldown. Talon is too quick to be hurt.',
   dive:'Talon_Dive · 50 energy · 14s. Sends Talon on his swoop strike right now, without waiting for a lucky shot: 3s of swoops from the first hit, each rolling 35-50% of his Dexterity with a 0.5s stun. Use it during a strike to add 1s (up to 5s). Its 14s cooldown starts when the strike ends.',
   pbolt:'Piercing_Bolt · 50 energy · 14s. A heavy crossbow bolt down his lane (up to 260px): 3d3 damage to up to 3 zombies in its path, knocking them back.',
-  paintally:'Living_Portrait · 50 energy · 12s. She paints a rainbow copy of a teammate that fights beside them for 9s. It hits like a weaker copy of them, slows what it hits, and its damage counts as hers. Ranged teammates\' portraits shoot.',
+  paintally:'Living_Portrait · 50 energy · 12s. She paints a rainbow copy of a teammate that fights beside them for 10s. It hits like a weaker copy of them, slows what it hits, and its damage counts as hers. Ranged teammates\' portraits shoot.',
   snappy:'Sketch_Snappy! · 50 energy · 25s. She paints Snappy!, a three-headed snapping plant, out of a paint swirl. It stays on the front line by the team\'s tank until it dies, and bites anything in reach every 1.25s for 2d6+2 damage that slows it 40%. He starts with 25 life and 2 armor of his own, plus a share of each of her stats (80% of her Vitality, 350% of her Strength, 300% of her Dexterity, 200% of her Endurance, 150% of her Focus) and everything they would give a melee hero (Vitality: 10 life a point, regen and healing; Strength: damage, crit damage, knockback; Dexterity: speed, crit chance, armor; Focus: hit chance; Endurance: tougher armor). Casting it again while Snappy! is hurt touches it up for 40% of its health instead. Vine_Lash: every 12s, if a friend is down and nobody is by him, Snappy! whips a vine round him and drags him back next to the nearest hero so he can be helped up.',
   splash:'Color_Splash · 45 energy · 8s. A sweeping brush stroke sends a wave of paint out in front of her: 2d6 magic damage to everything it hits, slowing them 25% for 2s.',
   partillery:'Paint_Artillery · 55 energy · 18s. She lobs a big block of paint high into the air at a pack up to 230px away. It splats over a wide area for 2d4 magic damage and a 20% slow, and 4 droplets fly off and turn into Paint Blobbies (like Muse).',
-  muse:'Muse · Passive. Her hits have a 15% chance to drip a paint droplet off her brush, just in front of her, that becomes a little Paint Blobby (6 at most). Blobbies start with paint equal to 200% of her Wisdom plus 200% of her Focus, with a chance from her Luck to come out 20% stronger, and lose 1% for every half second they move. They always head for Snappy!, lunging through zombies on the way. Passing a Living_Portrait, a Blobby gives it 10-20% of its paint, and every 10% keeps the portrait out 1s longer (6s at most). Reaching Snappy!, it merges in: it heals him 1 HP, +1 more for every 5% paint it has left, and adds a stack (10 at most) that raises his attack speed, size and reach by 3%, +0.3% more per 5% paint left. Each new Blobby refreshes the stacks for 5s. With no Snappy! out, Blobbies wiggle and dash-attack zombies for tiny damage.'});
+  muse:'Muse · Passive. Her hits have a 15% chance to drip a paint droplet off her brush, just in front of her, that becomes a little Paint Blobby (6 at most). Blobbies start with paint equal to 200% of her Wisdom plus 200% of her Focus, with a chance from her Luck to come out 20% stronger, and lose 1% for every half second they move. They always head for Snappy!, lunging through zombies on the way. Passing a Living_Portrait, a Blobby gives it 10-20% of its paint, and every 10% keeps the portrait out 1s longer (8s at most). Reaching Snappy!, it merges in: it heals him 1 HP, +1 more for every 5% paint it has left, and adds a stack (10 at most) that raises his attack speed, size and reach by 3%, +0.3% more per 5% paint left. Each new Blobby refreshes the stacks for 7s. With no Snappy! out, Blobbies wiggle and dash-attack zombies for tiny damage.'});
 Object.assign(ABIL_DESC,{flask:'Volatile_Flask · 50 energy · 45s. She lobs a big unstable flask at the thickest pack: 1.4x her damage to everything in the splash, plus a random brew: fire (burns), acid (eats at them over 5s), frost (50% slower for 3s) or thunder (stunned 1s).',
   panacea:'Panacea_Mist · 50 energy · 23s. A cloud of healing mist: everyone close around her heals 12% of their max HP and is cleared of bleeds, poison and slows. (Machines like the Warhound get nothing.)',
   brew:'Rapid_Brew · 45 energy · 34.5s. She brews on the run when 3+ zombies are close: her Volatile_Flask is ready again at once, she throws 25% faster for 8s, and every potion she has equipped is ready again and 30% stronger for 8s.',
