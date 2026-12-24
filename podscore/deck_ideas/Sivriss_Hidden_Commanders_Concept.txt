@@ -31,3 +31,4 @@ Next: Kyle has questions about other cards.
 
 UPDATE: Kyle cut Moonstone and said cards on the first list CAN be cut, except the 6 commanders.
 The big pile (174 cards) is sorted, with a first draft, in Sivriss_Pile_Sorted.txt. Kyle hasn't approved it yet.
+RULE: Kyle doesn't do infinite combos. Pick cards by real interactions in the card text, never by popularity or tag scores.
