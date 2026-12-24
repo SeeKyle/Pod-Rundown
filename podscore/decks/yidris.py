@@ -32,6 +32,7 @@ DECK = [
  'Flaming Tyrannosaurus',
  'Flooded Grove',
  'Franklin Richards, Ascendant',
+ 'Gate Colossus',
  'Gatebreaker Ram',
  'Gatecreeper Vine',
  'Gateway Plaza',
@@ -72,7 +73,6 @@ DECK = [
  'Sea Gate',
  'Shadowblood Ridge',
  'Simic Guildgate',
- 'Sloppity Bilepiper',
  'Sol Ring',
  'Somberwald Sage',
  'Spider Manifestation',
@@ -158,4 +158,6 @@ _ALL['Glaive of the Guildpact'] = T('+1/+0 for each Gate, vigilance, menace', pu
 # 0.12.948 (Kyle): World at War and Own the Day in. 0.12.949: he keeps Jhoira of the Ghitu; Wild Evocation and Flamekin Herald are the cuts.
 _ALL['Own the Day'] = T('untaps attackers for another combat; about 4 mana, since this deck usually attacks one or two players', finish('Extra Combat', 12, 4))
 _ALL['World at War'] = T('another combat now, and rebound for a free one next turn when cast from hand', finish('Extra Combat', 12, 5), rebound(finish('Extra Combat', 12, 5)))
+# 0.12.954 (Kyle): Gate Colossus in, Sloppity Bilepiper out. Affinity for Gates: about three out by the time it's cast, so about 5 mana (same count as the Glaive).
+_ALL['Gate Colossus'] = T("8/8 for about 5 (1 less per Gate); power 2 or less can't block it; a Gate entering puts it back on top of the library", tall(8, 5), evasive(8, 'shadow'), survive(5, comeback=1))
 TAGS = {n: _ALL[n] for n in DECK}

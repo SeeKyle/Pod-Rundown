@@ -11631,7 +11631,7 @@
 "blend": 0.85
 },
 "Aurora Phoenix": {
-"value": 4.03,
+"value": 3.92,
 "our_rank": 2,
 "of": 63,
 "inclusion": 0.61,
@@ -11639,20 +11639,20 @@
 "blend": 0.71
 },
 "Bloodbraid Challenger": {
-"value": 2.46,
-"our_rank": 10,
+"value": 2.45,
+"our_rank": 8,
 "of": 63,
 "inclusion": 0.99,
 "read": "good",
-"blend": 0.72
+"blend": 0.73
 },
 "Bloodbraid Elf": {
 "value": 1.38,
-"our_rank": 40,
+"our_rank": 41,
 "of": 63,
 "inclusion": 1.43,
 "read": "good",
-"blend": 0.59
+"blend": 0.58
 },
 "Casualties of War": {
 "value": 0.8,
@@ -11680,11 +11680,11 @@
 },
 "Contest of Claws": {
 "value": 1.42,
-"our_rank": 38,
+"our_rank": 39,
 "of": 63,
 "inclusion": 0.67,
 "read": "good",
-"blend": 0.53
+"blend": 0.52
 },
 "Cosmic Crucible": {
 "value": 3.24,
@@ -11696,15 +11696,15 @@
 },
 "Cultivate": {
 "value": 1.65,
-"our_rank": 25,
+"our_rank": 26,
 "of": 63,
 "inclusion": 41.38,
 "read": "good",
-"blend": 0.78
+"blend": 0.77
 },
 "Dimir Signet": {
 "value": 1.25,
-"our_rank": 46,
+"our_rank": 47,
 "of": 63,
 "inclusion": 22.51,
 "read": "good",
@@ -11720,39 +11720,39 @@
 },
 "Embrace the Paradox": {
 "value": 1.34,
-"our_rank": 41,
+"our_rank": 42,
 "of": 63,
 "inclusion": 1.63,
 "read": "good",
-"blend": 0.6
+"blend": 0.59
 },
 "Emergent Ultimatum": {
 "value": 2.48,
-"our_rank": 9,
+"our_rank": 7,
 "of": 63,
 "inclusion": 1.8,
 "read": "good",
-"blend": 0.77
+"blend": 0.78
 },
 "Etali's Favor": {
-"value": 1.53,
-"our_rank": 31,
+"value": 1.52,
+"our_rank": 32,
 "of": 63,
 "inclusion": 0.4,
 "read": "good",
 "blend": 0.52
 },
 "Explore the Underdark": {
-"value": 1.75,
-"our_rank": 23,
+"value": 1.76,
+"our_rank": 24,
 "of": 63,
 "inclusion": 0.57,
 "read": "good",
-"blend": 0.6
+"blend": 0.59
 },
 "Fellwar Stone": {
 "value": 1.5,
-"our_rank": 33,
+"our_rank": 34,
 "of": 63,
 "inclusion": 20.43,
 "read": "good",
@@ -11760,23 +11760,23 @@
 },
 "Fight Rigging": {
 "value": 1.15,
-"our_rank": 49,
+"our_rank": 50,
 "of": 63,
 "inclusion": 0.91,
 "read": "good",
-"blend": 0.51
+"blend": 0.5
 },
 "Jhoira of the Ghitu": {
 "value": 1.02,
-"our_rank": 54,
+"our_rank": 55,
 "of": 63,
 "inclusion": 0.74,
 "read": "good",
-"blend": 0.46
+"blend": 0.45
 },
 "Flaming Tyrannosaurus": {
-"value": 2.36,
-"our_rank": 12,
+"value": 2.3,
+"our_rank": 13,
 "of": 63,
 "inclusion": 1.02,
 "read": "good",
@@ -11792,7 +11792,7 @@
 },
 "Gatebreaker Ram": {
 "value": 1.31,
-"our_rank": 43,
+"our_rank": 44,
 "of": 63,
 "inclusion": 0.17,
 "read": "good",
@@ -11808,7 +11808,7 @@
 },
 "Geological Appraiser": {
 "value": 1.28,
-"our_rank": 45,
+"our_rank": 46,
 "of": 63,
 "inclusion": 0.13,
 "read": "good",
@@ -11816,7 +11816,7 @@
 },
 "Gilanra, Caller of Wirewood": {
 "value": 1.5,
-"our_rank": 34,
+"our_rank": 35,
 "of": 63,
 "inclusion": 0.25,
 "read": "good",
@@ -11832,19 +11832,19 @@
 },
 "Guild Summit": {
 "value": 1.53,
-"our_rank": 30,
+"our_rank": 31,
 "of": 63,
 "inclusion": 0.32,
 "read": "good",
-"blend": 0.52
+"blend": 0.51
 },
 "Heralds of Tzeentch": {
-"value": 1.78,
-"our_rank": 22,
+"value": 1.77,
+"our_rank": 23,
 "of": 63,
 "inclusion": 0.28,
 "read": "good",
-"blend": 0.55
+"blend": 0.54
 },
 "Hit the Mother Lode": {
 "value": 2.0,
@@ -11852,15 +11852,15 @@
 "of": 63,
 "inclusion": 1.8,
 "read": "good",
-"blend": 0.72
+"blend": 0.71
 },
 "Into the Time Vortex": {
-"value": 1.62,
-"our_rank": 27,
+"value": 1.61,
+"our_rank": 28,
 "of": 63,
 "inclusion": 0.59,
 "read": "good",
-"blend": 0.58
+"blend": 0.57
 },
 "Own the Day": {
 "value": 0.62,
@@ -11872,7 +11872,7 @@
 },
 "Lightning Greaves": {
 "value": 1.7,
-"our_rank": 24,
+"our_rank": 25,
 "of": 63,
 "inclusion": 24.57,
 "read": "good",
@@ -11880,7 +11880,7 @@
 },
 "Llanowar Loamspeaker": {
 "value": 1.39,
-"our_rank": 39,
+"our_rank": 40,
 "of": 63,
 "inclusion": 0.88,
 "read": "good",
@@ -11896,22 +11896,22 @@
 },
 "Marvo, Deep Operative": {
 "value": 1.32,
-"our_rank": 42,
+"our_rank": 43,
 "of": 63,
 "inclusion": 0.46,
 "read": "good",
 "blend": 0.48
 },
 "Nalfeshnee": {
-"value": 2.48,
-"our_rank": 8,
+"value": 2.42,
+"our_rank": 11,
 "of": 63,
 "inclusion": 1.17,
 "read": "good",
-"blend": 0.74
+"blend": 0.73
 },
 "Navigation Orb": {
-"value": 0.93,
+"value": 0.94,
 "our_rank": 56,
 "of": 63,
 "inclusion": 0.35,
@@ -11920,15 +11920,15 @@
 },
 "Paradise Druid": {
 "value": 1.5,
-"our_rank": 35,
+"our_rank": 36,
 "of": 63,
 "inclusion": 1.68,
 "read": "good",
-"blend": 0.63
+"blend": 0.62
 },
 "Pick Your Poison": {
 "value": 0.75,
-"our_rank": 62,
+"our_rank": 61,
 "of": 63,
 "inclusion": 1.12,
 "read": "good",
@@ -11944,7 +11944,7 @@
 },
 "Replicating Ring": {
 "value": 1.65,
-"our_rank": 26,
+"our_rank": 27,
 "of": 63,
 "inclusion": 0.97,
 "read": "good",
@@ -11952,27 +11952,27 @@
 },
 "Riku of Two Reflections": {
 "value": 1.55,
-"our_rank": 29,
+"our_rank": 30,
 "of": 63,
 "inclusion": 0.3,
 "read": "good",
 "blend": 0.51
 },
 "Sage of the Maze": {
-"value": 2.78,
+"value": 2.79,
 "our_rank": 6,
 "of": 63,
 "inclusion": 0.57,
 "read": "good",
 "blend": 0.69
 },
-"Sloppity Bilepiper": {
-"value": 1.0,
-"our_rank": 55,
+"Gate Colossus": {
+"value": 1.86,
+"our_rank": 21,
 "of": 63,
-"inclusion": 0.1,
+"inclusion": 0.11,
 "read": "good",
-"blend": 0.33
+"blend": 0.52
 },
 "Sol Ring": {
 "value": 2.0,
@@ -11992,71 +11992,71 @@
 },
 "Spider Manifestation": {
 "value": 1.45,
-"our_rank": 36,
+"our_rank": 37,
 "of": 63,
 "inclusion": 2.89,
 "read": "good",
-"blend": 0.66
+"blend": 0.65
 },
 "Sunbird's Invocation": {
 "value": 1.12,
-"our_rank": 50,
+"our_rank": 51,
 "of": 63,
 "inclusion": 1.63,
 "read": "good",
-"blend": 0.55
+"blend": 0.54
 },
 "Sweet-Gum Recluse": {
-"value": 1.52,
-"our_rank": 32,
+"value": 1.51,
+"our_rank": 33,
 "of": 63,
 "inclusion": 0.65,
 "read": "good",
-"blend": 0.56
+"blend": 0.55
 },
 "Swiftfoot Boots": {
 "value": 1.45,
-"our_rank": 37,
+"our_rank": 38,
 "of": 63,
 "inclusion": 26.73,
 "read": "good",
-"blend": 0.72
+"blend": 0.71
 },
 "Tempt with Discovery": {
-"value": 1.29,
-"our_rank": 44,
+"value": 1.28,
+"our_rank": 45,
 "of": 63,
 "inclusion": 0.035,
 "read": "good",
-"blend": 0.38
+"blend": 0.37
 },
 "Temur Ascendancy": {
 "value": 1.85,
-"our_rank": 21,
+"our_rank": 22,
 "of": 63,
 "inclusion": 14.84,
 "read": "good",
 "blend": 0.79
 },
 "The Thirteenth Doctor": {
-"value": 1.09,
-"our_rank": 51,
+"value": 1.07,
+"our_rank": 54,
 "of": 63,
 "inclusion": 1.22,
 "read": "good",
-"blend": 0.52
+"blend": 0.5
 },
 "Three Tree Rootweaver": {
 "value": 1.25,
-"our_rank": 47,
+"our_rank": 48,
 "of": 63,
 "inclusion": 0.41,
 "read": "good",
-"blend": 0.45
+"blend": 0.44
 },
 "Triple Triad": {
 "value": 2.31,
-"our_rank": 13,
+"our_rank": 12,
 "of": 63,
 "inclusion": 0.77,
 "read": "good",
@@ -12064,19 +12064,19 @@
 },
 "Trumpeting Carnosaur": {
 "value": 2.45,
-"our_rank": 11,
+"our_rank": 9,
 "of": 63,
 "inclusion": 1.93,
 "read": "good",
-"blend": 0.77
+"blend": 0.78
 },
 "Urban Evolution": {
 "value": 1.61,
-"our_rank": 28,
+"our_rank": 29,
 "of": 63,
 "inclusion": 2.97,
 "read": "good",
-"blend": 0.71
+"blend": 0.7
 },
 "Uro, Titan of Nature's Wrath": {
 "value": 2.05,
@@ -12095,12 +12095,12 @@
 "blend": 0.46
 },
 "Wild-Magic Sorcerer": {
-"value": 2.51,
-"our_rank": 7,
+"value": 2.44,
+"our_rank": 10,
 "of": 63,
 "inclusion": 1.93,
 "read": "good",
-"blend": 0.79
+"blend": 0.77
 },
 "Winged Boots": {
 "value": 2.18,
@@ -12112,15 +12112,15 @@
 },
 "Xenagos, God of Revels": {
 "value": 1.23,
-"our_rank": 48,
+"our_rank": 49,
 "of": 63,
 "inclusion": 5.45,
 "read": "good",
 "blend": 0.63
 },
 "Zoyowa's Justice": {
-"value": 0.76,
-"our_rank": 61,
+"value": 0.75,
+"our_rank": 62,
 "of": 63,
 "inclusion": 0.56,
 "read": "good",
