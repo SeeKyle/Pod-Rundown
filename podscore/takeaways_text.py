@@ -639,3 +639,5 @@ from takeaways_oldschool import T as _OS
 TEXTS.update(_OS)
 from takeaways_ghost import T as _GH
 TEXTS.update(_GH)
+from takeaways_sivriss import T as _SV
+TEXTS.update(_SV)

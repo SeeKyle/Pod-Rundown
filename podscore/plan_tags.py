@@ -536,3 +536,19 @@ GROUPS['ghost'] = [
   ('counters', R(r'\+1/\+1 counter|modified'), 'threats'),
 ]
 PLAN_STAT['ghost'] = {'C': 'threats', 'T': 'threats'}   # every card played from exile makes Ghost-Spider bigger
+
+
+# ---- 0.12.950 Kyle's Sivriss (Sivriss, Nightmare Speaker + Clan Crafter): suit her up, feed her artifacts, secret commanders in the 99
+_FOOD = r"[Tt]his (artifact|creature) (enters or is put|dies)|[Ww]hen this creature enters, draw|Sacrifice this creature: Draw|, create an? [^.]{0,40}creature token"
+RULES['sivriss'] = dict(
+  C=('helps Sivriss: gear and auras she wears, a way past blockers, untapping her, counters, or something good to sacrifice',
+     ANY(TY(r'Aura|Equipment'), R(r"can't be blocked|[Uu]ntap (target|enchanted|equipped) creature|\+1/\+1 counter|[Pp]roliferate|" + _FOOD))),
+  T=('artifacts for Cranial Plating and Clan Crafter, death payoffs, and digging toward Doctor Doom and Laboratory Maniac',
+     ANY(TY(r'Artifact'), R(r'artifact|Equipment|creatures? (you control )?dies?|creature with power 1|library with no cards|library has no cards|\bmills?\b|discard a card|from your graveyard to the battlefield'))))
+GROUPS['sivriss'] = [
+  ('artifacts', TY(r'Artifact'), 'threats'),
+  ('Equipment and Auras', ANY(TY(r'Aura|Equipment'), R(r'Equipment')), 'threats'),
+  ('things to sacrifice', R(_FOOD), 'cards'),
+]
+PLAN_STAT['sivriss'] = {'C': 'threats'}   # gear, counters and fodder all turn Sivriss into the threat
+ADD['sivriss'] = {'C': {"Shirei, Shizo's Caretaker"}}   # Shirei brings back what Sivriss sacrifices

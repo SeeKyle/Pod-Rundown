@@ -3146,3 +3146,7 @@ REPAIR.update(_ROS)
 # 0.12.946: Kyle's Ghost-Spider
 from repair_ghost import REPAIR_GH as _RGH
 REPAIR.update(_RGH)
+
+# 0.12.950: Kyle's Sivriss
+from repair_sivriss import REPAIR_SV as _RSV
+REPAIR.update(_RSV)

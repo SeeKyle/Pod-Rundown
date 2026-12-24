@@ -53,7 +53,7 @@ def apply(cards, CT):
         if 'Equipment' in tl or 'Aura' in tl:
             for w, p in GEAR.items():
                 if w in lab or (w == 'lifelink' and endure): continue
-                if re.search(r'(equipped|enchanted) creature[^.]{0,20} (has|have|gets [^.]{0,20}has)[^.]{0,60}\b' + w, low) or re.search(r'(equipped|enchanted) creature[^.]{0,40}and has[^.]{0,40}\b' + w, low):
+                if re.search(r'(equipped|enchanted) creature[^.]{0,20} (has|have|gets [^.]{0,20}has)[^.]{0,60}\b' + w + r'(?! as long as)', low) or re.search(r'(equipped|enchanted) creature[^.]{0,40}and has[^.]{0,40}\b' + w + r'(?! as long as)', low):
                     add.append(('survival', p, f'Keyword: gives {w}'))
         # a drain that also heals you only ever scored the damage half
         if not endure and any(e.get('kind') == 'drain' and e['pts'] > 0 for e in c['entries']) and re.search(r'you gain (\d+|that much|x) life', low):
