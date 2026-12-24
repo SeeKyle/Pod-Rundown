@@ -323,6 +323,7 @@ AUTOMATIC CARD RULES
 
 DECK-LEVEL CHECKS (Politics)
   - Levers: +0.5 for each lever (Deals, Deterrents, Direction) with 3+ cards.
+  - 0.12.952 New deck checklist (Kyle): every new deck gets FOUR Needs Repair cards and a Real Talk paragraph ('talk' in repair_live.json) before it goes up.
   - 0.12.939 Salt estimates (Kyle): a new card with no EDHREC salt gets a low number copied from a card with a similar effect. Those are listed in salt_estimates.json;
     swap in the real number when EDHREC has one.
   - Salt: deck salt under 20 +1, 20-40 0, 40-60 -1, over 60 -2.

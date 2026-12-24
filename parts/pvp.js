@@ -10,7 +10,8 @@ const PVP={stunMax:1,stunCd:3,kbCd:2,abFloor:.35,   /* 0.12.919 (Kyle) fairness:
   flags:[192,576,960],
   modes:{flags:{n:'Control the Point',s:'Hold the flags. First to 50.',icon:'🚩',biome:0,win:50,d:'Stand near a flag to fill it. Every 30s each flag you hold pays 3 points, plus 5 more if you hold all three. First team to 50 wins. After 3 minutes it\'s Double Time: triple points.'},
          loot:{n:'Supply Run',s:'Haul goods home. First to 100.',icon:'📦',biome:2,win:100,d:'Loot the cars along the street (10 points) or raid the rivals\' crates (30 points) and haul the goods back to your own crates. If a carrier goes down the goods drop, and anyone can pick them up in 2 seconds. First team to 100 wins. After 3 minutes it\'s Double Time: triple points.'}},
-  cars:[40,320,448,576,704,832,1112],carPts:10,cratePts:30,lootCd:30,lootT:2,bagPick:2,   /* 0.12.927 (Kyle): crates 30, first to 100, dropped goods take 2s to pick up */
+  cars:[448,576,704],carCds:[60,30,60],carPts:10,   /* 0.12.952 (Kyle): only the three middle cars; the center one refills every 30s, the two beside it every 60s */
+  cratePts:30,lootCd:30,lootT:2,bagPick:2,   /* 0.12.927 (Kyle): crates 30, first to 100, dropped goods take 2s to pick up */
   bagT:20,haul:.5,   /* a looted car or crate stack is empty for 30s; carrying goods halves your speed; a downed carrier drops them for 20s and anyone can grab them */
   rank:{1:{lvl:7,stage:3,xp:.03,gear:[[1,.6],[2,.4]],q:[[0,.25],[1,.75]],n:'Easy',d:'Level 7. Common and Uncommon gear.'},
         2:{lvl:15,stage:8,xp:.04,gear:[[3,.7],[4,.3]],q:[[1,.85],[2,.15]],n:'Medium',d:'Level 15. Rare gear, with some Epic.'},
@@ -32,7 +33,7 @@ class PvpGame extends Game{
     this.heroes.forEach((h,i)=>{h.evMv=1;h.fObj=0;h.x=PVP.flags[0]-14+i*14;h.hp=h.max;h.en=h.enMax||100;});}
   static match(run,slot,rank,real,mode,who){mode=PVP.modes[mode]?mode:'flags';const rv=who?rivalOf(who):null,tm=pvpTeam(rank,run.team.length,rv);const mk=(team,sl,sub)=>{const r=newRun(team,null);r.stage=PVP.rank[rank].stage;r.gore=run.gore;r.kid=run.kid;r.uncensored=run.uncensored;const g=new PvpGame({run:r,slot:sl,sub});g.st=Object.assign({},g.st,{biome:CFG.biomes[PVP.modes[mode].biome]});return g;};
     const A=mk(run.team.slice(),JSON.parse(JSON.stringify(slot)),0),B=mk(tm.keys,tm.slot,1);A.foe=B;B.foe=A;A.real=real||slot;
-    const M=A.M=B.M={rank,mode,who:rv&&rv.id,win:PVP.modes[mode].win,bags:[],spots:mode==='loot'?PVP.cars.map(x=>({k:'car',x,pts:PVP.carPts,cd:0})).concat([{k:'crate',side:0,x:PVP.flags[0],pts:PVP.cratePts,cd:0},{k:'crate',side:1,x:PVP.flags[2],pts:PVP.cratePts,cd:0}]):null,pts:[0,0],kills:[0,0],gold:0,t:0,pay:PVP.every,ft:0,zT:3,sT:PVP.special,q:[],xp:{},flags:mode==='loot'?[]:PVP.flags.map(x=>({x,inf:0,own:0,lock:0,n:[0,0]}))};A.cam=0;A.side=0;B.side=1;A.syncAll();return A;}
+    const M=A.M=B.M={rank,mode,who:rv&&rv.id,win:PVP.modes[mode].win,bags:[],spots:mode==='loot'?PVP.cars.map((x,i)=>({k:'car',x,pts:PVP.carPts,cd:0,cdT:PVP.carCds[i]})).concat([{k:'crate',side:0,x:PVP.flags[0],pts:PVP.cratePts,cd:0},{k:'crate',side:1,x:PVP.flags[2],pts:PVP.cratePts,cd:0}]):null,pts:[0,0],kills:[0,0],gold:0,t:0,pay:PVP.every,ft:0,zT:3,sT:PVP.special,q:[],xp:{},flags:mode==='loot'?[]:PVP.flags.map(x=>({x,inf:0,own:0,lock:0,n:[0,0]}))};A.cam=0;A.side=0;B.side=1;A.syncAll();return A;}
   fx0(f){return this.side?this.W-f.x:f.x;}   // a flag's x as this side sees it
   /* nothing drops here, nobody gets promoted, and XP only comes from downing rivals */
   gearDrop(){}bpDrop(){}gainMed(){}supXp(){}gainXp(){}abilXp(h){if(h&&h.setN&&h.alive)this.setCast(h);}nemesis(){}nemOnHit(){}carAlarm(){}
@@ -104,7 +105,7 @@ class PvpGame extends Game{
         if(h.looting.t>=PVP.bagPick){h.looting=null;M.bags=M.bags.filter(b=>b!==bag);for(const Q of [this,this.foe])for(const o of Q.heroes)if(o.goal&&o.goal.ref===bag)o.flagT=0;this.takeGoods(G,h,bag.pts);}continue;}
       const S=h.goal&&h.goal.k==='spot'?h.goal.ref:null;if(!S||h.follow||S.cd>0||(S.k==='crate'&&S.side===G.side)||Math.abs(G.fx0(S)-hx)>12||h.stun>0||h.dash2||h.leap){h.looting=null;continue;}
       if(!h.looting||h.looting.S!==S)h.looting={S,t:0,T:PVP.lootT};h.looting.t+=dt;h.pauseT=Math.max(h.pauseT||0,.08);h.moving=false;   /* rummaging */
-      if(h.looting.t>=PVP.lootT){S.cd=PVP.lootCd;h.looting=null;for(const Q of [this,this.foe])for(const o of Q.heroes)if(o.goal&&o.goal.ref===S)o.flagT=0;this.takeGoods(G,h,S.pts);}}}
+      if(h.looting.t>=PVP.lootT){S.cd=S.cdT||PVP.lootCd;h.looting=null;for(const Q of [this,this.foe])for(const o of Q.heroes)if(o.goal&&o.goal.ref===S)o.flagT=0;this.takeGoods(G,h,S.pts);}}}
   /* 0.12.919 (Kyle) an internal cooldown on every ability in PvP: resets and refunds can't chain the same ability back to back */
   fairStep(){for(const h of this.heroes){if(h.pet||!h.base||!h.base.char)continue;const F=h.icF||(h.icF={});for(const a of h.base.char.abilities||[]){const k=CD_KEY[a.id];if(!k||a.passive||!(a.cd>2)||a.id==='candles'||a.id==='partshot')continue;const c=F[k]||(F[k]={v:0,t:0}),v=h[k]||0;
         if(v>c.v+.6)c.t=this.t+Math.max(1.5,a.cd*PVP.abFloor);if(c.t>this.t&&v<c.t-this.t)h[k]=c.t-this.t;c.v=h[k]||0;}}}
