@@ -1,0 +1,305 @@
+SIVRISS HIDDEN COMMANDERS: THE BIG PILE, SORTED
+174 cards. The first list (6 commanders + 13 keeps) is not included here.
+
+STRONG FITS (45)
+========================================
+
+Ramp
+  1 Sol Ring
+  1 Arcane Signet
+  1 Dimir Signet
+  1 Leaden Myr
+  1 H.E.R.B.I.E., Lovable Robot
+  1 Page, Loose Leaf
+  1 Etherium Sculptor
+  1 Undercity Scrounger
+  1 Scaretiller
+  1 Solemn Simulacrum
+
+Things to sacrifice
+  1 Baleful Strix
+  1 Skyscanner
+  1 Perilous Myr
+  1 Myr Sire
+  1 Coretapper
+  1 Gleaming Barrier
+  1 Myr Moonvessel
+  1 Servo Schematic
+  1 Nimblewright Schematic
+  1 Mephitic Draught
+  1 Crashing Drawbridge
+
+Payoffs
+  1 Syr Konrad, the Grim
+  1 Arnyn, Deathbloom Botanist
+  1 Vraan, Executioner Thane
+  1 Tormod, the Desecrator
+  1 Mister Fantastic, Reed Richards
+  1 Pawn of Ulamog
+
+Draw and digging
+  1 Pain Seer
+  1 Likeness Looter
+  1 Obsessive Stitcher
+  1 Golgari Thug
+  1 Sage of Lat-Nam
+  1 Purple-Crystal Crab
+  1 Thoughtcast
+
+Removal
+  1 Reality Shift
+  1 Pongify
+  1 Tithing Blade // Consuming Sepulcher
+  1 Arcbound Condor
+  1 Mire in Misery
+  1 M.O.D.O.K.
+  1 Deluge of Doom
+  1 Vona's Hunger
+
+Artifact tricks and equipment 
+  1 Swiftfoot Boots
+  1 Clock of Omens
+  1 My Precious // Allure of Power
+
+MAYBES (46)
+========================================
+
+More small bodies to sacrifice
+  1 Iron Apprentice
+  1 Sparring Construct
+  1 Suspicious Bookcase
+  1 Circuit Mender
+  1 Dusk Legion Zealot
+  1 Neurok Familiar
+  1 Alchemist's Apprentice
+  1 Tattered Mummy
+  1 Carrier Thrall
+  1 Knowledge Seeker
+  1 Youthful Scholar
+
+More ramp
+  1 Walking Atlas
+  1 Oaken Siren
+  1 Burnished Hart
+  1 Hedron Archive
+  1 Mistvein Borderpost
+  1 Prismatic Lens
+  1 Moonsnare Prototype
+  1 Vedalken Engineer
+
+More draw
+  1 Stock Up
+  1 Reverse Engineer
+  1 Sword-Point Diplomacy
+  1 Body Count
+  1 Rook Turret
+  1 The Ancient One
+  1 Padeem, Consul of Innovation
+  1 Henrika Domnathi // Henrika, Infernal Seer
+
+Graveyard and recursion
+  1 Altar of Bhaal // Bone Offering
+  1 Grim Reaper's Scythe
+  1 Grim Reaper, Lethal Legionnaire
+  1 Isareth the Awakener
+  1 Desecrated Tomb
+  1 Undead Hand Ninja
+
+More removal and control
+  1 Merchant of Venom
+  1 Demon's Disciple
+  1 Refurbished Familiar
+  1 Silent Arbiter
+  1 White Widow, Yelena Belova
+  1 Sengir, the Dark Baron
+
+Artifact tricks and equipment
+  1 Slagstone Refinery
+  1 Prototype Portal
+  1 Key to the Side-Door
+  1 Lightning Greaves
+  1 Basilisk Collar
+  1 Mask of Riddles
+  1 Surestrike Trident
+
+EASY CUTS (83)
+========================================
+
+Equipment that needs a bigger fighter, or adds power (which turns off Shirei and Tetsuko)
+  1 Brawler's Plate
+  1 Strength-Testing Hammer
+  1 Empyrial Plate
+  1 Hero's Blade
+  1 Sigil of Valor
+  1 Goldvein Pick
+  1 Nuka-Nuke Launcher
+  1 Fireshrieker
+  1 Stolen Stark Tech
+  1 Rogue's Gloves
+  1 Trailblazer's Boots
+  1 Executioner's Hood
+  1 Shield of the Avatar
+  1 Mirror Shield
+
+Auras: you already have two that matter more
+  1 Fallen Ideal
+  1 Sleeper's Robe
+  1 Necrogen Communion
+  1 Eternal Thirst
+  1 Aqueous Form
+  1 Super Intelligence
+
+Counters theme: a different deck
+  1 Flux Channeler
+  1 Radstorm
+  1 Surge Conductor
+  1 Donatello, Mutant Mechanic
+  1 Rise and Shine
+  1 Iron Spider, Stark Upgrade
+  1 Golem Foundry
+  1 Titan Forge
+  1 Moxite Refinery
+  1 Arcbound Crusher
+  1 Towashi Guide-Bot
+  1 Krang, the All-Powerful
+
+Creatures that want a different deck
+  1 Sarevok, Deathbringer
+  1 Black Widow, Super Spy
+  1 Green Goblin, Back for More
+  1 Uncle Istvan
+  1 Cabal Paladin
+  1 Artificer's Assistant
+  1 Phylactery Lich
+  1 Blood Seeker
+  1 Rankle, Master of Pranks
+  1 Duskmantle Seer
+  1 Count Nefaria
+  1 Mischievous Mystic
+  1 Ramirez DePietro, Pillager
+  1 Stormscape Familiar
+  1 Apprentice Wizard
+  1 Rilsa Rael, Kingpin
+  1 Mirko Vosk, Mind Drinker
+  1 Blood Scrivener
+  1 Symbiote Spider-Man
+  1 Voq, Torchbearer
+  1 Troop of Ponies
+  1 Zahid, Djinn of the Lamp
+  1 Renowned Weaponsmith
+  1 Magus of the Mirror
+  1 Starscream, Power Hungry // Starscream, Seeker Leader
+  1 The Vision
+  1 Super-Adaptoid
+
+Artifacts that cost too much or do too little here
+  1 Monoist Sentry
+  1 Clay Golem
+  1 Myr Adapter
+  1 Hydraulic Helper
+  1 Zenith Chronicler
+  1 Golem Artisan
+  1 Canoptek Wraith
+  1 Steel Wall
+  1 Shimmer Myr
+  1 Thopter Assembly
+  1 Coveted Jewel
+  1 Mirrorworks
+  1 Seer's Sundial
+  1 Golem's Heart
+
+Spells and others that miss the plan
+  1 Forever Young
+  1 Rise of the Dread Marn
+  1 Virulent Plague
+  1 Reality Heist
+  1 Flow State
+  1 War Tax
+  1 Mitotic Manipulation
+  1 Mirrormade
+  1 You Are Already Dead
+  1 Pyre of Heroes
+
+FIRST DRAFT, 100 CARDS
+========================================
+
+Commanders and secret commanders
+  1 Sivriss, Nightmare Speaker
+  1 Clan Crafter
+  1 Shirei, Shizo's Caretaker
+  1 Tetsuko Umezawa, Fugitive
+  1 Laboratory Maniac
+  1 Doctor Doom, Unrivaled
+
+Kept from the first list
+  1 Raul, Trouble Shooter
+  1 Akal Pakal, First Among Equals
+  1 Eloise, Nephalia Sleuth
+  1 Aura of Dominion
+  1 Dark Ritual
+  1 Lumengrid Sentinel
+  1 Chakram Retriever
+  1 Freed from the Real
+  1 Magewright's Stone
+  1 Sting, the Glinting Dagger
+  1 Cranial Plating
+  1 Lux Cannon
+  1 Unwinding Clock
+
+From the pile
+  1 Sol Ring
+  1 Arcane Signet
+  1 Dimir Signet
+  1 Leaden Myr
+  1 H.E.R.B.I.E., Lovable Robot
+  1 Page, Loose Leaf
+  1 Etherium Sculptor
+  1 Undercity Scrounger
+  1 Scaretiller
+  1 Solemn Simulacrum
+  1 Baleful Strix
+  1 Skyscanner
+  1 Perilous Myr
+  1 Myr Sire
+  1 Coretapper
+  1 Gleaming Barrier
+  1 Myr Moonvessel
+  1 Servo Schematic
+  1 Nimblewright Schematic
+  1 Mephitic Draught
+  1 Crashing Drawbridge
+  1 Syr Konrad, the Grim
+  1 Arnyn, Deathbloom Botanist
+  1 Vraan, Executioner Thane
+  1 Tormod, the Desecrator
+  1 Mister Fantastic, Reed Richards
+  1 Pawn of Ulamog
+  1 Pain Seer
+  1 Likeness Looter
+  1 Obsessive Stitcher
+  1 Golgari Thug
+  1 Sage of Lat-Nam
+  1 Purple-Crystal Crab
+  1 Thoughtcast
+  1 Reality Shift
+  1 Pongify
+  1 Tithing Blade // Consuming Sepulcher
+  1 Arcbound Condor
+  1 Mire in Misery
+  1 M.O.D.O.K.
+  1 Deluge of Doom
+  1 Vona's Hunger
+  1 Swiftfoot Boots
+  1 Clock of Omens
+  1 My Precious // Allure of Power
+
+Lands (36)
+  17 Swamp
+  12 Island
+  7 lands that make both blue and black
+
+CUT FROM THE FIRST LIST
+  Moonstone, Harsh Mistress (Kyle's call)
+  Urza's Mine, Urza's Tower, Urza's Power Plant
+  Ronin, Shadow Stalker
+  Whiplash, Vengeful Engineer
