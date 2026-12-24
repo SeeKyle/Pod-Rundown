@@ -1,6 +1,21 @@
 SIVRISS HIDDEN COMMANDERS: THE BIG PILE, SORTED
 174 cards. The first list (6 commanders + 13 keeps) is not included here.
 
+THE BEST SETUPS (from the card text only)
+========================================
+
+1. Shirei + Alchemist's Apprentice: sacrifice it for a card, it's back at end step. Works on every player's turn, no mana.
+   Add Vraan: each opponent loses 2 every turn. Add Syr Konrad: 2 more. Add Eloise: a Clue every turn.
+2. Undercity Scrounger + Freed from the Real, after any creature dies: tap for a Treasure, crack it for {U}, untap, repeat forever.
+   Mister Fantastic draws your library. Eloise surveils it away. Arcbound Condor kills their creatures. Lumengrid Sentinel taps everything.
+3. Likeness Looter (or Obsessive Stitcher) + Golgari Thug: dredge 4 instead of drawing, then discard the Thug and do it again.
+   Freed from the Real makes it {U} each time. Syr Konrad and Tormod both trigger every time.
+4. Pain Seer + Aura of Dominion: pay {1} and tap Pain Seer itself to untap it. A card each time.
+5. Scaretiller + Aura of Dominion: pay {1} and tap Scaretiller itself. A land from hand or graveyard each time.
+6. Shirei + Coretapper + Lux Cannon: 2 free charge counters every turn.
+7. Chakram Retriever + Sivriss: every spell on your turn untaps her. Myr Moonvessel pays for itself.
+8. Unwinding Clock + Magewright's Stone: Sivriss on every opponent's turn for {1}.
+
 STRONG FITS (45)
 ========================================
 
@@ -53,13 +68,13 @@ Removal
   1 Arcbound Condor
   1 Mire in Misery
   1 M.O.D.O.K.
-  1 Deluge of Doom
+  1 Alchemist's Apprentice
   1 Vona's Hunger
 
 Artifact tricks and equipment 
   1 Swiftfoot Boots
   1 Clock of Omens
-  1 My Precious // Allure of Power
+  1 Undead Hand Ninja
 
 MAYBES (46)
 ========================================
@@ -71,7 +86,7 @@ More small bodies to sacrifice
   1 Circuit Mender
   1 Dusk Legion Zealot
   1 Neurok Familiar
-  1 Alchemist's Apprentice
+  1 Deluge of Doom
   1 Tattered Mummy
   1 Carrier Thrall
   1 Knowledge Seeker
@@ -103,7 +118,7 @@ Graveyard and recursion
   1 Grim Reaper, Lethal Legionnaire
   1 Isareth the Awakener
   1 Desecrated Tomb
-  1 Undead Hand Ninja
+  1 My Precious // Allure of Power
 
 More removal and control
   1 Merchant of Venom
@@ -287,11 +302,11 @@ From the pile
   1 Arcbound Condor
   1 Mire in Misery
   1 M.O.D.O.K.
-  1 Deluge of Doom
+  1 Alchemist's Apprentice
   1 Vona's Hunger
   1 Swiftfoot Boots
   1 Clock of Omens
-  1 My Precious // Allure of Power
+  1 Undead Hand Ninja
 
 Lands (36)
   17 Swamp
