@@ -39,6 +39,7 @@
 1x M.O.D.O.K. [In]
 1x Iron Spider, Stark Upgrade [In]
 1x Perilous Myr [In]
+1x Walking Atlas [In]
 1x Solemn Simulacrum [In]
 1x Page, Loose Leaf [In]
 1x H.E.R.B.I.E., Lovable Robot [In]
@@ -171,4 +172,3 @@
 1x Sparring Construct [Left Out]
 1x Myr Sire [Left Out]
 1x Suspicious Bookcase [Left Out]
-1x Walking Atlas [Left Out]
