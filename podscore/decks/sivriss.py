@@ -1,7 +1,7 @@
 from formulas import *
 C = 2
-META = {'file': 'Sivriss', 'deck': 'Sivriss', 'icon': '🐍', 'owner': 'Kyle', 'colors': 2, 'cmdr': ['Sivriss, Nightmare Speaker', 'Clan Crafter'], 'secret': [], 'archetype': 'Equipment Sacrifice', 'board': 6, 'creatures': 4}
-# Kyle's Sivriss + Clan Crafter with secret commanders in the 99 (Shirei, Tetsuko, Laboratory Maniac, Doctor Doom). Name and emoji are placeholders.
+META = {'file': 'Sivriss', 'deck': 'Snnnnnake in the Grass', 'icon': '🐍', 'owner': 'Kyle', 'colors': 2, 'cmdr': ['Sivriss, Nightmare Speaker', 'Clan Crafter'], 'secret': [], 'archetype': 'Equipment Sacrifice', 'board': 6, 'creatures': 4}
+# Kyle's Sivriss + Clan Crafter with secret commanders in the 99 (Shirei, Tetsuko, Laboratory Maniac, Doctor Doom). Kyle named it December 24.
 # Sivriss's ability is scored as a split: about half the cards come to hand, the other half cost an opponent 3 life each.
 # "One more Sivriss" (untappers) = another use of that ability, x0.7 because it only works with a good tap creature out.
 def again(mv, k=0.7, n=1.5): return scale(draw(n, mv, eng=1, restr=1, label=f'Draw ({n:g}/turn): one more use of Sivriss, Doom or Donatello (MV:{mv})'), k)

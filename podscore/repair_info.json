@@ -20576,5 +20576,511 @@
 "read": "good",
 "blend": 0.33
 }
+},
+"Snnnnnake in the Grass": {
+"Shirei, Shizo's Caretaker": {
+"value": 1.6,
+"our_rank": 18,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.48
+},
+"Tetsuko Umezawa, Fugitive": {
+"value": 1.47,
+"our_rank": 23,
+"of": 63,
+"inclusion": 1.88,
+"read": "good",
+"blend": 0.7
+},
+"Laboratory Maniac": {
+"value": 0.7,
+"our_rank": 58,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.28
+},
+"Doctor Doom, Unrivaled": {
+"value": 2.35,
+"our_rank": 5,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.56
+},
+"Cranial Plating": {
+"value": 1.77,
+"our_rank": 12,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.52
+},
+"Sting, the Glinting Dagger": {
+"value": 1.97,
+"our_rank": 7,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.55
+},
+"Swiftfoot Boots": {
+"value": 1.72,
+"our_rank": 15,
+"of": 63,
+"inclusion": 26.73,
+"read": "good",
+"blend": 0.83
+},
+"My Precious // Allure of Power": {
+"value": 3.87,
+"our_rank": 1,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.58
+},
+"Fireshrieker": {
+"value": 1.4,
+"our_rank": 28,
+"of": 63,
+"inclusion": 1.33,
+"read": "good",
+"blend": 0.65
+},
+"Empyrial Plate": {
+"value": 1.39,
+"our_rank": 29,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.43
+},
+"Rogue's Gloves": {
+"value": 1.77,
+"our_rank": 13,
+"of": 63,
+"inclusion": 0.4,
+"read": "good",
+"blend": 0.62
+},
+"Mask of Riddles": {
+"value": 2.68,
+"our_rank": 3,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.57
+},
+"Basilisk Collar": {
+"value": 1.22,
+"our_rank": 39,
+"of": 63,
+"inclusion": 4.09,
+"read": "good",
+"blend": 0.67
+},
+"Trailblazer's Boots": {
+"value": 1.15,
+"our_rank": 40,
+"of": 63,
+"inclusion": 2.03,
+"read": "good",
+"blend": 0.62
+},
+"Aqueous Form": {
+"value": 1.72,
+"our_rank": 16,
+"of": 63,
+"inclusion": 3.74,
+"read": "good",
+"blend": 0.79
+},
+"Key to the Side-Door": {
+"value": 1.92,
+"our_rank": 9,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.54
+},
+"Ronin, Shadow Stalker": {
+"value": 1.32,
+"our_rank": 30,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.42
+},
+"Whiplash, Vengeful Engineer": {
+"value": 1.13,
+"our_rank": 41,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.37
+},
+"Lumengrid Sentinel": {
+"value": 0.84,
+"our_rank": 53,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.3
+},
+"Freed from the Real": {
+"value": 1.45,
+"our_rank": 24,
+"of": 63,
+"inclusion": 2.05,
+"read": "good",
+"blend": 0.7
+},
+"Aura of Dominion": {
+"value": 1.27,
+"our_rank": 35,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.4
+},
+"Magewright's Stone": {
+"value": 1.5,
+"our_rank": 20,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.47
+},
+"Unwinding Clock": {
+"value": 1.5,
+"our_rank": 21,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.47
+},
+"Chakram Retriever": {
+"value": 1.11,
+"our_rank": 42,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.36
+},
+"Uncle Istvan": {
+"value": 0.49,
+"our_rank": 63,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.25
+},
+"Donatello, Mutant Mechanic": {
+"value": 1.29,
+"our_rank": 32,
+"of": 63,
+"inclusion": 0.26,
+"read": "good",
+"blend": 0.49
+},
+"Iron Spider, Stark Upgrade": {
+"value": 1.92,
+"our_rank": 8,
+"of": 63,
+"inclusion": 0.71,
+"read": "good",
+"blend": 0.7
+},
+"Moxite Refinery": {
+"value": 0.69,
+"our_rank": 59,
+"of": 63,
+"inclusion": 0.41,
+"read": "good",
+"blend": 0.38
+},
+"Surge Conductor": {
+"value": 0.93,
+"our_rank": 51,
+"of": 63,
+"inclusion": 0.8,
+"read": "good",
+"blend": 0.48
+},
+"Baleful Strix": {
+"value": 1.28,
+"our_rank": 34,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.4
+},
+"Perilous Myr": {
+"value": 0.76,
+"our_rank": 54,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.3
+},
+"Myr Moonvessel": {
+"value": 0.98,
+"our_rank": 50,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.32
+},
+"Servo Schematic": {
+"value": 0.72,
+"our_rank": 56,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.28
+},
+"Nimblewright Schematic": {
+"value": 0.72,
+"our_rank": 57,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.28
+},
+"Mephitic Draught": {
+"value": 1.25,
+"our_rank": 36,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.39
+},
+"Alchemist's Apprentice": {
+"value": 0.85,
+"our_rank": 52,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.31
+},
+"Likeness Looter": {
+"value": 1.79,
+"our_rank": 11,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.53
+},
+"Obsessive Stitcher": {
+"value": 1.11,
+"our_rank": 43,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.36
+},
+"Raul, Trouble Shooter": {
+"value": 1.28,
+"our_rank": 33,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.41
+},
+"Thoughtcast": {
+"value": 1.09,
+"our_rank": 44,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.35
+},
+"Syr Konrad, the Grim": {
+"value": 1.74,
+"our_rank": 14,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.51
+},
+"Vraan, Executioner Thane": {
+"value": 1.4,
+"our_rank": 27,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.44
+},
+"Eloise, Nephalia Sleuth": {
+"value": 1.24,
+"our_rank": 37,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.38
+},
+"Sol Ring": {
+"value": 2.4,
+"our_rank": 4,
+"of": 63,
+"inclusion": 83.28,
+"read": "good",
+"blend": 0.9
+},
+"Arcane Signet": {
+"value": 2.15,
+"our_rank": 6,
+"of": 63,
+"inclusion": 71.7,
+"read": "good",
+"blend": 0.88
+},
+"Dimir Signet": {
+"value": 1.9,
+"our_rank": 10,
+"of": 63,
+"inclusion": 22.51,
+"read": "good",
+"blend": 0.86
+},
+"Mistvein Borderpost": {
+"value": 1.65,
+"our_rank": 17,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.49
+},
+"Leaden Myr": {
+"value": 1.5,
+"our_rank": 22,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.47
+},
+"H.E.R.B.I.E., Lovable Robot": {
+"value": 2.77,
+"our_rank": 2,
+"of": 63,
+"inclusion": 0.39,
+"read": "good",
+"blend": 0.68
+},
+"Page, Loose Leaf": {
+"value": 1.24,
+"our_rank": 38,
+"of": 63,
+"inclusion": 0.12,
+"read": "good",
+"blend": 0.43
+},
+"Etherium Sculptor": {
+"value": 1.42,
+"our_rank": 26,
+"of": 63,
+"inclusion": 5.91,
+"read": "good",
+"blend": 0.75
+},
+"Vedalken Engineer": {
+"value": 1.6,
+"our_rank": 19,
+"of": 63,
+"inclusion": 0.51,
+"read": "good",
+"blend": 0.61
+},
+"Walking Atlas": {
+"value": 1.3,
+"our_rank": 31,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.42
+},
+"Solemn Simulacrum": {
+"value": 1.44,
+"our_rank": 25,
+"of": 63,
+"inclusion": 11.21,
+"read": "good",
+"blend": 0.77
+},
+"Dark Ritual": {
+"value": 1.0,
+"our_rank": 48,
+"of": 63,
+"inclusion": 25.99,
+"read": "good",
+"blend": 0.66
+},
+"Lux Cannon": {
+"value": 0.99,
+"our_rank": 49,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.32
+},
+"Reality Shift": {
+"value": 0.62,
+"our_rank": 60,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.27
+},
+"Pongify": {
+"value": 0.57,
+"our_rank": 62,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.26
+},
+"Tithing Blade // Consuming Sepulcher": {
+"value": 1.08,
+"our_rank": 45,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.35
+},
+"Arcbound Condor": {
+"value": 1.07,
+"our_rank": 46,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.34
+},
+"Mire in Misery": {
+"value": 0.58,
+"our_rank": 61,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.26
+},
+"Vona's Hunger": {
+"value": 0.74,
+"our_rank": 55,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.29
+},
+"M.O.D.O.K.": {
+"value": 1.01,
+"our_rank": 47,
+"of": 63,
+"inclusion": null,
+"read": "good",
+"blend": 0.33
+}
 }
 }
