@@ -334,21 +334,21 @@ RATING
 
 DOCS.append(('11_Ratings_Groups_and_Repair', 'RATINGS, GROUPS, TOTALS, SALT AND NEEDS REPAIR', """
 MATTERS FORMULA (deck themes; matters.py, runs after the +1/+1 counter rules)
-  card value x (1 + 0.04 x Y), Y = the deck's cards of that theme over the theme's flat value.
+  card value x (1 + rate x Y), Y = the deck's cards of that theme over the theme's flat value.
   Each card gets only its single best Matters boost. It scales the card's existing points.
-  Flats: Lands 35 (8% a card), Typal 15, Spellslinger 40, Noncreature 30, Graveyard 15, Artifacts 45,
-         Enchantments 40, Tokens 25, Snow 50 (2% a card, 0.12.647), Lifegain 12 (0.12.647).
+  Starts and rates (0.12.961, Kyle). The boost begins on the first card OVER the start and has no limit:
+    Typal 12, 2% | Lifegain 10, 2% | Exile 10, 3% | Graveyard 12, 3% | Tokens 22, 2.5% | Noncreature 26, 2.5%
+    Lands 32, 5% | Spellslinger 35, 3% | Enchantments 35, 3% | Artifacts 40, 2.5% | Snow 40, 1.5%
   - Exile Matters (0.12.928, retuned 0.12.931, Kyle): counts cards that let you cast or play from exile (cascade, discover, suspend, hideaway,
-    rebound, foretell, plot, adventures). Flat value 12, 3.75% per card over it. Boosts cards that care about it: paradox,
+    rebound, foretell, plot, adventures). Boosts cards that care about it: paradox,
     "from anywhere other than your hand", "a spell from exile", and cards that see cascade.
     0.12.945: "until the end of your next turn, you may play those cards" counts too (Light Up the Stage, Reckless Impulse, Worf).
   - Lifegain Matters (0.12.647, Kyle): counts nonland cards that gain you life (lifelink, Food, extort,
     drains that gain). Boosts the payoffs: "whenever you gain life", "if you gained life this turn",
     "gained or lost life", "for each 1 life you gained".
-  - Typal (rebuilt 0.12.647, Kyle: much easier, lower ceiling): counts creatures of the type plus token makers
-    of the type; flat 15; the type needs 2+ cards whose text names it. Cards that name the type AND the type's
-    own creatures get the boost. Each card tops out at x1.12 (3 over the flat), and a deck's whole Typal
-    boost adds at most 3.0 points (Thranduil got 2.7 before; this keeps Elves and Dragons where they were).
+  - Typal (rebuilt 0.12.647, Kyle: limits removed 0.12.961): counts creatures of the type plus token makers
+    of the type; the type needs 2+ cards whose text names it. Cards that name the type AND the type's
+    own creatures get the boost.
 
 FROM POINTS TO RATINGS
   - Each stat's points = sum of card points + the deck-level checks in that stat's file.

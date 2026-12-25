@@ -12,7 +12,7 @@ T['yidris'] = dict(
          ("Big boys", "Apex Devastator (10/10), Trumpeting Carnosaur (7/6 trample), Gate Colossus (8/8, 1 cheaper for each Gate), Maelstrom Wanderer, Franklin Richards and an escaped Uro, with Xenagos doubling whichever one is swinging."),
          ("Extra combats", "World at War and Own the Day untap everyone who attacked for another swing. A second Yidris hit adds a second cascade to every spell from your hand. World at War comes back free next turn if you cast it from your hand."),
          ("Maze's End", "Ten different Gates wins the game. The deck runs fifteen, and Navigation Orb, Gatecreeper Vine, Explore the Underdark and Tempt with Discovery all find them.")),
- fears=["Survival (3) and Finish (4) are the lowest stats. There's no combo and only a few ways to end it on the spot, so it has to win by attacking.",
+ fears=["Survival (4) and Finish (4) are the lowest stats. There's no combo and only a few ways to end it on the spot, so it has to win by attacking.",
         "Board wipes. Boots, Greaves and Winged Boots cover Yidris, but nothing covers the rest of the team when somebody wipes the board.",
         "Fewer refills. If the cascades get countered or whiff into mana dorks, Guild Summit, Temur Ascendancy, Rashmi and the draw-threes have to carry it.",
         "Every small mana creature is a possible cascade hit. A four-drop finds an average of 2.5 mana worth of stuff, so the five and six drops are the ones that really pay."],

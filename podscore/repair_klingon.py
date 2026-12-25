@@ -9,13 +9,13 @@ def S(*xs):
 SB, MD, AC = 'Super budget', 'Medium', 'Any cost'
 REPAIR_KF = {
  'klingon': [
-  dict(card='Ultramarines Honour Guard', read=3, why='Four mana for a 2/2 and +1/+1, and each extra copy costs 2 more; the deck has cheaper anthems. Cards is low (5).', swaps=S(
-    (SB, 'Skullclamp', 'every 1/1 token becomes two cards: Cards is low (5)'), (SB, 'Bitter Reunion', 'loot now, and team haste on a big turn'),
+  dict(card='Ultramarines Honour Guard', read=3, why='Four mana for a 2/2 and +1/+1, and each extra copy costs 2 more; the deck has cheaper anthems. Cards is on the low side (6).', swaps=S(
+    (SB, 'Skullclamp', 'every 1/1 token becomes two cards: Cards is on the low side (6)'), (SB, 'Bitter Reunion', 'loot now, and team haste on a big turn'),
     (MD, 'Black Market Connections', 'cards, Treasure or a token every turn'), (AC, 'The One Ring', 'a turn of protection, then a growing card engine'))),
   dict(card='Curzon Dax, Bound by Blood', read=3, why='Four mana, and his ping only counts Klingons and Warriors that die; Gagh Slinger and Warleader\'s Call ping when they enter. Finish is low (5).', swaps=S(
     (SB, 'Goblin Bombardment', 'fling the end-of-turn tokens at a player: a real finisher'), (SB, 'Mardu Ascendancy', 'a hasty Goblin every time a creature attacks'),
     (MD, 'Moonshaker Cavalry', 'team flying and +X/+X: one swing ends the game'), (AC, 'Purphoros, God of the Forge', 'every creature entering deals 2 to each opponent'))),
-  dict(card='Martok, Hero of the Empire', read=3, why='A 2/2 that hands out counters; the anthems already cover that. Cards is low (5).', swaps=S(
+  dict(card='Martok, Hero of the Empire', read=3, why='A 2/2 that hands out counters; the anthems already cover that. Cards is on the low side (6).', swaps=S(
     (SB, "Tocasia's Welcome", 'draw a card each turn a small creature or Warrior token enters'), (SB, 'Mentor of the Meek', 'draws for every 2/1 and 1/1 token'),
     (MD, 'Recruiter of the Guard', 'finds Kor, Kurn, Gagh Slinger or Martok-sized Warriors'), (AC, 'Enlightened Tutor', 'finds The Sword of Kahless, Rite of Ascension or Sunforger'))),
  ],

@@ -2147,7 +2147,7 @@ REPAIR = {
   {
    "card": "Toolcraft Exemplar",
    "read": 3,
-   "why": "A 3/2 first striker with artifacts; Cards is a low stat (3).",
+   "why": "A 3/2 first striker with artifacts; Cards is a low stat (4).",
    "swaps": [
     {
      "tier": "Super budget",
@@ -2934,7 +2934,7 @@ REPAIR = {
   {
    "card": "Lathiel, the Bounteous Dawn",
    "read": 3,
-   "why": "Counters from life gained; Cards is low (4).",
+   "why": "Counters from life gained; Cards is low (5).",
    "swaps": [
     {
      "tier": "Super budget",

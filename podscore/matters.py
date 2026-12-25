@@ -1,17 +1,16 @@
 """Matters formula (0.12.313, retuned 0.12.315-0.12.320; engine rebuilt 0.12.558 from the live site) (Kyle's Deck_Bump_Formula):
-card value x (1 + 0.04*Y), Y = cards in the deck over the Matters type's flat value.
+card value x (1 + rate*Y), Y = cards in the deck over the Matters type's flat value.
 Each card gets only its single best Matters boost (no stacking). Applied on top of every existing formula:
 it scales the card's existing tag points, so nothing old is removed.
 0.12.647 (Kyle): Snow Matters 2% per card (was 4%). New Lifegain Matters. Typal made much easier but with a low
 ceiling: flat 15 (token makers of the type count), the type needs 2+ cards that care about it, members of the type
-get the boost too, each card's boost tops out at x1.12, and a deck's whole Typal boost adds at most 3 points."""
+get the boost too.
+0.12.961 (Kyle): every type has a new start and rate (FLAT and RATE below), and Typal has no limit any more."""
 import re, json
 CT = json.load(open('/home/claude/podscore2/card_text.json'))
-FLAT = dict(life=12, lands=35, typal=15, spells=40, noncreature=30, graveyard=15, artifacts=45, enchantments=40, tokens=25, snow=50, exile=12)   # 0.12.316/318/319 (Kyle's numbers)
-RATE = dict(lands=0.08, snow=0.02, exile=0.0375)   # 0.12.931 (Kyle): Exile Matters starts at 12 cards, 3.75% a card   # 0.12.320: Lands Matters adds 8% per card over the flat; 0.12.647: Snow 2%; every other type 4%
-TYPAL_CAP = 3        # 0.12.647: a Typal boost counts at most 3 cards over the flat (x1.12)
+FLAT = dict(typal=12, life=10, exile=10, graveyard=12, tokens=22, noncreature=26, lands=32, spells=35, enchantments=35, artifacts=40, snow=40)   # 0.12.961 (Kyle's numbers): cards of the type before it starts
+RATE = dict(typal=0.02, life=0.02, exile=0.03, graveyard=0.03, tokens=0.025, noncreature=0.025, lands=0.05, spells=0.03, enchantments=0.03, artifacts=0.025, snow=0.015)   # 0.12.961 (Kyle's numbers): boost per card over the start, no limit
 TYPAL_CARE = 2       # the type is only a theme when 2+ cards in the deck mention it
-TYPAL_BUDGET = 3.0   # the most points Typal can add to one deck (Thranduil got 2.7 before this change)
 NAME = dict(life='Lifegain Matters', lands='Lands Matters', typal='Typal', spells='Spellslinger', noncreature='Noncreature Spells Matters',
             graveyard='Graveyard Matters', artifacts='Artifacts Matters', enchantments='Enchantments Matters', tokens='Tokens Matters', snow='Snow Matters', exile='Exile Matters')
 SEES = {
@@ -89,7 +88,7 @@ def counts(cards):
 def apply(cards, M):
     n, typ = counts(cards)
     Y = {k: max(0, n[k] - FLAT[k]) for k in n}
-    ytyp = {t: min(TYPAL_CAP, v - FLAT['typal']) for t, v in typ.items() if v > FLAT['typal']}
+    ytyp = {t: v - FLAT['typal'] for t, v in typ.items() if v > FLAT['typal']}
     care = {t: sum(1 for c in cards if c['note'] != 'basic land' and names_type(t, _tl(c['name'])[1])) for t in ytyp}
     ytyp = {t: y for t, y in ytyp.items() if care[t] >= TYPAL_CARE}
     info = dict(counts=n, Y=Y, typal={t: typ[t] for t in ytyp}, boosted=[])
@@ -98,20 +97,17 @@ def apply(cards, M):
     for c in cards:
         if c['note'] == 'basic land': continue
         tl, tx = _tl(c['name'])
-        best = (0, None)
+        best = (0, None)   # best = (boost, name)
         for k, rx in SEES.items():
-            if Y.get(k) and re.search(rx, re.sub(r'\([^)]*\)', '', tx) if k == 'exile' else tx, re.I) and Y[k] * RATE.get(k, 0.04) > best[0] * 0.04: best = (Y[k] * RATE.get(k, 0.04) / 0.04, NAME[k])
+            if Y.get(k) and Y[k] * RATE[k] > best[0] and re.search(rx, re.sub(r'\([^)]*\)', '', tx) if k == 'exile' else tx, re.I): best = (Y[k] * RATE[k], NAME[k])
         for t, y in ytyp.items():
-            if y > best[0] and (names_type(t, tx) or t in _subtypes(tl)):   # 0.12.647: cards that care about the type and the type's own members
-                best = (y, 'Typal (' + t + ')')
+            if y * RATE['typal'] > best[0] and (names_type(t, tx) or t in _subtypes(tl)):   # 0.12.647: cards that care about the type and the type's own members
+                best = (y * RATE['typal'], 'Typal (' + t + ')')
         if best[1]:
-            picks.append((c, best[1], 1 + 0.04 * best[0]))
-    # 0.12.647: the whole Typal boost of a deck adds at most TYPAL_BUDGET points
+            picks.append((c, best[1], 1 + best[0]))
     tx_extra = sum(sum(e['pts'] for e in c['entries']) * (m - 1) for c, nm, m in picks if nm.startswith('Typal'))
-    k = min(1.0, TYPAL_BUDGET / tx_extra) if tx_extra > 0 else 1.0
-    info['typal_points'] = round(min(tx_extra, TYPAL_BUDGET), 2)
+    info['typal_points'] = round(tx_extra, 2)
     for c, nm, m in picks:
-        if nm.startswith('Typal'): m = 1 + (m - 1) * k
         for e in c['entries']: e['pts'] = round(e['pts'] * m, 4)
         c['matters'] = (nm, round(m, 3))
         info['boosted'].append((c['name'], nm, round(m, 3)))

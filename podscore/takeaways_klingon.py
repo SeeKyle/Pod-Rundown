@@ -14,7 +14,7 @@ T['klingon'] = dict(
          ("Ping out", "Gagh Slinger, Warleader's Call and Curzon Dax drain each opponent every time a Warrior enters or dies.")),
  fears=["Finish is still low (5): it wins by swinging with a wide, pumped army, so one fog or a wall of blockers can stall it.",
         "Board wipes reset the tokens. The Promise of Kahless brings the Warriors back, Solemn Doomguide lets dead ones come back hasty for 2 mana, and Alesha returns one a turn.",
-        "Cards is low (5): once Worf is gone, the draws come from creatures that have to attack."],
+        "Cards is on the low side (6): once Worf is gone, the draws come from creatures that have to attack."],
  tips=["With Fire Lord Zuko out, play a land Worf exiled too: it enters from exile, so the whole team gets a counter.",
        "Alesha plus Fleshbag Marauder or Merciless Executioner: sacrifice it to itself, bring it back at end step, and everyone loses a creature again next turn.",
        "Stack Within Range under Rite of Ascension so the new Warriors are already attacking when it counts.",

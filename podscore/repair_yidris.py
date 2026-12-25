@@ -1,5 +1,5 @@
 # 0.12.927: Needs Repair for Kyle's Let Chaos Reign after the Dec 23 update (prices: Scryfall, December 2026). Cuts come from Mana (12, the top stat);
-# swaps go to Survival (3) and Finish (4). One budget and one any-cost pick each. No instant tricks: a cascade could flip them at a bad time.
+# swaps go to Survival (4) and Finish (4). One budget and one any-cost pick each. No instant tricks: a cascade could flip them at a bad time.
 P={"Gratuitous Violence":.42,"Craterhoof Behemoth":26.83,"Garruk's Uprising":.62,"Pathbreaker Ibex":18.98,"Overwhelming Stampede":1.48,"Eldrazi Monument":11.33}
 def S(*xs): return [dict(tier=t, card=c, why=w, usd=P[c]) for t, c, w in xs]
 SB, AC = 'Super budget', 'Any cost'
