@@ -4484,7 +4484,8 @@ this.chumStep(dt);for(const R of this.horseFx||[])R.t+=dt;if(this.horseFx)this.h
       this.stoves=this.stoves.filter(S=>S.t<S.A.dur&&S.x>-20);}
     if(this.kids&&this.kids.length){for(const K of this.kids){const A=K.A;K.t+=dt;K.at+=dt;K.x-=scroll*dt;const spd=A.spd;
         if(K.st==='in'){K.x+=spd*dt;K.anim='run';if(K.x>=30+(K.who==='leon'?0:14)){K.st='howl';K.ht=0;}}
-        else if(K.st==='howl'){if(!K.hf&&A.howlFear>0&&K.who==='leif'){K.hf=1;const ox=K.owner&&K.owner.alive?this.heroX(K.owner):K.x;for(const e of this.liveE())if(!e.fly&&!e.boss&&Math.abs(e.x-ox)<120)e.fearT=Math.max(e.fearT||0,A.howlFear);this.text(ox,(K.owner&&K.owner.gy||this.G)-64,'AWOOOO!','#ffd23f');}   /* 0.12.703 Alpha_Howl full points */
+        else if(K.st==='howl'){if(!K.hf&&A.howlFear>0&&K.who==='leif'){K.hf=1;const ox=K.owner&&K.owner.alive?this.heroX(K.owner):K.x;for(const e of this.liveE())if(!e.fly&&!e.boss&&Math.abs(e.x-ox)<120){e.fearT=Math.max(e.fearT||0,A.howlFear);e.retreatT=Math.max(e.retreatT||0,A.howlFear);}   /* 0.12.959: they really run now (it only showed the icon) */
+        this.text(ox,(K.owner&&K.owner.gy||this.G)-64,'AWOOOO!','#ffd23f');}   /* 0.12.703 Alpha_Howl full points */
 if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});}K.anim='howl';K.ht+=dt;if(K.ht>.9){K.st='play';K.anim='run';}}   /* 0.12.394: the boys' real howl */
         else if(K.st==='play'){if(K.t>=A.dur+1.5){K.st='out';}
           if(K.who==='leif'){   /* 0.12.394 (Kyle): Leif tags as fast as he can run (nobody twice inside 2s), each tag stings for 1d3 (on Dad's damage), and he says "tag!".
@@ -4997,7 +4998,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
             if(pk&&pk.tgt){const NP={tgt:pk.tgt,why:pk.why,lane:Brain.pickLane(this,e,pk.tgt,false)};const K=planKeep(this,e,e.plan,NP);if(K){e.plan=K;if(K.tgt)e.target=K.tgt;}else{if(planSig(e.plan)!==planSig(NP)){e.planLock=this.t+planCommit(e);e.lockedPlan=NP;}e.target=pk.tgt;e.plan=NP;}}
             const aggr=trait(e,'aggr');if(aggr<.6&&e.hp/e.max<.18+.42*(1-aggr)&&!(e.retreatT>0))e.retreatT=1.5+2*(1-aggr);
             if(far&&trait(e,'pace')<.4&&Math.random()<.2*(1-trait(e,'pace')))e.pauseT=.4+.4*(1-trait(e,'pace'));}
-          if(e.retreatT>0)e.retreatT-=dt;
+          if(e.retreatT>0)e.retreatT-=dt;if(e.fearT>0)e.fearT-=dt;   /* 0.12.959: the fear marker wears off on every zombie */
           if(!e.plan&&e.E.backline){const mx2=al.reduce((s,h)=>s+this.heroX(h),0)/Math.max(1,al.length);const rear=al.filter(h=>this.heroX(h)<=mx2);const back=rear.length?rear.reduce((b,h)=>!b||this.heroX(h)<this.heroX(b)?h:b,null):al.reduce((b,h)=>!b||Math.abs(this.heroX(h)-e.x)<Math.abs(this.heroX(b)-e.x)?h:b,null);e.target=back;e.think=99;}
           const nearestIn=L=>L.reduce((b,h)=>!b||Math.abs(this.heroX(h)-e.x)<Math.abs(this.heroX(b)-e.x)?h:b,null);
           if(e.plan&&(!e.target||!e.target.alive)){e.target=nearestIn(inLane)||nearestIn(al);e.thinkT=0;}
@@ -6560,8 +6561,7 @@ if(!K.ht&&!(this._kidHowl>this.t-2)){this._kidHowl=this.t;this.ev('kidhowl',{});
     for(const h of this.alive()){const CM=h.base&&h.base.char&&(h.base.char.abilities||[]).find(a=>a.id==='communion');if(!CM||Math.abs(this.heroX(h)-e.x)>CM.r)continue;
       h.en=Math.min(h.enMax||100,(h.en||0)+CM.en);this.healHero(h,h.max*CM.heal,true);this.fx.push({k:'soul',x:e.x,y:(e.gy||this.G)-12,tx:this.heroX(h),ty:(h.gy||this.G)-20,t:0,life:.6,raw:1});}}
   stepDark(dt,scroll){
-    for(const e of this.enemies){if(e.dead||!(e.hexT>0))continue;e.hexT-=dt;e.hexTick=(e.hexTick||0)+dt;if(e.hexTick>=.5){e.hexTick-=.5;this.hitEnemy(e,e.max*e.hexA.pct*.5,e.hexSrc&&e.hexSrc.alive?e.hexSrc:null,{nocrit:1,sure:1});}
-      if(e.fearT>0)e.fearT-=dt;}
+    for(const e of this.enemies){if(e.dead||!(e.hexT>0))continue;e.hexT-=dt;e.hexTick=(e.hexTick||0)+dt;if(e.hexTick>=.5){e.hexTick-=.5;this.hitEnemy(e,e.max*e.hexA.pct*.5,e.hexSrc&&e.hexSrc.alive?e.hexSrc:null,{nocrit:1,sure:1});}}
     this.stepEng(dt,scroll);this.stepSeeKyle(dt,scroll);this.stepHz(dt);this.stepCust(dt);
     if(!this.tentacles||!this.tentacles.length)return;
     for(const T of this.tentacles){T.t+=dt;T.x-=scroll*dt;T.aT+=dt;const A=T.A;

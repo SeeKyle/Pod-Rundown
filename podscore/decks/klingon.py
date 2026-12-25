@@ -34,11 +34,8 @@ TAGS = {
  "The Sword of Kahless": T('+2/+2; each attack: put a Klingon/Warrior from the top five onto the battlefield',
     pump(2, 4, equip=2), cheat(3, 0, 4, eng=1, odds=0.8)),
  "Relic of Legends": T('any color; tap an untapped legend (Worf, Kor, Kurn, Martok, Kang...) for another', ramp(1.5, 3, color=2)),
- "Rite of Oblivion": T('sacrifice a permanent (a token): exile any nonland permanent; flashback',
-    answer(2, 'exile', hits='any', cond=0.9, kinds='caep'), second_life('flashback', answer(4, 'exile', hits='any', kinds='caep'))),
  "Ruinous Ultimatum": T('destroy every nonland permanent your opponents control', answer(7, wipe=1, oneside=1, kinds='caep'), swing('L', 7, what='one-sided board wipe')),
  "The Promise of Kahless": T('sacrifice a Warrior: every other Klingon/Warrior in the graveyard comes back', survive(5, mass=1, part='Recover')),
- "Glory to the Empire!": T('three hasty 2/1 Warriors; team has melee (+3/+3 when attacking all three)', wide(6, 6), board(3, 10, 6)),
  "Rite of Ascension": T('battlefront: a tapped attacking 2/1 Warrior per opponent attacked, every attack', wide(6, 4, eng=1)),
  "Sins of the Father": T('saga: each opponent sacrifices a nontoken creature; a 2/1 Warrior per opponent; exile a graveyard and drain',
     answer(5, 'edict', hits='2'), wide(6, 5), drain(3, 5, cond=0.6)),
@@ -52,23 +49,31 @@ TAGS = {
  "Fire Lord Zuko": T('each spell cast or permanent played from exile (Worf) puts a +1/+1 counter on the whole team; attack mana that only lasts through combat', board(1, 8, 3, cond=0.8), scale(ramp(2, 3, kind='E'), 0.2), body(2, 4)),
  "Alesha, Who Laughs at Fate": T('first strike; a counter every attack; raid: returns a creature up to her power every end step', survive(3, ret=1, eng=1), board(1, 1, 3), body(2, 2)),
  "Solemn Doomguide": T('4/5 flier; every dead Warrior gets unearth: back hasty for 2 mana, once', tall(4, 5), evasive(4, 'fly'), survive(5, ret=1, eng=1), second_life('unearth for your dead Warriors')),
+ # 0.12.959: Kyle's seven swaps (five he picked, plus Boros Signet and Rograkh), tagged line by line from the card text.
+ "Sunforger": T('+4/+0; unattach for R/W: find a red or white instant (Path, Valorous Stance, Return to Dust, Deflecting Palm, And They Shall Know No Fear) and cast it free',
+    pump(4, 3, equip=3), scale(tutor('bf', 't', 3, inst=1, eng=1), 0.6)),
+ "And They Shall Know No Fear": T('instant: name Warrior, the whole team gets +1/+0 and indestructible', survive(2, protall=1, ind=1, inst=1), board(1, 8, 2, oneoff=1, cond=0.5)),
+ "Deflecting Palm": T('instant: prevent one source\'s damage to you and throw it back at its controller', survive(2, prevent=0.5, inst=1), finish('Burst', 7, 2, inst=1, cond=0.6), politics(2, punish=1, inst=1)),
+ "Indelicate Healer": T("team lifelink whenever a Klingon or Warrior enters, so most turns", survive(3, life=6, eng=1), body(3, 3)),
+ "Odric, Lunarch Marshal": T('each combat the team shares flying, first strike, menace, trample, deathtouch and more from whoever has it',
+    gives_ev(8, 'fly', 4, eng=1, cond=0.8), finish('Overrun', 10, 4, eng=1, cond=0.4), body(3, 3)),
+ "Rograkh, Son of Rohgahh": T('free 0/1 Warrior with first strike, menace and trample: holds the pumps, shares its keywords through Odric, or feeds Kor', evasive(2, 'menace'), body(0, 1)),
  "Canyon Slough": T('tapped B/R typed dual; cycling', land(1, C, 'T', typed=1, flex=1)),
  "Unclaimed Territory": T('colorless, or any color for Warrior creature spells (name Warrior)', land(1, C)),
  "Glittering Massif": T('tapped R/W typed dual; cycling', land(1, C, 'T', typed=1, flex=1)),
- "Umbral Expanse": T('tapped W/B typed dual; cycling', land(1, C, 'T', typed=1, flex=1)),
  "Eclipsed Steppe": T('W/B typed dual, untapped with two basics', land(1, C, 0.7, typed=1)),
  "Vault of Champions": T('W/B, untapped in multiplayer', land(1, C)),
 }
 
 # cards already tagged in other decks: copy those tags
-_SRC = {'zurgo': ["Mardu Siegebreaker", "Duke Ulder Ravengard", "Kargan Warleader", "Crippling Fear", "Raiders' Spoils", 
+_SRC = {'zurgo': ["Mardu Siegebreaker", "Boros Signet", "Kargan Warleader", "Crippling Fear", "Raiders' Spoils", 
                    "Primaris Eliminator", "Harper Recruiter", "Ultramarines Honour Guard", "Ogre Battledriver",
-                   "Infantry Shield", "Phlage, Titan of Fire's Fury", "Merciless Executioner", "Greven, Predator Captain",
+                   "Infantry Shield", "Merciless Executioner", "Greven, Predator Captain",
                   "Zurgo, Thunder's Decree",  "Fleshbag Marauder",  "Arcane Signet", "Sol Ring",
                   "Battlefield Forge", "Ash Barrens", "Nomad Outpost", "Path of Ancestry", "Smoldering Marsh", "Blood Crypt", "Marsh Flats", "Bloodstained Mire"],
-        'casino': ["Professional Face-Breaker"], 'eddie_narset': ["Combat Celebrant"], 'family': ["Mind Stone", "Path to Exile"],
+        'casino': ["Professional Face-Breaker"], 'eddie_narset': ["Combat Celebrant"], 'family': ["Path to Exile"],
         'mathas': ["Talisman of Conviction", "Talisman of Hierarchy", "Talisman of Indulgence", "Night's Whisper", "Foreboding Ruins", "Furycalm Snarl", "Shineshadow Snarl"],
-        'eddie_vivi': ["Disrupt Decorum"], 'eddie_splinter': ["Vindicate"], 'depala': ["Return to Dust", "Clifftop Retreat", "Command Tower", "Rogue's Passage"],
+        'eddie_splinter': ["Vindicate"], 'depala': ["Return to Dust", "Clifftop Retreat", "Command Tower", "Rogue's Passage"],
         'mech': ["Dragonskull Summit"], 'thing': ["Exotic Orchard", "Radiant Summit"], 'grim': ["Isolated Chapel"]}
 for _d, _names in _SRC.items():
     _m = importlib.import_module(_d)
@@ -79,7 +84,7 @@ for _n in ["Exotic Orchard", "Radiant Summit", "Isolated Chapel", "Clifftop Retr
     fix_land(TAGS, _n, C, _e)
 
 # Zurgo is in the 99 here: the copy makers' tokens leave at end of turn unless he is out
-for _n, _k in [("Mardu Siegebreaker", 0.8), ("Duke Ulder Ravengard", 0.85), ("Infantry Shield", 0.8)]:
+for _n, _k in [("Mardu Siegebreaker", 0.8), ("Infantry Shield", 0.8)]:
     _note, _ents = TAGS[_n]
     TAGS[_n] = (_note.replace(' (Warriors stay)', '').replace(' (Warrior copies stay)', '').replace(' (Warriors stay)', '') + ' (temporary unless Zurgo is out)',
                 [dict(e, pts=round(e['pts'] * _k, 3)) if e['kind'] == 'wide' else e for e in _ents])
@@ -91,7 +96,6 @@ TAGS["Zurgo, Thunder's Decree"] = ('mobilize 2; while he is out, Warrior tokens 
 META['cmd_engine'] = {"Worf, Defiant Commander": ['draw']}
 
 # 0.12.939 missed-tag audit: effects in the card text that a rule or a same-effect card already scores
-add_tags(TAGS, 'Glory to the Empire!', '', finish('Overrun', 12, 6, eng=1, cond=0.5))
 add_tags(TAGS, 'Korok, Liberated Rage', '', finish('Overrun', 16, 4, eng=1, cond=0.6))
 add_tags(TAGS, 'Kor, Cause of Vengeance', '', finish('Overrun', 12, 4, eng=1, cond=0.5))
 add_tags(TAGS, 'Gnarling Targ', '', finish('Overrun', 14, 5, eng=1, cond=0.6))
