@@ -47,6 +47,8 @@ t = t.replace('__SIMDATA__', _json.dumps(_sd).replace('</', '<\\/'))
 t = t.replace('__SIMENGINE__', open('/home/claude/podscore2/sim_engine.js').read())
 t = t.replace('__STORYKIT__', json.dumps(dict(KIT, __pair=PAIR), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 t = t.replace('__OUTCOMES__', open('/home/claude/podscore2/pod_outcomes.json').read().replace('</', '<\\/'))
+_hh = [f"{x['deck']} has {len(x['hh'])}" for x in d['takeaways'] if len(x.get('hh') or []) != 8]   # 0.12.966 (Kyle): always 8 Heavy Hitters
+if _hh: raise SystemExit('Heavy Hitters should be 8: ' + ', '.join(_hh))
 from repair_sync import sync as _sync
 _RP = _sync(d)   # 0.12.558: Garage / Needs Repair picks (the 0.12.349 + 0.12.365 passes) saved as data
 for _k in d['takeaways']:

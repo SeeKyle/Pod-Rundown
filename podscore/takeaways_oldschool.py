@@ -28,7 +28,6 @@ T['oldschool'] = dict(
  removal_text="Lots against creatures that fight: about 24 answers, most of them reusable. The catch is that most only hit attackers or blockers. Catapult Master, Hand of Justice, Steam Catapult and Out of Time handle the rest. Low against artifacts and enchantments: only Aven Cloudchaser and Soltari Visionary touch enchantments, and nothing touches artifacts.",
  hh=_hh(("Reconnaissance", "Jareth attacks, hits, then untaps and still blocks. For free."),
         ("Catapult Master", "Tap five Soldiers, exile any creature. Ten Soldiers, two creatures."),
-        ("Hand of Justice", "Destroys any creature, every single turn."),
         ("Cathars' Crusade", "Every creature you play grows the whole team."),
         ("Slate of Ancestry", "Discard your hand, then draw a card for every creature you control. Best when your hand is already empty."),
         ("Skullclamp", "All those 1-toughness Soldiers are two cards each."),
