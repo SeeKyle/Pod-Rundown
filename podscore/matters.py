@@ -1,6 +1,6 @@
 """Matters formula (0.12.313, retuned 0.12.315-0.12.320; engine rebuilt 0.12.558 from the live site) (Kyle's Deck_Bump_Formula):
 card value x (1 + rate*Y), Y = cards in the deck over the Matters type's flat value.
-Each card gets only its single best Matters boost (no stacking). Applied on top of every existing formula:
+A card gets every Matters boost it fits, layered from strongest to weakest (0.12.967). Applied on top of every existing formula:
 it scales the card's existing tag points, so nothing old is removed.
 0.12.647 (Kyle): Snow Matters 2% per card (was 4%). New Lifegain Matters. Typal made much easier but with a low
 ceiling: flat 15 (token makers of the type count), the type needs 2+ cards that care about it, members of the type
@@ -11,15 +11,24 @@ get the boost too.
 0.12.964 (Kyle): Noncreature 2.75%."""
 import re, json
 CT = json.load(open('/home/claude/podscore2/card_text.json'))
-FLAT = dict(typal=12, life=10, exile=10, graveyard=12, tokens=22, noncreature=26, lands=32, spells=35, enchantments=35, artifacts=40, snow=40)   # 0.12.961 (Kyle's numbers): cards of the type before it starts
-RATE = dict(life=0.02, exile=0.03, graveyard=0.03, tokens=0.025, noncreature=0.0275, lands=0.07, spells=0.03, enchantments=0.03, artifacts=0.025, snow=0.015)   # 0.12.961 (Kyle's numbers): boost per card over the start, no limit
+FLAT = dict(typal=12, life=10, exile=10, graveyard=12, tokens=22, noncreature=26, lands=32, spells=35, enchantments=35, artifacts=40, snow=40, death=15, gear=9999, counters=10)   # gear is OFF (9999) until Kyle decides; tested at 12 / 2.5%
+# ^ 0.12.961 (Kyle's numbers): cards of the type before it starts
+RATE = dict(life=0.02, exile=0.03, graveyard=0.03, tokens=0.025, noncreature=0.0275, lands=0.07, spells=0.03, enchantments=0.03, artifacts=0.025, snow=0.015, death=0.025, gear=0.025, counters=0.025)   # 0.12.961 (Kyle's numbers): boost per card over the start, no limit
 TYPAL_RATE = (0.04, 0.035, 0.0275, 0.0225, 0.0175, 0.01, 0.005)   # 0.12.963 (Kyle): 4% a card over the start at MV 0, sliding down to 0.5% at MV 6+ (kept to quarters)
 def typal_rate(mv):
     return TYPAL_RATE[min(6, max(0, int(mv)))]
+LAYER = (1, 0.5, 0.25)   # 0.12.967 (Kyle): a card can be boosted by several formulas at once, strongest first: full, then half, then a quarter
+GEAR_SELF = 0
 TYPAL_CARE = 2       # the type is only a theme when 2+ cards in the deck mention it
 NAME = dict(life='Lifegain Matters', lands='Lands Matters', typal='Typal', spells='Spellslinger', noncreature='Noncreature Spells Matters',
-            graveyard='Graveyard Matters', artifacts='Artifacts Matters', enchantments='Enchantments Matters', tokens='Tokens Matters', snow='Snow Matters', exile='Exile Matters')
+            graveyard='Graveyard Matters', artifacts='Artifacts Matters', enchantments='Enchantments Matters', tokens='Tokens Matters', snow='Snow Matters', exile='Exile Matters', death='Sacrifice and Death Matters', gear='Gear Matters', counters='+1/+1 Counters Matter')
 SEES = {
+ # payoffs for creatures dying or being sacrificed (a card that only cares about its own death doesn't count)
+ 'death': r"whenever [^.\n]{0,40}\b(another|a|an|one or more|other|creatures?|nontoken) [^.\n]{0,60}(dies|die)\b|whenever (you|a player|an opponent|another player) sacrifices? |creatures? (that )?died this turn|for each creature that died|\bdevour\b|\bmorbid\b",
+ # payoffs for Equipment, Vehicles and Auras
+ 'gear': r"equipment (you control|spells?|cards?|attached)|\ban equipment\b|equipment or vehicle|vehicles? (you control|spells?|cards?|creatures?)|(a|each|target|another) vehicle|equipped creatures|creatures? (you control )?(that('s| is|'re| are) )?(enchanted|equipped)|for each (aura|equipment|vehicle)|auras? (you control|spells?|cards?)|\ban aura\b|attach (any|all|target|up to|an|a) |crews? (a )?vehicles?|modified",
+ # payoffs for +1/+1 counters
+ 'counters': r"with (a|an|one or more|\w+) (\+1/\+1 )?counters? on (it|them)|for each (\+1/\+1 )?counter|(number of|twice that many|double) [^.\n]{0,24}counters?|that many plus one|\bproliferate|whenever (you put|one or more|a) [^.\n]{0,30}\+1/\+1 counters?|remove (a|x|any number of|\w+) \+1/\+1 counters?|move [^.\n]{0,25}\+1/\+1 counters?",
  # 0.12.928 (Kyle) Exile Matters payoffs: cards that care when you cast or play from exile (paradox, "from anywhere other than your hand", "a spell from exile", cards that see cascade)
  'exile': r"from anywhere other than (your|their) hand|spells? (you cast )?from exile|cast [^.()]{0,25}from exile|play [^.()]{0,25}from exile|cast a spell with cascade",
  'lands': r"play an additional land|play (two|three) additional lands|landfall|whenever (a|one or more|another) lands? (you control )?enters?|(number of|for each) lands? (you control|on the battlefield|in your graveyard)|equal to the number of lands|differently named lands|land cards? (in|from) your graveyard",
@@ -65,12 +74,16 @@ def names_type(t, tx):
     """the card's rules text names the creature type (not inside a card name like Spider-Gwen)"""
     return bool(re.search(r"(?<![-\w])(" + t + '|' + _plural(t) + r")(?![-\w'])", tx))
 def counts(cards):
-    n = dict(life=0, lands=0, spells=0, noncreature=0, graveyard=0, artifacts=0, enchantments=0, tokens=0, snow=0, exile=0)
+    n = dict(life=0, lands=0, spells=0, noncreature=0, graveyard=0, artifacts=0, enchantments=0, tokens=0, snow=0, exile=0, death=0, gear=0, counters=0)
     typ = {}
     for c in cards:
         tl, tx = _tl(c['name']) if c['note'] != 'basic land' else (('Basic Snow Land' if c['name'].startswith('Snow-Covered') else 'Basic Land'), '')
         low = tx.lower()
         if tx and exile_cast(tx): n['exile'] += 1   # 0.12.928 Exile Matters
+        bare = re.sub(r'\([^)]*\)', '', tx)
+        if not c.get('is_land') and re.search(r"sacrifices? (a|an|another|two|three|x|any number|one or more|all)\b|\b(dies|died this turn)\b|\b(devour|casualty|exploit|morbid)\b", re.sub(r"sacrifice an? (treasure|clue|food|land)[^.]*", '', bare, flags=re.I), re.I): n['death'] += 1
+        if re.search(r'Equipment|Vehicle|Aura\b', tl): n['gear'] += 1
+        if re.search(r"\+1/\+1 counter|\bproliferate|\bmodular \d|\bfabricate|\badapt \d|\bevolve\b|\bmentor\b|\bsupport \d|\bbolster", bare, re.I): n['counters'] += 1
         if 'Snow' in tl: n['snow'] += 1   # 0.12.315 Snow Matters: snow cards (snow basics count)
         if not c.get('is_land') and extra_land(tx): n['lands'] += 1   # 0.12.315: cards that put extra lands out count toward Lands Matters
         if c.get('is_land'): n['lands'] += 1
@@ -103,19 +116,19 @@ def apply(cards, M):
     for c in cards:
         if c['note'] == 'basic land': continue
         tl, tx = _tl(c['name'])
-        best = (0, None)   # best = (boost, name)
+        fits = []   # every formula this card fits: (boost, name)
         for k, rx in SEES.items():
-            if Y.get(k) and Y[k] * RATE[k] > best[0] and re.search(rx, re.sub(r'\([^)]*\)', '', tx) if k == 'exile' else tx, re.I): best = (Y[k] * RATE[k], NAME[k])
+            if Y.get(k) and re.search(rx, re.sub(r'\([^)]*\)', '', tx) if k in ('exile', 'death', 'gear', 'counters') else tx, re.I): fits.append((Y[k] * RATE[k], NAME[k]))
+        if GEAR_SELF and Y.get('gear') and NAME['gear'] not in [f[1] for f in fits] and re.search(r'Equipment|Vehicle|Aura\b', tl): fits.append((Y['gear'] * GEAR_SELF, NAME['gear']))
         tr = typal_rate(c['mv']) if ytyp else 0
-        for t, y in ytyp.items():
-            if y * tr > best[0] and (names_type(t, tx) or t in _subtypes(tl)):   # 0.12.647: cards that care about the type and the type's own members
-                best = (y * tr, 'Typal (' + t + ')')
-        if best[1]:
-            picks.append((c, best[1], 1 + best[0]))
-    tx_extra = sum(sum(e['pts'] for e in c['entries']) * (m - 1) for c, nm, m in picks if nm.startswith('Typal'))
-    info['typal_points'] = round(tx_extra, 2)
-    for c, nm, m in picks:
+        ty = [(y * tr, 'Typal (' + t + ')') for t, y in ytyp.items() if names_type(t, tx) or t in _subtypes(tl)]   # 0.12.647: cards that care about the type and the type's own members
+        if ty: fits.append(max(ty))   # Typal is one formula: only the card's best type
+        if fits:
+            fits.sort(reverse=True)
+            picks.append((c, fits, 1 + sum(b * LAYER[min(q, len(LAYER) - 1)] for q, (b, _) in enumerate(fits))))
+    info['typal_points'] = round(sum(sum(e['pts'] for e in c['entries']) * b * LAYER[min(q, len(LAYER) - 1)] for c, fits, m in picks for q, (b, nm) in enumerate(fits) if nm.startswith('Typal')), 2)
+    for c, fits, m in picks:
         for e in c['entries']: e['pts'] = round(e['pts'] * m, 4)
-        c['matters'] = (nm, round(m, 3))
-        info['boosted'].append((c['name'], nm, round(m, 3)))
+        c['matters'] = (' + '.join(nm for _, nm in fits), round(m, 3))
+        info['boosted'].append((c['name'], c['matters'][0], round(m, 3)))
     return info
