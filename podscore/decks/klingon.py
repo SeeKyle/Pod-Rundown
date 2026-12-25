@@ -50,6 +50,7 @@ TAGS = {
  "Alesha, Who Laughs at Fate": T('first strike; a counter every attack; raid: returns a creature up to her power every end step', survive(3, ret=1, eng=1), board(1, 1, 3), body(2, 2)),
  "Solemn Doomguide": T('4/5 flier; every dead Warrior gets unearth: back hasty for 2 mana, once', tall(4, 5), evasive(4, 'fly'), survive(5, ret=1, eng=1), second_life('unearth for your dead Warriors')),
  # 0.12.959: Kyle's seven swaps (five he picked, plus Boros Signet and Rograkh), tagged line by line from the card text.
+ "Oketra's Monument": T('white creature spells cost 1 less (15 of 33); every creature spell you cast, any color, also makes a 1/1 vigilance Warrior', scale(ramp(1, 3, boost=True), 0.45), wide(2, 3, eng=1)),
  "Sunforger": T('+4/+0; unattach for R/W: find a red or white instant (Path, Valorous Stance, Return to Dust, Deflecting Palm, And They Shall Know No Fear) and cast it free',
     pump(4, 3, equip=3), scale(tutor('bf', 't', 3, inst=1, eng=1), 0.6)),
  "And They Shall Know No Fear": T('instant: name Warrior, the whole team gets +1/+0 and indestructible', survive(2, protall=1, ind=1, inst=1), board(1, 8, 2, oneoff=1, cond=0.5)),
@@ -67,7 +68,7 @@ TAGS = {
 
 # cards already tagged in other decks: copy those tags
 _SRC = {'zurgo': ["Mardu Siegebreaker", "Boros Signet", "Kargan Warleader", "Crippling Fear", "Raiders' Spoils", 
-                   "Primaris Eliminator", "Harper Recruiter", "Ultramarines Honour Guard", "Ogre Battledriver",
+                   "Primaris Eliminator", "Harper Recruiter", "Ultramarines Honour Guard", 
                    "Infantry Shield", "Merciless Executioner", "Greven, Predator Captain",
                   "Zurgo, Thunder's Decree",  "Fleshbag Marauder",  "Arcane Signet", "Sol Ring",
                   "Battlefield Forge", "Ash Barrens", "Nomad Outpost", "Path of Ancestry", "Smoldering Marsh", "Blood Crypt", "Marsh Flats", "Bloodstained Mire"],
