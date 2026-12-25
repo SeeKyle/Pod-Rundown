@@ -8,7 +8,7 @@ for(const D of GEAR_DB)if(D.p.some(p=>p.t==='summon'))D.sumG=1;   /* PvP rivals:
 Object.assign(POT,{surge:['Drink: his magic hits {p}% harder for 8s','drink'],siren:['Drink: for 8s his pets and summons hit {p}% harder and attack half that much faster','drink']});
 Object.assign(Game.prototype,{
   sumM(h){const S=(h&&h.gs6)||{},s=h&&h.sirU>this.t?h.sirB||0:0;const c=h&&h.setN&&h.setN.sum>=3?.05*Math.min(5,this.setCount(h)):0;return {dmg:(S.sumDmg||0)/100+s+c,spd:(S.sumSpd||0)/100+s*.5+c,hp:(S.sumHp||0)/100,crit:(S.sumCrit||0)/100,dur:(S.sumDur||0)/100};}
-  ,hasSum(h){return (this.thralls||[]).some(T=>T.owner===h)||(this.sbots||[]).some(b=>b.src===h&&!b.gone)||(this.tentacles||[]).some(T=>T.src===h&&!T.done)||(this.clones||[]).some(c=>c.owner===h||c.painter===h)||(this.pslimes||[]).some(p=>p.owner===h)||(this.sum7||[]).some(U=>U.h===h)||(this.pets||[]).some(p=>p.owner===h&&p.alive)||!!(h.falc&&h.falc.st!=='dead');}
+  ,hasSum(h){return (this.thralls||[]).some(T=>T.owner===h)||(this.sbots||[]).some(b=>b.src===h&&!b.gone)||(this.tentacles||[]).some(T=>T.src===h&&!T.done)||(this.clones||[]).some(c=>c.owner===h||c.painter===h)||(this.pslimes||[]).some(p=>p.owner===h)||(this.sum7||[]).some(U=>U.h===h)||(this.pets||[]).some(p=>p.owner===h&&p.alive)||!!(h.par&&h.alive);}
 });
 /* ---- SEASON 1: Dead Tide. Bought with PvP points; never drops, never sold or scrapped ---- */
 const SEASON={n:1,ilv:55,   /* high purple, low orange (Kyle): exactly the same on all twelve, and they all cost the same */
@@ -70,7 +70,7 @@ Object.assign(Game.prototype,{
   setFoes(h,r){const hx=this.heroX(h);return this.enemies.filter(e=>!e.dead&&!e.mcPup&&e.x>-4&&e.x<this.W+4&&Math.abs(e.x-hx)<=r);}
   ,setDmg(h,n,f){return this.rollDice([n,f])*(h.atk/h.base.atk)*1.5;}
   ,setShove(e,x,v){if(e.boss||e.dead||e.fly)return;e.kbv=Math.max(e.kbv||0,v*(1-((e.E&&e.E.kbRes)||0)));e.kbDir=e.x>=x?1:-1;}
-  ,setCount(h){return (this.thralls||[]).filter(T=>T.owner===h).length+(this.sbots||[]).filter(b=>b.src===h&&!b.gone).length+(this.tentacles||[]).filter(T=>T.src===h&&!T.done).length+(this.clones||[]).filter(c=>c.owner===h||c.painter===h).length+(this.pslimes||[]).filter(p=>p.owner===h).length+(this.sum7||[]).filter(U=>U.h===h).length+(this.pets||[]).filter(p=>p.owner===h&&p.alive).length+(h.falc&&h.falc.st!=='dead'?1:0);}
+  ,setCount(h){return (this.thralls||[]).filter(T=>T.owner===h).length+(this.sbots||[]).filter(b=>b.src===h&&!b.gone).length+(this.tentacles||[]).filter(T=>T.src===h&&!T.done).length+(this.clones||[]).filter(c=>c.owner===h||c.painter===h).length+(this.pslimes||[]).filter(p=>p.owner===h).length+(this.sum7||[]).filter(U=>U.h===h).length+(this.pets||[]).filter(p=>p.owner===h&&p.alive).length+(h.par&&h.alive?1:0);}
   /* The Drowned Guard: a hit is coming in */
   ,setTaken(h,amt,from){const N=h.setN;if(h.underT>0)return 0;if(!(amt>0)||!(N.tank>=3))return amt;amt*=1-.02*(h.barn||0);
     if(from&&from.E&&!from.dead&&!this._inProj&&Math.abs(from.x-this.heroX(h))<45&&!(h.barnT>this.t)){h.barnT=this.t+.35;h.barn=(h.barn||0)+1;if(h.barn>=10){h.barn=0;const hx=this.heroX(h),gy=h.gy||this.G;this.text(hx,gy-58,'BARNACLE BURST!','#3af0d0');this.pfx({s:'wave',x:hx,y:gy,r:50,life:.5,c:'#3af0d0'});this.ev('boom',{});

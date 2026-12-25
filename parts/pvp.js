@@ -107,7 +107,7 @@ class PvpGame extends Game{
       if(!h.looting||h.looting.S!==S)h.looting={S,t:0,T:PVP.lootT};h.looting.t+=dt;h.pauseT=Math.max(h.pauseT||0,.08);h.moving=false;   /* rummaging */
       if(h.looting.t>=PVP.lootT){S.cd=S.cdT||PVP.lootCd;h.looting=null;for(const Q of [this,this.foe])for(const o of Q.heroes)if(o.goal&&o.goal.ref===S)o.flagT=0;this.takeGoods(G,h,S.pts);}}}
   /* 0.12.919 (Kyle) an internal cooldown on every ability in PvP: resets and refunds can't chain the same ability back to back */
-  fairStep(){for(const h of this.heroes){if(h.pet||!h.base||!h.base.char)continue;const F=h.icF||(h.icF={});for(const a of h.base.char.abilities||[]){const k=CD_KEY[a.id];if(!k||a.passive||!(a.cd>2)||a.id==='candles'||a.id==='partshot')continue;const c=F[k]||(F[k]={v:0,t:0}),v=h[k]||0;
+  fairStep(){for(const h of this.heroes){if(h.pet||!h.base||!h.base.char)continue;const F=h.icF||(h.icF={});for(const a of h.base.char.abilities||[]){const k=CD_KEY[a.id];if(!k||a.passive||!(a.cd>2)||a.id==='candles')continue;const c=F[k]||(F[k]={v:0,t:0}),v=h[k]||0;
         if(v>c.v+.6)c.t=this.t+Math.max(1.5,a.cd*PVP.abFloor);if(c.t>this.t&&v<c.t-this.t)h[k]=c.t-this.t;c.v=h[k]||0;}}}
   /* ---- 0.12.925 (Kyle) THE TETHER: a team of 3 always fits on one screen. Both teams work the same way. */
   crew(){return this.heroes.filter(h=>!h.pet&&!h.dog&&(h.alive||h.downed));}

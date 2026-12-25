@@ -27,3 +27,8 @@ Kyle (SeeKyle) is not a coder. Claude does all the coding. Don't portray Kyle as
 - No repeated bonuses in a chain or in a tier column (run rowcheck.js and chaincheck.js).
 - At least 1-3 talents per tree add a new effect or something fun, even almost changing how a skill works.
 - Skill upgrades are written for each skill module choice. A few can be generic, but each skill choice needs its own different aspects, not copy-paste of the same tweaks.
+
+## 0.12.972 notes
+- The Vampire_Hunter's code key is still `falconer` (saves depend on it). His engine is parts/hunter.js, art in art_src/hunter/.
+- Captain_Saltjaw's flintlock is `CHAR.pirate.ranged` with `own:1`: capStep fires it, the shared gun code skips it. The parrot (Hardtack) is `h.par` in parts/pirate.js.
+- Roles: every role stays on 3 or 4 heroes; nobody gets a fifth until all have 4 (Kyle's ruling).

@@ -12,6 +12,7 @@ src = src.replace('/*__PVP__*/', open(D+'/parts/voices.js').read()+open(D+'/part
 src = src.replace('/*__SEASON__*/', open(D+'/parts/season.js').read())   # 0.12.920 season gear, item level, power
 src = src.replace('/*__RYDER__*/', open(D+'/parts/ryder.js').read())   # 0.12.932 Captain_Ryder
 src = src.replace('/*__MEAT__*/', open(D+'/parts/meat.js').read())   # 0.12.930 Meat
+src = src.replace('/*__HUNTER__*/', open(D+'/parts/hunter.js').read())   # 0.12.972 Vampire_Hunter
 src = src.replace('/*__PIRATE__*/', open(D+'/parts/pirate.js').read())   # 0.12.919 Captain_Saltjaw
 src = src.replace('/*__CRAWLUI__*/', ui).replace('__VER__', str(int(time.time())))
 open(D+'/crawl.js', 'w').write(src)
