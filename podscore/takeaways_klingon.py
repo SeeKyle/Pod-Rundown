@@ -12,7 +12,7 @@ T['klingon'] = dict(
          ("Battlefront swarm", "Rite of Ascension with Korok: three new 2/1s every attack and the whole team pumped by 3."),
          ("Extra combat", "Combat Celebrant exerts to untap everything for a second attack, and battlefront triggers all over again."),
          ("Ping out", "Gagh Slinger, Warleader's Call and Curzon Dax drain each opponent every time a Warrior enters or dies.")),
- fears=["Finish is still low (5): it wins by swinging with a wide, pumped army, so one fog or a wall of blockers can stall it.",
+ fears=["Finish is only middling (6): it wins by swinging with a wide, pumped army, so one fog or a wall of blockers can stall it.",
         "Board wipes reset the tokens. The Promise of Kahless brings the Warriors back, Solemn Doomguide lets dead ones come back hasty for 2 mana, and Alesha returns one a turn.",
         "Cards is on the low side (6): once Worf is gone, the draws come from creatures that have to attack."],
  tips=["With Fire Lord Zuko out, play a land Worf exiled too: it enters from exile, so the whole team gets a counter.",

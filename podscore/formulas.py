@@ -5,6 +5,7 @@ STATS = ['mana', 'cards', 'consistency', 'threats', 'finish', 'reach',
          'interaction', 'survival', 'politics']
 CF = {1: 0.0, 2: 0.5, 3: 0.75, 4: 1.0, 5: 1.0}   # color factor
 
+# 0.12.971 (Kyle): every formula that charged 0.10 a mana past 1 now charges 0.20 a mana past 2
 def _mvp(mv, rate, floor=1):
     return rate * max(0, mv - floor)
 
@@ -91,17 +92,17 @@ def tall(power, mv, lvl=0, hard=0, haste=0, cond=1.0, label=None):
     return [E('threats', s, label or f'Threat: Tall ({power:g}){tag} (MV:{mv})', kind='tall', bomb=lvl == 'B', haste=bool(haste))]
 
 def nc_threat(mv, lvl='P', label=None):
-    s = 0.05 + {'P': 0.25, 'B': 0.5}[lvl] - _mvp(mv, 0.10)
+    s = 0.05 + {'P': 0.25, 'B': 0.5}[lvl] - _mvp(mv, 0.20, floor=2)
     return [E('threats', s, label or f"Threat: Must-Answer ({'Bomb' if lvl=='B' else 'Pressure'}) (MV:{mv})", kind='ncthreat')]
 
 def wide(power, mv, eng=0, cost=0, label=None):
-    s = 0.05 + 0.25 * power + 0.5 * eng - 0.25 * cost - _mvp(mv, 0.10)
+    s = 0.05 + 0.25 * power + 0.5 * eng - 0.25 * cost - _mvp(mv, 0.20, floor=2)
     if not eng:
         s *= 0.75
     return [E('threats', s, label or f"Threat: Wide ({power:g}{'/turn' if eng else ''}) (MV:{mv})", kind='wide', eng=eng)]
 
 def board(boost, creatures, mv, oneoff=0, cond=1.0, label=None):
-    s = (0.05 + 0.10 * min(20, boost * creatures) - _mvp(mv, 0.10)) * cond
+    s = (0.05 + 0.10 * min(20, boost * creatures) - _mvp(mv, 0.20, floor=2)) * cond
     if oneoff:
         s *= 0.75
     return [E('threats', s, label or f'Threat: Board Power (+{boost:g} x {creatures:g}) (MV:{mv})', kind='board', boost=boost, cr=creatures, mv=mv, oneoff=oneoff, cond=cond)]
@@ -123,7 +124,7 @@ def finish(typ, amt, mv, eng=0, inst=0, again=0, sym=0, cond=1.0, label=None):
         s += 0.75
     if typ == 'Burst':
         s += 0.30
-    s += 0.5 * eng + 0.25 * inst - 0.25 * again - _mvp(mv, 0.10)
+    s += 0.5 * eng + 0.25 * inst - 0.25 * again - _mvp(mv, 0.20, floor=2)
     if sym:
         s *= 0.75
     s *= cond
@@ -143,7 +144,7 @@ def evasive(power, ev, two=0, label=None):
 
 def gives_ev(power, ev, mv, eng=0, cost=0, oneoff=0, cond=1.0, label=None):
     lvl = EV[ev]
-    s = 0.05 + 0.10 * power * lvl + 0.5 * eng - 0.25 * cost - _mvp(mv, 0.10)
+    s = 0.05 + 0.10 * power * lvl + 0.5 * eng - 0.25 * cost - _mvp(mv, 0.20, floor=2)
     if oneoff:
         s *= 0.75
     s *= cond
@@ -155,7 +156,7 @@ def gives_ev(power, ev, mv, eng=0, cost=0, oneoff=0, cond=1.0, label=None):
 
 def drain(dmg, mv, cond=1.0, label=None, poison=0, mill=0):
     d = dmg + 3 * poison + mill / 2
-    s = (0.05 + 0.15 * d - _mvp(mv, 0.10)) * cond
+    s = (0.05 + 0.15 * d - _mvp(mv, 0.20, floor=2)) * cond
     return [E('reach', s, label or f'Reach: Drain ({d:g}/cycle) (MV:{mv})', kind='drain')]
 
 # ---------------- INTERACTION ----------------
@@ -199,7 +200,7 @@ def survive(mv, prot1=0, protall=0, hexp=0, ind=0, ownkw=0, sac=0, sacfree=0, re
     s += 0.70 * fog + 0.75 * prevent   # 0.12.1 (Kyle): fogs and damage prevention score higher
     if tough:
         s += 0.05 * tough + 0.25 * bdt + 0.15 * bfly
-    s += 0.25 * inst + 0.5 * eng - _mvp(mv, 0.10)
+    s += 0.25 * inst + 0.5 * eng - _mvp(mv, 0.20, floor=2)
     if part is None:
         part = 'Protect' if (prot1 or protall or sac or ownkw) else 'Recover' if (ret or mass or masssym or comeback or rebuild) else 'Endure'
     return [E('survival', s, label or f'Survive ({part}) (MV:{mv})', kind='survive', part=part)]
@@ -209,7 +210,7 @@ def politics(mv, hug=0, vote=0, monarch=0, fort=0, tax=0, punish=0, goad1=0, goa
              goadall=0, redirect=0, inst=0, eng=0, sym=0, label=None):
     s = 0.20 + 0.4 * hug + 0.4 * vote + 0.4 * monarch + 0.6 * fort + 0.5 * tax + 0.3 * punish
     s += 0.3 * goad1 + 0.25 * goadx + 0.75 * goadall + 0.4 * redirect
-    s += 0.25 * inst + 0.5 * eng - _mvp(mv, 0.10)
+    s += 0.25 * inst + 0.5 * eng - _mvp(mv, 0.20, floor=2)
     if sym:
         s *= 0.5
     levers = []

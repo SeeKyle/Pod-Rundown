@@ -70,7 +70,7 @@ T['eddie_cloud'] = dict(
  wins=_w(("Omnislash", "Cloud with Wrecking Ball Arm and Bladehold War-Whip: 14 double-strike damage."),
          ("Extra combats", "Tifa, Martial Artist or Genji Glove untap the team for another round."),
          ("Knights of Round", "Twelve Knights, then +2/+2 and indestructible for everyone.")),
- fears=["Interaction is the lowest stat (4): mostly tapped-creature kills and artifact hate.",
+ fears=["Interaction is one of the lowest stats (4): mostly tapped-creature kills and artifact hate.",
         "Threats lean on one suited-up creature; a wipe or bounce on Cloud costs a lot of gear time.",
         "Ultimate Magic: Meteor kills your own creatures too."],
  tips=["Attack with several equipped creatures: Cloud draws per equipped attacker.", "Get Cloud to 7 power for two Treasures on every attack.",

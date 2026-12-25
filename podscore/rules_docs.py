@@ -359,6 +359,10 @@ MATTERS FORMULA (deck themes; matters.py, runs after the +1/+1 counter rules)
     own creatures get the boost. 0.12.963 (Kyle): the rate is a slider on the card's own mana value:
     MV 0 4%, MV 1 3.5%, MV 2 2.75%, MV 3 2.25%, MV 4 1.75%, MV 5 1%, MV 6+ 0.5%.
 
+MANA COST PENALTY (0.12.971, Kyle)
+  Tokens, team pump, must-answer, finish, drain, giving evasion, survival and politics charge 0.20 per mana past 2 (was 0.10 past 1).
+  Unchanged: select 0.50 past 1; ramp, cheat, draw, tutor 0.25 past 1; answers 0.15 past 1; tall 0.08 past 3; swing 0.07 past 3.
+
 FROM POINTS TO RATINGS
   - Each stat's points = sum of card points + the deck-level checks in that stat's file.
   - Divide (0.10.19): the second-highest deck's points = 11 (rating = points / divide, rounded half up),

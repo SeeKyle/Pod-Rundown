@@ -59,7 +59,7 @@ def apply(cards, CT, mvp):
             what = ('Counter doubler' if k['dbl'] else 'Counter +1 adder') + (' (all counters)' if scope == 'all' else ' (+1/+1)')
             bd = [e for e in c['entries'] if e.get('kind') == 'board']
             cond = max([e.get('cond', 1.0) for e in bd] or [1.0])
-            s = max(0.0, (0.05 + 0.10 * x - mvp(c['mv'], 0.10)) * cond)
+            s = max(0.0, (0.05 + 0.10 * x - mvp(c['mv'], 0.20, floor=2)) * cond)
             lab = f"Threat: {what} on {n} counter cards (MV:{c['mv']:g})"
             if any(e['label'].startswith('Commander engine') for e in bd):   # a commander's own repeatable engine keeps its x2
                 s *= 2; lab = 'Commander engine (x2): ' + lab
@@ -70,8 +70,8 @@ def apply(cards, CT, mvp):
             for e in c['entries']:
                 if e.get('kind') == 'board' and not e.get('oneoff') and 'boost' in e:
                     b, cr, mv, cond = e['boost'], e['cr'], e['mv'], e.get('cond', 1.0)
-                    old = (0.05 + 0.10 * min(20, b * cr) - mvp(mv, 0.10)) * cond
-                    new = (0.05 + 0.10 * min(20, 2 * b * cr) - mvp(mv, 0.10)) * cond
+                    old = (0.05 + 0.10 * min(20, b * cr) - mvp(mv, 0.20, floor=2)) * cond
+                    new = (0.05 + 0.10 * min(20, 2 * b * cr) - mvp(mv, 0.20, floor=2)) * cond
                     if old <= 0 or new <= old: continue
                     e['pts'] = round(e['pts'] * new / old, 3)   # keeps any scale() the tag already had
                     e['label'] += ' (stacking engine x2)'

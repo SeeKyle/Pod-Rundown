@@ -13,7 +13,7 @@ T['ghost'] = dict(
          ("Passionate Archaeologist", "Ghost-Spider deals each exile spell's mana value to an opponent. A free 7-drop is 7 damage."),
          ("Free-spell avalanche", "Mind's Desire at the end of a busy turn, with Nalfeshnee copying what comes out."),
          ("Double strike", "Sunhome on Ghost-Spider, or Odric and Concerted Effort sharing Spider-Man 2099's double strike with the team.")),
- fears=["Finish and Survival are the lowest stats (3 and 3). One board wipe takes Ghost-Spider and all her counters.",
+ fears=["Finish and Survival are the lowest stats. One board wipe takes Ghost-Spider and all her counters.",
         "Cards you have to play this turn. Dig with no mana left and you just lose the card.",
         "Red mana. It's the biggest color by far and there are only 3 Mountains."],
  tips=["Play your exiled cards before the ones in your hand. Most of them disappear.",

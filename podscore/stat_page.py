@@ -42,11 +42,11 @@ STATDOCS = [
   what='What makes the table scared of you: big creatures, token armies, team pumps, must-answer permanents, game-flipping swings and quick evasive bodies.',
   formulas=[
    ('Tall (power 4+)', '(0.05 + 0.15·power + level + 0.25·hard to remove + 0.25·haste − 0.08·(MV − 3)) × condition', 'Level: pressure 0.25 · bomb 0.5.'),
-   ('Wide', '(0.05 + 0.25·power made + 0.5·engine − 0.25·costs extra − 0.10·(MV − 1)) × 0.75 if one-shot', ''),
-   ('Board Power', '(0.05 + 0.10·min(20, boost × creatures) − 0.10·(MV − 1)) × condition × 0.75 if one-shot', ''),
+   ('Wide', '(0.05 + 0.25·power made + 0.5·engine − 0.25·costs extra − 0.20·(MV − 2)) × 0.75 if one-shot', ''),
+   ('Board Power', '(0.05 + 0.10·min(20, boost × creatures) − 0.20·(MV − 2)) × condition × 0.75 if one-shot', ''),
    ('Pump Equipment / Aura', 'Board Power(extra power on one creature) × 0.8 for Auras − 0.05·(equip cost − 2)',
     'Double strike or doubling adds the carrier\'s power again. Equipment also gets +0.15 Survival. Free-equip decks get the equip penalty back.'),
-   ('Must-answer', '0.05 + level − 0.10·(MV − 1)', 'Noncreature permanents the table has to deal with.'),
+   ('Must-answer', '0.05 + level − 0.20·(MV − 2)', 'Noncreature permanents the table has to deal with.'),
    ('Swing', 'size + 0.5·engine + 0.25·instant − 0.07·(MV − 3)', 'Size: small 0.25 · medium 0.5 · large 0.75.'),
    ('Quick Air', '0.10 + 0.05·min(3, power) + 0.10·max(0, 3 − MV)', 'Automatic for evasive creatures that aren\'t Tall.'),
   ],
@@ -57,7 +57,7 @@ STATDOCS = [
  dict(key='clock', icon='🏁', name='Finish',
   what='Ways to actually end the game: burst damage, extra combats and turns, damage doublers, overruns, alternate wins, combo pieces and suited-up one-shot creatures.',
   formulas=[
-   ('Finish', '(0.05 + type + 0.5·engine + 0.25·instant − 0.25·needs repeating − 0.10·(MV − 1)) × 0.75 if it helps opponents × condition',
+   ('Finish', '(0.05 + type + 0.5·engine + 0.25·instant − 0.25·needs repeating − 0.20·(MV − 2)) × 0.75 if it helps opponents × condition',
     'Type: Alt Win 1.5 · Combo Piece 0.5 · damage D: 0.06·min(D, 20) + 0.03·(D − 20, up to 60) · Extra Turn +0.75 · Burst +0.30.'),
    ('Suit Up', 'Finish(hit) × 0.5 (× 0.8 Auras) − equip penalty, when hit ≥ 6',
     'Hit = (carrier power + boost) × 2 with double strike × 2 with doubling. Carrier: 3 by default (Depala and Felothar 4, Kotis 5).'),
@@ -70,8 +70,8 @@ STATDOCS = [
   what='Getting damage through: evasion on your creatures, giving evasion to others, and drain, burn, poison and mill that skip combat.',
   formulas=[
    ('Evasive', '0.05 + 0.10·power·level', 'Level: unblockable 1 · shadow/skulk 0.8 · flying 0.7 · menace 0.6 · trample 0.5 · landwalk 0.4 (+0.1 for a second keyword).'),
-   ('Gives evasion', '(0.05 + 0.10·power·level + 0.5·engine − 0.25·costs extra − 0.10·(MV − 1)) × 0.75 if one-shot × condition', ''),
-   ('Drain', '(0.05 + 0.15·D − 0.10·(MV − 1)) × condition', 'D = damage per cycle + 3·poison + mill ÷ 2.'),
+   ('Gives evasion', '(0.05 + 0.10·power·level + 0.5·engine − 0.25·costs extra − 0.20·(MV − 2)) × 0.75 if one-shot × condition', ''),
+   ('Drain', '(0.05 + 0.15·D − 0.20·(MV − 2)) × condition', 'D = damage per cycle + 3·poison + mill ÷ 2.'),
   ],
   checks=['No deck checks: Reach is the sum of its cards.'],
   rating='Rating = points ÷ (second-best deck ÷ 11): the top one or two decks land over 10.'),
@@ -88,7 +88,7 @@ STATDOCS = [
  dict(key='staying', icon='🔰', name='Survival',
   what='Staying in the game: protection, sacrifice outlets, recursion, coming back, life gain, fogs and big blockers.',
   formulas=[
-   ('Survive', '0.05 + protection + recursion + life + fogs + blockers + 0.25·instant + 0.5·engine − 0.10·(MV − 1)',
+   ('Survive', '0.05 + protection + recursion + life + fogs + blockers + 0.25·instant + 0.5·engine − 0.20·(MV − 2)',
     'Protection: one creature 0.40 · team 0.75 · hexproof +0.25 · indestructible +0.25 · protects itself 0.10 · sac outlet 0.25 (+0.25 free). Recursion: return 0.5 + 0.25 each extra · mass 1.5 · symmetric mass 0.75 · comes back 0.40 · rebuild 0.15. Life: 0.05 per life each turn · 0.025 per one-off life. Fog 0.40 · prevent 0.50. Blockers: 0.05·toughness + 0.25 deathtouch + 0.15 flying.'),
    ('Automatic', 'Vehicles +0.15 · Equipment +0.15 · small creatures get a blocker body score', ''),
   ],
@@ -97,7 +97,7 @@ STATDOCS = [
  dict(key='control', icon='🗣️', name='Politics',
   what='Steering the table: deals (group hug, votes, monarch, gifts), deterrents (pillowfort, taxes, punishers) and direction (goad, redirect, aimed removal).',
   formulas=[
-   ('Politics', '(0.20 + 0.4·(hug, vote or monarch) + 0.6·fort + 0.5·tax + 0.3·punish + 0.3·goad one + 0.25·goad X + 0.75·goad all + 0.4·redirect + 0.25·instant + 0.5·engine − 0.10·(MV − 1)) × 0.5 if it helps everyone',
+   ('Politics', '(0.20 + 0.4·(hug, vote or monarch) + 0.6·fort + 0.5·tax + 0.3·punish + 0.3·goad one + 0.25·goad X + 0.75·goad all + 0.4·redirect + 0.25·instant + 0.5·engine − 0.20·(MV − 2)) × 0.5 if it helps everyone',
     'Bargain chip: 0.10.'),
    ('Automatic', 'single-target removal +0.10 (aim, up to 8 cards) · counterspells +0.15 (leverage, up to 5 cards)', ''),
   ],
