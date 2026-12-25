@@ -335,8 +335,8 @@ RATING
 DOCS.append(('11_Ratings_Groups_and_Repair', 'RATINGS, GROUPS, TOTALS, SALT AND NEEDS REPAIR', """
 MATTERS FORMULA (deck themes; matters.py, runs after the +1/+1 counter rules)
   card value x (1 + rate x Y), Y = the deck's cards of that theme over the theme's flat value.
-  A card gets every Matters boost it fits, in layers (0.12.967, Kyle): the strongest counts in full, the next one half,
-  the third a quarter. They're added up, then scale the card's existing points. Typal counts once (the card's best type).
+  A card gets every Matters boost it fits, each in full, multiplied together (0.12.968, Kyle): x1.45 and x1.2 make x1.74.
+  The result scales the card's existing points. Typal counts once (the card's best type).
   Starts and rates (0.12.961, retuned 0.12.963, Kyle). The boost begins on the first card OVER the start and has no limit:
     Typal 12, 0.5-4% by mana value | Lifegain 10, 2% | Exile 10, 3% | Graveyard 12, 3% | Tokens 22, 2.5% | Noncreature 26, 2.75%
     Lands 32, 7% | Spellslinger 35, 3% | Enchantments 35, 3% | Artifacts 40, 2.5% | Snow 40, 1.5%

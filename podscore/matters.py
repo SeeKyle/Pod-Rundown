@@ -1,6 +1,6 @@
 """Matters formula (0.12.313, retuned 0.12.315-0.12.320; engine rebuilt 0.12.558 from the live site) (Kyle's Deck_Bump_Formula):
 card value x (1 + rate*Y), Y = cards in the deck over the Matters type's flat value.
-A card gets every Matters boost it fits, layered from strongest to weakest (0.12.967). Applied on top of every existing formula:
+A card gets every Matters boost it fits, each in full, multiplied together (0.12.968, Kyle). Applied on top of every existing formula:
 it scales the card's existing tag points, so nothing old is removed.
 0.12.647 (Kyle): Snow Matters 2% per card (was 4%). New Lifegain Matters. Typal made much easier but with a low
 ceiling: flat 15 (token makers of the type count), the type needs 2+ cards that care about it, members of the type
@@ -9,7 +9,7 @@ get the boost too.
 0.12.962 (Kyle): Typal's rate slides with the card's own mana value, 3% (MV 1 or less) to 1% (MV 6 or more).
 0.12.963 (Kyle): that slider is now 4% (MV 0) to 0.5% (MV 6 or more); Lands 7% (was 5%), Noncreature 3.25% (was 2.5%).
 0.12.964 (Kyle): Noncreature 2.75%."""
-import re, json
+import re, json, math
 CT = json.load(open('/home/claude/podscore2/card_text.json'))
 FLAT = dict(typal=12, life=10, exile=10, graveyard=12, tokens=22, noncreature=26, lands=32, spells=35, enchantments=35, artifacts=40, snow=40, death=15, gear=9999, counters=10)   # gear is OFF (9999) until Kyle decides; tested at 12 / 2.5%
 # ^ 0.12.961 (Kyle's numbers): cards of the type before it starts
@@ -17,7 +17,6 @@ RATE = dict(life=0.02, exile=0.03, graveyard=0.03, tokens=0.025, noncreature=0.0
 TYPAL_RATE = (0.04, 0.035, 0.0275, 0.0225, 0.0175, 0.01, 0.005)   # 0.12.963 (Kyle): 4% a card over the start at MV 0, sliding down to 0.5% at MV 6+ (kept to quarters)
 def typal_rate(mv):
     return TYPAL_RATE[min(6, max(0, int(mv)))]
-LAYER = (1, 0.5, 0.25)   # 0.12.967 (Kyle): a card can be boosted by several formulas at once, strongest first: full, then half, then a quarter
 GEAR_SELF = 0
 TYPAL_CARE = 2       # the type is only a theme when 2+ cards in the deck mention it
 NAME = dict(life='Lifegain Matters', lands='Lands Matters', typal='Typal', spells='Spellslinger', noncreature='Noncreature Spells Matters',
@@ -125,8 +124,8 @@ def apply(cards, M):
         if ty: fits.append(max(ty))   # Typal is one formula: only the card's best type
         if fits:
             fits.sort(reverse=True)
-            picks.append((c, fits, 1 + sum(b * LAYER[min(q, len(LAYER) - 1)] for q, (b, _) in enumerate(fits))))
-    info['typal_points'] = round(sum(sum(e['pts'] for e in c['entries']) * b * LAYER[min(q, len(LAYER) - 1)] for c, fits, m in picks for q, (b, nm) in enumerate(fits) if nm.startswith('Typal')), 2)
+            picks.append((c, fits, math.prod(1 + b for b, _ in fits)))
+    info['typal_points'] = round(sum(sum(e['pts'] for e in c['entries']) * b for c, fits, m in picks for b, nm in fits if nm.startswith('Typal')), 2)
     for c, fits, m in picks:
         for e in c['entries']: e['pts'] = round(e['pts'] * m, 4)
         c['matters'] = (' + '.join(nm for _, nm in fits), round(m, 3))
