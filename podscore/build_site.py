@@ -47,7 +47,8 @@ t = t.replace('__SIMDATA__', _json.dumps(_sd).replace('</', '<\\/'))
 t = t.replace('__SIMENGINE__', open('/home/claude/podscore2/sim_engine.js').read())
 t = t.replace('__STORYKIT__', json.dumps(dict(KIT, __pair=PAIR), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 t = t.replace('__OUTCOMES__', open('/home/claude/podscore2/pod_outcomes.json').read().replace('</', '<\\/'))
-_RP = json.load(open('/home/claude/podscore2/repair_live.json'))   # 0.12.558: Garage / Needs Repair picks (the 0.12.349 + 0.12.365 passes) saved as data
+from repair_sync import sync as _sync
+_RP = _sync(d)   # 0.12.558: Garage / Needs Repair picks (the 0.12.349 + 0.12.365 passes) saved as data
 for _k in d['takeaways']:
     if _k['deck'] in _RP:
         _k['repair'] = _RP[_k['deck']].get('repair', _k['repair'])
