@@ -48,4 +48,5 @@ if __name__=='__main__':
     for i,k in enumerate(rows):
         for j,(P,f) in enumerate(S[k]):sh.paste(finish(shot(P),f,P),(j*W,i*H))
         M[k]=dict(x=0,y=i*H,fw=W,fh=H,n=len(S[k]),ax=AX,ay=AY,img='ryder',faceR=1,pre=.69)
+    M['idle']['pk']=2.7   # portrait crop: tall enough for the hat
     sh.save('/home/claude/cdw/crawl_ryder.png');json.dump(M,open(D+'/ryder_atlas.json','w'));print(sh.size,rows)

@@ -23,7 +23,7 @@ Object.assign(Game.prototype,{
       if(K.t>=K.fall+A.T||K.x<-40){K.done=1;if(K.x>-10){this.ev('glass',{});for(let i=0;i<8;i++)this.fx.push({k:'puff',x:K.x+(this.rng()*2-1)*22,y:K.gy-10-this.rng()*60,t:0,life:.6,s:1,raw:1});}}}
     this.crosses=L.filter(K=>!K.done);}
   ,huStep(h,dt){const A=id=>this.huAb(h,id),hx=this.heroX(h),gy=h.gy||this.G,am=(h.atk||1)/((h.base&&h.base.atk)||1),G=e=>e.gy!=null?e.gy:this.G,X=k=>trait(h,k);
-    const T=h.huT||(h.huT={cross:5,pbolt:3,netbolt:4,twinbolt:3});for(const k in T)if(T[k]>0)T[k]-=dt;if(h.boltT>0)h.boltT-=dt;
+    const T=h.huT||(h.huT={cross:5,pbolt:3,netbolt:4,twinbolt:3});for(const k in T)if(T[k]>0)T[k]-=dt;if(h.boltT>0){h.boltT-=dt;if(h.boltT<=0)h.boltP=0;}
     if(!h.alive||h.downed)return;const live=this.enemies.filter(e=>!e.dead&&!e.mcPup&&e.x<this.W+4&&e.x>-4);
     // Garlic_Wreath: whatever gets close to me slows down (and loses its appetite)
     const GW=A('garlic');if(GW)for(const e of live)if(!e.fly&&!e.boss&&Math.abs(e.x-hx)<=GW.r&&Math.abs(G(e)-gy)<=GW.r*.6){e.slow=Math.max(e.slow||0,GW.slow);e.slowT=Math.max(e.slowT||0,.3);if(GW.foul){e.hwU=this.t+.3;e.hwD=GW.foul;}}
@@ -32,7 +32,7 @@ Object.assign(Game.prototype,{
     const SC=A('cross');if(SC&&T.cross<=0&&(h.en||0)>=SC.en&&!(this.crosses||[]).some(K=>K.h===h)){const L=live.filter(e=>!e.fly&&e.x>6&&e.x<this.W-6&&Math.abs(e.x-hx)<=SC.range),big=L.some(e=>e.boss||e.bossForm||e.nem),wolf=L.filter(wolfish),moon=this.wxK==='fullmoon'||this.wxK==='bloodmoon';
       let need=4;if(X('aggr')>.6)need--;if(X('energy')>.7)need++;if(moon)need-=2;if(big)need=1;
       if(L.length>=need||wolf.length){let best=null,bs=-1;for(const e of L){const s=L.filter(o=>Math.hypot(o.x-e.x,(G(o)-G(e))/.45)<=SC.slamR).length+(wolfish(e)?1.5:0)+(e.boss||e.bossForm||e.nem?1.5:0);if(s>bs){bs=s;best=e;}}
-        if(best){h.en-=SC.en;T.cross=SC.cd*cdr;this.abilXp(h,SC);h.boltT=.5;h.face=best.x>hx?1:-1;this.crossDrop(h,SC,best.x,G(best));this.text(hx,gy-56,'SILVER CROSS!','#dfeeff');this.ev('whoosh',{});if(this.rng()<.2+.25*X('talk'))Comms.bubble(this,h,Comms.pick(wolf.length?['Down, dog.','Silver for the wolves.','Heel.']:moon?['No moon tonight.','Turn out the moon.','Not under this sky.']:['Mind your heads.','Something heavy.','Stand in the light.','Rest now.']),true);return;}}}
+        if(best){h.en-=SC.en;T.cross=SC.cd*cdr;this.abilXp(h,SC);h.boltT=.9;h.boltP=1;h.face=best.x>hx?1:-1;this.crossDrop(h,SC,best.x,G(best));this.text(hx,gy-56,'SILVER CROSS!','#dfeeff');this.ev('whoosh',{});if(this.rng()<.2+.25*X('talk'))Comms.bubble(this,h,Comms.pick(wolf.length?['Down, dog.','Silver for the wolves.','Heel.']:moon?['No moon tonight.','Turn out the moon.','Not under this sky.']:['Mind your heads.','Something heavy.','Stand in the light.','Rest now.']),true);return;}}}
     const PB=A('pbolt');if(PB&&T.pbolt<=0&&(h.en||0)>=PB.en){const ln=live.filter(e=>!e.fly&&Math.abs(G(e)-gy)<12&&Math.abs(e.x-hx)<PB.range);
       if(ln.length>=2){const tg=ln.sort((a,b)=>Math.abs(a.x-hx)-Math.abs(b.x-hx))[0];h.en-=PB.en;T.pbolt=PB.cd*cdr;this.abilXp(h,PB);h.face=tg.x>hx?1:-1;h.boltT=.5;this.text(hx,gy-56,'PIERCING BOLT!','#e8c890');
         setTimeoutSafe(this,.28,()=>{if(!h.alive||tg.dead)return;this.shoot(h,tg,'yarrow',this.rollDice(PB.dice)*am+((h.flatRanged)||0),{pierce:Math.round(PB.pierce),kb:PB.kb,ram:PB.ram||0});this.ev('gun',{});});}}
