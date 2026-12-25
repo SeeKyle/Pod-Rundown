@@ -337,7 +337,7 @@ MATTERS FORMULA (deck themes; matters.py, runs after the +1/+1 counter rules)
   card value x (1 + rate x Y), Y = the deck's cards of that theme over the theme's flat value.
   Each card gets only its single best Matters boost. It scales the card's existing points.
   Starts and rates (0.12.961, retuned 0.12.963, Kyle). The boost begins on the first card OVER the start and has no limit:
-    Typal 12, 0.5-4% by mana value | Lifegain 10, 2% | Exile 10, 3% | Graveyard 12, 3% | Tokens 22, 2.5% | Noncreature 26, 3.25%
+    Typal 12, 0.5-4% by mana value | Lifegain 10, 2% | Exile 10, 3% | Graveyard 12, 3% | Tokens 22, 2.5% | Noncreature 26, 2.75%
     Lands 32, 7% | Spellslinger 35, 3% | Enchantments 35, 3% | Artifacts 40, 2.5% | Snow 40, 1.5%
   - Exile Matters (0.12.928, retuned 0.12.931, Kyle): counts cards that let you cast or play from exile (cascade, discover, suspend, hideaway,
     rebound, foretell, plot, adventures). Boosts cards that care about it: paradox,

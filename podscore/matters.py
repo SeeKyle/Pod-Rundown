@@ -7,11 +7,12 @@ ceiling: flat 15 (token makers of the type count), the type needs 2+ cards that 
 get the boost too.
 0.12.961 (Kyle): every type has a new start and rate (FLAT and RATE below), and Typal has no limit any more.
 0.12.962 (Kyle): Typal's rate slides with the card's own mana value, 3% (MV 1 or less) to 1% (MV 6 or more).
-0.12.963 (Kyle): that slider is now 4% (MV 0) to 0.5% (MV 6 or more); Lands 7% (was 5%), Noncreature 3.25% (was 2.5%)."""
+0.12.963 (Kyle): that slider is now 4% (MV 0) to 0.5% (MV 6 or more); Lands 7% (was 5%), Noncreature 3.25% (was 2.5%).
+0.12.964 (Kyle): Noncreature 2.75%."""
 import re, json
 CT = json.load(open('/home/claude/podscore2/card_text.json'))
 FLAT = dict(typal=12, life=10, exile=10, graveyard=12, tokens=22, noncreature=26, lands=32, spells=35, enchantments=35, artifacts=40, snow=40)   # 0.12.961 (Kyle's numbers): cards of the type before it starts
-RATE = dict(life=0.02, exile=0.03, graveyard=0.03, tokens=0.025, noncreature=0.0325, lands=0.07, spells=0.03, enchantments=0.03, artifacts=0.025, snow=0.015)   # 0.12.961 (Kyle's numbers): boost per card over the start, no limit
+RATE = dict(life=0.02, exile=0.03, graveyard=0.03, tokens=0.025, noncreature=0.0275, lands=0.07, spells=0.03, enchantments=0.03, artifacts=0.025, snow=0.015)   # 0.12.961 (Kyle's numbers): boost per card over the start, no limit
 TYPAL_RATE = (0.04, 0.035, 0.0275, 0.0225, 0.0175, 0.01, 0.005)   # 0.12.963 (Kyle): 4% a card over the start at MV 0, sliding down to 0.5% at MV 6+ (kept to quarters)
 def typal_rate(mv):
     return TYPAL_RATE[min(6, max(0, int(mv)))]
