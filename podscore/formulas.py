@@ -35,13 +35,16 @@ def cheat(avg, pay, mv, choose=0, stays=1, kind='E', odds=1.0, eng=0, label=None
     o = f' ({int(odds*100)}% odds)' if odds < 1 else ''
     return [E('mana', s, label or f"Cheat{' Engine' if eng else ''} (Avg MV:{avg:g}) (MV:{mv}){o}", kind='cheat', odds=odds, eng=eng, avg=avg, ck=kind)]
 
+def tap_mult(entry):
+    return 1.0 if entry == 'U' else 0.25 if entry == 'T' else 0.25 + 0.75 * entry
+
 def land(extra, colors, entry='U', flex=0, typed=0, life=0, label=None):
     """entry: 'U', 'T' or a float chance of entering untapped."""
-    s = 0.4 * extra * CF[colors] + 0.15 * flex + 0.05 * typed - 0.05 * life
-    mult = 1.0 if entry == 'U' else 0.5 if entry == 'T' else 0.5 + 0.5 * entry
-    s = min(1.0, max(0.0, s) * mult)
+    # 0.12.970 (Kyle): tapped lands count x0.25 (was x0.5). Basic land types are +0.10 each (was a flat +0.05), counted off the card's type line in lands.py
+    raw = 0.4 * extra * CF[colors] + 0.15 * flex - 0.05 * life
+    s = min(1.0, max(0.0, raw) * tap_mult(entry))
     e = 'Untapped' if entry == 'U' else 'Tapped' if entry == 'T' else f'Untapped ({int(entry*100)}%)'
-    return [E('mana', s, label or f'Land (Colors:+{extra}) {e}', kind='land', entry=entry, fix=extra > 0)]
+    return [E('mana', s, label or f'Land (Colors:+{extra}) {e}', kind='land', entry=entry, fix=extra > 0, raw=raw)]
 
 # ---------------- CARDS ----------------
 def draw(amt, mv, eng=0, imm=0, nc=1, src='H', free=0, wheel=0, thisturn=0, restr=0,

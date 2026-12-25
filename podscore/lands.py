@@ -3,6 +3,7 @@ restriction is easy. The chance to come in untapped is worked out from the deck'
 in every deck."""
 import re
 from math import comb
+from formulas import tap_mult
 
 BUMP = {'Easy': 0.35, 'Medium': 0.20, 'Hard': 0.10}
 TYPES = ('Plains', 'Island', 'Swamp', 'Mountain', 'Forest')
@@ -58,13 +59,18 @@ def apply(cards, basics, text):
             deck.append((c['name'], ty))
     for c in cards:
         if not c['is_land'] or c['name'] in basics: continue
+        tx = text(c['name']); ty = tx.split('\n')[1] if '\n' in tx else ''
+        nt = len(set(TYPES) & set(re.findall(r'[A-Z][a-z]+', ty)))   # 0.12.970 (Kyle): +0.10 for each basic land type
         for e in c['entries']:
-            if e.get('kind') != 'land' or not e.get('fix'): continue
-            tier, ch, why = rate(c['name'], text(c['name']), e['entry'], deck)
+            if e.get('kind') != 'land' or 'raw' not in e: continue
+            was = min(1.0, max(0.0, e['raw']) * tap_mult(e['entry']))
+            k = e['pts'] / was if was > 0 else 1.0        # keeps any scale() on the tag
+            tier, ch, why = rate(c['name'], tx, e['entry'], deck) if e.get('fix') else (None, None, '')
+            ent = ('U' if ch >= 1 else ch) if tier else e['entry']
+            e['pts'] = round(min(1.0, max(0.0, e['raw'] + 0.10 * nt) * tap_mult(ent)) * k + (BUMP[tier] if tier else 0), 3)
+            if nt: e['label'] += f' Types +{0.10 * nt:.2f}'
             if not tier: continue
-            old = e['entry']; om = 1.0 if old == 'U' else 0.5 if old == 'T' else 0.5 + 0.5 * old
-            e['pts'] = round(min(1.0, e['pts'] / om * (0.5 + 0.5 * ch)) + BUMP[tier], 3)
-            e['entry'] = 'U' if ch >= 1 else ch
+            e['entry'] = ent
             fixs = e['label'].split(')')[0] + ')' if e['label'].startswith('Land (') else 'Land'
-            e['label'] = f"{fixs} Untapped" + ('' if ch >= 1 else f' ({ch:.0%})') + f' +{BUMP[tier]:.2f} {tier}: {why}'
+            e['label'] = f"{fixs} Untapped" + ('' if ch >= 1 else f' ({ch:.0%})') + f' +{BUMP[tier]:.2f} {tier}: {why}' + (f'; {nt} basic land type{"s" if nt > 1 else ""} +{0.10 * nt:.2f}' if nt else '')
             e['tier'] = tier

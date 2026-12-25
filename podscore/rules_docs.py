@@ -107,6 +107,8 @@ TAGGING NOTES
   - Lands: land(extra colors, deck colors C, entry 'U'/'T'/chance untapped). Snow-Covered basics are basics.
   - 0.12.945 Play it this turn: "exile the top card, you may play it this turn" uses thisturn=1 (play it now or lose it).
     "Until the end of your next turn" has no penalty.
+  - 0.12.970 (Kyle): tapped lands count x0.25 (sometimes tapped: 0.25 + 0.75 x chance). Each basic land type on the card is +0.10
+    (1 type 0.10, 2 types 0.20, 3 types 0.30), counted off the type line in lands.py. Basics themselves are only the -0.10 below.
   - 0.12.940 Untapped lands (Kyle), in lands.py: any land that adds 2+ colors and can come in untapped gets a small bump, read from its own text.
       Easy +0.35 (0.12.942): always untapped, just pay life (shock lands), or 'two or more opponents'.
       Medium +0.20: needs a basic land type out or in hand, third land or later, Fabled Passage, Verges.
