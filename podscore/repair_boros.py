@@ -15,7 +15,7 @@ REPAIR_BR = {
   dict(card='Blazing Sunsteel', read=3, why='Fun with Blasphemous Act, but 4 mana to equip is a lot when nothing is hitting your creature. Finish and Reach are low (4).', swaps=S(
     (SB, 'Goblin Bombardment', 'fling the end-of-turn balloons at a player'), (SB, 'Skullclamp', 'every balloon copy is a 1/1 sacrificed at end step: two cards each time'),
     (MD, "Warleader's Call", 'pings each opponent per creature entering, and an anthem'), (AC, 'Purphoros, God of the Forge', '2 to each opponent per creature entering'))),
-  dict(card='Vessel of Volatility', read=3, why='You pay 4 mana in total to get 4 back, once. Mana is low (4), so a rock that keeps working helps more.', swaps=S(
+  dict(card='Vessel of Volatility', read=3, why='You pay 4 mana in total to get 4 back, once. Mana is low (3), so a rock that keeps working helps more.', swaps=S(
     (SB, 'Fellwar Stone', 'a 2-mana rock that usually makes your colors'), (SB, 'Mind Stone', 'a 2-mana rock you can cash in for a card'),
     (MD, 'Valakut Awakening', 'refill your hand, or play it as a land'), (AC, 'Smothering Tithe', 'every card an opponent draws, they pay 2 or you get a Treasure'))),
  ],

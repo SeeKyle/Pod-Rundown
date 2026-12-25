@@ -362,6 +362,8 @@ def score_deck(key, info):
         adj['mana'].append((-0.5, f'only {nl} lands: -0.5'))
     else:
         adj['mana'].append((0, f'{nl} lands with {len(ramp_cards)} ramp cards: no change'))
+    nb = sum(1 for c in lands if c['name'] in BASICS)   # 0.12.969 (Kyle): every basic (snow ones too) costs the deck 0.10 Mana
+    adj['mana'].append((round(-0.10 * nb, 2), f'{nb} basic lands: -0.10 each -> {-0.10 * nb:.2f}'))
     unt = 0.0
     for c in lands:
         es = [e for e in c['entries'] if e.get('kind') == 'land']

@@ -123,6 +123,7 @@ TAGGING NOTES
     Cascade/discover and cheats from hand don't count.
 
 DECK-LEVEL CHECKS (Mana)
+  - Basics (0.12.969, Kyle): -0.10 for every basic land, snow basics included.
   - Land count: 36+ lands, or 33+ with 12+ ramp cards: +0.5. Under 33 lands: -0.5.
   - Untapped share: 75%+ of lands usually untapped: +0.25. Under 50%: -0.25.
   - Color strain: needs 5 x (colors - 1) fixing sources; -0.25 per 3 missing.
