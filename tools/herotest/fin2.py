@@ -1,7 +1,7 @@
 import json,collections,statistics as S,sys
 fs=sys.argv[1].split(',');R=[json.loads(l) for f in fs for l in open(f)];print('err',[(r['k'],r['err'][:80]) for r in R if 'err' in r]);R=[r for r in R if 'err' not in r]
 def sc(r):
-    return dict(Damage=r['dmg']/50,Healing=r['heal']/30,Buffs=sum(r['buff'])/5,Blocked=r['block']/10,Tanking=r['tank']/5,Taken=r['self']/20,Summons=r['soak']/20,Control=r['ctl']/5+r['slow']/10,Marks=r['mark']/50,Helpups=r['rev']*3,Downs=-25*r['downs']+(10 if not r['downs'] else 0))
+    return dict(Damage=r['dmg']/50,Healing=r['heal']/30,Buffs=sum(r['buff'])/4,Blocked=r['block']/10,Tanking=r['tank']/5,Taken=r['self']/20,Summons=r['soak']/20,Control=r['ctl']/5+r['slow']/10,Marks=r['mark']/50,Helpups=r['rev']*3,Downs=-25*r['downs']+(10 if not r['downs'] else 0))
 G=collections.defaultdict(list)
 for r in R:G[(r['k'],r['pl'])].append(r)
 O=[]

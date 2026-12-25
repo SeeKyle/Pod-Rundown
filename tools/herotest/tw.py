@@ -2,7 +2,7 @@ import statistics as S
 from lab import *
 PAT=json.load(open(sys.argv[1]));N=int(sys.argv[2]);half=sys.argv[3]
 def sc(r):
-    return dict(Dmg=r['dmg']/50,Heal=r['heal']/30,Buff=sum(r['buff'])/5,Blk=r['block']/10,Tank=r['tank']/5,Tkn=r['self']/20,Sum=r['soak']/20,Ctl=r['ctl']/5+r['slow']/10,Mk=r['mark']/50,Up=r['rev']*3,Dn=-25*r['downs']+(10 if not r['downs'] else 0))
+    return dict(Dmg=r['dmg']/50,Heal=r['heal']/30,Buff=sum(r['buff'])/4,Blk=r['block']/10,Tank=r['tank']/5,Tkn=r['self']/20,Sum=r['soak']/20,Ctl=r['ctl']/5+r['slow']/10,Mk=r['mark']/50,Up=r['rev']*3,Dn=-25*r['downs']+(10 if not r['downs'] else 0))
 async def main():
   async with async_playwright() as p:
     b,pg,errs=await lab_page(p)
