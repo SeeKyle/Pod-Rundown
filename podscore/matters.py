@@ -5,11 +5,16 @@ it scales the card's existing tag points, so nothing old is removed.
 0.12.647 (Kyle): Snow Matters 2% per card (was 4%). New Lifegain Matters. Typal made much easier but with a low
 ceiling: flat 15 (token makers of the type count), the type needs 2+ cards that care about it, members of the type
 get the boost too.
-0.12.961 (Kyle): every type has a new start and rate (FLAT and RATE below), and Typal has no limit any more."""
+0.12.961 (Kyle): every type has a new start and rate (FLAT and RATE below), and Typal has no limit any more.
+0.12.962 (Kyle): Typal's rate slides with the card's own mana value, 3% (MV 1 or less) to 1% (MV 6 or more)."""
 import re, json
 CT = json.load(open('/home/claude/podscore2/card_text.json'))
 FLAT = dict(typal=12, life=10, exile=10, graveyard=12, tokens=22, noncreature=26, lands=32, spells=35, enchantments=35, artifacts=40, snow=40)   # 0.12.961 (Kyle's numbers): cards of the type before it starts
-RATE = dict(typal=0.02, life=0.02, exile=0.03, graveyard=0.03, tokens=0.025, noncreature=0.025, lands=0.05, spells=0.03, enchantments=0.03, artifacts=0.025, snow=0.015)   # 0.12.961 (Kyle's numbers): boost per card over the start, no limit
+RATE = dict(life=0.02, exile=0.03, graveyard=0.03, tokens=0.025, noncreature=0.025, lands=0.05, spells=0.03, enchantments=0.03, artifacts=0.025, snow=0.015)   # 0.12.961 (Kyle's numbers): boost per card over the start, no limit
+TYPAL_RATE = (0.03, 0.01)   # 0.12.962 (Kyle): a slider on the card's own mana value: 3% per card over the start at MV 1 or less, down to 1% at MV 6 or more (2.6, 2.2, 1.8, 1.4 in between)
+def typal_rate(mv):
+    hi, lo = TYPAL_RATE
+    return hi - (hi - lo) * (min(6, max(1, mv)) - 1) / 5
 TYPAL_CARE = 2       # the type is only a theme when 2+ cards in the deck mention it
 NAME = dict(life='Lifegain Matters', lands='Lands Matters', typal='Typal', spells='Spellslinger', noncreature='Noncreature Spells Matters',
             graveyard='Graveyard Matters', artifacts='Artifacts Matters', enchantments='Enchantments Matters', tokens='Tokens Matters', snow='Snow Matters', exile='Exile Matters')
@@ -100,9 +105,10 @@ def apply(cards, M):
         best = (0, None)   # best = (boost, name)
         for k, rx in SEES.items():
             if Y.get(k) and Y[k] * RATE[k] > best[0] and re.search(rx, re.sub(r'\([^)]*\)', '', tx) if k == 'exile' else tx, re.I): best = (Y[k] * RATE[k], NAME[k])
+        tr = typal_rate(c['mv']) if ytyp else 0
         for t, y in ytyp.items():
-            if y * RATE['typal'] > best[0] and (names_type(t, tx) or t in _subtypes(tl)):   # 0.12.647: cards that care about the type and the type's own members
-                best = (y * RATE['typal'], 'Typal (' + t + ')')
+            if y * tr > best[0] and (names_type(t, tx) or t in _subtypes(tl)):   # 0.12.647: cards that care about the type and the type's own members
+                best = (y * tr, 'Typal (' + t + ')')
         if best[1]:
             picks.append((c, best[1], 1 + best[0]))
     tx_extra = sum(sum(e['pts'] for e in c['entries']) * (m - 1) for c, nm, m in picks if nm.startswith('Typal'))

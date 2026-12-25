@@ -97,7 +97,8 @@ def score_deck(key, info):
     extra = [n for n in TAGS if n not in {c['name'] for c in raw}]
     # card facts
     for c in cards:
-        i = info.get(c['name'], dict(salt=0, mv=0, type='?', rarity='?'))
+        if c['name'] not in info: raise SystemExit(f"No mana value on file for {c['name']} ({M['deck']}): add it to fetch_order.json and card_info.txt")   # 0.12.962: never score a card as free by accident
+        i = info[c['name']]
         c.update(mv=i['mv'], type=i['type'], salt=i['salt'], rarity=i['rarity'])
         c['commander'] = c['name'] in M['cmdr']
         c['secret'] = c['name'] in M.get('secret', [])

@@ -128,7 +128,7 @@ T['eddie_splinter'] = dict(
  wins=_w(("Yuriko drain", "Each Ninja hit reveals two cards with Splinter and drains their mana value."),
          ("Shredder", "Shredder hits: the player loses half their life, twice."),
          ("Stolen spells", "Fallen Shinobi and Silent-Blade Oni cast their best cards against them.")),
- fears=["Threats (3) and Finish (4) are the lowest stats: the deck wins on many small hits.",
+ fears=["Threats and Finish are the lowest stats (4): the deck wins on many small hits.",
         "Removal on the evasion pieces hurts more than blockers do: about 15 cards get attackers through (Splinter for 1U every turn, Higure, Passwall Adept, Suspicious Bookcase, Ukkima, Kaito's unblockable Ninjas, Rogue Class menace, Executioner's Hood, Shizo and the fliers), so blockers rarely stop ninjutsu.",
         "Board wipes hurt a deck of 2-3 power creatures."],
  tips=["Keep 1U open for Splinter: any Ninja becomes unblockable, so an attacker always gets through for ninjutsu.", "Ninjutsu back a creature that already connected to re-use its ETB.",
