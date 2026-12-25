@@ -186,7 +186,7 @@ T['eddie_narset'] = dict(
  wins=_w(("Enlightened", "Narset with Karlach: two attacks, eight cards, every noncreature spell free."),
          ("Flying Crane", "Flying Crane Technique: the team untaps with flying and double strike."),
          ("Akroma's Will", "Team flying, double strike and protection in one card.")),
- fears=["Threats is the lowest stat (3): few big creatures, so Narset carries the board.",
+ fears=["Threats is one of the lowest stats (4): few big creatures, so Narset carries the board.",
         "Mana is low (5), and Narset costs 6.",
         "Many wipes (Austere Command, Ultima, Mass Calcify) are awkward to cast by hand."],
  tips=["Attack with Narset first in combat order; free wipes before blockers is a blowout.", "Champion's Helm makes her hexproof and harder to block.",

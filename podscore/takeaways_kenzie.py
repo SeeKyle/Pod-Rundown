@@ -11,7 +11,7 @@ T['kenzie_trostani'] = dict(
  wins=_w(("Angel air force", "Anthems on a team of fliers swing over every ground blocker."),
          ("Storm Herd", "With 40+ life it's 40 flying Pegasi in one spell."),
          ("Double strike", "Sigarda's Vanguard and Twinblade Paladin double a pumped team's damage.")),
- fears=["Mana is low (3): Krosan Verge, Phial of Galadriel, Chromatic Lantern and Loot are the only ramp, with lots of 5- and 6-drops.",
+ fears=["Mana is low (4): Krosan Verge, Phial of Galadriel, Chromatic Lantern and Loot are the only ramp, with lots of 5- and 6-drops.",
         "Cards is the lowest stat (1): Shamanic Revelation is the only real draw spell.",
         "Wipes hurt: the plan is a wide creature board."],
  tips=["Play cheap creatures before Trostani falls behind: each one is life now and a body later.",

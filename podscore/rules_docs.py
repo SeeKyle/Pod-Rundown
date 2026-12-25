@@ -336,9 +336,9 @@ DOCS.append(('11_Ratings_Groups_and_Repair', 'RATINGS, GROUPS, TOTALS, SALT AND 
 MATTERS FORMULA (deck themes; matters.py, runs after the +1/+1 counter rules)
   card value x (1 + rate x Y), Y = the deck's cards of that theme over the theme's flat value.
   Each card gets only its single best Matters boost. It scales the card's existing points.
-  Starts and rates (0.12.961, Kyle). The boost begins on the first card OVER the start and has no limit:
-    Typal 12, 1-3% by mana value | Lifegain 10, 2% | Exile 10, 3% | Graveyard 12, 3% | Tokens 22, 2.5% | Noncreature 26, 2.5%
-    Lands 32, 5% | Spellslinger 35, 3% | Enchantments 35, 3% | Artifacts 40, 2.5% | Snow 40, 1.5%
+  Starts and rates (0.12.961, retuned 0.12.963, Kyle). The boost begins on the first card OVER the start and has no limit:
+    Typal 12, 0.5-4% by mana value | Lifegain 10, 2% | Exile 10, 3% | Graveyard 12, 3% | Tokens 22, 2.5% | Noncreature 26, 3.25%
+    Lands 32, 7% | Spellslinger 35, 3% | Enchantments 35, 3% | Artifacts 40, 2.5% | Snow 40, 1.5%
   - Exile Matters (0.12.928, retuned 0.12.931, Kyle): counts cards that let you cast or play from exile (cascade, discover, suspend, hideaway,
     rebound, foretell, plot, adventures). Boosts cards that care about it: paradox,
     "from anywhere other than your hand", "a spell from exile", and cards that see cascade.
@@ -348,8 +348,8 @@ MATTERS FORMULA (deck themes; matters.py, runs after the +1/+1 counter rules)
     "gained or lost life", "for each 1 life you gained".
   - Typal (rebuilt 0.12.647, Kyle: limits removed 0.12.961): counts creatures of the type plus token makers
     of the type; the type needs 2+ cards whose text names it. Cards that name the type AND the type's
-    own creatures get the boost. 0.12.962 (Kyle): the rate is a slider on the card's own mana value:
-    MV 0-1 3%, MV 2 2.6%, MV 3 2.2%, MV 4 1.8%, MV 5 1.4%, MV 6+ 1%.
+    own creatures get the boost. 0.12.963 (Kyle): the rate is a slider on the card's own mana value:
+    MV 0 4%, MV 1 3.5%, MV 2 2.75%, MV 3 2.25%, MV 4 1.75%, MV 5 1%, MV 6+ 0.5%.
 
 FROM POINTS TO RATINGS
   - Each stat's points = sum of card points + the deck-level checks in that stat's file.
