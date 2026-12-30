@@ -24,7 +24,8 @@ function pvpPick(L){let r=Math.random();for(const [v,w] of L){if((r-=w)<0)return
 function pvpGear(slot,k,R){const C=CHAR[k]||{},pj=(C.ranged&&C.ranged.proj)||((STYLE[k]||{}).proj),kind=!C.ranged||(STYLE[k]||{}).atk==='blade'?'melee':/arrow|quarrel/.test(pj||'')?'bow':'gun';const E=gearOn(slot,k),hand=rolesOf(k).includes('handler');   /* only Handlers get summoner gear */
   for(const [sl] of gearSlotsOf(k)){const s=sl[0],r=pvpPick(R.gear);let L=GEAR_POOL.filter(d=>d.s===s&&d.r===r&&(!d.sumG||hand)&&(s!=='W'||d.k===kind));if(!L.length)L=GEAR_POOL.filter(d=>d.s===s&&d.r<=2&&d.r>=1&&(!d.sumG||hand)&&(s!=='W'||d.k===kind));
     if(L.length)E[sl]=newGear(L[Math.floor(Math.random()*L.length)].id,null,pvpPick(R.q));}}
-function pvpTeam(rank,n,rv){const R=PVP.rank[rank],keys=rv?rv.team.slice():Object.keys(TREE7).filter(k=>CHAR[k]&&T7_PRESET[k]&&DATA.heroes.some(h=>h.key===k)).sort(()=>rv?0:Math.random()-.5).slice(0,rv?3:n||3);   /* 0.12.929: a named rival always brings his own three */
+function pvpTeam(rank,n,rv){if(rv&&rv.slot){const slot=JSON.parse(JSON.stringify(rv.slot));for(const k of rv.team)try{t7PlanSync(k,slot.heroes[k]);}catch(e){}return {slot,keys:rv.team.slice()};}   /* 0.12.975: a real team, just as it is */
+  const R=PVP.rank[rank],keys=rv?rv.team.slice():Object.keys(TREE7).filter(k=>CHAR[k]&&T7_PRESET[k]&&DATA.heroes.some(h=>h.key===k)).sort(()=>rv?0:Math.random()-.5).slice(0,rv?3:n||3);   /* 0.12.929: a named rival always brings his own three */
   const slot=newSlot('rival');for(const k of keys){const H=slot.heroes[k];H.lvl=rv?R.lvl:Math.max(1,R.lvl+Math.floor(Math.random()*3)-1);H.tk=k;treeInit(H);H.plan7=rv?rv.plan[keys.indexOf(k)]:Math.random()<.5?1:2;t7PlanApply(k,H);pvpGear(slot,k,R);}
   return {slot,keys};}
 class PvpGame extends Game{

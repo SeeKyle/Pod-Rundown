@@ -42,7 +42,7 @@ const RIVALS=[
   tip:"We strike from afar, all of us. Simply dreadful if someone were to rush in, darling. Pretend you didn't hear that.",
   d:["A light snack, then.","A proper dance. Take my hand.","Oh, you're brave. Delicious."],
   rest:["The sun's up somewhere, darling. I'm resting.","One does not rush a Duchess."],go:"Shall we dance?",win:["Exquisite. Bow when you leave.","Lovely evening. For me."],lose:["How DARE... no. No. Well played, darling.","My crown is crooked. This is your fault."],u:{hi:"Darling, you look like hell. I should know."}}];
-const rivalOf=id=>RIVALS.find(r=>r.id===id)||RIVALS[0];
+const rivalOf=id=>RIVALS.find(r=>r.id===id)||xRivals().find(r=>r.id===id)||RIVALS[0];
 /* his record with you, saved with the player so switching save files doesn't skip the wait */
 function rivalLog(p,id){const L=p.rv=p.rv||{};return L[id]=L[id]||{t:0,w:0,l:0,last:0,met:0};}
 function rivalWait(p,id){const L=rivalLog(p,id),now=Date.now();if(L.t>now)L.t=now;return Math.max(0,L.t?L.t+RIVAL_REST-now:0);}
